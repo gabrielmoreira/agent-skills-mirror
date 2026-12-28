@@ -45,6 +45,16 @@ Journal Guide for Authors on the Elsevier site.
   energy-efficient separations where the chemical-engineering advance is clear.
 - Process and reactor engineering for the above, including intensification and scale
   considerations.
+- The journal is organized into eight sections, and some set their own evidence rule
+  (https://shop.elsevier.com/journals/chemical-engineering-journal/1385-8947, read
+  2026-12-28): Applied Biomaterials & Biotechnologies; Catalysis; Computational Chemical
+  Engineering; Energy Materials & Devices; Engineered Materials; Environmental Chemical
+  Engineering; Green and Sustainable Engineering; Reaction Engineering.
+  - An experimental component is required in the Biomaterials, Energy Materials, Engineered
+    Materials, and Environmental sections; new-biomaterial papers typically need an in vivo
+    proof of concept, though advanced cell/tissue models may be considered.
+  - Computation-led papers belong in the Computational section, with experimental
+    validation "if necessary".
 
 ## Method & evidence bar
 
@@ -64,8 +74,8 @@ Journal Guide for Authors on the Elsevier site.
 ## Structure & house style
 
 - Standard research-article structure (introduction, materials/methods, results,
-  discussion); the journal also uses highlights and a graphical abstract — re-check
-  current article types and requirements on the live guide.
+  discussion). Listed types are Original Paper, Review Article, Perspective, and Short
+  Communication. Highlights are required; a graphical abstract is optional but encouraged.
 - The introduction frames the process/application gap and the mechanistic question;
   the discussion ties structure or process variables to the measured performance.
 - Figures are load-bearing: performance curves with benchmarks and error bars,
@@ -78,10 +88,22 @@ Journal Guide for Authors on the Elsevier site.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the Elsevier anchors, then cite
   the current Chemical Engineering Journal Guide for Authors page you checked.
-- Search the live site for "Chemical Engineering Journal guide for authors" and follow
-  the current Elsevier/Editorial Manager version.
-- Re-check article types, highlights and graphical-abstract requirements, and
-  length/figure expectations.
+- Official author guidelines: https://www.sciencedirect.com/journal/chemical-engineering-journal/publish/guide-for-authors
+  (publisher refused automated reads on 2026-12-27; facts below come from the search
+  rendering of that page, 2026-12-27; the archive snapshot of 2024-02-14 agrees on the
+  Review, Perspective, and Short Communication limits, review mode, highlights, and
+  abstract length, but gives no Original Paper word limit).
+- Verified essentials (confirm on the live page before relying on a number):
+  - Original Papers: as a general rule, up to 10,000 words and 10-12 figures (one part of
+    the guide counts tables and figures together). Abstract up to 250 words; 1-7 keywords;
+    highlights of 3-5 bullets, 85 characters each; data statement required.
+  - Review Articles: submit a proposal first (the "Review Proposal" type in Editorial
+    Manager); generally up to 10,000 words, 10 figures, and 150 references.
+  - Perspectives: always commissioned by the Editor in charge; up to 3,000 words, three
+    figures, and 60 references.
+  - Short Communications: up to the equivalent of 3,000 words, figures and tables included.
+  - Single-anonymized review, typically at least two reviewers.
+- Re-check article types and length/figure expectations for your type.
 - Confirm data-availability and any deposition/sharing requirements for datasets.
 - Re-check competing-interests, funding, author-contribution (CRediT), and AI-use
   disclosure requirements.
@@ -95,7 +117,7 @@ Journal Guide for Authors on the Elsevier site.
 - [ ] Mechanism is supported by operando/in-situ or kinetic evidence, not morphology-property correlation alone.
 - [ ] Stability, reusability, and non-idealized-condition performance are reported for application claims.
 - [ ] Characterization is appropriate, controlled, and statistically representative.
-- [ ] Highlights and graphical abstract represent the actual process advance.
+- [ ] Highlights (and the graphical abstract, if supplied) represent the actual process advance.
 
 ## Common desk-reject triggers
 
@@ -108,10 +130,10 @@ Journal Guide for Authors on the Elsevier site.
 
 ## Re-routing decision
 
-- Fundamental, generalizable transport/thermo/reaction-engineering science → `aiche-journal`.
+- Fundamental, generalizable transport/thermodynamics science with no applied advance → `aiche-journal` (fundamental reaction kinetics and reactor studies also fit this journal's Reaction Engineering section).
 - Membrane materials and transport mechanism as the core → `journal-of-membrane-science`.
 - Systems-level energy conversion / techno-economic scope → `applied-energy`.
-- Electrode/electrolyte materials for batteries as the core → `energy-storage-materials`.
+- Battery electrode/electrolyte mechanism with no device-performance or engineering link → `energy-storage-materials` (with that link, this journal's Energy Materials & Devices section takes it).
 - Environmental-process work with environmental-science framing → `environmental-science-and-technology`.
 - Catalysis as a chemistry/mechanism advance over process engineering → `nature-catalysis`.
 

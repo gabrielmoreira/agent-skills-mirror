@@ -18,9 +18,9 @@ JAMS is the **Academy of Marketing Science** flagship and the discipline's broad
 
 1. **Substantive and broad.** It speaks to one of JAMS's core domains — marketing strategy and firm performance, B2B/industrial marketing, services, retailing and channels, sales-force management, branding, innovation/NPD, the marketing–finance interface, sustainability/stakeholder marketing, or consumer behavior — not a hyper-local curiosity.
 2. **Theoretically generative.** It promises a *mechanism or framework*, not just a correlation. JAMS rewards papers that explain **why** a marketing relationship holds and **when** it reverses.
-3. **Managerially consequential.** A real decision maker (CMO, brand manager, sales VP, channel partner, policy maker) would act differently if the answer came out one way vs. another. This managerial stake is JAMS's signature, not a courtesy paragraph.
+3. **Managerially consequential.** A real decision maker (CMO, brand manager, sales VP, channel partner, policy maker) would act differently if the answer came out one way vs. another. Treat this managerial stake as part of the question, not a courtesy paragraph.
 
-If you can only satisfy two of the three, the question is not yet a JAMS question. A broad + managerial question with no theory is consulting; a theory + broad question with no managerial edge drifts toward the modeling or consumer-theory siblings.
+If you can only satisfy two of the three, sharpen the question first (this pack's test; the journal itself asks for a contribution to "the science and/or practice of marketing"). A broad + managerial question with no theory is consulting; a theory + broad question with no managerial edge drifts toward the modeling or consumer-theory siblings.
 
 ## Route it against the siblings before committing
 
@@ -86,6 +86,6 @@ Either way, the deliverable from this stage is a *question*, not a finding — d
 【Three-property check】broad✓/theory✓/managerial✓ or the missing one
 【Why JAMS not sibling】JM / JMR / MktSci / JCR boundary reasoned
 【Audience champion vs. desk-reject risk】[...]
-【Source status】verified / 待核实 / 检索于 2026-06
+【Source status】verified / 待核实
 【Next skill】jams-theory-development
 ```

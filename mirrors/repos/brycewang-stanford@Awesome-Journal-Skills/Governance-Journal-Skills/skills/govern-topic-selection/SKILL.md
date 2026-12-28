@@ -1,6 +1,6 @@
 ---
 name: govern-topic-selection
-description: Use when deciding whether a project fits Governance: An International Journal of Policy, Administration, and Institutions and how to frame it. The test is comparative/institutional significance for how the state governs — not single-country administrative novelty. Helps frame the question; it does not collect data.
+description: "Use when deciding whether a project fits Governance: An International Journal of Policy, Administration, and Institutions and how to frame it. The test is comparative/institutional significance for how the state governs — not single-country administrative novelty. Helps frame the question; it does not collect data."
 ---
 
 # Topic Selection & Fit (govern-topic-selection)
@@ -52,10 +52,11 @@ A strong *Governance* paper usually clears all four:
 - A practitioner how-to with no theoretical contribution → likely **PAR**, not *Governance*.
 - Pure regulatory-instrument design with no comparative/institutional reach → likely **Regulation & Governance**.
 
-## Length and shape (检索于 2026-06；以官网为准)
+## Length and shape (检索于 2026-12-27；以官网为准)
 
-Treat **≤ 9,000 words excluding citations/bibliography** as the working cap (a third-party listing
-cites 3,000–5,000; treat the official 9,000 as binding, 待核实). Abstract **~150 words**. Scope the
+Treat **≤ 9,000 words excluding citations/bibliography** as the cap for a research article. A
+**Practitioner's Perspective** piece is a separate type of 3,000–5,000 words: practitioners identify a policy
+or administrative challenge and show how a solution works; contact the editors first. Abstract **~150 words**. Scope the
 question so it can be answered convincingly within that cap — a sprawling multi-country, multi-outcome
 design rarely fits.
 

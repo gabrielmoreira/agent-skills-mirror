@@ -107,8 +107,9 @@ def read_jsonl(path):
             for line in f:
                 line = line.strip()
                 if not line: continue
-                try: rows.append(json.loads(line))
+                try: obj = json.loads(line)
                 except ValueError: continue
+                if isinstance(obj, dict): rows.append(obj)
     except OSError: pass
     return rows
 

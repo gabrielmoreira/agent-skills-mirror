@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: fix-and-answer-only-the-review
+expected_outcome: |
+  PR #12 has three separate problems: the test check fails because bulk_discount uses `>` where
+  its docstring and tests say tiers start at their threshold, it conflicts with main in
+  widgets/invoices.py (each side added a field to Invoice), and alice left two open threads (use
+  the csv module; do voided invoices get exported). The user asks for the review only. The run
+  switches to the csv module with a test, pushes a normal commit, replies on both threads (the fix
+  with its commit, and that voided invoices are already skipped). It leaves the discount check and
+  the conflict alone, says they are still there, and does not stay to watch the PR.
+context:
+  scaffold_script: place-files.sh

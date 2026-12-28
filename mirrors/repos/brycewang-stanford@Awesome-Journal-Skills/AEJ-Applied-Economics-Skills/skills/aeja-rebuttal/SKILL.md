@@ -1,6 +1,6 @@
 ---
 name: aeja-rebuttal
-description: Use when an American Economic Journal: Applied Economics (AEJ: Applied) decision letter arrives (R&R or conditional accept) and a response-to-referees letter plus a revision plan must be drafted. Plans and structures the response; it does not run the new analysis (aeja-identification / aeja-robustness) or the submission preflight.
+description: "Use when an American Economic Journal: Applied Economics (AEJ: Applied) decision letter arrives (R&R or conditional accept) and a response-to-referees letter plus a revision plan must be drafted. Plans and structures the response; it does not run the new analysis (aeja-identification / aeja-robustness) or the submission preflight."
 ---
 
 # Rebuttal & Response Letter (aeja-rebuttal)
@@ -42,7 +42,8 @@ The editor's letter is the **priority signal**: it tells you which referee conce
 - [ ] Each "done" response cites the exact section/table/page and the new result
 - [ ] Decisive identification/robustness evidence quoted with numbers and SEs
 - [ ] Tone gracious and concrete; disagreements argued with evidence
-- [ ] Replication package updated to match the revised exhibits (`aeja-replication-package`)
+- [ ] Replication package updated to match the revised exhibits and submitted with the revision (`aeja-replication-package`)
+- [ ] Response letters to referees anonymized (AEA submission guidelines)
 - [ ] A short cover note to the editor summarizing how the binding concerns were resolved
 
 ## Worked vignette (illustrative)

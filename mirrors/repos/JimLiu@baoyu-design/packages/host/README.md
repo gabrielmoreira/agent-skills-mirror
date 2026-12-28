@@ -307,6 +307,11 @@ them for another 24 hours after that, so keep an old key listed for at least a d
 are encrypted with whichever key comes first and can be read with any key on the list. Remove a key only once nothing
 made with it is still needed.
 
+A page that stays open keeps the token it was opened with. After the 12 hours its event stream runs on until it is cut,
+and is then refused; its session answer says `ended: true` for those 24 hours, and the page tells the person to reload it
+instead of asking for the stream again. `OA_TEST_PAGE_TTL_SECONDS` (1 to 43200) makes page tokens end sooner, to test
+that; do not set it on a real site.
+
 ### Sign-in, sign-up and sharing
 
 | Variable | Default | Meaning |

@@ -91,6 +91,13 @@ check "finds it when run directly through its shebang" run_check victim.sh --arg
 check "no script name is a usage error" exits_with 2
 check "an unknown flag is a usage error" exits_with 2 victim.sh --nope
 check "--arg with no value is a usage error" exits_with 2 victim.sh --arg
+empty_arg() {
+  local got=0
+  bash "$CHECK" victim.sh --arg "" >"$root/out" 2>"$root/err" || got=$?
+  [ "$got" = 2 ] && [ ! -s "$root/out" ] &&
+    [ "$(cat "$root/err")" = "script-running.sh: --arg needs a value" ]
+}
+check "--arg with an empty value is a usage error" empty_arg
 check "--help exits 0" run_check --help
 unknown_first_arg() {
   local got=0

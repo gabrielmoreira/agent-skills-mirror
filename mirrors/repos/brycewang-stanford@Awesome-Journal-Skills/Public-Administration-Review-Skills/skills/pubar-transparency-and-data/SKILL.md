@@ -6,7 +6,7 @@ description: Use when preparing the transparency / reproducibility materials for
 # Transparency & Data Policy (pubar-transparency-and-data)
 
 PAR **endorses the Center for Open Science's Transparency and Openness Promotion (TOP) Guidelines** and
-has adopted transparency standards for authors (检索于 2026-06；以官网为准). Build the materials as you
+has adopted transparency standards for authors (检索于 2026-12-27；以官网为准). Build the materials as you
 go so a transparency request at review or acceptance does not stall the paper.
 
 ## When to trigger
@@ -18,17 +18,18 @@ go so a transparency request at review or acceptance does not stall the paper.
 
 ## What PAR's TOP standards cover (verify current wording)
 
-1. **Data & materials citation.** Cite all research materials and data sources used, with persistent
+1. **Data & materials citation (required).** Cite all research materials and data sources used, with persistent
    identifiers where available — treat data as a citable research output.
 2. **Data sharing.** PAR encourages depositing data in an appropriate repository — **Dataverse** for
-   quantitative data, the **Qualitative Data Repository (QDR)** for qualitative data — with a
-   data-availability statement in the manuscript.
+   quantitative data, the **Qualitative Data Repository (QDR)** for qualitative data. This is
+   encouragement, not a mandate; no page read makes a data-availability statement compulsory, but
+   drafting one is good practice.
 3. **Reporting documentation.** PAR recommends documenting research design, data preparation, and
    analysis decisions in a **supplementary document**, following the relevant reporting standard where
    applicable (e.g., CONSORT for experiments, STROBE for observational, PRISMA for reviews, COREQ for
    qualitative).
-4. **Pre-registration.** Pre-registration of studies and/or analysis plans is supported, and
-   **badges** may be available — register *before* data collection/analysis (see `pubar-research-design`).
+4. **Pre-registration.** PAR takes no strong position on pre-registration but awards a **badge** for it
+   (badges also exist for open data and open materials) — register *before* data collection/analysis (see `pubar-research-design`).
 
 ## Build-as-you-go checklist
 
@@ -47,7 +48,7 @@ Build the package around the evidence product, not around a generic folder dump.
 
 | Evidence type | Minimum package | PAR-specific risk |
 |---|---|---|
-| Administrative microdata | Data dictionary, construction log, access conditions, replication code, and an approved restricted-data statement if raw data cannot ship | A practitioner-facing claim with no auditable data provenance |
+| Administrative microdata | Data dictionary, construction log, access conditions, replication code, and a restricted-data statement if raw data cannot ship | A practitioner-facing claim with no auditable data provenance |
 | Survey / experiment | Instrument, sampling frame, recruitment/consent language, randomization code, preregistration or exploratory label, and cleaning scripts | Treatments or outcomes cannot be interpreted by public managers |
 | Qualitative interviews / fieldwork | Interview protocol, coding scheme, memo trail, anonymized excerpts or controlled-access deposit, and IRB/consent constraints | Over-disclosure that harms participants, or under-documentation that blocks audit |
 | Case comparison / process tracing | Case-selection memo, source inventory, evidence tests, chronology, and rival-explanation log | "Illustrative" cases presented as field-wide lessons |
@@ -63,8 +64,8 @@ Build the package around the evidence product, not around a generic folder dump.
    code path reproduces the tables/figures but not the confidential estimates.
 4. **Can only metadata be shared?** Provide a data-access route, DUA/IRB constraints, variable list,
    and a read-only replication log that maps each exhibit to the restricted source.
-5. **Is nothing shareable?** Treat this as an editor-facing exception request; explain why the claim is
-   still auditable and which independent checks remain possible.
+5. **Is nothing shareable?** PAR encourages sharing rather than requiring it, so no exemption is needed; say
+   so openly, explain why the claim is still auditable and which independent checks remain possible.
 
 For every restricted path, separate **legal/ethical inability** from **convenience**. Convenience is
 not a transparency rationale.
@@ -105,7 +106,7 @@ honestly in the Data Availability Statement.
 【Reproduces tables/figures?】master script verified locally? [Y/N]
 【Documentation】README + provenance + seeds + pinned versions + reporting standard? [Y/N]
 【Data-availability statement】drafted? [Y/N]
-【Restricted data?】public / de-identified / synthetic / metadata-only / exception request
+【Restricted data?】public / de-identified / synthetic / metadata-only / nothing shareable (explained)
 【Smoke test】fresh-run status + remaining manual step
 【Pre-registration】badge pursued? [Y/N/NA]
 【Next】pubar-review-process

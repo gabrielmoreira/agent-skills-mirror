@@ -328,10 +328,12 @@ bytesize() { wc -c < "$1" 2>/dev/null | tr -d ' '; }
 
 require_uint() {
     local name="$1" value="$2" allow_zero="${3:-0}"
-    if [[ ! "$value" =~ ^[0-9]+$ ]] || { [[ "$allow_zero" -eq 0 ]] && [[ "$value" -eq 0 ]]; }; then
+    if [[ ! "$value" =~ ^[0-9]+$ ]] || { [[ "$allow_zero" -eq 0 ]] && ((10#$value == 0)); }; then
         log "error: $name must be $([[ "$allow_zero" -eq 1 ]] && printf 'a non-negative' || printf 'a positive') integer"
         exit 8
     fi
+    # Decimal, never octal: 08 is eight, 010 is ten.
+    printf -v "$name" '%s' "$((10#$value))"
 }
 
 require_uint STALL_SECS "$STALL_SECS"

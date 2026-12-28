@@ -1,12 +1,12 @@
 ---
 name: eacl-author-response
-description: Use when drafting an EACL author response during the ACL Rolling Review rebuttal window, covering how to triage reviewer points, address the action editor who writes the meta-review, answer NLP objection patterns, run in-window experiments, flag deficient reviews, and decide respond-now versus revise-for-a-later-venue given EACL's single cycle.
+description: Use when drafting an EACL author response during the ACL Rolling Review rebuttal window, covering how to triage reviewer points, address the action editor who writes the meta-review, answer NLP objection patterns, run in-window experiments, flag deficient reviews, and decide respond-now versus revise-for-a-later-venue when no later ARR cycle feeds the edition.
 ---
 
 # EACL Author Response
 
 Use this to work the ARR rebuttal window for a paper aimed at EACL. In ARR the response is
-addressed to reviewers **and** to the **action editor** who will synthesize a meta-review;
+addressed to reviewers **and** to the **action editor** (ARR now says area chair, AC) who will synthesize a meta-review;
 that meta-review, not any single score, is what EACL's area chairs read at commitment. Reopen
 the current ARR author guidelines before drafting. In the August 2026 cycle that fed EACL 2027,
 the response came in **two separate stages**: an author response (September 14-19, 2026) in which
@@ -21,8 +21,8 @@ reviewers finalised their reviews — so the first response must stand on its ow
 - Separate **blocking objections** (a claim reviewers think is unsupported, a missing baseline,
   a reproducibility gap) from **preference comments** (a different framing, an extra dataset a
   reviewer would like). Spend the word budget on the blocking set.
-- EACL's **single cycle** raises the stakes of this window: for an edition like EACL 2027 there
-  is no next cycle to defer to, so a fixable objection should be fixed *now* if the experiment
+- A paper in the **last eligible cycle** raises the stakes of this window: for EACL 2027 no ARR
+  cycle after August 2026 counted, so there was no next cycle to defer to and a fixable objection should be fixed *now* if the experiment
   fits the window.
 
 ## Objection-to-move table
@@ -37,13 +37,18 @@ reviewers finalised their reviews — so the first response must stand on its ow
 
 ## Drafting rules
 
-- Lead each reply with the **concrete change** ("We added X; see revised Table 2"), then the
+- Fit ARR's format (author guidelines, read 2026-12-28): one general response plus one response per
+  review, at most 5K characters each, **text only, no images and no external links** — breaking the
+  text-only or no-links rule is a desk-reject ground.
+- Lead each reply with the **concrete change** ("We ran X; the result is Y"), then the
   reasoning — reviewers skim.
+- New results are allowed only as minor add-ons that **directly answer a reviewer's question**;
+  unsolicited or substantially new results are not.
 - Do **not** introduce unsupported new claims or results you cannot show; a promise you cannot
   substantiate reads worse than an honest limitation.
 - Keep the tone factual and non-defensive; the action editor is reading for whether you engaged,
   not whether you "won."
-- Respect anonymity: no links that deanonymize, no "as we said in our NAACL paper."
+- Respect anonymity: no "as we said in our NAACL paper."
 
 ## Runnable-experiment discipline
 

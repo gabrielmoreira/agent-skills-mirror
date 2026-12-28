@@ -84,6 +84,9 @@ export function reflect(store: string, config: Config, runId: string, backend: B
       ...decisionLines(lessons, proposals)] };
   }
 
+  // A session marked drop after its night was saved is not sent with that night either.
+  for (const trace of traces) if (labels.get(traceKey(trace))?.decision === 'drop') acknowledged.add(`${trace.agent_id}/${trace.session_id}/${trace.version}`);
+
   removeLocallyWrittenSessions(store, log);
   const requestPath = join(staging, runId, 'cloud-request.json');
   if (!existsSync(requestPath)) {

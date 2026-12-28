@@ -8,6 +8,7 @@
  *   node scripts/open-artifacts.mjs artifact '<json>'           the Artifact tool (also: data '<json>', comments '<json>')
  *   node scripts/open-artifacts.mjs open <url|id> [--panel share|export] [--browser]
  *                                                              the page's view_url; --browser opens it in the system browser
+ *                                                              (never with OPEN_ARTIFACTS_BROWSER=none, or with no screen)
  *   node scripts/open-artifacts.mjs wait [--timeout <ms>]       wait for comments and requests sent from the pages
  *   node scripts/open-artifacts.mjs daemon status | stop
  *   node scripts/open-artifacts.mjs help                        the daemon CLI's other commands
@@ -156,8 +157,14 @@ function take(name, hasValue) {
   return value;
 }
 
-/** Opens a link in the system browser. */
+/**
+ * Opens a link in the system browser. False, and nothing opens, where the daemon would open none either (its
+ * `systemBrowse`): `OPEN_ARTIFACTS_BROWSER` is `none`, `off`, `0` or `false`, or there is no screen (Linux without a
+ * display). The caller then gives the person the link.
+ */
 function browse(url) {
+  if (/^(none|off|0|false)$/i.test((env.OPEN_ARTIFACTS_BROWSER ?? '').trim())) return false;
+  if (process.platform !== 'darwin' && process.platform !== 'win32' && !env.DISPLAY && !env.WAYLAND_DISPLAY) return false;
   const [command, argv] =
     process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', url]] : ['xdg-open', [url]];
   try {

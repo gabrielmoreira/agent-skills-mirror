@@ -2,4 +2,4 @@ interface:
   display_name: "Verify"
   short_description: "Check a change on the real app and give a verdict with evidence"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

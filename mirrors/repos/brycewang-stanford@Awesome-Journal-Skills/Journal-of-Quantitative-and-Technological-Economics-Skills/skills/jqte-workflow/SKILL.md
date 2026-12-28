@@ -31,7 +31,7 @@ description: Use when deciding which jqte-* sub-skill to invoke next, or when se
 | IO/CGE/SDA 数据、校准、闭合交代不清 | `jqte-io-cge` |
 | 没做方法/参数敏感性，结论不稳 | `jqte-sensitivity` |
 | 表格只有星号、缺量化解读 | `jqte-tables-figures` |
-| 政策含义空泛 / 不足 1000 字 | `jqte-implications` |
+| 政策含义空泛 / 不足 1200 字 | `jqte-implications` |
 | 准备投稿，需要体例与系统 checklist | `jqte-submission` |
 | 收到外审意见，需要写回复 | `jqte-rebuttal` |
 
@@ -59,12 +59,12 @@ description: Use when deciding which jqte-* sub-skill to invoke next, or when se
 
 - 干净因果 + 理论：转 economic-research / china-economic-quarterly
 - 产业政策实证 + 厚稳健性：转 china-industrial-economics
-- 数理模型/算法本身是贡献：转 journal-of-management-sciences-china
+- 数理模型/算法本身是贡献：转 journal-of-management-sciences-in-china
 - 本刊要的是**测度/方法/预测的应用价值 + 可复现**，因果识别可选、不强求
 
 ## 本刊退稿模式速诊（路由器视角）
 
-把《数量经济技术经济研究》编辑/外审最常发出的处置信号映射到根因 skill，避免"对着症状抠错环节"。
+把《数量经济技术经济研究》编辑/外审可能发出的处置信号映射到根因 skill，避免"对着症状抠错环节"。
 
 | 退稿/大修信号（本刊语境） | 路由到 |
 |--------------------------|--------|
@@ -96,7 +96,7 @@ description: Use when deciding which jqte-* sub-skill to invoke next, or when se
 【剩余风险】指数口径随官方统计调整 → 以编辑部最新稿约与权威口径为准
 ```
 
-## 校准锚点
+## 校准锚点（除注明官网要求外，为本包经验归纳，未附统计依据）
 
 - 本刊典型成稿形态：方法节占比重、测度/预测/分解结果配厚敏感性，政策含义落到规划/产业/技术决策。
 - 路由顺序非铁律：纯方法改进类可弱化 `jqte-implications`，预测类把 `jqte-forecasting` 提前。具体要求**以编辑部最新《投稿须知》为准**。

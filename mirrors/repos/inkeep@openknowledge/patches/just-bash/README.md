@@ -35,6 +35,8 @@ OpenKnowledge builds [just-bash 3.6.5](https://github.com/vercel-labs/just-bash/
 - `0031-awk-record-separator.patch` (no upstream pull request): where gawk and mawk differ, it follows gawk: in a paragraph, a line break separates fields beside an `FS` of one character.
 - `0032-awk-number-text.patch` (no upstream pull request): a whole number of 1e21 or more keeps all its digits in text, as in gawk, while `print` alone writes it by `OFMT`, as in mawk.
 - `0033-awk-length-and-signs.patch` (no upstream pull request).
+- `0034-grep-options.patch` covers part of [#620](https://github.com/vercel-labs/just-bash/pull/620).
+- `0035-ls-current-folder-date.patch` covers part of [#763](https://github.com/vercel-labs/just-bash/pull/763).
 
 There is no fork and no patch against the minified `dist`. This folder holds an ordered list of source patches on top of a pinned upstream commit, and the npm tarball built from them.
 

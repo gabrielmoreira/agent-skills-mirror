@@ -223,15 +223,15 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | 你明确要求时，Agent 可以做什么 |
 | --- | --- |
-| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板，并在 `allowedMarketplaces` 允许时按请求自动检索和安装官方市场（`open-artifacts`）的模板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。 |
-| `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，停止分享，以及把[文档发送](#发送目标)到你设置好的服务。拿到链接的人可能获得访问权限。 |
+| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板，并在 `allowedMarketplaces` 允许时按请求自动检索和安装官方市场（`open-artifacts`）的模板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。还可以把文档存进[你连接的公众号](send.zh-CN.md#让-agent-替你发)的草稿箱，但不会发布；也可以发到你单独允许过的其他[发送目标](#发送目标)。 |
+| `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，停止分享，以及把[文档发送](#发送目标)到你设置好的任何服务。拿到链接的人可能获得访问权限。 |
 | `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装第三方类型与可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
 
 只有你能更改上述授权、管理远程登录。项目配置不能授予这些权限。原有的 Agent 应用沙箱、站点权限、模型和连接器授权仍然有效。
-无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)、[媒体来源](#媒体声音图片和视频)和[发送目标](#发送目标)，也只有你能批准或拒绝页面调用模型、生成媒体的请求。
+无论哪一档（包括 `full`），只有你能设置、修改或测试[模型来源](#模型允许和连接器)、[媒体来源](#媒体声音图片和视频)和[发送目标](#发送目标)，允许 Agent 发到某个目标，也只有你能批准或拒绝页面调用模型、生成媒体的请求。
 这些限制依赖应用标识自己的会话，无法隔离本来就能以你的系统身份读写文件的程序。
 
-`config unset agentAccess` 恢复保护模式，立即限制后续操作。已有链接、站点单独授权、自动更新和已发布的内容会保留，需要单独关闭。
+`config unset agentAccess` 恢复保护模式，立即限制后续操作。已有链接、站点和发送目标的单独授权、自动更新和已发布的内容会保留，需要单独关闭。
 如果插件缓存了旧指引，重新连接插件或新建对话即可刷新。
 
 ## 0.23 之前的名字
@@ -599,6 +599,7 @@ open-artifacts send targets add mp --provider wechat --set appId=wx… --secret-
 open-artifacts send targets add fs --provider feishu --set region=lark --set appId=cli_… --secret-stdin
 open-artifacts send targets add blog --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
 open-artifacts send targets set mp --label "我们的公众号"   # 修改；没写的保持不变
+open-artifacts send targets set fs --agent-may-send on   # 你让 Agent 发时，它可以发到这里；off 收回
 open-artifacts send targets test mp
 open-artifacts send targets signin fs                    # 在浏览器里打开对方的登录页
 open-artifacts send targets remove mp
@@ -607,12 +608,16 @@ open-artifacts send targets remove mp
 密钥从不写成参数，那样别的程序看得到。`--secret-stdin` 从标准输入读取并保存；`--secret-env 名字` 只保存名字，每次用时从 daemon 的
 环境变量里读。改了地址或应用 ID，保存的密钥会一起清掉，免得它自己跑到新地方去：需要重新填。
 
+**允许 Agent 发到这里**（`--agent-may-send`）每个目标默认都是关着的。打开后，不管 [Agent 权限](#agent-权限)是哪一档，你让 Agent 发到
+那里时它都可以直接发。把目标改成另一个账号或程序，它会自动关掉。公众号没有这个开关：Agent 总是可以往那里存草稿，因为不会发布
+（见[让 Agent 替你发](send.zh-CN.md#让-agent-替你发)）。
+
 `--set` 的名字：`wechat` 有 `appId` 和 `apiBase`，`feishu` 有 `region`、`appId` 和 `folder`，`google` 有 `clientId`；你自己的程序用什么名字都行
 （见[编写发送文档的程序](integrating/send-program.zh-CN.md)）。程序也可以有密钥，`--format` 选交给它哪种文件。
 
 | 文件（在 `~/.agents/open-artifacts/`，或 `$OPEN_ARTIFACTS_HOME`） | 内容 |
 | --- | --- |
-| `send.json` | 目标和它们的密钥，权限 `0600`。页面、agent 和列表都拿不到密钥，只显示最后四位 |
+| `send.json` | 目标、它们的密钥，以及是否允许 Agent 发送（`agentMaySend`），权限 `0600`。页面、agent 和列表都拿不到密钥，只显示最后四位 |
 | `send-tokens.json` | 飞书和 Google 的登录，权限 `0600`。**退出登录**或删除目标会删掉它 |
 | `send/<作品 id>.json` | 发到过哪里：标题、填过的内容、那边文档的 id，下次发送靠它更新。作品在回收站里时仍然保留 |
 
@@ -723,7 +728,7 @@ doctor 只读取：它不改你的设置，也不改别的应用的设置。
 - 只有在具有完整访问权限且用户明确要求时才运行 `config set`。授权和登录码由用户管理。不要直接改文件绕过拒绝。
 - 不要编辑 `models.json`、`grants.json` 或 `connectors.json`，也不要替人允许页面使用模型或连接器。你写的页面用到模型
   或连接器时，要能处理 `not_granted` 这个结果：告诉人去哪里允许（对话框，或页面的 **AI 模型**面板）。
-- 不要设置、修改、测试或登录发送目标，也不要索要它的密钥（在你的会话里，`open-artifacts send targets` 除 `list` 外会被拒绝）。只有用户要求时才
+- 不要设置、修改、测试或登录发送目标，不要自己打开 `--agent-may-send`，也不要索要它的密钥（在你的会话里，`open-artifacts send targets` 除 `list` 外会被拒绝）。只有用户要求时才
   发送文档，见 [Agent 使用指南](agent-guide.zh-CN.md#把文档发到别的服务send)。
 - 不要设置、修改或测试媒体来源，也不要索要或传递密钥：在你的会话里，`open-artifacts media`（`list` 除外）会被拒绝。某一种
   没有来源时，告诉人去哪里设置（首页的**设置 → 模型**，或 `open-artifacts media add`）。

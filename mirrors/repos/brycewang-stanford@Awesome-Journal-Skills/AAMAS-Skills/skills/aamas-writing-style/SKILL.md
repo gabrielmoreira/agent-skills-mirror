@@ -11,6 +11,9 @@ validate it.
 
 ## Revision rules
 
+- These rules assume a multiagent claim. For a single-agent paper (in scope in 2027 for learning,
+  planning, and reasoning), say so on the first page, lead with the agent capability it advances,
+  and skip the rules on opponents and solution concepts.
 - Put the interaction contribution on the first page: the multiagent problem, why single-agent
   or centralized fixes fail, the mechanism or learning rule, the strategic property, and the
   evidence.
@@ -21,14 +24,16 @@ validate it.
 - Pair every major claim with a proof sketch, a self-play or population experiment, or a
   deployment result.
 - Use the 8-page body for the core argument and push long proofs, extra opponents, and extended
-  ablations to the appendix (references are unlimited, so cite generously).
+  ablations to the supplementary zip; an appendix inside the PDF counts toward the 8 pages
+  (references are unlimited, so cite generously).
 - Keep double-blind wording in self-citations, prior-system references, acknowledgements, and
   artifact descriptions.
 
 ## Interaction-first discipline
 
 - State early why the result is genuinely multiagent - what breaks if the other agents are
-  frozen into a static environment. If nothing breaks, the AAMAS framing does not hold.
+  frozen into a static environment. If nothing breaks, write it as a
+  single-agent paper instead of a multiagent one.
 - Give each theorem a body-level proof sketch; the appendix proof supports the sketch but never
   replaces it.
 - Keep the game's information structure visible; who knows what and when is where multiagent
@@ -50,8 +55,8 @@ validate it.
 A draft with two theorems, a mechanism, six figures, and a sprawling related-work section: keep
 both theorem statements with one sketch each, the mechanism definition, and the two
 decision-critical figures (truthfulness-under-learning and the efficiency gap); compress related
-work into precise contrasts; move secondary lemmas and four figures to the appendix with forward
-references. The test of a good cut: a reviewer reconstructs the whole interaction argument
+work into precise contrasts; move secondary lemmas and four figures to the supplementary appendix
+with forward references. The test of a good cut: a reviewer reconstructs the whole interaction argument
 without opening the supplement.
 
 ## Output format

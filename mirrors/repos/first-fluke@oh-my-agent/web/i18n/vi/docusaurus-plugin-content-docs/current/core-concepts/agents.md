@@ -147,7 +147,7 @@ flowchart TD
 
 ## Tham chiếu chi tiết agent {#detailed-agent-reference}
 
-Các bản tóm tắt này giải thích lĩnh vực và quy tắc chính của từng skill. SKILL.md của chính skill là nguồn sự thật: phần `## References` của nó liệt kê các file tài nguyên và điều kiện để đọc từng file, nên trang này không sao chép các danh sách đó.
+Các bản tóm tắt này giải thích lĩnh vực và quy tắc chính của từng skill. SKILL.md của chính skill là nguồn sự thật: nó nêu các file tài nguyên và điều kiện để đọc từng file, nên trang này không sao chép các danh sách đó.
 
 ### oma-brainstorm
 
@@ -485,10 +485,10 @@ Các hướng dẫn bao quát bốn tầng (L3, L4, mesh, L7), bốn ranh giới
 - Tìm mẫu tương tự ở nơi khác
 - Viết báo cáo lỗi trong `.agents/results/bugs/` khi người dùng hoặc workflow đang hoạt động yêu cầu, hoặc khi lỗi ở mức CRITICAL/HIGH (mẫu: `resources/bug-report-template.md`)
 
-**Công cụ code intelligence (`oma-code` hoặc Gortex) sử dụng:**
-- `code_symbols` hoặc điều hướng symbol bằng Gortex: định vị hàm
-- `code_references` hoặc phân tích tác động bằng Gortex: tìm tất cả nơi sử dụng
-- `code_search` hoặc tìm kiếm bằng Gortex: tìm các vấn đề tương tự
+**Công cụ code intelligence (`oma-code`, Serena hoặc Gortex) sử dụng:**
+- `code_symbols`, `find_symbol` hoặc điều hướng symbol bằng Gortex: định vị hàm
+- `code_references`, `find_referencing_symbols` hoặc phân tích tác động bằng Gortex: tìm tất cả nơi sử dụng
+- `code_search`, `search_for_pattern` hoặc tìm kiếm bằng Gortex: tìm các vấn đề tương tự
 
 ---
 

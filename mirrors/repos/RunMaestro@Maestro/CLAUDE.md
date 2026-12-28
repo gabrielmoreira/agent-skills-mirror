@@ -244,7 +244,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Shell tab completion:** `useTabCompletion()` in `src/renderer/hooks/input/useTabCompletion.ts` serves BOTH the terminal composer and command mode, told apart by its third `commandMode` argument (the text can't say which - a command line looks the same either way).
 - **Right-click menu on an image:** already done app-wide by `<ImageContextMenuHost>` in `src/renderer/components/ImageContextMenuHost.tsx` (one delegated listener; opt a surface out with `data-no-image-menu`).
 - **Font zoom on a reading pane:** `useFontScale(storageKey)` in `src/renderer/hooks/ui/useFontScale.ts` + `<FontScaleControl>` in `src/renderer/components/ui/FontScaleControl.tsx` (`variant="inline"` for a toolbar, `variant="floating"` for a pill over a scrolling pane).
-- **Pan and zoom a diagram or image:** `usePanZoom()`, `fitToView` in `src/renderer/hooks/ui/usePanZoom.ts`.
+- **Pan and zoom a diagram or image:** `usePanZoom()`, `fitToView` in `src/renderer/hooks/ui/usePanZoom.ts`; a lightbox's image is `<LightboxImage>` in `src/renderer/components/ui/LightboxImage.tsx`.
 - **Bare `+` / `-` / `0` zoom on a surface:** `useScaleShortcuts(control, { enabled })` in `src/renderer/hooks/ui/useScaleShortcuts.ts`, over any `useScalePreference` control, with the keys named in the buttons' tooltips via `<ScaleControl shortcutHint>`.
 - **Whether a surface is the topmost layer:** `useIsTopLayer(priority)` in `src/renderer/hooks/ui/useIsTopLayer.ts`.
 - **Who asked for this turn (interactive vs automation):** `QUERY_SOURCE_ENV_VAR` / `QuerySource` / `DEFAULT_QUERY_SOURCE` in `src/shared/querySource.ts`.
@@ -370,6 +370,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Thinking mode (`'off' | 'on' | 'sticky'`):** `THINKING_MODES`, `nextThinkingMode()`, `asThinkingMode()` in `src/shared/types.ts`.
 - **Chat Raw Text mode (raw Markdown in every chat):** `toggleChatRawTextMode()`, `setChatRawTextModeFromUser()` in `src/renderer/services/chatRawTextMode.ts`
 - **Whether an agent is working right now (main process):** `isAgentBusy(session, processManager)` / `isAiTabProcessActive(processManager, agentId, tabId, isActiveTab)` in `src/main/utils/agent-busy.ts`.
+- **Everything an agent is doing or has waiting (main process):** `collectAgentWork(agentId, sources)` in `src/main/cue/cue-agent-work.ts`, over `listAgentAiProcesses()` in `src/main/utils/agent-busy.ts`.
 - **Loading a LOCAL file tree:** `walkLocalFileTree()` / `loadFileTree()` in `src/main/utils/file-tree-walk.ts`.
 - **`{{template}}` variable autocomplete:** `useTemplateAutocompleteEngine()` in `src/renderer/hooks/input/useTemplateAutocompleteEngine.ts` owns the state machine (when the popup opens, what the query is, which key does what, what text replaces what).
 - **Whether a surface is on a phone:** `usePhoneLayout()` / `isPhoneLayout()` in `src/renderer/hooks/ui/useViewportBreakpoint.ts`.
@@ -413,7 +414,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Auto Run percent complete and ETA:** `autoRunProgressPercent()`, `estimateAutoRunEta()` in `src/shared/autorunProgress.ts`, drawn by `<AutoRunProgressStats>`; the card and the Run Book share `<AutoRunOverallProgress>`, `<AutoRunDocumentProgress>`, `<AutoFollowToggle>` in `src/renderer/components/AutoRun/AutoRunRunProgress.tsx` and tick Elapsed with `useAutoRunElapsedMs()` in `src/renderer/hooks/batch/useTimeTracking.ts`.
 - **Auto Run steering notes (mid-run course correction):** `formatSteeringNotesBlock()`, `MAX_PENDING_STEERING_NOTES` in `src/shared/autorunSteering.ts`.
 - **Whether a new quick tunnel's address works yet:** `waitForTunnelAddress(origin, { onPending, isCancelled })` in `src/main/web-server/tunnel-address.ts`.
-- **Answering a web request that holds no token (one bare 404 for every path):** `undisclosedPathHook()`, `sendBareNotFound()`, `pathOfUrl()`, `isUnderPathPrefix()` in `src/main/web-server/undisclosed.ts`.
+- **Answering a web request that holds no token (one redirect to the website for every path):** `tokenlessPathHook()`, `redirectToWebsite()`, `TOKENLESS_REDIRECT_URL`, `pathOfUrl()`, `isUnderPathPrefix()` in `src/main/web-server/tokenless.ts`.
 - **Turning the web interface or its tunnel on or off:** `startLiveServer()`, `stopLiveServer()`, `disableAllLive()`, `turnLiveModeOff()`, `startTunnel()`, `stopTunnel()`, `getLiveModeState()`, `ensureCliServer()` in `src/main/web-server/live-mode.ts`.
 - **Lifetime counters that must never go down (`usageStats`, `autoRunStats`, `keyboardMasteryStats`, `totalActiveTimeMs`):** `mergeUsagePeaks()` and `mergeLifetimeCounter()` in `src/shared/usagePeaks.ts`, `mergeAutoRunStats()` in `src/shared/autoRunStatsMerge.ts`, `mergeKeyboardMasteryStats()` in `src/shared/keyboardMasteryMerge.ts`, enforced in `settings:set`
 - **Whether this renderer owns an app-wide side effect:** `useIsLifecycleOwner()` in `src/renderer/contexts/WindowContext.tsx` (primary desktop window only; a web-desktop tab also reads as `isMainWindow`)

@@ -1,7 +1,6 @@
 ---
 name: workspace
-description: 'Set up a clean branch or worktree for a task, with the project''s checks run first, or clean up old ones.'
-disable-model-invocation: true
+description: Use when the user asks for a clean branch or worktree, when new work would touch a checkout that holds other work, or when cleaning up old worktrees.
 compatibility: Needs git 2.36 or newer and python3. Uses gh for pull request state when it's installed.
 ---
 

@@ -472,9 +472,12 @@ create a Store submission:
   `Test-StoreListing.ps1`, `Build-StoreSubmissionBundle.ps1 -SelfTest`, and a
   `-Full -NoSaveState` smoke build in CI — verifying identical canonical
   `listing-state.json` hashes across both shells.
-- **Pure ASCII (or UTF-8 with BOM) for `.ps1` scripts**: Windows PowerShell 5.1
-  reads BOM-less `.ps1` files as Windows-1252. A single Unicode em-dash or smart
-  quote in a string or comment can corrupt quote parsing on a Windows CI runner
-  even when PowerShell 7 succeeds locally. Keep Store automation scripts pure
-  ASCII (`--`, `->`, or `[char]0x2014`) or save with UTF-8 BOM.
+- **Pure ASCII (or UTF-8 with BOM) for `.ps1` scripts (including screenshot & asset generators):**
+  Windows PowerShell 5.1 reads BOM-less `.ps1` files as Windows-1252. A single
+  literal Unicode em-dash or smart quote in a string or comment corrupts quote
+  parsing on Windows CI runners or silently renders mojibake (`â€”`) directly
+  into regenerated PNG screenshots (`New-StoreScreenshots.ps1`) and artwork.
+  Keep Store automation and screenshot scripts pure ASCII (`--`, `->`, or
+  `[char]0x2014`) or save with UTF-8 BOM, and always visually inspect regenerated
+  PNGs before committing.
 

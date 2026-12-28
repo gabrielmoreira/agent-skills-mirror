@@ -1,6 +1,6 @@
 ---
 name: past-and-present
-description: Use when targeting Past & Present or deciding whether a social, economic, or cultural history manuscript fits this venue. Encodes the journal's fit, its problem-driven "big question" argument bar, primary-source and historiographical expectations, Chicago house style and double-blind norms, official-submission re-check, and desk-reject heuristics.
+description: Use when targeting Past & Present or deciding whether a social, economic, or cultural history manuscript fits this venue. Encodes the journal's fit, its problem-driven "big question" argument bar, primary-source and historiographical expectations, Past & Present house style and double-blind norms, official-submission re-check, and desk-reject heuristics.
 ---
 
 # Past & Present (past-and-present)
@@ -62,14 +62,15 @@ author instructions and style guide.
 
 ## Structure & house style
 
-- Long-form scholarly article sustaining a single argument; defer exact word limits
-  and article types to the live guide.
-- Chicago notes-and-bibliography style with full footnotes; archival and quantitative
-  citations follow the journal's form.
+- Long-form scholarly article sustaining a single argument; the journal also takes Viewpoints, Review
+  Articles, and Debate comments on articles it has published.
+- The journal's own style guide (not Chicago), required in full only on acceptance: footnotes, with a full
+  first reference and short titles after. Keep notes to necessary references, rarely above 10-20% of the text.
 - Double-blind review: anonymize the manuscript — remove self-identifying citations
   and acknowledgements — per current policy.
 - Prose is argument-led and legible to historians outside the subfield; non-English
-  sources are quoted and translated per policy.
+  sources are quoted in English translation, with the original in a footnote only if essential. For
+  non-Latin scripts the guidelines ask for the original script, with a bracketed translation at first reference.
 - Tables, figures, or images, where used, require permissions and meet the journal's
   specifications.
 
@@ -78,10 +79,17 @@ author instructions and style guide.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the OUP / Past and Present
   Society anchors, then cite the current Past & Present page you checked.
-- Search the live site for "Past and Present submission guidelines" and follow the
-  current version.
-- Re-check article types, word limits, the Chicago footnote form, and the abstract
-  requirement.
+- Official author guidelines: https://academic.oup.com/past/pages/General_Instructions (the live page
+  refuses automated reads; read 2026-12-27 in the archive snapshot of 2026-01-04).
+- Verified essentials, as of that snapshot:
+  - Articles: target 8,000-10,000 words excluding notes, not above 12,000 including footnotes; Review
+    Articles 4,000-5,000 plus notes; Viewpoints about 6,000 plus notes (a rough guide). Give text and note word counts
+    on the first page.
+  - Abstract of 200-250 words at submission; double-blind review; decisions usually within four months.
+  - Articles containing AI-generated text or argument are not considered; other AI use must be disclosed.
+  - No more than twelve illustrations, with permissions cleared by the author. Optional open access for
+    a charge.
+- Re-check article types, word limits, the Past & Present style guide, and the abstract requirement.
 - Confirm anonymization requirements for double-blind review.
 - Re-check image/table permissions and specifications, and the translation policy for
   non-English sources.
@@ -97,7 +105,7 @@ author instructions and style guide.
 - [ ] Primary sources are read critically and claims are proportioned to the evidence.
 - [ ] The historiographical intervention names the model it revises.
 - [ ] The manuscript is anonymized for double-blind review per current policy.
-- [ ] Chicago footnotes, any abstract, and translations of non-English sources are handled.
+- [ ] Footnotes (not endnotes), the abstract, word counts on the first page, and translations of non-English sources are handled.
 
 ## Common desk-reject triggers
 
@@ -112,7 +120,8 @@ author instructions and style guide.
 - Discipline-wide significance for a generalist readership → `the-american-historical-review`.
 - Modern European or transnational focus with archival depth → `the-journal-of-modern-history`.
 - British, medieval, or early-modern empirical study → `the-english-historical-review`.
-- Everyday-life, class, gender, or marginalized-group focus with methodological self-consciousness → `journal-of-social-history`.
+- Everyday-life, class, gender, or marginalized-group focus with methodological self-consciousness → `journal-of-social-history`
+  (early modern period to the present only).
 - Argument about historical method, periodization, or explanation itself → `history-and-theory`.
 
 ## Output format
@@ -124,6 +133,6 @@ author instructions and style guide.
 [Argument] <the historical problem and the intervention in one line>
 [Sources/historiography] <does the source command + comparative framing clear the problem-driven bar?>
 [Top risk] <the single most likely reason for rejection>
-[Official items to re-check] <word limit / Chicago style / anonymization / image-table permissions / translation>
+[Official items to re-check] <word limit / house style / anonymization / image-table permissions / translation>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

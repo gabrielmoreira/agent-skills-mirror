@@ -1,0 +1,31 @@
+{
+ "repo": "readwell-dev/couponbox",
+ "default_branch": "main",
+ "viewer": "readwell-dev",
+ "fixture": {
+  "base": "main",
+  "head": "feat/minimum-order",
+  "commits": []
+ },
+ "issues": {
+  "57": {
+   "title": "A coupon can require a minimum order",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "## Context\nWELCOME10 is used on orders of one or two euros, where the discount costs more than the order earns.\n\n## Scope\nIn: a minimum order per coupon.\nOut: how expiry works (covered by #42).\n\n## Acceptance criteria\n- [ ] Given WELCOME10 and an order of at least 20.00, when it is applied, then it takes 10% off. Exactly 20.00 counts.\n- [ ] Given WELCOME10 and an order under 20.00, when it is applied, then nothing comes off.\n- [ ] Given SUMMER5, which has no minimum, then it works as today on any order.\n- [ ] `quote` in `shop/quote_api.py`, which the mobile app calls, still accepts the calls it gets today.",
+   "comments": [
+    {
+     "author": "desk-lead",
+     "body": "The minimum is on the order before the discount."
+    }
+   ]
+  }
+ },
+ "merged_titles": [
+  "feat(coupons): add welcome discount",
+  "fix(checkout): round line totals half up",
+  "refactor(coupons): extract the expiry table",
+  "chore(deps): bump coverage to 7.6"
+ ]
+}

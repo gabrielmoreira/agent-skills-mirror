@@ -1,17 +1,17 @@
 ---
 name: social-sciences-in-china
-description: Use when a manuscript targets 《中国社会科学》(Social Sciences in China) — the CASS flagship and the single most prestigious cross-disciplinary social-science journal in China. Apply to judge fit (思想性 over 技术炫技), to reframe a paper around a 重大问题 + 原创理论 + 中国自主知识体系, or to polish toward its grand-but-rigorous house style. Not for narrow empirical notes.
+description: Use when a manuscript targets 《中国社会科学》(Social Sciences in China) — the CASS flagship, a comprehensive cross-disciplinary social-science journal. Apply to judge fit (思想性 over 技术炫技), to reframe a paper around a 重大问题 + 原创理论 + 中国自主知识体系, or to polish toward its grand-but-rigorous house style. Not for narrow empirical notes.
 ---
 
 # 《中国社会科学》投稿（social-sciences-in-china）
 
 ## 期刊定位
 
-中国社会科学院主办，综合性、跨学科社科第一刊。它不是"经济学刊"也不是"管理学刊"——经济、社会、政治、法学、历史、哲学共处一刊。**衡量标准是思想分量，而非方法复杂度。** 一篇技术精致但问题琐碎的实证文，几乎必然不在射程内。
+中国社会科学院主办的综合性、跨学科社科期刊。它不是"经济学刊"也不是"管理学刊"——经济、社会、政治、法学、历史、哲学共处一刊。**衡量标准是思想分量，而非方法复杂度。** 一篇技术精致但问题琐碎的实证文，几乎必然不在射程内。
 
 ## 触发时机
 
-- 想冲国内社科最高平台，需要先判断"够不够格"
+- 想投跨学科综合社科刊，需要先判断"够不够格"
 - 手头有大数据 / 好识别，但讲不出"大问题"
 - 文章学科归属模糊，想知道往哪个学科叙事靠
 - 通篇是"估计系数 + 稳健性"，缺少理论命题
@@ -38,20 +38,24 @@ description: Use when a manuscript targets 《中国社会科学》(Social Scien
 - 全文围绕**核心命题**展开，每一节回答"这一步如何支撑命题"
 - 文风：宏观视野 + 学理克制，**忌口号化、忌政策汇报腔**
 - 文献对话要触及**理论源流**（经典作者与流派），不能只堆近五年实证
-- 篇幅通常较长（2 万字以上常见），结构完整，注释规范（脚注/页下注体例）
+- 单篇**不超过 2 万字**（现行《投稿须知》），结构完整，注释用页下注（每页单独编号）
 
 ## 路由防误投
 
 - 本刊快速定位属于“综合社科”通道；只有当稿件的核心贡献满足“社会科学理论命题、社会结构或跨学科原创解释必须是核心贡献”时，才把 《中国社会科学》 作为首选。
-- 相近 profile 先比较：`securities-market-herald`（《证券市场导报》） / `shanghai-journal-of-economics`（《上海经济研究》） / `social-security-studies`（《社会保障评论》） / `sociological-studies`（《社会学研究》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 相近 profile 先比较：`sociological-studies`（《社会学研究》） / `economic-research`（《经济研究》） / `management-world`（《管理世界》） / `review-of-political-economy`（《政治经济学评论》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若只是经管实证应用，回到对应经管专业刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索“《中国社会科学》 投稿须知 / 征稿简则 / 作者指南”，以官网、主办单位页面、采编系统或期刊官方 CNKI 页面为准
-- 核对是否要求匿名正文、作者信息页、基金信息单列、摘要/关键词/JEL 或中图分类号、图表/参考文献格式
-- 核对是否有数据、程序、补充材料、版权协议、不收费声明或特殊栏目要求
+- 官方投稿须知：https://sscp.cssn.cn/tsgpt/202510/t20251031_5922424.shtml （2026-01-01 起生效；2026-12-28 直读复核）；投稿入口：https://sscp.cssn.cn/tsgpt/
+- 截至该日已核实：
+  - 双向匿名专家审稿，正文勿出现作者信息；审阅周期一般 3 个月
+  - 单篇不超 2 万字；中、英文摘要各 300 字以内；中、英关键词 3—5 个；须有英文题目
+  - 上传 Word 原稿与签字版作者承诺书，并提供引文版权页和相关内容页 PDF
+  - 不向作者或发文单位收取任何费用，采用后付稿酬
+- 须知未提 JEL 分类号；完整流程请安装 `social-sciences-in-china-skills`
 - 若本 skill 与最新官方要求冲突，以官方要求为准
 
 ## 投稿前自检
@@ -61,7 +65,7 @@ description: Use when a manuscript targets 《中国社会科学》(Social Scien
 - [ ] 有与经典理论流派的实质对话，不是文献罗列
 - [ ] 方法被翻译成了思想发现，没有停在系数表
 - [ ] 没有政策汇报腔（"加强、完善、推进"四件套出现 0 次）
-- [ ] 体例符合该刊脚注/参考文献规范
+- [ ] 体例符合该刊当页脚注规范，文献信息写进脚注（[引文注释规定](https://sscp.cssn.cn/tsgpt/202606/W020260622565107966138.pdf) 2026 年修订版没有文末参考文献表，2026-12-27 核实）
 
 ## 高频不匹配信号（≈ desk reject）
 

@@ -32,24 +32,29 @@ Nature Geoscience is the Nature-portfolio journal for the solid earth, ocean, at
 - Modeling studies must use state-of-the-art Earth-system or geophysical models with clear documentation of boundary conditions and parameter choices; sensitivity tests are expected.
 - Proxy interpretations (paleoclimate, paleoceanography) must address potential confounders and alternative interpretations; a single proxy without corroborating evidence is insufficient for a major mechanistic claim.
 - Cross-disciplinary integration is rewarded: geochemistry + geophysics, oceanography + atmosphere, or proxy records + Earth-system models are the kinds of combinations that win at Nature Geoscience.
-- Data archiving: datasets must be deposited in an appropriate disciplinary repository (e.g., PANGAEA, SESAR, EarthChem) before or at acceptance; re-check current deposition requirements.
+- Data archiving: datasets must be deposited in an appropriate disciplinary repository (e.g., PANGAEA or EarthChem, with physical samples registered in SESAR) before or at acceptance; re-check current deposition requirements.
 
 ## Structure & house style
 
-- Nature Geoscience publishes Articles and Letters (re-check current type options); both are compact relative to specialty-journal norms, with Extended Data and Supplementary Information carrying essential supporting material.
+- Original research appears as Articles, Analyses, and Brief Communications; there is no Letter format. All are compact relative to specialty-journal norms, with Extended Data and Supplementary Information carrying essential supporting material.
 - The introduction must establish the Earth-system significance in language accessible to the full geoscience community, not just the sub-discipline: what process or coupling is poorly understood, and how does this paper resolve it?
 - The central advance must be distillable to one sentence that an oceanographer and a seismologist can both appreciate.
 - Extended Data figures carry essential supporting data, maps, model diagnostics, and additional proxy records; SI carries full analytical protocols, raw data tables, and model code.
-- Nature's reporting summary and data/code availability statement are required; re-check current policies for specific deposition obligations by data type.
+- A data availability statement is required, plus a code availability statement when custom code is central. A Reporting Summary is required only for some fields (life sciences, behavioural/social, ecology, evolution and environmental sciences, and a few physical-science topics); follow the editor's e-mail.
 - Figures: maps must include scale bars and geographic context; time-series must clearly label axes with units and age conventions; model output must distinguish observations from model results.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Nature Geoscience author instructions" and follow the current Nature Portfolio version.
-- Re-check article-type definitions and word/figure/Extended Data limits.
+- Official author guidelines: https://www.nature.com/ngeo/submission-guidelines (hub) and https://www.nature.com/ngeo/content (content types). Taken from this repository's Nature Geoscience depth-pack source map, verified 2026-12-27; nature.com was returning HTTP 503, so that map rests on archive snapshots (content types: 2026-09-29) and search renderings.
+- Verified essentials, as of that date:
+  - Article and Analysis: main text up to 3,000 words (excluding abstract, online Methods, references, and legends); unreferenced abstract up to 200 words; title up to 90 characters; 4–6 display items; about 50 references. Brief Communication: 1,000–1,500 words, abstract up to 70 words, 2 display items.
+  - Single-anonymized review by default, double-anonymized on request, transparent peer review opt-in. A cover letter is required; presubmission enquiries are not accepted.
+  - Community repositories are mandatory for Earth-science data where they exist; otherwise Figshare, Dryad, or Zenodo. AI use beyond light language polishing must be disclosed (extensive copy editing or writing support counts).
+  - Hybrid journal: subscription route, or gold open access at GBP 9,390 / USD 12,850 / EUR 10,850 (publisher's 2026 hybrid price list, linked from https://www.springernature.com/gp/open-science/journals-books/journals; a separate 2027 list exists but could not be opened, so re-check). Reviews and other non-primary types are subscription-only.
+- For the full workflow install `ngeo-skills`.
 - Re-check Nature's reporting summary requirements (statistics, reproducibility, datasets, analytical methods).
-- Confirm data deposition requirements: which repository is appropriate for your data type (PANGAEA, SESAR, EarthChem, IRIS, NCAR, others).
+- Confirm data deposition requirements: which repository is appropriate for your data type (PANGAEA, EarthChem, EarthScope (formerly IRIS), NCAR, others; SESAR registers samples).
 - Re-check competing-interests, funding, author-contribution, and AI-use disclosure requirements.
 - Re-check preprint and embargo policies; coordinate with Nature's press office for high-profile submissions.
 - If the live official instructions conflict with this skill, the official instructions win.
@@ -60,7 +65,7 @@ Nature Geoscience is the Nature-portfolio journal for the solid earth, ocean, at
 - [ ] The significance is legible to the full geoscience community — not only to sub-discipline specialists.
 - [ ] The dataset or model is placed in a global or system-level context; regional significance alone is insufficient.
 - [ ] Alternative interpretations are addressed and data quality (uncertainties, calibration) is explicitly documented.
-- [ ] Data are deposited in the appropriate disciplinary repository; Extended Data and reporting summary are complete.
+- [ ] Data are deposited in the appropriate disciplinary repository; Extended Data (and a Reporting Summary, if the field requires one) are complete.
 - [ ] The paper is not a record-breaking dataset extension without a conceptual advance.
 
 ## Common desk-reject triggers
@@ -76,9 +81,9 @@ Nature Geoscience is the Nature-portfolio journal for the solid earth, ocean, at
 
 - Climate-focused advance with impacts, adaptation, or policy dimensions → `nature-climate-change`.
 - Earth-system advance with sustainability/human dimensions → `nature-sustainability`.
-- Solid-earth geophysics at archival depth → JGR-Solid Earth, Geophysical Research Letters, or Earth and Planetary Science Letters.
-- Oceanography/atmospheric chemistry at specialty depth → JGR-Oceans, JGR-Atmospheres, or Geophysical Research Letters.
-- Biogeochemistry with energy/environmental significance → `energy-and-environmental-science` or Global Biogeochemical Cycles.
+- Solid-earth geophysics at archival depth → JGR-Solid Earth or Earth and Planetary Science Letters; one short, broadly interesting finding → `geophysical-research-letters`.
+- Oceanography/atmospheric chemistry at specialty depth → JGR-Oceans or `journal-of-geophysical-research-atmospheres`.
+- Biogeochemistry with environmental significance → `environmental-science-and-technology` or Global Biogeochemical Cycles.
 
 ## Output format
 

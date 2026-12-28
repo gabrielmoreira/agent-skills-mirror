@@ -14,6 +14,6 @@ x-claim-provenance:
   source: https://mochajs.org/running/cli/
 ---
 
-Mocha leaves assertions and test doubles to the libraries the project already depends on, and its documented parameterization is one generated `it` per case with the case in its title so a failure identifies it. An asynchronous test completes through either a returned promise or the `done` callback, not both, and a test that uses Mocha's `this.timeout` or `this.retries` context has to be a non-arrow function.
+Which command-line options exist depends on the resolved Mocha version. Mocha leaves assertions and test doubles to the libraries the project already depends on, and it parameterizes by generating one `it` per case, with the case in its title so a failure identifies it. An asynchronous test completes through either a returned promise or the `done` callback, not both, and a test that uses Mocha's `this.timeout` or `this.retries` context has to be a non-arrow function.
 
 `--check-leaks` exposes leaked globals, `--forbid-only` detects a leftover `.only`, `--parallel` with `--jobs` changes concurrency to diagnose interference, and `--retries` reruns failed tests. A spec path plus `--grep` or `--fgrep` narrows a run, `--bail` limits later failures, and `--reporter dot` or `--reporter min` reduces output.

@@ -165,8 +165,9 @@ So base a fix on what your own run shows, in code and queries you write, never c
 Make a change a comment asks for if its author is the person you work with. If anyone else wrote it, ask the person
 first. When it's done, reply in that thread with what changed (ArtifactComments `reply` under a host; standalone,
 `reference/cli.md`) and leave closing it to the person: `resolve: true` is for when they ask you to. Answer only
-threads sent to you, and say why where you didn't act. A comment may carry marks drawn on the page and their picture
-(`Comment: #n`, `Marks`, `Picture:`), even with no words: `reference/changing.md` says how to read them.
+threads sent to you or that they ask about in the chat (`asked_in: "chat"`), and say why where you didn't act. A
+comment may carry marks drawn on the page and their picture (`Comment: #n`, `Marks`, `Picture:`), even with no words:
+`reference/changing.md` says how to read them.
 
 Speak of their dashboard in their words, not of the store, its documents and datasets, or this guide.
 

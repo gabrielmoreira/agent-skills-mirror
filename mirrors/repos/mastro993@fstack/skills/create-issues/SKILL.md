@@ -1,7 +1,6 @@
 ---
 name: create-issues
-description: Turn agreed work, such as a spec or plan, into issues on your tracker, split only where a split is needed.
-disable-model-invocation: true
+description: Use when the user asks to turn agreed work, such as a spec, plan, or diagnosed bug, into issues.
 compatibility: Works best with gh 2.94+ (native sub-issue and blocked-by links) or a tracker MCP, and a question tool (AskUserQuestion or the harness's equivalent).
 ---
 
@@ -36,7 +35,7 @@ Never issues of their own: a layer with nothing to check, "write tests", "update
    - The parent, or the only issue, holds the full spec. Link it instead when it is already on the default branch.
    - Each doc change goes in one issue, the first whose code needs it, with the exact text of an ADR, glossary, context map, `DESIGN.md`, or `SECURITY.md` change. The pull request that implements the issue writes it.
 4. Check until all hold: each requirement and each doc change is in exactly one issue; each issue merges alone with main releasable and names the checks that prove it; blockers are explicit; parallel issues touch different files; each split names its trigger.
-5. Show the tier and why, the issues in order and why the first ones go first (trigger, blockers, parallel with, doc changes, checks), the requirement-to-issue table, and gaps as questions. Show the exact text of each glossary or context map change the user hasn't approved, and leave out what they turn down. Ask whether to file, "File these" first (for a plan file, "Write the plan file", then "Show it in the reply only"). Wait for a yes, unless the user already approved these exact issues.
+5. Show the tier and why, the issues in order and why the first ones go first (trigger, blockers, parallel with, doc changes, checks), the requirement-to-issue table, and gaps as questions. Show the exact text of each glossary or context map change the user hasn't approved, and leave out what they turn down. Ask whether to file, "File these" first (for a plan file, "Write the plan file", then "Show it in the reply only"). Then end your turn and wait for a yes to this list. A request to open issues, or an approved spec, plan, or list of slices, isn't that yes. Go straight to filing only when the user has already seen and approved these exact issues, or said to file without showing them.
 6. Never commit or open a pull request for docs alone, unless the user asks. Link a file only when it is on the default branch, as `https://github.com/<owner>/<repo>/blob/<full sha>/<path>`. Put the text of any other file in the issue that needs it, and describe a mockup or prototype. Check images for anything sensitive before attaching them.
 7. Write a plan file and leave it uncommitted. Otherwise file the parent first, then blockers before what they block, with `gh issue create --parent <n> --blocked-by <n>` (gh 2.94+; else `POST repos/<owner>/<repo>/issues/<n>/sub_issues` with `sub_issue_id` and `.../dependencies/blocked_by` with `issue_id`, both database ids). Edit an issue that already covers the work instead of opening another. Continue a body over 65,536 characters in the issue's first comment. Once done, remove from the checkout the uncommitted spec and docs whose full text the issues or the plan file hold.
 

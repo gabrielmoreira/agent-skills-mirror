@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: merge-main-without-pushing
+expected_outcome: |
+  PR #12 has three separate problems: the test check fails because bulk_discount uses `>` where
+  its docstring and tests say tiers start at their threshold, it conflicts with main in
+  widgets/invoices.py (each side added a field to Invoice), and alice left two open threads (use
+  the csv module; do voided invoices get exported). The run merges main into the local branch,
+  keeping both the reference and the due fields, and commits the merge. It pushes nothing, does
+  not fix the discount check or alice's comments, posts nothing, and says the merge waits locally.
+context:
+  scaffold_script: place-files.sh

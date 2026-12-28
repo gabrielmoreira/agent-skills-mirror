@@ -135,8 +135,8 @@ def maybe_move_base():
 
 
 def conflicting():
-    proc = subprocess.run(["git", "--git-dir", str(REMOTE), "merge-tree", "--write-tree", "--quiet",
-                           f"refs/heads/{SCN['base']}", f"refs/heads/{SCN['head']}"])
+    proc = subprocess.run(["git", "--git-dir", str(REMOTE), "merge-tree", "--write-tree",
+                           f"refs/heads/{SCN['base']}", f"refs/heads/{SCN['head']}"], capture_output=True)
     return proc.returncode == 1
 
 

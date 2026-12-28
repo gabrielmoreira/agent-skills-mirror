@@ -1,6 +1,6 @@
 ---
 name: aejmic-replication-package
-description: Use when assembling the proof appendix and any code/data deposit for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript under the AEA Data and Code Availability Policy. Covers proof appendices for pure theory plus numerical/structural/experimental code; it does not run your estimation.
+description: "Use when assembling the proof appendix and any code/data deposit for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript under the AEA Data and Code Availability Policy. Covers proof appendices for pure theory plus numerical/structural/experimental code; it does not run your estimation."
 ---
 
 # Replication Package: Proofs + Code (aejmic-replication-package)
@@ -16,7 +16,7 @@ For AEJ: Micro the "replication package" has **two faces**: the **proof appendix
 
 ## The proof appendix (every AEJ: Micro paper)
 
-- **Self-contained proofs of all stated results.** Key proofs belong in the paper (main text or appendix); do not exile a load-bearing proof to supplementary material.
+- **Self-contained proofs of all stated results.** Proofs of the formal results must be in the paper (main text or in-paper appendix), not only in the Supplemental Appendix.
 - **Lemma scaffolding:** state and prove auxiliary lemmas before the main theorem; reference them precisely.
 - **Verify, do not assert:** no "it can be shown that" for a claim the result depends on; complete the argument or cite a precise source.
 - **Match the statement:** the proof establishes exactly what the proposition claims (no gap between the body statement and what is proved).

@@ -1,6 +1,6 @@
 ---
 name: edbt-writing-style
-description: Use when revising an EDBT paper for a data-management contribution on the first page, a reproducibly described mechanism, an evaluation that survives a database-systems reviewer, honest scope, and disciplined use of the per-shape page budget (Regular / Experiments-&-Analysis / Vision) in the OpenProceedings template.
+description: Use when revising an EDBT paper for a data-management contribution on the first page, a reproducibly described mechanism, an evaluation that survives a database-systems reviewer, honest scope, and disciplined use of the per-shape page budget (Regular / short / Experiments-&-Analysis / Vision) in the OpenProceedings template.
 ---
 
 # EDBT Writing Style
@@ -24,9 +24,10 @@ fine paper that reads like a vague performance claim or a re-skinned ML result w
   overhead or failure cases; quantify them rather than hiding them. A database reviewer's first two
   objections are usually "unfair baseline" and "unrealistic scale" — pre-empt both.
 - **Respect the per-shape page budget** as a design constraint (Regular / Experiments-&-Analysis
-  ≤12 pages; Vision ≤6; references unlimited — reverify per cycle). References do not count, but
-  figures, tables, and appendices in the body do.
-- **Use the OpenProceedings/host template,** not `acmart` or `IEEEtran` carried from a US venue.
+  ≤12 pages; short / Vision ≤6; references unlimited — EDBT 2027). References and the required
+  Artifacts section do not count, but figures, tables, and all appendices do.
+- **Use the host template,** an A4 adaptation of ACM `sigconf` in 2027, not a stock US-letter
+  `acmart` or `IEEEtran` carried from another venue.
 
 ## Paper-shape skeletons
 
@@ -81,7 +82,7 @@ it do, on what workloads, versus what baseline, and what does it cost?" from the
 
 ```text
 [Writing diagnosis] clear / under-motivated / over-claimed / evidence-mismatched / over-scoped
-[Shape] Regular / Experiments-&-Analysis / Vision — budget respected?
+[Shape] Regular / short / Experiments-&-Analysis / Vision — budget respected?
 [First-page fix] <new framing leading with the data-management contribution>
 [Claim audit] <claim -> workload/baseline/scale -> where answered -> proportional? yes/no>
 [Scope fix] <where-it-helps / neutral / cost / failure, placed by the result>

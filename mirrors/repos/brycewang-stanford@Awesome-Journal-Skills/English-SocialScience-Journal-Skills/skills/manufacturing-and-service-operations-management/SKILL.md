@@ -22,7 +22,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - Supply chain management: contracting, coordination, sourcing, information sharing, risk and disruption.
 - Inventory and capacity management, production planning, and operations strategy.
-- Service operations: queueing-based service design, healthcare operations, retail and online operations.
+- Service operations: queueing-based service design, retail and online operations; healthcare, environmental and societal operations (the journal has an Environment, Health and Society department).
 - Revenue management and pricing; behavioral operations and increasingly empirical OM using field data or experiments.
 
 ## Method & evidence bar
@@ -35,16 +35,21 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Structure & house style
 
 - The introduction frames an operations problem and states the managerial insight and method early; it situates the paper in the OM literature.
-- Models lead with structure and intuition; full proofs and extensions go to an electronic companion / online appendix.
+- Models lead with structure and intuition; full proofs and extensions go to an electronic companion / online appendix (at most 16 pages at submission).
 - Empirical papers report and interpret operational magnitudes (e.g., effects on lead time, fill rate, throughput, cost), not only significance.
 - The discussion connects the result to OM theory and to operational decisions.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Manufacturing & Service Operations Management submission guidelines / author instructions" and follow the current INFORMS version, including area/department scope.
-- Re-check formatting, abstract length, anonymization/double-blind policy, and reference style.
-- Re-check the current data and code availability / reproducibility policy and electronic-companion rules.
+- Official author guidelines: https://pubsonline.informs.org/page/msom/submission-guidelines (the live page refuses automated reads; checked 2026-11-24 through an archive snapshot of 2026-02-08 and a search rendering, as recorded in the depth pack's source map).
+- Verified essentials, as of that date:
+  - New submissions are at most 32 pages, including references, tables, figures and appendices, in the M&SOM LaTeX or Word style; the separate anonymized online supplement is at most 16 pages.
+  - Structured abstract of at most 300 words under three headings: Problem definition; Methodology/results; Managerial implications. Up to 5 keywords.
+  - Double-anonymous review; authors name a department, 2 preferred Department Editors, 3 Associate Editors and 6 reviewers.
+  - No submission fee is stated.
+- For the full workflow install `msom-skills`.
+- Re-check department names and editors: Ming Hu becomes Editor-in-Chief on 1 January 2027 (INFORMS announcement of 2026-08-06).
 - If the live official instructions conflict with this skill, the official instructions win.
 
 ## Pre-submission self-check
@@ -66,7 +71,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - Broad management insight across subfields → `management-science` (choose the right department).
 - OR methodology / optimization / queueing theory for its own sake → `operations-research`; computational/algorithmic → `informs-journal-on-computing`.
-- Broad OM including sustainability/healthcare operations and a society audience → `production-and-operations-management`.
+- Broad OM for the POMS audience, including interfaces with marketing, finance, or information systems → `production-and-operations-management`.
 - Survey-based, behavioral, or theory-testing empirical OM → `journal-of-operations-management`.
 
 ## Output format
@@ -77,6 +82,6 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 [Topic tags] <2–3 closest topics>
 [Method/evidence] <does the operational insight + rigor clear M&SOM's bar?>
 [Top risk] <the single most likely reason for rejection>
-[Official items to re-check] <submission system / blinding / electronic companion / data-code>
+[Official items to re-check] <32-page cap / structured abstract / department and editor choices / electronic companion / data-code>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

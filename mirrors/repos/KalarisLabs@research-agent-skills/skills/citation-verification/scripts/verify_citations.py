@@ -41,7 +41,7 @@ TITLE_OK, TITLE_WEAK = 0.90, 0.75
 
 def http_json(url: str, retries: int = 3) -> dict | None:
     """Handle http json."""
-    mailto = os.environ.get("CROSSREF_MAILTO")
+    mailto = os.environ.get("CROSSREF_MAILTO") if url.startswith("https://api.crossref.org/") else None
     headers = {"User-Agent": UA + (f" mailto:{mailto}" if mailto else ""), "Accept": "application/json"}
     for attempt in range(retries):
         try:

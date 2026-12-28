@@ -14,7 +14,7 @@ not the week the proceedings deadline arrives.
 ## The page arithmetic (KDD 2027 anchor — reverify per cycle)
 
 Accepted KDD 2027 papers in all four tracks get the same proceedings budget (as in 2026): **12 pages total,
-of which 9 are content pages**. Since submissions were 8 content pages, acceptance
+of which up to 9 are content pages**. Since submissions were 8 content pages, acceptance
 buys exactly **one extra content page**, while references and appendix together must
 fit in the remaining **3 pages**.
 
@@ -69,15 +69,21 @@ is the most common post-publication complaint at ACM venues.
 
 - KDD proceedings live in the ACM Digital Library under the **ACM Open** model: authors
   from institutions not participating in ACM Open face an article-processing charge
-  unless they qualify for a waiver (rare, per the CFP). For KDD 2027 the subsidized APC
-  is USD 500 for ACM/SIG members and USD 750 for non-members (a 29% discount off list);
+  unless they qualify for a waiver (rare, per the CFP). For conferences scheduled for
+  2027 the subsidized APC (printed in the KDD 2027 Cycle 1 calls) is USD 500 for ACM/SIG members and USD 750 for non-members (a 29% discount off list);
   about 76% of ACM-sponsored conference papers need no APC.
   Check your institution's ACM Open status before budgeting — this surprises industrial
   and non-Western labs most.
-- Presentation is mandatory: every accepted KDD 2027 paper needs a Full Conference
-  (5-day) in-person registration at the standard (non-student) rate. Waiver criteria and
-  registration pricing are not on the CFPs (待核实): confirm both against the
-  acceptance email and the current conference pages.
+- Presentation is mandatory: every accepted KDD 2027 paper needs its own, distinct Full Conference
+  (5-day) in-person registration at the standard (non-student) rate. The amounts and
+  the registration deadline are not posted (checked 2026-12-28): take them from the
+  acceptance email and the conference pages.
+- APC waivers follow the
+  [ACM waiver policy](https://www.acm.org/publications/policies/policy-on-discretionary-open-access-apc-waivers)
+  (read 2026-12-28 in a Wayback snapshot of 2026-11-11). Geographic waivers are automatic. A
+  hardship waiver is requested by the corresponding author in the eRights system after acceptance and
+  must show genuine inability to pay; being a student or unaffiliated is not enough, and a paper with
+  a co-author from a for-profit company is not eligible.
 
 ## Worked example: spending the ninth page
 
@@ -112,9 +118,13 @@ The heuristic: the ninth page pays review debts before it buys new real estate.
 
 ## Timeline discipline
 
-- Camera-ready deadlines for the current cycle were not verifiable at pack-build
-  time (待核实) — take them from the acceptance email, and assume the window is
-  short: dual-cycle venues compress production schedules.
+- KDD 2027 **Cycle 2** camera-ready is due **May 17, 2027** (AoE), two weeks after the May 3
+  notification (CFPs, re-verified 2026-12-27). The Cycle 1 call prints no camera-ready day
+  (read 2026-12-28; use the acceptance email); the badging call sets **January 4, 2027** (AoE) for
+  Cycle 1 artifacts, "at the same time as the camera-ready version".
+- "Artifacts Available" badge: submit the artifact with the camera-ready, deposit it in an
+  archival repository with a DOI, and add the "Resource Availability" statement with that DOI
+  between `\maketitle` and the Introduction (KDD 2027 badging call).
 - Do the TAPS dry run in week one: compile the de-anonymized source with the rights
   commands stubbed in, and fix acmart violations before the real upload window.
 - Author-order changes after e-rights are painful to impossible; settle order
@@ -127,6 +137,6 @@ The heuristic: the ninth page pays review debts before it buys new real estate.
 [Page budget] content: <n>/9, refs+appendix: <n>/3, total: <n>/12
 [Pipeline stage] e-rights / TAPS upload / proofs / done
 [De-anonymization] <items restored, repo publicly reachable yes-no>
-[ACM Open status] covered / APC due (amount 待核实) / waiver requested
+[ACM Open status] covered / APC due (amount per the current ACM rate) / waiver requested
 [Conditional-acceptance items] <AC-required change -> where it landed>
 ```

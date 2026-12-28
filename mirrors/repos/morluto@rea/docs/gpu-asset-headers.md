@@ -48,8 +48,9 @@ Detection reads the bytes, so the file name does not matter:
   by its `mimeType` (`images/<n>.png`). An embedded image therefore gets its
   own content hash. The image must fit within both `buffers[0].byteLength`
   and the BIN chunk. Alignment padding remains in the raw chunk region.
-  If `buffers[0]` declares a byte length and omits `uri`, a missing or
-  shorter BIN chunk makes coverage `unknown` even for models without images.
+  If `buffers[0]` declares a byte length and omits `uri`, GLB 2 permits up to
+  three extra BIN bytes for alignment. A missing, short or excessively padded
+  BIN chunk makes coverage `unknown` even for models without images.
   The inventory still lists readable chunks and images that fit.
   When an image declares both `uri` and `bufferView`, its source is ambiguous.
   Coverage becomes `unknown`. The reader skips that image without counting it
@@ -61,6 +62,9 @@ Detection reads the bytes, so the file name does not matter:
   the JSON chunk; it is not counted as external or listed as a region, and
   coverage stays unchanged. An image whose `bufferView` resolves to neither the
   BIN chunk nor a URI-backed buffer is not listed, and coverage is `unknown`.
+  This includes a zero-length view into the BIN chunk or a view of a buffer
+  with a non-string `uri`, such as `null`. Only a buffer that omits `uri` can
+  supply embedded image bytes from the BIN chunk.
 - **KTX 1.1**: endianness, the GL type and format fields, dimensions, array
   elements, faces, mip levels and key/value byte count. Regions are the
   key/value data and one region per mip level. The level region holds the

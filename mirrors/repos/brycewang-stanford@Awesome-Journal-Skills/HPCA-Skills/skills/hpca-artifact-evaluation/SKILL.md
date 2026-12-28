@@ -1,6 +1,6 @@
 ---
 name: hpca-artifact-evaluation
-description: Use when packaging an HPCA artifact for the voluntary post-acceptance evaluation on the separate AE HotCRP: scoping reproducibility tiers, preparing simulator- and silicon-heavy workflows for cold-start evaluators, budgeting their wall-clock time, and earning IEEE reproducibility badges.
+description: "Use when packaging an HPCA artifact for the voluntary post-acceptance evaluation on the separate AE HotCRP: scoping reproducibility tiers, preparing simulator- and silicon-heavy workflows for cold-start evaluators, budgeting their wall-clock time, and earning IEEE reproducibility badges."
 ---
 
 # HPCA Artifact Evaluation
@@ -10,6 +10,12 @@ is **voluntary, post-acceptance, and run on a separate HotCRP**
 (`hpca<year>ae.hotcrp.com`) under **IEEE reproducibility badging** — not the ACM
 Artifact Review and Badging policy the ACM-touched siblings use. Package for the IEEE
 pipeline and for an evaluator who has never seen your infrastructure.
+
+For HPCA 2027 (read 2026-12-27) artifacts were due **December 7, 2026** on
+`hpca2027ae.hotcrp.com`, with decisions on January 11, 2027. A paper undergoing AE must
+carry an **Artifact Appendix of at most 2 pages**, free of charge, in the camera-ready.
+The open-research badge needs the artifact in an archival repository, not only on GitHub.
+A Distinguished Artifact Award is offered.
 
 ## Scope the reproducibility tiers
 

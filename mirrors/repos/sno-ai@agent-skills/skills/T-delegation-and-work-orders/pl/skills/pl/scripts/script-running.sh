@@ -69,7 +69,7 @@ REQUIRED_ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --arg)
-      [ $# -ge 2 ] || { printf 'script-running.sh: --arg needs a value\n' >&2; exit 2; }
+      { [ $# -ge 2 ] && [ -n "$2" ]; } || { printf 'script-running.sh: --arg needs a value\n' >&2; exit 2; }
       REQUIRED_ARGS+=("$2")
       shift 2
       ;;

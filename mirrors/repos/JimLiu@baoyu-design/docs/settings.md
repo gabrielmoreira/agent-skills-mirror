@@ -247,7 +247,8 @@ open-artifacts config unset artifactsLocation [--local | --project]
 In your local library, open **Settings → Access & limits → Agent permissions**. Pick a level, check what it allows,
 then choose **Save permissions**. Until you save, agents keep the level they had, and **Cancel** puts the menu back.
 It applies to **all agent apps using this library**, including existing sessions. Under **Protected** the page also
-names the sites you still let agents publish to one by one ([per-site permission](sharing.md#agent-permissions)).
+names the sites you still let agents publish to one by one ([per-site permission](sharing.md#agent-permissions)), and the
+[send targets](#send-targets) you let them send to.
 You can also use your own terminal.
 
 ```bash
@@ -258,18 +259,18 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | What you delegate on request |
 | --- | --- |
-| `protected` (default) | Agents check sharing status and open the Share panel for you, and can search and install templates from the official marketplace (`open-artifacts`) on request when allowed by `allowedMarketplaces`. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). |
-| `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites, stop sharing and [send docs](#send-targets) to the services you set up. A link may give its holder access. |
+| `protected` (default) | Agents check sharing status and open the Share panel for you, and can search and install templates from the official marketplace (`open-artifacts`) on request when allowed by `allowedMarketplaces`. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). They can also put a doc in the drafts of a [WeChat account you connected](send.md#ask-your-agent-to-send-it), and never publish it, and send it to the other [send targets](#send-targets) you let them use one by one. |
+| `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites, stop sharing and [send docs](#send-targets) to any service you set up. A link may give its holder access. |
 | `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing third-party types and executable plugins, and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
 
 Only you can change these grants or manage HTTPS sign-ins. Project settings cannot grant access. This choice leaves
 your agent app's sandbox, site permissions and the prompts for model and connector access in place. At every level,
 `full` included, only you can set up, change or test [model sources](#models-permissions-and-connectors) and
-[media sources](#media-sound-pictures-and-video) and [send targets](#send-targets), and approve or deny a page's requests to
+[media sources](#media-sound-pictures-and-video) and [send targets](#send-targets), let agents send to a target, and approve or deny a page's requests to
 use a model or make media.
 Open Artifacts relies on apps identifying their sessions. Use operating system permissions to restrict access to files and processes.
 
-`config unset agentAccess` restores `protected`. This stops new delegated actions. Existing links, per-site grants,
+`config unset agentAccess` restores `protected`. This stops new delegated actions. Existing links, per-site and per-target grants,
 automatic updates and published content keep working until you turn them off separately. A plugin may have cached its
 instructions. Reconnect it or start a new conversation to refresh them.
 
@@ -734,6 +735,7 @@ open-artifacts send targets add mp --provider wechat --set appId=wx… --secret-
 open-artifacts send targets add fs --provider feishu --set region=lark --set appId=cli_… --secret-stdin
 open-artifacts send targets add blog --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
 open-artifacts send targets set mp --label "Our account" # changes one; what you leave out stays
+open-artifacts send targets set fs --agent-may-send on   # agents may send there when you ask them to; off takes it back
 open-artifacts send targets test mp
 open-artifacts send targets signin fs                    # opens the service's page in your browser
 open-artifacts send targets remove mp
@@ -743,13 +745,18 @@ A secret is never an argument, where other programs could see it. `--secret-stdi
 it. `--secret-env NAME` keeps only the name: the value is read from the environment of the daemon each time. A changed
 address or app ID drops the kept secret, so that it never goes to a new place by itself: give it again.
 
+**Let agents send here** (`--agent-may-send`) is off for each target until you turn it on. It lets an agent send there when
+you ask it to, at every [level](#agent-permissions). It goes when the target is changed to another account or program. A
+WeChat target has no such switch: an agent may always put a draft there, as nothing is published
+([Ask your agent to send it](send.md#ask-your-agent-to-send-it)).
+
 `--set` takes `appId` and `apiBase` for `wechat`, `region`, `appId` and `folder` for `feishu`, `clientId` for `google`, and any
 name for a program of your own ([Writing a program to send docs with](integrating/send-program.md)). A program can get a
 secret too, and `--format` chooses the file it is given.
 
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds |
 | --- | --- |
-| `send.json` | The targets and their keys. Mode `0600`. No page, agent or list ever gets a key: they show its last four characters |
+| `send.json` | The targets, their keys, and whether agents may send there (`agentMaySend`). Mode `0600`. No page, agent or list ever gets a key: they show its last four characters |
 | `send-tokens.json` | The sign-ins at Feishu and Google. Mode `0600`. **Sign out** and removing the target delete them |
 | `send/<artifact id>.json` | What was sent where: the title, what you filled in, and the document's id at the service, so that the next send can update it. Kept while the artifact is in the trash |
 
@@ -879,8 +886,8 @@ doctor only reads: it changes neither your settings nor another app's.
 - Never edit `models.json`, `grants.json` or `connectors.json`, and never allow a page's model or connector use for
   the person. A page you write that uses a model or a connector must work when the answer is `not_granted`: tell the
   person where to allow it (the dialog, or the page's **AI models** panel).
-- Never set up, change, test or sign in to a send target, and never ask for its keys (`open-artifacts send targets`, but
-  `list`, refuses inside your session). Send a doc only when asked: [agent guide](agent-guide.md#sending-a-doc-to-another-service-send).
+- Never set up, change, test or sign in to a send target, never let yourself send there (`--agent-may-send`), and never ask
+  for its keys (`open-artifacts send targets`, but `list`, refuses inside your session). Send a doc only when asked: [agent guide](agent-guide.md#sending-a-doc-to-another-service-send).
 - Never set up, change or test a media source, and never ask for or pass a key: `open-artifacts media` (but `list`)
   refuses inside your session. When a kind has no source, tell the person where to set one up (**Settings → Models**
   on the home page, or `open-artifacts media add`).

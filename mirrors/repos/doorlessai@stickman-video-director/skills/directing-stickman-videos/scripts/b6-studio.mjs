@@ -54,8 +54,11 @@ function inputs(dir,p){
 const checks=['reference_motion','hand_drawn_light','proportions_and_face','full_body_and_feet','camera_depth','contact_and_recovery','captions','sound_and_sync'];
 function review(dir,p,state,kind,check){
   const file=n=>inside(dir,n);
+  if(kind==='preview'&&!fs.existsSync(path.join(dir,'preview.json'))&&fs.existsSync(path.join(dir,'preview-short.json')))
+    throw Error('Short previews cannot enter review. Run preview without --seconds first.');
   const report=bound(file(kind+'.json')),r=json(report.file);
   need(r.fingerprint===state.fingerprint&&r.video_sha256===hashFile(file(kind+'.mp4'))&&r.kind===kind,'Stale B6 render');
+  need(r.time_range?.start===0&&r.time_range.end===p.duration,'B6 review requires full playback');
   const video=r.video_sha256, name=kind+'-review.json';
   const shots=json(file('shots.json')).shots;
   const draft={motion_windows:state.motion.flags.map(x=>({...x,status:'pending',note:''})),schema_version:3,ratio:p.ratio,report_sha256:report.sha256,fingerprint:r.fingerprint,
@@ -95,12 +98,28 @@ function authorized(dir,p,state){
   const sample=review(dir,p,state,'preview',true);
   need(approval.fingerprint===state.fingerprint&&approval.preview===sample.video&&approval.review===sample.rev.sha256&&approval.confirmation?.trim(),'Need approval of the current preview');
 }
+export function studioRange(command,args,duration){
+  const total=Math.round(duration*30);
+  let frames=total;
+  const flags=args.filter(x=>x==='--seconds'||x.startsWith('--seconds='));
+  if(flags.length){
+    need(command==='preview'&&flags.length===1&&flags[0]==='--seconds','Use --seconds N once for preview only');
+    const seconds=Number(args[args.indexOf('--seconds')+1]);
+    need(Number.isFinite(seconds)&&seconds>=1/30,'--seconds must cover at least one frame at 30 fps');
+    frames=Math.min(total,Math.round(seconds*30));
+  }
+  return frames<total?{kind:'preview-short',frames,end:frames/30}:{kind:command,frames,end:duration};
+}
+
 export async function studio(command,args,option){
   const local=path.join(os.homedir(),'.local','share','directing-stickman-videos','b6','venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
   const python=option('--python',process.env.B6_PYTHON||(fs.existsSync(local)?local:'python3'));
   const invoke=(argv,font)=>{
-    const s=spawnSync(python,['-B',path.join(base,'studio.py'),...argv],{cwd:base,encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf-8',B6_FONT:font||''}});
-    need(!s.error&&s.status===0,'B6 Studio needs Python 3.12, '+path.join(base,'requirements.txt')+' and WebGPU. '+(s.error||s.stderr||s.stdout).toString().slice(-1300));
+    const exporting=argv[0]==='preview'||argv[0]==='render';
+    const runner=exporting?path.join(ROOT,'scripts/b6_studio_export.py'):path.join(base,'studio.py');
+    const s=spawnSync(python,['-B',runner,...argv],{cwd:base,encoding:'utf8',
+      stdio:exporting?['ignore','pipe','inherit']:'pipe',env:{...process.env,PYTHONIOENCODING:'utf-8',B6_FONT:font||''}});
+    need(!s.error&&s.status===0,'B6 Studio needs Python 3.12, '+path.join(base,'requirements.txt')+' and WebGPU. '+String(s.error||s.stderr||s.stdout||s.signal||'').slice(-1300));
     return s.stdout.trim();
   };
   if(command==='doctor'){
@@ -147,15 +166,17 @@ export async function studio(command,args,option){
     return {preview:sample.video,publication_authorized:false};
   }
   need(['preview','render'].includes(command),'See references/b6-studio.md for Studio commands');
+  const range=studioRange(command,args,p.duration),partial=range.kind==='preview-short';
   if(command==='render')authorized(dir,p,state);
-  const video=command+'.mp4',dest=fresh(video),report=fresh(command+'.json');
-  invoke([command,dir,'--out',dest],state.font);
+  const video=range.kind+'.mp4',dest=fresh(video),report=fresh(range.kind+'.json');
+  invoke([command,dir,'--out',dest,...(partial?['--frames',String(range.frames)]:[])],state.font);
   const {streams}=probe(dest),v=streams.find(s=>s.codec_type==='video');
-  need(v&&Number(v.nb_frames)===Math.round(p.duration*30)&&v.width/v.height===p.width/p.height&&streams.some(s=>s.codec_type==='audio'&&Math.abs(s.duration-p.duration)<.08),'Incorrect picture or audio duration');
+  need(v&&Number(v.nb_frames)===range.frames&&v.width/v.height===p.width/p.height&&streams.some(s=>s.codec_type==='audio'&&Math.abs(s.duration-range.end)<.08),'Incorrect picture or audio duration');
   run(FFMPEG,['-v','error','-xerror','-i',dest,'-f','null','-']);
   need(inputs(dir,json(inside(dir,'project.json'))).fingerprint===state.fingerprint,'Inputs changed while rendering');
-  const record={...state,video,video_sha256:hashFile(dest),ratio:p.ratio,engine,technical_fixture:false,purpose:'production',technical_status:'pass',
-    kind:command,time_range:{start:0,end:p.duration},width:v.width,height:v.height,delivery_ready:false};
+  const record={...state,video,video_sha256:hashFile(dest),ratio:p.ratio,engine,technical_fixture:false,purpose:partial?'short_preview':'production',technical_status:'pass',
+    kind:range.kind,time_range:{start:0,end:range.end},width:v.width,height:v.height,delivery_ready:false};
   save(report,record);
+  if(partial)return {...record,report,media:dest,next:'Run preview without --seconds for full review.'};
   return {...record,report,media:dest,next:'Run review-pack, caption-check and style-check with --beats. Playback review is pending.'};
 }

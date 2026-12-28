@@ -1,6 +1,6 @@
 ---
 name: jet-replication-and-data-policy
-description: Use when handling the Journal of Economic Theory (JET) data/code expectations — JET is theorem-proof oriented, but Elsevier Option C applies when research data exist: deposit/cite/link data in a repository or explain why sharing is not possible. Focuses on reproducible computation when a paper has any, plus generative-AI disclosure. Light by design.
+description: "Use when handling the Journal of Economic Theory (JET) data/code expectations — JET is theorem-proof oriented, but Elsevier Option C applies when research data exist: deposit/cite/link data in a repository or explain why sharing is not possible. Focuses on reproducible computation when a paper has any, plus generative-AI disclosure. Light by design."
 ---
 
 # Replication & Data Policy (jet-replication-and-data-policy)
@@ -24,8 +24,8 @@ description: Use when handling the Journal of Economic Theory (JET) data/code ex
   computation, say so plainly. If there are numerical examples, simulations, or computer-assisted
   proof steps, make those artifacts reproducible and link/deposit them where appropriate.
 - **Generative-AI disclosure is required:** authors must declare any use of generative AI in manuscript
-  preparation **at submission**. Reviewers and editors are **prohibited** from using generative-AI tools
-  during evaluation.
+  preparation **at first submission**, in a section before the reference list. Reviewers and editors may
+  **not upload** an unpublished manuscript into a generative-AI tool.
 
 ## Reproducible-computation playbook (when the paper has computation)
 

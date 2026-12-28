@@ -5,7 +5,7 @@ A game in your browser with the real houses, hills and corner store of your stre
 ## Steps
 
 1. Copy the prompt and put your street and city in the brackets.
-2. Send it to your coding agent in an empty folder.
+2. With your street filled in, send it to Claude Code or Codex in an empty folder on your computer.
 3. You get: Your street as a browser game, with a red BMX, a minimap, a health bar and newspapers to deliver.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

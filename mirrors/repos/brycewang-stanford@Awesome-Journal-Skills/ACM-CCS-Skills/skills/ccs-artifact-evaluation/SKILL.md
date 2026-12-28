@@ -7,7 +7,10 @@ description: Use when packaging ACM CCS artifacts for the artifact-evaluation co
 
 Use this for artifact packaging around CCS. CCS runs an optional artifact-evaluation process
 after acceptance; passing artifacts earn ACM badges that appear on the paper's first page.
-Reopen the current call for artifacts for the exact badge set, submission form, and deadlines.
+Reopen the current call for artifacts for the exact badge set, submission form, and deadlines. The
+CCS 2027 call for artifacts is not out yet (checked 2026-12-27; it will follow paper acceptance),
+so the badge set below is from CCS 2026. This is separate from the artifacts CCS 2027 requires at
+submission time through the anonymous URL in the Open Science appendix (see `ccs-submission`).
 
 ## The ACM badge ladder
 
@@ -27,8 +30,8 @@ Reproduced is the highest bar and requires the committee to regenerate your head
   measurement pipeline, or the protocol implementation.
 - Make the security claim turnkey: one documented command per headline result, with expected
   output, runtime, and the hardware assumed.
-- Anonymize nothing at this stage — artifact evaluation is post-acceptance and single-blind or
-  open — but do pin versions, dependencies, and a container so it runs on a clean machine.
+- Anonymize nothing at this stage — artifact evaluation is post-acceptance and was single-blind
+  in CCS 2026 — but do pin versions, dependencies, and a container so it runs on a clean machine.
 - For dangerous artifacts (working exploits, malware, live attack tooling), gate access,
   document safe-handling, and follow the responsible-disclosure posture from the paper.
 - Justify anything withheld: licensing, disclosure embargo, subject safety, or premature-release

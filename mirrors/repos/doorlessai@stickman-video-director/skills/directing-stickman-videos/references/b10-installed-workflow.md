@@ -10,6 +10,8 @@ B10 is a project-local production module of this Skill, not another installation
 
 ## Inputs and available execution
 
+Run `node scripts/autopilot.mjs doctor --style B10` before drawing. Use `--python PATH` to check the same Python 3 interpreter you will use to render. The check loads Pillow, NumPy and the B10 caption font. Missing SciPy only affects audio synthesis. This command installs nothing.
+
 Use the user's brief/script, requested ratio(s), language and scope. Resolve only missing decisions that change the result; keep known choices. In the index, each actual reference has a file, fingerprint, approval scope and editable source folder. Inspect the source before executing it. The bundled picture renderers need Python 3, Pillow and NumPy; video/audio assembly needs FFmpeg and FFprobe, and audio synthesis also needs SciPy; no image service or paid voice call is required by the reference implementation. A new story can use other authorized tools if it preserves the effect.
 
 The shared `autopilot.mjs init --style B10` / manifest renderer has **no B10 dispatch**. Do not fake that command or fall back to B1. Use inspected project-local drawing/animation code, with one semantic cue timeline for acting, props, captions and sound. Bundled code demonstrates reference stories, not an arbitrary-script generator. The [reference README](../assets/b10/README.md) lists exact replay commands and audio limitations.

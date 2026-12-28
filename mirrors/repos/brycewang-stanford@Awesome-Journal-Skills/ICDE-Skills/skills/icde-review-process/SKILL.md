@@ -1,6 +1,6 @@
 ---
 name: icde-review-process
-description: Use when explaining or planning around IEEE ICDE peer review: the two-round-per-edition structure, area-chair-coordinated assignment with at least three reviewers, the rebuttal and binary Accept/Reject of ICDE 2027 (Revise & Resubmit in ICDE 2026), single-blind dynamics, how a builder-heavy committee reads a systems paper, and how outcomes feed IEEE Xplore.
+description: "Use when explaining or planning around IEEE ICDE peer review: the two-round-per-edition structure, area-chair-coordinated assignment with at least three reviewers, the rebuttal and binary Accept/Reject of ICDE 2027 (Revise & Resubmit in ICDE 2026), single-blind dynamics, how a builder-heavy committee reads a systems paper, and how outcomes feed IEEE Xplore."
 ---
 
 # ICDE Review Process
@@ -23,7 +23,8 @@ each edition.
   changes the calculus — reputational priors exist, so the paper must earn belief on evidence,
   not on names.
 - A **Round 1 reject is terminal for the edition**; the paper cannot re-enter Round 2. That
-  raises the stakes on getting the evaluation right the first time.
+  raises the stakes on getting the evaluation right the first time. (ICDE 2027 exception: a desk
+  reject for COI, length, or formatting errors may resubmit in Round 2.)
 - Accepted papers publish in **IEEE Xplore**; camera-ready compliance and IEEE metadata matter
   as much as the acceptance itself.
 

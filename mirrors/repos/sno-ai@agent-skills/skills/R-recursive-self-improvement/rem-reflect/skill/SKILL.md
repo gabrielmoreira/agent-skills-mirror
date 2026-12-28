@@ -86,7 +86,8 @@ call must satisfy the shared Sno GPU request contract in the skill library's `sk
   naming the reason.
   An allowance refusal runs Self Learning on your own agent's model; the night fails if every selected session's CLI is unavailable.
   Other failed or rejected sends are logged with the run id and leave the local day successful;
-  the saved request can be sent on the next daily run. Held human verdicts are retried at the
+  the saved request can be sent on a later daily run: the newest night goes first, and an upload cut off
+  halfway goes before it once. Held human verdicts are retried at the
   next entry even when today's reflection already succeeded.
 - `sno rem-reflect run --trigger timer|manual` — records what started the run; the scheduled daily
   job passes `timer` (see Owner actions), a hand-typed run defaults to `manual`.

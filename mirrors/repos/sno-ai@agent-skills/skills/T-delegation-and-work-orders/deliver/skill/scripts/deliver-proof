@@ -165,7 +165,7 @@ if [[ ( $1 == --help || $1 == -h ) && $# -eq 1 ]]; then
 fi
 case "$1" in
     run) [[ $# -ge 5 && $4 == -- ]] || usage ;;
-    see) [[ $# -eq 5 ]] || usage ;;
+    see) [[ $# -eq 5 && $5 == *[![:space:]]* ]] || usage ;;
     untested) [[ $# -eq 4 && $4 == *[![:space:]]* ]] || usage ;;
     check|receipt) [[ $# -eq 2 ]] || usage ;;
     *) usage ;;

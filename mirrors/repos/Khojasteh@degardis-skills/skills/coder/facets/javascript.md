@@ -7,13 +7,13 @@ guides:
 x-claim-provenance:
 - claim: JSON.stringify omits object properties whose values are undefined, functions, or symbols, serializes those values as null inside arrays, serializes non-finite numbers as null, calls a value's toJSON method, and throws a TypeError for a BigInt or a cyclic structure.
   source: https://tc39.es/ecma262/multipage/structured-data.html
-  scope: ECMAScript specification draft (SerializeJSONProperty, SerializeJSONObject, SerializeJSONArray), read 2026-09.
+  scope: ECMAScript specification draft (SerializeJSONProperty, SerializeJSONObject, SerializeJSONArray).
 - claim: Array.prototype.sort without a comparator sorts undefined values to the end and compares other values by converting them with ToString and comparing the strings.
   source: https://tc39.es/ecma262/multipage/indexed-collections.html
-  scope: ECMAScript specification draft (CompareArrayElements), read 2026-09.
+  scope: ECMAScript specification draft (CompareArrayElements).
 - claim: HTML schedules promise jobs in the microtask queue and performs a microtask checkpoint when the JavaScript execution context stack becomes empty after running a script or callback.
   source: https://html.spec.whatwg.org/multipage/webappapis.html
-  scope: WHATWG HTML Living Standard, read 2026-09.
+  scope: WHATWG HTML Living Standard.
 ---
 
 The actual host, ECMAScript target, module format and resolution mode, transpilation or bundling path, package client and lockfile, supported runtimes, and strictness decide which syntax and APIs apply, and language and host APIs exist only where the configured runtime or transformation path supports them. Dependency versions and transitive ownership live in the adopted package client's resolved graph.

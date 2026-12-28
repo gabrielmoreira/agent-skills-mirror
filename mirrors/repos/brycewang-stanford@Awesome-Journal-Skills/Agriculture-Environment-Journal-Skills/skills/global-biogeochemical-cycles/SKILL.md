@@ -63,8 +63,8 @@ policy.
 
 ## Structure & house style
 
-- AGU article format; GBC publishes research articles and commentaries — re-check current
-  article types and length expectations on the live guide.
+- AGU article format; GBC publishes research articles and commentaries, and AGU also defines review
+  articles (invited or submitted) — re-check current article types and length expectations on the live guide.
 - The introduction must state the biogeochemical-cycling gap and the system-scale
   contribution, not just describe a site or dataset.
 - A key-points summary is part of the AGU format; figures should be quantitative and
@@ -79,11 +79,24 @@ policy.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the AGU anchors, then cite the current
   GBC page you checked.
-- Search the live site for "Global Biogeochemical Cycles author guidelines" and follow the
-  current AGU/Wiley version.
+- Official author guidelines:
+  https://gbc-submit.agu.org/cgi-bin/main.plex?form_type=display_auth_instructions (read 2026-12-27);
+  it links to AGU's shared text, graphics, data, and fee pages. AGU's own site refuses automated reads.
+- Verified essentials, as of that date:
+  - Review: single anonymized; reviewers may identify themselves. ORCID is required (Wiley's author
+    compliance list and Journal Finder).
+  - Data, software, and code needed to evaluate the work must be available at the time of peer review
+    and in a preservation repository by publication, with an Availability Statement.
+  - Length is counted in publication units (words/500 + figures + tables). Above 25 units (30 for
+    reviews) an excess fee of USD 125 per unit applies; there is no base publication fee. Optional
+    open-access APC USD 4,190, which replaces the excess fee (AGU fee page,
+    https://www.agu.org/publications/authors/journals/publication-fees, archive snapshot of 2026-12-18).
+  - AGU-wide text rules (https://www.agu.org/publications/authors/journals/text-graphics-requirements, read
+    in a saved copy whose date we could not establish; confirm): abstract under 250 words; one to three key
+    points of at most 140 characters.
 - Re-check article types, key-points and abstract format, and length/figure expectations.
-- Confirm the **AGU data and software availability policy**: deposit data/code in an
-  approved FAIR repository and cite it with a DOI.
+- Confirm the **AGU data and software availability policy**: make data/code available to reviewers at
+  submission, then deposit them in an approved FAIR repository and cite them with a DOI.
 - Re-check competing-interests, funding, author-contribution, and AI-use disclosure, and
   open-access terms.
 - If the live official instructions conflict with this skill, the official instructions
@@ -112,7 +125,7 @@ policy.
 - Soil-process mechanism (microbial, enzymatic, organic-matter) is the core → `soil-biology-and-biochemistry`.
 - Water-cycle or water-resources science dominant → `water-resources-research` / `journal-of-hydrology`.
 - Ecosystem/global-change biology framing dominant → `global-change-biology`.
-- Climate-dynamics or carbon–climate budget framing dominant → `journal-of-climate`.
+- Climate-dynamics framing dominant → `journal-of-climate`.
 - A documented biogeochemical dataset is the product rather than the interpretation → `earth-system-science-data`.
 
 ## Output format

@@ -2,6 +2,18 @@
 
 This changelog summarizes significant changes to the installable skill.
 
+## [2.7.0](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-12-27/degardis-authoring.zip) - 2026-12-27
+
+Degardis Authoring 2.7 revises two of the principles it follows and gives to the skills it writes. An agent now commits to a choice only once it has what the choice depends on, and the rules for helper agents say more clearly when one may be used and what helpers may share. Explanations of authoring decisions now treat wording you prescribe the same way a revision does.
+
+- The Decision provenance principle now applies before the work commits to a choice that changes the result. The first step that relies on the choice commits to it, and asking the requester to approve it counts as such a step. Before that step, the agent names the rules and facts the choice depends on and obtains each one it can reach. If one can't be obtained in time, it goes ahead only when the dependent work can't wait, and states what is unsettled and what would overturn the choice. A step that can't be undone also needs acceptance from the requester or a governing instruction.
+- The Bounded delegation principle now lets a helper agent cover what one run can't hold, even when the work could be split into parts that resume separately. Where helpers aren't authorized, that work needs a handoff instead.
+- A helper can also find a fact in material the work doesn't otherwise need. A request that allows the lookup allows the helper without a separate question, but only when the helper just finds a fact, changes nothing, reaches nothing the agent itself may not, and runs on an instance the host shows to be less costly.
+- A helper that reads content for a judgment makes that judgment itself, and never returns a summary for another agent to judge from.
+- Helpers may not change the same thing at the same time, and that now includes what they change only in order to work, such as progress records in a shared session. Unless the host is shown to keep these separate, each helper gets its own. Where that isn't possible, the helpers that need the same thing run one after another.
+- When the agent selects principles for a skill, it now considers whether the work could commit to a choice before reading or observing what the choice depends on, and whether a helper could find a fact the work needs.
+- When it explains an authoring decision, the agent treats your account of a problem as the basis for the behavior you want, not for the wording, even where you prescribe the wording. The point covers every case the same decision governs within what you authorized. Wording fixed by an outside authority, such as license text, stays as given.
+
 ## [2.6.1](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-11-30/degardis-authoring.zip) - 2026-11-30
 
 Degardis Authoring 2.6.1 fixes a defect that let a concrete request take over authoring decisions. A proposed edit, wording, or check could decide a change before the authoring guidance examined it, and in a long conversation the skill's guidance could stop governing the work. Now the agent treats a proposal as the behavior wanted, decides its form under the guidance, and checks that guidance again on every turn. A revision or plan counts as finished only when the result meets the skill's own standards wherever the change reaches, not only when the requested behavior works.

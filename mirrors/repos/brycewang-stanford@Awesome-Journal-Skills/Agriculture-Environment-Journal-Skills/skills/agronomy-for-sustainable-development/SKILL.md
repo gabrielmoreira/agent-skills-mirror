@@ -7,8 +7,9 @@ description: Use when targeting Agronomy for Sustainable Development or deciding
 
 ## Journal positioning
 
-Agronomy for Sustainable Development (ASD), published by Springer, is an agronomy journal
-defined by an **explicit sustainability framing**: cropping and farming systems studied
+Agronomy for Sustainable Development (ASD) is a journal of INRAE that moves from Springer to
+Cambridge University Press for 2027. It is an agronomy journal defined by an **explicit
+sustainability framing**: cropping and farming systems studied
 because, and insofar as, they advance the sustainability of agriculture — environmental,
 economic, and social. It publishes field research alongside reviews and meta-analyses, but in
 every case the **sustainability contribution must be explicit and evidenced**, not asserted in
@@ -50,36 +51,54 @@ current author guidelines. Before submitting, re-check the live ASD author guida
   acknowledged, not asserted.
 - Field studies need adequate replication and design and, where claims generalize, multi-site/
   multi-season or systems-level evidence; pseudoreplication is disqualifying.
-- Reviews and meta-analyses need a reproducible, transparent protocol: search strategy,
-  inclusion criteria, effect-size handling, heterogeneity, and bias assessment.
+- Meta-analyses must explain how papers were selected, weight data by precision where possible,
+  analyse site-year variability, and check for publication bias and confounding. Reviews are
+  preferably critical reviews: judge the evidence rather than list it.
 - Statistics must match the design (mixed models for multi-environment data; appropriate
   meta-analytic models) with uncertainty reported.
-- Data and, for syntheses, the extracted dataset/code should be available per Springer policy;
+- Data and, for meta-analyses, the extracted dataset/code should be available per the journal's policy;
   agronomic and environmental metadata must be documented.
 
 ## Structure & house style
 
-- Standard structured article (research or review/meta-analysis); ASD favours a clearly stated
-  novel sustainability contribution highlighted up front; re-check current article types and
-  highlight/graphical-abstract conventions on the live guide.
+- Research articles use IMRaD, preferably with combined results and discussion, and end with a short
+  conclusion; ASD favours a clearly stated novel sustainability contribution up front. The
+  introduction must contain one landscape-format color photo as Figure 1. Reviews use thematic sections, not IMRaD.
 - The introduction must state the sustainability problem and the specific, evidenced
   contribution — what dimension is improved and how it is measured.
 - Figures/tables should carry the sustainability argument (trade-off plots, effect-size
   forests for syntheses, multi-criteria comparisons) with variability shown.
 - A data-availability statement and complete methodological/agronomic metadata are expected;
-  for syntheses, the full protocol and dataset belong in supplementary material.
+  a meta-analysis must explain its paper selection in the article itself, and the extracted dataset
+  can go to a repository or the supplement.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the official source anchors, then
   cite the current Agronomy for Sustainable Development page you checked.
-- Search the live site for "Agronomy for Sustainable Development submission guidelines" and
-  follow the current Springer version.
-- Re-check article types (research vs. review/meta-analysis), structure, highlights/graphical
-  abstract, and word/figure expectations.
-- Confirm the data-availability/repository policy and, for syntheses, protocol-reporting
+- Official author guidelines (Cambridge University Press, the publisher from 2027):
+  <https://www.cambridge.org/core/journals/agronomy-for-sustainable-development/information/author-instructions/preparing-your-materials>
+  (read 2026-12-27; the move is listed at
+  <https://www.cambridge.org/core/services/librarians/journals-publishing-updates>).
+  The Springer pages describe the outgoing arrangement. Submit through the Editorial Manager link on the
+  Cambridge journal page, not an old Springer-era address.
+- Verified essentials, as of 2026-12-27:
+  - Types: research articles (8,000 words; at most 10 figures plus tables, counting the Figure 1 photo, with
+    any excess justified in the cover letter), review articles (16,000 words) and meta-analyses. Reviews and
+    meta-analyses have no figure or table limit. Word counts exclude figures, tables and references.
+    Bibliometric reviews are not evaluated.
+  - Abstract under 300 words, in the prescribed order but without headings, abbreviations or references;
+    at most 10 keywords; UK English.
+  - Single-anonymous review with at least two external reviewers, after editorial pre-selection. The cover
+    letter must argue novelty (or the need for the review) and suggest four international reviewers; ORCID
+    is required for the corresponding author.
+  - A "Declarations" section covers contributions, data availability, interests, ethics and funding.
+    Hybrid journal: optional gold open access costs GBP 2,235 / USD 3,040 / EUR 2,500 plus tax.
+- Re-check article types (research vs. review/meta-analysis), structure, and word/figure
   expectations.
+- Confirm the data-availability/repository policy and, for meta-analyses, the required reporting of
+  paper selection.
 - Re-check competing-interests, funding, author-contribution, and AI-use disclosure, and
   open-access terms.
 - If the live official instructions conflict with this skill, the official instructions
@@ -90,15 +109,16 @@ current author guidelines. Before submitting, re-check the live ASD author guida
 - [ ] The sustainability contribution is explicit, measured, and load-bearing — not decoration.
 - [ ] The relevant environmental/economic/social dimension is evidenced, with trade-offs acknowledged.
 - [ ] Field claims have adequate replication/design and systems- or multi-environment-level support.
-- [ ] Reviews/meta-analyses follow a transparent, reproducible protocol with bias assessment.
+- [ ] A meta-analysis reports paper selection, weighting, and bias checks; a review is critical and thematic.
 - [ ] Statistics match the design (mixed/meta-analytic models) with uncertainty reported.
-- [ ] Data-availability statement, metadata, and (for syntheses) the extracted dataset are prepared.
+- [ ] Data-availability statement, metadata, and (for meta-analyses) the extracted dataset are prepared.
 
 ## Common desk-reject triggers
 
 - A competent agronomy result with sustainability asserted but never measured.
 - A single site-year or pseudoreplicated trial generalized to a sustainability claim.
-- A "review" or meta-analysis with no transparent protocol, inclusion criteria, or bias assessment.
+- A bibliometric or purely descriptive review, or a meta-analysis with no stated paper-selection
+  procedure or bias check.
 - Trade-offs ignored — a one-dimensional gain presented as overall sustainability.
 - Scope mismatch: a pure yield/management or pure soil-mechanism paper with no sustainability framing.
 
@@ -118,8 +138,8 @@ current author guidelines. Before submitting, re-check the live ASD author guida
 [Article type] Research / Review / Meta-analysis
 [Topic tags] <2–3 closest sustainable-agronomy topics>
 [Sustainability contribution] <the measured dimension improved and the evidence + trade-offs>
-[Method/evidence] <does design or synthesis protocol clear ASD's bar?>
+[Method/evidence] <does the field design, critical review, or meta-analysis method clear ASD's bar?>
 [Top risk] <the single most likely reason for rejection>
-[Official items to re-check] <article type / highlights / data + protocol policy / disclosures>
+[Official items to re-check] <article type / Figure 1 photo / data policy / disclosures>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

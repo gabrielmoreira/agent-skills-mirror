@@ -18,7 +18,7 @@ changes on the other side does not come back.
    apps** lists the services you have not set up yet: **Connect** opens Settings with that service chosen, and **Add a
    target…** opens it for a program of your own.
 2. Choose the target. Pick the tab, check the title, and fill in what the target asks for (for WeChat: author, summary,
-   cover, original link, whether comments are open).
+   cover, original link, whether comments are open and for whom).
 3. When this doc was sent there before, choose between updating that one and making a new one. Feishu always makes a new
    one.
 4. Send. The panel shows each step, and at the end the link and what did not come along. You can close it meanwhile, or
@@ -31,10 +31,31 @@ From a terminal:
 ```bash
 open-artifacts send <artifact> --to <target>
 open-artifacts send <artifact> --to <target> --tab "Part 2" --title "A shorter title" --new
+open-artifacts send <artifact> --to <target> --field author=Lin --field cover=cover.png --field fansOnly=true
 ```
 
-An agent can send for you when you allow agents to share ([Agent permissions](settings.md#agent-permissions)). Otherwise it opens the Export
-page, and you press the button. No agent can add a target, see a key or sign in.
+### Ask your agent to send it
+
+Once a WeChat account is set up, ask for it in the conversation:
+
+> Put this doc in my WeChat drafts. Author Lin, make a cover for it, and let only followers comment.
+
+The agent puts the doc in the account's drafts itself, whatever the [agent permissions](settings.md#agent-permissions) are:
+nothing is published, and you check and publish it there. It can set all that the form has: title, author, summary, cover
+(a picture of the doc, or one it made or has as a file), original link, comments. When the doc was sent there before, it
+updates that draft, or makes a new one if you say so.
+
+To Feishu, Google Docs or a program of your own, an agent sends only once you let it. Turn on **Let agents send here** for
+that target, in **Settings → Send targets** or at the end of its form on the Export page. From then on the agent sends there
+itself when you ask it to. It is off for every target until you turn it on, and you can turn it off again. Changing the
+target to another account or program turns it off too. In a terminal of your own:
+
+```bash
+open-artifacts send targets set gdocs --agent-may-send on
+```
+
+[Allow sharing or Full access](settings.md#agent-permissions) lets agents send to every target. Without either, the agent
+opens the Export page, and you press the button. No agent can add or change a target, turn this on, see a key or sign in.
 
 ## WeChat Official Account
 
@@ -66,7 +87,10 @@ WeChat takes no links to other sites and only some formatting, so a few things c
 | A chart, a diagram, an SVG, a cropped picture | A PNG on white. Charts and drawings are drawn large (usually 2160 pixels wide), as WeChat itself shows pictures at 1080 at most. This needs Chrome on your computer; without it they are left out. |
 | Other pictures | Uploaded to WeChat, made smaller when they are over 1 MB or wider than 2160 pixels. |
 | A video | Its still picture and its address. |
-| Code | Its lines and indents as they are. Lines wider than the phone scroll sideways. |
+| A code block in Mermaid or LaTeX | A picture of the diagram or formula, drawn as large as a chart. This needs Chrome on your computer too; without it, or when the source has a mistake, the source is sent. |
+| A formula in a sentence | A picture in the same place in the line, as large as the words around it and in their colour. It needs Chrome too; without it, the LaTeX is sent. |
+| A code block in CSV or Markdown | A table, or formatted text. |
+| Other code | Its lines and indents as they are. Lines wider than the phone scroll sideways. |
 | A table | A table. One too wide for a phone scrolls sideways, so that its columns stay readable. |
 | Checkboxes | ☑ and ☐ |
 | Footnotes | Notes at the end. |
@@ -76,17 +100,21 @@ WeChat takes no links to other sites and only some formatting, so a few things c
 | You, in the line under the title, when your computer has no name for you | Left out: `@You` means nothing to a reader. |
 | Open suggestions, comments, unfinished sections | Not sent. |
 
-The panel lists what was left out. Readers' comments under the article are something else: **Open comments** is on unless
-you turn it off, and a doc keeps your choice the next time you send it. If your account cannot have comments, the draft is
+The panel lists what was left out, and how many diagrams and formulas went as their source. Readers' comments under the article are something else: **Open comments** is on unless
+you turn it off, **Only followers can comment** is off unless you turn it on, and a doc keeps your choice the next time you
+send it. If your account cannot have comments, the draft is
 made without them and the panel says so.
 
-**The cover** is the picture you choose, or the first one in the text. WeChat takes no article without a cover, so a doc
+**The cover** is the picture you choose, or the first one in the text that isn't a formula. WeChat takes no article without a cover, so a doc
 with no picture needs one. While the cover stays the same, an update uses the copy WeChat already has.
 
 **Limits:** title 64 characters, author 16, summary 120, text up to 50,000 characters and under 1 MB with its formatting.
 A doc over a limit is not sent, and you are told by how much. Nothing is cut off without a word.
 
 **An update** changes the same draft. Once a draft is published or deleted it cannot be updated: send a new one.
+
+**What only WeChat's own site sets:** marking the article as original, rewards, albums, mass sending and the time to publish.
+WeChat gives programs no way to set them on a draft, so do it there when you publish.
 
 ## Feishu and Lark
 
@@ -156,4 +184,4 @@ same. If someone edited it since your last send, you are asked first. If it is i
 | **The folder is not there** (Feishu) | Check the folder in Settings, and that you may add files to it. |
 | **The connection broke, and it may have arrived all the same** | Look at the service before you send again, or you may have it twice. Open Artifacts does not repeat it by itself. |
 | **Too many calls** | Wait a minute. When the day's calls are used up, wait until tomorrow. |
-| Charts or diagrams are missing | Install Chrome on this computer and send again. |
+| Charts or diagrams are missing, or a diagram or formula arrived as its source | Install Chrome on this computer and send again. |

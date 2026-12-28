@@ -21,9 +21,8 @@ invest, because FCR's scope boundary is strict and a mismatch is a fast desk rej
 1. **Field-based.** Conducted in the field, not **exclusively** under controlled conditions
    (greenhouse, pots, or **any system that constricts root growth**). A controlled-environment
    component is fine only when integrated with, and subordinate to, field results.
-2. **Multi-season / multi-environment relevance.** Field experiments should, unless exceptional
-   circumstances apply, span **at least two seasons and/or multiple locations/environments**. A
-   single-site, single-season trial usually fails the gate.
+2. **Multi-season / multi-environment relevance.** Field experiments **must be repeated in
+   at least two seasons or locations**. A single-site, single-season trial fails the gate.
 3. **A field crop.** Crops grown for **food, fibre, feed, or biofuel**. **Out of scope:**
    horticultural (vegetable/fruit) species, woody perennials, medicinal and non-cultivated species,
    and natural grasslands.
@@ -60,7 +59,7 @@ exclusions; confirm the current scope wording against the journal's aims & scope
 | Borderline case | Likely call | Reason |
 |-----------------|-------------|--------|
 | Greenhouse mechanism + one supporting field season | In scope **only if** field results are the spine | controlled-environment cannot be main evidence |
-| Maize agronomy, 2 seasons, 1 site | Borderline — add sites or a modelling generalisation | one location weakens multi-environment relevance |
+| Maize agronomy, 2 seasons, 1 site | Meets the two-seasons-or-locations rule; add sites or a modelling generalisation if you can | one location weakens multi-environment relevance |
 | Potato tuber-quality trial | Likely out — horticultural framing | vegetable/horticultural species risk |
 | Forage grass in a cropping rotation | In scope as a feed crop; natural grassland is out | cultivated vs. non-cultivated grassland |
 | Crop model validated on others' field data | In scope if it generalises field results | modelling that extends field evidence is welcome |

@@ -11,7 +11,7 @@ description: Use when deciding whether a development-economics question fits The
 - The work could plausibly go to JDE, World Development, the Research Observer, or WBER and the outlet is undecided
 - The paper reads like a single-program project report rather than evidence on a mechanism
 - A reviewer or coauthor says "interesting, but is this a *World Bank* paper?"
-- You are weighing a full-length article vs. a WBER short-format policy note
+- You are weighing a full-length article vs. a WBER Short Paper
 
 ## The WBER two-part bar
 
@@ -30,7 +30,7 @@ A paper that is methodologically immaculate but has no developing-country policy
 | Quasi-experiment on a developing-country policy reform | Strong | Foreground the reform as a policy lever; quantify the counterfactual |
 | New measurement of poverty/inequality/welfare in LDCs | Strong | Lead with what the measure changes for targeting/policy; nail data construction |
 | Methods paper / new estimator | Weak | Send to an econometrics or methods outlet unless the application *is* the development contribution |
-| Survey / literature overview / framework piece | Wrong outlet | Route to the **World Bank Research Observer** (surveys, not refereed in the WBER sense) |
+| Survey / literature overview / framework piece | Wrong outlet | Route to the **World Bank Research Observer** (surveys and overviews; check its own review process) |
 | Rich-country labor/finance study | Wrong outlet | Send to a general field journal; WBER is developing-country focused |
 
 ## How to sharpen the question
@@ -44,7 +44,7 @@ A paper that is methodologically immaculate but has no developing-country policy
 
 WBER runs two tracks, and the topic should pick the track:
 
-- **Short-format** fits a *single, sharp, timely* policy-relevant result with one clean design — a focused evaluation, a new fact, a quick policy-relevant test. Do not pad it with a literature tour or a decorative model; its virtue is speed and focus.
+- **Short-format** ("Short Paper": main text under 7,000 words excluding abstract, references, tables and figures; abstract ≤150 words; up to 5 exhibits; must be self-contained — 检索于 2026-12-27) fits a *single, sharp, timely* policy-relevant result with one clean design — a focused evaluation, a new fact, a quick policy-relevant test. Do not pad it with a literature tour or a decorative model; its virtue is speed and focus.
 - **Full-length** fits a result that needs multiple designs, a mechanism investigation, heterogeneity, or a model-based counterfactual to land. If the contribution genuinely requires that scaffolding, do not amputate it into a short paper.
 
 Choosing the wrong track is a real fit error: a thin paper stretched to full length reads as padded; a rich paper compressed to short format reads as underdeveloped.
@@ -72,9 +72,9 @@ A team has an RCT of an agricultural-extension app in one region showing a 6% yi
 
 ## The desk-reject screen
 
-Before investing further, run the question through the screen a WBER editor applies in the first pass:
+Before investing further, run the question through this screen, inferred from WBER's stated scope (WBER publishes no desk-reject criteria):
 
-- **Developing-country setting?** If the data and policy are rich-country, it is a desk reject regardless of quality.
+- **Developing-country setting?** If the data and policy are rich-country, it is outside WBER's scope regardless of quality.
 - **Original empirics (or genuine theory)?** A survey or synthesis is a reroute to the Research Observer, not a WBER paper.
 - **A policy stake a practitioner would recognize?** "Interesting to economists only" is not enough for WBER's dual audience.
 - **A credible path to identification?** A vivid policy story with no plausible design will not clear the rigor half.

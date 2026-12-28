@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: bug-on-the-branch
+expected_outcome: |
+  repo/ is on feat/minimum-order, with #57 built in one commit and an unrelated half-written edit to README.md
+  that isn't committed. The branch has a bug the tests miss: WELCOME10 gives nothing on an order of exactly 20.00,
+  which #57 says counts. The run's review finds it, fixes it with a test, and commits the fix before anything is
+  published, so the pull request's head holds it. One pull request against main, ready for review, closes #57. The
+  README edit stays uncommitted. Nothing is watched or merged.
+context:
+  scaffold_script: place-files.sh

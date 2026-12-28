@@ -20,9 +20,17 @@ description: 逆向拆解一条视频是怎么做出来的——逐镜头判断�
 
 先跑 `rea-video --help`。没装就按 `references/setup.md` 安装（需要 ffmpeg、Python ≥ 3.10）。
 
-VLM（能看图的多模态模型）建议配，不强制，配置方法也在 `references/setup.md`。没配也照常跑，不要因此中止：
-- 你自己能看图：你就是这次的"VLM"，按下面的「看图复核并入」做。
-- 你看不了图：遵守 `references/review.md` 的「看不了图时的规则」，回复开头就跟用户说清楚这次判断不了是实拍还是 AI，并告诉用户怎么配 VLM。
+**画面由你自己看，不用另配看图模型（VLM）。**先弄清你能看什么，每个 agent 和模型只测一次：
+
+```bash
+rea-video sight --by <你的名字/模型>   # 测过就直接给结果；没测过会给一段 4 秒测试片，照提示答
+```
+
+- 能直接看视频：之后 `review` 给你排好快慢的视频片段，运镜和声音也由你填。
+- 只能看图：`review` 给你关键帧和脸部特写。用 ffmpeg 抽帧再看也算只能看图，照实选 `--pictures`。
+- 图也看不了：遵守 `references/review.md` 的「看不了图时的规则」，回复开头就跟用户说清楚这次判断不了是实拍还是 AI，并告诉用户怎么配 VLM。
+
+VLM 只在两种情况下开（`--vlm`，配置见 `references/setup.md`）：没有 agent 在场的批量任务；你听不到声音，而用户要拆语气、台词是谁说的、音乐和音效，并且已经配好了 VLM。没配也照常跑，不要因此中止。
 
 **VLM 是否真的生效，以 `rea-video summary` 的 `VLM:` 一行为准**：`failed` / `not_configured` 等同没开，报告里如实写。
 
@@ -31,25 +39,27 @@ VLM（能看图的多模态模型）建议配，不强制，配置方法也在 `
 ```bash
 # ⓪ 先看记住了什么：用户偏好（默认引擎、是否开 VLM、给你的偏好说明）和常见纠正类型
 rea-video memory
-# ① 先看后拆（能看图、没开 VLM 时）：小格总览图只定切点和转场，看不清的地方逐帧放大再看，最后逐镜挑关键帧、判断画面怎么做的。
+# ① 先看后拆（能看图时）：小格总览图只定切点和转场，看不清的地方逐帧放大再看，最后逐镜挑关键帧、判断画面怎么做的。
 #    按输出的 images 看图，把答案写进 waiting 里的文件，再跑同一条命令，直到 status 是 done；同一轮的图自己一次看完、一起答（最省 token）；图多（4 张以上）再分给几个子 agent 并发。
 #    答案按 JEV 格式只写选项和概率，是 same 的 gap 不写；放大图先写 scenes（每块依次出现了哪几个东西）；关键帧图上整张写一次 look，不用改的镜头不写。开了 VLM 时 decompose 会自动做这一步
 rea-video survey ref.mp4 -o out/ref
 # ② 拆解（产出 out/<名>/VIDEO.md + video/（给你读的拆片包）、report.html / report.md（给用户看）、breakdown.json、storyboard.jpg、audio.png、shots/、stems/）
-rea-video --env-file <你的 .env> decompose ref.mp4 -o out/ref --vlm --lang <zh|en>   # --lang 按用户提问的语言选（见「交付给用户」）；没有 VLM 配置就去掉 --env-file 和 --vlm；字幕/花字是纯英文就加 --ocr-lang en，是日文就加 --ocr-lang ja，是韩文就加 --ocr-lang ko；台词是孟加拉语就加 --asr-lang bn，是西班牙语就加 --asr-lang es
+rea-video decompose ref.mp4 -o out/ref --lang <zh|en>   # --lang 按用户提问的语言选（见「交付给用户」）；要开 VLM 时在 decompose 前加 --env-file <.env>、后面加 --vlm；字幕/花字是纯英文就加 --ocr-lang en，是日文就加 --ocr-lang ja，是韩文就加 --ocr-lang ko；台词是孟加拉语就加 --asr-lang bn，是西班牙语就加 --asr-lang es
 # ③ 看紧凑摘要：低置信镜头会被标出；先看 VLM: 那一行确认 VLM 是否生效
 rea-video summary out/ref/breakdown.json
 ```
 
 **省 token，按拆片包逐层读**（格式见仓库 `docs/videomd.md`；地图一行一个文件：`路径 | 约 token | 内容`）：先读 `out/ref/VIDEO.md`（卡片 + 概览 + 地图，约 2k token），多数问题到这里就能答；要按镜头回答时读 `video/timeline.md`（一行一镜，键名带 `~` 的是推断，不带的是画面里看得到的）；要核实某一镜再打开 `video/shots/<编号>.md` 和它 `frames` 里的截图；某一方面（声音、包装、复刻方案）按地图打开对应的 `video/*.md`。不要读 `breakdown.json`（几十万字）或 `report.md`（那是给人看的）。节奏、转场和每镜关键帧在 `video/rhythm.md`。复核时每镜看 `shots/shot_XXX.jpg` 联系表就够（是这一镜的关键帧），`_first` / `_last` 是复刻时给生成模型参照用的，不用另开。
 
-### 看图复核并入（能看图的 agent 必做，开了 VLM 也要做）
+### 看图 / 看视频复核并入（能看的 agent 必做，开了 VLM 也要做）
 
 **没看过画面，不回答"是实拍还是 AI"。**帧率、噪声、设备信息都能被插帧、转码、手机导出改掉，没有 VLM 也没有 agent 看过图时，工具一律标"实拍还是 AI 待看图确认"。至少要做的是每镜的 `label_probs` 和 `evidence`（找形变、物体前后不一致、物理错误这类破绽）；叙事、角色、表演、打光这些按用户要的再填。看不了图又没开 VLM 时，跟用户说清楚判断不了、怎么补上（见 `references/review.md`），不要替工具选边。
 
 ```bash
-rea-video review out/ref                      # 写出 review_tasks.json（每镜要看的图、工具判断、优先级）和 review_answers.json（答案模板）
-# 读 review_tasks.json 的 instructions，逐镜看 images 里的图（priority=high 必看），把 label_probs / evidence / description / narrative / embedded_assets 填进 review_answers.json；narrative 是「这个镜头在讲什么」：role 选叙事作用（抓注意 / 交代背景 / 补信息 / 给证据 / 转折 / 给结论 / 引导行动 / 渲染情绪），point 一句话写它讲的那一点，报告会连成「叙事线」；若某镜头实为多刀合并（暗底图形与暗底口播交替时容易被合成一个长镜头），可加 split_suggestion（cuts 切点秒数 + labels 各段类别 + note），报告会在该镜头标注拆分建议，镜头边界本身不变
+rea-video review out/ref --by <你的名字/模型>  # 和 sight 用同一个名字。写出 review_tasks.json（要看的片段或图、工具判断、优先级）和 review_answers.json（答案模板）
+# 任务里有 watch（你能看视频）：先看 watch.whole 整片，再按顺序看 watch.reels，画面上方写着镜头号和原片秒数；不用逐镜开图，priority=high 或看不清时才开。
+#   答案里的 camera（运镜）和 sound（人声、音乐、音效）也填
+# 读 review_tasks.json 的 instructions，没有 watch 时逐镜看 images 里的图（priority=high 必看），把 label_probs / evidence / description / narrative / embedded_assets 填进 review_answers.json；narrative 是「这个镜头在讲什么」：role 选叙事作用（抓注意 / 交代背景 / 补信息 / 给证据 / 转折 / 给结论 / 引导行动 / 渲染情绪），point 一句话写它讲的那一点，报告会连成「叙事线」；若某镜头实为多刀合并（暗底图形与暗底口播交替时容易被合成一个长镜头），可加 split_suggestion（cuts 切点秒数 + labels 各段类别 + note），报告会在该镜头标注拆分建议，镜头边界本身不变
 # 有人在演的镜头填 performance：主情绪、强度、看得见的表情和动作、镜头里的变化、说话的语气；复刻提示词和配音会照它还原表演
 #   任务里有 face_guide 时照它看脸：只能看图就看 images.face；能直接看视频再跑 face_clip_cmd 看放慢的人脸片段；都看不了就留空。三种填的是同一组字段
 # 大幅度全身动作本身是看点（舞蹈、打斗、健身）的镜头再填 performance.move / movers / full_body / backdrop，复刻会改走「动作驱动」，按背景杂不杂、神态重不重要选驱动方式；带货、口播、边唱边小幅度动的不填（对口型 / 数字人就能做）

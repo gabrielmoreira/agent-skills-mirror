@@ -28,7 +28,7 @@ European Urology is the flagship journal of the European Association of Urology 
 ## Method & evidence bar
 
 - Clinical and surgical studies must be adequately powered with prespecified, patient-centered or oncologic endpoints; surgical outcomes require standardized complication reporting (e.g., Clavien-Dindo) and adequate follow-up.
-- The applicable reporting guideline must be followed and its checklist supplied: CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews, STARD for diagnostic accuracy.
+- The applicable reporting guideline should be followed: CONSORT for randomized trials (completed checklist required), PRISMA and PROSPERO registration for systematic reviews, STROBE for observational studies, STARD for diagnostic accuracy; the guide also encourages REMARK for biomarker studies.
 - Interventional trials require prospective registration; the registration number and protocol/statistical-analysis plan are expected.
 - Surgical comparative studies need an appropriate comparator and adjustment for confounding, case-mix, and surgeon/center learning-curve effects; single-arm series rarely suffice.
 - Diagnostic, biomarker, and imaging-pathway claims require an independent validation cohort and an accepted reference standard (e.g., histopathology).
@@ -36,7 +36,7 @@ European Urology is the flagship journal of the European Association of Urology 
 
 ## Structure & house style
 
-- EAU/Elsevier format with a structured abstract and, where required, a concise "take-home message" / patient-summary element; re-check current article types and limits on the live guide.
+- EAU/Elsevier format with a structured abstract, a plain-English patient summary, and a "take-home message" of up to 40 words; re-check current article types and limits on the live guide.
 - The introduction frames a focused urology question and its clinical importance; the discussion states the practice or guideline implication plainly and aligns with current EAU guideline terminology.
 - Tables/figures follow journal statistical-reporting standards; a CONSORT/STROBE/PRISMA flow diagram and standardized complication tables are expected where applicable.
 - Supplements carry the protocol, full statistical methods, surgical-technique detail, and additional analyses.
@@ -44,7 +44,12 @@ European Urology is the flagship journal of the European Association of Urology 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and EAU anchors, then cite the current European Urology page you checked.
-- Search the live site for "European Urology guide for authors" and follow the current EAU/Elsevier version.
+- Official author guidelines: https://www.sciencedirect.com/journal/european-urology/publish/guide-for-authors (live page refused automated reading on 2026-12-27; read in an archive snapshot of 2026-03-22).
+- Verified essentials, as of that snapshot:
+  - Original article: 2,500 words of text plus a structured abstract of up to 250 words (Background and Objective; Methods; Key Findings and Limitations; Conclusions and Clinical Implications), 40 references, 5 tables/figures.
+  - A plain-English patient summary closes the abstract, an "Advancing Practice" section states in 3-4 sentences what the study adds, and a take-home message of up to 40 words is a separate file at revision.
+  - Reviewers see author names; decision letters, anonymized reviews, and rebuttals are published with the article.
+  - Trials, and secondary analyses of them, must be registered before submission; randomized trials need the CONSORT checklist, flow diagram, and proof of protocol. A data sharing statement is required.
 - Re-check article types, word/reference/figure limits, structured-abstract and take-home-message format, and statistical-reporting requirements.
 - Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD), data-sharing statement, protocol/SAP submission, and standardized complication reporting for surgical studies.
 - Re-check IRB/ethics and consent, ICMJE authorship and conflict-of-interest disclosure, funding, and AI-use disclosure.
@@ -54,14 +59,15 @@ European Urology is the flagship journal of the European Association of Urology 
 
 - [ ] The study answers a focused, high-impact urology question with a clear clinical/oncologic implication.
 - [ ] Endpoints are prespecified and patient-centered/oncologic; surgical studies report standardized complications and adequate follow-up.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The matching reporting guideline (CONSORT/STROBE/PRISMA/STARD) is followed; the completed CONSORT checklist and flow diagram are attached for randomized trials.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Comparative studies include an appropriate comparator with confounding/case-mix/learning-curve adjustment.
 - [ ] IRB/consent, ICMJE disclosures, and a data-sharing statement are prepared; EAU guideline terminology is used.
 
 ## Common desk-reject triggers
 
-- Small single-center case series or single-arm retrospective slices with no comparator and limited generalizability.
+- Single case studies (no longer considered), and small case series sent as Original Articles; the Case Series of the Month section takes promising preliminary series of up to 10 patients.
+- Single-arm retrospective slices with no comparator and limited generalizability.
 - Surgical technique notes without standardized complication reporting or adequate follow-up.
 - Diagnostic/biomarker/imaging studies without an independent validation cohort or histopathologic reference standard.
 - Missing trial registration, protocol, or the required reporting checklist.

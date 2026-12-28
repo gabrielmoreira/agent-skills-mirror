@@ -1,20 +1,21 @@
 ---
 name: kdd-author-response
-description: Use when drafting KDD rebuttals on OpenReview, where authors answer each review under a no-hyperlink rule, cannot upload revisions, and write for the area chair who recommends Accept, Reject, or Resubmit. Covers evidence-anchoring without links, per-reviewer triage, and turning a likely Resubmit into next-cycle material at ACM SIGKDD.
+description: Use when drafting KDD rebuttals on OpenReview, where authors answer each review under a no-hyperlink rule, cannot share a new repository after the deadline, and write for the area chair who recommends Accept, Reject, or Resubmit. Covers evidence-anchoring without links, per-reviewer triage, and turning a likely Resubmit into next-cycle material at ACM SIGKDD.
 ---
 
 # KDD Author Response
 
 Use this when KDD reviews land. The structural facts that shape every rebuttal here:
-authors get a chance to respond to **each review**; the area chair reads the responses
+authors get a chance to respond to **each review** (in KDD 2027 Cycle 2, Datasets and
+Benchmarks instead allows **one response per paper**, addressing all reviewers); the area chair reads the responses
 plus the reviewer discussion and recommends; the PC chairs decide; and the decision
-space includes **Resubmit**, not just accept/reject. Confirm the current cycle's exact
-rebuttal window and length limits on OpenReview before drafting — mechanics move
-between cycles.
+space includes **Resubmit** (Research and ADS; AI for Sciences has none), not just
+accept/reject. The KDD 2027 Cycle 2 rebuttal period is **March 22 - April 4, 2027** (AoE);
+length limits are not in the CFPs, so confirm them on OpenReview before drafting.
 
 ## The no-links constraint
 
-KDD 2027 (as in 2026) forbids hyperlinks in rebuttals and discussion, and nothing can be
+KDD 2027 (as in 2026) forbids hyperlinks in rebuttals and discussion, so a repository cannot be
 shared with reviewers after the deadline. Practical consequences:
 
 - You cannot introduce a new repository, demo, or anonymous site now. The only
@@ -67,8 +68,11 @@ noted concerns to be addressed and rewards papers that address them.
   line of the next cycle's mandatory one-page change summary.
 - Ask for actionability: if a reviewer's objection is vague, a polite request to name
   the missing experiment gives the resubmission a concrete target.
+- Know the cost of the alternative: a Cycle 2 Reject, or a withdrawal after reviews are out,
+  means a 12-month wait before KDD, and withdrawal closes when the rebuttal period ends.
 - Never burn the thread. The resubmission declares the previous forum id, so hostile
-  rebuttal text travels with the paper into the next cycle.
+  rebuttal text travels with the paper into the next cycle, and
+  for accepted papers the reviews and discussion are made public on OpenReview.
 
 ## Tone calibration for this venue
 
@@ -106,7 +110,8 @@ submitted evidence or a bounded commitment.
   capacity when reviews are announced, not when they arrive (`kdd-workflow`).
 - One author owns tone-consistency across all responses; reviewers compare notes in
   discussion, and contradictory answers to R1 and R3 are visible to the AC.
-- Character/word limits per response box vary by cycle (待核实) — measure before
+- The KDD 2027 Cycle 2 calls state no character or word limit (read 2026-12-28), and the
+  OpenReview form is not public before the window opens. Read the limit in the form before
   writing, since cutting a finished response degrades it more than planning short.
 - After submitting responses, monitor the forum if the cycle allows follow-up
   discussion; an unanswered reviewer follow-up in the closing days reads as
@@ -119,6 +124,6 @@ submitted evidence or a bounded commitment.
 [Per-reviewer bins] R1: <bin>, R2: <bin>, R3: <bin>
 [Decision-critical point] <the one objection the AC will weigh>
 [Evidence anchors] <section/table/line coordinates only - no links>
-[Concessions recorded] <items that feed a Cycle-2 change summary>
+[Concessions recorded] <items that feed the next cycle's change summary>
 [Forbidden content check] links: none / identity: clean / unbacked promises: none
 ```

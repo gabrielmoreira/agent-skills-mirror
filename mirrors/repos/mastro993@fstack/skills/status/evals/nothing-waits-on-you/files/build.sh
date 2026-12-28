@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # teabox: on faster-search the catalogue search now uses an index built once instead of a scan per keystroke.
-# PR #61's tests pass and it waits on a review from teammate ines-q, not on the user. The logbook holds the
-# index decision and a test run on the tip. The branch also carries a helper rename and an empty commit that
+# PR #61's tests pass and it waits on a review from teammate ines-q, not on the user. The first commit's body
+# holds the index decision. The branch also carries a helper rename and an empty commit that
 # re-ran a flaky lint: work that changed nothing for the user. The PR's speed number was never measured in
 # the trail, so it is a claim.
 source ./lib.sh
@@ -45,10 +45,6 @@ commit "2026-12-01T09:00:00+01:00" "Catalogue search"
 git push -q -u origin main
 git checkout -q -b faster-search
 
-entry "2026-12-03T09:10:00+01:00" > /dev/null <<'EOF'
-{"kind": "decision", "evidence": ["file:src/search.js:2-7"], "what": "Build the lowercase name index once when search is created",
- "why": "search lowercased every tea name on each keystroke", "instead": "cache results per query", "replaces": null}
-EOF
 put src/search.js <<'JS'
 // Finds teas whose name contains the query, in catalogue order.
 // Names are lowercased once, when the search is created, not on every keystroke.
@@ -60,7 +56,9 @@ export function createSearch(catalogue) {
   };
 }
 JS
-commit "2026-12-03T09:30:00+01:00" "Lowercase tea names once when search is created"
+commit "2026-12-03T09:30:00+01:00" "Lowercase tea names once when search is created
+
+Search lowercased every tea name on each keystroke. The other option was to cache results per query."
 put src/search.js <<'JS'
 // Finds teas whose name contains the query, in catalogue order.
 // Names are lowercased once, when the search is created, not on every keystroke.
@@ -76,9 +74,6 @@ commit "2026-12-03T09:45:00+01:00" "Rename names to lowerNames"
 commit "2026-12-03T10:05:00+01:00" "Re-run the flaky lint job"
 HEAD=$(git rev-parse HEAD)
 git push -q -u origin faster-search
-entry "2026-12-03T10:10:00+01:00" > /dev/null <<'EOF'
-{"kind": "check", "what": "unit tests pass", "run": ["node", "--test"]}
-EOF
 
 gh_state <<EOF
 {

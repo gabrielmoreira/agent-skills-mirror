@@ -42,6 +42,8 @@ open-artifacts send targets test blog
 open-artifacts send <作品> --to blog --field slug=hello
 ```
 
+加上 `--agent-may-send on`，你让 Agent 发时，它也能发到这里（见[让 Agent 替你发](../send.zh-CN.md#让-agent-替你发)）。
+
 ## 两个命令
 
 ```text

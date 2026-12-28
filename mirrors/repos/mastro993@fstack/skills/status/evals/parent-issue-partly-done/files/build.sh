@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # teabox: parent #40 (gift a tea subscription) has three sub-issues. #41 is done (PR #44 merged into main).
 # #42 is in flight: PR #46 is approved, its tests pass, and it is ready to merge, which is the user's call.
-# #43 is to do, blocked by #42, and a runner's question on it waits for the user's answer. There is no logbook
-# and no `wip:` note: the commits, PRs, and issues are the trail.
+# #43 is to do, blocked by #42, and a runner's question on it waits for the user's answer. There is no
+# `wip:` note: the commits, PRs, and issues are the trail.
 source ./lib.sh
 start_repo
 put package.json <<'JSON'

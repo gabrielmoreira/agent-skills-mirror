@@ -6,8 +6,10 @@ description: Use when designing or auditing WACV experiments, covering Applicati
 # WACV Experiments
 
 Use this to build evidence a WACV reviewer accepts in Round 1 instead of sending to Revise
-and Resubmit. The controlling idea: WACV reviews under **two tracks**, and each track has a
-different evidence bar. Facts are the WACV 2026/2027 cycles as read on 2026-07-09.
+and Resubmit. The controlling idea: WACV reviews by **track**, and each track has a
+different evidence bar. Facts are the WACV 2027 cycle as read on 2026-12-27; that cycle added a
+third track, Evaluations & Datasets, judged on whether the resource meaningfully advances a
+sub-area and whether the benchmarking is scientifically correct.
 
 ## Evidence by track
 
@@ -19,7 +21,7 @@ different evidence bar. Facts are the WACV 2026/2027 cycles as read on 2026-07-0
 | When does it fail? | Failure cases under the real condition | Ablation isolating the mechanism |
 | Is the gain real? | Uncertainty over sessions **and** seeds | Uncertainty over seeds; significance where small |
 
-The single most common WACV revision request is "you compared against baselines at their
+A predictable revision request is "you compared against baselines at their
 defaults, not under your constraint." Pre-empt it: an Applications claim is only supported if
 the baselines were given the same power/data/latency budget you operated under.
 
@@ -46,7 +48,7 @@ If any baseline was run only at its default and not under K, the comparison is n
 - Report variance: standard deviations over seeds, and for deployed/field systems over
   repeated sessions or devices, not a single run.
 - Do not overclaim when a gap is within the spread; say "within a small margin" and show the
-  numbers. WACV reviewers, being applications-minded, distrust hero runs.
+  numbers. A single best run does not show that a deployed system is reliable.
 - Keep the exact split, device, meter, and hyperparameters in the supplement so a Round 2
   reviewer can confirm nothing changed silently between rounds.
 
@@ -59,14 +61,14 @@ constraint (the low-power front end, the data-efficient step), not a generic lay
 
 ## Reverify each cycle
 
-- The two-track review criteria and any track-specific evidence expectations.
+- The track review criteria and any track-specific evidence expectations.
 - Whether specific reporting (compute, energy) is requested in the current guidelines.
 - Dataset licensing/anonymity rules for any data released with the paper.
 
 ## Output format
 
 ```text
-[Track] Applications / Algorithms
+[Track] Applications / Algorithms / Evaluations & Datasets
 [Works] headline metric under the required condition: <value ± spread>
 [Fair] baselines run under the same constraint: yes/no
 [Cost] latency/power/FLOPs on named device: <reported?>

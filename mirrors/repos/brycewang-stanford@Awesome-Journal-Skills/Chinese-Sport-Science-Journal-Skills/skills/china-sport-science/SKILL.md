@@ -1,13 +1,13 @@
 ---
 name: china-sport-science
-description: Use when targeting 《体育科学》(China Sport Science) — the China Sport Science Society flagship and top CSSCI sport-science journal (体育学). Apply to sport & exercise science spanning 运动人体科学 (生理/生化/生物力学/运动医学/体质健康), 体育人文社会学 (体育社会学/管理/经济/政策/史哲), 运动训练与竞技体育, 学校体育, 民族传统体育. Supports both natural-science experiments/interventions and social-science survey/qualitative/policy work; demands a real sport-science problem and discipline-appropriate rigor, not generic econometrics or pedagogy borrowed from other fields.
+description: Use when targeting 《体育科学》(China Sport Science) — the China Sport Science Society flagship and a CSSCI sport-science journal (体育学). Apply to sport & exercise science spanning 运动人体科学 (生理/生化/生物力学/运动医学/体质健康), 体育人文社会学 (体育社会学/管理/经济/政策/史哲), 运动训练与竞技体育, 学校体育, 民族传统体育. Supports both natural-science experiments/interventions and social-science survey/qualitative/policy work; demands a real sport-science problem and discipline-appropriate rigor, not generic econometrics or pedagogy borrowed from other fields.
 ---
 
 # 《体育科学》投稿（china-sport-science）
 
 ## 期刊定位
 
-中国体育科学学会主办，国内**体育学第一刊**（CSSCI、中文核心、AMI 权威、国家社科基金资助期刊）。它是一本**综合性体育科学**期刊，横跨**运动人体科学**（运动生理生化、生物力学、运动医学、体质与健康）与**体育人文社会学**（体育社会学、体育管理、体育经济、体育政策、体育史哲、学校体育、运动训练与竞技体育、民族传统体育）。核心要求是**真问题 + 学科规范的证据**：自然科学路径要实验/测试严谨、机制清楚；人文社科路径要问题意识、理论对话与方法规范。把别的学科（纯经济学政策评估、纯教育学经验总结）的稿子原样套进来，会显得"与体育学本体无关"。
+中国体育科学学会主办，学会旗舰刊（CSSCI 来源期刊）。它是一本**综合性体育科学**期刊，横跨**运动人体科学**（运动生理生化、生物力学、运动医学、体质与健康）与**体育人文社会学**（体育社会学、体育管理、体育经济、体育政策、体育史哲、学校体育、运动训练与竞技体育、民族传统体育）。核心要求是**真问题 + 学科规范的证据**：自然科学路径要实验/测试严谨、机制清楚；人文社科路径要问题意识、理论对话与方法规范。把别的学科（纯经济学政策评估、纯教育学经验总结）的稿子原样套进来，会显得"与体育学本体无关"。
 
 ## 触发时机
 
@@ -27,8 +27,8 @@ description: Use when targeting 《体育科学》(China Sport Science) — the 
 
 - **自然科学路径**：随机对照/交叉设计的运动干预、生理生化测试、生物力学测量与建模、运动表现与负荷监控；强调样本与对照、测量信效度、统计功效、可重复的测试方案
 - **人文社科路径**：问卷与量表（信效度、结构方程）、计量分析、政策与文本分析、深度访谈/田野、历史比较；强调问题意识与理论对话，而非堆变量
-- 跨学科混合方法可加分，但每条路径都要做规范
-- 描述性的体质/参与监测若揭示重要结构性事实，本刊比纯方法刊更接纳
+- 可用跨学科混合方法，但每条路径都要做规范
+- 描述性的体质/参与监测也可成稿，但须揭示重要的结构性事实
 
 ## 结构与写作
 
@@ -46,7 +46,12 @@ description: Use when targeting 《体育科学》(China Sport Science) — the 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索"《体育科学》 投稿须知 / 征稿简则 / 作者指南"，以期刊官网（中国体育科学学会主办）、官方采编系统或期刊官方 CNKI 页面为准；不要沿用二手代投网站格式
+- 官方投稿须知：<https://tykx.xml-journal.net/instruction-for-authors>（2026-12-27 读取，页面发布于 2024-10-24；官网与投稿系统入口见中国体育科学学会 <http://www.csss.cn/c210>）。不要沿用二手代投网站格式
+- 截至该日已核实的要点：
+  - 审稿：专职编辑与学科专家匿名审稿相结合；正文、文件名和文档属性中不得出现作者信息与基金信息，受访专家姓名、单位也要匿名
+  - 与《中国体育科技》是两个投稿系统，同时投两刊按一稿多投处理；不接收邮件或邮寄稿件；投稿人须为第一作者或通信作者，标注通信作者需上传师生关系证明或项目立项文件
+  - 人体试验和动物实验稿须同时提交伦理委员会审批证明；参考文献用著者-出版年制；原则上不刊学位论文节选
+  - 录用后付稿酬并寄样刊；须知正文未写篇幅、摘要字数上限，也未提及审稿费或版面费，需另行向编辑部确认
 - 核对是否要求匿名正文、作者信息页、基金信息单列、摘要/关键词/中图分类号、参考文献格式
 - 自然科学稿核对伦理审查与知情同意、试验注册（如适用）、数据与补充材料要求；人文社科稿核对是否需提供调查工具/访谈提纲
 - 若本 skill 与最新官方要求冲突，以官方要求为准

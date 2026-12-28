@@ -24,7 +24,7 @@ Default assumption: unless told otherwise, the target is **Molecular Cell** — 
 
 ## The single most important gate
 
-Molecular Cell editors triage **most submissions to rejection without external review**. The bar is **mechanistic depth + orthogonal validation + physiological relevance**, not novelty of the phenotype alone. The first question is never "is the result interesting?" — it is **"is the molecular mechanism established by independent methods, and does it operate in a physiological context?"** Route to `molcell-fit` first.
+Molecular Cell editors screen every submission and can decline it **without external review**. The bar is **mechanistic depth + orthogonal validation + physiological relevance**, not novelty of the phenotype alone. The first question is never "is the result interesting?" — it is **"is the molecular mechanism established by independent methods, and does it operate in a physiological context?"** Route to `molcell-fit` first.
 
 ## Routing table
 
@@ -32,8 +32,8 @@ Molecular Cell editors triage **most submissions to rejection without external r
 |----------------------------------------------------------------|-----------------------|
 | Not sure the mechanism is deep/validated enough for Mol. Cell  | `molcell-fit`         |
 | Mechanism is solid but the arc reads as a technique list       | `molcell-framing`     |
-| Main text over ~7,000 words; Discussion recaps Results         | `molcell-writing`     |
-| Figures over ~7; data hidden; stats/gels/structures off        | `molcell-figures`     |
+| Main text over 7,000 words; Discussion recaps Results          | `molcell-writing`     |
+| Figures over 7; data hidden; stats/gels/structures off         | `molcell-figures`     |
 | No Key Resources Table / Resource Availability incomplete      | `molcell-star-methods`|
 | No GEO/PDB/PRIDE deposition plan or accessions                 | `molcell-data`        |
 | Summary is long, structured, or names no mechanism             | `molcell-summary`     |
@@ -46,7 +46,7 @@ Molecular Cell editors triage **most submissions to rejection without external r
 
 1. `molcell-fit` — clear the mechanistic-depth + orthogonal-validation bar first
 2. `molcell-framing` — lock the single-mechanism arc (question → mechanism → physiological consequence)
-3. `molcell-writing` — Article structure and the ~7,000-word / ~7-item budget
+3. `molcell-writing` — Article structure and the 7,000-word / 7-item budget
 4. `molcell-figures` — finalize display items; show the data; blot/structure integrity
 5. `molcell-star-methods` — Key Resources Table + Resource Availability + QSA
 6. `molcell-data` — GEO/PDB/PRIDE deposition and the availability statement
@@ -88,8 +88,8 @@ stage                          status        next skill
 GATE: deep mechanism +         [in-progress] molcell-fit
       orthogonal validation
 single-mechanism arc           [todo]        molcell-framing
-article text + length (~7k w)  [todo]        molcell-writing
-figure budget (~7 items)       [todo]        molcell-figures
+article text + length (≤7k w)  [todo]        molcell-writing
+figure budget (max 7 items)    [todo]        molcell-figures
 STAR Methods + KRT + QSA       [todo]        molcell-star-methods
 data / code deposition         [todo]        molcell-data
 Summary                        [todo]        molcell-summary     (late)

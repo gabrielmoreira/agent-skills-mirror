@@ -5,7 +5,7 @@ One front view of your character: your agent builds it in Blender piece by piece
 ## Steps
 
 1. Copy the prompt.
-2. Save your picture as my-character.png in the project, then send the prompt.
+2. With Blender installed, send the prompt and your picture, my-character.png, to Claude Code or Codex.
 3. You get: A GLB for your game, a side by side with your picture and a turnaround.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -31,6 +31,8 @@ Give me a GLB I can put in my game, plus the side by side and a turnaround.
 ## Background
 
 Every time I turn a drawing into a 3D model with one of those generators, it comes out just okay, and some of the details are warped. One of my characters got a head full of little spikes for hair.
+
+The pieces in the prompt are from my picture, an old sea captain. Swap his mustache, coat and buttons for what yours has.
 
 On the far left is the picture I gave Astra. 27 minutes after I sent this prompt, the rest was a model in Blender, down to a back the picture never shows. Not perfect, but it's him.
 

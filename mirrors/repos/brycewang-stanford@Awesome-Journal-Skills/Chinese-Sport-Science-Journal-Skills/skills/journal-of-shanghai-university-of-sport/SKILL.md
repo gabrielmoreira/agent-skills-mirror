@@ -1,13 +1,13 @@
 ---
 name: journal-of-shanghai-university-of-sport
-description: Use when targeting 《上海体育大学学报》(Journal of Shanghai University of Sport, formerly 上海体育学院学报) — a top CSSCI comprehensive sport-science journal with a notably strong social-science / sport-management / policy profile and an internationalized outlook, while still publishing exercise science. Best for theoretically engaged sport social science, sport governance/industry/policy, and well-framed cross-disciplinary work; route applied/competitive training to 《中国体育科技》.
+description: Use when targeting 《上海体育大学学报》(Journal of Shanghai University of Sport, formerly 上海体育学院学报) — a CSSCI comprehensive sport-science journal with a notably strong social-science / sport-management / policy profile and an internationalized outlook, while still publishing exercise science. Best for theoretically engaged sport social science, sport governance/industry/policy, and well-framed cross-disciplinary work; route applied/competitive training to 《中国体育科技》.
 ---
 
 # 《上海体育大学学报》投稿（journal-of-shanghai-university-of-sport）
 
 ## 期刊定位
 
-上海体育大学（原上海体育学院）主办的 CSSCI 体育学顶尖学报。综合性，但以**体育人文社会学、体育管理与政策**见长，国际化与理论对话意识较强，同时也刊运动科学。核心要求是**问题意识 + 理论对话 + 方法规范**，对体育社会科学类稿件的理论分量要求高。纯应用 / 训练经验稿、缺理论框架的"对策建议"在这里偏弱。
+上海体育大学（原上海体育学院）主办的 CSSCI 综合性体育学报，以**体育人文社会学、体育管理与政策**见长，国际化与理论对话意识较强，同时也刊运动科学。核心要求是**问题意识 + 理论对话 + 方法规范**，对体育社会科学类稿件的理论分量要求高。纯应用 / 训练经验稿、缺理论框架的"对策建议"在这里偏弱。
 
 ## 触发时机
 
@@ -27,7 +27,7 @@ description: Use when targeting 《上海体育大学学报》(Journal of Shangh
 
 - 社科路径：问卷与量表（信效度、结构方程）、计量、政策与文本分析、比较研究、访谈 / 案例，强调与体育社会科学理论的实质对话
 - 自然科学路径：实验 / 测试 / 干预，交代受试者、对照、信效度、统计与伦理
-- 鼓励规范的混合方法与国际比较
+- 可用规范的混合方法与国际比较
 - 描述性事实若揭示重要结构，需提升到理论解释
 
 ## 结构与写作
@@ -40,13 +40,18 @@ description: Use when targeting 《上海体育大学学报》(Journal of Shangh
 ## 路由防误投
 
 - 本刊是"社科偏强的综合学报"通道；社科稿的理论分量是关键门槛。
-- 先比较：学科理论引领、综合分量最重 → `china-sport-science`；应用 / 竞技训练 → `china-sport-science-and-technology`；体育社会科学理论 / 思辨 → `journal-of-sports-research` / `sports-and-science`；体育史 / 民族传统体育 → `journal-of-chengdu-sport-university`；学校体育 → `journal-of-physical-education`。
+- 先比较：面向全学科的理论贡献 → `china-sport-science`；应用 / 竞技训练 → `china-sport-science-and-technology`；体育社会科学理论 / 思辨 → `journal-of-sports-research` / `sports-and-science`；体育史 / 民族传统体育 → `journal-of-chengdu-sport-university`；学校体育 → `journal-of-physical-education`。
 - 常见误投：体育只是案例的经济 / 管理实证应回经管刊（见 `cn-sport-journal-workflow`）。正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式 / 流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从上海体育大学 / 期刊官网、官方采编系统或官方 CNKI 页面开始核验，并说明核验日期。
-- 检索"《上海体育大学学报》 投稿须知 / 征稿简则 / 作者指南"，以官方页面为准；不要沿用二手代投网站格式
+- 官方投稿指南：<https://styb.cbpt.cnki.net/portal/journal/portal/client/news/styb_cf3e4a5c-2c9d-4fd9-8cbe-4ebfa7bfa9ae>（2026-12-27 读取，页面日期 2024-01-09）。不要沿用二手代投网站格式
+- 截至该日已核实的要点：
+  - 月刊；篇幅以 12000～18000 字为宜；中文题名不超过 20 字为宜，摘要 200～300 字，关键词 3～8 个；按官网论文模板排版
+  - 建议在首页附 500 字左右的“论文学术亮点说明”（核心学术问题、核心发现、对前人研究的补充与贡献）
+  - 不收审稿、查重费；录用后按版面收取一定发表费（约稿除外），金额未写明
+  - 指南未说明是否双盲审稿，请以投稿系统提示为准
 - 核对匿名正文、作者信息页、基金信息、摘要 / 关键词 / 中图分类号、参考文献格式
 - 社科稿核对是否需提供调查工具 / 访谈提纲；自然科学稿核对伦理与数据要求
 - 若本 skill 与最新官方要求冲突，以官方要求为准

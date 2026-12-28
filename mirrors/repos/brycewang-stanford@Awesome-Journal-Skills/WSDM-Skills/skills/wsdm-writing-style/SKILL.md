@@ -69,7 +69,7 @@ adjacent chair.
 
 ## The ethics section as prose, not boilerplate
 
-WSDM requires an ethical-considerations discussion and excludes it from the
+WSDM's call asks for an ethical-considerations discussion and excludes it from the
 page count. Reviewers can smell a template. Write it like a technical section:
 
 1. Name the specific population and data (whose behavior, collected how, under
@@ -84,7 +84,7 @@ page count. Reviewers can smell a template. Write it like a technical section:
 
 ## Compression without loss
 
-The 9-page inclusive budget (2026 anchor; see `wsdm-supplementary` for the
+The 9-page inclusive budget (2026 and 2027; see `wsdm-supplementary` for the
 arithmetic) rewards specific habits:
 
 - One idea per paragraph; delete paragraph-final summary sentences that repeat

@@ -147,7 +147,7 @@ flowchart TD
 
 ## 상세 에이전트 레퍼런스 {#detailed-agent-reference}
 
-이 요약은 각 스킬의 도메인과 핵심 규칙을 설명합니다. 원본은 스킬 자체의 SKILL.md입니다. 그 `## References` 섹션에 리소스 파일과 각 파일을 읽는 조건이 나와 있으므로, 이 페이지는 그 목록을 옮겨 적지 않습니다.
+이 요약은 각 스킬의 도메인과 핵심 규칙을 설명합니다. 원본은 스킬 자체의 SKILL.md입니다. 리소스 파일과 각 파일을 읽는 조건이 거기에 나와 있으므로, 이 페이지는 그 목록을 옮겨 적지 않습니다.
 
 ### oma-brainstorm
 
@@ -485,10 +485,10 @@ flowchart TD
 - 다른 곳에서 유사한 패턴 검색
 - 사용자나 활성 워크플로우가 요청했거나 CRITICAL/HIGH 버그일 때 `.agents/results/bugs/` 아래에 버그 보고서 작성 (양식: `resources/bug-report-template.md`)
 
-**사용하는 코드 인텔리전스 도구 (`oma-code` 또는 Gortex):**
-- `code_symbols` 또는 Gortex 심볼 탐색: 함수 위치 찾기
-- `code_references` 또는 Gortex 영향 분석: 모든 사용처 찾기
-- `code_search` 또는 Gortex 검색: 유사한 문제 찾기
+**사용하는 코드 인텔리전스 도구 (`oma-code`, Serena 또는 Gortex):**
+- `code_symbols`, `find_symbol` 또는 Gortex 심볼 탐색: 함수 위치 찾기
+- `code_references`, `find_referencing_symbols` 또는 Gortex 영향 분석: 모든 사용처 찾기
+- `code_search`, `search_for_pattern` 또는 Gortex 검색: 유사한 문제 찾기
 
 ---
 

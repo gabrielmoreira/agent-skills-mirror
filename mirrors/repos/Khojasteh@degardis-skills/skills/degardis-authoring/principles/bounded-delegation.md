@@ -5,15 +5,16 @@ applicability:
 - Before another agent instance is obtained or briefed to perform a coordinator-defined part of the work
 ---
 
-Use another agent only when it preserves coverage that independently resumable units cannot, avoids outcome-relevant elapsed-time harm, or supplies genuinely independent attention. Mere divisibility or duplicating work you could do yourself is not a reason; independently resumable work needs a handoff, not delegation.
+Use another agent only when it covers what this run cannot hold, avoids outcome-relevant elapsed-time harm, supplies genuinely independent attention, or finds a fact in material the work does not otherwise need. Mere divisibility or duplicating work you could do yourself is not a reason; without authority to delegate, work this run cannot hold needs a handoff.
 
-Before obtaining an instance, establish that the requester or standing instructions authorize it. If neither already grants it and the host does not forbid it, ask the requester. Finish the brief first. A reachable instance is not authorized, and an unbriefed worker starts before its boundary, authority, guidance, capability, and return contract exist.
+Before obtaining an instance, establish that the requester or standing instructions authorize it. A request that allows a lookup allows a unit to make it, when the unit only finds a fact, changes nothing, reaches nothing this run may not, and runs on an instance the host shows to be less costly. For any other unit, if neither grants it and the host does not forbid it, ask the requester. Finish the brief first. A reachable instance is not authorized, and an unbriefed worker starts before its boundary, authority, guidance, capability, and return contract exist.
 
-Delegate only a slice that is all three:
+Delegate only a slice that is all four:
 
 - **Bounded:** it names what it covers and excludes in checkable terms.
 - **Authorized:** the worker may read and change everything the slice needs, and knows what it may not do.
-- **Disjoint:** no two live slices mutate the same material, and the coordinator does not touch a live unit's mutation surface or treat its partial state as settled. A unit stays live until its stop is observed.
+- **Disjoint:** no two live slices mutate the same material, and the coordinator does not touch a live unit's mutation surface or treat its partial state as settled. A unit stays live until its stop is observed. Material is anything two of them can both change, not only what the outcome is made of. Working state can be such material, depending on the host: where a delegate runs in the coordinator's session, it finds the same store or scratch location, so when its guidance has it keep a record there, such as one of its progress, it can overwrite the coordinator's or another unit's without either noticing. Establish from the host and the unit's guidance what each unit will change, including what it changes only in order to work. Unless the host is shown to keep those things separate for each instance, give each unit its own, which neither the coordinator nor any other unit changes; where a thing cannot be given separately, let the units that need it run one after another.
+- **Whole:** a unit that reads content for a judgment makes that judgment itself; it never returns a summary for another to judge from.
 
 Replication is different from shared mutation. Multiple observers may inspect one fixed surface only when the question genuinely varies by observer, all units are read-only, each judges independently without seeing the others' conclusions, and synthesis occurs once after every observer has returned or observably stopped.
 

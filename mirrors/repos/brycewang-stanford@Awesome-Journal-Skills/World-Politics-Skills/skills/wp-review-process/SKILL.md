@@ -20,12 +20,16 @@ no opinion, policy, theory-only, historical, or journalistic pieces) before and 
 
 1. **Triple-blind.** Reviewing is "based on the anonymity of the author and the confidentiality of
    readers' and editors' reports." **Author anonymity is preserved through the editorial
-   decision-making process.** Reviewers and handling editors are anonymous to authors. **All**
+   decision-making process.** Author names are hidden from reviewers, and from
+   editors until after the final decision; reviewer names are not revealed to authors. **All**
    manuscripts — including commissioned review articles — go through triple-blind review.
 2. **Reviewers.** Referees are drawn from the social-science community; published articles "have usually
    been reviewed by **at least two non-Princeton reviewers** and often … one of the editors."
+   Two negative reviews mean automatic rejection; when reviews split, the board deliberates further
+   (editorial policies, Hopkins Press page).
 3. **Timeline.** Authors "can expect to receive decisions on their submissions **within four months**"
-   (a norm, not a guarantee — 待核实).
+   in the contributor guidelines; the journal's own authors page
+   now says **four to six months**. Plan for the longer figure.
 4. **Scope screening.** A paper deemed inappropriate for World Politics may be **withdrawn from
    consideration** by the editors. Out-of-scope categories: opinion pieces, policy pieces, articles
    expounding political theory, historical articles, current-affairs/journalistic narratives.
@@ -33,6 +37,16 @@ no opinion, policy, theory-only, historical, or journalistic pieces) before and 
    and substantive literatures; analytic clarity and logic; explicit research design and appropriate
    methods; substantively important conclusions — with separate expectations for quantitative and
    qualitative work. Read the live guidelines before submitting.
+
+## AI use
+
+- The journal and Johns Hopkins University Press do not treat AI as an author; work "coauthored" by AI
+  is not accepted, and AI help in the writing phase (including generating the reference list) is
+  discouraged. Any other use (translation, editing or proofreading, formatting, figures, cleaning code
+  or data) should be disclosed **in a prominent location in the submitted manuscript**, naming the tool
+  and how it was used.
+- The current authors page reportedly says that submissions not immediately desk rejected are run, in
+  whole or in part, through an AI detector (search rendering only; 需复核). Word the disclosure so it does not identify the authors.
 
 ## Ethics / human subjects
 

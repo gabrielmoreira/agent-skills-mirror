@@ -1,6 +1,6 @@
 ---
 name: jedpsych-open-science-and-transparency
-description: Use when meeting the Journal of Educational Psychology's open-science requirements — the Transparency and Openness subsection stating data/materials/analysis-code availability with persistent identifiers, JARS-compliant reporting, preregistration disclosure (encouraged, not mandatory), and Open Science Badges. Prepares compliance for masked review; it does not waive requirements.
+description: Use when meeting the Journal of Educational Psychology's open-science requirements — the Transparency and Openness subsection stating data/materials/analysis-code availability with persistent identifiers, JARS reporting (encouraged), preregistration disclosure (encouraged, not mandatory), and Open Science Badges. Prepares compliance for masked review; it does not waive requirements.
 ---
 
 # Open Science & Transparency (jedpsych-open-science-and-transparency)
@@ -8,9 +8,9 @@ description: Use when meeting the Journal of Educational Psychology's open-scien
 The Journal of Educational Psychology follows APA's transparency-and-openness framework. Manuscripts
 include a **Transparency and Openness subsection** that states whether **data, materials, and analysis
 code** are deposited in **trusted repositories with persistent identifiers** — or states that they are
-unavailable (with reasons). Reporting follows **JARS**; **preregistration is encouraged but not
+unavailable (with reasons). Authors are encouraged to follow **JARS**; **preregistration is encouraged but not
 mandatory** (disclose status and link); and **Open Science Badges** (Open Data, Open Materials,
-Preregistered) are available with a signed disclosure form (检索于 2026-06；以官网为准). Prepare this
+Preregistered) are available with a signed disclosure form (检索于 2026-12-28；以官网为准). Prepare this
 early — and keep every shared link **anonymized** for masked review.
 
 ## When to trigger
@@ -23,20 +23,23 @@ early — and keep every shared link **anonymized** for masked review.
 
 ## What JEP expects (verify current wording on the official page)
 
-1. **Transparency and Openness subsection.** State, for **data**, **materials**, and **analysis code**,
+1. **Transparency and Openness subsection**, at the end of the Method section. Empirical papers, meta-analyses
+   included, must meet the TOP "disclosure" level. State, for **data**, **materials**, and **analysis code**,
    whether each is openly available, available under restriction, or unavailable — and where (repository +
    **persistent identifier / DOI**). If something is not shared, say so and why.
-2. **JARS reporting standards.** Follow the APA Journal Article Reporting Standards for your design
+2. **JARS reporting standards.** The guidelines "encourage" authors to consult JARS; treat it as the working
+   standard anyway, since the sample transparency statement cites it. Follow the APA Journal Article Reporting Standards for your design
    (quantitative, qualitative, or mixed methods), and **JARS-REC** for race, ethnicity, and culture
-   reporting. Meta-analyses follow the meta-analysis reporting standards.
-3. **Preregistration (encouraged).** Disclose whether the study was preregistered and provide the registry
-   link; report deviations from the plan. Preregistration is weighed favorably but is not required.
-4. **Persistent identifiers.** Use trusted repositories (OSF, ICPSR, Dataverse, Zenodo) with DOIs — not
+   reporting (an APA standard the JEP guidelines do not name; 需复核). Meta-analyses follow the meta-analysis reporting standards.
+3. **Preregistration (encouraged).** Articles must state whether or not any work was preregistered, and give
+   the registry link if so; report deviations from the plan. Preregistration is encouraged but not required.
+4. **Persistent identifiers.** Use trusted repositories (ICPSR, Dataverse, Zenodo) with DOIs — not
    transient personal links.
 5. **Open Science Badges.** Optionally earn Open Data, Open Materials, and Preregistered badges; each
    requires a **signed badge disclosure form** submitted as supplemental material.
 6. **Anonymize for masked review.** Repository and preregistration links must not reveal author identity
-   (use anonymized views); strip identifying metadata.
+   (e.g., a Dataverse Anonymous Preview URL or a figshare private link for data; an anonymized view-only link
+   for an OSF registration); strip identifying metadata.
 
 ## Build-it-right checklist
 
@@ -65,13 +68,13 @@ against the journal's current submission guidelines.
 ```
 Transparency and Openness
 Data:        De-identified student-level data for the trial are available
-             at OSF (DOI 10.XXXX/osf.io/abcde) with a codebook; raw
+             at Harvard Dataverse (DOI 10.XXXX/abcde) with a codebook; raw
              identifiable data are governed by the district agreement and
              available via application (path described).
 Materials:   The intervention protocol, fidelity rubric, and comprehension
-             measures (license permitting) are deposited (DOI 10.XXXX/osf.io/fghij).
+             measures (license permitting) are deposited (DOI 10.XXXX/fghij).
 Analysis:    Analysis code (R, lme4 / lavaan) reproduces all reported values
-             in a fresh session; a run log is included (DOI 10.XXXX/osf.io/klmno).
+             in a fresh session; a run log is included (DOI 10.XXXX/klmno).
 Preregistration: The design, hypotheses, and analysis plan were preregistered
              before data collection (osf.io/pqrst); one ATI analysis is
              reported as exploratory. Reporting follows JARS (and JARS-REC).
@@ -120,5 +123,5 @@ Preregistration: The design, hypotheses, and analysis plan were preregistered
 
 ## Supplementary resources
 
-- [`../../resources/external_tools.md`](../../resources/external_tools.md) — OSF, ICPSR, Dataverse, Zenodo, JARS checklists, preregistration templates, DOIs
+- [`../../resources/external_tools.md`](../../resources/external_tools.md) — ICPSR, Dataverse, Zenodo, OSF Registries, JARS checklists, preregistration templates, DOIs
 - [`../../resources/official-source-map.md`](../../resources/official-source-map.md) — Transparency and Openness, JARS, preregistration, and Open Science Badge policy

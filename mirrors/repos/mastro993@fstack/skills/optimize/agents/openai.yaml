@@ -1,0 +1,5 @@
+interface:
+  display_name: "Optimize"
+  short_description: "Bring one number to its target, one measured attempt at a time"
+policy:
+  allow_implicit_invocation: false

@@ -75,10 +75,10 @@ the location of the change so the editor can verify quickly.
 【Two-reviewer reconciliation】identification vs policy resolved + explained? [Y/N]
 【Core protected】implication still calibrated to the design? [Y/N]
 【Anonymity + package updated】[Y/N]
-【Next】resubmit via Wiley Research Exchange
+【Next】resubmit via Wiley Authors (no fee for resubmission)
 ```
 
 ## Supplementary resources
 
-- [`../../resources/official-source-map.md`](../../resources/official-source-map.md) — decision categories and review-model guardrails
+- [`../../resources/official-source-map.md`](../../resources/official-source-map.md) — review model, portal and resubmission-fee facts
 - [`../../../shared-resources/empirical-methods/reviewer-objection-checklist.md`](../../resources/shared/empirical-methods/reviewer-objection-checklist.md) — pre-empt the identification objections before they recur

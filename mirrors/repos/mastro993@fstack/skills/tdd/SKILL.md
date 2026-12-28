@@ -1,7 +1,6 @@
 ---
 name: tdd
-description: Change behavior test-first, in small red, green, refactor steps.
-disable-model-invocation: true
+description: Use when the user asks for test-first, TDD, or red-green work.
 compatibility: Needs the project's test runner.
 ---
 

@@ -145,11 +145,11 @@ for (const mode of ['agent-native', 'rem-enhanced']) {
     assert.equal(reset.code, 0, reset.lines.join('\n'));
     const requests = readFileSync(String(process.env.REM_REQUEST_CAPTURE), 'utf8').trim().split('\n').map(line => JSON.parse(line));
     assert.deepEqual(requests[0].args, ['rem', 'judge', '--json']);
-    assert.ok(requests[1].batch.run_id.startsWith('20261016-0000-local-'));
-    // The first two requests were refused; these are the night after the reset.
+    assert.equal(requests[1].batch.run_id, '20261019-0500');
+    // The first two requests were refused; this is the night after the reset, sent before the older ones.
     const versions = requests.slice(2).map(request => request.batch.halves.flatMap((half: { sessions: { trace_id: string }[] }) => half.sessions.map(row => row.trace_id)));
-    assert.deepEqual(versions, [['quiet.v1'], ['first.v2']], 'a session waiting in several saved nights is uploaded once');
-    assert.equal(requests[3].batch.run_id, '20261020-0500-part1');
+    assert.deepEqual(versions, [['first.v2', 'quiet.v1']], 'a session waiting in several saved nights is uploaded once');
+    assert.equal(requests[2].batch.run_id, '20261020-0500');
     assert.equal(readLessons(store).length, 3, 'the cloud handles the grown version after reset');
     assert.deepEqual(pendingSessions(), []);
   });
@@ -196,7 +196,7 @@ test('a saved request that cannot be edited keeps its bytes and logs the risk wi
   const store = makeStore(config);
   writeCodexSession(config.codex_root, 'kept-lesson', [codexMeta('kept-lesson', '/n'), codexUser('write the report'),
     codexAssistant('done'), codexFailedTest(), codexUser('No, read the report back')], Date.parse('2026-10-18T01:00:00Z'));
-  const broken = join(store, 'staging', '20261018-0600', 'cloud-request.json');
+  const broken = join(store, 'staging', '20261017-0600', 'cloud-request.json');
   writeJson(broken, {});
   writeFileSync(broken, '{unfinished request');
   const result = run(store, new Date('2026-10-18T12:00:00Z'), 'u', new Writer());
@@ -205,7 +205,7 @@ test('a saved request that cannot be edited keeps its bytes and logs the risk wi
   assert.equal(readFileSync(broken, 'utf8'), '{unfinished request');
   assert.equal(existsSync(join(store, 'staging', '20261018-0500', 'cloud-request.json')), false);
   const log = readFileSync(join(store, 'staging', '20261018-0500', 'run.log'), 'utf8');
-  assert.ok(log.includes('cloud run 20261018-0600 request not edited: SyntaxError:'));
+  assert.ok(log.includes('cloud run 20261017-0600 request not edited: SyntaxError:'));
   assert.ok(log.includes('full request kept, cloud may judge locally learned sessions again after reset'));
 });
 

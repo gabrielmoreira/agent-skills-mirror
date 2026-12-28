@@ -208,13 +208,18 @@ so it shows what it counts) and the categories present. Each marketplace is read
 (`marketplaces.entries`): one that is slow or cannot be read is marked in the menu and says why where its cards would
 be, with Retry, and the others show. A card (`gallery/TemplateCard.tsx`) shows its first picture,
 its name (an **Official** mark only for the official marketplace's) and summary in the page's language (else its own),
-the built-in type a template is based on (or **Own page**), where a third party's comes from, **Installed** or
-**Update available**, and for an official one how often it was installed ("1,234 installs", `GalleryEntry.installs`;
-nothing when the daemon does not know, or it is 0); the card opens its details and **Use** beside it calls the store's `startTemplate`. The details
-(`gallery/GalleryDetail.tsx`) add the pictures (large, with a strip of them), a line with the source, version, license
-and base, the description, the start form's fields (**You'll be asked**), and a box with whether it reaches any site
-and the capabilities it uses (the package's own once it is read), the line every agent session is told, and its
-SKILL.md behind **Show them** (`types.preview`, read when they open; under the installed id for an update, so it says
+the built-in types a template makes as chips in their own colors (`TypeChips`; or **Own page**), its license when that is
+not MIT (`licenseView` in `gallery/logic.ts`: one whose words say "confirmation pending" is **License pending**), where a
+third party's comes from, **Installed** or **Update available**, and for an official one how often it was installed
+("1,234 installs", `GalleryEntry.installs`; nothing when the daemon does not know, or it is 0). The card calls the
+store's `startTemplate`; over its picture are **Quick look** and **Copy prompt** (`CopyTemplate`: the prompt of
+`gallery/template-prompt.ts`, none for a template no agent could use by its address), which the quick look has too.
+The details (`gallery/GalleryDetail.tsx`) have the pictures (large, with a strip of them) and under them a table of the
+category, version, license, original design, author, source and homepage (`gallery/DetailFacts.tsx`; addresses are linked
+only when they are `https:`); beside them, scrolling apart, the name and buttons, **Ask your agent**, the description
+(the package's own once it is read, when the listed one was cut), the start prompts, the start form's fields (**You'll be
+asked**) and a box with whether it reaches any site and the capabilities it uses (the package's own once it is read),
+the line every agent session is told, and its SKILL.md behind **Show them** (`types.preview`, read when they open; under the installed id for an update, so it says
 what the update changes from the installed copy, with the same `Changes` Settings → Types shows, and its warnings).
 
 The details' buttons are beside the name, at the top right, and stay there as they scroll: **Use this template** (the
@@ -264,7 +269,8 @@ prompt with the template's address and the language only. A language chosen in e
 
 Both sit in one frame (`components/StartFrame.tsx`): the template on the left, with the line that starts it from any
 conversation (`startCommand` in `start-command.ts`, following the form; a marketplace's template by its entry), the form on the right, and at the foot who takes
-the work (`components/StartTarget.tsx`) with one button. Who can be picked is the host's `PageHost.targets`
+the work (`components/StartTarget.tsx`), **Copy prompt** (what the form makes so far, copied; nothing is made) and the button
+that goes on. Who can be picked is the host's `PageHost.targets`
 (`choices()`, `models(adapter)`, `storage`), grouped by `startTargets` in `start-target.ts`: conversations already open,
 apps that start by themselves, apps opened with the message filled in, and Copy prompt. The form opens on the one used
 last, never on an open conversation unless the person picks it. The choice goes to the host as `create`'s fourth argument
@@ -274,9 +280,9 @@ browser, never what was typed. A host without `targets` has two buttons instead,
 The start form (`components/StartDialog.tsx`; its fields, `useStartForm` and `StartFields`, are in
 `components/StartFields.tsx`) has on screen what `startFormLayout` says: the required inputs and one for material, the start prompts, the
 language (the type's own field for it, when `languageFieldOf` finds one) and a line for anything else; the other inputs
-wait under More options. It opens on its first start prompt; a start prompt that names one of a template's bases (`base` in its
-`templates`) picks that base when it is chosen (`selectStartPrompt` in `start-form.ts`), and the form opens on the
-first prompt's base.
+wait under More options, and with them which base to make, when the template has several. It opens on Auto for both the
+start prompt and the base (a sole start prompt is picked, and its base with it); a start prompt that names one of the
+template's bases (`base` in its `templates`) picks that base when it is chosen (`selectStartPrompt` in `start-form.ts`).
 
 On a narrow page ([below](#a-narrow-page)) the details take the whole page, and their buttons go to its footer
 (`.oa-pfoot`): Use this template across it, then Install, Update or Uninstall, a failure's words above them.

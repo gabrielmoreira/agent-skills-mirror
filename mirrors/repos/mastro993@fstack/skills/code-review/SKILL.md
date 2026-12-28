@@ -20,7 +20,7 @@ You orchestrate: finders look, verifiers try to disprove, and only what survives
 
 1. **Pin.** Run `bash <skill-dir>/scripts/collect_context.sh [--strictness S] [TARGET]`. Use only the `key=value` lines it prints; the files in the work dir are for the subagents. On failure, give the reason in one line, name existing refs close to an unresolved one, and stop.
 2. **Gate.** Stop with one line, and how to get a review anyway, on `state=` `CLOSED` or `MERGED`, `draft=true`, `bot_author=true`, `reviewed=true`, or `size=trivial`, unless the user asked to review it anyway.
-3. **Find.** `passes=` lists the passes, each with its file `finder-<pass>.md`; add `spec` when the user stated requirements or a spec file. Start the finders in one message, as REVIEW agents:
+3. **Find.** `passes=` lists the passes, each with its file `finder-<pass>.md`; add `spec` when the user stated requirements or a spec file. Start the finders in one message:
    - `size=small`: one **general** finder with the files of every pass but spec, plus one for spec when listed.
    - `size=large`: one per pass; with `groups=` above 1, one bugs and one security finder per group.
 
@@ -36,7 +36,7 @@ You orchestrate: finders look, verifiers try to disprove, and only what survives
    Write your candidates to <work_dir>/candidates-<pass>[-<group>].json, a JSON array (empty if none) of {"pass", "path", "start_line", "end_line", "problem", "trigger", "evidence", "fix"} with lines at head, and reply with one line: how many, per file.
    ```
 
-4. **Verify.** Split the candidates by file, whole files and about 6 each, and start one verifier per share, in one message, as REVIEW agents. Add nothing of your own to the brief:
+4. **Verify.** Split the candidates by file, whole files and about 6 each, and start one verifier per share, in one message. Add nothing of your own to the brief:
 
    ```text
    You are a verifier of a code review. Read and follow <skill-dir>/references/verifier.md, <skill-dir>/references/exclusions.md, and the Severity table in <skill-dir>/references/output-format.md.

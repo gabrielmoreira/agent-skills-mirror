@@ -99,7 +99,7 @@ def list_attachments(session_path):
 
 def strip_attachments(session_path, dry_run=False, no_backup=False,
                       types=None, keep_recent=None, drop_all=False,
-                      include_free=False, policy=None, *, preview_objects=None):
+                      include_free=False, policy=None, *, preview_objects=None, keep=()):
     """Drop superseded attachments, re-parenting their children.
 
     Parameters:
@@ -154,6 +154,8 @@ def strip_attachments(session_path, dry_run=False, no_backup=False,
             candidates = objs[:-keep_n] if keep_n else list(objs)
 
         for obj in candidates:
+            if obj.get("uuid") in keep:
+                continue
             if not include_free and envelope_rendered_chars(obj) == 0:
                 # Renders to nothing: dropping it buys no context, and every
                 # deletion is one more chain rewire. Skip it.
@@ -170,7 +172,9 @@ def strip_attachments(session_path, dry_run=False, no_backup=False,
     if uuids and not dry_run:
         objects, messages_removed, parents_rewired, _ = remove_objects_and_rewire(objects, uuids)
         save_session(session_path, objects, create_backup=not no_backup)
-    elif uuids and preview_objects is None:
+    elif uuids and preview_objects is not None:
+        preview_objects[:] = remove_objects_and_rewire(objects, uuids)[0]
+    elif uuids:
         # Dry run: still compute the rewire count so the report is honest.
         _, messages_removed, parents_rewired, _ = remove_objects_and_rewire(
             [dict(o) for o in objects], uuids

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `vibex-ai/vibex` — 26 default patterns, 15 followed patterns, 50 file(s) materialized.
+Mirror of `vibex-ai/vibex` — 26 default patterns, 15 followed patterns, 53 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `vibex-ai/vibex` — 26 default patterns, 15 followed patterns, 50 fil
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 15 |
-| Files         | 50 |
+| Files         | 53 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -108,21 +108,24 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | ✓ | [`deploy/relay/README.md`](deploy/relay/README.md) |
 | 34 | ✓ | [`deploy/server/README.md`](deploy/server/README.md) |
 | 35 | ✓ | [`docs/operations/ios-unsigned-install.md`](docs/operations/ios-unsigned-install.md) |
-| 36 | → | [`docs/architecture/acp-runtime.md`](docs/architecture/acp-runtime.md) |
-| 37 | → | [`docs/architecture/baseline.md`](docs/architecture/baseline.md) |
-| 38 | → | [`docs/architecture/model-routing.md`](docs/architecture/model-routing.md) |
-| 39 | → | [`docs/architecture/ui-boundary.md`](docs/architecture/ui-boundary.md) |
-| 40 | → | [`docs/architecture/workspace-map.md`](docs/architecture/workspace-map.md) |
-| 41 | → | [`docs/im-channels.md`](docs/im-channels.md) |
-| 42 | → | [`docs/licenses/README.md`](docs/licenses/README.md) |
-| 43 | → | [`docs/operations/release.md`](docs/operations/release.md) |
-| 44 | → | [`docs/platform/support-matrix.md`](docs/platform/support-matrix.md) |
-| 45 | → | [`docs/remote/protocol-v2.md`](docs/remote/protocol-v2.md) |
-| 46 | → | [`docs/remote/ssh-runtime.md`](docs/remote/ssh-runtime.md) |
-| 47 | → | [`docs/specs/README.md`](docs/specs/README.md) |
-| 48 | → | [`docs/tui/architecture.md`](docs/tui/architecture.md) |
-| 49 | → | [`docs/tui/README.md`](docs/tui/README.md) |
-| 50 | → | [`README.md`](README.md) |
+| 36 | ✓ | [`sdk/create-vibex-plugin/README.md`](sdk/create-vibex-plugin/README.md) |
+| 37 | ✓ | [`sdk/vibex-plugin-api/README.md`](sdk/vibex-plugin-api/README.md) |
+| 38 | ✓ | [`sdk/vibex-plugin-ui/README.md`](sdk/vibex-plugin-ui/README.md) |
+| 39 | → | [`docs/architecture/acp-runtime.md`](docs/architecture/acp-runtime.md) |
+| 40 | → | [`docs/architecture/baseline.md`](docs/architecture/baseline.md) |
+| 41 | → | [`docs/architecture/model-routing.md`](docs/architecture/model-routing.md) |
+| 42 | → | [`docs/architecture/ui-boundary.md`](docs/architecture/ui-boundary.md) |
+| 43 | → | [`docs/architecture/workspace-map.md`](docs/architecture/workspace-map.md) |
+| 44 | → | [`docs/im-channels.md`](docs/im-channels.md) |
+| 45 | → | [`docs/licenses/README.md`](docs/licenses/README.md) |
+| 46 | → | [`docs/operations/release.md`](docs/operations/release.md) |
+| 47 | → | [`docs/platform/support-matrix.md`](docs/platform/support-matrix.md) |
+| 48 | → | [`docs/remote/protocol-v2.md`](docs/remote/protocol-v2.md) |
+| 49 | → | [`docs/remote/ssh-runtime.md`](docs/remote/ssh-runtime.md) |
+| 50 | → | [`docs/specs/README.md`](docs/specs/README.md) |
+| 51 | → | [`docs/tui/architecture.md`](docs/tui/architecture.md) |
+| 52 | → | [`docs/tui/README.md`](docs/tui/README.md) |
+| 53 | → | [`README.md`](README.md) |
 
 ---
 

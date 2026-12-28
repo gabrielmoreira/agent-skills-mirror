@@ -314,6 +314,14 @@ clone a working tree or synchronize arbitrary files.
   global one. A request whose context already names a proxy keeps it.
   `TestSyncTakesItsOwnProxy`, `TestSyncProxySaved`,
   `settings-sync-proxy.test.cjs`.
+- A redirect on the server's own origin is followed as it is. One to
+  another origin is followed for a read alone, as a WebDAV drive answers one
+  with a signed address of its storage, and with no sign-in, header of the
+  user's or `Referer` (`redirect.Bare` in
+  [`redirect.go`](../../internal/redirect/redirect.go)). Any other request
+  isn't sent on: Go would resend a PUT's body with a 307 and turn it into a
+  GET with a 302, whose 200 read as uploaded. WebDAV's error names the
+  address it points to. `TestDAVSignInStaysAtItsServer`.
 
 ## What stays on each computer
 
@@ -1600,7 +1608,9 @@ was changed here). `Status` gives them as the view's `libraryLeft` and
 `libraryProblems`, dropping a problem settled since (`library.Unsettled`:
 Update fetched the skill), and Settings › Sync shows them in red under the
 status (`askPreviewRows` in syncfiles.js; `TestSyncSkillsBySourceAndLeftOut`,
-`sync-library-left.test.cjs`). A restore (`backup.Restore` through the
+`sync-library-left.test.cjs`). `magpie webdav` (and `s3`, `azure`, `drive`,
+`github`) prints both under its status too (`libraryLines` in
+webdav_cli.go), for a computer with no window. A restore (`backup.Restore` through the
 restore and plan paths) doesn't record them yet.
 
 Skill and local plugin files carried by `readSkillsMax` leave dependency

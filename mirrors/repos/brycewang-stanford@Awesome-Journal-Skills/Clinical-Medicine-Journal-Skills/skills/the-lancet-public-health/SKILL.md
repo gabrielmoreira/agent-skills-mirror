@@ -17,8 +17,10 @@ addressing inequalities or the social determinants of health. The defining misfi
 individual-level clinical study (a drug or device effect in patients) with no
 population, policy, or equity dimension — that belongs in a clinical journal. This skill
 is a **fit / venue-selection / re-framing** aid; it is not clinical or regulatory advice
-and does not replace the journal's current instructions for authors. Before submitting,
-re-check the live The Lancet Public Health author instructions.
+and does not replace the journal's current instructions for authors. It is a
+fully open access title (article processing charge on acceptance), unlike the hybrid Lancet
+specialty journals in this bundle. Before submitting, re-check the live The Lancet Public
+Health author instructions.
 
 ## When to trigger
 
@@ -51,9 +53,11 @@ re-check the live The Lancet Public Health author instructions.
 - Studies must have a clear population-level question and an appropriate population
   denominator; individual-level clinical endpoints alone do not establish public-health
   relevance.
-- The applicable reporting guideline and completed checklist are expected: STROBE for
-  observational studies, CONSORT (incl. cluster-CONSORT) for trials, PRISMA for reviews,
-  GATHER for global-health estimates, and modelling-reporting standards where relevant.
+- Papers must be reported to the applicable guideline (the author guide asks for CONSORT
+  details with a randomised trial and names no checklist upload for other designs):
+  STROBE for observational studies, CONSORT (incl. cluster-CONSORT) for trials, PRISMA for
+  reviews, GATHER for global-health estimates, and modelling-reporting standards where
+  relevant.
 - Trials and pre-specified evaluations require prospective registration; protocols and
   analysis plans are expected, with cluster/stepped-wedge design detail where used.
 - Observational and natural-experiment claims must address confounding, secular trends,
@@ -80,11 +84,29 @@ re-check the live The Lancet Public Health author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and Lancet
   anchors, then cite the current The Lancet Public Health page you checked.
-- Search the live site for "The Lancet Public Health information for authors" and follow
-  the current version.
+- Official author guidelines:
+  https://www.thelancet.com/pb-assets/Lancet/authors/tlpubh-info-for-authors.pdf
+  (edition of August 2026; publisher PDF read 2026-12-27, because the HTML author pages
+  returned HTTP 403).
+- Verified essentials, as of that date:
+  - Articles: up to 3500 words (4500 for randomised trials; manuscript text only) with
+    30 references; semistructured summary up to 250 words in five paragraphs
+    (Background, Methods, Findings, Interpretation, Funding); a Research in context
+    panel without references.
+  - Reviews: up to 4500 words and 75 references. Studies of global health estimates should
+    follow GATHER. Single-anonymised review: in-house assessment, then at least two peer
+    reviewers and a statistician.
+  - Trials: CONSORT 2025, prospective registration, and a full protocol (with the
+    statistical analysis plan if there is one). Observational studies: STROBE, submitted
+    with their protocols. If AI tools helped prepare the manuscript (beyond basic
+    grammar or spelling checks), an AI declaration goes at the end of it.
+  - Submission is free, but this is a fully gold open access journal: an article
+    processing charge applies on acceptance to all full-length peer-reviewed article
+    types, with discounts and waivers. The amount is at
+    https://www.thelancet.com/open-access (not read).
 - Re-check article types, structured-summary and Research in context format, and
   word/reference/figure limits.
-- Confirm registration where applicable, the reporting checklist
+- Confirm registration where applicable, the reporting guideline
   (STROBE/CONSORT/PRISMA/GATHER), protocol/model specification, role-of-funding-source,
   and data/code-sharing statement.
 - Re-check IRB/ethics and consent or data-governance approvals, ICMJE authorship and
@@ -95,7 +117,7 @@ re-check the live The Lancet Public Health author instructions.
 ## Pre-submission self-check
 
 - [ ] The study has a genuine population-level question, denominator, and policy/equity consequence.
-- [ ] The correct reporting checklist (STROBE/CONSORT/PRISMA/GATHER) is completed and attached.
+- [ ] The report follows the applicable guideline (STROBE/CONSORT/PRISMA/GATHER), and the full protocol is ready to submit with trials and observational studies.
 - [ ] Trials/evaluations are registered where applicable; protocol or model specification is provided.
 - [ ] Confounding, secular trends, ecological bias, and missing data are addressed; causal language matches the design.
 - [ ] Modelling assumptions, uncertainty, and data sources are transparent; code/data sharing is planned.
@@ -107,7 +129,7 @@ re-check the live The Lancet Public Health author instructions.
 - Small or local descriptive surveys with no generalizable population-health implication.
 - Modelling with opaque assumptions, no sensitivity analysis, or undocumented data sources.
 - Ecological analyses with overstated individual-level causal claims.
-- Missing reporting checklist, registration (where applicable), or data-governance approvals.
+- Reporting that departs from the applicable guideline, or missing registration (where applicable) or data-governance approvals.
 - Narrow scope without international or policy relevance, better suited to a regional or clinical venue.
 
 ## Re-routing decision

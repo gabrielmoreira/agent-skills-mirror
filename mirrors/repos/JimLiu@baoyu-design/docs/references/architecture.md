@@ -52,7 +52,7 @@ across modules must be accessible to the declaration emitter, even inside a libr
 | Whiteboard | `packages/whiteboard-core`, `packages/whiteboard-editor` |
 | Sheets | `packages/sheets-core`, `packages/sheets-editor` |
 | Data | `packages/data-core`, `packages/data-editor` |
-| Docs | `packages/docs-core`, `packages/docs-editor` |
+| Docs | `packages/docs-core`, `packages/docs-editor` (its second page, `draw.html`, is where an export's diagrams and formulas are drawn: by the computer's Chrome for `packages/type-server/src/docs/draw.ts`, or in a hidden frame of the editor where the host has none) |
 | Motion | `packages/motion-core`, `packages/motion-stage`, `packages/motion-audio`, `packages/motion-export`, `packages/motion-editor` (`motion-core`'s `./film-store` entry, the store's names, shapes, limits and split, is what the daemon reads a film's source ZIP with; its `./ink` entry, how a drawing on a comment is read into marks, is shared with `slides-editor` and `whiteboard-editor`). Core reads timed cards. The stage draws them in the player and in `motion-tools.html`, which carries the fonts for offline stills. |
 
 ### Shared UI, canvas, export & WASM
@@ -617,7 +617,7 @@ when its controller is released, another replaces it or the page reloads.
     `AGENT_PROMPT_VERSION` changes with the text. The install preview carries the template's line as
     `promptLine`, and an update that changes it `changes.promptLine` (`previewPromptLine`).
   - `ArtifactData`: `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch`.
-  - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID.
+  - `ArtifactComments`: `read`, `reply`, `resolve`, `reopen`, `wait`. The daemon and remote MCP resolve a thread ID against the full list before checking its delivery state or previous reply. Writes use the resulting full ID. `reply`, `resolve` and `reopen` write only in a thread that was sent to the agent (it has `agent`) or, with `asked_in: "chat"`, in one the person asked about in the conversation; else they answer `NOT_SENT_NOTE`. The rule is `mayAnswerThread` in `packages/protocol/src/comment-threads.ts`, for both. Nothing can check `asked_in`: it keeps an agent out of threads between people unless it was asked, and is not a permission.
   - Only MCP clients declaring the `io.modelcontextprotocol/ui` extension get `ShowArtifact`.
     If the extension lists `mimeTypes` it must include `text/html;profile=mcp-app`. In `packages/daemon/src/mcp-app.ts`,
     `clientAppMode` selects a read-only preview for `clientInfo.name` equal to `codex-mcp-client` (Codex Desktop),
@@ -708,18 +708,40 @@ when its controller is released, another replaces it or the page reloads.
   `commandWindows` uses Node to resolve the launcher relative to `process.env.PLUGIN_ROOT` and import it as a file URL.
   Passing the launcher as the first argument after `node -e` keeps `process.argv.slice(2)` identical to the Unix
   command. Both PowerShell and `cmd.exe` are covered in `packages/daemon/test/codex-plugin.test.ts`.
-- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which Claude Code's plugin starts the first time a session uses the skill, `"when": "on-skill-invoke:open-artifacts:open-artifacts"`, and which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), a background `Stop` hook where Claude Code runs no monitor (its desktop app, `CLAUDE_CODE_ENTRYPOINT=claude-desktop`: `open-artifacts watch --rewake`, `asyncRewake` in the plugin's `hooks.json`; it long-polls `session.idle`, `idle-wait.ts`, which answers 1.5 s after the last message came to the session's inbox and takes nothing from it, then ends with exit code 2, so Claude Code starts a turn whose `UserPromptSubmit` hook takes the inbox; one wait a session, a newer one ends the older with `replaced`; `none` for a session that owns no artifact; while one is open a wake to that inbox answers `nudged: true`; it does not count as use of the daemon, and after a restart the hook asks again), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses (and in `structuredContent` where a result has one, which Claude Code gives its model alone; the command line sends `tools.call` with `take: false`, which leaves the inbox to the hooks of a session that has run one of a turn, `Daemon.turnHooks`, unless the call reads comments: a script's output is not the agent's to read), or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
+- **Wake routing**: When a user clicks **Send to agent** in the Shell, comments go to the session that owns the artifact: live to a connected Harness API adapter of its harness (`wake.deliver`), else into the daemon inbox (an adapter's `held` answer also lands there, without the profile's nudge: the app starts the turn itself), delivered via app-specific hooks (`packages/daemon/harnesses/<name>.json`), background monitors/extensions (`open-artifacts watch`, which Claude Code's plugin starts the first time a session uses the skill, `"when": "on-skill-invoke:open-artifacts:open-artifacts"`, and which exits once its parent, or past any shells the first ancestor that is not one, is gone: `lifeline.ts`), a background `Stop` hook where Claude Code runs no monitor (its desktop app, `CLAUDE_CODE_ENTRYPOINT=claude-desktop`: `open-artifacts watch --rewake`, `asyncRewake` in the plugin's `hooks.json`; it long-polls `session.idle`, `idle-wait.ts`, which answers 1.5 s after the last message came to the session's inbox and takes nothing from it, then ends with exit code 2, so Claude Code starts a turn whose `UserPromptSubmit` hook takes the inbox; one wait a session, a newer one ends the older with `replaced`; `none` for a session that owns no artifact, has nothing in its inbox and used no artifact in the last 24 hours (`HarnessHub.usedLately`: one that did can be picked on the page), so other sessions with the plugin keep no process; while one is open a wake to that inbox answers `nudged: true`; it does not count as use of the daemon, and after a restart the hook asks again), channel notices from the stdio bridge (`mcp --channel`, optionally Claude Code's plugin: on `wake/state` with `via: "inbox"` for an artifact its session owns, a one-line `notifications/claude/channel` naming the artifact and no comment text, which takes nothing from the inbox), the `messages` array in tool responses (and in `structuredContent` where a result has one, which Claude Code gives its model alone; the command line sends `tools.call` with `take: false`, which leaves the inbox to the hooks of a session that has run one of a turn, `Daemon.turnHooks`, unless the call reads comments: a script's output is not the agent's to read), or `ArtifactComments {action: "wait"}`. `session.attach` takes the inbox; what an adapter took on a re-attach and could not hand on comes back with `inbox.return` (`Inbox.giveBack`: an open wait takes it, else it waits again ahead of newer messages). Taking an inbox (`Inbox.take`, or an open wait taking a message as it comes) and putting messages back report it through `Inbox`'s `taken`/`returned` options, and `WakeRouter.deliverWaiting` sends `taken` itself once what waited went live (an `artifacts.assign`); the daemon then broadcasts `wake/state` with `via: "taken"` (or `"inbox"`) per artifact that key owns, and the Shell's Ask pane marks what it sent delivered (`takenSent`).
 - **Whether a session listens** (`Daemon.wakesOwner`, `TypeApiPresence.wakesIdle`; the page's "Waiting for the agent" or "… gets this on its next turn: send it a message to start one"): `HarnessHub.idleWake` says who starts a turn in an idle session of the harness, `app` (a connected adapter that takes wakes, a nudge, a `live` wake), `none` (`wakesIdle: false`), or `session` (hooks, no adapter and no nudge: Claude Code). For `session` the daemon looks at the owner session: a turn runs, `IdleWaits.listening`, a monitor or channel bridge of it reads the Library events (`watchWakes` names itself with `?monitor=<harness>&session=…`, or `pids` and `workspace`), an MCP events stream is open, or the Orca waker claims it. `IdleWaits.listening` holds for 10 s after a wait's time was up or a turn of a session that waited before ended (its hook waits again in a moment), and for 20 s after a wait woke the session (Claude Code starts the turn); a wait whose process went away ends it at once. Each change goes to the type servers only, as a `presence` event. A monitor from before `monitor=` does not count until its session starts again: the page then asks for a message although one is not needed. `ArtifactView.owner.wakesIdle: false` says the same to the Shell, which hears of a change as `harness/changed`. `listening.test.ts` and `rewake-hook.test.ts` hold it.
 - **Local copies of published artifacts** (`ArtifactRemote.mode: "local"`, the default of a new publish; none is `live`,
   as is what a computer publishes that signed in with a preset's token, `LinkHub.startMode`).
   `remote` alone does not mean "edited on the site": code that asks this asks `mode !== 'local'` (the view address, the
   redirect of `/a/<id>`, forwarded tool calls, comments, titles, data refresh, history), while sharing uses the remote in
   both modes and the address for other people is always the site's.
+  - *Which one the person sees* (`shell/components/WorkMode.tsx`): rows in the title's menu (`TitleMenu.tsx`), with the
+    state, the next step and the other way of working, on the daemon's page and on the site's (the owner's, with a
+    computer linked or a way back). In the bar only live work shows, as an icon in the title's button; a local copy shows
+    nothing, so `CopyStatus.tsx` tells a copy that waits for the person (`copyTrouble`: a conflict, a sign-in, a failed
+    sync) once in a toast with the step to take. A live artifact whose site is away says `offline` in its status and
+    stays live; `notSent` says that Docs and Sheets keep nothing written meanwhile.
+  - *The way back from the site's page* (`WORK_HERE_PARAMS`, protocol `work-here.ts`): the redirect of `/a/<id>` adds
+    the daemon's loopback origin and a key (`WorkHereKeys`: an HMAC with a secret of this run) to the site's address,
+    for the person's own artifact, a loopback `Host`, and a site whose `hello` says `features.here`. An Electron view
+    gets it only when its request has `open_artifacts_here=1`, as Desktop's have. The site keeps the two parameters
+    through its sign-in; its Shell remembers them for that user (`lib/work-here.ts`) and takes them off the address.
+    "Work on a local copy" waits until all is saved and goes to
+    `/a/<id>?open_artifacts_work=local&open_artifacts_here_key=<key>` on this computer: a small page
+    (`packages/daemon/src/work-here.ts`, never in a frame) that posts `artifacts.sync.mode`, says how it goes, and opens
+    the artifact. It starts by itself only with the right key, or in an app whose view ticket came with it; else it has
+    a button, as any web page can write such a link. The site never calls the daemon. A page that was told of no
+    computer (opened by its link, in a browser that never came from one) has a plain link instead, to the same page at
+    the default port with no key (`USUAL_HERE`, `usualWayHere`), in a new tab since nothing may answer there; the daemon
+    then asks. A daemon before 0.39 takes no such link and sends it back to the site, which the menu says. On a phone,
+    and in a frame, there is only the sentence.
   - *Service* (`packages/daemon/src/replica/`, `Replicas` in `types.ts`): keeps the copy, decides when it syncs and
     syncs it. Everything else only calls it. `refusal` says why an artifact cannot be local: `site`, for a type whose files
     only its type server writes (`store: "doc"` or `"workbook"`: Docs, Sheets) on a site whose last `hello` did not say
-    `features.stores` (kept with the remote, so that it is known offline). When the site says it later, nothing turns
-    local by itself; when it stops saying it, the copies stay and their status says why they wait.
+    `features.stores` (kept with the remote, so that it is known offline). `GET artifacts.sync` that would answer `site`
+    asks the site again first, for at most 2 s (`Replicas.statusNow`), and the library's menu and the Share panel read a
+    refused status each time they open; a `hello` that says something else is told to the open pages (`LocalCopies.siteOffers`).
+    When the site says it later, nothing turns local by itself; when it stops saying it, the copies stay and their status says why they wait.
   - *A sync*: hash the folder; ask the site once for all its copies (`link.changes?since=&after=`); with nothing new on
     either side, stop there; else `link.manifest`, download what differs, and join three ways, base, local and site
     (`replica/merge/`, pure, by the type's own format). Then one atomic `link.files` with `if_match`, and only after it
@@ -1107,11 +1129,23 @@ when its controller is released, another replaces it or the page reloads.
   `browserProblem`, `BrowserMedia` (a `notOnSite` kind state the Settings row shows) and the site route all refuse it
   `unsupported`, and the plugin contract warns when `kinds` lists it. Hourly limits default to the protocol's
   `MEDIA_KIND_DEFAULT_LIMITS` (music 10, video 4, others 30), for a viewer's sources and a plugin's `perHour` alike.
+- **Captions and coverage** (`packages/type-server/src/captions.ts`, `src/docs/coverage.ts`): `read-captions` is one of
+  the type server's own actions (`SERVER_ACTIONS`, so every type but the page kinds has it): `cuesOf` reads `.vtt`,
+  `.srt`, `json3` and timed text into cues without the repeats of rolling captions, `captionsText` writes them under the
+  chapters of yt-dlp's metadata, and `captionTrackOf` picks the one track by `language`, not by the `-orig` ending, which
+  each dub of a video has too. A Docs tab's `coverage` counts the words of each `##` section (`amountOf`: a Han or kana
+  character is one, so is any other word) against the cues of the same minutes. Its floors by pair of scripts
+  (`coverageFloor`) were set on finished transcripts. Both read files of this computer: a hosted site refuses them
+  (`unsupported`, `LINK_REFUSED_ACTIONS`), and the daemon runs them on a link's local copy (`LOCAL_ACTIONS`,
+  `LOCAL_RENDERS`).
 - **Sending an artifact to another service** (the contract in `packages/protocol/src/send.ts`, the service in
   `packages/daemon/src/send/`, for people [Sending a doc](../send.md)): two halves that know nothing of each other. The type
   converts: a target takes an artifact when the `format` enum of the type's `export` action lists the target's format
   (`article`, `docx`, `markdown`, …; `article` is HTML with inline styles and its pictures as files, `facts: true` what a
-  send form shows). The daemon delivers: `SendService` (`send/service.ts`) fills in what was left out, runs the export
+  send form shows). A diagram or formula, of a code block or in a line of text, is written in two passes (docs-core's `article.ts`): the first
+  lists it as a picture to draw, by its source; whoever makes the article has `articleDrawingPage` drawn, and the second
+  pass gets what became of each (`drawn`). Copy HTML does the same in the page's own browser
+  (docs-editor's `topbar/drawn-export.ts`). The daemon delivers: `SendService` (`send/service.ts`) fills in what was left out, runs the export
   (`Tools.sendSource`, up to 5 minutes, into a temporary folder it checks and removes; inside the artifact's `exports/`
   when the artifact is confined to a workspace), hands the file to a `SendProvider` (`send/provider.ts`) and keeps a
   record for the next update. One send runs per artifact and target, for 10 minutes at most; a cancel, a time limit and a
@@ -1127,15 +1161,20 @@ when its controller is released, another replaces it or the page reloads.
   - Sign-in (`send/signin.ts`) is OAuth with PKCE. `send.callback` is another site sending the browser back, so it is the
     one route without the origin check: its `state` works once, for ten minutes, on this computer's own address only. It
     is not in `browserRoutes`, and `send.signin` is refused over HTTPS owner access.
-  - `SEND_LIBRARY_ROUTES` (`sendCall` in `daemon.ts`): `send.set`, `.remove`, `.test`, `.signin` and `.signout` refuse an agent's
-    session at every access level (`PersonAct` `send-targets`); `.upload`, `.start` and `.cancel` are delegated as sharing is
-    (`send`). A page names pictures by reference only, a process with the token by path too. Each write has an `audit:`
+  - `SEND_LIBRARY_ROUTES` (`sendCall` in `daemon.ts`): `send.set`, `.remove`, `.test`, `.signin`, `.signout` and `.agent` refuse an agent's
+    session at every access level (`PersonAct` `send-targets`); `.upload` is delegated as sharing is (`send`). `agentSendsTo`
+    is the one rule for `.start` and `.cancel`, the tool and the command line, and a target's view carries its answer as
+    `agent`: `draft` (a send there only makes a draft in the person's own account, `sendsDraftOnly`: a known provider that
+    `leaves` a `draft`, never a program that says so), `access` (`agentAccess` lets agents share), `allowed` (the person
+    turned on `agentMaySend` for this target with `.agent`) or `refused`. The service asks (`SendCaller.permit`) with the
+    target as it is when the send begins. `applySendSet` keeps `agentMaySend` as it keeps a secret: another account or
+    program drops it. A page names pictures by reference only, a process with the token by path too. Each write has an `audit:`
     line. The Shell asks `send.facts` of every artifact with `probe=1`: one that cannot be sent is then answered
     `{unsupported}`, not refused, so its console stays clean. The streams get `send/progress` and `send/changed`. A running send keeps the daemon from idling out or switching
     runtimes.
   - `Artifact call send` (`Tools.sendOp`) is the daemon's own action, as `media` is, and `open-artifacts send`
     (`cli-send.ts`) the command line. Both keep the fields of the send they replace when they leave them out. A site
-    answers `unsupported`. Artifact's `openWorldHint` is set when a target is set up and agents may send.
+    answers `unsupported`. Artifact's `openWorldHint` is set when there is a target agents may send to.
 - **Pages and connectors** (`packages/daemon/src/page-mcp.ts`, `PageMcpService`): one `ConnectorsHost`
   (`packages/server-sdk/src/connectors/`) for the computer, over `<home>/connectors.json`. Type servers reach it through
   the Type API (`mcp.tools`, `mcp.call`; `DaemonConnectors` in `connectors/daemon-connectors.ts` forwards `_api/mcp/*`,
@@ -1434,7 +1473,9 @@ when its controller is released, another replaces it or the page reloads.
   at most that one. `artifacts.assign { id, session }` takes a session key that `harnesses` lists as live, with a
   session id, or one it lists in `recent`: a session seen in the last 24 hours (`sessions.json`) that is not attached,
   of an app whose profile `nudge` can run now (`HarnessHub.recentSessions` with `nudgeReady` in `nudge.ts`, at most 5
-  an app, the latest first). For a recent one the nudge command is run and awaited first, with `handOverPrompt` as its
+  an app, the latest first), one whose background hook listens (`waiting`, `IdleWaits.listening`), or one of an app
+  without a nudge that runs a hook turn and used an artifact in the last 24 hours (`running`; `HarnessHub.used`, kept as
+  `usedAt` in `sessions.json`). The last two take the artifact at once: their hook hands over what waits. For another the nudge command is run and awaited first, with `handOverPrompt` as its
   text (`takeOverPrompt` for an empty artifact, else adopt and read it first); only when it succeeds is the session
   made the owner and `handOff` run, so what waited is in its inbox for the turn that was started; a failed command
   answers 502 `unavailable` and changes nothing. It refuses an artifact that has an owner (`conflict`) unless the
@@ -1647,7 +1688,9 @@ when its controller is released, another replaces it or the page reloads.
   `app.desktopWindowStatus` `available`/`blocked`; a known answer holds 10 minutes, none 30 s, and the hook route reads
   it as soon as a hook names a pane, so a server with a screen is told apart from the app),
   `DaemonOptions.openInOrca` (default `openPageInOrca`; `null` never) gets the session's `workspace` and the
-  `view_url`. Nothing runs when `OPEN_ARTIFACTS_BROWSER` is `none`/`off`/`0`/`false`, for an address that is not
+  `view_url`. Nothing runs when `OPEN_ARTIFACTS_BROWSER` is `none`/`off`/`0`/`false` (`browserOff` in `packages/protocol`,
+  which every opener of ours asks: `systemBrowse`, the type servers' `open --browser` and, in its own words, the
+  launcher's), for an address that is not
   http(s), a workspace that is not an absolute folder, or no command line (`hostProgram('orca')`). It runs Orca's
   command line without a shell, in the workspace, with `ORCA_CLI_CWD`, `ORCA_WORKTREE_ID`, `ORCA_WORKSPACE_ID`,
   `ORCA_TERMINAL_HANDLE`, `ORCA_PANE_KEY`, `ORCA_TAB_ID` and `ORCA_ENVIRONMENT` left out of its environment (the daemon
@@ -1823,7 +1866,8 @@ when its controller is released, another replaces it or the page reloads.
   `localizedInputs`, `localizedStartPrompts`, each cut to `TEMPLATE_LIMITS`). `startFormLayout` says what is on screen
   at once and what waits under More options, and finds the type's own language field (`languageFieldOf`, by its choices:
   `languages.ts`, which also keeps the person's picks in this browser). `startPromptText` (`start-prompt.ts`) makes the one
-  prompt of it all, a long value after the list in tags named by its input; Copy copies that text, and Start calls the
+  prompt of it all: the options as a list, any other long value after it in tags, and the material (`takesFiles`: `source`
+  and `files` inputs) last, in tags named by its input that carry its label; Copy copies that text, and Start calls the
   host's `create(type, into, start, to)` with a `StartRequest` (`base`, `prompt`, `values`, `files`, and that text as
   `request`). `startCommand` (`start-command.ts`) makes the short line for a conversation, naming the
   template as its prompt's address does (`commandName`: `<slug>@<marketplace>`, else its id). `StartFrame.tsx` is the frame
@@ -1846,9 +1890,9 @@ when its controller is released, another replaces it or the page reloads.
   `startRequestFor` checks the start before anything is made. The request is `request` word for word (at most
   `TEMPLATE_LIMITS.request`), with a `note` apart from it (`WakeSourceRequest.note`: the artifact is made already, and
   the chosen start prompt's words when one was picked) that the message's text and `artifacts.start` add after the person's words and the page does
-  not show; without `request` it is `startRequestText` (omitting optional `select` values left on Auto, keeping `default: true` booleans turned off as `no`, the files as `- Files:`) and no note. Multiple start prompts default to **Auto** (`prompt: null`, or an explicit `id: "auto"` prompt, `isAutoPrompt`) and optional `select` inputs without a default start on **Auto** (`""`, or `"auto"`, `isAutoOption`): `startPromptText` and `startCommand` omit Auto choices so the agent decides unless the person selects or enters a constraint. Leaving **What to make** on Auto—or picking a start prompt that names no base—beside prompts that name a base leaves it to the agent (`startPromptLeavesBase` in protocol's `template.ts`): the form
+  not show; without `request` it is `startRequestText` (omitting optional `select` values left on Auto, keeping `default: true` booleans turned off as `no`, the files as `- Files:`) and no note. Multiple start prompts default to **Auto** (`prompt: null`, or an explicit `id: "auto"` prompt, `isAutoPrompt`) and optional `select` inputs without a default start on **Auto** (`""`, or `"auto"`, `isAutoOption`): `startPromptText` and `startCommand` omit Auto choices so the agent decides unless the person selects or enters a constraint. With several bases, leaving **What to make** on Auto—or picking a start prompt that names no base—leaves the base to the agent (`startPromptLeavesBase` in protocol's `template.ts`): the form
   sends no `base` and its prompt says so (`baseLeftToAgent`, `start.baseLeft`), the artifact is made as the first base,
-  and the note (`openBaseNote`, with or without `request`) has the agent keep it or make the other one, copy `sources/`
+  and the note (`openBaseNote`, with or without `request`) has the agent keep it, also when unsure, or make the other one, copy `sources/`
   and delete this one. `artifacts.create` puts it in the `unowned` inbox (`stageStartRequest`: a wake whose request id starts with
   `START_REQUEST_PREFIX`, `start_`, its text with URLs as written) and answers `prompt: startedTakeOverPrompt` (adopt,
   no title, so the page's copy stays the one `artifacts.ask` knows) and `files`. `artifacts.source` is the person's
@@ -1950,7 +1994,8 @@ when its controller is released, another replaces it or the page reloads.
   package, so no file, address or marketplace passes by. `hostTemplate` is the other half: every list, preview and
   update shows a template with the bases the app offers and without the start prompts of the others (`TypeRegistry.list`,
   `asOffered` in `marketplaces.ts`, `offeredManifest` in `type-packages.ts`), while `declaredBase` keeps what the
-  manifest names, for its starter folders.
+  manifest names, for its starter folders. Under `scriptless`, `bringsCode` judges only the starters of the bases the app
+  offers (`offeredStarters` for a list and a package, `folderBringsCode` for an installed one).
   `sameSourceOnly` is asked where something would be fetched: `entriesOf` (reading a list), `entryPlace` (pictures and
   packages), `fetchLimited` (redirects), `Statistics.installs`. `DaemonState.host` is the file's sha256: `servesHost` in the
   kit replaces a daemon of another file and does not use one that leaves it out.
@@ -1968,7 +2013,12 @@ when its controller is released, another replaces it or the page reloads.
   and `allowedMarketplaces` (`marketplaceAllowed`: exact `marketplaceSourceText`, or a GitHub one without `#ref`). A
   `Place` reads a source: `githubPlace` (`GET {api}/repos/<o>/<r>/commits/<ref>` with `Accept:
   application/vnd.github.sha`, files from `{raw}/<o>/<r>/<commit>/<path>`, `git/trees/<commit>?recursive=1` only when
-  there is no lock; `OPEN_ARTIFACTS_GITHUB_API` / `_RAW`), `urlPlace` (no listing) and `directoryPlace` (realpath
+  there is no lock; when the API fails as `unreachable`, its hourly limit's 403 or 429 included, `githubCommit` takes the
+  commit from `GET {git}/<o>/<r>.git/info/refs?service=git-upload-pack` (`parseGitRefs`), and says the API's failure when
+  that does not settle it; `OPEN_ARTIFACTS_GITHUB_API` / `_RAW` / `_GIT`, the last asked by default only while the other
+  two are GitHub's own; the official marketplace's first read, when GitHub fails as `unreachable` or `timeout`, takes the
+  website's `/templates/official.json` instead: `OFFICIAL_LIST_PATH`, `OfficialList`, `officialCopy`, at
+  `officialSiteUrl()`, never with `sameSourceOnly`), `urlPlace` (no listing) and `directoryPlace` (realpath
   inside, no links). `fetchLimited` is https (or loopback http), `credentials: 'omit'`, manual same-scheme redirects,
   `MARKETPLACE_LIMITS` sizes and `MARKETPLACE_FETCH_MS`. `fetchMarketplace` reads `marketplace.json` (else
   `.open-artifacts/marketplace.json`) and the lock beside it; entries come from the lock, else each manifest is read;

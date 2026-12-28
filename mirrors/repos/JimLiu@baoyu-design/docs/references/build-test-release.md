@@ -19,7 +19,7 @@ node scripts/build-skill.mjs   # The skill (skills/open-artifacts/) and its OMP 
 node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + marketplace manifests
 ```
 
-`scripts/build.mjs` keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under `dist/server/editors/`) and verifies every server-backed type in `dist/server/` at the end of a full build. `scripts/vendor-types.mjs`, `scripts/build-skill.mjs`, `scripts/build-plugins.mjs`, `scripts/build-npm.mjs`, `scripts/build-sea.mjs`, `plugins/dsh/scripts/build.mjs`, and `apps/desktop/scripts/build-runtime.ts` all fail fast if any built-in editor (`editors/<type>/index.html`) or required runtime file is missing, so partial or concurrent builds cannot produce broken skills, plugins, npm packages, or desktop runtimes.
+`scripts/build.mjs` keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under `dist/server/editors/`) and verifies every server-backed type in `dist/server/` at the end of a full build. `scripts/vendor-types.mjs`, `scripts/build-skill.mjs`, `scripts/build-plugins.mjs`, `scripts/build-npm.mjs`, `scripts/build-sea.mjs`, `plugins/dsh/scripts/build.mjs`, and `apps/desktop/scripts/build-runtime.ts` all fail fast if any built-in editor (`editors/<type>/index.html`), the page a doc's export draws diagrams and formulas in (`editors/docs/draw.html`) or required runtime file is missing, so partial or concurrent builds cannot produce broken skills, plugins, npm packages, or desktop runtimes.
 
 `scripts/plugin-wrappers.mjs` is shared by `build-skill.mjs` and `build-plugins.mjs`. `build-plugins.mjs` writes `dist/plugins/<name>/` (a plugin's own files, bundled where needed, plus the skill in `skills/open-artifacts/`, or at the plugin's root for a plugin in `SKILL_AT`: WorkBuddy, which loads every `SKILL.md` under a plugin's `skills/`, and Kimi Work, which takes a plugin's root `SKILL.md` as its only skill when its manifest names no `skills`; the build refuses plugin files where the skill goes); `build-skill.mjs` also writes the same plugin files without the skill to `skills/open-artifacts/vendor/agent-plugins/<name>/`, with the marketplace files in `vendor/agent-plugins/marketplace/`. The `open-artifacts agents` command installs from that folder, so the skill, the npm package `@openartifactsai/cli`, Desktop's runtime (`apps/desktop/scripts/build-runtime.ts`) and every plugin's copy of the skill carry it, and `scripts/vendor-types.mjs` checks it is there. A unit test (`packages/daemon/test/agent-apps-files.test.ts`) asserts a plugin the engine assembles from the skill is identical to `dist/plugins/<name>/`; it skips itself until `npm run build`, `node scripts/build-skill.mjs` and `node scripts/build-plugins.mjs` have run. After changing a plugin's files, run both skill and plugin builds.
 
@@ -206,6 +206,12 @@ happens to be running on the machine (its hub file is looked for under `~/.gemin
 absolute path or on `PATH` (Codex's `nudge`) is not looked for under it. `helpers.ts` does not set this one, so pass
 the preload when running a daemon test file by hand. `session-starter.test.ts` checks that the variable hides an app
 running in the person's home.
+
+No test opens anything on the screen of the person who runs it. `scripts/test-env.mjs` and `e2e/lib/no-browser.mjs`
+(which `e2e/lib/target.mjs` imports) always set `OPEN_ARTIFACTS_BROWSER=none` and `OPEN_ARTIFACTS_DESKTOP_LAUNCH=off`;
+a test of opening sets them itself, with a stand-in for the opener. The e2e suites also have stand-ins for `open` and
+`xdg-open` first on `PATH`: a suite in which something asks to open a page all the same fails and names the link (see
+`e2e/README.md`).
 
 `scripts/test-env.mjs` also sets `OPEN_ARTIFACTS_PASEO`, `OPEN_ARTIFACTS_ORCA`, `OPEN_ARTIFACTS_APP_LINKS` (the apps
 opened by their links: `app-links.ts`) and `OPEN_ARTIFACTS_RELEASE_NOTES` to `off` unless they are set, and so does `e2e/lib/target.mjs` (`helpers.ts` always sets Paseo and Orca): a

@@ -17,7 +17,7 @@ submission-process page because deadlines, file types, and size limits are cycle
   full-paper deadline. IJCAI 2027 lists "Full paper, including appendix" for January 11,
   2027, with no separate later supplement deadline.
 - Respect file type and size rules. IJCAI 2027 allows up to 50MB of supplementary
-  material in PDF or ZIP format (verified 2026-11-23).
+  material in PDF or ZIP format (verified 2026-12-27).
 - Anonymize every file, archive name, directory name, path, metadata field, license header,
   screenshot, notebook output, and URL.
 - Verify that ZIPs open, contain deterministic paths, and do not include cache files, hidden
@@ -41,8 +41,9 @@ artifact before assembling.
 A planning paper has a soundness theorem, a 40-domain coverage table, and a planner
 implementation. Decision: the theorem statement and a condensed coverage summary stay in the
 body; the proof and the full 40-domain table go to the Technical Appendix; the planner plus a
-deterministic instance generator and seeds go in the ZIP; nothing from a prior IJCAI rejection
-goes anywhere except the Resubmission File. This keeps the paper self-contained while giving a
+deterministic instance generator and seeds go in the ZIP; nothing from a prior rejection
+goes in the package, unless the form asks for a separate Resubmission File. This keeps the paper
+self-contained while giving a
 skeptical search/planning reviewer a re-runnable artifact.
 
 ## Reviewer pushback and the venue-specific fix

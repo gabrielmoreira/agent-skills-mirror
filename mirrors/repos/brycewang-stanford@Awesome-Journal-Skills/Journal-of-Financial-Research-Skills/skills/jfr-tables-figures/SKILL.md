@@ -1,6 +1,6 @@
 ---
 name: jfr-tables-figures
-description: Use to finalize the main tables and figures of a 《金融研究》 (Journal of Financial Research) manuscript to journal house style — trimming over-wide regression tables, standardizing significance/standard-error notes, and ensuring continuous numbering of tables, figures, equations, and footnotes.
+description: Use to finalize the main tables and figures of a 《金融研究》 (Journal of Financial Research) manuscript to journal house style — trimming over-wide regression tables, standardizing significance/standard-error notes, and ensuring continuous numbering of tables, figures, and equations (footnotes restart on each page).
 ---
 
 # 表格与图（jfr-tables-figures）
@@ -14,10 +14,10 @@ description: Use to finalize the main tables and figures of a 《金融研究》
 
 ## 该刊体例要点（详见 resources/journal-profile.md）
 
-- 正文标题、**表格、图、等式、脚注分别连续编号**
+- 正文标题、**表格、图、等式分别连续编号**；脚注①②③每页单独编号
 - 标题编号：一级"一、二、三"，二级"（一）（二）（三）"，三级"1. 2. 3."，四级"(1) (2) (3)"
 - 论文篇幅约 **2 万字**，主表数量要克制——把次要结果放稳健性/附录
-- 体例以官网最新《来稿须知》为准，投前复核
+- 体例以官网最新《投稿指南》为准，投前复核
 
 ## 主表设计原则
 
@@ -39,7 +39,7 @@ description: Use to finalize the main tables and figures of a 《金融研究》
 ## 执行桥（StatsPAI / Stata MCP）
 
 表格图形**从拟合结果生成**，不要手抄数字。完整映射见
-[`execution-with-mcp`](../../resources/shared/empirical-methods/execution-with-mcp.md)。《金融研究》是中文金融顶刊，企业金融因果链 + 资产定价的多重检验(factor-zoo)。
+[`execution-with-mcp`](../../resources/shared/empirical-methods/execution-with-mcp.md)。《金融研究》是中文金融学期刊，企业金融因果链 + 资产定价的多重检验(factor-zoo)。
 
 - **表：**`etable`（多列）或 `did_summary_to_latex` 直接从 `result_id` 生成。
 - **图：**`plot_from_result` / `enhanced_event_study_plot` / `event_study_table`，坐标单位与
@@ -52,7 +52,7 @@ description: Use to finalize the main tables and figures of a 《金融研究》
 - [ ] 主回归表 ≤ 7 列，核心系数突出
 - [ ] 表注：聚类层次、标准误类型、显著性符号、样本量、R²
 - [ ] DID/IV 的识别信息在表内（处理时点 / 第一阶段 F）
-- [ ] 表格/图/等式/脚注分别连续编号
+- [ ] 表格/图/等式分别连续编号；脚注每页单独编号
 - [ ] 金融变量单位与口径统一
 - [ ] 事件研究/IRF 等关键图齐备且自洽
 
@@ -84,9 +84,9 @@ description: Use to finalize the main tables and figures of a 《金融研究》
 | "平行趋势在哪看？" | 识别缺图证 | 补事件研究图，文字不替代图 |
 | "金融变量是比率还是水平、年化没？" | 口径混乱 | 全表统一单位口径并标注 |
 
-## 校准锚点
+## 校准锚点（除注明官网要求外，为本包经验归纳，未附统计依据）
 
-本刊论文篇幅约 2 万字，主表数量克制，事件研究图与脉冲响应图常作为识别的主证据优先于文字呈现。表/图/等式/脚注分别连续编号。具体体例以官网最新《来稿须知》与编辑部最新稿约为准。
+本刊论文篇幅约 2 万字，主表数量克制，事件研究图与脉冲响应图常作为识别的主证据优先于文字呈现。表/图/等式分别连续编号，脚注每页单独编号。具体体例以官网最新《投稿指南》与编辑部最新稿约为准。
 
 ## 反模式
 

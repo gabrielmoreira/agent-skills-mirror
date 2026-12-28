@@ -60,11 +60,12 @@ for authors. Before submitting, re-check the live AJOG author instructions.
 
 ## Structure & house style
 
-- AJOG/Elsevier format with a structured abstract and an AJOG-at-a-Glance / condensation and
-  "why this matters" statement; re-check current article types (Original Research, etc.) and
+- AJOG/Elsevier format with a structured abstract and a condensation page (tweetable statement,
+  short title, and AJOG at a Glance); re-check current article types (Original Research, etc.) and
   limits on the live guide.
-- The introduction frames the OB/GYN clinical question; the discussion states the practice
-  implication for maternal/fetal or gynecologic care plainly.
+- The introduction frames the OB/GYN clinical question; the discussion is titled "Comment" and uses
+  prescribed subheadings (Principal Findings, Results in the Context of What is Known, Clinical
+  Implications, Research Implications, Strengths and Limitations, Conclusions).
 - A CONSORT/STROBE/PRISMA/STARD flow diagram is expected for the relevant design.
 - Tables/figures follow the journal's statistical-reporting standards; a supplement carries the
   protocol/SAP, full statistical methods, and additional analyses.
@@ -74,8 +75,16 @@ for authors. Before submitting, re-check the live AJOG author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and AJOG/Elsevier
   anchors, then cite the current AJOG page you checked.
-- Search the live site for "American Journal of Obstetrics and Gynecology instructions for
-  authors" and follow the current version.
+- Official author guidelines: https://www.ajog.org/content/authorinfo (live page refused automated
+  reading on 2026-12-27; read in an archive snapshot of 2025-07-26).
+- Verified essentials, as of that snapshot:
+  - Original Research: 3,000 words of main text; structured abstract of 250-500 words (Background,
+    Objective(s), Study Design, Results, Conclusion(s)).
+  - Condensation page after the title page: tweetable statement (up to 210 characters), short title,
+    and AJOG at a Glance (up to 130 words; Original Research and Systematic Review only).
+  - Case reports are not considered at all, and pre-submission inquiries are not accepted.
+  - Randomized trials must be registered before the first enrollment; systematic reviews need prospective
+    PROSPERO (or similar) registration on the title page. Review is single-anonymized.
 - Re-check article types, abstract and condensation/at-a-Glance format, and word/figure/reference limits.
 - Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD),
   data/code-availability, and protocol/SAP submission.
@@ -89,14 +98,14 @@ for authors. Before submitting, re-check the live AJOG author instructions.
 
 - [ ] The study answers a clinically important obstetric or gynecologic question with a clear practice implication.
 - [ ] Maternal, fetal/neonatal, or gynecologic outcomes are prespecified, powered, and clearly defined.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The matching reporting guideline (CONSORT/STROBE/PRISMA/STARD) is followed, as the guide requires, and its checklist is completed.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Pregnancy-research ethics (maternal consent, fetal/neonatal and vulnerable-population protections) are documented.
 - [ ] IRB/consent, ICMJE disclosures, and a data-availability statement are prepared.
 
 ## Common desk-reject triggers
 
-- Underpowered single-center series or case report with limited generalizability and no clear practice change.
+- Case reports (not considered by the journal), or underpowered single-center series with limited generalizability and no clear practice change.
 - Observational analyses with inadequate confounding control or overstated causal claims about pregnancy outcomes.
 - Incomplete or poorly defined maternal/fetal/neonatal outcome reporting.
 - Missing trial registration, protocol, or the required reporting checklist.

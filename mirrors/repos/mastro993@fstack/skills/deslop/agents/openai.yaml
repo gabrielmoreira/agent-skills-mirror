@@ -1,5 +1,5 @@
 interface:
   display_name: "Deslop"
-  short_description: "Clean up the code and comments an agent wrote on a branch, or report what could go from the whole repository"
+  short_description: "Clean the slop agents left in the whole repository and in your branch"
 policy:
   allow_implicit_invocation: false

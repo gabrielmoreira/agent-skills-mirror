@@ -5,16 +5,21 @@ description: Use when converting a SODA (ACM-SIAM Symposium on Discrete Algorith
 
 # SODA Camera-Ready
 
-For SODA 2027, acceptance notices and final-paper instructions go out in **October
-2026**, and the conference runs **January 24-27, 2027 in Philadelphia** (checked
-2026-07-08 via the SIAM SODA27 pages, read through search renderings). SODA
+For SODA 2027, acceptance notices and final-paper instructions went out in **October
+2026**, the final version was due **October 16, 2026 (AoE)**, and the conference runs **January 24-27, 2027 in Philadelphia** (re-checked
+2026-12-27 via archived and search-rendered SIAM SODA27 pages). SODA
 proceedings are produced through SIAM's publication machinery and appear in the
 SIAM Publications Library (`epubs.siam.org`) as "Proceedings of the [year] Annual
 ACM-SIAM Symposium on Discrete Algorithms" — e.g., DOI prefix
 `10.1137/1.9781611978322` for 2025 and `10.1137/1.9781611978971` for 2026. The
-final-version page allowance, the SIAM macro package to use, and the exact upload
-route are specified only in the acceptance email each cycle (2027 values: 待核实
-until that email exists).
+chairs reissue the final-version rules each cycle. For SODA 2027
+(https://sites.google.com/view/soda2027cameraready/home, read 2026-12-28):
+
+- PDF and copyright transfer agreement both uploaded on the paper's HotCRP page; hard deadline.
+- **No page limit.** All main results claimed in the submission must be included; some proofs may be
+  deferred to the full version. A one- or two-page abstract is not permitted.
+- A full version on arXiv is strongly encouraged.
+- If the title changed since submission, tell SIAM's meetings office.
 
 ## The condensation problem
 
@@ -25,7 +30,7 @@ final version takes:
 
 | Shape | When to choose it | Cost |
 |---|---|---|
-| Full paper fits the allowance | Short papers, tight allowances rare | None — reformat only |
+| Full paper as the final version | Allowed: SODA 2027 set no page limit | None — reformat only |
 | Proceedings version + arXiv full version | The normal SODA outcome | Maintaining two documents that must not drift |
 | Proceedings version + journal plan | Results with journal-strength depth (SICOMP, TALG, ACM ToA) | Journal referee round later; note the proceedings appearance |
 
@@ -47,6 +52,7 @@ Restore, in one pass:
 ```text
 [ ] Author block: names, affiliations, emails — order agreed by all coauthors
 [ ] Funding and grant acknowledgements (agency rules on wording checked)
+[ ] AI-use disclosure kept in the Acknowledgements if there was any beyond language editing
 [ ] Personal acknowledgements (colleagues, referees if the PC permits)
 [ ] Self-citations returned to natural first-person phrasing where clearer
 [ ] ORCID / author-metadata fields in whatever form SIAM's system requests
@@ -60,10 +66,13 @@ now read strangely, no `\ifanon` branches still active.
 
 - Follow the macro/style instructions in the acceptance email exactly; SIAM
   copyediting is format-strict, and the proceedings are typeset from what you
-  hand over. Package name and options for 2027: 待核实.
-- A copyright or publication agreement with SIAM is part of the process; the
-  signer must be authorized by all authors. Terms and any open-access mechanics
-  for the 2027 volume: 待核实 (do not assume another society's defaults).
+  hand over. For 2027: the single-column
+  `siamproceedingsmacros_022425.zip` package from https://www.siam.org/publications/proceedings/, with
+  copyright year 2027 in the footer.
+- SODA uses a **copyright transfer agreement**: at signing, the author must affirm that no
+  copyright transfer agreement permitting publication of a similar paper in a journal or
+  elsewhere has been signed (SODA27 submissions page). No open-access option or
+  charge is stated on the pages read; SODA 2026 chapters are marked "Full Access" on epubs.siam.org.
 - The DOI for your paper will hang off the volume's `10.1137/1.978...` prefix —
   cite the proceedings version by that DOI once live, not by a HotCRP link.
 
@@ -100,9 +109,12 @@ will fossilize whatever you put in front of them first:
 
 - SODA talks are the visible payoff; slots are short. Build the talk around one
   theorem, one picture of the technique, one open problem.
-- Presentation/registration requirements (who must register, remote options if
-  any) are stated in the SIAM acceptance materials: 待核实 per cycle. Assume at
-  least one author attends in person and budget for a January North-American trip.
+- **All speakers must register**, and SIAM does not permit remote or pre-recorded
+  presentations; a speaker who cannot come should find an alternate presenter,
+  preferably a co-author (SODA27 pages, checked 2026-12-27).
+- Budget the fee, which covers SODA, ALENEX and SOSA. SODA27 standard rates from
+  December 22, 2026: $850 ACM/SIAM member, $1070 non-member, $390 student member, $415
+  student non-member; post-docs do not get the student rate.
 - Coordinate with co-located ALENEX and SOSA schedules if coauthors have papers
   there — the satellite talks share the venue and the audience.
 
@@ -112,8 +124,8 @@ will fossilize whatever you put in front of them first:
 |---|---|
 | October 2026 | Read instructions same-day; calendar the final-version due date |
 | Acceptance + 1 week | Choose condensation shape; assign the cut list |
-| Acceptance + 3 weeks | Final version compiled in SIAM format; internal proofread of every theorem statement against the submitted version |
-| Final-version deadline | Upload; archive the exact source used |
+| Several days before October 16 | Final version compiled in SIAM format; internal proofread of every theorem statement against the submitted version |
+| October 16, 2026 (AoE) | Final version and copyright form on HotCRP; archive the exact source used |
 | Same week | Push the updated full version to arXiv; add the "to appear in SODA 2027" note |
 | December 2026 | Talk draft; dry run with the group |
 | January 24-27, 2027 | Philadelphia |
@@ -124,6 +136,6 @@ will fossilize whatever you put in front of them first:
 [Camera-ready status] On track / At risk / Blocked
 [Condensation plan] <shape chosen; sections cut; full-version pointer>
 [Identity restoration] <checklist gaps>
-[SIAM process] <instructions followed / 待核实 items outstanding>
+[SIAM process] <instructions followed / items outstanding>
 [Talk plan] <one-theorem story, presenter, registration state>
 ```

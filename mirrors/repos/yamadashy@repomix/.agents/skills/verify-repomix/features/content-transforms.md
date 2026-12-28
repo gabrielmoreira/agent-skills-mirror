@@ -21,13 +21,20 @@ Preconditions: doctor OK; `src/app.ts` has line, block and trailing comments; `s
 
 - **Compress.** `$V cli head`, case `compress`: check `has ⋮----`. In `head/compress.out` the `Counter` class keeps `increment(): number` and loses its body.
 - **Compress boundaries (#2155).** Same case: `has ) -> i32 {` (multi-line `pub fn add(` in `src/lib.rs`) and `has .b > e {` (second row of the selector list in `src/style.css`), plus `lacks x + y` and `lacks background:` so the checks fail if those files bypass compression.
+- **TSX (#2045).** In `compress`, check that `src/Counter.tsx` keeps the function signature and drops the JSX link and button. In `src/view.jsx`, keep `{/* standalone */}` and drop the line containing both JSX and `/* JSX note */`.
+- **Declarations.** In `compress`, check the Java enum, C# record, Swift import and extension, Solidity struct field, state variable and constructor and C++ template in the declaration fixtures. The constructor body and the continuation of the state initializer must be absent.
+- **Imports.** In `compress`, check the barrel in `src/index.ts`, the relative import in `src/__init__.py`, the grouped Rust `pub use` and the standalone JavaScript `require`. Drop the call wrapping a nested `require`.
+- **Repeated methods.** In `compress`, `src/util.py` keeps `def display(self)` once for each of `User` and `Team` and drops both method bodies.
+- **Vue.** In `compress`, `src/Panel.vue` keeps `defineProps`, `defineEmits`, `function closePanel(): void` and the `<slot>` tag, and drops the function body and the `<section>` markup.
+- **Python headers (#2104).** In `compress`, check that `src/util.py` keeps `@route(` and `def items[T](value: T) -> T` and drops `return value`.
 - **Comments.** Case `remove-comments`: `has export class Counter`, `lacks Line comment` and `lacks Docstring`.
 - **Comment-like text (#1752, #1912).** Same case: `has base=${name##*/}`, `has count=$#`, `lacks shell comment` (`src/run.sh`); `has url(http://example.com/logo.png)`, `lacks css comment` (`src/style.css`).
+- **Shell and YAML literals.** In `remove-comments`, keep `V="$(sed "s/ #.*//" "$f")"` in `src/run.sh` and the indented `# embedded script` under `UserData: !Sub |` in `src/template.yaml`, and the `# there` inside the quoted template string. Drop both `YAML comment` texts.
+- **Lua and Elixir.** In the same case, keep `[[ -- keep ]]` in `src/message.lua` and `~S|# keep|` in `src/message.exs`. Drop the trailing `Lua comment` and `Elixir comment`.
+- **Rust (#2060) and PHP.** In `remove-comments`, keep `"can't reach https://example.com"` after a lifetime and `r#"say "hi" // twice"#` in `src/lib.rs`, drop both trailing comments, and keep `#[Route('/users')]` in `src/routes.php`.
 - **Language changes.** For a parser or query change in `src/core/treeSitter/`, add a sample file in that language to `cmd_sample`, a `run_case`, and compare against base: the diff hunk for that file is the proof.
 
 ## Gotchas
-
-- The shell and CSS checks in `remove-comments` guard current behavior. They must keep passing after the strip-comments scanner rewrite (#2044); if the rewrite changes them, that is a regression, not a stale check.
 
 - `--compress` keeps comments (the block comment and `// inner comment` survive); combine with `--remove-comments` to drop them.
 - Files without a Tree-sitter grammar (for example `.txt`) pass through `--compress` unchanged; an unchanged file is not proof that compression ran.

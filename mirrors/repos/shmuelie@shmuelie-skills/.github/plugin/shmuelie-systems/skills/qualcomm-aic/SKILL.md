@@ -114,3 +114,55 @@ models/
 - Check for GLIBCXX version conflicts (see SDK section above).
 - Verify model architecture detection (SD1.5 vs SDXL vs unsupported).
 - Check that `qaic-exec` path and SDK version match.
+- **SDXL timestep tensor shape mismatch (`(1,) vs []`):** Do not hardcode scalar
+  vs 1-D `timestep` arrays across pipelines. Derive the expected rank
+  dynamically from QPC `_bindings_meta` (`dims` is the 5th element of the
+  `(name, is_input, index, dtype, dims, size)` metadata tuple).
+
+## Hybrid Rust Edge & Multi-Slot NPU Scheduling
+
+- **Native C API FFI (`QAicApi.h` + `libQAic.so`):** The AIC100 SDK ships a C
+  API and protobuf definitions suitable for Rust bindings (`qaic-sys` /
+  `qaic-rt`). A hybrid strangler architecture works well: put the HTTP/WS edge,
+  job queue, and pure-QPC runtime in Rust while supervising a local Python ML
+  worker for ONNX export and complex PyTorch pre/post-processing.
+- **Single-process `libQAic.so` ownership (CRITICAL):** Never allow two
+  processes (Rust edge + Python worker) to open `libQAic.so` concurrently on the
+  same device. Keep `libQAic.so` owned by one process and delegate worker QPC
+  calls over a local IPC socket.
+- **Multi-slot scheduling & DDR OOM recovery:** Use a core-aware slot manager
+  (reduced-core leases alongside exclusive 14-core leases) and enforce
+  activation DDR headroom + eviction recovery so a failed activation does not
+  fence the NPU device until the service restarts.
+- **Avoid blocking status endpoints on the serial device owner:** Lightweight
+  health/dashboard endpoints (such as `/api/v1/active-model`) must not enqueue
+  blocking DDR-free probes onto a saturated serial device queue — read cached or
+  out-of-band device telemetry instead to prevent cascading `503` timeouts.
+
+## Whisper NPU Throughput & Large-Audio Uploads
+
+- **Deactivation bottleneck:** Multi-QPC Whisper pipelines (`encoder` ->
+  `cross_kv` -> `decoder_step`) spend ~70% of wall time in QPC deactivation
+  (~3s per deactivation). Minimizing per-clip request count matters far more
+  than micro-optimizing CPU pre-processing.
+- **Prefer Ogg Opus (`24 kbps`, 16 kHz mono) over WAV:** Opus is ~11x smaller
+  than PCM WAV with equal or better transcription accuracy than MP3, allowing
+  ~10-minute clips to fit inside a single request under a 4 MiB upload cap
+  (avoiding HTTP `413` and avoiding multiplied chunk deactivations).
+- **Client-side depth-2 pipelining:** When an NPU runs 1 inference at a time,
+  limit client concurrency to `2` (1 running + 1 queued/prefetched) to overlap
+  upload and audio encoding with inference without hitting queue admission caps;
+  retry transient `429`/`502`/`503`/`504` responses with backoff.
+- **Proxy + worker upload caps:** When raising audio upload limits, update both
+  the edge reverse proxy body buffer (e.g., `axum::body::to_bytes` cap) and the
+  worker request guard, and support `202 Accepted` async job polling for very
+  long files.
+
+## Passwordless Service Maintenance on Ubuntu 22.04
+
+- Ubuntu 22.04 ships Polkit 0.105, which cannot scope systemd restart rules to a
+  single unit. Rather than granting broad passwordless `sudo systemctl`, install
+  a small, audited `NOPASSWD` helper script executed under `python3 -I -S` with
+  `O_NOFOLLOW` path checks, explicit action allowlists (bounded restart,
+  validated drop-in install/remove, clean stop-before-SQLite-WAL wipe), an
+  immutable audit log, and a hash-pinned installer.

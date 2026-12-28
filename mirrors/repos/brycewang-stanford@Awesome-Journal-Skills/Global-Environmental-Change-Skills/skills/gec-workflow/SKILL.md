@@ -1,6 +1,6 @@
 ---
 name: gec-workflow
-description: Use as the entry point for any Global Environmental Change (GEC) manuscript. Routes to the right GEC sub-skill based on where you are in the lifecycle and whether the paper fits a Research Article or a shorter format. GEC is interdisciplinary and social-science-leading; the router's first job is to make sure the human and policy dimensions are front and centre. It dispatches; it does not draft content.
+description: Use when starting or resuming any Global Environmental Change (GEC) manuscript, as the entry point. Routes to the right GEC sub-skill based on where you are in the lifecycle and whether the paper fits a Research Article or a shorter format. GEC is interdisciplinary and social-science-leading; the router's first job is to make sure the human and policy dimensions are front and centre. It dispatches; it does not draft content.
 ---
 
 # GEC Workflow Router (gec-workflow)
@@ -26,7 +26,7 @@ social-science component** and a real-world / policy payoff, not just an environ
 | Integrative synthesis needing methods/data analysis | Usually **Research Article** | `gec-literature-positioning` + `gec-conceptual-framework` |
 | Prospective design, data not yet collected | plan transparency early | `gec-research-design` + `gec-review-process` |
 
-> The 8,000-word and 3,000-word caps were refreshed from the official Guide on 2026-06-20. Re-check the
+> The 8,000-word and 3,000-word caps were re-checked against the official Guide on 2026-12-27. Re-check the
 > live Guide before filing, especially for special issue instructions.
 
 ## Routing map (stage → skill)
@@ -64,7 +64,7 @@ Iterate: most papers loop framework ↔ design ↔ analysis several times before
 
 ```
 【Stage】idea / positioning / framework / design / analysis / exhibits / writing / policy / review / submit / revise
-【Format】Research Article / Perspective / Review / other
+【Format】Research Article / Perspective / other
 【Route to】gec-<skill>
 【Why】one line
 【Then】the next skill after that

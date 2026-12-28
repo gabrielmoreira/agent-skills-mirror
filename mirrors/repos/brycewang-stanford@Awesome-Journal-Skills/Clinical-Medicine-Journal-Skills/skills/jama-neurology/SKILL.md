@@ -50,7 +50,7 @@ Before submitting, re-check the live JAMA Neurology author instructions.
 - Trials must be adequately powered with a prespecified, clinically meaningful primary
   endpoint using validated neurological/functional outcome measures; biomarker-only
   endpoints need strong justification.
-- The applicable reporting guideline and checklist are required: CONSORT for trials,
+- The applicable reporting guideline must be followed: CONSORT for trials,
   STROBE for observational studies, PRISMA for systematic reviews; biomarker/diagnostic
   work should follow STARD-style rigor where relevant.
 - Trials require prospective registration; registration number, protocol, and
@@ -78,12 +78,30 @@ Before submitting, re-check the live JAMA Neurology author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE and JAMA Network
   anchors, then cite the current JAMA Neurology page you checked.
-- Search the live site for "JAMA Neurology instructions for authors" and follow the
-  current version.
+- Official author guidelines:
+  https://jamanetwork.com/journals/jamaneurology/pages/instructions-for-authors (read
+  2026-12-27 in the archive snapshot of 2026-12-06; the live site refuses automated
+  reads).
+- Verified essentials, as of that snapshot. Original Investigation: 3000 words of text,
+  at most 5 tables/figures, structured abstract up to 350 words, Key Points of 75-100
+  words. Research Letter: 800 words, 10 references, 2 small tables/figures, no abstract
+  or Key Points. Brief Report: 1200 words recommended, at most 3 tables/figures and 15
+  references, structured abstract and Key Points.
+- Review is single-anonymized. Causal language (including "effect" and "efficacy") is
+  reserved for randomized trials; every other design, including meta-analyses of trials,
+  must report associations.
+- Trials need registration, the full protocol with statistical analysis plan, and a
+  completed checklist (CONSORT, or TREND if nonrandomized); systematic reviews and
+  meta-analyses need a completed PRISMA checklist (MOOSE for meta-analyses of
+  observational studies). For other designs the guide says to follow the EQUATOR
+  guideline without asking for a checklist upload. All research needs a Data Sharing
+  Statement. Observational data older than 5 years at submission get lower
+  priority unless justified.
+- Fees: none for the public-access option; optional open access costs US$6000.
 - Re-check article types and word/reference/table limits, structured-abstract and Key
   Points format, and the JAMA Network statistical-reporting requirements.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA), the
-  data-sharing statement, and protocol/SAP submission.
+- Confirm trial registration, the reporting guideline and any checklist to upload (see
+  above), the data-sharing statement, and protocol/SAP submission.
 - Re-check IRB/ethics and consent statements (including capacity/surrogate consent in
   cognitive-impairment studies), ICMJE disclosures, funding, and AI-use disclosure.
 - If the live official instructions conflict with this skill, the official instructions
@@ -93,7 +111,7 @@ Before submitting, re-check the live JAMA Neurology author instructions.
 
 - [ ] The study answers a practice-relevant neurological question with a validated, clinically meaningful endpoint.
 - [ ] The primary endpoint uses an appropriate, validated scale analyzed correctly; the study is adequately powered.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The matching reporting guideline (CONSORT/STROBE/PRISMA/STARD) is followed; the completed checklist is attached for trials and systematic reviews.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Confounding, verification bias, dropout, and the diagnosis reference standard are addressed; causal language matches the design.
 - [ ] IRB/consent (including surrogate consent where relevant), ICMJE disclosures, and a data-sharing statement are prepared.

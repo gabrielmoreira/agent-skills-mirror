@@ -52,9 +52,10 @@ Lancet Respiratory Medicine author instructions.
 - Trials must be adequately powered with prespecified, patient-important primary
   outcomes (mortality, exacerbations, lung function with clinical anchoring, quality of
   life); surrogate-only endpoints need strong justification.
-- The applicable reporting guideline and completed checklist are expected: CONSORT for
-  trials, STROBE for observational studies, PRISMA for systematic reviews, STARD for
-  diagnostic accuracy.
+- Papers must be reported to the applicable guideline (the author guide asks for CONSORT
+  details with a randomised trial and names no checklist upload for other designs):
+  CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews,
+  STARD for diagnostic accuracy.
 - Trials require prospective registration; the registration number, protocol, and
   statistical-analysis plan are expected, with an independent data-monitoring rationale
   where relevant.
@@ -82,11 +83,28 @@ Lancet Respiratory Medicine author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and Lancet
   anchors, then cite the current The Lancet Respiratory Medicine page you checked.
-- Search the live site for "The Lancet Respiratory Medicine information for authors" and
-  follow the current version.
+- Official author guidelines:
+  https://www.thelancet.com/pb-assets/Lancet/authors/tlrm-info-for-authors.pdf (edition
+  of August 2026; publisher PDF read 2026-12-27, because the HTML author pages returned
+  HTTP 403).
+- Verified essentials, as of that date:
+  - Articles: up to 3500 words (4500 for randomised trials; manuscript text only) with
+    30 references; semistructured summary up to 250 words in five paragraphs
+    (Background, Methods, Findings, Interpretation, Funding); a Research in context
+    panel without references.
+  - Reviews: 4500 words, up to 75 references. Single-anonymised review: in-house
+    assessment, then at least two peer reviewers and a statistician.
+  - Trials: CONSORT 2025 and a full protocol (with the statistical analysis plan if
+    there is one). The guide "encourage[s]" registration of all interventional trials
+    and requires public disclosure of the 24-item registration dataset before the first
+    participant is recruited. Observational studies: STROBE, submitted with their
+    protocols. If AI tools helped prepare the manuscript (beyond basic grammar or
+    spelling checks), an AI declaration goes at the end of it.
+  - Submission is free. Hybrid journal: open access options are for research Articles
+    whose funders require open access; the PDF does not state the charge.
 - Re-check article types, structured-summary and Research in context format, and
   word/reference/figure limits.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD),
+- Confirm trial registration, the reporting guideline (CONSORT/STROBE/PRISMA/STARD),
   protocol/SAP, the role-of-funding-source statement, and data-sharing statement.
 - Re-check IRB/ethics and consent, ICMJE authorship and conflict-of-interest disclosure,
   funding, and AI-use disclosure.
@@ -97,7 +115,7 @@ Lancet Respiratory Medicine author instructions.
 
 - [ ] The study answers an international, practice-changing respiratory or critical-care question.
 - [ ] The primary outcome is prespecified and patient-important; the study is adequately powered.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The report follows the applicable guideline (CONSORT/STROBE/PRISMA/STARD), and the full protocol is ready to submit with trials and observational studies.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Confounding, selection/immortal-time bias, and missing data are addressed; causal language matches the design.
 - [ ] IRB/consent, ICMJE disclosures, role-of-funding-source, and a data-sharing statement are prepared.
@@ -107,7 +125,7 @@ Lancet Respiratory Medicine author instructions.
 - Single-center or underpowered respiratory/critical-care studies with limited generalizability and no practice change.
 - Mechanistic or basic-science work with no clinical endpoint, better suited to a translational journal.
 - Surrogate-only endpoints (e.g., a lung-function change with no clinical anchoring) presented as definitive.
-- Missing trial registration, protocol, or the required reporting checklist.
+- Missing trial registration or protocol, or reporting that departs from the applicable guideline.
 - Observational analyses with inadequate confounding control or overstated causal claims.
 - Narrow or incremental scope without international clinical or policy consequence.
 

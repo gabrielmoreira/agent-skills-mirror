@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 79 file(s) materialized.
+Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 80 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ginlix-ai/LangAlpha` — 26 default patterns, 0 followed patterns, 79
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 79 |
+| Files         | 80 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -127,17 +127,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 66 | ✓ | [`src/harness/core/sandbox/toolset_runtime/AGENTS.md`](src/harness/core/sandbox/toolset_runtime/AGENTS.md) |
 | 67 | ✓ | [`src/packs/AGENTS.md`](src/packs/AGENTS.md) |
 | 68 | ✓ | [`src/server/AGENTS.md`](src/server/AGENTS.md) |
-| 69 | ✓ | [`src/server/services/forks/AGENTS.md`](src/server/services/forks/AGENTS.md) |
-| 70 | ✓ | [`src/server/services/setup_settings/AGENTS.md`](src/server/services/setup_settings/AGENTS.md) |
-| 71 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
-| 72 | ✓ | [`src/tools/wakeups/AGENTS.md`](src/tools/wakeups/AGENTS.md) |
-| 73 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
-| 74 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
-| 75 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
-| 76 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
-| 77 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
-| 78 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
-| 79 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
+| 69 | ✓ | [`src/server/services/bots/AGENTS.md`](src/server/services/bots/AGENTS.md) |
+| 70 | ✓ | [`src/server/services/forks/AGENTS.md`](src/server/services/forks/AGENTS.md) |
+| 71 | ✓ | [`src/server/services/setup_settings/AGENTS.md`](src/server/services/setup_settings/AGENTS.md) |
+| 72 | ✓ | [`src/tools/AGENTS.md`](src/tools/AGENTS.md) |
+| 73 | ✓ | [`src/tools/wakeups/AGENTS.md`](src/tools/wakeups/AGENTS.md) |
+| 74 | ✓ | [`tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md`](tests/fixtures/plugins/dialect-cursor/skills/cli-tips/SKILL.md) |
+| 75 | ✓ | [`tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md`](tests/fixtures/plugins/marketplace-mixed/plugins/alpha/skills/alpha-notes/SKILL.md) |
+| 76 | ✓ | [`tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md`](tests/fixtures/plugins/mcp-doc-invalid/skills/survivor/SKILL.md) |
+| 77 | ✓ | [`tests/fixtures/plugins/skill-defects/skills/good/SKILL.md`](tests/fixtures/plugins/skill-defects/skills/good/SKILL.md) |
+| 78 | ✓ | [`tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md`](tests/fixtures/plugins/valid-full/skills/fx-notes/SKILL.md) |
+| 79 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
+| 80 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
 
 ---
 

@@ -154,6 +154,7 @@ mcpc/
   - Completions: `completion-complete` (argument suggestions for prompts and resource templates)
   - Tasks: `tasks-list`, `tasks-get`, `tasks-result`, `tasks-cancel`
   - Skills: `skills-list`, `skills-get` (io.modelcontextprotocol/skills extension, 2026-07-28+)
+  - Raw requests: `request <method>` (any JSON-RPC request, result printed verbatim; methods that act or change state and have their own command, plus connection-level ones, are refused by `src/core/raw-request.ts`)
   - Other: `grep`, `logs`, `ping`, `logging-set-level`, `restart`, `close`, `help`
 - `mcpc connect <server> @<name>` - Create a named persistent session (also bulk: `mcpc connect <file>` for all config entries, `mcpc connect` for auto-discovered configs; `--proxy` exposes the session as a local MCP HTTP server)
 - `mcpc login <server> [--profile <name>]` - Login via OAuth and save auth profile (`--grant client-credentials` for non-interactive M2M auth, `--grant id-jag` for enterprise-managed authorization via the corporate IdP)
@@ -300,7 +301,7 @@ Implements [MCP security best practices](https://modelcontextprotocol.io/specifi
 - `~/.mcpc/` and subdirectories created with mode `0700` (owner-only) via `ensureDir()`
 - File locking (`proper-lockfile`) for concurrent access safety
 - Atomic file writes (temp file + rename) to prevent corruption
-- IPC messages capped at 10 MB to prevent memory exhaustion; either end answers an oversized message with an ordinary error instead of sending it, so the cap never looks like a bridge crash
+- IPC messages capped at 100 MB to prevent memory exhaustion; either end answers an oversized message with an ordinary error instead of sending it, so the cap never looks like a bridge crash
 
 **Security development guidelines:**
 When making changes, follow these rules to maintain the security posture:
@@ -666,7 +667,7 @@ The same applies to the comparison image `docs/images/related-work.svg`, which i
 - **Commits** and **Active**: full (not `--depth`) `git clone` of each repo into the scratchpad (public git reads work in cloud sessions), then `git rev-list --count HEAD` on the default branch and `git log -1 --format=%cs`. ⚠️ means the last commit is 3+ months old.
 - **Stars**: the GitHub repo page ("N stars" in the sidebar), written as-is below 1000 and as one-decimal `k` above (`2,405` → `2.4k`).
 - **Contrib**: the number GitHub itself shows, from `https://github.com/<owner>/<repo>/contributors_list?deferred=true` ("Contributors N"). Not the REST `/contributors` API: it counts differently (off by one or two, more with `anon=1`).
-- **MCP**: only re-check repos whose dependency files changed since the last refresh (`git log --since=<last refresh> -- package.json go.mod pyproject.toml uv.lock ...`), then read the pinned SDK version from the lockfile.
+- **MCP version**: only re-check repos whose dependency files changed since the last refresh (`git log --since=<last refresh> -- package.json go.mod pyproject.toml uv.lock ...`), then read the pinned SDK version from the lockfile.
 - **Tooling**: in cloud sessions `api.github.com` and `github.com` are blocked for `curl`, so fetch the two GitHub pages with the built-in WebFetch tool. Do not use the `apify/web-fetch` MCP tool: every call and every result read needs a fresh approval. Locally, `gh api` works for stars.
 - Follow renamed repos (a clone or page redirect means the repo moved) and update the link, keep rows ordered by stars after mcpc, update the `as of <date>` comment above the table, and keep the column alignment Prettier would produce (README.md is outside the Prettier lint scope, so don't run `prettier --write` on it; that reformats every other table). Then regenerate the SVG as described above.
 

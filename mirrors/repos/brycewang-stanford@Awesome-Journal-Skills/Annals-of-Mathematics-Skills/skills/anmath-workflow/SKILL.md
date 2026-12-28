@@ -88,16 +88,18 @@ paper-submission/
 │   └── fig-1.pdf
 └── README.txt            % MSC 2020 primary+secondary, arXiv id, prior-submission note
 CHECK before upload:
+  [ ] AI USE DECLARATION included in the manuscript (mandatory for every paper)
+  [ ] upload is the PDF only, via EditFlow; source files are requested after acceptance
   [ ] main theorem stated precisely in the introduction, with hypotheses explicit
   [ ] every lemma either proved here or cited to a verifiable source
   [ ] no "clearly" / "it is easy to see" standing in for an unwritten step
   [ ] appendices hold long computations; the main line stays readable
-  [ ] cover letter frames significance for the editors (anmath-cover-letter)
+  [ ] cover letter, if the portal takes one, frames significance for the editors (anmath-cover-letter)
 ```
 
 ## Anti-patterns
 
-- **Do not** skip `anmath-scope-fit` — Annals desk-screens on importance first
+- **Do not** skip `anmath-scope-fit` — assume the editors weigh importance first
 - **Do not** let `anmath-figures` polish exposition while a proof gap remains open
 - **Do not** let `anmath-revision` draft a reply before you have actually fixed the text
 - **Do not** treat `anmath-supplementary` as a dumping ground — essentials stay in main text

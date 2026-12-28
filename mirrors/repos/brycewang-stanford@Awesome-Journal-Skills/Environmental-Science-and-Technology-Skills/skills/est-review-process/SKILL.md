@@ -34,7 +34,7 @@ manuscript must clear the editorial bar on significance and fit first.
 
 ## Shape the paper to pass
 
-- Make environmental significance explicit and early (avoids the top desk-decline reason).
+- Make environmental significance explicit and early (the first thing the editor screens for).
 - Engage the relevant literature so novelty is obvious (see `est-literature-positioning`).
 - Pre-empt the analytical objection: report QA/QC, uncertainty, and a closed mass balance.
 - Match urgency to venue: genuinely time-sensitive, high-impact short results may fit **ES&T Letters**.
@@ -50,7 +50,7 @@ maps to an earlier skill — fix it before the editor sees the paper:
 | No environmental significance | "clean lab result, no real-system relevance" | `est-topic-selection` |
 | Novelty is incremental occurrence | "another dataset, no new insight" | `est-literature-positioning` |
 | Out of scope for ES&T | better suited to a specialist title | `est-topic-selection` |
-| Wrong article type / over caps | exceeds word/figure budget | `est-submission` |
+| Wrong article type / over caps | exceeds the word limit | `est-submission` |
 | Missing TOC graphic or SI | submission incomplete | `est-figures-and-tables`, `est-reporting-and-reproducibility` |
 
 ## Worked micro-example (illustrative — predicting a decision on an LCA paper)

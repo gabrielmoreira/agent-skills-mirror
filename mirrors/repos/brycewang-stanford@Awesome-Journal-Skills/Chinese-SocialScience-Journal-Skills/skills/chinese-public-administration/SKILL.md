@@ -1,13 +1,13 @@
 ---
 name: chinese-public-administration
-description: Use when targeting 《中国行政管理》(Chinese Public Administration — 国务院办公厅主管、中国行政管理学会主办, 不收版面费/审稿费) or deciding whether a Chinese public-administration/governance manuscript fits this journal. Encodes the journal's fit, framing, fee-free policy and review timeline, house style, official-submission re-check, and desk-reject heuristics.
+description: Use when targeting 《中国行政管理》(Chinese Public Administration — 国务院办公厅主管、中国行政管理学会主办的综合性月刊, 匿名评审) or deciding whether a Chinese public-administration/governance manuscript fits this journal. Encodes the journal's fit, framing, anonymous-review and similarity rules, review timeline, house style, official-submission re-check, and desk-reject heuristics.
 ---
 
 # 《中国行政管理》投稿（chinese-public-administration）
 
 ## 期刊定位
 
-《中国行政管理》由**国务院办公厅主管、中国行政管理学会主办**，是行政管理与政府治理领域的权威综合性学术月刊。覆盖行政改革、政府职能、政策执行、治理现代化、数字政府、基层治理、法治政府与公共服务等。本刊兼具学术性与决策影响力，设综合性与学术性等不同板块——既要研究问题清楚、机制与证据扎实，也强调对中国治理实践的解释力，而非地方工作总结或纯政策宣传。
+《中国行政管理》由**国务院办公厅主管、中国行政管理学会主办**，是行政管理与政府治理领域的综合性学术月刊。覆盖行政改革、政府职能、政策执行、治理现代化、数字政府、基层治理、法治政府与公共服务等。本刊兼具学术性与决策影响力，设综合性与学术性等不同板块——既要研究问题清楚、机制与证据扎实，也强调对中国治理实践的解释力，而非地方工作总结或纯政策宣传。
 
 这个 skill 是**定位 / 选刊 / 改写框架**工具，不替代该刊最新官方投稿须知。正式投稿前必须重新核对官网、采编系统或编辑部发布的最新模板。
 
@@ -18,14 +18,15 @@ description: Use when targeting 《中国行政管理》(Chinese Public Administ
 - 需要把一篇通用中文公共管理稿改写成《中国行政管理》更容易接受的叙事
 - 投稿前需要列出本刊高频拒稿风险和改投方向
 
-## 关键事实（核验日期 2026-05；以官网最新《投稿须知》为准）
+## 关键事实（核验日期 2026-12-27，读自官网 www.cpaj.com.cn，并与深度包 `chinese-public-administration-skills` 对照；官网规则页无修订日期，可能多年未更新，投稿前宜电话确认）
 
-- **主管/主办**：国务院办公厅主管，中国行政管理学会主办；行政管理学权威月刊。
-- **费用**：编辑部声明**不以任何形式收取版面费、审稿费、中介费**。
-- **字数**：综合板块约 **4000–6000 字**，学术板块约 **10000 字**左右（按官网最新栏目要求为准）。
-- **审稿周期**：约 **1–3 个月**（初审约 1 个月）。
-- **查重**：经学术不端系统检测，与已公开文献重复率原则上不得超过 **10%**；重复率超过 **30%** 者将被列入"学术失范登记库"。
-- **投稿/官网**：官网 cpaj.com.cn（采编系统入口 zgxzgl.juqk.net）；编辑部邮箱以官网为准（曾公布 cpabjb@163.com）。
+- **主管/主办**：国务院办公厅主管，中国行政管理学会主办；1985 年创刊；综合性**月刊**。
+- **审稿**：所有稿件**一律匿名评审**，作者须删除全文中的作者信息；初审一个月左右，稿件周期三个月。
+- **题目/摘要/关键词**：题目一般不超过 20 字；摘要一般 **200–300 字**；关键词 **3–6 个**；题目、摘要、关键词和作者简介须附英文。
+- **字数**：官网没有写明全文字数；流传的"综合板块 4000–6000 字、学术板块约 10000 字"未查到官方依据。
+- **费用**：官网**既没有写收费，也没有写不收费**；"不收版面费、审稿费"只见于第三方。
+- **查重**：重复率不得超过 **10%**；列入"学术失范登记库"的界线，投稿须知写超过 10%，2019 年通知写 30%，按 10% 准备。
+- **投稿/官网**：http://www.cpaj.com.cn （https 证书过期，用 http）；从投稿须知页的"在线投稿"链接进入系统（链接指向 http://118.31.110.250:8090/DM/ ，未加密，勿用常用密码），同一稿件只能投一次，须留手机号；cpabjb@163.com，010-63093464。警示：zgxzgl.juqk.net 不是本刊官网或采编系统，该站首页自注“说明：非杂志官网”（2026-12-27 读取），勿在该处投稿或付款。
 
 ## 选题偏好
 
@@ -48,15 +49,16 @@ description: Use when targeting 《中国行政管理》(Chinese Public Administ
 ## 路由防误投
 
 - 本刊快速定位属于“公共管理与社会政策”通道；只有当稿件的核心贡献满足“政府治理、公共服务、行政改革、社会保障或数字政府机制必须是主线”时，才把 《中国行政管理》 作为首选。
-- 相近 profile 先比较：`chinese-journal-of-management`（《管理学报》） / `chinese-journal-of-management-science`（《中国管理科学》） / `chinese-review-of-financial-studies`（《金融评论》） / `comparative-economic-and-social-systems`（《经济社会体制比较》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 相近 profile 先比较：`journal-of-public-management`（《公共管理学报》） / `china-public-administration-review`（《公共管理评论》） / `public-administration-and-policy-review`（《公共管理与政策评论》） / `e-government`（《电子政务》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若只是经济政策效果，转向财政、产业或综合经济刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索"《中国行政管理》 投稿须知 / 征稿简则 / 作者指南"，以官网 cpaj.com.cn 最新页面为准；不要沿用二手代投网站格式。
-- 核对：综合/学术板块字数、栏目、匿名要求、作者信息页、基金信息单列、查重阈值（≤10%）、不收费声明、参考文献格式、数据/程序/补充材料、版权协议。
-- 再次确认审稿周期与投稿系统入口（上面数值可能随官网更新而变化）。
+- 官方投稿须知：http://www.cpaj.com.cn/notices.shtml ；稿件规范：http://www.cpaj.com.cn/gaojian.shtml （2026-12-27 读取）；不要沿用二手代投网站格式。
+- 截至该日已核实：匿名评审；DOC/DOCX；摘要 200–300 字、关键词 3–6 个；参考文献按文中出现顺序用阿拉伯数字编号；重复率 ≤10%。
+- 完整投稿工作流请安装 `chinese-public-administration-skills`
+- 向编辑部确认官网未写明的事项：各板块字数、费用、AI 使用政策、基金信息放置方式。
 - 若本 skill 与最新官方要求冲突，以官方要求为准。
 
 ## 投稿前自检
@@ -64,7 +66,7 @@ description: Use when targeting 《中国行政管理》(Chinese Public Administ
 - [ ] 一句话说明为什么这篇稿件属于《中国行政管理》的核心读者范围
 - [ ] 引言前 3 段已经出现本刊关心的问题层级、理论/机制和主要证据
 - [ ] 文献综述至少对话 2-3 篇本刊或同层级中文期刊近年同主题文章
-- [ ] 重复率已控制在 10% 以下；字数符合所投板块要求；摘要、关键词、基金信息、参考文献格式按官方稿约复核
+- [ ] 全文已删除作者信息；重复率 ≤10%；题目 ≤20 字、摘要 200–300 字、关键词 3–6 个及英文部分按官方稿件规范复核
 - [ ] 政策/管理启示从本文证据推出，而不是泛泛口号
 
 ## 高频拒稿雷区
@@ -86,6 +88,6 @@ description: Use when targeting 《中国行政管理》(Chinese Public Administ
 【选题标签】<最贴近的 2-3 个主题>
 【方法证据】<当前方法是否够本刊标准>
 【最大风险】<最可能导致退稿的一点>
-【需核验官方要求】<投稿系统/板块字数/查重/不收费/参考文献等>
+【需核验官方要求】<投稿系统/板块字数/查重/费用/参考文献等>
 【改投建议】<若不匹配，给出更合适期刊>
 ```

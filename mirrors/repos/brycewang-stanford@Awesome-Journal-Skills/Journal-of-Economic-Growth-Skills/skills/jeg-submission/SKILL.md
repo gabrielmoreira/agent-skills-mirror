@@ -9,18 +9,21 @@ description: Use when running the final Journal of Economic Growth submission pr
 
 - Submitting to JEG this week
 - Checking Springer Nature file and metadata requirements
-- Confirming no submission fee, optional APC, declarations, and source files
+- Checking the submission fee, optional APC, declarations, and source files
 
 ## Preflight checklist
 
 - [ ] Submission portal: Springer Nature "Submit manuscript" path for journal 10887
 - [ ] Abstract is 150-250 words
-- [ ] Title page includes author details, ORCID, corresponding-author email,
+- [ ] Title page includes author details, ORCID (if available), corresponding-author email,
       abstract, 4-6 keywords, JEL codes, and Statements/Declarations
 - [ ] Editable source files provided: LaTeX preferred, Word accepted
+- [ ] Submission fee checked on the form: a non-refundable USD 100 fee was stated in the guidelines archived 2025-12-19,
+      and is absent from the version archived 2026-06-08; budget for it until the form shows otherwise
 - [ ] Data Availability Statement included
-- [ ] Author Contribution and Competing Interest information ready
-- [ ] LLM use disclosed if applicable; LLM not listed as author
+- [ ] Competing Interests in a "Statements and Declarations" section (submissions without it are returned as incomplete)
+- [ ] Author Contribution and Competing Interest information also ready for the submission interface
+- [ ] LLM use documented in the Methods section if applicable (AI-assisted copy editing is exempt); LLM not listed as author
 - [ ] Subscription route chosen unless Open Choice APC is intentionally selected
 - [ ] APC amount and editor facts re-verified on live Springer pages
 
@@ -50,7 +53,7 @@ Illustrative final pass on a deep-determinants manuscript:
 - Abstract at 241 words (inside the 150-250 window); 5 keywords; JEL codes O11, O33, N10 plus a mechanism-specific code.
 - 8 main exhibits and 23 appendix exhibits; every table note states sample, units, clustering, and Conley cutoffs where outcomes are geocoded.
 - The Data Availability Statement names the digitized historical-census deposit and the restricted survey's access path — matching the replication package line for line.
-- Title page carries ORCID, declarations, and the LLM-use disclosure; the cover letter's one-paragraph pitch leads with the growth mechanism, never the estimator.
+- Title page carries ORCID and declarations, and the Methods section documents LLM use; the cover letter's one-paragraph pitch leads with the growth mechanism, never the estimator.
 - The replication README is cross-checked against the jeg-replication-and-data-policy output, and the calibration folder regenerates both transition-path figures on a clean machine.
 - Two gaps caught: a map exported as a low-resolution bitmap (replaced with vector) and a missing JEL code for the historical content — both fixed before upload.
 
@@ -91,6 +94,6 @@ it lists as *not checked* still needs the manual items below.
 [Files] tex/docx + pdf + figures + bib
 [Metadata] abstract / keywords / JEL / ORCID
 [Declarations] DAS / contributions / competing interests / LLM
-[Fees] no submission fee; OA APC only if chosen
+[Fees] submission fee checked on the form (USD 100 stated until at least 2025-12); OA APC only if chosen
 [Next step] submit or fix listed gaps
 ```

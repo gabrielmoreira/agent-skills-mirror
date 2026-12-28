@@ -167,11 +167,17 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     try:
         data = json.loads(args.matrix.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            print(f"error: {args.matrix}: expected a JSON object, got {type(data).__name__}", file=sys.stderr)
+            return 2
         report = None
         if data.get("search_report"):
             rp = Path(data["search_report"])
             rp = rp if rp.is_absolute() else args.matrix.parent / rp
             report = json.loads(rp.read_text(encoding="utf-8"))
+            if not isinstance(report, dict):
+                print(f"error: {rp}: expected a JSON object, got {type(report).__name__}", file=sys.stderr)
+                return 2
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

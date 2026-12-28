@@ -29,7 +29,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - Theorems with complete, correct proofs are the core deliverable; assumptions must be stated precisely and their roles made transparent.
 - Asymptotic results should be accompanied by Monte Carlo evidence showing finite-sample behavior, size/power, and sensitivity to assumption violations.
-- A real-data illustration is expected to show the method matters, not to make a substantive empirical claim.
+- A real-data illustration is common and helps show that the method matters; the aims and guide text read do not require one.
 - Position the procedure against existing estimators on rate, robustness, assumptions relaxed, or computational feasibility — a clear improvement on a known frontier.
 
 ## Structure & house style
@@ -37,13 +37,19 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - The introduction states the inferential problem, what existing methods cannot do, the new procedure, and its theoretical properties, before any application.
 - Separate the assumptions, the estimator/test definition, the asymptotic theory, the Monte Carlo design, and the empirical illustration into clean, signposted sections.
 - A technical/supplementary appendix typically carries long proofs, additional simulations, and regularity conditions; the main text keeps the argument readable.
-- Notation must be consistent and standard; exhibits report simulation results (bias, RMSE, size, power) legibly, and code is expected to be available.
+- Notation must be consistent and standard; exhibits report simulation results (bias, RMSE, size, power) legibly, and shared code is good practice (the depth pack found data citation and linking support, not a journal-run code archive).
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Econometrics submission guidelines / guide for authors" and follow the current Elsevier/society version, not a third-party broker's copy.
-- Re-check formatting, abstract/JEL or keyword codes, reference style, the supplementary-material/proof-appendix policy, and the data & code availability requirements.
+- Official author guidelines: https://www.sciencedirect.com/journal/journal-of-econometrics/publish/guide-for-authors and the journal's own page https://sites.google.com/view/journalofeconometrics/guidelines (verified 2026-11-24 in the Journal of Econometrics depth pack's source map; ScienceDirect blocks automated reads, so its guide was read through search renderings).
+- Verified essentials, as of that date:
+  - Single-anonymized review; non-refundable US$75 fee for new submissions and for resubmissions after more than one year, with proof of payment.
+  - Abstract at most 250 words. 1-7 keywords (re-read 2026-12-28; the maximum of 5 on the elsevier.com copy is the January 2024 wording).
+  - Regular submissions are full-length papers or short papers under 15 pages; Themed Issues take regular submissions; "how to" papers and Annals Issues are invited.
+  - Portal: the Editorial Express page is for resubmissions only, and new submissions go through Editorial Manager, but the journal's own page still names Editorial Express for everything. Start from the ScienceDirect link.
+- For the full workflow install `joe-skills`.
+- Re-check formatting, abstract and keyword rules, whether JEL codes are asked for (the older elsevier.com copy of the guide points to the JEL list, but no stated requirement was found), reference style, the supplementary-material/proof-appendix policy, and the data & code availability requirements.
 - Re-check the current replication/code-deposit expectation and any structured-submission requirements on the editorial system.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -58,14 +64,14 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Common desk-reject triggers
 
 - A standard application of an existing estimator with no methodological novelty.
-- A proposed method with no asymptotic theory, or with proofs that are sketched, missing, or wrong.
+- A proposed method with no formal properties (asymptotic, finite-sample, or Bayesian), or with proofs that are sketched, missing, or wrong.
 - Monte Carlo "evidence" that omits adverse cases, size distortion, or comparison to incumbents.
 - An empirical paper dressed as methods because it used a slightly modified specification.
 
 ## Re-routing decision
 
 - Applied econometrics with a modest method twist but a real substantive finding → `journal-of-applied-econometrics` or `journal-of-business-and-economic-statistics`.
-- Pure theory of identification with no estimator → `quantitative-economics`; a finished general-interest result → `econometrica`.
+- Structural or computational work where the model meets data → `quantitative-economics`; a finished general-interest result → `econometrica`.
 - A method built for one field's data → the relevant field venue (`journal-of-international-economics`, `journal-of-labor-economics`, `journal-of-monetary-economics`) framed as applied.
 - If the contribution is substantive economics, not inference, route to a general or field economics journal instead.
 

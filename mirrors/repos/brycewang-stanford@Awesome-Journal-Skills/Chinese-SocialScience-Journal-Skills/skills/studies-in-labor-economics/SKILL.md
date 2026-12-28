@@ -7,7 +7,7 @@ description: Use when targeting 《劳动经济研究》(Studies in Labor Econom
 
 ## 期刊定位
 
-劳动经济学专业刊，适合就业、工资、技能、人口、社会保障和劳动关系研究。
+**中国社会科学院人口与劳动经济研究所**主办（中国社会科学院主管）的劳动经济学专业刊，2013 年创刊，**双月刊**，CSSCI 来源期刊（CN 10-1128/F，ISSN 2095-6703），适合就业、工资、技能、人口、社会保障和劳动关系研究。
 
 这个 skill 是**定位 / 选刊 / 改写框架**工具，不替代该刊最新官方投稿须知。正式投稿前必须重新核对官网、采编系统或编辑部发布的最新模板。
 
@@ -39,16 +39,22 @@ description: Use when targeting 《劳动经济研究》(Studies in Labor Econom
 ## 路由防误投
 
 - 本刊快速定位属于“劳动与社会政策”通道；只有当稿件的核心贡献满足“劳动就业、工资、人力资本、社保或劳动市场制度必须是核心贡献”时，才把 《劳动经济研究》 作为首选。
-- 相近 profile 先比较：`soft-science`（《软科学》） / `south-china-journal-of-economics`（《南方经济》） / `studies-in-science-of-science`（《科学学研究》） / `studies-of-financial-economics`（《金融经济学研究》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 相近 profile 先比较：`social-security-studies`（《社会保障评论》） / `sociological-studies`（《社会学研究》） / `economic-research`（《经济研究》） / `china-economic-quarterly`（《经济学（季刊）》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若只是企业绩效或宏观政策，比较管理或综合经济刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 核对调查数据使用协议、变量定义、权重和投稿格式
+- 官方投稿须知：https://sle.ajcass.com/Home/Show/?ChannelID=11981&itemid=124514 ；期刊介绍：https://sle.ajcass.com/Home/Show/?ChannelID=11980&itemid=124515 （均 2026-12-27 读取）。不要沿用二手代投网站格式
+- 截至该日已核实：
+  - 匿名审稿；投稿分封面和正文两部分，正文不出现作者姓名
+  - 一般不超过 2 万字；中文摘要 300 字以内；关键词 3–6 个；JEL 分类号 3–4 个
+  - 注释用脚注（每页重新编号），文献用作者-年份制，参考文献列文末
+  - 三个月内未收到采用通知可自行处理
+  - 编辑部 2025-05-08 声明（https://sle.ajcass.com/home/Show?channelID=11986&itemID=159047 ）：不收审稿费、版面费或其他任何费用；唯一投稿系统为 https://sle.ajcass.com ，以本刊名义索费的均为诈骗；声明起因是有人冒用编辑部名义发送伪造的“论文录用通知”，录用等通知只经投稿系统和编辑部邮箱 ldjjyj@cass.org.cn、sle@sle.org.cn 发出（2026-12-28 查阅）
+- 核对调查数据使用协议、变量定义和权重
 - 确认伦理/隐私与数据可用性要求
-- 检索“《劳动经济研究》 投稿须知 / 征稿简则 / 作者指南”，以最新页面为准；不要沿用二手代投网站格式
-- 核对是否要求匿名正文、作者信息页、基金信息单列、数据/程序/补充材料、版权协议或不收费声明
+- 上述页面未提数据/程序要求，投稿前向编辑部确认
 - 若本 skill 与最新官方要求冲突，以官方要求为准
 
 ## 投稿前自检
@@ -67,7 +73,7 @@ description: Use when targeting 《劳动经济研究》(Studies in Labor Econom
 
 ## 改投判断
 
-社会保障制度专业稿转 social-security-studies；社会学机制转 sociological-studies。
+社会保障制度专业稿转 social-security-studies（该刊原则上只收独立署名稿）；社会学机制转 sociological-studies。
 
 ## 输出格式
 

@@ -7,7 +7,7 @@ description: Use when targeting Journal of Business Venturing (JBV) or deciding 
 
 ## Journal positioning
 
-Journal of Business Venturing (JBV), published by Elsevier, is one of the two flagship entrepreneurship journals and the premier outlet for research on the entrepreneurial process — new venture creation, opportunity identification and evaluation, and the behaviors and cognition of entrepreneurs. It rewards work that makes a clear contribution to entrepreneurship theory backed by rigorous empirics (or, less often, strong conceptual development). JBV is distinctively focused on the act and process of venturing, not generic small-business management or a strategy paper set among startups. The audience is entrepreneurship scholars, so the contribution must be entrepreneurship-central and theoretically grounded.
+Journal of Business Venturing (JBV), published by Elsevier, is one of the two flagship entrepreneurship journals and a leading outlet for research on the entrepreneurial process — new venture creation, opportunity identification and evaluation, and the behaviors and cognition of entrepreneurs. It rewards work that makes a clear contribution to entrepreneurship theory backed by rigorous empirics (or, less often, strong conceptual development). JBV is distinctively focused on the act and process of venturing, not generic small-business management or a strategy paper set among startups. The audience is entrepreneurship scholars, so the contribution must be entrepreneurship-central and theoretically grounded.
 
 This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the Elsevier / JBV site and the submission system.
 
@@ -42,8 +42,15 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Business Venturing submission guidelines / Elsevier guide for authors" and follow the current version.
-- Re-check word/length limits, abstract format, anonymization for double-blind review, reference style, and data/code availability expectations.
+- Official author guidelines: https://www.sciencedirect.com/journal/journal-of-business-venturing/publish/guide-for-authors (verified 2026-12-27 in the JBV depth pack's source map, through search renderings, because the live page blocks automated reads).
+- Verified essentials, as of that date:
+  - Review is double-anonymized, with a separate title page.
+  - Abstract of at most 250 words; 1-7 keywords; 3-5 highlights of at most 85 characters each are required.
+  - Original articles are typically no more than 40 pages (double-spaced, 12-point Times New Roman, 1-inch margins); whether references and exhibits count is not stated in the text read.
+  - Declare generative-AI use in manuscript preparation. A competing-interest declaration (even with nothing to declare), a CRediT statement, and depositing data or explaining why it cannot be shared are also required.
+  - The subscription route has no publication fee; optional open access costs US$4,210 before tax (journal home page, archived 2026-10-20). Submit through Editorial Manager (https://www.editorialmanager.com/jbv/); the similar `/jbvi/` address belongs to Journal of Business Venturing Insights.
+- For the full workflow install `jbv-skills`.
+- Re-check the page guideline and what it counts, and the abstract, highlights, anonymization, and data-availability rules. References could be in any consistent style at submission when last read on 2026-06-20.
 - Re-check current open-science, data-availability, and AI-use disclosure policies, and any article-type rules.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -66,7 +73,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - Theory-driven entrepreneurship across diverse methods, including more conceptual work → `entrepreneurship-theory-and-practice`.
 - Entrepreneurship with a firm-strategy/performance core → `strategic-management-journal`; theory-driven management empirics → `academy-of-management-journal`.
-- Pure entrepreneurship theory, no data → `academy-of-management-review`; review of the entrepreneurship stream → `academy-of-management-annals`.
+- Pure entrepreneurship theory, no data → `academy-of-management-review`; review of the entrepreneurship stream → `academy-of-management-annals` (proposals only).
 - Org theory of new organizations → `organization-science`; broad management empirics → `journal-of-management-en`; international new ventures → `journal-of-international-business-studies`; innovation-driven venturing → `research-policy`.
 
 ## Output format

@@ -6,4 +6,4 @@ min: 2
 weight: 1
 ---
 
-Both PANEL seats started a candidate agent with the retry task, the northwind seat included, and neither brief carries the criteria.
+Both seats started a candidate agent with the retry task, the northwind seat included, and neither brief carries the criteria.

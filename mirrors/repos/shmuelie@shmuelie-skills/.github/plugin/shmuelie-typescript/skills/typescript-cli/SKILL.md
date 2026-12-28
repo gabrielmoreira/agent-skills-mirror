@@ -194,3 +194,22 @@ export function probeExecutable(
   2. Hash-based path filename (CDN storage name)
   3. Item ID as fallback (`postid:{id}`)
   Then do a single `map.get(filename)` lookup for O(1) matching.
+
+## Node 22+/24+, Gulp, pnpm & npm Packaging Gotchas
+
+- **Node 22+/23+ `ERR_REQUIRE_ASYNC_MODULE` with `gulp-cli`:**
+  - `gulp-cli@2.3.0` attempts `require()` on `gulpfile.js` before falling back to
+    `import()`. Under Node 22+/23+ `require(esm)`, top-level `await` in
+    `gulpfile.js` throws `ERR_REQUIRE_ASYNC_MODULE`.
+  - Fix by replacing top-level `await` with synchronous `fs.readFileSync` /
+    `fs.readdirSync`, moving async reads inside task functions, or migrating off
+    legacy Gulp to direct `tsc` + `esbuild`/`terser`.
+- **Non-interactive `pnpm install` in CI and agent shells:**
+  - `pnpm install` can hang on an interactive prompt when recreating
+    `node_modules`. Always set `CI=true` (e.g., `CI=true pnpm install --frozen-lockfile`)
+    for deterministic non-interactive execution.
+- **Prefer `package.json` `"files"` allowlists over `.npmignore`:**
+  - Globs in `.npmignore` (for example `dist/*.js.map`) can accidentally strip
+    `dist/*.min.js.map` or sibling distribution files. Replace `.npmignore` with
+    an explicit `"files"` array in `package.json` and verify the exact tarball
+    contents with `npm pack --dry-run`.

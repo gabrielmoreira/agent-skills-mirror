@@ -49,8 +49,12 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search "Nature Cell Biology author information" on the Nature Portfolio site and follow the current version.
-- Re-check article types (Article vs. Brief Communication), length and figure limits, and Extended Data policy.
+- Official author guidelines: https://www.nature.com/ncb/submission-guidelines, with content types at https://www.nature.com/ncb/content (nature.com returned an error to automated reads; both pages read 2026-12-27 as archive snapshots of October 2025, so re-check them live).
+- Verified essentials, as of those snapshots:
+  - Research types are Article, Resource, and Technical Report; Brief Communications are not listed.
+  - Article: main text up to 5,000 words excluding abstract, Methods, references, and legends; abstract up to 150 words; 5-8 main figures and up to 10 Extended Data figures; about 50 references.
+  - Resource (large datasets): up to 5,000 words, 6-8 main figures, about 70 references. Technical Report (new techniques): similar to an Article but possibly shorter, about 60 references.
+  - Non-primary types cannot be published open access. Double-anonymized review is offered as an option. The publisher's 2026 hybrid price list (linked from https://www.springernature.com/gp/open-science/journals-books/journals; archive copy, "APCs correct as of April 2026") gives GBP 9,390 / USD 12,850 / EUR 10,850; a separate 2027 list exists but could not be opened.
 - Confirm Nature reporting summary requirements and any microscopy-specific reporting standards (e.g., image acquisition parameters, quantification methods).
 - Re-check animal ethics, human-subjects, and biosafety documentation where applicable.
 - Verify data/code/imaging data deposition requirements (EMDB for cryo-EM, image repositories as applicable).
@@ -73,11 +77,11 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - Purely phenotypic study: a protein is required for a cell-biological process, but the mechanism by which it acts is not addressed.
 - Imaging paper with no quantification and no mechanistic follow-through; beautiful microscopy alone does not constitute a conceptual advance.
 - Cell-biological study confined to one highly specialized cell type or organism with no argument for the generality of the mechanism.
-- A disease or cancer study where the cell-biological mechanism is supporting context, not the primary advance — better suited to `cancer-cell`, `developmental-cell`, or `nature-genetics`.
+- A disease or cancer study where the cell-biological mechanism is supporting context, not the primary advance — better suited to `cancer-cell`, `nature-medicine`, or a disease-focused journal.
 
 ## Re-routing decision
 
-- Equal depth but mechanism is molecular/structural rather than cell-biological → `molecular-cell` (ACS; molecular-to-structural level) or `nature-structural-and-molecular-biology`.
+- Equal depth but mechanism is molecular/structural rather than cell-biological → `molecular-cell` (Cell Press; molecular-to-structural level) or `nature-structural-and-molecular-biology`.
 - Strong cell biology in a developmental context → `developmental-cell` (Cell Press; developmental biology breadth).
 - Genetics or gene-regulation advance using cell-biology tools → `nature-genetics` or `molecular-cell`.
 - Excellent cell-biology below Nature Cell Biology significance → `elife`, Journal of Cell Biology, or `current-biology` (`current-biology` for particularly novel or cross-disciplinary cell biology).

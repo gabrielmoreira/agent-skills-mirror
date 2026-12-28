@@ -1794,13 +1794,26 @@ function jsxExpressionEnd(text, from) {
 }
 
 // A "<" starts JSX after an operator, an opening bracket, an arrow or
-// return; after a value it is a comparison (a <b).
-function jsxCanStart(text, i) {
+// a return or yield keyword. After a value it is a comparison (a <b).
+function jsxCanStart(text, i, comments) {
   let j = i - 1;
   while (j >= 0 && /\s/.test(text[j])) j--;
   if (j < 0 || "(,=:?&|{[!".includes(text[j])) return true;
   if (text[j] === ">" && text[j - 1] === "=") return true;
-  return /\breturn$/.test(text.slice(Math.max(0, j - 6), j + 1));
+  // Allow two UTF-16 units for the identifier character before the keyword.
+  const keyword = /(?<![\p{ID_Continue}$\u200c\u200d])(?:return|yield)$/u.exec(text.slice(Math.max(0, j - 7), j + 1));
+  if (!keyword) return false;
+  j -= keyword[0].length;
+  while (j >= 0) {
+    if (comments?.has(j + 1)) j = comments.get(j + 1) - 1;
+    else if (/\s/.test(text[j])) j--;
+    else break;
+  }
+  if (text[j] !== "." || text.endsWith("...", j + 1)) return true;
+  // A trailing decimal point can terminate a number before a new statement.
+  const end = j;
+  while (j > 0 && /[\d_]/.test(text[j - 1])) j--;
+  return j < end && /^\d/.test(text[j]) && !/[\p{ID_Continue}$\u200c\u200d.]$/u.test(text.slice(Math.max(0, j - 2), j));
 }
 
 // Index just past the JSX element starting at `at`, children included, or -1.
@@ -5669,6 +5682,53 @@ function renderedConditionally(code, open, ownTag) {
   return lastOpen > lastClose;
 }
 
+// A quote in a JSX text node cannot open a string in the following markup.
+// Preserve offsets and leave quotes in attributes and JS expressions alone.
+function maskReviewStrings(code) {
+  const text = code.replace(/(<([A-Za-z][\w.-]*)\b[^<>]*>)([^<>{}]+)(?=<\/\2>)/g,
+    (_, open, tag, child) => open + child.replace(/["'`]/g, " "));
+  return blankLiterals(text, "js", true);
+}
+
+// Restrict these review hints to complete, literal labels. Text before an
+// interpolation, a longer sentence or a code example isn't a stand-alone claim.
+function reviewLabels(code, stack, pattern) {
+  if (stack !== "js" && stack !== "web") return [];
+  const hits = [];
+  let unquoted;
+  for (const { kind, tag, text, start } of uiTextRuns(code, stack)) {
+    if (kind !== "markup" || !tag || !/^(?:p|span|div|strong|b|small|dd|li|h[1-6])$/.test(tag)) continue;
+    if (!pattern.test(text.trim()) || !code.startsWith("</" + tag + ">", start + text.length)) continue;
+    const open = code.lastIndexOf("<", start - 1);
+    if (stack === "js" && (unquoted ??= maskReviewStrings(code))[open] !== "<") continue;
+    const attrs = code.slice(open, start);
+    if (insideCodeSampleFast(unquoted ?? code, open) || renderedConditionally(code, open, attrs)) continue;
+    if (ownTagAttribute(attrs, /\s(?:data-source|data-demo|aria-live)(?=[\s=>])|\srole\s*=\s*(?:["']status["']|\{\s*["']status["']\s*\})/i)) continue;
+    hits.push(start + text.search(/\S/));
+  }
+  return hits;
+}
+
+// A touch restriction on a local drag handle is fine. A static utility on
+// the document root changes how the whole page responds to two fingers.
+function pageTouchUtilities(code, stack) {
+  if (!code.includes("touch-") || !/<(?:html|body)\s/.test(code)) return [];
+  const unquoted = blankLiterals(code, stack, true);
+  const hits = [];
+  const budget = { spent: 0 };
+  for (const tag of matches(/<(?:html|body)(?=\s)/, unquoted)) {
+    if (budget.spent > SCAN_BUDGET) break;
+    const end = budgetedTagEnd(code, tag.index + tag[0].length, budget);
+    if (end === -1) break;
+    const cls = ownTagAttribute(code.slice(tag.index, end), /\s(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*["'`]([^"'`$]*)["'`]\s*\})/);
+    if (!cls) continue;
+    const tokens = bareTailwindTokens((cls[1] ?? cls[2] ?? cls[3]).split(/\s+/));
+    if (tokens.some((t) => /^(?:touch-auto|touch-pinch-zoom|touch-manipulation)$/.test(t))) continue;
+    if (tokens.some((t) => /^(?:touch-none|touch-pan-[xy])$/.test(t))) hits.push(tag.index + cls.index + 1);
+  }
+  return hits;
+}
+
 const rules = [
   {
     id: "slop-gradient",
@@ -6391,7 +6451,7 @@ const rules = [
     message: "Small colored dot. Decorative dots next to labels are a common generated tell.",
     fix: "Keep it only if it shows a real status the user acts on, with a text label or shape, never color alone. Otherwise delete it.",
     find({ code, stack }) {
-      const hits = [];
+      const hits = reviewLabels(code, stack, /^(?:●|🟢|🔴|&#9679;|&#x25cf;|&bull;)\s*(?:live|online|connected)$/i);
       // MUI's <Badge variant="dot" /> and Chakra's <Box boxSize={2} borderRadius="full"
       // bg="green.500" /> are the same 8px dot.
       if (stack === "js" || stack === "web") {
@@ -8912,7 +8972,7 @@ const rules = [
       // `transition: all 0ms ease 200ms`) snaps without animating, like a 0s
       // animation in reduced-motion; bare `transition: all` and longhand
       // `transition-property: all` still report.
-      const re = /(?<![\w-])(?:tw-)?transition-all(?![\w-])|(?<![\w-])(?:tw-)?transition-\[(?=[^\]\s"'`]{1,500}\])(?=[^\]\s"'`]{0,500}?(?<![^,\[])_?all_?(?=[,\]]))[^\]\s"'`]{1,500}\]|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition(?:-property|Property)?\1\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)[^;{}"'`<>]{0,1000}?(?<![\w-])all(?![\w-])|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition\2\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)\s*(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)\s+)*\d*\.?\d+m?s\b(?:\s+(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)|\d*\.?\d+m?s\b))*\s*(?=[,;}"'`\n]|$)|\btransitions\s*\.\s*create\s*\(\s*(?:\)|(["'`])all\3(?=\s*[,)])|\[(?:[^\]]{0,500}?,)?\s*(["'`])all\4(?=\s*[,\]])[^\]]{0,500}?\](?=\s*[,)]))/,
+      const re = /(?<![\w-])(?:tw-)?transition-all(?![\w-])|(?<![\w-])(?:tw-)?transition-\[(?=[^\]\s"'`]{1,500}\])(?=[^\]\s"'`]{0,500}?(?<![^,\[])_?all_?(?=[,\]]))[^\]\s"'`]{1,500}\]|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition(?:-property|Property)?\1\s*(?:=\s*(?:\{\s*)?["'`]|:\s*["'`]?)[^;{}"'`<>]{0,1000}?(?<![\w-])all(?![\w-])|(?<![\w$-])(?:-(?:webkit|moz|ms|o)-)?(["']?)transition\2\s*:\s*["'`]?\s*(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)\s+)*\d*\.?\d+m?s\b(?:\s+(?:(?:ease(?:-in-out|-in|-out)?|linear(?:\([^)]*\))?|step-start|step-end|(?:cubic-bezier|steps)\([^)]*\)|allow-discrete|normal)|\d*\.?\d+m?s\b))*\s*(?=[,;}"'`\n]|$)|\btransitions\s*\.\s*create\s*\(\s*(?:\)|(["'`])all\3(?=\s*[,)])|\[(?:[^\]]{0,500}?,)?\s*(["'`])all\4(?=\s*[,\]])[^\]]{0,500}?\](?=\s*[,)]))/,
         shorthandHead = /^(?:-(?:webkit|moz|ms|o)-)?(["']?)transition\1\s*(?:=\s*(\{\s*)?(["'`])|:\s*(["'`])?)/,
         timingWord = /^(?:ease(?:-in-out|-in|-out)?|linear|step-start|step-end|cubic-bezier|steps|allow-discrete|normal)$/i,
         dynamicWord = /^(?:var|calc|min|max|clamp|env)$/i,
@@ -8965,7 +9025,7 @@ const rules = [
           const namesAll = /(?<![\w-])all(?![\w-])/i.test(flat);
           const tokens = flat.trim().split(/\s+/).filter(Boolean);
           const dynamic = /\b(?:var|calc|min|max|clamp|env)\s*\(/i.test(layer);
-          const firstTime = tokens.find((t) => timeToken.test(t));
+          const firstTime = tokens.find((t) => !timingWord.test(t) && !/^all$/i.test(t));
           const zero = firstTime !== undefined && zeroTime.test(firstTime);
           const omittedProp = tokens.length > 0 && tokens.every((t) => timingWord.test(t) || timeToken.test(t) || dynamicWord.test(t));
           if (namesAll) {
@@ -9965,7 +10025,7 @@ const rules = [
       // MUI and Chakra layout components (Box, Stack, Flex, Grid, Typography) render a div, p or span (#713),
       // and so do Chakra's HStack, VStack, Center and Text and Mantine's Group and Center (#1103).
       // A list or description list (an FAQ as <dt onClick>) is no more reachable than an <li> (#849).
-      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|small|strong|em|b|i|svg|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip|List\.Item|Card\.Body|Tabs\.Tab|Menu\.Item|Accordion\.Item)(?=[\s/>])/, code)) {
+      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|aside|main|nav|address|small|strong|em|b|i|svg|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip|List\.Item|Card\.Body|Tabs\.Tab|Menu\.Item|Accordion\.Item)(?=[\s/>])/, code)) {
         while (quotedIdx < quoted.length && quoted[quotedIdx][1] <= m.index) quotedIdx++;
         if (quotedIdx < quoted.length && m.index >= quoted[quotedIdx][0]) continue;
         if (budget.spent > SCAN_BUDGET) break;
@@ -10663,7 +10723,7 @@ const rules = [
     message: "Pinch zoom disabled by viewport settings, cancelled Safari gestures, or page-wide touch-action.",
     fix: "Remove maximum-scale and user-scalable from the viewport, don't cancel Safari's gesture events, and allow pinch-zoom in page-wide touch-action. If inputs zoom on focus in iOS, give them a 16px font size instead.",
     find({ code, stack }) {
-      const hits = [];
+      const hits = stack === "css" ? [] : pageTouchUtilities(code, stack);
       // Issue #1196: detect only static touch-action restrictions on page-wide selectors.
       for (const { text, offset } of stylesheets(code, stack)) {
         if (!/touch-action/i.test(text)) continue;
@@ -11419,7 +11479,9 @@ const rules = [
         String.raw`>\s*${stat}\s*<|\bText\(\s*(?:text\s*=\s*)?["']${stat}["']|(?<![\w$-])(["']?)(?:value|stat|metric|count|total|number|figure)\1\s*:\s*(["'\`])${stat}\2|\.text\s*=\s*["']${stat}["']`,
         "g",
       );
-      const hits = [];
+      // A whole label such as "99.99% uptime" deserves a source check.
+      // Leave audience claims such as 10K+ downloads to unverified-claim.
+      const hits = reviewLabels(code, stack, /^(?:\d{1,3}(?:\.\d{1,4})?%\s+(?:uptime|accuracy|conversion rate|customer satisfaction)|(?:\d{1,3}(?:,\d{3})+|\d{4,})\s+(?:daily |monthly )?active users)$/i);
       const hiddenView = /\s*\)\s*\.hidden\s*\(\s*\)/y;
       for (const m of matches(re, code)) {
         if (m[0][0] === ">") {

@@ -14,10 +14,10 @@ description: Use when deciding whether a question belongs in Human Relations (HR
 
 ## What makes a question an HR question
 
-HR is the **interdisciplinary social-science journal of relationships at and around work**. Its self-description is the test: research that advances "our understanding of social relationships at and around work through theoretical development and empirical investigation." Three things travel together for a strong HR topic:
+HR is the **interdisciplinary social-science journal of relationships at and around work**. Its self-description is the test: research that advances "our understanding of social relationships in and around work through theoretical development and empirical investigation." Three things travel together for a strong HR topic:
 
 1. **The relational/social core.** The phenomenon is about people *in relation* — power, identity, meaning, conflict, control, solidarity, emotion, institutions — not a firm-level performance lever or an isolated individual trait. If the question could be answered without reference to social relations, it is probably not HR.
-2. **A theoretical stake, declared early.** HR runs an editorial scoping screen and demands "a unique and substantive theoretical contribution"; "suitable data are a necessary but not sufficient feature to get to full peer review." A topic that is only descriptive or only managerial-prescriptive will not clear the screen.
+2. **A theoretical stake, declared early.** HR runs an editorial scoping screen and demands "a strong theoretical and/or empirical contribution"; "suitable data are a necessary but not sufficient feature to get to full peer review." A topic that is only descriptive or only managerial-prescriptive will not clear the screen.
 3. **Interdisciplinary reach.** HR draws on sociology, psychology, organization studies, and critical theory. The best topics speak to a *conversation* readers from more than one tradition recognize.
 
 ## Sibling boundaries — where the topic should and should not go
@@ -25,7 +25,7 @@ HR is the **interdisciplinary social-science journal of relationships at and aro
 | If the centre of gravity is… | The natural home is… | HR's distinct angle |
 |------------------------------|----------------------|---------------------|
 | US-style hypothesis test of an OB effect | AMJ | HR wants theory + social context, methods plural, not a moderated-mediation template |
-| A debate internal to organization theory / paradigms | Organization Studies (EGOS) | HR is broader social science of work, less paradigm-internal |
+| A debate internal to organization theory / paradigms | Organization Studies (EGOS; empirical papers only since June 2025, conceptual ones go to *Organization Theory*) | HR is broader social science of work, less paradigm-internal |
 | Managerial relevance / strategy / the firm | JMS | HR foregrounds the *social relation*, not managerial payoff |
 | Employment, labour markets, class, work sociology | Work, Employment and Society | HR pulls the case up to *organizational/relational theory*, not labour-market description |
 | A purely critical/deconstructive intervention | Organization | HR welcomes critique but rewards a constructive, generative theoretical contribution |

@@ -1,6 +1,6 @@
 ---
 name: aejpol-topic-selection
-description: Use when deciding whether a project fits AEJ: Economic Policy rather than J. Public Economics, AEJ: Applied, or AER, and when sharpening the policy question and its welfare stake for an AEJ: Economic Policy manuscript. Frames fit and the policy-question-first contribution; it does not design the identification or run estimation.
+description: "Use when deciding whether a project fits AEJ: Economic Policy rather than J. Public Economics, AEJ: Applied, or AER, and when sharpening the policy question and its welfare stake for an AEJ: Economic Policy manuscript. Frames fit and the policy-question-first contribution; it does not design the identification or run estimation."
 ---
 
 # Topic Selection & Policy-Question Fit (aejpol-topic-selection)
@@ -20,7 +20,7 @@ AEJ: Policy publishes the **economic analysis OF policy**: a paper is built arou
 2. **A counterfactual / welfare reading.** What changes, for whom, and is it worth it — a cost-benefit ratio, a marginal-value-of-public-funds (MVPF), an incidence/distributional split, or a calibrated welfare number. A clean estimate with no policy reading is off-fit.
 
 ### Policy areas in scope
-Public economics & taxation · environmental & energy · health · education · labor & social insurance · regulation & antitrust · development policy · political economy of policy. Empirical (quasi-experimental / RCT) **and** applied-theory work both fit — provided the policy question and welfare relevance are explicit.
+Named by the journal: public economics · urban & regional economics · policy aspects of health, education, welfare and political institutions · law and economics · economic regulation · environmental & natural-resource economics. Labor, social-insurance, energy, antitrust and development papers fit when the policy question leads. Empirical (quasi-experimental / RCT) **and** applied-theory work both fit — provided the policy question and welfare relevance are explicit.
 
 ### Fit decision table (route by the dominant pull)
 

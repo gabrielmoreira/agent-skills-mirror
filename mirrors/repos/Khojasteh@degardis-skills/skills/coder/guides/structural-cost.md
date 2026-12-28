@@ -1,7 +1,7 @@
 ---
 title: Structural cost
 applicability:
-- When a decision depends on the cost a code structure imposes
+- When the work is about to treat how existing code is structured as a problem to fix or to report
 ---
 
 Name the structural defect and the cost it imposes on a reader, the next change, or execution.

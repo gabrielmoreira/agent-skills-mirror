@@ -17,7 +17,7 @@ compatibility: Needs subagents, Chrome, browser-use (uv tool install browser-use
    - Find how signup emails arrive, and the test card when payment is in test mode.
    - Use browser-use ([references/drivers/browser-use.md](references/drivers/browser-use.md)). When `browser-use --version` fails, ask whether to install it (`uv tool install browser-use`) or use playwright-cli ([references/drivers/playwright.md](references/drivers/playwright.md), `npm install -g @playwright/cli@latest`).
    - `RUN=<project>/.ux-stress-test/<YYYYMMDD-HHMM>`, with `.ux-stress-test/` in `.git/info/exclude`.
-2. **Round 1.** Start all five in one message as general-purpose REVIEW agents (impatient, skeptic, mobile, non-native, breaker), with exactly this brief:
+2. **Round 1.** Start all five in one message as general-purpose subagents (impatient, skeptic, mobile, non-native, breaker), with exactly this brief:
 
 ```text
 You are the <persona> persona in a UX stress test of a web app. Read and follow, in order:

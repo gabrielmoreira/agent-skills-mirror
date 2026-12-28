@@ -1,6 +1,6 @@
 ---
 name: mind-thesis-and-argument
-description: Use when building the central argument of a Mind article — stating a sharp thesis and constructing a valid, sound argument for it. This is the core of an analytic-philosophy paper: explicit premises, a valid inference to the conclusion, and defensible premises. Structures the argument; it does not generate the philosophical content for you.
+description: "Use when building the central argument of a Mind article — stating a sharp thesis and constructing a valid, sound argument for it. This is the core of an analytic-philosophy paper: explicit premises, a valid inference to the conclusion, and defensible premises. Structures the argument; it does not generate the philosophical content for you."
 ---
 
 # Thesis & Argument (mind-thesis-and-argument)
@@ -32,7 +32,7 @@ This skill turns an idea into that argument.
 6. **Calibrate the conclusion.** Claim exactly what the argument earns — no more. State **scope and
    qualifications** explicitly; an overclaim invites a cheap refutation.
 
-## Forms of argument Mind accepts
+## Common forms of argument (Mind prescribes none)
 
 - **Deductive** — premises entail the conclusion; the work is defending the premises.
 - **Counterexample** — a single clear case refutes a universal claim; make the case undeniable.
@@ -56,7 +56,7 @@ to a scope ("directly", "always mediated") that can be defended precisely.
 
 ## Budgeting the defence within ~8,000 words
 
-Mind's ~8,000-word ceiling forces a decision about where the argument earns its space:
+Mind has no formal limit, but its ~8,000-word benchmark forces a decision about where the argument earns its space:
 
 - Give the **load-bearing premise the largest share** of the argumentative wordage; premises no
   competent opponent would contest get a sentence and a pointer.

@@ -21,7 +21,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Scope & topic fit
 
 - Strategy, organization theory, organizational behavior, entrepreneurship, and corporate governance — framed as theoretical contributions.
-- Qualitative and process research, institutional and practice perspectives, and conceptual papers alongside rigorous quantitative work.
+- Qualitative and process research, institutional and practice perspectives, and conceptual papers alongside rigorous quantitative work. Review Articles are a separate article type.
 - Cross-disciplinary management questions with international relevance.
 - Special issues that develop or redirect a stream — re-check current calls.
 
@@ -42,8 +42,16 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Management Studies submission guidelines / Wiley author guidelines" and follow the current version.
-- Re-check word/length limits, abstract format, anonymization for double-blind review, reference style, and article-type rules (empirical, conceptual, point/counterpoint).
+- Official author guidelines: https://journalofmanagementstudies.ac.uk/publish/author-guidance/manuscript-preparation-guidelines/ and https://journalofmanagementstudies.ac.uk/publish/submit-to-jms/submit-journal-articles/ (facts below from the JMS depth pack's source map, verified 2026-12-28 on the live pages).
+- Verified essentials, as of that date:
+  - Double-blind review; author details only on a separate title page; submission through ScholarOne (mc.manuscriptcentral.com/jmstudies).
+  - 10,000-13,000 words is typical, including tables, figures, and references; Original or Review Articles over 15,000 words may be returned for reduction.
+  - Abstract of no more than 200 words; 4-6 keywords in alphabetical order.
+  - A cover letter is required: contribution to JMS debates, AI-use compliance (even if no AI was used), prior use of the data, and people already familiar with the paper. AI use is also detailed in the manuscript.
+  - Point-Counterpoint: email a brief outline to the editorial office first; the [proposal page](https://journalofmanagementstudies.ac.uk/publish/submit-to-jms/submit-point-counterpoint/) states no length.
+  - The submission and preparation pages mention no submission fee. Open access is optional: USD 4,360 plus tax ([Wiley's page](https://onlinelibrary.wiley.com/page/journal/14676486/homepage/fundedaccess.html), read 2026-12-28 through a search rendering only).
+- For the full workflow install `jms-skills`.
+- Re-check the length and abstract limits, anonymization, reference style, and article-type rules (empirical, conceptual, point/counterpoint).
 - Re-check current open-science, data-availability, transparency, and AI-use disclosure policies, and any open special-issue calls.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -64,8 +72,8 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Re-routing decision
 
-- Top-bar theory-driven empirics with US-style hypothesis testing → `academy-of-management-journal`; pure theory, no data → `academy-of-management-review`; agenda-setting review → `academy-of-management-annals`.
-- European process / institutional / discourse / critical org theory → `organization-studies`; sociology of organizations → `administrative-science-quarterly`; org theory/innovation/computational → `organization-science`.
+- Top-bar theory-driven empirics with US-style hypothesis testing → `academy-of-management-journal`; pure theory, no data → `academy-of-management-review` (JMS also takes conceptual papers); agenda-setting review → `academy-of-management-annals` (proposals only; JMS also takes Review Articles).
+- European process / institutional / discourse / critical org theory → `organization-studies` (empirical papers only since June 2025); sociology of organizations → `administrative-science-quarterly`; org theory/innovation/computational → `organization-science`.
 - Broad management empirics / meta-analysis → `journal-of-management-en`; interdisciplinary work-and-organization → `human-relations`; HRM-specialist → `human-resource-management`.
 - Strategy/firm performance → `strategic-management-journal`; entrepreneurship → `journal-of-business-venturing` / `entrepreneurship-theory-and-practice`; international → `journal-of-international-business-studies`.
 

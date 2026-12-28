@@ -1,43 +1,44 @@
 ---
 title: Assess a codebase and prioritize improvements
 cues:
-- an existing codebase or software surface should be assessed for which improvements it needs and in what order
-- the quality of the code in an existing codebase or software surface as it stands should be appraised, overall, in a named concern, or against a named standard
+- existing software should be assessed for which improvements it needs and in what order
+- the quality of existing code as it stands should be appraised, overall, in a named concern, or against a named standard
 goal: An evidence-backed account of the named software surface at the fixed depth, made of the quality of its code, overall, in the named concern, or against the named standard, when the request asks for it and a prioritized roadmap unless the request asks only for that quality, distinguishes inspected, sampled, and unreached parts, and leaves project source unchanged.
 knowledge:
 - authorized-software-surface
+- report-task-limits
+- allowances
 - project-grounding
 - codebase-health-dimensions
 guides:
-- user-interface-work
+- workspace-integrity
 - failure-investigation
-- performance-evidence
-- performance-comparisons
+- abstraction-boundaries
+- structural-cost
+- structural-transformations
+- removal-and-compatibility
 - technology-change
 - implementation-modernization
-- test-work
+- work-slicing
+- test-design
+- test-failures
+- performance-evidence
 - documentation-work
 - source-comments
 - documentation-evidence
-- structural-cost
-- structural-transformations
-- abstraction-boundaries
 - component-architecture
+- version-control
+- user-interface-work
+- interface-contracts
 - value-boundaries
-- failure-behavior
-- removal-and-compatibility
 - data-and-state
 - concurrency-and-resources
+- failure-behavior
 - security-boundaries
-- rollout-and-operations
-- interface-contracts
+- algorithmic-and-numeric-correctness
 - dependency-and-artifact-integrity
 - observability-and-diagnostics
-- algorithmic-and-numeric-correctness
-- commands-and-tooling
-- workspace-integrity
-- version-control
-- work-slicing
+- rollout-and-operations
 handoffs:
 - task: implement-change
   applicability:
@@ -61,14 +62,8 @@ Bind recorded evidence to the revision, configuration, date, and scope it can de
 
 **Dimensions and findings.** A broad assessment follows every material concern the evidence exposes: it weighs the three dimensions every broad assessment weighs and checks what opens each of the seven others, and a dimension that does not open is closed without being shown healthy. A narrowed assessment applies the same finding bar inside its scope. Let the request and observed project state decide which concerns are material rather than a conventional audit checklist, and consult external authority only after a dimension opens and only for a claim its finding needs. The ten dimensions are common owners, not an exhaustive taxonomy: retain another material concern when it meets the same finding bar, with its cause, reaching scenario, impact, and why no named dimension owns it. Admit every candidate under [[principle:finding-evidence]]; architecture labels, code size, dependency age, and hypothetical extensibility are signals, not findings.
 
-**Roadmap.** Recommend an action only when evidence supports both the problem and its direction. A suspected production defect, unknown intended behavior, unreliable baseline, or unapproved compatibility change can make a nominally behavior-preserving action preserve the wrong result, turn an accident into a contract, or claim safety from evidence that cannot carry it. These are common shapes, not a closed list: any unsettled condition with the same effect is a finding the dependent actions must wait on. Name it as a prerequisite of every action whose safety depends on it and hold only those actions; independent areas continue. A small diff, easy reversal, or low implementation cost does not settle the condition, so a dependent behavior-preserving change waits for a separately scoped defect repair, contract decision, or baseline. Tests that record current behavior make a later change observable while intended behavior remains unknown, but that record does not establish that the behavior is correct or must be preserved, and a passing suite cannot override contradictory contract evidence.
+**Roadmap.** Unless the request asks only for the quality of the code, recommend actions, and order and detail them, under [[guide:improvement-roadmap]].
 
-Write the result for the reader who will act on it, including a later reader who did not observe the assessment. Name the assessed surface, revision or working tree, intended reader, coverage boundary, and any first action before background. When the request asks for the quality of the surface's code, lead with it: for each dimension in scope, name the established findings it holds by identifier, or state that the covered material showed none or that the dimension did not open, each of which reports coverage rather than health. If the evidence supports no action, say so without implying health for sampled or unreached material. Keep demonstrated defects distinct from the actions that address them, and give a defect a stable identifier when more than one action or later reference needs to point to it. Rank defect severity, when useful, by impact and confidence, and rank actions by prerequisite and readiness into these horizons, omitting any that holds no action:
-
-- **Now:** established, unblocked work the reader should start next, including conditions that must be settled and high-risk correctness or safety work.
-- **Next:** supported work whose prerequisite, decision, or earlier action prevents it from starting now.
-- **Later:** bounded lower-risk work that should be reassessed before execution.
-
-Give more detail to nearer work. A Now action identifies the root cause, cited surface, intended outcome, smallest coherent change, behavior to preserve, prerequisites, verification strategy, documentation effect, and residual risk. A Next action identifies the problem, cited location, outcome, and prerequisite. A Later action can be one line naming the action and its cited location. Split actions with independent causes, and omit estimates, speculative extensibility, optional churn, and benefits the evidence did not establish.
+Write the result for the reader who will act on it, including a later reader who did not observe the assessment. Name the assessed surface, revision or working tree, intended reader, coverage boundary, and any first action before background. When the request asks for the quality of the surface's code, lead with it: for each dimension in scope, name the established findings it holds by identifier, or state that the covered material showed none or that the dimension did not open, each of which reports coverage rather than health. If the evidence supports no action, say so without implying health for sampled or unreached material. Keep demonstrated defects distinct from the actions that address them, and give a defect a stable identifier when more than one action or later reference needs to point to it. Rank defect severity, when useful, by impact and confidence.
 
 Close with only material that changes what the reader does: unverified risks, unavailable evidence, commands run or skipped where that affects confidence, assumptions and open questions, pre-existing failures, coverage limits, and what was deliberately withheld. Keep those separate from confirmed findings, and, unless the request already authorized carrying out the recommendations, state that implementation needs a separately scoped request. Do not reproduce code or tool output in place of citations.

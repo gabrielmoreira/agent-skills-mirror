@@ -1,11 +1,11 @@
 ---
 name: soctheory-submission
-description: Use when running the final pre-submission preflight for a Sociological Theory (ST) manuscript — Manuscript Central portal, ASA format and length cap, abstract, masking for double-anonymous review, ASA-style references, fee, ethics/originality, and required files. Theory-only journal; there is no data-availability or replication step.
+description: Use when running the final pre-submission preflight for a Sociological Theory (ST) manuscript — Manuscript Central portal, ASA format and length cap, abstract, masking for double-anonymous review, ASA-style references, fee, ethics/originality, and required files. The guidelines ask for no data-availability statement or replication package.
 ---
 
 # Pre-Submission Preflight (soctheory-submission)
 
-> ST is theory-focused. There is no dataset, code, or replication package to deposit. The
+> ST is theory-focused, and its guidelines ask for no dataset, code, or replication package. The
 > preflight centers on the *theory paper's* format, masking, ASA style, and ethics — not on
 > empirical materials. Data, if present at all, is illustrative.
 
@@ -13,8 +13,8 @@ description: Use when running the final pre-submission preflight for a Sociologi
 
 - **Publisher / owner**: SAGE for the American Sociological Association (ASA); ST is the ASA's dedicated theory journal. Founded **1983**; published **quarterly (March / June / September / December)**.
 - **Review**: **double-anonymous** (author and reviewer identities masked). ASA requires masking and treats simultaneous submission elsewhere as unethical.
-- **Acceptance rate** and **number of reviewers per manuscript** are **not published** in the official sources — do not state a figure; treat as 待核实 if asked.
-- **Processing fee**: **$25 non-refundable**, waived for ASA student members (Source 1; re-verify before paying). The official sources confirm only that ASA *student membership* triggers the waiver; they do not state any ASA-membership requirement to submit — treat a general "must I be an ASA member?" question as 待核实.
+- **Acceptance rate** is published: **9.6%** on the SAGE journal home (average review time 12.3 weeks; snapshot 2026-10-17), and about 9.5% for 2025 in the editors' ASA annual report, which also says roughly 52% of new submissions were desk-rejected, among other reasons because a paper was "primarily empirical in aims and goals". The **number of reviewers per manuscript** is not stated in the guidelines, on ASA's pages, or in the editors' 2025 report (read 2026-12-27); say so if asked.
+- **Processing fee**: **$25 non-refundable** on new manuscripts, waived for ASA student members (Source 1); the ASA submission page adds that R&Rs are not charged (Source 4). The guidelines and ASA's page state no ASA-membership requirement to submit (read 2026-12-27): the fee covers "all new manuscripts" unless authored by ASA student members, so *student membership* only triggers the waiver.
 
 ## When to trigger
 
@@ -31,23 +31,23 @@ description: Use when running the final pre-submission preflight for a Sociologi
 - [ ] Fit confirmed against the current ST aims & scope (verify on the official page)
 
 ### Format (verify exact current requirements on the SAGE/ST author page)
-- [ ] Standard 12-pt font, double-spaced, generous margins (ST describes ~1.5-inch margins, ~40 manuscript pages — verify)
-- [ ] **Within the length cap: max ~14,500 words inclusive of footnotes, references, tables, figures, and appendices** (检索于 2026-06；以官网为准)
+- [ ] Standard 12-pt font, double-spaced, 1.5-inch margins all around; submitted as a **Microsoft Word** document (papers usually run around 40 manuscript pages)
+- [ ] **Within the length cap: max 14,500 words inclusive of footnotes, references, tables, figures, and appendices** (检索于 2026-12-27；以官网为准)
 - [ ] Title page separate from the anonymized manuscript body
-- [ ] Abstract present and within the journal's word limit (verify current limit)
-- [ ] Figures are conceptual (mechanism diagrams / typologies / process models), never data plots; meet SAGE resolution/format specs
+- [ ] Abstract of **fewer than 150 words**, on its own page headed by the title, with no author identification
+- [ ] References, footnotes, tables, and figures in separate sections after the text; tables one per sheet with a "Table 2 about here" note in the text; figures captioned, with a "Fig. 1 about here" note
+- [ ] Figures are conceptual (mechanism diagrams / typologies / process models), never data plots (the ST guidelines state no resolution or file type, read 2026-12-28)
 - [ ] Propositions numbered consistently and matched to any figure
 
 ### Masking for double-anonymous review
 - [ ] No author-identifying content in the manuscript body
-  - Self-citations phrased neutrally ("a prior study (Author 2020)"), not "in our earlier paper"
-  - Acknowledgments removed from the body (added after acceptance)
-  - Funding/grant identifiers kept out of the body
+  - Identifying references removed, "including references to their own past publications" (ST's wording); never "in our earlier paper"
+  - Acknowledgments, credits, and grant numbers go in the asterisked title footnote on the **title page**, not in the body
 - [ ] Document file properties scrubbed of author name/affiliation
 - [ ] File names contain no author or institution name
 
 ### References & citations
-- [ ] **ASA Style Guide** author–date in-text citations; full reference list (7th edition, June 2022 — verify current)
+- [ ] **ASA Style Guide** author–date in-text citations; full reference list (7th edition, June 2022)
 - [ ] Every in-text citation appears in the reference list and vice versa
 - [ ] The recent, live conversation in the target tradition is cited, not only the classics
 - [ ] Every attributed paper's venue is verified (no ST/ASR/AJS misattribution — see exemplars library)
@@ -56,18 +56,22 @@ description: Use when running the final pre-submission preflight for a Sociologi
 ### Ethics & originality (ASA Code of Ethics)
 - [ ] Manuscript is original, unpublished, and **not under review at another journal** (the ASA treats simultaneous submission as unethical)
 - [ ] Authorship reflects genuine intellectual contribution; order agreed by all authors
-- [ ] Any prior conference/working-paper version disclosed as required
+- [ ] Any prior conference/working-paper version disclosed as required (ASA lets you share the submitted version anywhere at any time)
+- [ ] Substantive generative-AI use (literature synthesis, translation, figures, and the like) disclosed on the title page and in the manuscript, per SAGE's publisher-wide policy; spelling, basic grammar, and formatting help normally need no disclosure (检索于 2026-12-27；以官网为准)
 - [ ] Similarity check run; self-overlap disclosed
-- [ ] ORCID iD provided for the corresponding author if the system requires it
+- [ ] Corresponding author's ORCID iD ready (ST collects it during online submission)
 
 ### Portal files (Manuscript Central / SAGE Track)
 - [ ] Anonymized main manuscript (body + figures + references), required format
 - [ ] Separate title page with author info and corresponding author
 - [ ] Abstract entered in the system
-- [ ] **Manuscript processing fee** paid: ST charges a **$25 non-refundable processing fee, waived for ASA student members**, via SAGE Track (Source 1; re-verify the exact amount/waiver terms on the live author page before paying)
-- [ ] Any author-agreement / conflict-of-interest forms the system requires
+- [ ] **Manuscript processing fee** paid: ST charges a **$25 non-refundable processing fee, waived for ASA student members**, via SAGE Track (Source 1)
+- [ ] Related interests declared on the title page ([SAGE publisher-wide policy](https://www.sagepub.com/journals/publication-ethics-policies/declaration-of-conflicting-interests), read 2026-12-27; the ST guidelines do not mention it), plus any forms the system requires
 
 ## Desk-reject triggers to preempt
+
+The editors name three reasons in their 2025 report: poor fit, an extremely low chance of surviving the first
+round of review, and papers "primarily empirical in aims and goals." Item 1 is theirs; the rest is this pack's list.
 
 1. **It's an empirical study** (tests a hypothesis, reports estimates) — route to ASR/AJS.
 2. **A literature review** with no original theoretical move — route to ARS.
@@ -81,8 +85,8 @@ description: Use when running the final pre-submission preflight for a Sociologi
 - ST submits through **`mc.manuscriptcentral.com/soct`** (SAGE's web-based system; confirm the
   current URL on the ST author page).
 - Enter author metadata only in the system, never in the anonymized manuscript.
-- Choose the correct article type (theory article).
-- Pay the processing fee at submission (waived for ASA student members — verify current policy/amount).
+- Choose the article type that matches the paper from the options the system offers.
+- Pay the processing fee at submission (waived for ASA student members).
 - Keep within the file-size and file-type limits the portal states.
 
 ## Automated preflight (run this first)
@@ -113,14 +117,14 @@ it lists as *not checked* still needs the manual items below.
 - Author identity leaking through "our prior study," acknowledgments, or file properties
 - Reference list missing the recent conversation reviewers belong to
 - A sibling-journal paper cited as if it were ST (canon error)
-- Figures that are data plots (impossible at ST) or undefined boxes-and-arrows
+- Figures that are data plots (they signal an empirical paper) or undefined boxes-and-arrows
 - Submitting while the paper is under review elsewhere (ASA: unethical)
 
 ## Output format
 
 ```
 【Scope】conceptual contribution, no test: yes / fix
-【Format】length ≤ ~14,500 incl. all / abstract within limit / figures conceptual: pass / fix
+【Format】length ≤ 14,500 incl. all / abstract < 150 words / Word file / figures conceptual: pass / fix
 【Masking】body + properties + filenames clean: yes / fix
 【References】ASA style; recent conversation cited; venues verified; all real: yes / fix
 【Ethics】original, not under review elsewhere, authorship correct, ORCID: yes / fix

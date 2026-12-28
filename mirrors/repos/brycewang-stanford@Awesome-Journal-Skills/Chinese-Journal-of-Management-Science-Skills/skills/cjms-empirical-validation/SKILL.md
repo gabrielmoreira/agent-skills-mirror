@@ -1,6 +1,6 @@
 ---
 name: cjms-empirical-validation
-description: Use when designing the real-data validation of a 《中国管理科学》 (Chinese Journal of Management Science) manuscript — forecasting and financial-engineering strands: data provenance, rolling out-of-sample tests, benchmark batteries, and significance of improvement. Validates methods on data; simulation-based studies belong to cjms-numerical-experiments.
+description: "Use when designing the real-data validation of a 《中国管理科学》 (Chinese Journal of Management Science) manuscript — forecasting and financial-engineering strands: data provenance, rolling out-of-sample tests, benchmark batteries, and significance of improvement. Validates methods on data; simulation-based studies belong to cjms-numerical-experiments."
 ---
 
 # 实证与数据检验（cjms-empirical-validation）
@@ -13,7 +13,7 @@ description: Use when designing the real-data validation of a 《中国管理科
 
 ## 核心：本刊实证的四道硬门
 
-预测与决策、市场与投资分析两个栏目的稿件，外审按四道门检查：
+预测与决策、市场与投资分析两个方向的稿件，投前按四道门自查：
 
 1. **数据可溯源**：来源（Wind/CSMAR/交易所官网/公开能源数据）、频率、起止区间、缺失处理逐项写明；关键序列给描述统计与平稳性检验。
 2. **样本外为王**：训练/验证/测试切分或滚动窗口预先声明；窗口长度、步长、再估计频率写清。样本内 R² 再高也不算证据。
@@ -40,7 +40,7 @@ description: Use when designing the real-data validation of a 《中国管理科
 
 - **改进显著性**：`bootstrap` 给误差差值的区间；预测线的 DM/MCS 若无现成实现，
   至少用 `bootstrap` + `romano_wolf` 把"赢了几个基准"的多重比较校正掉——基准电池
-  越厚，单看一列 p 值越容易赢在运气上，这正是本刊外审最常追的一刀。
+  越厚，单看一列 p 值越容易赢在运气上，投稿前应先自查。
 - **参数敏感性**：`spec_curve` 把"换个窗长/换个参数就翻盘"一次画完，比补三张表更
   能回答审稿人的"结果靠调参吗"。
 - **因果支线**：政策冲击类用 `detect_design` → `preflight` → `did` / `iv` /
@@ -53,6 +53,7 @@ description: Use when designing the real-data validation of a 《中国管理科
 ## 自检清单
 
 - [ ] 数据来源/频率/区间/缺失处理可复现，关键变量有描述统计
+- [ ] 直接支撑结论的数据能否共享已判断清楚：本刊要求投稿即附数据可用性声明，录用阶段提交数据（见 `cjms-submission`）；购买的 Wind/CSMAR 等数据先查授权条款，不能共享的在声明中写原因
 - [ ] 样本外方案预先声明，滚动细节（窗长、步长、再估计）完整
 - [ ] 基准电池三层齐全，含最强近敌
 - [ ] 改进的统计显著性（DM/MCS 或子区间一致性）已报告
@@ -61,7 +62,7 @@ description: Use when designing the real-data validation of a 《中国管理科
 
 ## 本刊实证节的外审期待
 
-| 退稿信号（审稿常用语） | 根因 | 本刊期望的修法 |
+| 常见审稿意见（本包整理，非官方） | 根因 | 修法 |
 |------------------------|------|----------------|
 | "缺乏样本外检验" | 只报全样本拟合 | 滚动窗口方案入正文，细节可复现 |
 | "对比方法选择不当" | 基准电池缺最强近敌 | 补近三年同型方法，正面交锋 |
@@ -69,7 +70,7 @@ description: Use when designing the real-data validation of a 《中国管理科
 | "结果可能依赖样本区间" | 区间恰避开极端行情 | 危机窗口单独报告，边界诚实 |
 | "存在前视偏差之嫌" | 分解/标准化用了全样本信息 | 逐环节声明信息时点；分解类方法尤其要滚动重估 |
 
-最后一条是预测栏目的高频雷区：EMD/VMD 类"分解-预测-集成"研究若对全样本一次性分解再切分训练测试，属于典型前视偏差，近年外审盯得很紧。
+最后一条在预测类稿件里常见：EMD/VMD 类"分解-预测-集成"研究若对全样本一次性分解再切分训练测试，属于典型前视偏差。
 
 ## 微型走查：碳价预测的检验设计
 
@@ -86,7 +87,7 @@ description: Use when designing the real-data validation of a 《中国管理科
         剔除政策公告日复跑
 ```
 
-要点：履约季分段是碳市场特有的结构性检验——用情境知识设计稳健性，比堆通用检验更能说服本刊审稿人。
+要点：履约季分段是碳市场特有的结构性检验——用情境知识设计稳健性，比堆通用检验更有说服力。
 
 ## 反模式
 

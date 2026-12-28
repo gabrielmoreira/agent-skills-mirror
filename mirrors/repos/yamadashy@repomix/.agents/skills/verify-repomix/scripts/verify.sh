@@ -76,6 +76,48 @@ EOF
 def add(a, b):
     """Docstring that --remove-comments strips."""
     return a + b
+
+@route(
+    "/items",
+)
+def items[T](value: T) -> T:
+    return value
+
+class User:
+    def display(self):
+        return self.name
+
+class Team:
+    def display(self):
+        return self.name
+EOF
+  cat >"$s/src/Panel.vue" <<'EOF'
+<template>
+  <section class="panel">
+    <PanelHeader v-if="open" :title="title">
+      <template #actions>
+        <slot name="actions" />
+      </template>
+    </PanelHeader>
+  </section>
+</template>
+
+<script setup lang="ts">
+import PanelHeader from './PanelHeader.vue'
+
+const props = defineProps<{ title: string }>()
+const emit = defineEmits<{ (e: 'close'): void }>()
+
+function closePanel(): void {
+  emit('close')
+}
+</script>
+
+<style scoped>
+.panel {
+  background: white;
+}
+</style>
 EOF
   printf '# Sample\n\nA disposable repo for verify-repomix.\n' >"$s/README.md"
   printf '# Guide\n\nverify-marker: guide\n' >"$s/docs/guide.md"
@@ -95,7 +137,17 @@ EOF
   mkdir -p "$s/literal"
   local f
   for f in a.ts b.ts qa.ts '{a,b}.ts' 'q?.ts' 'x[1]'; do printf '// verify-marker: literal %s\n' "$f" >"$s/literal/$f"; done
-  # #2155: multi-line Rust signature; #1752: shell `#` that is not a comment.
+  # Keep the enclosing declarations as well as their methods.
+  local fixtures="$REPO_ROOT/tests/core/treeSitter/fixtures"
+  cp "$fixtures/java/declarations.java" "$s/src/Color.java"
+  cp "$fixtures/cpp/declarations.cpp" "$fixtures/c_sharp/declarations.cs" \
+    "$fixtures/swift/declarations.swift" "$fixtures/solidity/declarations.sol" "$s/src/"
+  cp "$fixtures/typescript/index.ts" "$fixtures/javascript/imports.js" \
+    "$fixtures/python/__init__.py" "$fixtures/rust/imports.rs" "$s/src/"
+  # #2045: JSX containing URLs must not be captured as comments.
+  cp "$REPO_ROOT/tests/core/treeSitter/fixtures/tsx/Counter.tsx" "$s/src/Counter.tsx"
+  printf '%s\n' 'const view = <div>' '  {/* standalone */}' '  <p>name error</p> {/* JSX note */}' '</div>;' >"$s/src/view.jsx"
+  # #2155: multi-line Rust signature. #2060: comment markers after a lifetime and inside a raw string.
   cat >"$s/src/lib.rs" <<'EOF'
 pub fn add(
     x: i32,
@@ -103,11 +155,36 @@ pub fn add(
 ) -> i32 {
     x + y
 }
+
+pub fn message() -> &'static str {
+    "can't reach https://example.com" // Rust URL comment
+}
+pub const QUOTE: &str = r#"say "hi" // twice"#; // Rust raw string comment
 EOF
+  cat >"$s/src/routes.php" <<'EOF'
+<?php
+#[Route('/users')]
+function users() {}
+EOF
+  # #1752: shell `#` that is not a comment.
   cat >"$s/src/run.sh" <<'EOF'
 # shell comment that --remove-comments strips
 base=${name##*/}
 count=$#
+V="$(sed "s/ #.*//" "$f")"
+EOF
+  cat >"$s/src/template.yaml" <<'EOF'
+UserData: !Sub |
+  # embedded script
+  echo ready
+name: example # YAML comment
+message: {{ 'say }} "hi # there' }} # YAML comment
+EOF
+  cat >"$s/src/message.lua" <<'EOF'
+local message = [[ -- keep ]] -- Lua comment
+EOF
+  cat >"$s/src/message.exs" <<'EOF'
+IO.puts(~S|# keep|) # Elixir comment
 EOF
   # #2155: multi-line CSS selector list; #1912: `//` inside an unquoted url() is not a comment.
   cat >"$s/src/style.css" <<'EOF'
@@ -209,15 +286,19 @@ run_case() {
   printf '%-16s exit=%s %-18s %s\n' "$name" "$code" "$mark" "$( [ -f "$out" ] && wc -c <"$out" | tr -d ' ' || echo -) bytes"
 }
 
-# Content check on a case's output: expect <case> has|lacks <fixed string>.
+# Content check on a case's output: expect <case> has|lacks|twice <fixed string>.
 expect() {
   local f="$EVID/$1.out" hit=0
   # A missing or empty output must not satisfy a `lacks` check.
   if [ ! -s "$f" ]; then
     printf '  CHECK FAILED %-9s output missing or empty: %s\n' "$1" "$f"; FAILS=$((FAILS + 1)); return
   fi
-  grep -qF -- "$3" "$f" && hit=1
-  if { [ "$2" = has ] && [ "$hit" = 1 ]; } || { [ "$2" = lacks ] && [ "$hit" = 0 ]; }; then
+  if [ "$2" = twice ]; then
+    hit=$(grep -Fxc -- "$3" "$f" || true)
+  else
+    grep -qF -- "$3" "$f" && hit=1
+  fi
+  if { [ "$2" = twice ] && [ "$hit" = 2 ]; } || { [ "$2" = has ] && [ "$hit" = 1 ]; } || { [ "$2" = lacks ] && [ "$hit" = 0 ]; }; then
     printf '  check %-16s %-5s %s\n' "$1" "$2" "$3"
   else
     printf '  CHECK FAILED %-9s %-5s %s\n' "$1" "$2" "$3"; FAILS=$((FAILS + 1))
@@ -267,6 +348,11 @@ cmd_cli() {
   expect xml             lacks 'MIIBOgIBAAJBAKj34'
   expect no-security     has   'MIIBOgIBAAJBAKj34'
   expect compress        has   '⋮----'
+  expect compress        has   "export * from './a.js';"
+  expect compress        has   "require('./setup');"
+  expect compress        lacks "require('hidden')"
+  expect compress        has   'from .api import ('
+  expect compress        has   'pub use crate::api::{'
   expect remove-comments has   'export class Counter'
   expect remove-comments lacks 'Line comment'
   expect remove-comments lacks 'Docstring'
@@ -293,14 +379,56 @@ cmd_cli() {
   expect stdin-literal   lacks '<file path="literal/a.ts">'
   expect stdin-literal   lacks '<file path="literal/b.ts">'
   expect stdin-literal   lacks '<file path="literal/qa.ts">'
+  expect compress        has   'export function Counter({ initial, label }: CounterProps)'
+  expect compress        lacks 'https://example.com/docs'
+  expect compress        lacks '<button onClick='
+  expect compress        has   '{/* standalone */}'
+  expect compress        lacks '/* JSX note */'
+  expect compress        lacks '<p>name error</p>'
   expect compress        has   ') -> i32 {'
   expect compress        lacks 'x + y'
   expect compress        has   '.b > e {'
   expect compress        lacks 'background:'
+  # #2104: keep both the multiline decorator and the generic Python definition.
+  expect compress        has   '@route('
+  expect compress        has   'def items[T](value: T) -> T'
+  expect compress        lacks 'return value'
+  expect compress        has   'enum Color'
+  expect compress        has   'public record Point('
+  expect compress        has   'extension Array'
+  expect compress        has   'import Foundation'
+  expect compress        has   'uint256 x;'
+  expect compress        has   'uint256 public constant LIMIT ='
+  expect compress        lacks '1000 ether;'
+  expect compress        has   'constructor('
+  expect compress        has   'template <Number T>'
+  expect compress        lacks 'balance = initial'
+  expect compress        twice 'def display(self)'
+  expect compress        lacks 'return self.name'
+  expect compress        has   'const props = defineProps<{ title: string }>()'
+  expect compress        has   "const emit = defineEmits<{ (e: 'close'): void }>()"
+  expect compress        has   'function closePanel(): void'
+  expect compress        lacks "emit('close')"
+  expect compress        has   '<slot name="actions" />'
+  expect compress        lacks '<section class="panel">'
+  expect remove-comments has   "\"can't reach https://example.com\""
+  expect remove-comments lacks 'Rust URL comment'
+  expect remove-comments has   'r#"say "hi" // twice"#'
+  expect remove-comments lacks 'Rust raw string comment'
+  expect remove-comments has   "#[Route('/users')]"
   # shellcheck disable=SC2016 # literal shell text expected in the output, not an expansion
   expect remove-comments has   'base=${name##*/}'
   expect remove-comments has   'count=$#'
+  # shellcheck disable=SC2016 # literal command substitution in the sample
+  expect remove-comments has   'V="$(sed "s/ #.*//" "$f")"'
   expect remove-comments lacks 'shell comment'
+  expect remove-comments has   '  # embedded script'
+  expect remove-comments has   "message: {{ 'say }} \"hi # there' }}"
+  expect remove-comments lacks 'YAML comment'
+  expect remove-comments has   'local message = [[ -- keep ]]'
+  expect remove-comments lacks 'Lua comment'
+  expect remove-comments has   'IO.puts(~S|# keep|)'
+  expect remove-comments lacks 'Elixir comment'
   expect remove-comments has   'url(http://example.com/logo.png)'
   expect remove-comments lacks 'css comment'
   # The diff's removed ```` lines must not close the diff block (#1725): its fence needs 5+ backticks.

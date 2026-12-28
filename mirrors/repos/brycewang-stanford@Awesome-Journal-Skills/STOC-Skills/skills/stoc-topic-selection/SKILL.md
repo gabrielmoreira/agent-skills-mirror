@@ -9,7 +9,7 @@ STOC is ACM SIGACT's flagship for the theory of computation: algorithms and
 data structures, computational complexity, cryptography, combinatorial and
 continuous optimization, learning theory, quantum computing, algorithmic game
 theory, coding theory, and the theory sides of adjacent fields (scope sentence
-paraphrased from the STOC 2026 CFP, checked 2026-07-08; re-read the live topics
+paraphrased from the STOC 2026 CFP (same list in the 2027 CFP, checked 2026-12-27); re-read the live topics
 list before arguing fit). The question this skill answers is not "is this
 theory?" but "is this *flagship-general* theory?" — because the venue's
 distinguishing filter is breadth of interest across a cross-area committee.
@@ -87,7 +87,7 @@ illegitimate move to refuse:
 ## Prize-lineage calibration
 
 For a sense of what "flagship-scale" has meant concretely, the SIGACT prize
-record is the honest sample: STOC Best Papers (up to four per year), the Danny
+record is the honest sample: STOC Best Papers (up to three under the 2026 and 2027 CFPs), the Danny
 Lewin student award, and the Test of Time awards for STOC papers whose
 influence compounded over decades (`sigact.org/prizes`, checked 2026-07-08; see
 `resources/exemplars/library.md` for dblp-verified cases). Calibrate against
@@ -112,7 +112,7 @@ famous bound — not against their fame today.
 ## Cycle-volatility warnings
 
 - Topic lists in CFPs drift (quantum, fairness, and AI-theory items have been
-  moving targets); the live CFP wording is the only citable scope (待核实).
+  moving targets); the live CFP wording is the only citable scope.
 - Deadline geometry among STOC/FOCS/SODA/CCC shifts by weeks year to year;
   verify each venue's current dates before committing the calendar.
 

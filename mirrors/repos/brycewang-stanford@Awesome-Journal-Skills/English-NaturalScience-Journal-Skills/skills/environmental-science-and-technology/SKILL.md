@@ -34,24 +34,29 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - Analytical rigor: method validation, detection limits, quality assurance, and appropriate blanks/controls are expected as a baseline, not a differentiator.
 - Statistical analysis and uncertainty quantification must be appropriate to the data; significant figures and error propagation should be defensible.
 - For treatment/engineering papers, performance must be benchmarked against relevant comparators under comparable conditions.
-- Data/code availability: ACS expects transparency; datasets should be deposited or made available; SI should contain sufficient methods for reproducibility.
+- Data/code availability: every published article must deposit its materials, data, and protocols in a public database; SI should contain sufficient methods for reproducibility.
 
 ## Structure & house style
 
 - The introduction must establish the environmental problem and knowledge gap concisely, then state precisely what this study contributes mechanistically or quantitatively.
-- ES&T uses a structured format (Introduction, Experimental Section / Methods, Results and Discussion, associated/conclusions); the Experimental Section is expected to be complete enough for reproduction.
+- ES&T uses Introduction, Materials and Methods, and Results and Discussion, with no separate Conclusion section; the methods section is expected to be complete enough for reproduction.
 - The Results and Discussion should be argument-driven, not a sequential tour of figures; connect measurements to mechanism and to environmental significance.
 - SI carries raw data, supplementary figures, extended methods, and QA/QC documentation.
-- ACS style: references in ACS format; SI numbered separately; abstract ≤ current limit, unstructured.
-- For ES&T Letters: shorter, tighter, urgent-result framing; re-check current length norms.
+- ACS style: references in ACS format; SI in separate files; abstract 150–200 words, one unstructured paragraph without references. A TOC graphic is required for Research Articles, Features, Reviews, Policy Analysis, and Perspectives.
+- For ES&T Letters: shorter, urgent-result framing; its Letters run up to 3,000 words.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live ACS site for "Environmental Science & Technology author guidelines" and follow the current version.
-- Re-check article type (Article vs. Letter vs. ES&T Letters vs. Perspective), length limits, abstract word limit, and figure count.
+- Official author guidelines: https://researcher-resources.acs.org/publish/author_guidelines?coden=esthag (read 2026-12-27; the review-model and fee items below come from this repository's dedicated ES&T pack, verified 2026-11-24).
+- Verified essentials, as of those dates:
+  - Research Article and Policy Analysis 7,000 words; Review 10,000; Feature 5,000; Perspective 4,000. The count includes abstract, main text, and captions, and excludes references, graphics, and tables; over-length papers are returned or rejected.
+  - Required: cover letter with every submission, 5–8 keywords, a data statement with repository and accession codes, and AI use disclosed in Acknowledgments. Suggest at least four non-conflicted reviewers.
+  - Reviewers are anonymous but see author identities. The subscription route has no author fee; open access is optional.
+  - For the full workflow install `est-skills`.
+- Choose between a Research Article here and a Letter in ES&T Letters; in ES&T itself, "Letter to the Editor" is 500-word correspondence, not a research format.
 - Confirm Supporting Information organization and what must be included (full methods, QA/QC, raw data).
-- Check ACS data-sharing policy and deposit datasets where required.
+- Deposit data in a public database, which ES&T requires for all published articles (author guidelines above, re-read 2026-12-28); use a general repository if no specialist one fits.
 - Complete ACS authorship, funding, and competing-interest disclosure forms.
 - Note ACS AI-use policy for text and figures.
 - If the live official instructions conflict with this skill, the official instructions win.
@@ -62,8 +67,8 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - [ ] The contribution is framed as mechanistic understanding or engineering advance, not as "the first study to measure X in location Y."
 - [ ] Experimental conditions are justified as environmentally relevant, or scope conditions are explicitly delimited.
 - [ ] Analytical QA/QC, blanks, recoveries, and detection limits are reported or referenced to SI.
-- [ ] All data used for central conclusions are available (SI, repository, or data-availability statement).
-- [ ] Article type (Article vs. Letter) is confirmed and length is within current limits.
+- [ ] All data used for central conclusions are deposited in a public repository, and the manuscript's data statement names it.
+- [ ] Article type and journal (ES&T Research Article vs. ES&T Letters) are confirmed and length is within current limits.
 
 ## Common desk-reject triggers
 
@@ -75,7 +80,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Re-routing decision
 
-Papers with strong environmental chemistry but very specialized chemistry focus may fit `journal-of-the-american-chemical-society` if the chemical advance is primary. Papers with a dominant sustainability-systems or policy angle and cross-disciplinary integration may fit `nature-sustainability` or `one-earth` if significance is broad. Energy-environment intersection with engineering focus fits `energy-and-environmental-science`. Atmospheric science emphasis fits `nature-geoscience`.
+Papers with strong environmental chemistry but very specialized chemistry focus may fit `journal-of-the-american-chemical-society` if the chemical advance is primary. Papers with a dominant sustainability-systems or policy angle and cross-disciplinary integration may fit `nature-sustainability` or `one-earth` if significance is broad. Energy-environment intersection with engineering focus fits `energy-and-environmental-science`. Atmospheric chemistry or aerosol emphasis fits `atmospheric-chemistry-and-physics`; wider atmospheric science fits `journal-of-geophysical-research-atmospheres`, or `nature-geoscience` if significance is broad.
 
 ## Output format
 

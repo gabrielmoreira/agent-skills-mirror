@@ -1,7 +1,6 @@
 ---
 name: etp-writing-style
-description: Use when the prose, abstract, or introduction of an Entrepreneurship Theory and Practice (ETP) manuscript does not land the journal's theory-and-practice voice.
-Polishes the writing; it does not build the contribution (etp-contribution-framing) or run the submission preflight (etp-submission).
+description: Use when the prose, abstract, or introduction of an Entrepreneurship Theory and Practice (ETP) manuscript does not land the journal's theory-and-practice voice. Polishes the writing; it does not build the contribution (etp-contribution-framing) or run the submission preflight (etp-submission).
 ---
 
 # Writing Style (etp-writing-style)
@@ -17,7 +16,7 @@ Polishes the writing; it does not build the contribution (etp-contribution-frami
 ## The ETP voice
 
 ETP prose is **theory-forward and accessible**.
-It is more conceptual than a finance journal and more practitioner-aware than a pure-theory management outlet — the USASBE heritage means a reader expects the writing to *connect to entrepreneurial reality*.
+It is more conceptual than a finance journal and more practitioner-aware than a pure-theory management outlet — so the writing should *connect to entrepreneurial reality*.
 The hallmark is a paper that a sophisticated scholar reads for the theory and a thoughtful practitioner reads for the implication, without either feeling shortchanged.
 Write in **APA** style, in clear declarative prose, and keep the entrepreneurial phenomenon concrete (real venturing situations, not abstractions about "organizations").
 
@@ -37,7 +36,7 @@ Write the introduction *after* the analysis and contribution settle; an intro dr
 
 The abstract should state the puzzle, the mechanism, the key finding *with a sense of magnitude*, and the dual contribution (theory + practice).
 A common ETP abstract failure is spending most of the words on data and method while never saying what the reader should now believe.
-Confirm the current abstract length limit on the SAGE author-instructions page before finalizing (检索于 2026-06；以官网为准).
+The abstract is unstructured and **100 words** (核验于 2026-12-27); the guidelines say submissions that miss this will not be considered. That is roughly one sentence for each of the elements above, so data and method get a clause, not a sentence.
 
 ## Keep the phenomenon and the mechanism visible
 
@@ -58,7 +57,7 @@ ETP discussions that end on a perfunctory "managers should pay attention" underc
 - [ ] Entrepreneurial construct names are used consistently; defined once, stable throughout
 - [ ] Claims are anchored to concrete venturing situations
 - [ ] The practice section is mechanism-derived and actor-specific
-- [ ] APA style throughout; abstract within the current limit (待核实)
+- [ ] APA style throughout; abstract unstructured and within 100 words
 
 ## Anti-patterns
 
@@ -89,6 +88,6 @@ Note it was written *after* the analysis settled.
 【Construct discipline】names consistent, defined once? Y/N
 【Phenomenon visible】claims anchored to concrete venturing? Y/N
 【Practice section】mechanism-derived + actor-named? Y/N
-【APA / abstract limit】confirmed (待核实)? Y/N
+【APA / abstract ≤100 words】Y/N
 【Next skill】etp-submission
 ```

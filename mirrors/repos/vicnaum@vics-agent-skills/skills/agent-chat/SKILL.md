@@ -1,6 +1,6 @@
 ---
 name: agent-chat
-description: "Local chat and terminal control for concurrent Claude Code, Codex and OpenCode sessions. Use to register or rebind an agent identity; read rooms or send peer messages; wake, observe or control a peer; spawn a worker, also on the user's second Claude account ("Claude B", "worker B", "agent on B", "B account": agent-chat spawn --account b, never the built-in Agent tool); replace a dead/tripped peer in its pane; watch a fleet for failures; or install cross-CLI delivery hooks. Messages use local rooms, hooks, Claude Code's inbox socket or OpenCode's API. Terminal control supports iTerm2 and headless tmux, with current-session ownership checks; Claude Code background sessions (claude --bg, ←) are found, woken and watched without a terminal. For restarting your own CLI while resuming its session, use the companion respawn skill."
+description: "Local chat and terminal control for concurrent Claude Code, Codex and OpenCode sessions. Use to register or rebind an agent identity; read rooms or send peer messages; wake, observe or control a peer; spawn a worker, also on the user's second Claude account (Claude B, worker B, agent on B, B account: agent-chat spawn --account b, never the built-in Agent tool); replace a dead/tripped peer in its pane; watch a fleet for failures; or install cross-CLI delivery hooks. Messages use local rooms, hooks, Claude Code's inbox socket or OpenCode's API. Terminal control supports iTerm2 and headless tmux, with current-session ownership checks; Claude Code background sessions (claude --bg, ←) are found, woken and watched without a terminal. For restarting your own CLI while resuming its session, use the companion respawn skill."
 ---
 
 # Agent Chat
@@ -98,7 +98,7 @@ agent-chat handles these through Claude Code's own records rather than a pane: `
 
 When a worker finishes or gets blocked, report directly to the parent with
 `agent-chat send --to <parent> "<result or blocker>"`. Never add `--quiet` to a
-worker report. Keep all scratch files in one folder you name after yourself (e.g. under the project's tmp/ or /private/tmp/<your-name>/); delete it when your task is done, unless the parent asked to keep outputs — then say where they are in your report. Name throwaway test sessions `scratch-<your-name>-<what>` (sess archives stopped `scratch-` sessions automatically) and stop them when done. The `--worker` kickoff includes these instructions.
+worker report. Keep all scratch files in one folder you name after yourself (e.g. under the project's tmp/ or /private/tmp/<your-name>/); delete it when your task is done, unless the parent asked to keep outputs — then say where they are in your report. Name throwaway test sessions `scratch-<your-name>-<what>` (sess archives stopped `scratch-` sessions automatically) and stop them when done. The last report also says what was learned that the next one needs, what was tried and failed, and where the files are. The `--worker` kickoff includes these instructions.
 
 ## Terminal backends
 
@@ -228,9 +228,16 @@ for more than 48 hours are ignored. To pause only this pass, create
 The same watchdog pass hibernates any cold Claude background session with
 `claude stop <job>` once its last API request is older than 70 minutes and the
 session has no active turn, task, shell, dialog, sess outbox item, keepalive
-hold, stuck-warm state, or attached viewer. Worker sessions additionally keep
-their unread-parent-report gate and quiet retirement note. Codex workers use
-the same 70-minute idle threshold and their resumable release/unsubscribe path.
+hold, stuck-warm state, or attached viewer. Worker sessions additionally get a
+quiet retirement note. An unread report does not keep a worker running: it stays in the room, and a message wakes
+the worker again. A worker whose parent is gone or done is stopped the same way, without a note. Codex workers use the same 70-minute idle threshold and their resumable release/unsubscribe
+path. If Codex doesn't say whether a worker has background terminals, the worker stays and the log says why.
+`python3 scripts/workerwatch.py --dry-run` lists every running worker as "would retire" or "keeps", with the reason.
+
+**Worker cards.** When a worker is stopped, `~/.claude/agent-chat/cards/<session-id>.json` keeps what it leaves
+behind, without a model: name, parent, folder, transcript, the task, all its reports to the parent (oldest first),
+its last message and the files it edited with edit tools or patches that worked (not those changed by shell commands). Texts are
+word for word with the record or room line they come from; a text over 100,000 characters has `cut: true` and its `length`.
 Set `HIBERNATE_AFTER_MIN` to change the threshold. The existing
 `~/.claude/agent-chat/workerreaper.off` switch pauses both worker retirement and
 background-session hibernation.

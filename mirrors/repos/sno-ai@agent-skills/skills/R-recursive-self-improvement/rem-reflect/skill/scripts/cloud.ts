@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { appendFileSync, existsSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync, unlinkSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Config } from './config.ts';
 import { reflectionFiles, isObject, limits, skillRoots, stationCell, readStationSettings } from './config.ts';
@@ -170,6 +170,8 @@ function fitUpload(staging: string, id: string, acknowledged: ReadonlySet<string
     parts.at(-1)?.push(item);
     used += bytes;
   }
+  // The cloud keeps its answers under the id, so a request that cannot be made smaller keeps it.
+  if (open.length === all.length && parts.length === 1) return id;
   parts.forEach((part, index) => {
     const runId = `${id}-part${index + 1}`;
     const ids = new Set(part.map(item => item.session.session_id));
@@ -183,18 +185,26 @@ function fitUpload(staging: string, id: string, acknowledged: ReadonlySet<string
   return `${id}-part1`;
 }
 
-// The id of the oldest saved request that has no answer yet, made ready to send.
+// This file beside a saved request says that its last upload ended without the answer.
+const CUT_UPLOAD = 'cloud-cut';
+
+// The id of the saved request to send now, made ready: the newest night first, its parts in order. An upload that was
+// cut off goes before them once, because the cloud keeps the answers already paid for; only once, so that a request the
+// cloud always refuses cannot hold up the newer nights.
 export function nextUpload(store: string, acknowledged: ReadonlySet<string> = new Set()): string | undefined {
   const staging = join(store, reflectionFiles.staging);
-  for (const id of readdirSync(staging).sort()) {
-    if (!existsSync(join(staging, id, 'cloud-request.json')) || existsSync(join(staging, id, 'cloud-response.json'))) continue;
+  const night = (id: string): string => id.slice(0, '20260101-0000'.length);
+  const isCut = (id: string): number => Number(existsSync(join(staging, id, CUT_UPLOAD)));
+  const unanswered = readdirSync(staging).filter(id =>
+    existsSync(join(staging, id, 'cloud-request.json')) && !existsSync(join(staging, id, 'cloud-response.json')));
+  for (const id of unanswered.sort((a, b) => isCut(b) - isCut(a) || night(b).localeCompare(night(a)) || a.localeCompare(b))) {
     const ready = fitUpload(staging, id, acknowledged);
     if (ready) return ready;
   }
   return undefined;
 }
 
-// Sends the oldest saved request that has no answer yet; `batch` is saved and sent only when there is none.
+// Sends the saved request whose turn it is; `batch` is saved and sent only when there is none.
 export function sendCloudBatch(store: string, batch: {
   schema_version: number; run_id: string; halves: unknown; catalogue: unknown; usage_reads: unknown; usage_shown: unknown; outcome_summary: unknown;
 } | undefined, waitMs: number = limits.cloudWaitMs, acknowledged: ReadonlySet<string> = new Set()): CloudResponse {
@@ -217,6 +227,9 @@ export function sendCloudBatch(store: string, batch: {
   const input = JSON.stringify(sent, (_key, value: unknown) =>
     typeof value === 'string' ? value.toWellFormed().replaceAll('\0', '') : value);
 
+  const cut = join(directory, CUT_UPLOAD);
+  if (existsSync(cut)) unlinkSync(cut);
+  else atomicWrite(cut, '');
   const result = spawnSync('sno', ['rem', 'judge', '--json'], { input, encoding: 'utf8', maxBuffer: Infinity, timeout: waitMs, killSignal: 'SIGKILL' });
   if ((result.error as NodeJS.ErrnoException | undefined)?.code === 'ETIMEDOUT') {
     throw new Error(`sno rem judge gave no answer within ${Math.round(waitMs / 60_000)} minutes; the saved request is resent on the next run`);
@@ -239,6 +252,7 @@ export function sendCloudBatch(store: string, batch: {
     throw new Error('cloud batch: response does not match the pending run');
   }
   writeJson(join(directory, 'cloud-response.json'), response);
+  rmSync(cut, { force: true });
   slimAnsweredRequest(requestPath);
   return response as unknown as CloudResponse;
 }

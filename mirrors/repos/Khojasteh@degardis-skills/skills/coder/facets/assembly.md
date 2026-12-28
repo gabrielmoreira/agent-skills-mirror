@@ -4,7 +4,7 @@ category: Language
 x-claim-provenance:
 - claim: The Windows x64 calling convention passes the first four integer arguments in RCX, RDX, R8, and R9, requires the caller to allocate space for four register parameters even when the callee takes fewer, treats RBX, RBP, RDI, RSI, RSP, R12-R15, and XMM6-XMM15 as nonvolatile, keeps the stack pointer 16-byte aligned outside prologs, epilogs, and leaf functions, and describes how to unwind non-leaf functions through static pdata and xdata, which restricts prolog and epilog forms.
   source: https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention
-  scope: Windows x64 ABI as documented for MSVC; page dated 2025-03-19.
+  scope: Windows x64 ABI as documented for MSVC.
 - claim: The System V x86-64 ABI passes INTEGER-class arguments in RDI, RSI, RDX, RCX, R8, and R9, requires the stack to be 16-byte aligned immediately before a call instruction, reserves a 128-byte red zone beyond RSP that signal or interrupt handlers do not modify, and requires a called function to preserve RBP, RBX, and R12-R15.
   source: https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex
 - claim: GCC does not parse the instructions in an asm statement; registers the code modifies beyond its outputs must be listed as clobbers, the "memory" clobber declares reads or writes of memory not named as operands, and the optimizers can discard an asm statement without volatile whose outputs are unused or move it out of a loop.

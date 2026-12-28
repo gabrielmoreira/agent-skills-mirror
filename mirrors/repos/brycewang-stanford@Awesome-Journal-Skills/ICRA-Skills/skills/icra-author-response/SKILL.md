@@ -1,6 +1,6 @@
 ---
 name: icra-author-response
-description: Use when responding to ICRA reviews in the channels that actually exist — turning decision-day reviewer comments into a disciplined camera-ready revision, writing the revise-and-resubmit response letter on the RA-L pathway, or converting an ICRA reject into a targeted IROS or RA-L resubmission — since classic ICRA offers no rebuttal.
+description: Use when responding to ICRA reviews in the channels that actually exist — turning decision-day reviewer comments into a disciplined camera-ready revision, writing the revise-and-resubmit response letter on the RA-L pathway, converting an ICRA reject into a targeted IROS or RA-L resubmission, or preparing the Author Response File for an IROS–ICRA transfer — since classic ICRA offers no rebuttal.
 ---
 
 # ICRA Author Response
@@ -8,9 +8,10 @@ description: Use when responding to ICRA reviews in the channels that actually e
 At most conferences "author response" means a rebuttal window. Classic ICRA has
 none (verify the current cycle — see `icra-review-process`): reviews arrive
 together with the January decision. Author response at ICRA therefore happens in
-three real channels, each with its own craft: the **camera-ready revision** after
+four real channels, each with its own craft: the **camera-ready revision** after
 acceptance, the **RA-L response letter** if the work travels the journal
-pathway, and the **resubmission memo** after a reject. Doing these well is a
+pathway, the **resubmission memo** after a reject, and the **IROS–ICRA transfer
+response file** for a paper rejected from IROS. Doing these well is a
 skill; pretending a rebuttal exists is a planning error.
 
 ## Channel 1: the camera-ready revision (accepted papers)
@@ -31,9 +32,8 @@ Triage each comment:
 | Stylistic taste | your call | lowest |
 | Requests contradicting each other | pick one, note the tension in limitations | — |
 
-Remember the geometry: submissions ran 6 content + 2 reference pages, while the
-2026 final limit was 8 pages *total including references* — additions compete
-with your bibliography. Never silently change claims: if a fix weakens a number,
+Remember the geometry: the limit is 8 pages *total including references* at
+submission and in the final version — additions compete with your bibliography. Never silently change claims: if a fix weakens a number,
 the number changes and the text stays honest.
 
 ## Channel 2: the RA-L response letter (journal pathway)
@@ -53,7 +53,7 @@ Response structure per point:
 
 - Answer every point, including the painful ones; a skipped point reads as
   concession or evasion.
-- Lead with agreement where genuine — robotics reviewers respond well to "the
+- Lead with agreement where genuine — for example "the
   reviewer is right; trials with the deformable set were added" because added
   hardware evidence is costly and shows commitment.
 - Keep the letter's tone flat and technical; the AE reads it as a signal of
@@ -75,21 +75,32 @@ disciplined conversion. Write an internal memo, not a grievance:
 4. Diff the venue: what IROS or RA-L reviewers will additionally expect (RA-L
    reviewers, for instance, read with journal-permanence standards; a "promising
    demo" framing must mature into a validated-claim framing).
-5. Reviewer-pool overlap is high across ICRA/IROS/RA-L — assume at least one
+5. ICRA, IROS and RA-L all draw on robotics reviewers — assume at least one
    repeat reader who will check whether their objection was addressed.
+
+## Channel 4: the IROS–ICRA transfer response file
+
+ICRA 2027 had a submission category for papers rejected from IROS 2026 (ICRA 2026 had
+the same for IROS 2025). Check that the next call keeps it.
+
+- Upload an **Author Response File (PDF)** that explains how the comments of the
+  AE/Editor and the reviewers were used in the revision.
+- Download the IROS reviews yourself and include them in the file.
+- Keep the file **anonymous**; that is the authors' responsibility.
+- The paper still gets a regular review, so the 8-page paper must stand on its own.
 
 ## Tone calibration (robotics reviewers, specifically)
 
-- Reviewers here are practitioners; "in a real deployment this would not
-  matter" arguments fail unless backed by deployment data they can see.
+- Do not argue "in a real deployment this would not matter" unless you can show
+  the deployment data.
 - Concede hardware limits plainly — "the F/T sensor saturates at 50 N, so
   higher-load trials were not possible" — rather than reframing constraints as
-  choices; the community respects physical honesty.
+  choices.
 - Avoid ML-rebuttal reflexes (citing three new preprints, promising a camera-
   ready appendix): ICRA has no appendix, and the channels above run on data
   and page-anchored edits, not citation volume.
 
-## Discipline common to all three channels
+## Discipline common to all channels
 
 - **Quote before answering.** Restating a comment in your own words invites the
   accusation of answering a strawman.
@@ -99,7 +110,7 @@ disciplined conversion. Write an internal memo, not a grievance:
   the camera-ready cover note, the RA-L response letter skeleton, or the
   resubmission changelog respectively.
 - **Never fabricate agility.** "We have added extensive new experiments" backed
-  by nothing is checkable and fatal with overlapping reviewer pools.
+  by nothing is checkable, and a repeat reviewer may check it.
 
 ## Ledger template
 
@@ -114,7 +125,7 @@ disciplined conversion. Write an internal memo, not a grievance:
 ## Output format
 
 ```text
-[Channel] camera-ready / RA-L letter / resubmission memo
+[Channel] camera-ready / RA-L letter / resubmission memo / IROS–ICRA response file
 [Comment ledger] <n> points: fix-now <n> / defer-stated <n> / risk-accepted <n>
 [Evidence adds] <new trials/tables/clips committed, with dates>
 [Page impact] fits final limit? <y/n + what moves>

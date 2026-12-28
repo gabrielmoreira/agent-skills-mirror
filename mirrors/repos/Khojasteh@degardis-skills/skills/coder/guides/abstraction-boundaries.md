@@ -1,7 +1,8 @@
 ---
 title: Abstraction and ownership boundaries
 applicability:
-- When a decision depends on whether an abstraction or ownership boundary earns its place
+- When an abstraction, an indirection, or a boundary between units is added, removed, or judged
+- When behavior is made to depend on which of several alternatives is in force
 x-claim-provenance:
 - claim: Duplicated code violates DRY only when it duplicates knowledge; code that looks alike but serves a different intent is not knowledge duplication.
   source: The Pragmatic Programmer, 20th Anniversary Edition (Thomas and Hunt), Topic 9, "Not All Code Duplication Is Knowledge Duplication"

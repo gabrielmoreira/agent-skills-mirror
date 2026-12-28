@@ -308,12 +308,38 @@ def run_command(args):
     return result
 
 
-def _json_strip_preview(args, objects):
-    """Fresh fork preview: no calibration, temporary fork or human-only reports.
-    Each pass must count the original records. Tools edits blocks even in dry
-    runs, so run it last and discard the parsed session immediately afterwards.
-    """
+def _mail_pass(args, objects, *, undo=None, before=None, keep=()):
+    from lib.strip_mail import strip_mail
+    from lib.chain import save_session
+    from lib.fork import write_state
+    agents = json.loads(Path(args.mail_agents).read_text()) if args.mail_agents else None
+    if isinstance(agents, list):
+        agents = {a["name"]: a for a in agents}
+    stats, changed, history = strip_mail(objects, args.session, args.mail_keep_hours, args.mail_keep_each, agents,
+                                      undo=undo, before=before, keep=keep)
+    if not args.dry_run:
+        if changed:
+            save_session(args.session, objects, create_backup=False)
+        if history and getattr(args, "_fork_result", None):
+            write_state(args.session, mail_contacts=history)
+    return stats
+
+
+def cmd_show_mail(args):
+    from lib.strip_mail import show_mail
+    print(show_mail(args.session, args.id))
+
+
+def _json_strip_preview(args, objects, before):
+    """Run the passes on disposable records in the same order as a fresh fork."""
+    from lib.chain import calibration, compute_active_chain_tokens
     result = {}
+    # chars/4 is far off for some sessions (Russian text: 1.5 times too low). The newest measured request tells by
+    # how much, so a preview can be compared with the context Claude Code reports.
+    from lib.fork import read_state
+    measured = calibration(objects) or (read_state(Path(args.session)) or {}).get("calibration") or {}
+    factor = measured.get("factor", 1.0)
+    real = {"factor": factor, "before": compute_active_chain_tokens(objects, factor=factor)}
     if args.preview_min_chars is not None:
         from lib.persist_tools import inline_outputs
         result.update(dialogue_rows(objects))
@@ -321,14 +347,42 @@ def _json_strip_preview(args, objects):
             result["tool_lengths"] = [len(row["text"]) for row in inline_outputs(objects, args.preview_min_chars)]
         except Exception as exc:
             result["tool_error"] = str(exc)
+    from lib.keep_range import for_args
+    kept = for_args(args, objects)
+    keep = kept["uuids"] if kept else ()
+    if kept:
+        result["kept"] = {k: kept[k] for k in ("messages", "tokens", "images", "from_pos", "from_uuid")}
+    undo = []
+    if args.mail or args.preview_min_chars is not None:
+        result["mail"] = _mail_pass(args, objects, undo=undo, before=before, keep=keep)
     common = dict(dry_run=True, preview_objects=objects)
-    attachments = {} if args.keep_attachments else strip_attachments(args.session, **common)
-    common.update(from_pos=args.from_pos, to_pos=args.to_pos)
-    thinking = strip_thinking(args.session, **common)
+    bounds = dict(from_pos=args.from_pos, to_pos=args.to_pos)
+    if kept and kept["from_pos"] is not None:
+        bounds["to_pos"] = kept["from_pos"] - 1 if args.to_pos is None else min(args.to_pos, kept["from_pos"] - 1)
     tools = strip_tools(args.session, only_inputs=args.only_inputs, only_results=args.only_results,
                         tool_names=[t.strip() for t in args.tools.split(",")] if args.tools else None,
-                        keep_last_lines=args.keep_last_lines, **common)
+                        keep_last_lines=args.keep_last_lines, **bounds, **common)
+    thinking = strip_thinking(args.session, **bounds, **common)
+    attachments = {} if args.keep_attachments else strip_attachments(args.session, **common, keep=keep)
     result["tokens_saved"] = sum(s.get("est_tokens_saved", 0) for s in (tools, thinking, attachments))
+    if undo:
+        with_mail = compute_active_chain_tokens(objects)
+        real["after_mail"] = compute_active_chain_tokens(objects, factor=factor)
+        for owner, key, old in reversed(undo):
+            owner[key] = old
+        plain = compute_active_chain_tokens(objects)
+        result["mail"]["tokens_saved"] = plain - with_mail
+        result["tokens_saved"] = before - (with_mail if args.mail else plain)
+    real["after"] = compute_active_chain_tokens(objects, factor=factor)
+    result["calibrated"] = real
+    if args.preview_min_chars is not None:      # what each group of records would free on top of that
+        from lib.drop_groups import GROUPS, drop_groups
+        size, result["groups"] = real["after"], {}
+        for group in GROUPS:
+            objects, count = drop_groups(objects, {group}, keep)
+            left = compute_active_chain_tokens(objects, factor=factor)
+            result["groups"][group] = {"count": count.get(group, 0), "tokens": max(0, size - left)}
+            size = left
     return result
 
 
@@ -350,7 +404,7 @@ def run_json(args):
                 from lib.pending import is_pending
                 if args.in_place or is_pending(Path(source)):
                     raise ValueError("--new-fork requires a non-pending session and fork mode")
-                result.update(_json_strip_preview(args, objects))
+                result.update(_json_strip_preview(args, objects, before))
             else:
                 if measure:
                     del objects
@@ -489,6 +543,14 @@ def cmd_strip_attachments(args):
                              calibration=getattr(args, "_calibration", None))
 
 
+def _groups(args):
+    from lib.drop_groups import GROUPS
+    groups = {g for g in (getattr(args, "drop", "") or "").split(",") if g}
+    if groups - set(GROUPS):
+        raise ValueError("--drop takes " + ", ".join(GROUPS))
+    return groups
+
+
 def cmd_strip_all(args):
     """Strip both tool content and thinking blocks."""
     _prepare_target(args, f"strip-all --from {args.from_pos} --to {args.to_pos}")
@@ -496,6 +558,24 @@ def cmd_strip_all(args):
     if args.tools:
         tools = [t.strip() for t in args.tools.split(",")]
 
+    from lib.keep_range import for_args
+    kept = for_args(args)
+    keep = kept["uuids"] if kept else ()
+    if kept and kept["from_pos"] is not None:
+        args.to_pos = kept["from_pos"] - 1 if args.to_pos is None else min(args.to_pos, kept["from_pos"] - 1)
+    mail = None
+    groups = _groups(args)
+    files = None
+    if getattr(args, "file_list", False) and not args.dry_run:
+        from lib.chain import load_session
+        from lib.drop_groups import files_of_session
+        files = files_of_session(args.session, load_session(args.session))
+    if "mail" in groups:      # no mail stays, only the table of who wrote
+        args.mail, args.mail_keep_hours, args.mail_keep_each = True, 0, 0
+    if args.mail:
+        from lib.chain import load_session
+        mail = _mail_pass(args, load_session(args.session), keep=keep)
+        print(f"Mail: {mail['count']} messages, {mail['tokens_saved']:,} estimated tokens saved")
     tool_stats = strip_tools(
         args.session,
         dry_run=args.dry_run,
@@ -527,12 +607,28 @@ def cmd_strip_all(args):
             args.session,
             dry_run=args.dry_run,
             no_backup=True,  # already backed up above
+            keep=keep,
         )
+
+    if (groups or files) and not args.dry_run:
+        from lib.chain import load_session, save_session, walk_active_chain
+        from lib.drop_groups import add_files, drop_groups
+        objects, count = drop_groups(load_session(args.session), groups, keep,
+                                     # nobody holds the end of a new copy, so nothing there has to stay
+                                     protect=set() if getattr(args, "new_fork", False) else None)
+        if files:
+            objects = add_files(objects, files, walk_active_chain(objects), keep)
+        save_session(args.session, objects, create_backup=False)
+        print(f"Records removed: {count}; files listed: {len(files or ())}")
 
     _reset_usage_after_strip(args.session, args.dry_run,
                              enabled=not getattr(args, "no_usage_reset", False),
                              calibration=getattr(args, "_calibration", None))
-    return {"tokens_saved": sum(s.get("est_tokens_saved", 0) for s in (tool_stats, thinking_stats, attachment_stats))}
+    saved = sum(s.get("est_tokens_saved", 0) for s in (tool_stats, thinking_stats, attachment_stats))
+    result = {"tokens_saved": saved + mail["tokens_saved"], "mail": mail} if mail else {"tokens_saved": saved}
+    if kept:
+        result["kept"] = {k: kept[k] for k in ("messages", "tokens", "from_uuid")}
+    return result
 
 
 def cmd_reset_usage(args):
@@ -593,7 +689,7 @@ def cmd_chain(args):
 def dialogue_rows(objects):
     from lib.chain import walk_active_chain
     rows = []
-    keys = ("type", "origin", "turnOrigin", "promptSource", "isSidechain", "isMeta", "isCompactSummary")
+    keys = ("uuid", "type", "origin", "turnOrigin", "promptSource", "isSidechain", "isMeta", "isCompactSummary")
     for record in walk_active_chain(objects):
         row = {key: record[key] for key in keys if key in record}
         content = (record.get("message") or {}).get("content")
@@ -604,6 +700,29 @@ def dialogue_rows(objects):
         rows.append(row)
     print(f"Active chain: {len(rows)} records")
     return {"chain": rows}
+
+
+def cmd_trim_rows(args):
+    """Numbered dialogue lines for an outside reader that decides what to delete."""
+    from lib.chain import load_session
+    from lib.trim_lines import rows
+    from lib.keep_range import for_args
+    objects = load_session(args.session)
+    kept = for_args(args, objects)
+    result = rows(objects, args.session, kept["uuids"] if kept else ())
+    print(f"{result['lines']} dialogue lines in {len(result['blocks'])} blocks")
+    return result
+
+
+def cmd_trim_apply(args):
+    """Delete whole dialogue lines: the assistant's own and those of an earlier summary, never the user's."""
+    from lib.trim_lines import apply_ranges
+    spec = json.loads(Path(args.ranges_file).read_text(encoding="utf-8"))
+    _prepare_target(args, "trim-apply")
+    stats = apply_ranges(args.session, spec["digest"], spec["ranges"], dry_run=args.dry_run, keep=spec.get("keep") or ())
+    _reset_usage_after_strip(args.session, args.dry_run, calibration=getattr(args, "_calibration", None))
+    print(f"Deleted {stats['deleted_lines']} lines; {stats['refused_lines']} protected lines stayed.")
+    return stats
 
 
 def cmd_size_map(args):
@@ -948,7 +1067,33 @@ def main():
                                   "re-sent on every request; dropped by default)")
     p_strip_all.add_argument("--preview-min-chars", type=int,
                              help="Include dialogue and tool lengths in a fresh JSON dry run")
+    p_strip_all.add_argument("--keep-messages", type=int, default=0, metavar="N",
+                             help="Leave the last N messages untouched (the user's, the session's own, agent mail), "
+                                  "with the tool calls, results and reminders between them")
+    p_strip_all.add_argument("--drop", default="", metavar="GROUPS",
+                             help="Also remove whole records: calls,mail,hooks,notices (see lib/drop_groups.py)")
+    p_strip_all.add_argument("--file-list", action="store_true",
+                             help="Add one list of the files the session read and changed")
+    p_strip_all.add_argument("--mail", action="store_true", help="Replace old agent-chat deliveries with recoverable stubs")
+    p_strip_all.add_argument("--mail-keep-hours", type=float, default=6)
+    p_strip_all.add_argument("--mail-keep-each", type=int, default=3)
+    p_strip_all.add_argument("--mail-agents", help="JSON agent names, tasks and states")
     p_strip_all.set_defaults(func=cmd_strip_all)
+
+    p_mail = subparsers.add_parser("show-mail", help="Read an original mail from the source chain")
+    p_mail.add_argument("session")
+    p_mail.add_argument("id")
+    p_mail.set_defaults(func=cmd_show_mail)
+
+    p_trim_rows = subparsers.add_parser("trim-rows", help="Number the dialogue lines (use --json)")
+    p_trim_rows.add_argument("session")
+    p_trim_rows.set_defaults(func=cmd_trim_rows)
+    p_trim_rows.add_argument("--keep-messages", type=int, default=0, metavar="N")
+    p_trim_apply = subparsers.add_parser("trim-apply", help="Delete dialogue lines named by a ranges file")
+    add_common_args(p_trim_apply)
+    add_fork_args(p_trim_apply)
+    p_trim_apply.add_argument("--ranges-file", required=True, help='JSON: {"digest": from trim-rows, "ranges": [[1, 4]]}')
+    p_trim_apply.set_defaults(func=cmd_trim_apply)
 
     # reset-usage — fix CC's context gauge without stripping anything
     p_reset_usage = subparsers.add_parser(
@@ -1211,7 +1356,7 @@ def main():
     p_current.set_defaults(func=cmd_current)
 
     for command in (p_strip_all, p_compact_range, p_persist_range, p_reset_usage, p_apply, p_verify, p_chain,
-                    p_size_map, p_distill, p_fork):
+                    p_size_map, p_distill, p_fork, p_trim_rows, p_trim_apply):
         command.add_argument("--json", dest="json_output", action="store_true", help="Print one JSON result")
 
     args = parser.parse_args()

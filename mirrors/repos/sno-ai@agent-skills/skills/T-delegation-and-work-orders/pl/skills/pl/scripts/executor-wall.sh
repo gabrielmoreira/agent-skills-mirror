@@ -59,6 +59,8 @@ if ((cleanup_now == 0)); then
         printf 'executor-wall: wall times must be whole seconds\n' >&2
         exit 2
     }
+    term_after=$((10#$term_after))
+    kill_after=$((10#$kill_after))
     ((term_after > 0 && kill_after > term_after)) || {
         printf 'executor-wall: require 0 < --term-after < --kill-after\n' >&2
         exit 2

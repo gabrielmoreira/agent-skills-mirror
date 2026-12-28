@@ -7,12 +7,12 @@ description: Use when targeting Journal of Hepatology or deciding whether a live
 
 ## Journal positioning
 
-Journal of Hepatology is the flagship journal of the European Association for the Study of the Liver (EASL), publishing high-impact clinical, translational, and basic science across the breadth of hepatology — viral, metabolic (MASLD/MASH), alcohol-related and autoimmune liver disease, cirrhosis and portal hypertension, acute and acute-on-chronic liver failure, hepatocellular and biliary cancers, and liver transplantation. It serves an international hepatology readership and a European clinical-guideline community, and expects work that advances mechanistic understanding or changes how liver disease is diagnosed, staged, or managed; descriptive single-center series and incremental confirmatory studies without a clear conceptual or practice advance are a weak fit. This skill is a **fit / venue-selection / re-framing** aid; it is not clinical or regulatory advice and does not replace the journal's current instructions for authors. Before submitting, re-check the live Journal of Hepatology author instructions.
+Journal of Hepatology is the flagship journal of the European Association for the Study of the Liver (EASL), publishing high-impact clinical, translational, and basic science across the breadth of hepatology — viral, metabolic (MASLD/MASH), alcohol-related and autoimmune liver disease, cirrhosis and portal hypertension, acute and acute-on-chronic liver failure, hepatocellular and biliary cancers, and liver transplantation. It serves an international hepatology readership and the EASL clinical-guideline community, and expects work that advances mechanistic understanding or changes how liver disease is diagnosed, staged, or managed; descriptive single-center series and incremental confirmatory studies without a clear conceptual or practice advance are a weak fit. This skill is a **fit / venue-selection / re-framing** aid; it is not clinical or regulatory advice and does not replace the journal's current instructions for authors. Before submitting, re-check the live Journal of Hepatology author instructions.
 
 ## When to trigger
 
 - The author names Journal of Hepatology for a clinical, translational, or basic liver-disease study and wants a fit/framing check.
-- A liver study must be re-framed around a mechanistic insight or a guideline-relevant clinical advance for an EASL/European readership.
+- A liver study must be re-framed around a mechanistic insight or a guideline-relevant clinical advance for an EASL and international readership.
 - The author is choosing between Journal of Hepatology (EASL), Hepatology (AASLD), and a general GI or general-medicine venue.
 - The author needs the journal's reporting-guideline, registration, and desk-reject expectations for hepatology.
 
@@ -28,7 +28,7 @@ Journal of Hepatology is the flagship journal of the European Association for th
 ## Method & evidence bar
 
 - Clinical studies must be adequately powered with prespecified, clinically meaningful endpoints; surrogate or biomarker endpoints (e.g., fibrosis stage, viral suppression) need validation and justification.
-- The applicable reporting guideline must be followed and its checklist supplied: CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews, STARD for diagnostic/biomarker accuracy.
+- The journal endorses the applicable reporting guideline and asks that, at minimum, the article address each checklist item or say it was not considered: CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews, STARD for diagnostic/biomarker accuracy.
 - Interventional trials require prospective registration; the registration number and protocol/statistical-analysis plan are expected.
 - Translational and basic work needs rigorous controls, adequate replication, and validation in human samples or disease-relevant models, not a single cell line or model.
 - Diagnostic and prognostic biomarker claims (non-invasive fibrosis tests, HCC markers) require an independent validation cohort and comparison against an accepted reference standard.
@@ -36,7 +36,7 @@ Journal of Hepatology is the flagship journal of the European Association for th
 
 ## Structure & house style
 
-- EASL/Elsevier format with a structured abstract and a concise lay/impact summary where required; re-check current article types (Research Article, Short Communication, etc.) and limits on the live guide.
+- EASL/Elsevier format with a structured abstract (Background & Aims, Methods, Results, Conclusions) and an "Impact and implications" paragraph; re-check current article types (Original manuscript, Letter to the Editor, solicited Reviews and Seminars, etc.; the guide lists no Short Communication category) and limits on the live guide.
 - The introduction frames a focused hepatology question and its mechanistic or clinical importance; the discussion states the management or guideline implication and aligns terminology with current EASL nomenclature (e.g., MASLD/MASH).
 - Figures and tables follow journal statistical-reporting standards; a CONSORT/STROBE/PRISMA flow diagram is expected where applicable.
 - Supplements carry the protocol, full statistical methods, extended characterization, and additional cohorts/analyses.
@@ -44,7 +44,10 @@ Journal of Hepatology is the flagship journal of the European Association for th
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and EASL anchors, then cite the current Journal of Hepatology page you checked.
-- Search the live site for "Journal of Hepatology guide for authors" and follow the current Elsevier/EASL version.
+- Official author guidelines: https://www.sciencedirect.com/journal/journal-of-hepatology/publish/guide-for-authors (read 2026-12-27 in the archive snapshot of 2026-03-22; re-check the live page for later changes).
+- Verified essentials, as of that snapshot. Original manuscript: 6000 words **including** abstract, references, tables, and legends; at most 8 tables/figures and 100 references; structured abstract up to 275 words; 3-4 sentence "Impact and implications". Review is single-blind.
+- Required: a completed CTAT methods table, a data availability statement, and a generative-AI declaration; the author checklist, graphical abstract, and Highlights become mandatory at revision.
+- Fees: regular submission and publication are free apart from some color print figures; fast-track review carries a submission fee, uninvited Letters to the Editor cost EUR 50, and optional open access is US$5320.
 - Re-check article types, word/reference/figure limits, structured-abstract and impact-summary format, and statistical-reporting requirements.
 - Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD), data-sharing statement, and protocol/SAP submission.
 - Re-check ethics-committee approval and consent, biobank/genetic-data governance, ICMJE authorship and conflict-of-interest disclosure, funding, and AI-use disclosure.
@@ -54,7 +57,7 @@ Journal of Hepatology is the flagship journal of the European Association for th
 
 - [ ] The study answers a focused hepatology question with a clear mechanistic insight or management/guideline implication.
 - [ ] Endpoints are prespecified and clinically meaningful; surrogate/biomarker endpoints are validated and justified.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The article addresses every item of the applicable reporting checklist (CONSORT/STROBE/PRISMA/STARD) or says the item was not considered.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Translational claims are validated in human samples or disease-relevant models with adequate controls and replication.
 - [ ] Ethics/consent, ICMJE disclosures, and a data-sharing statement are prepared; nomenclature follows current EASL terms.
@@ -64,14 +67,14 @@ Journal of Hepatology is the flagship journal of the European Association for th
 - Descriptive single-center series or registry slices with no mechanistic or practice advance and limited generalizability.
 - Biomarker or non-invasive-test studies without an independent validation cohort or an accepted reference standard.
 - Translational claims resting on one model or cell line with no human validation and weak controls.
-- Missing trial registration, protocol, or the required reporting checklist; outdated steatotic-liver-disease nomenclature.
+- Missing trial registration or protocol, or reporting that skips guideline items; outdated steatotic-liver-disease nomenclature.
 - Observational analyses with inadequate confounding/competing-risk handling or overstated causal claims.
 - Narrow local-interest topic better served by a subspecialty GI, transplant, or general-medicine venue.
 
 ## Re-routing decision
 
-- North-American/AASLD audience emphasis or AASLD-guideline framing → `hepatology`.
-- Luminal-GI, endoscopy, or broad practice-relevant GI/hepatology with a US clinical readership → `american-journal-of-gastroenterology`.
+- AASLD readership or AASLD-guideline framing → `hepatology` (the two journals overlap in scope; where the authors or patients are based does not decide).
+- Luminal-GI, endoscopy, or broad practice-relevant GI/hepatology for practicing clinicians → `american-journal-of-gastroenterology`.
 - HCC/cholangiocarcinoma study dominated by a systemic-oncology endpoint → `jama-oncology` / `annals-of-oncology`.
 - Practice-changing, broadly significant trial → general medicine (`jama` / NEJM / The Lancet in the natural-science bundle).
 - Pure basic hepatobiliary cell/molecular mechanism with no disease translation → a basic-science venue in the natural-science bundle.

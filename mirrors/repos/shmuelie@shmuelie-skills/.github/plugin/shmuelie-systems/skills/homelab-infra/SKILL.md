@@ -144,8 +144,53 @@ Entity naming pattern for Proxmox VE integration:
 - Proxmox Backup Server (PBS) supports deduplication and incremental backups.
 - Backups only store changes when using PBS (not local vzdump).
 
-### BIOS Remote Management
+### BIOS Remote Management & Linux Thermal/Fan Observability
 - HP iLO / IPMI for remote BIOS management on server hardware.
+- **HP workstation/server Linux sensors (`hp-wmi-sensors` & `hp-bioscfg`):**
+  Load and persist the `hp-wmi-sensors` kernel module to expose chassis, CPU,
+  and memory fan speeds via `lm-sensors`. Note that `hp-bioscfg` sysfs writes
+  to certain firmware thermal controls (such as PCIe idle fan tracking) may fail
+  at runtime with `error 0x1` (`Invalid argument`) and must be changed directly
+  in BIOS setup on a planned reboot.
+
+### Proxmox ZFS ARC Sizing
+- Persistent ZFS ARC memory caps live in `/etc/modprobe.d/zfs.conf`
+  (`options zfs zfs_arc_max=<bytes>`).
+- After updating `/etc/modprobe.d/zfs.conf`, regenerate boot images with BOTH
+  `update-initramfs -u -k all` and `proxmox-boot-tool refresh` so the new cap
+  takes effect on reboot.
+
+### Home Assistant Proxmox, Lovelace & HAOS-to-LXC Migration Patterns
+- **Zero-overlap PVE + PBS monitoring:** Pair `proxmoxve_custom` for Proxmox VE
+  nodes/guests/ZFS/SMART with `proxmox_sensors` configured exclusively for
+  Proxmox Backup Server (PBS) datastores to avoid duplicate PVE entities.
+- **Lovelace custom card resource collisions:** When replacing a HACS custom card
+  with a local `/local/<card>.js` script, remove the HACS Lovelace resource
+  entry — leaving both registered causes duplicate custom-element errors that
+  break views.
+- **Migrating HAOS add-ons to standalone Proxmox LXCs:**
+  - Supervisor isolates add-on `/data` directories from the SSH container; export
+    app state cleanly with `ha backups new --app <slug>` before cutover.
+  - Matter Server LXCs require IPv6 (`ip6=auto`); standalone ESPHome dashboards
+    have no built-in authentication by default.
+  - Follow a verified cutover gate: backup -> provision LXC & migrate state ->
+    stop HA add-on (`ha apps stop <slug>`) -> verify end-to-end -> remove add-on.
+
+### Self-Hosted Media Patterns (Immich, Audiobookshelf & Jellyfin)
+- **Lossless audio extraction (`.mkv` -> `.mka`):** Remuxing audio-focused MKVs
+  to `.mka` with stream copy preserves Opus audio, chapters, Matroska tags, and
+  cover attachments while shrinking storage dramatically.
+- **Immich v4 metadata & thumbnails:**
+  - Store machine-readable technical fields in Immich v4 custom metadata keys
+    rather than duplicating them as verbose footers inside `exifInfo.description`.
+  - Immich v4 extracts video thumbnails from frame 0
+    (`-skip_frame nointra -frames:v 1`) and ignores embedded `attached_pic` cover
+    art.
+- **Audiobookshelf Book vs. Podcast libraries:** Use **Book** libraries when
+  items need per-track cover art, individual tags, genres, series, or
+  collections; Podcast libraries show one cover per show and do not support
+  per-episode tagging. Always snapshot LXC disks + back up SQLite before bulk
+  library restructuring.
 
 ## Jellyfin Server Administration
 

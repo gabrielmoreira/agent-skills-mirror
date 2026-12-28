@@ -150,6 +150,10 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     the site. Neither browser cookies nor the computer's Link token are imported.
     Such a tab has no saved state or place, takes its title from the library and closes without asking. When the
     site cannot be reached, the same tab shows the editable working copy here until reloaded.
+    The tab of an artifact worked on live has an icon that says so. A tab's menu switches between the two ways
+    (`window.desktop.workLocal`, `library.copies.mode`), and so does the menu beside the title in the page: the tab
+    changes in place, after the page has saved. When something else made it a local copy, a tab in front stays as it is
+    until another tab is in front.
 - **Service panel**: the daemon this app shares with the agent apps (its version, and whether it is the one the app
   carries; address and process; the profile folder), the apps connected with their sessions, the editors (type
   servers) running with a restart each (`types.restart`), the runtime and its updates, Restart and Stop (each asked
@@ -375,7 +379,8 @@ page shows and does is the carried command line's `open-artifacts agents … --j
 - **Side by side**: each app and each folder of the skill runs its own action, so while one row installs the others can
   be clicked (`busy` lists what is under way; another action on the same app or folder is refused meanwhile). The
   engine writes its ledger (`installs.json`) under a lock, so actions running at once lose nothing of each other's;
-  after each, the list is read again (once more when a read was already under way).
+  after each, the list is read again (once more when a read was already under way). The row does not wait for that
+  read: what the action says it left (`app`, or the copy) goes into the list at once, in a queue too.
 - **Queues**: several projects, Update All of the skill's copies and Update all of the apps' plugins run in the main
   process one command line at a time (their entry in `busy` names the folder or app under way, `queue` how far it is);
   one queue runs at a time. The skill's queue is alone among the skill's actions (the apps' still run); the apps' queue
@@ -778,10 +783,12 @@ npm run test:electron # builds, then runs Electron tests sequentially
   order); adding from its Add a site… (what the site offers, the name, "Make this the default site", the code, the
   wait); Settings naming the default site; choosing a site in the switcher sets only the default, and "Only on this
   computer" clears it; automatic publishing on (the app's and an agent's new artifacts go up, their tabs stay here on
-  the local copy) and off; an artifact worked on live and on a local copy again (its tab goes to the site's page and
-  back); changes made on the command line (default, automatic publishing) shown; a site that stops (the tab of an
-  artifact worked on live shows the editable working copy); Open site (`desktop.sites.open`: a tab in the servers' partition with no preload, no token,
-  no ticket, that closes without asking; this network, an unknown id and an address refused); removing asked first.
+  the local copy) and off; an artifact worked on live and on a local copy again (its tab goes to the site's page, says
+  that it is live, and comes back: from elsewhere once it is not in front, from the tab's menu at once); changes made on
+  the command line (default, automatic publishing) shown; a site that stops (the tab of an artifact worked on live shows
+  the editable working copy); Open site (`desktop.sites.open`: a tab in the servers' partition with no preload, no
+  token, no ticket, that closes without asking; this network, an unknown id and an address refused); removing asked
+  first.
 - `open-in-app.test.ts`: a fake agent app (harness-kit, no `open` of its own): with "Open agents' artifacts in this
   app" off, its `Artifact open` opens no tab; turned on in Settings, it opens a tab here and the browser is not used
   (`opened_in: "desktop"`); the setting refused from an agent's session.

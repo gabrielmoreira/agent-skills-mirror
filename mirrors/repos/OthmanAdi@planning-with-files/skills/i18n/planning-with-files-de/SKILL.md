@@ -36,7 +36,7 @@ hooks:
         - type: command
           command: "SH=\"\"; for c in \"${PWF_SCRIPT_DIR:+${PWF_SCRIPT_DIR}/skill-hook.sh}\" \"${CLAUDE_SKILL_DIR:+${CLAUDE_SKILL_DIR}/scripts/skill-hook.sh}\" \"${HOME:+$HOME/.claude/skills/planning-with-files-de/scripts/skill-hook.sh}\" \"${HOME:+$HOME/.claude/skills/planning-with-files/scripts/skill-hook.sh}\" \"${HOME:+$HOME/.claude/plugins/marketplaces/planning-with-files/scripts/skill-hook.sh}\"; do [ -f \"$c\" ] && { SH=\"$c\"; break; }; done; [ -n \"$SH\" ] && sh \"$SH\" --event=precompact; exit 0"
 metadata:
-  version: "3.36.0"
+  version: "3.37.0"
 ---
 
 # Dateiplanungssystem
@@ -55,18 +55,24 @@ Alle folgenden Planungsdateinamen beziehen sich auf dieses ausgewählte Verzeich
 
 Damit endet die automatische Wiederherstellung. Ein Aufruf von `session-catchup.py` ohne Modus und alle Lebenszyklus-Hooks greifen nicht auf Sitzungsspeicher des Hosts zu. Nur wenn der Benutzer ausdrücklich verlangt, den lokalen Sitzungsverlauf zu prüfen, darf einer dieser Modi verwendet werden:
 
+Das Beispiel gilt für den Verlauf von Claude Code. Hat der Nutzer ausdrücklich nach dem Codex-Verlauf gefragt, verwende `--runtime codex`. Wechsle bei einem leeren Verlauf nicht zu einer anderen Quelle.
+
 ```bash
 # Linux/macOS: nur Zähler desselben Projekts, keine Transkriptauszüge
-SKILL_DIR="${CLAUDE_PLUGIN_ROOT:-$HOME/.claude/skills/planning-with-files-de}"
-$(command -v python3 || command -v python) "${SKILL_DIR}/scripts/session-catchup.py" --metadata "$(pwd)"
+SKILL_DIR="${PWF_SKILL_DIR:-$HOME/.claude/skills/planning-with-files-de}"
+$(command -v python3 || command -v python) -I "${SKILL_DIR}/scripts/session-catchup.py" --metadata --runtime claude "$(pwd)"
+```
 
-# Ausdrückliche begrenzte Wiedergabe mit nonce-gerahmten Auszügen
-$(command -v python3 || command -v python) "${SKILL_DIR}/scripts/session-catchup.py" --replay "$(pwd)"
+Zeige Gesprächsauszüge nur auf ausdrücklichen Wunsch. Dieser Befehl gibt begrenzte Auszüge aus dem Claude-Code-Verlauf dieses Projekts aus.
+
+```bash
+SKILL_DIR="${PWF_SKILL_DIR:-$HOME/.claude/skills/planning-with-files-de}"
+$(command -v python3 || command -v python) -I "${SKILL_DIR}/scripts/session-catchup.py" --replay --runtime claude "$(pwd)"
 ```
 
 ```powershell
 # Windows PowerShell
-& (Get-Command python -ErrorAction SilentlyContinue).Source "$env:USERPROFILE\.claude\skills\planning-with-files-de\scripts\session-catchup.py" --metadata (Get-Location)
+& (Get-Command python -ErrorAction SilentlyContinue).Source -I "$env:USERPROFILE\.claude\skills\planning-with-files-de\scripts\session-catchup.py" --metadata --runtime claude (Get-Location)
 # --metadata nur nach ausdrücklicher Zustimmung des Benutzers durch --replay ersetzen.
 ```
 

@@ -1,13 +1,13 @@
 ---
 name: journal-of-financial-research
-description: Use when targeting 《金融研究》(Journal of Financial Research) — the PBC-affiliated top finance journal in China. Apply to monetary policy, banking, capital markets, corporate finance, financial risk and regulation, and fintech papers, balancing rigorous identification with concrete financial-system policy relevance. Distinguishes macro-finance from micro corporate-finance framings.
+description: Use when targeting 《金融研究》(Journal of Financial Research) — the PBC-supervised finance monthly sponsored by the China Society for Finance and Banking. Apply to monetary policy, banking, capital markets, corporate finance, financial risk and regulation, and fintech papers, balancing rigorous identification with concrete financial-system policy relevance. Distinguishes macro-finance from micro corporate-finance framings.
 ---
 
 # 《金融研究》投稿（journal-of-financial-research）
 
 ## 期刊定位
 
-中国金融学会主办、与人民银行系统关系密切，国内**金融学第一刊**。两大支流并重：**宏观金融**（货币政策、银行体系、金融稳定、监管）与**微观金融**（公司金融、资本市场、公司治理）。比 CEQ 更看重**对金融体系的现实意义**，比《管理世界》更强调金融机理与识别。
+中国人民银行主管、中国金融学会主办（中国人民银行金融研究所编辑），**月刊**，金融学专业期刊。两大支流并重：**宏观金融**（货币政策、银行体系、金融稳定、监管）与**微观金融**（公司金融、资本市场、公司治理）。比 CEQ 更看重**对金融体系的现实意义**，比《管理世界》更强调金融机理与识别。
 
 ## 触发时机
 
@@ -25,9 +25,9 @@ description: Use when targeting 《金融研究》(Journal of Financial Research
 
 ## 方法与识别
 
-- 宏观金融：VAR/局部投影/DSGE 刻画政策冲击与传导；高频识别（货币政策意外）受欢迎
+- 宏观金融：VAR/局部投影/DSGE 刻画政策冲击与传导；可用高频识别（货币政策意外）
 - 微观金融：上市公司/银行面板，DID（政策/监管变动）、IV、断点；处理内生性是底线
-- 偏好**自然实验式的政策冲击**（如 MPA 考核、资管新规、注册制、LPR 改革）
+- 可利用**自然实验式的政策冲击**（如 MPA 考核、资管新规、注册制、LPR 改革）
 - 风险类题需稳健的风险度量（VaR/CoVaR/SRISK 等）与稳健性检验
 - 同样要求现代 DID 合规（异质性处理效应）、聚类与推断规范
 
@@ -35,21 +35,23 @@ description: Use when targeting 《金融研究》(Journal of Financial Research
 
 - 引言要点明**对金融体系/政策的意义**，但不能写成政策汇报
 - 机制要落到**金融渠道**（信贷渠道、风险承担渠道、资产负债表渠道、信息渠道）
-- 制度背景段是加分项：把中国金融制度细节讲准（监管规则、市场分割、所有制差异）
+- 制度背景段：把中国金融制度细节讲准（监管规则、市场分割、所有制差异）
 - 政策含义面向**货币当局/监管机构/金融机构**，可比《经济研究》更具操作性
 
 ## 路由防误投
 
 - 本刊快速定位属于“金融财经”通道；只有当稿件的核心贡献满足“金融机构、资本市场、监管、公司金融或国际金融机制必须是主线”时，才把 《金融研究》 作为首选。
-- 相近 profile 先比较：`journal-of-central-university-of-finance-and-economics`（《中央财经大学学报》） / `journal-of-finance-and-economics`（《财经研究》） / `journal-of-guangdong-university-of-finance-and-economics`（《广东财经大学学报》） / `journal-of-industrial-engineering-and-engineering-management`（《管理工程学报》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 相近 profile 先比较：`studies-of-international-finance`（《国际金融研究》） / `chinese-review-of-financial-studies`（《金融评论》） / `financial-regulation-research`（《金融监管研究》） / `studies-of-financial-economics`（《金融经济学研究》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若金融只是机制之一，优先比较产业、财政、区域或综合经济刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索“《金融研究》 投稿须知 / 征稿简则 / 作者指南”，以官网、主办单位页面、采编系统或期刊官方 CNKI 页面为准
-- 核对是否要求匿名正文、作者信息页、基金信息单列、摘要/关键词/JEL 或中图分类号、图表/参考文献格式
-- 核对是否有数据、程序、补充材料、版权协议、不收费声明或特殊栏目要求
+- 官方投稿指南：http://www.jryj.org.cn/CN/column/column3.shtml （2019-02-15 发布，仍为现行页面；2026-12-27 直接读取，与深度包来源表一致）；审稿流程：http://www.jryj.org.cn/CN/column/item56.shtml 。
+- 截至该日已核实：在线投稿，上传稿须隐去所有作者信息；双向匿名，每篇送 2–3 位专家；初审约 2 个月，未通过初审的一般不另行通知。
+- 篇幅以 2 万字左右为宜；中文摘要约 200 字，中文关键词 3–5 个，JEL 分类号 3 个；另附英文标题、约 200 词英文摘要和英文关键词。
+- 官网未述及收费、数据与代码提交、AI 使用政策，投稿前向编辑部确认。
+- 本刊与 Wiley 出版的英文刊 *Journal of Financial Research* 无隶属关系。完整投稿流程请安装 `journal-of-financial-research-skills`。
 - 若本 skill 与最新官方要求冲突，以官方要求为准
 
 ## 投稿前自检

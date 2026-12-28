@@ -61,19 +61,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`docs/guides/gemini.md`](docs/guides/gemini.md) |
 | 2 | ✓ | [`docs/it/SKILL.md`](docs/it/SKILL.md) |
-| 3 | ✓ | [`skills/modello-di-gioco-4231/assets/squadra.md`](skills/modello-di-gioco-4231/assets/squadra.md) |
-| 4 | ✓ | [`skills/modello-di-gioco-4231/references/analisi-partita-e-avversario.md`](skills/modello-di-gioco-4231/references/analisi-partita-e-avversario.md) |
-| 5 | ✓ | [`skills/modello-di-gioco-4231/references/codici-ruolo.md`](skills/modello-di-gioco-4231/references/codici-ruolo.md) |
-| 6 | ✓ | [`skills/modello-di-gioco-4231/references/lavagna-tattica.md`](skills/modello-di-gioco-4231/references/lavagna-tattica.md) |
-| 7 | ✓ | [`skills/modello-di-gioco-4231/references/linguaggio-comune.md`](skills/modello-di-gioco-4231/references/linguaggio-comune.md) |
-| 8 | ✓ | [`skills/modello-di-gioco-4231/references/mappa-stagione.md`](skills/modello-di-gioco-4231/references/mappa-stagione.md) |
-| 9 | ✓ | [`skills/modello-di-gioco-4231/references/principi.md`](skills/modello-di-gioco-4231/references/principi.md) |
-| 10 | ✓ | [`skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md`](skills/modello-di-gioco-4231/references/progettazione-esercitazioni.md) |
-| 11 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-dilettanti.md`](skills/modello-di-gioco-4231/references/settimana-dilettanti.md) |
-| 12 | ✓ | [`skills/modello-di-gioco-4231/references/settimana-professionisti.md`](skills/modello-di-gioco-4231/references/settimana-professionisti.md) |
-| 13 | ✓ | [`skills/modello-di-gioco-4231/references/sistema-4231.md`](skills/modello-di-gioco-4231/references/sistema-4231.md) |
-| 14 | ✓ | [`skills/modello-di-gioco-4231/scripts/lavagna.py`](skills/modello-di-gioco-4231/scripts/lavagna.py) |
-| 15 | ✓ | [`skills/modello-di-gioco-4231/SKILL.md`](skills/modello-di-gioco-4231/SKILL.md) |
+| 3 | ✓ | [`skills/modello-di-gioco/assets/squadra.md`](skills/modello-di-gioco/assets/squadra.md) |
+| 4 | ✓ | [`skills/modello-di-gioco/references/analisi-partita-e-avversario.md`](skills/modello-di-gioco/references/analisi-partita-e-avversario.md) |
+| 5 | ✓ | [`skills/modello-di-gioco/references/codici-ruolo.md`](skills/modello-di-gioco/references/codici-ruolo.md) |
+| 6 | ✓ | [`skills/modello-di-gioco/references/lavagna-tattica.md`](skills/modello-di-gioco/references/lavagna-tattica.md) |
+| 7 | ✓ | [`skills/modello-di-gioco/references/linguaggio-comune.md`](skills/modello-di-gioco/references/linguaggio-comune.md) |
+| 8 | ✓ | [`skills/modello-di-gioco/references/mappa-stagione.md`](skills/modello-di-gioco/references/mappa-stagione.md) |
+| 9 | ✓ | [`skills/modello-di-gioco/references/principi.md`](skills/modello-di-gioco/references/principi.md) |
+| 10 | ✓ | [`skills/modello-di-gioco/references/progettazione-esercitazioni.md`](skills/modello-di-gioco/references/progettazione-esercitazioni.md) |
+| 11 | ✓ | [`skills/modello-di-gioco/references/settimana-dilettanti.md`](skills/modello-di-gioco/references/settimana-dilettanti.md) |
+| 12 | ✓ | [`skills/modello-di-gioco/references/settimana-professionisti.md`](skills/modello-di-gioco/references/settimana-professionisti.md) |
+| 13 | ✓ | [`skills/modello-di-gioco/references/sistema-di-gioco.md`](skills/modello-di-gioco/references/sistema-di-gioco.md) |
+| 14 | ✓ | [`skills/modello-di-gioco/scripts/lavagna.py`](skills/modello-di-gioco/scripts/lavagna.py) |
+| 15 | ✓ | [`skills/modello-di-gioco/SKILL.md`](skills/modello-di-gioco/SKILL.md) |
 
 ---
 

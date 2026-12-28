@@ -6,10 +6,10 @@ x-claim-provenance:
   source: https://www.w3.org/TR/using-aria/
 - claim: The button type attribute's missing value default and invalid value default are the Auto state, and a button in the Auto state without command and commandfor attributes, and whose parent is not a select element, is a submit button.
   source: https://html.spec.whatwg.org/multipage/form-elements.html
-  scope: WHATWG HTML Living Standard, read 2026-09.
+  scope: WHATWG HTML Living Standard.
 - claim: The p element's content model is phrasing content, and its end tag can be omitted when it is immediately followed by elements including div, table, ul, form, or a heading.
   source: https://html.spec.whatwg.org/multipage/grouping-content.html
-  scope: WHATWG HTML Living Standard, read 2026-09.
+  scope: WHATWG HTML Living Standard.
 ---
 
 Supported browsers, templating and sanitization boundaries, localization and writing directions, progressive-enhancement needs, and server-versus-client ownership of initial markup define the HTML environment, and element, attribute, and API availability depends on the configured browser matrix. Native elements follow from meaning and interaction contract, and headings, landmarks, lists, tables, links, buttons, forms, labels, validation, live regions, and document metadata follow from the content model.
@@ -25,4 +25,4 @@ The rendered DOM and accessibility tree are the observable state, not template s
 
 Characteristic failure modes involve content-model validity, duplicate IDs, nesting, landmark and heading structure, table headers, language and direction, alternative text, media captions, and keyboard-operable native behavior.
 
-Behavioral evidence distinguishes keyboard behavior, screen-reader-relevant accessibility-tree output, form submission and validation, link and button behavior, focus restoration, zoom and reflow, localization, and server and client rendering in supported browsers. Automated validators and accessibility checks cover part of the semantic surface; names, roles, states, order, and interaction still need manual verification, and a screenshot cannot prove semantics. Escaped and untrusted content is observable only through the actual rendering and sanitization path, and a change must preserve progressive enhancement and native behavior unless altering them is part of its requested outcome.
+Behavioral evidence distinguishes keyboard behavior, screen-reader-relevant accessibility-tree output, form submission and validation, link and button behavior, focus restoration, zoom and reflow, localization, and server and client rendering in supported browsers. Automated validators and accessibility checks cover part of the semantic surface; names, roles, states, order, and interaction still need manual verification. Escaped and untrusted content is observable only through the actual rendering and sanitization path, and progressive enhancement and native behavior are behavioral contracts.

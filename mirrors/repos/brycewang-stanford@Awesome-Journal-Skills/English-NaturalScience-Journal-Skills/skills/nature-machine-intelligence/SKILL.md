@@ -38,20 +38,24 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Structure & house style
 
 - The opening must frame why this advance matters beyond the ML community — what scientific, social, or technological barrier it lifts.
-- Nature-family format: concise main text (Article or Letter); Methods section at end of or after main text; Extended Data for additional experiments and supplementary information for ancillary material.
+- Nature-family format: concise main text; original research appears as Articles, Analyses, and Reusability Reports (tests of the robustness and reusability of published code), with no Letter format; Methods section after the main text; Extended Data for additional experiments and supplementary information for ancillary material.
 - A Nature reporting summary (for life sciences / methods-dependent work) may be required; re-check current requirements.
 - Figures must be self-contained and interpretable by a non-specialist: clear captions, defined notation, illustrative architecture diagrams.
-- Ethics statement and data/code availability statement are required; re-check current Nature Portfolio standards for AI disclosure.
+- A data availability statement is required, plus a code availability statement when custom code is central; an ethics statement applies to human-participant or animal work. Re-check current Nature Portfolio standards for AI disclosure.
 - Competition with recent advances: the introduction must position the paper against the state of the art explicitly, not claim novelty through omission.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Nature Machine Intelligence author instructions" and follow the current Springer Nature version.
-- Re-check article type (Article, Letter, Review, Perspective, Comment), length limits, and abstract format.
+- Official author guidelines: https://www.nature.com/natmachintell/submission-guidelines (hub) and https://www.nature.com/natmachintell/content (content types). nature.com returned HTTP 503 on 2026-12-27, so the content-types page was read that day as an archive snapshot of 2026-09-03.
+- Verified essentials, as of that snapshot:
+  - Article and Analysis: main text up to 3,500 words (excluding abstract, Methods, references, and legends); unreferenced abstract up to 150 words; up to 6 display items; about 50 references.
+  - Structure: unheaded introduction, Results, Discussion without subheadings, Methods. Review and Perspective: 3,000–4,000 words, up to 100 references.
+  - Hybrid journal: subscription route or gold open access. The publisher's 2026 hybrid price list (linked from https://www.springernature.com/gp/open-science/journals-books/journals; archive copy, "APCs correct as of April 2026") gives GBP 9,390 / USD 12,850 / EUR 10,850. A separate 2027 list exists but could not be opened, so check https://www.nature.com/natmachintell/submission-guidelines/publishing-options for the current figure. Reviews and other non-primary types are subscription-only.
+  - Nature Portfolio policy (https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards, snapshot 2026-12-22; https://www.nature.com/nature-portfolio/editorial-policies/ai, snapshot 2026-12-03): every original-research paper needs a data availability statement, and a code availability statement if custom code is central; custom code central to the paper is peer reviewed and must be shared with editors and reviewers; AI use beyond light language polishing or formatting help must be disclosed (extensive copy editing or writing support counts).
 - Confirm code and model availability commitments; check for Nature Portfolio data-sharing policies.
 - Prepare reporting summary if required for the study type.
-- Complete ethics statement, competing-interest declaration, author-contribution statement, and AI-use disclosure (for manuscript preparation).
+- Complete the ethics statement (where it applies), competing-interest declaration, author-contribution statement, and AI-use disclosure (for manuscript preparation).
 - Confirm preprint policy and open-access / licensing options.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -60,7 +64,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - [ ] One sentence stating why this AI/ML result matters to researchers beyond the immediate ML subfield.
 - [ ] The contribution is stated as a conceptual advance, a new capability, or a scientific discovery enabled by AI — not as a benchmark improvement alone.
 - [ ] Evaluation covers multiple baselines, settings, and ablations; statistical significance is addressed.
-- [ ] Ethical considerations, dual-use risks, and fairness dimensions are substantively discussed.
+- [ ] Ethical considerations, dual-use risks, and fairness dimensions are substantively discussed where they apply.
 - [ ] Code, models, and data are committed to open release or a clear justification is given.
 - [ ] Extended Data, supplementary information, and reporting summary are prepared per current instructions.
 
@@ -69,7 +73,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - A strong method paper with state-of-the-art results on standard benchmarks but no conceptual novelty or broader significance beyond the ML community.
 - Missing or perfunctory ethics discussion for a paper with clear societal or dual-use implications.
 - No code or model release and no compelling justification for the omission.
-- The AI-in-science paper delivers a better prediction but not a new scientific understanding.
+- The AI-in-science paper delivers a better prediction but neither new scientific understanding nor a result earlier methods could not reach.
 - Incremental extension of an existing architecture without principled motivation or demonstrably new capability.
 
 ## Re-routing decision

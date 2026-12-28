@@ -1,7 +1,7 @@
 ---
 title: Algorithmic and numeric correctness
 applicability:
-- When correctness depends on what a computation produces across its input domain
+- When a result of the work depends on a computation whose correctness a few cases cannot show, such as arithmetic on bounded or inexact numbers, ordering or search, state transitions, or parsing and formatting
 x-claim-provenance:
 - claim: Software construction and computing foundations include algorithms, data structures, grammar-based processing, contracts, complexity, and numerical precision and error.
   source: https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics

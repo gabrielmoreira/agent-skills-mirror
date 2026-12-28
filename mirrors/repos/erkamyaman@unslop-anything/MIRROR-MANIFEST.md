@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 71 file(s) materialized.
+Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patterns, 72 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `erkamyaman/unslop-anything` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 71 |
+| Files         | 72 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -121,15 +121,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 60 | ✓ | [`skills/unslop-anything/reference/styles/monochrome.md`](skills/unslop-anything/reference/styles/monochrome.md) |
 | 61 | ✓ | [`skills/unslop-anything/reference/tells.md`](skills/unslop-anything/reference/tells.md) |
 | 62 | ✓ | [`skills/unslop-anything/reference/treatment.md`](skills/unslop-anything/reference/treatment.md) |
-| 63 | ✓ | [`skills/unslop-anything/reference/web.md`](skills/unslop-anything/reference/web.md) |
-| 64 | ✓ | [`skills/unslop-anything/scripts/detect.js`](skills/unslop-anything/scripts/detect.js) |
-| 65 | ✓ | [`skills/unslop-anything/scripts/dom-probe.js`](skills/unslop-anything/scripts/dom-probe.js) |
-| 66 | ✓ | [`skills/unslop-anything/scripts/hook.js`](skills/unslop-anything/scripts/hook.js) |
-| 67 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
-| 68 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
-| 69 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
-| 70 | ✓ | [`website/pages/docs/chart.md`](website/pages/docs/chart.md) |
-| 71 | ✓ | [`website/pages/docs/styles.md`](website/pages/docs/styles.md) |
+| 63 | ✓ | [`skills/unslop-anything/reference/vocabulary.md`](skills/unslop-anything/reference/vocabulary.md) |
+| 64 | ✓ | [`skills/unslop-anything/reference/web.md`](skills/unslop-anything/reference/web.md) |
+| 65 | ✓ | [`skills/unslop-anything/scripts/detect.js`](skills/unslop-anything/scripts/detect.js) |
+| 66 | ✓ | [`skills/unslop-anything/scripts/dom-probe.js`](skills/unslop-anything/scripts/dom-probe.js) |
+| 67 | ✓ | [`skills/unslop-anything/scripts/hook.js`](skills/unslop-anything/scripts/hook.js) |
+| 68 | ✓ | [`skills/unslop-anything/scripts/package.json`](skills/unslop-anything/scripts/package.json) |
+| 69 | ✓ | [`skills/unslop-anything/scripts/record.js`](skills/unslop-anything/scripts/record.js) |
+| 70 | ✓ | [`skills/unslop-anything/SKILL.md`](skills/unslop-anything/SKILL.md) |
+| 71 | ✓ | [`website/pages/docs/chart.md`](website/pages/docs/chart.md) |
+| 72 | ✓ | [`website/pages/docs/styles.md`](website/pages/docs/styles.md) |
 
 ---
 

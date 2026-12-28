@@ -26,8 +26,11 @@ empirical work. Ask:
   **equation-free**) has to state the problem, the results, and *why the OR community
   should care*.
 - **Does an application carry genuine OR innovation?** Real-world OR is welcome via
-  the **Real-World OR Innovations** area, but the innovation must be methodological,
-  not a routine deployment.
+  the **Real-World OR Innovations** area, which looks for an actual implementation with
+  quantified benefits. The novelty may lie in the method or in the application area;
+  straightforward implementations of existing methods are not considered. The area also
+  asks for a verification letter from the organization and a one-page non-technical
+  executive summary.
 
 ## Pick the editorial area (route at submission)
 
@@ -44,21 +47,21 @@ set scope via published **Area Editors' Statements**. Match your contribution:
 | Portfolio, hedging, risk | Financial Engineering |
 | Routing, networks, mobility | Transportation |
 | Public-sector, equity, health, climate | Societal Impact / Energy and Environment |
-| Deployed methodological innovation | Real-World OR Innovations |
+| Implemented OR solution with measured impact | Real-World OR Innovations |
 
 > Area names and Area Editors rotate — confirm the current list and Area Editors'
-> Statements before selecting (待核实 specific names).
+> Statements before selecting. The names as of 2026-02-25 are in the source map.
 
 ## Sibling-venue triage
 
 - Operations/supply-chain *management* framing with managerial emphasis → consider *Management Science* or *M&SOM*.
 - Computation-only artifact (codes, data structures) → *INFORMS Journal on Computing*.
-- Application with thin methodology → strengthen the method or target an applied INFORMS venue.
+- Application with thin methodology → if it was implemented with measured impact, consider Real-World OR Innovations; otherwise strengthen the method or target an applied INFORMS venue.
 
 ## Desk-reject patterns at the area-editor gate
 
-Before a manuscript reaches reviewers, the Area Editor screens for fit. The recurring
-desk-stage rejections at *Operations Research* cluster as:
+Before a manuscript reaches reviewers, the Area Editor screens for fit. The journal publishes
+no desk-reject statistics; from its stated scope, the likely grounds are:
 
 | Desk-reject trigger | Why OR returns it | Pre-empt by... |
 |---------------------|-------------------|----------------|
@@ -66,14 +69,14 @@ desk-stage rejections at *Operations Research* cluster as:
 | Solver-on-a-dataset | belongs at an applied/computing venue | add provable structure or convergence/complexity analysis |
 | Managerial-OM survey | empirical-OM, not flagship methodology | redirect to *Management Science* / M&SOM / *J. Operations Management* |
 | Code/data structures only | engineering artifact | redirect to *INFORMS Journal on Computing* |
-| Wrong editorial area | scope mismatch with Area Editors' Statement | re-read the statement; route on methodology, not application |
+| Wrong editorial area | scope mismatch with Area Editors' Statement | re-read the statement; route on where the main contribution lies |
 | Heuristic with no guarantee | not a methodological result on its own | prove an approximation factor, regret, or convergence rate |
 
 Operations Research is the **INFORMS flagship** for rigorous OR methodology —
 optimization, stochastic models, queueing, simulation, game theory, revenue
 management — where the premium is on **both** a theorem-grade result and a credible
 computational/decision study. It is not a home for an empirical-OM survey; that
-distinction is the single biggest source of mis-targeted submissions.
+distinction is an easy one to miss when targeting a submission.
 
 ## Fit-test vignette (illustrative)
 
@@ -84,7 +87,7 @@ theorem, no guarantee. **Significance to OR?** the *finding* is operational but 
 the underlying stochastic-routing model, prove a structural property of the optimal
 consolidation policy, and validate it computationally. Same data, but now the
 contribution is a methodological result with a decision payoff. Only then does the
-methodology-area routing (Transportation vs. Stochastic Models) even matter.
+area routing (Transportation vs. Stochastic Models) even matter.
 
 ## Anti-patterns
 

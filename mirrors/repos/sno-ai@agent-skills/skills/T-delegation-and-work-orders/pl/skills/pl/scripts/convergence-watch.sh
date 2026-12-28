@@ -96,6 +96,7 @@ for line in open(sys.argv[1]):
     if not line: continue
     try: o = json.loads(line)
     except ValueError: continue
+    if not isinstance(o, dict): continue
     c = o.get("class")
     if c in ("closure", "build", "review"):
         print(c); break
@@ -146,6 +147,7 @@ for line in open(path):
     if not line: continue
     try: o = json.loads(line)
     except ValueError: continue
+    if not isinstance(o, dict): continue
     rows.append((o.get("cycle"), o.get("remaining")))
 eff, pos = [], {}
 for cyc, rem in rows:

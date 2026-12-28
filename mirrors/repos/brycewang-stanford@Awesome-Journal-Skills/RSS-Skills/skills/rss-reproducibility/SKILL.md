@@ -1,6 +1,6 @@
 ---
 name: rss-reproducibility
-description: Use when strengthening the reproducibility of an RSS (Robotics: Science and Systems) paper whose evidence lives partly on hardware — platform disclosure ledgers, log-backed trial claims, seeds and configs for the computational half, honest replication tiers, and release plans aligned with the free open-access proceedings culture.
+description: "Use when strengthening the reproducibility of an RSS (Robotics: Science and Systems) paper whose evidence lives partly on hardware — platform disclosure ledgers, log-backed trial claims, seeds and configs for the computational half, honest replication tiers, and release plans aligned with the free open-access proceedings culture."
 ---
 
 # RSS Reproducibility
@@ -81,7 +81,7 @@ be reconstructed later:
 
 RSS proceedings are free to every reader at roboticsproceedings.org; a paywalled PDF
 with closed evidence would be off-culture. Plan the release in two states: anonymized
-supplement at submission (`rss-supplementary`), public repository + ledger + footage
+supplement at Stage 2 (`rss-supplementary`), public repository + ledger + footage
 at camera-ready (`rss-camera-ready`). If something cannot be released (proprietary
 platform, safety), say what and why in the paper — a stated gap reads as honesty, a
 silent one as concealment.

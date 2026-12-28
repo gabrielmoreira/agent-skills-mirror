@@ -5,7 +5,7 @@ An AI-made game that looks too cheap to show: better light, materials, shadows a
 ## Steps
 
 1. Copy the prompt.
-2. Send it to your AI in your game's project.
+2. On your computer, open your game’s folder in Claude Code or Codex and send the prompt.
 3. You get: The same game with better graphics, and before and after screenshots from the same spot.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

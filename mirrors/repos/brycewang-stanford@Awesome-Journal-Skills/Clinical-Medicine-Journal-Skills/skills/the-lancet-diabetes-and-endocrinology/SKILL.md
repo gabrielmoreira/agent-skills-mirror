@@ -52,9 +52,10 @@ re-check the live The Lancet Diabetes & Endocrinology author instructions.
 - Trials must be adequately powered with prespecified, patient-important primary
   outcomes (cardiovascular/renal events, mortality, body-weight or glycaemic endpoints
   with clinical anchoring); surrogate-only endpoints need strong justification.
-- The applicable reporting guideline and completed checklist are expected: CONSORT for
-  trials, STROBE for observational studies, PRISMA for systematic reviews, STARD for
-  diagnostic accuracy.
+- Papers must be reported to the applicable guideline (the author guide asks for CONSORT
+  details with a randomised trial and names no checklist upload for other designs):
+  CONSORT for trials, STROBE for observational studies, PRISMA for systematic reviews,
+  STARD for diagnostic accuracy.
 - Trials require prospective registration; the registration number, protocol, and
   statistical-analysis plan are expected.
 - Observational and Mendelian-randomization claims must address confounding, pleiotropy,
@@ -81,11 +82,27 @@ re-check the live The Lancet Diabetes & Endocrinology author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and Lancet
   anchors, then cite the current The Lancet Diabetes & Endocrinology page you checked.
-- Search the live site for "The Lancet Diabetes Endocrinology information for authors"
-  and follow the current version.
+- Official author guidelines:
+  https://www.thelancet.com/pb-assets/Lancet/authors/tlde-info-for-authors.pdf (edition
+  of August 2026; publisher PDF read 2026-12-27, because the HTML author pages returned
+  HTTP 403).
+- Verified essentials, as of that date:
+  - Articles: up to 3500 words (4500 for randomised trials; manuscript text only) with
+    30 references; semistructured summary up to 250 words in five paragraphs
+    (Background, Methods, Findings, Interpretation, Funding); a Research in context
+    panel without references.
+  - Reviews: 4500 words, up to 100 references, 150-word unstructured summary.
+    Single-anonymised review: in-house assessment, then at least two peer reviewers and
+    a statistician.
+  - Trials: CONSORT 2025, prospective registration, and a full protocol (with the
+    statistical analysis plan if there is one). Observational studies: STROBE, submitted
+    with their protocols. If AI tools helped prepare the manuscript (beyond basic
+    grammar or spelling checks), an AI declaration goes at the end of it.
+  - Submission is free. Hybrid journal: open access options are for research Articles
+    whose funders require open access; the PDF does not state the charge.
 - Re-check article types, structured-summary and Research in context format, and
   word/reference/figure limits.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD),
+- Confirm trial registration, the reporting guideline (CONSORT/STROBE/PRISMA/STARD),
   protocol/SAP, the role-of-funding-source statement, and data-sharing statement.
 - Re-check IRB/ethics and consent, ICMJE authorship and conflict-of-interest disclosure,
   funding, and AI-use disclosure.
@@ -96,7 +113,7 @@ re-check the live The Lancet Diabetes & Endocrinology author instructions.
 
 - [ ] The study answers an international, practice-changing diabetes/endocrine/metabolic question.
 - [ ] The primary outcome is prespecified and patient-important; the study is adequately powered.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The report follows the applicable guideline (CONSORT/STROBE/PRISMA/STARD), and the full protocol is ready to submit with trials and observational studies.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Confounding, pleiotropy/selection bias, and missing data are addressed; causal language matches the design.
 - [ ] IRB/consent, ICMJE disclosures, role-of-funding-source, and a data-sharing statement are prepared.
@@ -107,7 +124,7 @@ re-check the live The Lancet Diabetes & Endocrinology author instructions.
 - Mechanistic or basic-metabolism work with no clinical endpoint, better suited to a basic-science venue.
 - Surrogate-only endpoints (e.g., HbA1c change with no clinical anchoring) presented as definitive.
 - Routine biomarker- or genetic-association studies without practice-changing consequence.
-- Missing trial registration, protocol, or the required reporting checklist.
+- Missing trial registration or protocol, or reporting that departs from the applicable guideline.
 - Narrow scope without international clinical or policy relevance.
 
 ## Re-routing decision

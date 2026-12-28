@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `steveyegge/beads` — 26 default patterns, 34 followed patterns, 85 file(s) materialized.
+Mirror of `steveyegge/beads` — 26 default patterns, 35 followed patterns, 86 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `steveyegge/beads` — 26 default patterns, 34 followed patterns, 85 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 34 |
-| Files         | 85 |
+| Followed pats | 35 |
+| Files         | 86 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -76,6 +76,7 @@ Mirror of `steveyegge/beads` — 26 default patterns, 34 followed patterns, 85 f
 - `docs/architecture/dolt.md`
 - `docs/cli-reference/serve.md`
 - `docs/cli-reference/connect.md`
+- `engdocs/design/credential-helper-v1.md`
 - `docs/community-tools.md`
 - `docs/related-projects.md`
 - `docs/core-concepts/sync-concepts.md`
@@ -163,20 +164,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 69 | → | [`engdocs/ADDING_AN_ISSUEOPS_ROLE.md`](engdocs/ADDING_AN_ISSUEOPS_ROLE.md) |
 | 70 | → | [`engdocs/AGENT_SIGNING.md`](engdocs/AGENT_SIGNING.md) |
 | 71 | → | [`engdocs/design/bdp.md`](engdocs/design/bdp.md) |
-| 72 | → | [`engdocs/design/dolt-concurrency.md`](engdocs/design/dolt-concurrency.md) |
-| 73 | → | [`engdocs/ERROR_HANDLING.md`](engdocs/ERROR_HANDLING.md) |
-| 74 | → | [`engdocs/ICU-POLICY.md`](engdocs/ICU-POLICY.md) |
-| 75 | → | [`engdocs/LINTING.md`](engdocs/LINTING.md) |
-| 76 | → | [`engdocs/PROJECT_CHARTER.md`](engdocs/PROJECT_CHARTER.md) |
-| 77 | → | [`engdocs/RELEASE-STABILITY-GATE.md`](engdocs/RELEASE-STABILITY-GATE.md) |
-| 78 | → | [`engdocs/SERVE_RUNBOOK.md`](engdocs/SERVE_RUNBOOK.md) |
-| 79 | → | [`engdocs/TESTING.md`](engdocs/TESTING.md) |
-| 80 | → | [`engdocs/UI_PHILOSOPHY.md`](engdocs/UI_PHILOSOPHY.md) |
-| 81 | → | [`internal/storage/schema/migrations/README.md`](internal/storage/schema/migrations/README.md) |
-| 82 | → | [`PR_MAINTAINER_GUIDELINES.md`](PR_MAINTAINER_GUIDELINES.md) |
-| 83 | → | [`README.md`](README.md) |
-| 84 | → | [`RELEASING.md`](RELEASING.md) |
-| 85 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 72 | → | [`engdocs/design/credential-helper-v1.md`](engdocs/design/credential-helper-v1.md) |
+| 73 | → | [`engdocs/design/dolt-concurrency.md`](engdocs/design/dolt-concurrency.md) |
+| 74 | → | [`engdocs/ERROR_HANDLING.md`](engdocs/ERROR_HANDLING.md) |
+| 75 | → | [`engdocs/ICU-POLICY.md`](engdocs/ICU-POLICY.md) |
+| 76 | → | [`engdocs/LINTING.md`](engdocs/LINTING.md) |
+| 77 | → | [`engdocs/PROJECT_CHARTER.md`](engdocs/PROJECT_CHARTER.md) |
+| 78 | → | [`engdocs/RELEASE-STABILITY-GATE.md`](engdocs/RELEASE-STABILITY-GATE.md) |
+| 79 | → | [`engdocs/SERVE_RUNBOOK.md`](engdocs/SERVE_RUNBOOK.md) |
+| 80 | → | [`engdocs/TESTING.md`](engdocs/TESTING.md) |
+| 81 | → | [`engdocs/UI_PHILOSOPHY.md`](engdocs/UI_PHILOSOPHY.md) |
+| 82 | → | [`internal/storage/schema/migrations/README.md`](internal/storage/schema/migrations/README.md) |
+| 83 | → | [`PR_MAINTAINER_GUIDELINES.md`](PR_MAINTAINER_GUIDELINES.md) |
+| 84 | → | [`README.md`](README.md) |
+| 85 | → | [`RELEASING.md`](RELEASING.md) |
+| 86 | → | [`ROADMAP.md`](ROADMAP.md) |
 
 ---
 

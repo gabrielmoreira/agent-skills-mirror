@@ -24,7 +24,7 @@ Use this triage before committing the venue:
 | An incentive-compatible elicitation of risk or ambiguity attitudes | Strong — `jru-identification` | Experimental Economics (if the contribution is the **method**, not the risk primitive) |
 | A VSL / mortality-risk valuation or insurance-demand estimate | Strong — JRU's signature empirical territory | health/labor field journal (if risk is incidental) |
 | A general behavioral anomaly (default effects, social preferences) | Weak unless re-anchored on a risk primitive | JEBO, JEEA, a field journal |
-| A market design or equilibrium where risk is a feature, not the object | Weak | GEB, a micro-theory journal |
+| A market design or equilibrium where risk is a feature, not the object | Weak | GEB (its editors resigned in August and left in November 2026; check who handles papers first) or a micro-theory journal |
 
 ## How to re-anchor a borderline paper
 
@@ -36,8 +36,9 @@ Use this triage before committing the venue:
 
 ## What gets desk-screened at JRU
 
-The Editor-in-Chief (W. Kip Viscusi) reserves the right to return papers that do not fit, so the topic decision is also a desk-rejection-avoidance decision. Papers most at risk of a fast return:
+The scope page lists work JRU does not publish, and the Editor-in-Chief reserves the right to reject submissions that do not meet the author guidelines, so the topic decision is also a desk-rejection-avoidance decision. Papers most at risk of a fast return:
 
+- **Work JRU says it does not publish** (aims and scope page): finance or behavioral-finance research, game theory, note-length work, and papers that treat Likert-type scales as having cardinal significance. Review papers are welcome.
 - **Risk-incidental applications.** A labor or health study where uncertainty is background, not the object of measurement — better suited to a field journal.
 - **Method demonstrations.** A clever new lab procedure whose payoff is the procedure, not a sharper risk primitive — Experimental Economics territory.
 - **Broad behavioral grab-bags.** Several anomalies loosely themed around "irrationality" with no single decision-theoretic claim — JEBO territory.

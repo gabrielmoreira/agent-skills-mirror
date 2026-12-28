@@ -10,7 +10,8 @@ description: Use when targeting Acta Materialia or deciding whether a structural
 Acta Materialia is a leading archival journal of materials science and engineering
 with a structural-materials and physical-metallurgy center of gravity: the
 quantitative relationships among **processing, microstructure, properties, and
-performance** in metals, alloys, ceramics, and structural composites. The journal
+performance** of inorganic materials: metals, alloys, ceramics, and their composites.
+Mechanical and functional behavior of inorganic solids are both in scope. The journal
 rewards papers that establish a mechanism — why a microstructure forms and how it
 governs a property — over papers that merely report that a new processing route
 changed a number. Purely incremental "new alloy, slightly better property" studies
@@ -37,10 +38,14 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
   tied to microstructural evidence and, ideally, modeling.
 - Microstructure evolution under processing (casting, thermomechanical processing,
   additive manufacturing, irradiation) with quantitative structure–property links.
-- Ceramics and structural composites where the advance is mechanistic, not just a
+- Ceramics and inorganic composites where the advance is mechanistic, not just a
   property table.
-- Computational materials science (phase-field, CALPHAD, crystal plasticity,
-  atomistics) when validated against or predictive of experiment.
+- Functional behavior of inorganic solids, when tied to processing and structure.
+- Computational, theoretical, and data-science work (phase-field, CALPHAD, crystal
+  plasticity, atomistics, machine learning) that gives a mechanistic
+  processing–structure–property connection; studies linking theory, computation, and
+  experiment are "especially relevant" in the publisher's scope text
+  (https://shop.elsevier.com/journals/acta-materialia/1359-6454, read 2026-12-28).
 
 ## Method & evidence bar
 
@@ -50,9 +55,9 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
 - Characterization must be appropriate and rigorous: electron microscopy (SEM/TEM/EBSD),
   diffraction (XRD/neutron), and quantitative stereology with reported sampling;
   mechanical data with proper statistics and testing conditions.
-- Modeling, when present, must be validated against experimental data or make tested
-  predictions; a simulation with no experimental anchor is usually insufficient at
-  this venue.
+- Modeling, when present, should be compared with experimental data (new or published)
+  or make testable predictions. Computation-only papers are in scope, but the mechanism
+  must still be the result.
 - Property improvements must be explained mechanistically and compared to the right
   baseline material/process, not to a strawman.
 - Reproducibility: report composition, processing parameters, and testing protocol in
@@ -61,8 +66,9 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
 ## Structure & house style
 
 - Standard research-article structure (introduction, materials/methods, results,
-  discussion); Acta Materialia publishes full-length archival articles — route short,
-  urgent results elsewhere and re-check current article types on the live guide.
+  discussion); Acta Materialia publishes full-length archival articles plus Overviews
+  that are invited or pre-approved by proposal. Short communications go to Scripta
+  Materialia.
 - The introduction motivates the materials-science gap (mechanism, not application
   novelty); the discussion is where the processing–structure–property argument is
   made explicit.
@@ -76,11 +82,19 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the Elsevier anchors, then cite
   the current Acta Materialia Guide for Authors page you checked.
-- Search the live site for "Acta Materialia guide for authors" and follow the current
-  Elsevier/Editorial Manager version.
+- Official author guidelines: https://www.sciencedirect.com/journal/acta-materialia/publish/guide-for-authors
+  (publisher refused automated reads on 2026-12-27; facts below come from the search
+  rendering of that page, 2026-12-27 and the archive snapshot of 2023-12-20).
+- Verified essentials (confirm on the live page before relying on a number):
+  - Current rendering: abstract up to 250 words; graphical abstract required;
+    single-anonymized review after an editorial screen.
+  - Snapshot only: published articles normally 10 or fewer printed pages (about 20
+    double-spaced pages plus some 8 figures); much longer papers may be returned.
+  - Snapshot only: error bars on all experimental and calculated data points; cover
+    letter; names of 4 potential referees; at most 5 keywords.
 - Re-check article types, length/figure expectations, and the data-availability and
   raw-data (e.g., microscopy/diffraction data) policy.
-- Confirm graphical-abstract and highlights requirements if applicable.
+- Re-check whether highlights are requested; this was not verified.
 - Re-check competing-interests, funding, author-contribution (CRediT), and AI-use
   disclosure requirements.
 - If the live official instructions conflict with this skill, the official
@@ -91,7 +105,7 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
 - [ ] The contribution is a processing–structure–property mechanism, not just a new material with a better number.
 - [ ] Characterization is quantitative and statistically representative (sampling reported), not single cherry-picked images.
 - [ ] Property claims are benchmarked against the correct baseline and explained mechanistically.
-- [ ] Any model is validated against experiment or makes a tested prediction.
+- [ ] Any model is compared with experiment (new or published) or makes a testable prediction.
 - [ ] Processing, composition, and testing protocols are reported in reproducible detail.
 - [ ] The article type and length fit Acta's archival (not rapid-communication) format.
 
@@ -99,15 +113,16 @@ guidelines. Before submitting, re-check the live Acta Materialia Guide for Autho
 
 - "New alloy / new process, slightly better property" with no mechanistic explanation.
 - Characterization by representative micrographs only, with no quantification or sampling.
-- Simulation-only studies with no experimental validation or testable prediction.
+- Simulation-only studies with no mechanistic insight, comparison with data, or testable prediction.
 - Application-driven device papers where the materials-science mechanism is incidental.
 - Better framed as a rapid communication (single incremental result) or as a
   functional-materials/device advance.
 
 ## Re-routing decision
 
-- Short, urgent single result → Scripta Materialia (rapid communications).
-- Conceptual functional-materials or device advance → `advanced-materials` / `nature-materials`.
+- Short, urgent single result → Scripta Materialia (short communications, and comments on Acta papers).
+- Materials outside the scope of Acta and Scripta → Materialia, in the same journal family.
+- Conceptual functional-materials or device advance without a processing–structure–property core → `advanced-materials` / `nature-materials`.
 - Additive-manufacturing process focus over metallurgy → `additive-manufacturing`.
 - Polymer/structural composite emphasis → `composites-part-b-engineering`.
 - Plasticity theory/constitutive modeling as the core → `international-journal-of-plasticity` / `journal-of-the-mechanics-and-physics-of-solids`.

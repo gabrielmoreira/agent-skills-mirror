@@ -36,6 +36,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
@@ -428,7 +429,28 @@ HOST_APPS = (
 )
 # Keeps each extract-metadata.py call well under the OS argument-length limit.
 METADATA_CHUNK = 400
+METADATA_ARG_BUDGET = 29_000
 IS_WINDOWS = os.name == "nt"
+
+
+def metadata_batches(files, command):
+    """Yield extract-metadata.py path batches bounded by count and command-line length.
+
+    Windows caps a command line at about 32,767 characters, so 400 long profile paths
+    can exceed it even though the count limit is respected. Leave room for the
+    interpreter, fixed options, quoting, and the NUL terminator.
+    """
+    base = len(sys.executable) + 1 + sum(len(arg) + 1 for arg in command) + 256
+    batch, used = [], base
+    for path in files:
+        cost = len(path) + 3  # separator plus quoting
+        if batch and (len(batch) >= METADATA_CHUNK or used + cost > METADATA_ARG_BUDGET):
+            yield batch
+            batch, used = [], base
+        batch.append(path)
+        used += cost
+    if batch:
+        yield batch
 
 
 def windows_bash():
@@ -453,6 +475,15 @@ def windows_bash():
     raise Failure(EXIT_INVALID, "invalid-input",
                   "session discovery needs Git Bash on Windows and System32's bash (WSL) is not used; "
                   "install Git for Windows or set CLAUDE_CODE_GIT_BASH_PATH to its bash.exe")
+
+
+def discovery_path(path):
+    if not IS_WINDOWS:
+        return path
+    # Git Bash translates arguments to native programs, but not paths printed to stdout.
+    if re.match(r"^/[A-Za-z]/", path):
+        path = path[1].upper() + ":" + path[2:]
+    return os.path.normpath(path)
 
 
 def run_dir(path):
@@ -548,8 +579,11 @@ def cmd_sessions(args):
     for harness, store in [(None, None), *stores]:
         # An inherited session-dir override would win over the home passed here; empty counts as unset.
         env = dict(os.environ, **({HOME_VARS[harness]: store, "PI_CODING_AGENT_SESSION_DIR": ""} if harness else {}))
-        found = subprocess.run(discover + (["--platform", harness] if harness else []), capture_output=True, text=True, env=env)
-        got = [f for f in found.stdout.splitlines() if f]
+        found = subprocess.run(
+            discover + (["--platform", harness] if harness else []),
+            capture_output=True, encoding="utf-8", errors="surrogateescape", env=env,
+        )
+        got = [discovery_path(f) for f in found.stdout.splitlines() if f]
         if found.returncode != 0:
             if not harness and not got:
                 raise Failure(EXIT_INVALID, "invalid-input", f"session discovery failed: {found.stderr.strip()}")
@@ -572,13 +606,16 @@ def cmd_sessions(args):
 
     rows, totals = [], {"files_processed": 0, "parse_errors": 0, "files_without_metadata": 0, "filtered_by_cwd": 0}
     filters = flags("--cwd-filter")
-    for i in range(0, len(files), METADATA_CHUNK):
+    metadata_command = ["-I", os.path.join(HISTORY, "extract-metadata.py"), "--no-ancestor", *filters]
+    offset = 0
+    for batch in metadata_batches(files, metadata_command):
         meta = subprocess.run(
-            [sys.executable, "-I", os.path.join(HISTORY, "extract-metadata.py"), "--no-ancestor", *filters, *files[i:i + METADATA_CHUNK]],
+            [sys.executable, *metadata_command, *batch],
             capture_output=True, text=True,
         )
         if meta.returncode != 0:
-            warnings.append(f"metadata failed on files {i + 1}-{i + len(files[i:i + METADATA_CHUNK])}: {meta.stderr.strip()[-300:]}")
+            warnings.append(f"metadata failed on files {offset + 1}-{offset + len(batch)}: {meta.stderr.strip()[-300:]}")
+        offset += len(batch)
         for obj in parse_lines(meta.stdout.splitlines())[0]:
             if obj.get("_meta"):
                 for k in totals:

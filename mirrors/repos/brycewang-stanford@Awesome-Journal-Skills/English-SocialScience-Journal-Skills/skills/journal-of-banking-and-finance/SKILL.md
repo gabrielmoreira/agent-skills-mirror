@@ -7,7 +7,7 @@ description: Use when targeting Journal of Banking and Finance (JBF) or deciding
 
 ## Journal positioning
 
-The Journal of Banking and Finance is an Elsevier journal and a broad, large-volume outlet for applied empirical work across banking and finance: bank risk and regulation, credit, markets, asset pricing, corporate finance, and international finance. It is a solid field journal rather than an elite-tier or top-3 venue, valued for breadth and a steady throughput of well-executed applied work. The readership is the wide applied finance community, including practitioners and policy-adjacent researchers.
+The Journal of Banking and Finance is an Elsevier journal and a broad, large-volume outlet for theoretical and empirical work, much of it applied, across banking and finance: bank risk and regulation, credit, markets, asset pricing, corporate finance, and international finance. It is a solid field journal rather than an elite-tier or top-3 venue, valued for breadth and a steady throughput of well-executed applied work. The readership is the wide applied finance community, including practitioners and policy-adjacent researchers.
 
 This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the Elsevier / JBF site and the editorial submission system.
 
@@ -15,7 +15,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The author names JBF (or a broad applied finance outlet) as the target venue.
 - A solid applied empirical finance paper does not clear the elite-field bar but is well-executed and clearly scoped.
-- A banking/risk/regulation paper needs a broad, credible home with reasonable review odds.
+- A banking/risk/regulation paper needs a broad, credible home.
 - The author needs JBF's desk-reject risks and a credible field / elite-field alternative list.
 
 ## Scope & topic fit
@@ -36,14 +36,20 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The introduction states the question, the data, the design, and the headline result early, and explains the applied or policy relevance.
 - Position the contribution against recent JBF and field work; avoid over-claiming relative to top-3 papers.
-- JBF uses an unstructured abstract and JEL codes; an online appendix carries supplementary results.
+- JBF asks for a concise abstract and 1-7 keywords; JEL codes are a field convention rather than a stated rule. An online appendix can carry supplementary results.
 - Exhibits report economic magnitudes (not only t-stats); the central result should be readable from one table.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Banking and Finance guide for authors" and follow the current Elsevier version.
-- Re-check the submission fee, formatting, abstract/JEL, anonymization, and the disclosure policy (data sources, conflicts, prior circulation).
+- Official author guidelines: https://www.sciencedirect.com/journal/journal-of-banking-and-finance/publish/guide-for-authors (verified 2026-11-24 through a search rendering, because the live page blocks automated reads).
+- Verified essentials, as of that date:
+  - Review is double-anonymized: upload the title page separately and leave author details and acknowledgements out of the manuscript.
+  - Abstract of at most 150 words (seen again in a search rendering on 2026-12-28); 1-7 keywords; Highlights are encouraged. No length limit was recorded.
+  - The submission fee is US$350 for unsolicited new manuscripts, non-refundable. Submit through Editorial Manager (https://www.editorialmanager.com/jbf/).
+  - Declare generative-AI use in a section before the references. Data must be deposited in a repository and linked at submission, or the reason for not sharing stated (search rendering, 2026-12-27).
+- For the full workflow install `jbf-skills`.
+- Re-check the submission fee, formatting, abstract limit, anonymization, and the disclosure policy (data sources, conflicts, prior circulation).
 - Re-check the current data/code and online-appendix requirements.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -60,7 +66,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - An incremental "first to study X in jurisdiction Y" paper with no clear contribution beyond novelty of setting.
 - Causal language attached to a plainly endogenous association.
 - Weak data, mishandled inference, or unaddressed obvious confounders.
-- A paper aimed above its weight (an elite-tier or top-3 contribution that should be submitted there instead, or a thin paper with nothing to say).
+- A thin paper: a competent estimation with no clear question or takeaway for banking/finance readers.
 
 ## Re-routing decision
 

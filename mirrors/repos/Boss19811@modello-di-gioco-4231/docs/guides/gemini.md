@@ -13,13 +13,14 @@ the Gemini website; Google says that you can then use it in the mobile app too.
   that work and school accounts will get skills later. A free account is enough.
 - **There are no tactical boards in Gemini.** In our test Gemini refused a skill that contains a
   program, and the boards need one. The file below is the same skill without them.
-- Upload and sessions were tested on 24 December 2026 with a free account and Gemini in Italian.
+- Upload and sessions were tested on 24 December 2026 with a free account and Gemini in Italian,
+  on an earlier version of the skill that had another name.
   Button names may change: if something differs,
-  [tell us](https://github.com/Boss19811/modello-di-gioco-4231/issues/new/choose).
+  [tell us](https://github.com/Boss19811/modello-di-gioco/issues/new/choose).
 
 ### 1. Download
 
-Download [`modello-4231-gemini.zip`](https://github.com/Boss19811/modello-di-gioco-4231/raw/main/docs/guides/modello-4231-gemini.zip).
+Download [`modello-di-gioco-gemini.zip`](https://github.com/Boss19811/modello-di-gioco/raw/main/docs/guides/modello-di-gioco-gemini.zip).
 Do not unzip it.
 
 ### 2. Upload it to Gemini
@@ -34,13 +35,16 @@ only attaches the zip to one chat and does not install the skill.
 
 ### 3. Try it
 
-Open a new chat, type `@`, choose `modello-di-gioco-4231` and paste:
+Open a new chat, type `@`, choose `modello-di-gioco` and paste:
 
 ```text
-I coach a senior amateur team and we play a 1-4-2-3-1. We train on Tuesday, Thursday and Friday
+I coach a senior amateur team. We train on Tuesday, Thursday and Friday
 and play on Sunday. Our next opponent presses high with two strikers. Prepare Thursday's
 session on building out from the back.
 ```
+
+The skill first asks which formation you play, unless you add it to the request: answer and it
+prepares the session.
 
 The skill is working if every drill card has the equipment, one easier and one harder lever and
 the version with 2 fewer or 2 more players, and if the answer ends with the line that names the
@@ -56,7 +60,7 @@ session before you take it to the pitch: Gemini can get a number or a rule wrong
 | **Skills** is not in the menu | Check that the account is personal and that you are 18 or older |
 | **Upload** is missing | Use a computer and the website, not the app |
 | "A skill named … already exists" | Open the skill you have, then the **•••** menu → **Replace skill**, and choose the zip there |
-| "The skill contains executable code" | You uploaded the full skill: replace it with `modello-4231-gemini.zip` |
+| "The skill contains executable code" | You uploaded the full skill: replace it with `modello-di-gioco-gemini.zip` |
 | The answer is generic | Type `@` and choose the skill before you write the request |
 | Gemini draws a picture of the drill | It is Gemini's own picture, not a board of the skill: do not rely on it |
 
@@ -84,12 +88,12 @@ di Gemini; Google dice che dopo puoi usarla anche nell'app sul telefono.
 - **Su Gemini non ci sono le lavagne tattiche.** Nella nostra prova Gemini ha rifiutato una skill che
   contiene un programma, e le lavagne ne usano uno. Il file qui sotto è la stessa skill senza lavagne.
 - Caricamento e sedute sono stati provati il 24 dicembre 2026 con un account gratuito e Gemini in
-  italiano. I nomi dei pulsanti possono cambiare: se qualcosa è diverso,
-  [segnalacelo](https://github.com/Boss19811/modello-di-gioco-4231/issues/new/choose).
+  italiano, su una versione precedente della skill che aveva un altro nome. I nomi dei pulsanti possono cambiare: se qualcosa è diverso,
+  [segnalacelo](https://github.com/Boss19811/modello-di-gioco/issues/new/choose).
 
 ### 1. Scarica
 
-Scarica [`modello-4231-gemini.zip`](https://github.com/Boss19811/modello-di-gioco-4231/raw/main/docs/guides/modello-4231-gemini.zip).
+Scarica [`modello-di-gioco-gemini.zip`](https://github.com/Boss19811/modello-di-gioco/raw/main/docs/guides/modello-di-gioco-gemini.zip).
 Non scompattarlo.
 
 ### 2. Caricala in Gemini
@@ -104,13 +108,16 @@ lo zip a una sola chat e non installa la skill.
 
 ### 3. Provala
 
-Apri una nuova chat, scrivi `@`, scegli `modello-di-gioco-4231` e incolla:
+Apri una nuova chat, scrivi `@`, scegli `modello-di-gioco` e incolla:
 
 ```text
-Alleno una prima squadra dilettante e giochiamo con l'1-4-2-3-1. Ci alleniamo martedì, giovedì e
+Alleno una prima squadra dilettante. Ci alleniamo martedì, giovedì e
 venerdì e giochiamo la domenica. Il prossimo avversario pressa alto con due punte. Preparami la
 seduta di giovedì sulla costruzione dal basso.
 ```
+
+Se non hai scritto il modulo nella richiesta, per prima cosa la skill te lo chiede: rispondi e prepara
+la seduta.
 
 La skill sta funzionando se ogni scheda ha il materiale, una leva più facile e una più difficile e
 la versione con 2 giocatori in meno o in più, e se la risposta finisce con la riga che cita il libro.
@@ -125,7 +132,7 @@ prima di portarla in campo: Gemini può sbagliare un numero o una regola.
 | **Competenze** non c'è nel menu | Controlla che l'account sia personale e che tu abbia almeno 18 anni |
 | Manca **Carica** | Usa un computer e il sito, non l'app |
 | «A skill named … already exists» | Apri la skill che hai già, poi il menu **•••** → **Sostituisci skill**, e scegli lì lo zip |
-| «La skill contiene codice eseguibile» | Hai caricato la skill completa: sostituiscila con `modello-4231-gemini.zip` |
+| «La skill contiene codice eseguibile» | Hai caricato la skill completa: sostituiscila con `modello-di-gioco-gemini.zip` |
 | La risposta è generica | Scrivi `@` e scegli la skill prima di scrivere la richiesta |
 | Gemini disegna un'immagine dell'esercitazione | È un'immagine sua, non una lavagna della skill: non farci affidamento |
 

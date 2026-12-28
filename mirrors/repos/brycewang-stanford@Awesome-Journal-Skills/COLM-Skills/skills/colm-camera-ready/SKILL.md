@@ -5,9 +5,10 @@ description: Use when converting a COLM acceptance into the final paper — the 
 
 # COLM Camera-Ready
 
-Decisions for COLM 2026 landed July 8 and camera-ready is due August 7 — a
-one-month window. COLM publishes its papers openly on OpenReview rather than through
-an external proceedings publisher, which makes the camera-ready unusually final:
+Decisions for COLM 2026 landed July 8 and camera-ready was due August 7 — a
+one-month window. That cycle is complete; no COLM 2027 dates are published (checked
+2026-12-27). COLM publishes its papers openly on OpenReview and posts its own
+volume at `proceedings.colm.cc`, which makes the camera-ready unusually final:
 what you upload is the public record, discoverable within days, forever attached to
 your OpenReview forum with its reviews.
 
@@ -57,6 +58,9 @@ is still queryable (`colm-reproducibility`).
 
 ## Metadata and the public record
 
+- An accepted COLM paper is now also an admission credit. For COLM 2027, each paper accepted in
+  2025 or 2026 gives one credit, and COLM says it will email the authors. Agree among co-authors
+  who will use it, because it serves one submission.
 - Title, author order, and abstract in the OpenReview form must match the PDF
   exactly — this metadata is what indexers and citation managers scrape.
 - The LLM-usage disclosure travels with the paper; if camera-ready edits changed
@@ -64,18 +68,17 @@ is still queryable (`colm-reproducibility`).
 - Page budget: the 2026 FAQ lets accepted papers add **one extra page** for content
   responding to reviewer and AC feedback (9 + 1), and authors cannot be added or
   removed at camera-ready (order may change). Re-check the FAQ for the next edition.
-- 待核实 items this cycle (verify on the current author guide before upload):
-  the exact license terms of the OpenReview publication and any required
-  funding/COI statement format — neither was stated on the official pages as of
-  2026-11-23.
+- The official pages state neither the license terms of the publication nor a
+  funding/COI statement format (CFP, Author Guide and FAQ read 2026-12-28). Check the
+  current author guide and the camera-ready form before upload.
 
 ## Artifact release and the arXiv decision
 
 Ship the public artifacts in the same pass as the PDF: tagged code release, weights
 and datasets with cards, the cached-outputs archive if ToS permits, and the paper's
 OpenReview URL embedded in each artifact's documentation. If you also post to
-arXiv, note that the OpenReview version is the version of record and keep the two
-synchronized — a drifting arXiv copy generates years of confused citations.
+arXiv, link the OpenReview page there (COLM does not say which copy is the version of
+record) and keep the two synchronized — a drifting arXiv copy generates years of confused citations.
 
 ## The forum is part of the publication
 
@@ -96,15 +99,16 @@ consequences worth acting on during camera-ready week:
 
 ## October logistics
 
-COLM 2026 runs October 6-9 at the Hilton Union Square, San Francisco (main
-conference October 6-8, workshop day October 9). The 2026 FAQ requires at least one
+COLM 2026 ran October 6-9 at the Hilton Union Square, San Francisco (main
+conference October 6-8, workshop day October 9); the 2027 venue is not announced. The 2026 FAQ requires at least one
 author of each accepted paper to register for the main conference (workshop
 registration does not count; one registration covers several papers) and states
 that COLM is **in-person only** — no remote presentation; a colleague may present
-only as a last resort after contacting the PCs. Presentation format assignments
-and poster specs remain 待核实 via the conference's announcements. What is safely
-plannable: at least
-one author available in San Francisco that week, a poster-design slot in late
+only as a last resort after contacting the PCs. In 2026 every
+accepted paper had a poster (36 x 72 inches) and a small number also an oral, announced
+around mid-September ([FAQ](https://colm.cc/FAQ), read 2026-12-28). What is safely
+plannable for an October conference: at least
+one author available that week, a poster-design slot in late
 September, and visa timelines for authors who need them, which in a July-to-October
 gap are the item most often fumbled.
 
@@ -126,6 +130,6 @@ last hour that matters.
 [Rebuttal ledger] commitments folded in: <k>/<total> — outstanding: <items>
 [De-anon sweep] identity restored ▢  workarounds reversed ▢  fossils: <hits>
 [Links] all resolve to public artifacts ▢
-[待核实 checked live] license? funding/COI format? (extra page and in-person rule: see FAQ)
+[Checked live] license? funding/COI format? (extra page and in-person rule: see FAQ)
 [October] presenter ▢  visa ▢  poster slot ▢
 ```

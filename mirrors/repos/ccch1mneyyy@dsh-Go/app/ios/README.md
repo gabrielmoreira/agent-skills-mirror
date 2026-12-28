@@ -43,8 +43,8 @@ python3 tooling/ios/tests/guest-admission.test.py -v
 ## 当前平台架构与限制
 
 - **本机引擎**：与鸿蒙共用 `runtime/ohos/` 基础层（同进程 NodeMobile 24.22.1 `--jitless`，首次加载按需启动，解压约 160 MB）；与鸿蒙不同，iOS 支持停止后原地重启（`runtime/ios/host/node_runner.cc`），且通过系统 ImageIO（`runtime/ios/image/ios-sharp.cjs` + `image_binding.cc`）提供本机图片缩放/校验（透明图存 PNG）。
-- **堆与 FD 边界**：堆上限 `--max-old-space-size=256 --max-semi-space-size=4`，逼近上限时 runner 以退出码 70 停止引擎保留 App 存活；因 NodeMobile fd 跟踪哈希不匹配，主线程与 Worker 关闭 fd 跟踪（已打开原始 fd 随 App 退出释放）。
-- **后台与通知**：退后台后系统很快暂停引擎，回前台监听失效则自动重启；iOS 26+ 支持 `BGContinuedProcessingTask` 延长运行中回合。未接 APNs，通知仅在 App 运行时送达。
+- **堆与 FD 边界**：V8 老生代初始上限 256 MiB。主引擎逼近上限时，若 iOS 报告当前 App 仍可分配至少 256 MiB，则增加 128 MiB，最多到 2048 MiB。回收后用量足够低时 V8 恢复初始上限。Worker 不随主堆扩容。无法再扩时以退出码 70 停止引擎。因 NodeMobile fd 跟踪哈希不匹配，主线程与 Worker 关闭 fd 跟踪（已打开原始 fd 随 App 退出释放）。
+- **后台与通知**：退后台后系统很快暂停引擎，前台连续两次无法连接本地服务才重启，响应超时仅重试；iOS 26+ 支持 `BGContinuedProcessingTask` 延长运行中回合。未接 APNs，通知仅在 App 运行时送达。
 - **宠物 PiP、小组件与实时活动**：App 外宠物走系统画中画（[tooling/ios/pet-overlay-tests/README.md](../../tooling/ios/pet-overlay-tests/README.md)）；`CompanionWidget` 扩展提供桌面小组件与锁屏/灵动岛实时活动（iOS 16.2+），经专用共享 Keychain 组传递只读快照（与凭据/配对隔离）。
 - **工具能力**：
   - `mcp__phone__*`（13 项共用目录，[tooling/ios/phone/README.md](../../tooling/ios/phone/README.md)）：默认本机 CoreDevice（查询/启动应用 + OCR 读屏），XCTest 为可选增强（[tooling/ios/phone-self-runner/README.md](../../tooling/ios/phone-self-runner/README.md)）；首次 30 分钟任务授权 + 逐次原生前台确认，敏感输入交还用户。

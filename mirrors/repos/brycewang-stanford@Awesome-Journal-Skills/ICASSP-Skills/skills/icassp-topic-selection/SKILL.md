@@ -30,9 +30,9 @@ much as on scope:
 |---|---|---|
 | Scope | **All** signal processing; speech is one track | **Speech and spoken language only** |
 | Culture | Signal-processing methods, math-forward | Speech-science + engineering, spoken-language focus |
-| Format | **4+1** (4 content pages + reference page) | **4+1** (4 content + reference page), different template |
-| Anonymity | **Single-blind** — author list included | **Double-anonymous** with a pre-deadline anonymity period |
-| Deadline | **September** (autumn) | **Late February** (winter) |
+| Format | **4+1** (4 content pages + reference page) | **4+2** (4 content pages + up to 2 for references, acknowledgments and the AI-use disclosure; 2027), different template |
+| Anonymity | **Single-blind** — author list included | **Double-blind**; no anonymity period for preprints (2027) |
+| Deadline | **September** (autumn) | **February** (2027: 9 February) |
 | Portal | **CMS** (`cmsworkshops.com`) | **Microsoft CMT** |
 | Proceedings | **IEEE Xplore** | **ISCA Archive**, open access |
 
@@ -66,6 +66,8 @@ decide.
 ## Sharpening moves before committing
 
 - State the primitive in one sentence; if you cannot, the ICASSP framing does not yet exist.
+- Check the calendar: the ICASSP 2027 deadline (23 September 2026) has passed, and no ICASSP 2028
+  deadline is published as of 2026-12-27.
 - Confirm the result fits four pages with a task-matched metric and a standard baseline; a claim
   that needs journal-length exposition should go to an SPS journal or the OJSP track.
 - For speech work, run the ICASSP-vs-Interspeech table explicitly rather than defaulting to

@@ -130,8 +130,11 @@ def new_events(pr, state):
     shown, and record it as seen. Those threads are listed by summary(), so they get no event line."""
     events, new_threads, seen = [], set(), set(state["seen"])
     awaiting = {t["id"] for t in awaiting_reply(pr)}
-    if pr["state"] != "OPEN":
-        events.append(f"PR {pr['state']}")
+    if pr["state"] == "MERGED":
+        events.append("PR MERGED")
+    elif pr["state"] != state.get("pr_state", "OPEN"):  # a closed PR can be reopened: report each change once
+        events.append("PR REOPENED" if pr["state"] == "OPEN" else f"PR {pr['state']} without merging")
+    state["pr_state"] = pr["state"]
     if state.get("draft") not in (None, pr["isDraft"]):
         events.append("CONVERTED BACK TO DRAFT" if pr["isDraft"] else "NO LONGER A DRAFT: marked ready for review")
     state["draft"] = pr["isDraft"]
@@ -158,6 +161,15 @@ def new_events(pr, state):
         if head not in state["passed"]:
             events.append(f"CHECKS PASSED on {head[:7]}")
             state["passed"].append(head)
+    elif any(c["bucket"] in FAILED for c in checks) and head in state["passed"]:
+        state["passed"].remove(head)  # red again: report the next pass on this head too
+    if not checks or any(c["bucket"] not in DONE for c in checks):
+        state["finished"] = None  # still running or re-running: report the next finish
+    elif state.get("finished") != head:
+        failed = [c["name"] for c in checks if c["bucket"] in FAILED]
+        if failed:  # an all-green finish is CHECKS PASSED
+            events.append(f"CHECKS FINISHED on {head[:7]}, failed: {', '.join(failed)}")
+        state["finished"] = head
     if pr["mergeable"] == "CONFLICTING" and head not in state["conflicts"]:
         events.append(f"MERGE CONFLICT with {pr['baseRefName']}")
         state["conflicts"].append(head)

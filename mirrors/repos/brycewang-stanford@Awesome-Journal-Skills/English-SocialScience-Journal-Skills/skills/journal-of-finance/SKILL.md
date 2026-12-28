@@ -36,14 +36,20 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The introduction states the question, the economic mechanism, the identification, and the headline magnitude early, and explains why it matters for finance broadly.
 - Distinguish the contribution from the nearest JF/JFE/RFS papers explicitly; "no one has tested X" is not a contribution.
-- JF uses an unstructured abstract and JEL codes; an Internet Appendix carries robustness and secondary results.
+- JF caps the abstract at 100 words; its official pages do not state a JEL-code requirement. An Internet Appendix carries robustness and secondary results.
 - Exhibits report economic magnitudes (not only t-stats); the central result should be readable from one table.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Finance submission guidelines" and follow the current AFA/Wiley version.
-- Re-check the submission fee, formatting, abstract/JEL, anonymization, and the disclosure policy (data sources, conflicts, prior circulation).
+- Official submission page: https://afajof.org/submissions/ (verified 2026-11-23 in the depth pack), with the Submission Guidelines PDF: https://afajof.org/wp-content/uploads/JF_Submission_Guidelines.pdf (Rev. March 12, 2024).
+- Verified essentials, as of 2026-11-23:
+  - Single-blind review: the title page carries all author names, so do not anonymize. Abstract of at most 100 words.
+  - 60-page limit that includes appendices, references, figures, and tables; over-length papers are rejected automatically. The Internet Appendix goes at the end of the same PDF and is not counted.
+  - A disclosure statement for each author by name, on the page after the title page; papers without it are returned. Request any data/code exemption at initial submission.
+  - Fee (high-income economies): USD 400 for AFA members, USD 525 for non-members; lower or no fee only when all authors reside in middle- or low-income economies; USD 200 refunded on desk rejection (first submission only).
+- For the full workflow install `jf-skills`.
+- Re-check the fee tier, the disclosure wording, and the AI-use policy on the day you submit.
 - Re-check the current data/code and Internet Appendix requirements and any replication expectations.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -64,7 +70,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Re-routing decision
 
-- Excellent but more specialized → `journal-of-financial-economics` (often more empirical/structural) or `review-of-financial-studies`.
+- Equally strong, with a structural or heavily empirical core → `journal-of-financial-economics`; with a new method or theoretical angle → `review-of-financial-studies` (peers in the top-3, not a step down for specialized work).
 - Second-tier-elite finance → `review-of-finance`, `journal-of-financial-and-quantitative-analysis`, `journal-of-financial-intermediation`.
 - Banking/markets/international → `journal-of-banking-and-finance`, `journal-of-financial-markets`, `journal-of-international-money-and-finance`.
 - Accounting-information or disclosure core → the accounting venues; macro-finance → `journal-of-monetary-economics`.

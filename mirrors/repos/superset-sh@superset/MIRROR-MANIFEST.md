@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 119 file(s) materialized.
+Mirror of `superset-sh/superset` — 26 default patterns, 1 followed patterns, 122 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 1
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 119 |
+| Followed pats | 1 |
+| Files         | 122 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `superset-sh/superset` — 26 default patterns, 0 followed patterns, 1
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `scripts/release/README.md`
 
 ## File Index
 
@@ -87,97 +87,100 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 26 | ✓ | [`.agents/skills/mobile-sim-verification/SKILL.md`](.agents/skills/mobile-sim-verification/SKILL.md) |
 | 27 | ✓ | [`.agents/skills/redesign/agents/openai.yaml`](.agents/skills/redesign/agents/openai.yaml) |
 | 28 | ✓ | [`.agents/skills/redesign/SKILL.md`](.agents/skills/redesign/SKILL.md) |
-| 29 | ✓ | [`.agents/skills/superset-settings/SKILL.md`](.agents/skills/superset-settings/SKILL.md) |
-| 30 | ✓ | [`.agents/skills/ticket-format/SKILL.md`](.agents/skills/ticket-format/SKILL.md) |
-| 31 | ✓ | [`.agents/skills/trpc-compat/SKILL.md`](.agents/skills/trpc-compat/SKILL.md) |
-| 32 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep-broken.cfg`](.agents/skills/verify-sandbox-asleep/Asleep-broken.cfg) |
-| 33 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep.cfg`](.agents/skills/verify-sandbox-asleep/Asleep.cfg) |
-| 34 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep.tla`](.agents/skills/verify-sandbox-asleep/Asleep.tla) |
-| 35 | ✓ | [`.agents/skills/verify-sandbox-asleep/run.sh`](.agents/skills/verify-sandbox-asleep/run.sh) |
-| 36 | ✓ | [`.agents/skills/verify-sandbox-asleep/SKILL.md`](.agents/skills/verify-sandbox-asleep/SKILL.md) |
-| 37 | ✓ | [`.github/prompts/beautify-screenshot.ts`](.github/prompts/beautify-screenshot.ts) |
-| 38 | ✓ | [`.github/prompts/changelog-film.md`](.github/prompts/changelog-film.md) |
-| 39 | ✓ | [`.github/prompts/readme-hero-film.md`](.github/prompts/readme-hero-film.md) |
-| 40 | ✓ | [`.github/prompts/triage-issue.md`](.github/prompts/triage-issue.md) |
-| 41 | ✓ | [`.github/prompts/update-roadmap.md`](.github/prompts/update-roadmap.md) |
-| 42 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 43 | ✓ | [`apps/api/AGENTS.md`](apps/api/AGENTS.md) |
-| 44 | ✓ | [`apps/api/CLAUDE.md`](apps/api/CLAUDE.md) |
-| 45 | ✓ | [`apps/desktop/AGENTS.md`](apps/desktop/AGENTS.md) |
-| 46 | ✓ | [`apps/desktop/CLAUDE.md`](apps/desktop/CLAUDE.md) |
-| 47 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
-| 48 | ✓ | [`apps/docs/CLAUDE.md`](apps/docs/CLAUDE.md) |
-| 49 | ✓ | [`apps/docs/src/app/llms.txt/route.ts`](apps/docs/src/app/llms.txt/route.ts) |
-| 50 | ✓ | [`apps/marketing/AGENTS.md`](apps/marketing/AGENTS.md) |
-| 51 | ✓ | [`apps/marketing/CLAUDE.md`](apps/marketing/CLAUDE.md) |
-| 52 | ✓ | [`apps/marketing/src/app/[lang]/blog/llms.txt/route.ts`](apps/marketing/src/app/[lang]/blog/llms.txt/route.ts) |
-| 53 | ✓ | [`apps/marketing/src/app/[lang]/compare/llms.txt/route.ts`](apps/marketing/src/app/[lang]/compare/llms.txt/route.ts) |
-| 54 | ✓ | [`apps/marketing/src/app/api/llms.txt/route.ts`](apps/marketing/src/app/api/llms.txt/route.ts) |
-| 55 | ✓ | [`apps/marketing/src/app/llms.txt/route.ts`](apps/marketing/src/app/llms.txt/route.ts) |
-| 56 | ✓ | [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md) |
-| 57 | ✓ | [`apps/mobile/CLAUDE.md`](apps/mobile/CLAUDE.md) |
-| 58 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 59 | ✓ | [`packages/host-service/AGENTS.md`](packages/host-service/AGENTS.md) |
-| 60 | ✓ | [`packages/sandbox/AGENTS.md`](packages/sandbox/AGENTS.md) |
-| 61 | ✓ | [`packages/sandbox/CLAUDE.md`](packages/sandbox/CLAUDE.md) |
-| 62 | ✓ | [`packages/trpc/AGENTS.md`](packages/trpc/AGENTS.md) |
-| 63 | ✓ | [`packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/AGENTS.md`](packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/AGENTS.md) |
-| 64 | ✓ | [`packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/CLAUDE.md`](packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/CLAUDE.md) |
-| 65 | ✓ | [`packages/trpc/src/lib/sandbox/AGENTS.md`](packages/trpc/src/lib/sandbox/AGENTS.md) |
-| 66 | ✓ | [`packages/trpc/src/lib/sandbox/CLAUDE.md`](packages/trpc/src/lib/sandbox/CLAUDE.md) |
-| 67 | ✓ | [`plugins/circleback/skills/find-in-circleback/SKILL.md`](plugins/circleback/skills/find-in-circleback/SKILL.md) |
-| 68 | ✓ | [`plugins/circleback/skills/prep-with-circleback/SKILL.md`](plugins/circleback/skills/prep-with-circleback/SKILL.md) |
-| 69 | ✓ | [`plugins/circleback/skills/work-circleback-action-items/SKILL.md`](plugins/circleback/skills/work-circleback-action-items/SKILL.md) |
-| 70 | ✓ | [`plugins/github/skills/ci-triage/SKILL.md`](plugins/github/skills/ci-triage/SKILL.md) |
-| 71 | ✓ | [`plugins/github/skills/issue-triage/SKILL.md`](plugins/github/skills/issue-triage/SKILL.md) |
-| 72 | ✓ | [`plugins/granola/skills/find-in-granola/SKILL.md`](plugins/granola/skills/find-in-granola/SKILL.md) |
-| 73 | ✓ | [`plugins/granola/skills/follow-up-from-granola/SKILL.md`](plugins/granola/skills/follow-up-from-granola/SKILL.md) |
-| 74 | ✓ | [`plugins/linear/skills/duplicate-sweep/SKILL.md`](plugins/linear/skills/duplicate-sweep/SKILL.md) |
-| 75 | ✓ | [`plugins/linear/skills/file-issue/SKILL.md`](plugins/linear/skills/file-issue/SKILL.md) |
-| 76 | ✓ | [`plugins/linear/skills/project-status/SKILL.md`](plugins/linear/skills/project-status/SKILL.md) |
-| 77 | ✓ | [`plugins/notion/skills/find-in-notion/SKILL.md`](plugins/notion/skills/find-in-notion/SKILL.md) |
-| 78 | ✓ | [`plugins/notion/skills/write-to-notion/SKILL.md`](plugins/notion/skills/write-to-notion/SKILL.md) |
-| 79 | ✓ | [`plugins/paradev/skills/10x/SKILL.md`](plugins/paradev/skills/10x/SKILL.md) |
-| 80 | ✓ | [`plugins/paradev/skills/automate/SKILL.md`](plugins/paradev/skills/automate/SKILL.md) |
-| 81 | ✓ | [`plugins/paradev/skills/browser/SKILL.md`](plugins/paradev/skills/browser/SKILL.md) |
-| 82 | ✓ | [`plugins/paradev/skills/computer/SKILL.md`](plugins/paradev/skills/computer/SKILL.md) |
-| 83 | ✓ | [`plugins/paradev/skills/contribute/SKILL.md`](plugins/paradev/skills/contribute/SKILL.md) |
-| 84 | ✓ | [`plugins/paradev/skills/doctor/SKILL.md`](plugins/paradev/skills/doctor/SKILL.md) |
-| 85 | ✓ | [`plugins/paradev/skills/environment/SKILL.md`](plugins/paradev/skills/environment/SKILL.md) |
-| 86 | ✓ | [`plugins/paradev/skills/feedback/SKILL.md`](plugins/paradev/skills/feedback/SKILL.md) |
-| 87 | ✓ | [`plugins/paradev/skills/integrations/SKILL.md`](plugins/paradev/skills/integrations/SKILL.md) |
-| 88 | ✓ | [`plugins/paradev/skills/orchestrate/SKILL.md`](plugins/paradev/skills/orchestrate/SKILL.md) |
-| 89 | ✓ | [`plugins/paradev/skills/page/SKILL.md`](plugins/paradev/skills/page/SKILL.md) |
-| 90 | ✓ | [`plugins/paradev/skills/panes/SKILL.md`](plugins/paradev/skills/panes/SKILL.md) |
-| 91 | ✓ | [`plugins/paradev/skills/plugins/SKILL.md`](plugins/paradev/skills/plugins/SKILL.md) |
-| 92 | ✓ | [`plugins/paradev/skills/setup/SKILL.md`](plugins/paradev/skills/setup/SKILL.md) |
-| 93 | ✓ | [`plugins/paradev/skills/standup/SKILL.md`](plugins/paradev/skills/standup/SKILL.md) |
-| 94 | ✓ | [`plugins/peec/skills/diagnose-ai-visibility/SKILL.md`](plugins/peec/skills/diagnose-ai-visibility/SKILL.md) |
-| 95 | ✓ | [`plugins/peec/skills/work-peec-actions/SKILL.md`](plugins/peec/skills/work-peec-actions/SKILL.md) |
-| 96 | ✓ | [`plugins/resend/skills/debug-resend-delivery/SKILL.md`](plugins/resend/skills/debug-resend-delivery/SKILL.md) |
-| 97 | ✓ | [`plugins/resend/skills/send-with-resend/SKILL.md`](plugins/resend/skills/send-with-resend/SKILL.md) |
-| 98 | ✓ | [`plugins/sazabi/skills/add-logging/SKILL.md`](plugins/sazabi/skills/add-logging/SKILL.md) |
-| 99 | ✓ | [`plugins/sazabi/skills/build-a-dashboard/SKILL.md`](plugins/sazabi/skills/build-a-dashboard/SKILL.md) |
-| 100 | ✓ | [`plugins/sazabi/skills/instrument-with-sazabi/SKILL.md`](plugins/sazabi/skills/instrument-with-sazabi/SKILL.md) |
-| 101 | ✓ | [`plugins/sazabi/skills/investigate-production/SKILL.md`](plugins/sazabi/skills/investigate-production/SKILL.md) |
-| 102 | ✓ | [`plugins/sazabi/skills/send-agent-telemetry/SKILL.md`](plugins/sazabi/skills/send-agent-telemetry/SKILL.md) |
-| 103 | ✓ | [`plugins/sazabi/skills/triage-issues/SKILL.md`](plugins/sazabi/skills/triage-issues/SKILL.md) |
-| 104 | ✓ | [`plugins/sazabi/skills/use-project-memory/SKILL.md`](plugins/sazabi/skills/use-project-memory/SKILL.md) |
-| 105 | ✓ | [`plugins/sazabi/skills/verify-a-deploy/SKILL.md`](plugins/sazabi/skills/verify-a-deploy/SKILL.md) |
-| 106 | ✓ | [`plugins/sentry/skills/debug-with-sentry/SKILL.md`](plugins/sentry/skills/debug-with-sentry/SKILL.md) |
-| 107 | ✓ | [`plugins/sentry/skills/find-in-sentry/SKILL.md`](plugins/sentry/skills/find-in-sentry/SKILL.md) |
-| 108 | ✓ | [`plugins/stripe/skills/build-a-stripe-integration/SKILL.md`](plugins/stripe/skills/build-a-stripe-integration/SKILL.md) |
-| 109 | ✓ | [`plugins/stripe/skills/refund-and-dispute/SKILL.md`](plugins/stripe/skills/refund-and-dispute/SKILL.md) |
-| 110 | ✓ | [`plugins/stripe/skills/trace-a-payment/SKILL.md`](plugins/stripe/skills/trace-a-payment/SKILL.md) |
-| 111 | ✓ | [`plugins/superhuman/skills/find-in-superhuman/SKILL.md`](plugins/superhuman/skills/find-in-superhuman/SKILL.md) |
-| 112 | ✓ | [`plugins/superhuman/skills/reply-from-superhuman/SKILL.md`](plugins/superhuman/skills/reply-from-superhuman/SKILL.md) |
-| 113 | ✓ | [`plugins/superhuman/skills/schedule-with-superhuman/SKILL.md`](plugins/superhuman/skills/schedule-with-superhuman/SKILL.md) |
-| 114 | ✓ | [`plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md`](plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md) |
-| 115 | ✓ | [`plugins/traceroot/skills/debug-with-traceroot/SKILL.md`](plugins/traceroot/skills/debug-with-traceroot/SKILL.md) |
-| 116 | ✓ | [`plugins/traceroot/skills/query-traceroot-metrics/SKILL.md`](plugins/traceroot/skills/query-traceroot-metrics/SKILL.md) |
-| 117 | ✓ | [`plugins/traceroot/skills/triage-traceroot-findings/SKILL.md`](plugins/traceroot/skills/triage-traceroot-findings/SKILL.md) |
-| 118 | ✓ | [`plugins/zapier/skills/run-zapier-actions/SKILL.md`](plugins/zapier/skills/run-zapier-actions/SKILL.md) |
-| 119 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
+| 29 | ✓ | [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/superset-settings/SKILL.md`](.agents/skills/superset-settings/SKILL.md) |
+| 31 | ✓ | [`.agents/skills/ticket-format/SKILL.md`](.agents/skills/ticket-format/SKILL.md) |
+| 32 | ✓ | [`.agents/skills/trpc-compat/SKILL.md`](.agents/skills/trpc-compat/SKILL.md) |
+| 33 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep-broken.cfg`](.agents/skills/verify-sandbox-asleep/Asleep-broken.cfg) |
+| 34 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep.cfg`](.agents/skills/verify-sandbox-asleep/Asleep.cfg) |
+| 35 | ✓ | [`.agents/skills/verify-sandbox-asleep/Asleep.tla`](.agents/skills/verify-sandbox-asleep/Asleep.tla) |
+| 36 | ✓ | [`.agents/skills/verify-sandbox-asleep/run.sh`](.agents/skills/verify-sandbox-asleep/run.sh) |
+| 37 | ✓ | [`.agents/skills/verify-sandbox-asleep/SKILL.md`](.agents/skills/verify-sandbox-asleep/SKILL.md) |
+| 38 | ✓ | [`.github/prompts/beautify-screenshot.ts`](.github/prompts/beautify-screenshot.ts) |
+| 39 | ✓ | [`.github/prompts/changelog-film.md`](.github/prompts/changelog-film.md) |
+| 40 | ✓ | [`.github/prompts/readme-hero-film.md`](.github/prompts/readme-hero-film.md) |
+| 41 | ✓ | [`.github/prompts/triage-issue.md`](.github/prompts/triage-issue.md) |
+| 42 | ✓ | [`.github/prompts/update-roadmap.md`](.github/prompts/update-roadmap.md) |
+| 43 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 44 | ✓ | [`apps/api/AGENTS.md`](apps/api/AGENTS.md) |
+| 45 | ✓ | [`apps/api/CLAUDE.md`](apps/api/CLAUDE.md) |
+| 46 | ✓ | [`apps/desktop/AGENTS.md`](apps/desktop/AGENTS.md) |
+| 47 | ✓ | [`apps/desktop/CLAUDE.md`](apps/desktop/CLAUDE.md) |
+| 48 | ✓ | [`apps/docs/AGENTS.md`](apps/docs/AGENTS.md) |
+| 49 | ✓ | [`apps/docs/CLAUDE.md`](apps/docs/CLAUDE.md) |
+| 50 | ✓ | [`apps/docs/src/app/llms.txt/route.ts`](apps/docs/src/app/llms.txt/route.ts) |
+| 51 | ✓ | [`apps/marketing/AGENTS.md`](apps/marketing/AGENTS.md) |
+| 52 | ✓ | [`apps/marketing/CLAUDE.md`](apps/marketing/CLAUDE.md) |
+| 53 | ✓ | [`apps/marketing/src/app/[lang]/blog/llms.txt/route.ts`](apps/marketing/src/app/[lang]/blog/llms.txt/route.ts) |
+| 54 | ✓ | [`apps/marketing/src/app/[lang]/compare/llms.txt/route.ts`](apps/marketing/src/app/[lang]/compare/llms.txt/route.ts) |
+| 55 | ✓ | [`apps/marketing/src/app/api/llms.txt/route.ts`](apps/marketing/src/app/api/llms.txt/route.ts) |
+| 56 | ✓ | [`apps/marketing/src/app/llms.txt/route.ts`](apps/marketing/src/app/llms.txt/route.ts) |
+| 57 | ✓ | [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md) |
+| 58 | ✓ | [`apps/mobile/CLAUDE.md`](apps/mobile/CLAUDE.md) |
+| 59 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 60 | ✓ | [`packages/host-service/AGENTS.md`](packages/host-service/AGENTS.md) |
+| 61 | ✓ | [`packages/sandbox/AGENTS.md`](packages/sandbox/AGENTS.md) |
+| 62 | ✓ | [`packages/sandbox/CLAUDE.md`](packages/sandbox/CLAUDE.md) |
+| 63 | ✓ | [`packages/trpc/AGENTS.md`](packages/trpc/AGENTS.md) |
+| 64 | ✓ | [`packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/AGENTS.md`](packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/AGENTS.md) |
+| 65 | ✓ | [`packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/CLAUDE.md`](packages/trpc/src/lib/channel-router/scripts/evalChannelRouter/CLAUDE.md) |
+| 66 | ✓ | [`packages/trpc/src/lib/sandbox/AGENTS.md`](packages/trpc/src/lib/sandbox/AGENTS.md) |
+| 67 | ✓ | [`packages/trpc/src/lib/sandbox/CLAUDE.md`](packages/trpc/src/lib/sandbox/CLAUDE.md) |
+| 68 | ✓ | [`plugins/beeper/skills/triage/SKILL.md`](plugins/beeper/skills/triage/SKILL.md) |
+| 69 | ✓ | [`plugins/circleback/skills/find-in-circleback/SKILL.md`](plugins/circleback/skills/find-in-circleback/SKILL.md) |
+| 70 | ✓ | [`plugins/circleback/skills/prep-with-circleback/SKILL.md`](plugins/circleback/skills/prep-with-circleback/SKILL.md) |
+| 71 | ✓ | [`plugins/circleback/skills/work-circleback-action-items/SKILL.md`](plugins/circleback/skills/work-circleback-action-items/SKILL.md) |
+| 72 | ✓ | [`plugins/github/skills/ci-triage/SKILL.md`](plugins/github/skills/ci-triage/SKILL.md) |
+| 73 | ✓ | [`plugins/github/skills/issue-triage/SKILL.md`](plugins/github/skills/issue-triage/SKILL.md) |
+| 74 | ✓ | [`plugins/granola/skills/find-in-granola/SKILL.md`](plugins/granola/skills/find-in-granola/SKILL.md) |
+| 75 | ✓ | [`plugins/granola/skills/follow-up-from-granola/SKILL.md`](plugins/granola/skills/follow-up-from-granola/SKILL.md) |
+| 76 | ✓ | [`plugins/linear/skills/duplicate-sweep/SKILL.md`](plugins/linear/skills/duplicate-sweep/SKILL.md) |
+| 77 | ✓ | [`plugins/linear/skills/file-issue/SKILL.md`](plugins/linear/skills/file-issue/SKILL.md) |
+| 78 | ✓ | [`plugins/linear/skills/project-status/SKILL.md`](plugins/linear/skills/project-status/SKILL.md) |
+| 79 | ✓ | [`plugins/notion/skills/find-in-notion/SKILL.md`](plugins/notion/skills/find-in-notion/SKILL.md) |
+| 80 | ✓ | [`plugins/notion/skills/write-to-notion/SKILL.md`](plugins/notion/skills/write-to-notion/SKILL.md) |
+| 81 | ✓ | [`plugins/paradev/skills/10x/SKILL.md`](plugins/paradev/skills/10x/SKILL.md) |
+| 82 | ✓ | [`plugins/paradev/skills/automate/SKILL.md`](plugins/paradev/skills/automate/SKILL.md) |
+| 83 | ✓ | [`plugins/paradev/skills/browser/SKILL.md`](plugins/paradev/skills/browser/SKILL.md) |
+| 84 | ✓ | [`plugins/paradev/skills/computer/SKILL.md`](plugins/paradev/skills/computer/SKILL.md) |
+| 85 | ✓ | [`plugins/paradev/skills/contribute/SKILL.md`](plugins/paradev/skills/contribute/SKILL.md) |
+| 86 | ✓ | [`plugins/paradev/skills/doctor/SKILL.md`](plugins/paradev/skills/doctor/SKILL.md) |
+| 87 | ✓ | [`plugins/paradev/skills/environment/SKILL.md`](plugins/paradev/skills/environment/SKILL.md) |
+| 88 | ✓ | [`plugins/paradev/skills/feedback/SKILL.md`](plugins/paradev/skills/feedback/SKILL.md) |
+| 89 | ✓ | [`plugins/paradev/skills/integrations/SKILL.md`](plugins/paradev/skills/integrations/SKILL.md) |
+| 90 | ✓ | [`plugins/paradev/skills/orchestrate/SKILL.md`](plugins/paradev/skills/orchestrate/SKILL.md) |
+| 91 | ✓ | [`plugins/paradev/skills/page/SKILL.md`](plugins/paradev/skills/page/SKILL.md) |
+| 92 | ✓ | [`plugins/paradev/skills/panes/SKILL.md`](plugins/paradev/skills/panes/SKILL.md) |
+| 93 | ✓ | [`plugins/paradev/skills/plugins/SKILL.md`](plugins/paradev/skills/plugins/SKILL.md) |
+| 94 | ✓ | [`plugins/paradev/skills/setup/SKILL.md`](plugins/paradev/skills/setup/SKILL.md) |
+| 95 | ✓ | [`plugins/paradev/skills/standup/SKILL.md`](plugins/paradev/skills/standup/SKILL.md) |
+| 96 | ✓ | [`plugins/peec/skills/diagnose-ai-visibility/SKILL.md`](plugins/peec/skills/diagnose-ai-visibility/SKILL.md) |
+| 97 | ✓ | [`plugins/peec/skills/work-peec-actions/SKILL.md`](plugins/peec/skills/work-peec-actions/SKILL.md) |
+| 98 | ✓ | [`plugins/resend/skills/debug-resend-delivery/SKILL.md`](plugins/resend/skills/debug-resend-delivery/SKILL.md) |
+| 99 | ✓ | [`plugins/resend/skills/send-with-resend/SKILL.md`](plugins/resend/skills/send-with-resend/SKILL.md) |
+| 100 | ✓ | [`plugins/sazabi/skills/add-logging/SKILL.md`](plugins/sazabi/skills/add-logging/SKILL.md) |
+| 101 | ✓ | [`plugins/sazabi/skills/build-a-dashboard/SKILL.md`](plugins/sazabi/skills/build-a-dashboard/SKILL.md) |
+| 102 | ✓ | [`plugins/sazabi/skills/instrument-with-sazabi/SKILL.md`](plugins/sazabi/skills/instrument-with-sazabi/SKILL.md) |
+| 103 | ✓ | [`plugins/sazabi/skills/investigate-production/SKILL.md`](plugins/sazabi/skills/investigate-production/SKILL.md) |
+| 104 | ✓ | [`plugins/sazabi/skills/send-agent-telemetry/SKILL.md`](plugins/sazabi/skills/send-agent-telemetry/SKILL.md) |
+| 105 | ✓ | [`plugins/sazabi/skills/triage-issues/SKILL.md`](plugins/sazabi/skills/triage-issues/SKILL.md) |
+| 106 | ✓ | [`plugins/sazabi/skills/use-project-memory/SKILL.md`](plugins/sazabi/skills/use-project-memory/SKILL.md) |
+| 107 | ✓ | [`plugins/sazabi/skills/verify-a-deploy/SKILL.md`](plugins/sazabi/skills/verify-a-deploy/SKILL.md) |
+| 108 | ✓ | [`plugins/sentry/skills/debug-with-sentry/SKILL.md`](plugins/sentry/skills/debug-with-sentry/SKILL.md) |
+| 109 | ✓ | [`plugins/sentry/skills/find-in-sentry/SKILL.md`](plugins/sentry/skills/find-in-sentry/SKILL.md) |
+| 110 | ✓ | [`plugins/stripe/skills/build-a-stripe-integration/SKILL.md`](plugins/stripe/skills/build-a-stripe-integration/SKILL.md) |
+| 111 | ✓ | [`plugins/stripe/skills/refund-and-dispute/SKILL.md`](plugins/stripe/skills/refund-and-dispute/SKILL.md) |
+| 112 | ✓ | [`plugins/stripe/skills/trace-a-payment/SKILL.md`](plugins/stripe/skills/trace-a-payment/SKILL.md) |
+| 113 | ✓ | [`plugins/superhuman/skills/find-in-superhuman/SKILL.md`](plugins/superhuman/skills/find-in-superhuman/SKILL.md) |
+| 114 | ✓ | [`plugins/superhuman/skills/reply-from-superhuman/SKILL.md`](plugins/superhuman/skills/reply-from-superhuman/SKILL.md) |
+| 115 | ✓ | [`plugins/superhuman/skills/schedule-with-superhuman/SKILL.md`](plugins/superhuman/skills/schedule-with-superhuman/SKILL.md) |
+| 116 | ✓ | [`plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md`](plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md) |
+| 117 | ✓ | [`plugins/traceroot/skills/debug-with-traceroot/SKILL.md`](plugins/traceroot/skills/debug-with-traceroot/SKILL.md) |
+| 118 | ✓ | [`plugins/traceroot/skills/query-traceroot-metrics/SKILL.md`](plugins/traceroot/skills/query-traceroot-metrics/SKILL.md) |
+| 119 | ✓ | [`plugins/traceroot/skills/triage-traceroot-findings/SKILL.md`](plugins/traceroot/skills/triage-traceroot-findings/SKILL.md) |
+| 120 | ✓ | [`plugins/zapier/skills/run-zapier-actions/SKILL.md`](plugins/zapier/skills/run-zapier-actions/SKILL.md) |
+| 121 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
+| 122 | → | [`scripts/release/README.md`](scripts/release/README.md) |
 
 ---
 

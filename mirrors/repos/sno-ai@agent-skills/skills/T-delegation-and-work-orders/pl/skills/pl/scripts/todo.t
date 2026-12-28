@@ -605,6 +605,36 @@ printf '# TODO\n\nno heading here\n' > "$repo/TODO.md"
 check "a board with no OPEN heading is refused with its own message" bash -c \
     '"'"$TODO"'" --repo "'"$repo"'" check 2>&1 | grep -q "no heading named OPEN"'
 
+# ------------------------------------------------ help is a word, not a flag value
+
+check "add --name help writes a row named help" bash -c '
+    r="$(mktemp -d)"; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    id="$("'"$TODO"'" add --repo "$r" --name help --prd none --state queued --decision low \
+        --command ls 2>/dev/null)"
+    [[ "$id" == b-[0-9][0-9][0-9][0-9] ]] && grep -q "id: $id" "$r/TODO.md" &&
+        grep -qF -- "- **help**" "$r/TODO.md"'
+
+check "todo.sh help still prints the usage and exits 0" bash -c '
+    out="$("'"$TODO"'" help 2>&1)"; rc=$?
+    [ "$rc" -eq 0 ] && printf "%s\n" "$out" | grep -q "^usage: todo.sh"'
+
+check "note --text help records help in the detail file" bash -c '
+    r="$(mktemp -d)"; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    id="$("'"$TODO"'" add --repo "$r" --name "Noted block" --prd none --state queued \
+        --decision low --command ls 2>/dev/null)"
+    "'"$TODO"'" note "$id" --repo "$r" --text help >/dev/null 2>&1 &&
+        grep -q help "$r/ai-doc/ACTIVE/PL/board/$id.md"'
+
+check "add --help still prints the usage and exits 0" bash -c '
+    r="$(mktemp -d)"; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    out="$("'"$TODO"'" add --repo "$r" --help 2>&1)"; rc=$?
+    [ "$rc" -eq 0 ] && printf "%s\n" "$out" | grep -q "^usage: todo.sh"'
+
+check "add -h still prints the usage and exits 0" bash -c '
+    r="$(mktemp -d)"; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    out="$("'"$TODO"'" add --repo "$r" -h 2>&1)"; rc=$?
+    [ "$rc" -eq 0 ] && printf "%s\n" "$out" | grep -q "^usage: todo.sh"'
+
 printf '1..%d\n' "$tests"
 if ((failures)); then
     printf '# %d of %d failed\n' "$failures" "$tests"

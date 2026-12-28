@@ -7,7 +7,7 @@ description: Use when targeting 《世界经济》(The Journal of World Economy)
 
 ## 期刊定位
 
-中国社会科学院世界经济与政治研究所主办，国内**国际经济学/开放宏观**第一刊。核心标识是**国际视角**：贸易、投资、金融、汇率、全球价值链、开放与增长。一篇纯国内、与"开放/外部"无关的文章，即便做得好，也属于不对口。
+中国世界经济学会与中国社会科学院世界经济与政治研究所主办（月刊），**国际经济学/开放宏观**领域的专业期刊。核心标识是**国际视角**：贸易、投资、金融、汇率、全球价值链、开放与增长。官网称本刊侧重世界经济，也刊登中国经济体制改革、经济学基础理论、经济史等研究；但一篇与"开放/外部"无关的纯国内文章，仍应先比较综合经济刊。
 
 ## 触发时机
 
@@ -26,7 +26,7 @@ description: Use when targeting 《世界经济》(The Journal of World Economy)
 ## 方法与数据
 
 - 主流：贸易/海关微观数据（如企业-产品-目的国）、跨国宏观面板、投入产出/GVC 分解（如 KWW、ADB MRIO）
-- 准实验识别同样被看重：关税冲击、贸易协定、汇改、外资负面清单调整作为外生变动
+- 准实验识别同样可用：关税冲击、贸易协定、汇改、外资负面清单调整作为外生变动
 - 引力模型、event-study、shift-share（Bartik）工具变量常见——需注意 shift-share 推断的现代批评
 - 宏观金融题可用 VAR/局部投影刻画冲击传导
 
@@ -40,13 +40,16 @@ description: Use when targeting 《世界经济》(The Journal of World Economy)
 ## 路由防误投
 
 - 本刊快速定位属于“开放经济与国际问题”通道；只有当稿件的核心贡献满足“开放经济、国际贸易、GVC、汇率、FDI或国别比较必须是主贡献”时，才把 《世界经济》 作为首选。
-- 相近 profile 先比较：`journal-of-shanghai-university-of-finance-and-economics`（《上海财经大学学报》） / `journal-of-shanxi-university-of-finance-and-economics`（《山西财经大学学报》） / `journal-of-zhongnan-university-of-economics-and-law`（《中南财经政法大学学报》） / `macroeconomics`（《宏观经济研究》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 相近 profile 先比较：`journal-of-international-trade`（《国际贸易问题》） / `world-economic-studies`（《世界经济研究》） / `studies-of-international-finance`（《国际金融研究》） / `international-economics-and-trade-research`（《国际经贸探索》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若只是国内政策评估，优先回到综合经济或产业经济刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索“《世界经济》 投稿须知 / 征稿简则 / 作者指南”，以官网、主办单位页面、采编系统或期刊官方 CNKI 页面为准
+- 官方投稿须知：https://sjjj.magtech.com.cn/CN/column/column6.shtml ；唯一投稿入口 www.jweonline.cn（跳转至该站）。以下据 `Journal-of-World-Economy-Skills/resources/official-source-map.md`（核验日期 2026-12-27），并于 2026-12-27 对照该页及“下载中心”的《致作者（新）》《稿件体例调整规范》重读
+- 截至该日已核实：双向匿名审稿；关键词 3~5 个，内容提要官网未规定字数；论文最好不超过 2 万字，标题（含副标题）不超过 26 字；不向作者收取任何费用；终审通过后一周内按可复现政策提交数据与代码
+- 勿串刊：“内容提要 400—500 字、关键词 5—6 个、1.2 万—2.5 万字”是《世界经济与政治》的要求，不是本刊的
+- 完整投稿流程：安装 `journal-of-world-economy-skills`（入口 `jwe-workflow`）
 - 核对是否要求匿名正文、作者信息页、基金信息单列、摘要/关键词/JEL 或中图分类号、图表/参考文献格式
 - 核对是否有数据、程序、补充材料、版权协议、不收费声明或特殊栏目要求
 - 若本 skill 与最新官方要求冲突，以官方要求为准

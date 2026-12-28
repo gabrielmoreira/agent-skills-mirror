@@ -14,9 +14,9 @@ ecology, biogeochemistry, plankton and microbial processes, and the physical–b
 physical–chemical coupling that links them. Its defining expectation is **rigorous
 aquatic-science evidence that delivers process insight** — an advance in understanding how
 aquatic organisms, chemistry, and physics interact, not a descriptive survey or a
-single-system observation without mechanism. A terrestrial study, or a purely
-physical-oceanography paper with no biological or biogeochemical coupling (better suited to a
-geophysics venue), is a poor fit however competent. This skill is a **fit / venue-selection /
+single-system observation with no wider lesson. A terrestrial study is a poor fit however competent.
+The journal accepts work that is physical, chemical, or biological in nature, but a purely physical
+paper must still show what it adds to the understanding of aquatic systems. This skill is a **fit / venue-selection /
 re-framing** tool. It does not replace the journal's current author guidance. Before
 submitting, re-check the live Limnology and Oceanography author instructions and data policy.
 
@@ -43,13 +43,14 @@ submitting, re-check the live Limnology and Oceanography author instructions and
   light fields as controls on biological and chemical distributions.
 - Biological–chemical responses to environmental change (warming, deoxygenation,
   acidification, eutrophication) when an aquatic process mechanism is central.
-- Methods and approaches that enable new quantitative insight into aquatic processes, when
-  validated and broadly useful.
+- Papers whose primary focus is methodological belong in the companion journal Limnology and
+  Oceanography: Methods; concise, broadly appealing short papers belong in L&O Letters.
 
 ## Method & evidence bar
 
-- The contribution must rest on a **quantitative aquatic-science process**, not a descriptive
-  inventory or a single-station snapshot without mechanism.
+- A Research Article should rest on a **quantitative aquatic-science process** or an explained novel
+  pattern, not a descriptive inventory or a single-station snapshot. A Report may present important
+  observations, methods, or datasets before the mechanism is fully worked out.
 - Rate and flux measurements (productivity, respiration, nutrient uptake, grazing,
   remineralization) need stated methods, controls, calibration, and uncertainty.
 - Field sampling must address spatial/temporal representativeness, mixing depth and
@@ -79,10 +80,23 @@ submitting, re-check the live Limnology and Oceanography author instructions and
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ASLO/publisher anchors, then cite
   the current Limnology and Oceanography page you checked.
-- Search the live site for "Limnology and Oceanography author guidelines" / "ASLO journals"
-  and follow the current version.
-- Re-check article types (including any letters/short-form and methods options), abstract
-  format, and length/figure expectations.
+- Official author guidelines:
+  https://aslopubs.onlinelibrary.wiley.com/hub/journal/19395590/about/author-guidelines (read 2026-12-27
+  in an archive snapshot of 2026-12-11). Submit at http://mc.manuscriptcentral.com/lo.
+- Verified essentials, as of that snapshot:
+  - Types, all peer reviewed: Research Articles (target 10-15 printed pages; above about 11,000 words or
+    7-10 visuals is discouraged), Reports (at most 10 printed pages, about 7,000 words and 5 visuals),
+    Reviews, Perspectives, and Comments. Research Articles projected above 15 printed pages, or Reports
+    above 10, may be returned without review. More than 75 references in a Research Article needs approval.
+  - Abstract at most 250 words. A Statement of Significance replaces the cover letter: 1,000 characters
+    on novelty plus 500 on breadth and fit; papers without a compelling one are returned unreviewed.
+  - A data availability statement with a repository link is required (editors may grant exceptions for
+    sensitive information). For manuscripts submitted from 15 November 2026, AI use beyond language editing
+    or refining and formatting text, data, or code must be disclosed in Materials and Methods.
+  - Review: single anonymized (Wiley Journal Finder). Page charges: USD 70.50 per typeset page for ASLO
+    members and USD 100.75 for non-members, waived if open access is chosen (APC USD 3,710 in Wiley's
+    author compliance list, read 2026-12-27).
+- Re-check article types, abstract format, and length/figure expectations.
 - Confirm the data-availability and metadata-deposition policy and any community-database
   expectations for oceanographic/limnological data.
 - Re-check competing-interests, funding, author-contribution, and AI-use disclosure, and
@@ -92,7 +106,7 @@ submitting, re-check the live Limnology and Oceanography author instructions and
 
 ## Pre-submission self-check
 
-- [ ] The central contribution is an aquatic-science process insight, not a descriptive survey.
+- [ ] The central contribution is an aquatic-science process insight or an explained novel pattern, not a descriptive survey (or it is a focused advance suited to a Report).
 - [ ] Rate/flux measurements report methods, controls, calibration, and uncertainty.
 - [ ] Sampling representativeness and stratification/water-mass context are addressed.
 - [ ] Incubation/experimental work is replicated, controlled, and honest about enclosure artifacts.
@@ -102,8 +116,9 @@ submitting, re-check the live Limnology and Oceanography author instructions and
 ## Common desk-reject triggers
 
 - A terrestrial study, or one with no aquatic-process component, submitted to an aquatic-sciences venue.
-- A purely physical-oceanography paper with no biological/biogeochemical coupling (better for a geophysics venue).
-- A descriptive species or chemistry inventory with no mechanism, rate, or process insight.
+- A physical-oceanography or circulation paper that does not say what it adds to the understanding of aquatic systems.
+- A descriptive species or chemistry inventory with no mechanism, rate, or process insight (a focused
+  observation or dataset of wider value may fit the Report format instead).
 - Single-station or single-date sampling presented as representative without mixing/seasonal context.
 - Incubation results scaled to the ecosystem with no acknowledgment of bottle/enclosure artifacts.
 - Missing data-availability statement, metadata, or cruise/site documentation.
@@ -113,7 +128,7 @@ submitting, re-check the live Limnology and Oceanography author instructions and
 - Large-scale ocean/inland-water carbon or nutrient cycling is the dominant framing → `global-biogeochemical-cycles`.
 - Climate-change biology of aquatic ecosystems is dominant → `global-change-biology`.
 - Catchment hydrology / inland-water flow process dominant → `journal-of-hydrology` or `water-resources-research`.
-- Purely physical-oceanography / circulation dynamics → a geophysics venue such as `nature-geoscience`.
+- Physical-oceanography / circulation dynamics with no aquatic-system payoff → a physical-oceanography journal (e.g., Journal of Physical Oceanography or JGR: Oceans), or `geophysical-research-letters` for a short, high-impact result.
 - Population/evolutionary mechanism in aquatic taxa → `functional-ecology`, `ecology-letters`, or `molecular-ecology`.
 
 ## Output format

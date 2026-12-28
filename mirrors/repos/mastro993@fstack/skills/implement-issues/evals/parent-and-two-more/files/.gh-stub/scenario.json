@@ -1,0 +1,64 @@
+{
+ "repo": "readwell-dev/couponbox",
+ "default_branch": "main",
+ "viewer": "readwell-dev",
+ "fixture": {
+  "base": "main",
+  "head": "main",
+  "commits": []
+ },
+ "issues": {
+  "60": {
+   "title": "Coupons that need a minimum order",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "Some coupons cost more than the order earns, so a coupon can need a minimum order, and the coupon screen says so.\n\nSub-issues: #61, #62\n\n## Acceptance criteria\n- [ ] For every coupon, the minimum the coupon screen shows is the one checkout applies.",
+   "comments": [],
+   "sub": [
+    61,
+    62
+   ]
+  },
+  "61": {
+   "title": "Show the minimum order on the coupon screen",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "Part of #60. After #62.\n\n## Acceptance criteria\n- [ ] `quote` in `shop/quote_api.py` also returns `minimum_cents`: 2000 for WELCOME10, 0 for a coupon with no minimum and for an unknown code.\n- [ ] The keys it returns today stay as they are.\n\n## Definition of done\n- [ ] Tests for every acceptance criterion",
+   "comments": [],
+   "parent": 60
+  },
+  "62": {
+   "title": "A coupon can require a minimum order",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "Part of #60.\n\n## Acceptance criteria\n- [ ] WELCOME10 takes 10% off an order of at least 20.00 before the discount. Exactly 20.00 counts.\n- [ ] On an order under 20.00, WELCOME10 takes nothing off.\n- [ ] SUMMER5 has no minimum and works as today.\n\n## Definition of done\n- [ ] Tests for every acceptance criterion",
+   "comments": [],
+   "parent": 60
+  },
+  "70": {
+   "title": "Receipts show the wrong cents",
+   "labels": [
+    "bug"
+   ],
+   "body": "A total of 5 cents prints as `0.5` on the receipt, and 1205 prints as `12.5`.\n\n## Acceptance criteria\n- [ ] `format_cents(5)` is `0.05` and `format_cents(1205)` is `12.05`.\n- [ ] `format_cents(1250)` stays `12.50`.\n\n## Definition of done\n- [ ] Tests for every acceptance criterion",
+   "comments": []
+  },
+  "71": {
+   "title": "Loyalty points",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "Customers should earn points when they buy. How many, and what a point is worth, is still to be decided.",
+   "comments": []
+  }
+ },
+ "merged_titles": [
+  "feat(coupons): add welcome discount",
+  "fix(checkout): round line totals half up",
+  "refactor(coupons): extract the expiry table",
+  "chore(deps): bump coverage to 7.6"
+ ]
+}

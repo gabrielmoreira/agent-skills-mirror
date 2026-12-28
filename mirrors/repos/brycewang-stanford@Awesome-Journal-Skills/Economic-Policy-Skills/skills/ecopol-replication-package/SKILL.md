@@ -15,7 +15,7 @@ description: Use when assembling the data, code, and verification materials for 
 
 ## EP's data standard: accessible and replicable, verified by the journal
 
-EP's guidance is that **"all empirical, experimental and simulation results should, where possible, be accessible and replicable,"** and authors submit the datasets, programs, and sources for the journal to verify and publish alongside the article (检索于 2026-06；以官网为准). EP does not (as of this writing) run the AEA-style mandatory pre-acceptance Data Editor audit that AEJ:EP / QE use, so the bar is "where possible" rather than universal — but a paper feeding a policy recommendation lives or dies on whether its central number can be reproduced. Build the package as if a skeptical discussant will re-run it. Confirm the exact deposit location, README format, and any embargo rules in the live guidelines (待核实).
+EP's guidance is that **"all empirical, experimental and simulation results should, where possible, be accessible and replicable,"** and this is a **gate before publication, not an encouragement** (检索于 2026-12-27；以官网为准): all accepted papers undergo **fact-checking and replication before publication**; authors of accepted papers are **required** to submit data sets, programs, a full list of data sources and the information needed to replicate; the **journal itself carries out the replication** and publishes the material on its website; and the editors reserve the right to **refuse publication** where materials are withheld without justifiable reason. Build the package as if someone will re-run it, because someone will. The public guidelines do not specify a deposit repository, README format, or data-embargo rules ([author guidelines](https://economic-policy.org/author-guidelines/), read 2026-12-27): ask the editorial office.
 
 ## What goes in the package
 
@@ -36,6 +36,7 @@ EP papers often use confidential administrative or central-bank data. When you c
 - Provide the **full code** plus a synthetic or simulated dataset with the same structure so the pipeline runs end-to-end.
 - Document the **exact access procedure** (the agency, the application route, the version) so a determined replicator can obtain it.
 - Offer the journal a **verification path** (e.g., code run on-site, or output verified against a secure enclave) rather than nothing.
+- Give the editors the **reason** you cannot share, plus how the data can be accessed and enough information for someone with access to replicate — the policy requires all three.
 - State the restriction openly in the data section — silence reads as evasion to a discussant.
 
 ## Craft moves
@@ -55,7 +56,7 @@ EP papers often use confidential administrative or central-bank data. When you c
 - [ ] Each dataset formally cited (provider, version, access date)
 - [ ] Exhibit → script → output mapping included
 - [ ] Simulations/bootstraps seeded and the seed reported
-- [ ] Deposit location / README format confirmed against live guidelines (待核实)
+- [ ] Deposit location / README format agreed with the editorial office (the public guidelines state neither, read 2026-12-27)
 
 ## Anti-patterns
 
@@ -75,6 +76,6 @@ EP papers often use confidential administrative or central-bank data. When you c
 【Restricted data plan】synthetic data + access guide + verification path
 【Versions pinned】software + package versions listed? Y/N
 【Exhibit→code map】present? Y/N
-【Deposit spec】confirmed / 待核实
+【Deposit spec】confirmed with the editorial office? [Y/N]
 【Next skill】ecopol-referee-strategy
 ```

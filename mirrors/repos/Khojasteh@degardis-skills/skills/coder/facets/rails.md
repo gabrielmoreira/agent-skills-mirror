@@ -8,7 +8,6 @@ x-claim-provenance:
   source: https://guides.rubyonrails.org/autoloading_and_reloading_constants.html
 - claim: A job enqueued inside a database transaction without enqueue_after_transaction_commit or an after_commit callback may run before the data it needs is visible to other connections, or be enqueued even if the transaction rolls back; enqueue_after_transaction_commit defers enqueuing until the surrounding transaction commits.
   source: https://guides.rubyonrails.org/active_job_basics.html
-  scope: Rails 8.1 guide, read 2026-09.
 ---
 
 The configured Rails and Ruby versions, database adapters, autoloading mode, middleware, authentication, jobs, cache, storage, mail, and deployment process decide which APIs apply. Route and controller behavior, parameter filtering, validation and authorization, Active Record transaction and locking boundaries, callbacks, jobs and retries, serialization, migrations, and configuration ownership are behavioral contracts.
@@ -27,4 +26,4 @@ Code is also referenced indirectly, through:
 
 Characteristic failure modes are N+1 queries, callbacks hiding side effects, tenant scope loss, jobs carrying stale records, repeated effects on retry, unsafe parameter assignment, and migrations whose code no longer matches historical behavior.
 
-Evidence comes from the narrowest model, request, job, mail, command, or database boundary that preserves the framework behavior, with database, cache, jobs, clock, filesystem, mail, and global configuration isolated between cases. Behavioral evidence covers routes, validation, allowed and denied authorization, query count, locks and transactions, callbacks, job idempotency, serialization, migration forward and reverse paths, and cleanup. Production eager loading and relevant asset or deployment configuration are runtime evidence when constant loading, initialization, or build output matters.
+Evidence comes from the narrowest model, request, job, mail, command, or database boundary that preserves the framework behavior, with database, cache, jobs, clock, filesystem, mail, and global configuration isolated between cases. Behavioral evidence covers routes, validation, authorization, query count, locks and transactions, callbacks, job idempotency, serialization, migration forward and reverse paths, and cleanup. Production eager loading and relevant asset or deployment configuration are runtime evidence when constant loading, initialization, or build output matters.

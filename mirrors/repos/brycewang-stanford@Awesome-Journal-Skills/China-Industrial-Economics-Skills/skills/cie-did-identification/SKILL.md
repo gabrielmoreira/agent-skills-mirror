@@ -12,7 +12,7 @@ description: Use when the identification strategy for a 《中国工业经济》
 - 平行趋势只口头说"满足"，没画事件研究图
 - 用连续型处理强度（continuous/dose DID）但识别假设没说清
 
-## 本刊红线（缺一即高危退修）
+## 本包红线（经验判断，官网未规定；缺一易被退修）
 
 1. **平行趋势必须画事件研究图**（动态效应 + 95% CI，处理前各期系数应不显著）
 2. **安慰剂检验必做**（随机化处理时点/处理对象 500—1000 次，看真实估计是否落在分布尾部）
@@ -98,7 +98,7 @@ description: Use when the identification strategy for a 《中国工业经济》
 
 ## 微型走查：智能制造试点对企业 TFP 的交错 DID
 
-示意稿件：分三批的"智能制造试点示范"，TWFE 得 Treat×Post +0.043。按本刊红线走查：诊断为交错处理后做 Goodman-Bacon 分解（示意坏比较权重 18%，不可忽略）；改用 Callaway-Sant'Anna，示意聚合 ATT +0.038（与 TWFE 接近，稳定），并列 Sun-Abraham；画 t=-4…+4 事件研究图，处理前联合检验 p=0.42（示意）；安慰剂伪试点 1000 次真实 +0.038 落尾部；聚类到城市后标准误升至 0.012 仍 1% 显著。结论：主结果可立，进入 `cie-mechanism`。
+示意稿件：分三批的"智能制造试点示范"，TWFE 得 Treat×Post +0.043。按本包红线走查：诊断为交错处理后做 Goodman-Bacon 分解（示意坏比较权重 18%，不可忽略）；改用 Callaway-Sant'Anna，示意聚合 ATT +0.038（与 TWFE 接近，稳定），并列 Sun-Abraham；画 t=-4…+4 事件研究图，处理前联合检验 p=0.42（示意）；安慰剂伪试点 1000 次真实 +0.038 落尾部；聚类到城市后标准误升至 0.012 仍 1% 显著。结论：主结果可立，进入 `cie-mechanism`。
 
 ## 审稿人追问 × 本刊语境修法
 
@@ -107,7 +107,7 @@ description: Use when the identification strategy for a 《中国工业经济》
 - "试点城市本就先进，分配非随机？" → 承接 `cie-institutional-background` 讲遴选规则，预告 PSM-DID。
 - "同期两化融合、宽带中国怎么分离？" → 剔同期试点样本或加其虚拟变量对照。
 
-## 校准锚点
+## 校准锚点（除注明官网要求外，为本包经验归纳，未附统计依据）
 
 - 本刊已刊交错 DID 论文普遍同时报告 TWFE、CS/SA 与事件研究图三件套；具体首选估计量以稿件设计与编辑部最新审稿偏好为准。
 - 上述权重、p 值、系数均为示意数字。估计量选择（CS/SA/dCDH/Borusyak 插补）无唯一正解，应结合处理结构说明取舍理由。

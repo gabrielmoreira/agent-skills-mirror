@@ -1,6 +1,6 @@
 ---
 name: aeri-identification
-description: Use when the identification argument is the bottleneck for an American Economic Review: Insights (AER: Insights) short-format manuscript — causal identification in an empirical design, parameter identification in a structural model, or treatment-effect identification in an experiment. Stress-tests the strategy so it is clean enough to defend in a few pages, before exhibits are finalized.
+description: "Use when the identification argument is the bottleneck for an American Economic Review: Insights (AER: Insights) short-format manuscript — causal identification in an empirical design, parameter identification in a structural model, or treatment-effect identification in an experiment. Stress-tests the strategy so it is clean enough to defend in a few pages, before exhibits are finalized."
 ---
 
 # Identification — Clean Enough to Defend Short (aeri-identification)
@@ -25,7 +25,7 @@ A short paper has **no room to rescue a weak design** with pages of robustness. 
 - Inference clustered at the assignment level; few-cluster fixes (wild-cluster bootstrap).
 
 ### Branch B: Experiment (own data)
-- Pre-registration in a recognized registry; report deviations.
+- Field experiments must be registered in the **AEA RCT Registry**, with the AEA RCT ID supplied at submission; report deviations from the pre-analysis plan.
 - Randomization balance, attrition (Lee bounds if differential), pre-specified primary estimand, multiple-hypothesis control if more than one outcome.
 - The headline is one pre-registered effect — resist reporting every arm in-text.
 

@@ -12,7 +12,7 @@ daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；
 | --- | --- | --- |
 | `Artifact` | `quickstart`、`list`、`publish`、`move`、`read`、`history`、`open`、`call`、`adopt`、`import`、`delete`、`share`、`sync` | 创建、查找、写入、显示和删除作品，以及复制一份分享到网上的作品、用户已登录的站点上的作品，或 claude.ai 上分享的设计画布、幻灯片、设计系统或网页（`import`）；`history` 列出版本，`read` 带 `at` 读某个版本留下的文件；`sync` 让已发布作品的本地副本和站点对齐（[Agent 指南](../agent-guide.zh-CN.md#已发布的作品和它的本地副本sync)） |
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 带数据存储的类型（白板、看板、短片）里的文档 |
-| `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程；`thread_id` 可以是 id、唯一前缀或编号（`"#12"`），`read` 给出每个线程的编号 `n` 和消息的 `annotation`（标注，以及 `picture`：作品文件夹里的一张 PNG，在这台电脑上是绝对路径；通过站点的远程 MCP 时是作品文件夹下的路径） |
+| `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程；`thread_id` 可以是 id、唯一前缀或编号（`"#12"`），`read` 给出每个线程的编号 `n` 和消息的 `annotation`（标注，以及 `picture`：作品文件夹里的一张 PNG，在这台电脑上是绝对路径；通过站点的远程 MCP 时是作品文件夹下的路径）。用户没有发给 Agent 的线程，只有带 `asked_in: "chat"` 才能回复、`resolve` 或 `reopen`：Agent 以此声明用户在对话里要求过 |
 
 ### 版本历史
 

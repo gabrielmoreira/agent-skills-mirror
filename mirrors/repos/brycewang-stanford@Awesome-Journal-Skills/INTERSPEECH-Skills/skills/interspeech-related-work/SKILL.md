@@ -46,7 +46,7 @@ the checked list):
 - Conformer, SpecAugment, ECAPA-TDNN, Tacotron, SUPERB — **Interspeech** papers
   (2020/2019/2020/2017/2021 respectively).
 - LibriSpeech and x-vectors — **ICASSP**, not Interspeech.
-- wav2vec 2.0 — **NeurIPS**; Whisper — **ICML**; Common Voice — **LREC**.
+- wav2vec 2.0 — **NeurIPS** (the original 2019 wav2vec is **Interspeech**); Whisper — **ICML**; Common Voice — **LREC**.
 - HuBERT — a **journal** (TASLP) paper despite its conference-era fame.
 
 When unsure, resolve the DOI before citing the venue. Never trust a BibTeX file
@@ -72,8 +72,8 @@ the complement. Three such sentences outperform a half-page related-work section
 - If your prior system is unmistakably identifiable, cite it anyway — omitting the
   obvious predecessor is worse — but do not claim ownership.
 - The preprint rule of the cycle constrains *when* your own extended preprint may
-  appear: 2025 had an anonymity period (one month pre-deadline to decisions), 2026
-  dropped it, and the 2027 rule was not yet published on 2026-11-24.
+  appear: 2025 had an anonymity period (one month pre-deadline to decisions); 2026 and
+  2027 have none, but a posted version should note that it was submitted to Interspeech.
 
 ## Corpus and tool citation etiquette
 
@@ -85,11 +85,20 @@ the complement. Three such sentences outperform a half-page related-work section
 
 ## BibTeX hygiene for a speech bibliography
 
+Interspeech 2027 requires the **.bib file to be uploaded** with the PDF, one file for all references,
+in the kit's `IEEEtran` style; a manual `thebibliography` is not allowed. Fill every mandatory field,
+never write *et al.* in an author field, and include DOIs. References to non-peer-reviewed work
+(arXiv, software) are acceptable only when no peer-reviewed version exists. A single non-existing
+reference is a desk-rejection trigger, so resolve every entry.
+
 ```bibtex
 @inproceedings{gulati20_interspeech,
   title     = {Conformer: Convolution-augmented Transformer
                for Speech Recognition},
-  author    = {Gulati, Anmol and others},
+  author    = {Gulati, Anmol and Qin, James and Chiu, Chung-Cheng and
+               Parmar, Niki and Zhang, Yu and Yu, Jiahui and Han, Wei and
+               Wang, Shibo and Zhang, Zhengdong and Wu, Yonghui and
+               Pang, Ruoming},
   booktitle = {Proc. Interspeech 2020},
   pages     = {5036--5040},
   doi       = {10.21437/Interspeech.2020-3015}
@@ -103,9 +112,9 @@ the complement. Three such sentences outperform a half-page related-work section
 - Purge arXiv `eprint` entries for papers that have archival versions; mixed
   duplicate entries (same paper cited twice via different keys) are a classic
   reference-page space leak under the 4 + 2 format.
-- The references page is capacity-limited too: with roughly 20–30 entries
-  fitting comfortably, every citation must be load-bearing. Cut courtesy
-  citations before cutting positioning ones.
+- The two extra pages are capacity-limited too, and the references share them with the
+  AI-use disclosure: every citation must be load-bearing. Cut courtesy citations before
+  cutting positioning ones.
 
 ## Output format
 
@@ -114,10 +123,10 @@ the complement. Three such sentences outperform a half-page related-work section
 [Archive sweep] last-3-editions search done? missing prior art found
 [Attribution check] venues verified via DOI for all load-bearing citations
 [Positioning clauses] each contrast has property + limitation + complement
-[Self-citation] third-person compliance; anonymity-period exposure
+[Self-citation] third-person compliance; preprint note present if posted
 [Fix list] <ordered>
 ```
 
-Archive URLs were checked 2026-07-08 and the preprint wording re-read 2026-11-24
+Archive URLs were checked 2026-07-08 and the preprint and .bib rules re-read 2026-12-27
 (`resources/official-source-map.md`); challenge editions roll annually — re-sweep
 at writing time, not at submission time.

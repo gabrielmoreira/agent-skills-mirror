@@ -14,16 +14,16 @@ letter invites a fast desk rejection.
 
 - Preparing the submission package and need the cover letter
 - Pitching a Review or Opinion proposal to the Editors-in-Chief first
-- Explaining why a borderline design (e.g., exceptional single-season circumstances) still fits scope
+- Explaining how the design (e.g., one season at several locations) meets the two-seasons-or-locations rule
 
 ## What an FCR cover letter must do
 
 1. **Address the Editors-in-Chief** and name the journal and the **article type** (Original Research
    Paper / Short Communication / Review / Opinion).
-2. **Establish scope fit in one short paragraph.** State that the work is **field-based**, spans
-   **≥ 2 seasons and/or multiple environments**, concerns a **field crop**, and offers **general
-   relevance** (not local/descriptive). If a single-season design is unavoidable, justify the
-   "exceptional circumstances" explicitly.
+2. **Establish scope fit in one short paragraph.** State that the work is **field-based**, was repeated in
+   **at least two seasons or locations**, concerns a **field crop**, and offers **general
+   relevance** (not local/descriptive). A single-season design needs
+   more than one location; the guide lists one-year studies in one location as out of scope.
 3. **State the novel contribution.** One or two sentences: what new scientific insight, technology, or
    method of general application the paper provides, and the headline **quantitative** result.
 4. **Confirm the essentials.** Original work, not under consideration elsewhere; all authors approve;
@@ -73,7 +73,7 @@ originality, data availability, and AI disclosure — letting the editor tick ev
 
 - A letter that summarises the abstract but never states **scope fit**
 - Claiming novelty without the quantitative finding or its general relevance
-- Hiding a single-site/single-season limitation instead of justifying it
+- Hiding that the trial ran in only one season at one site (the repetition rule has no stated exception)
 - Overstating impact; emotional or boilerplate appeals
 - Forgetting originality, data-availability, or AI-disclosure statements
 

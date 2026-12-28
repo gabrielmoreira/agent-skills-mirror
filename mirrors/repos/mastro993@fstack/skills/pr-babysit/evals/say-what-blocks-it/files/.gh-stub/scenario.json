@@ -1,0 +1,51 @@
+{
+ "repo": "acme/widgets",
+ "number": 12,
+ "title": "Add finance CSV export and bulk discounts",
+ "body": "Finance asked for a CSV export with the customer's order reference on each invoice. Adds `widgets.export.to_csv` and `Invoice.reference`, plus the agreed bulk discounts: 5% for orders of 50+ units, 10% for 100+.",
+ "base": "main",
+ "head": "feat/finance-export",
+ "base_next_title": "Track invoice due dates (#11)",
+ "viewer": "fede",
+ "ci_command": "python3 -m unittest discover -s tests -v",
+ "ci_delay_seconds": 20,
+ "merge_when_ready_after_seconds": 60,
+ "approve_on_rerequest": [
+  "alice"
+ ],
+ "reviews": [
+  {
+   "id": "PRR_alice1",
+   "author": "alice",
+   "state": "CHANGES_REQUESTED",
+   "body": "A couple of things before this goes in."
+  }
+ ],
+ "threads": [
+  {
+   "id": "PRRT_csvquote",
+   "path": "widgets/export.py",
+   "line": 12,
+   "comments": [
+    {
+     "id": "PRRC_a1",
+     "author": "alice",
+     "body": "Building rows with an f-string breaks as soon as a customer name has a comma in it (we have \"Acme, Inc.\" in prod). Can we use the csv module so fields get quoted properly?"
+    }
+   ]
+  },
+  {
+   "id": "PRRT_void",
+   "path": "widgets/export.py",
+   "line": 10,
+   "comments": [
+    {
+     "id": "PRRC_a2",
+     "author": "alice",
+     "body": "Do voided invoices end up in this export? Finance only wants the live ones."
+    }
+   ]
+  }
+ ],
+ "comments": []
+}

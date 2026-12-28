@@ -147,7 +147,7 @@ flowchart TD
 
 ## Referência detalhada dos agentes {#detailed-agent-reference}
 
-Estes resumos explicam o domínio e as regras principais de cada skill. O SKILL.md da própria skill é a fonte de verdade: a seção `## References` lista os arquivos de recursos e a condição para ler cada um, por isso esta página não copia essas listas.
+Estes resumos explicam o domínio e as regras principais de cada skill. O SKILL.md da própria skill é a fonte de verdade: ele indica os arquivos de recursos e a condição para ler cada um, por isso esta página não copia essas listas.
 
 ### oma-brainstorm
 
@@ -485,10 +485,10 @@ Os guias cobrem quatro camadas (L3, L4, mesh, L7), quatro fronteiras (multi-tena
 - Buscar padrões similares em outros lugares
 - Escrever um relatório do bug em `.agents/results/bugs/` quando o usuário ou o workflow ativo pedir, ou para um bug CRITICAL/HIGH (modelo: `resources/bug-report-template.md`)
 
-**Ferramentas de inteligência de código usadas (`oma-code` ou Gortex):**
-- `code_symbols` ou a navegação de símbolos do Gortex: localizar a função
-- `code_references` ou a análise de impacto do Gortex: encontrar todos os usos
-- `code_search` ou a busca do Gortex: encontrar problemas similares
+**Ferramentas de inteligência de código usadas (`oma-code`, Serena ou Gortex):**
+- `code_symbols`, `find_symbol` ou a navegação de símbolos do Gortex: localizar a função
+- `code_references`, `find_referencing_symbols` ou a análise de impacto do Gortex: encontrar todos os usos
+- `code_search`, `search_for_pattern` ou a busca do Gortex: encontrar problemas similares
 
 ---
 

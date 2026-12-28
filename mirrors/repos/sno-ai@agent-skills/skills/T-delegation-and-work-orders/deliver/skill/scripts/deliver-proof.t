@@ -236,6 +236,9 @@ run run "$root/receipt/work.md" 2 -- bash -c 'exit 3' >/dev/null
 cp -- "$root/receipt/work.md" "$root/receipt/before"
 [[ "$(run untested "$root/receipt/work.md" 3 ' ')" == 2 ]] || fail 'untested without a reason accepted'
 cmp -s -- "$root/receipt/before" "$root/receipt/work.md" || fail 'refused untested changed charter'
+printf 'seen\n' >"$root/receipt/evidence.txt"
+[[ "$(run see "$root/receipt/work.md" 5 "$root/receipt/evidence.txt" ' ')" == 2 ]] || fail 'see without text accepted'
+cmp -s -- "$root/receipt/before" "$root/receipt/work.md" || fail 'refused see changed charter'
 [[ "$(run untested "$root/receipt/work.md" 3 'no Mac | here')" == 0 ]] || fail 'untested status'
 [[ "$(run check "$root/receipt/work.md")" == 1 ]] || fail 'untested counted as proven'
 grep -Fxq 'check 3: NOT proven (could not be tested)' "$root/out" || fail 'untested reason in check'

@@ -58,6 +58,20 @@
   `delete` by key end nothing of it. Every path that ends a session for good (delete a terminal,
   a conversation, a task or a project; archive a task) also ends its tmux session by identity,
   naming only the leaves it removes. Detach ends no session, also when it fails.
+- the host's `deactivateWorkspace` ends every session under the workspace path, whichever task
+  started it, and several tasks can share a workspace. `TaskSessionManager` asks for it only
+  when no other task can still have a session there: none mounted, and none in the database
+  that is neither archived nor deleted, except those whose sessions this run has ended and
+  that were not opened again. A task that was not opened since the restart, or was detached,
+  is not mounted and its sessions are running. So archive and terminate end every session of
+  their own task themselves, ACP sessions included (`acp.terminate` by conversation): nothing
+  else ends them while the workspace stays active.
+- read tmux output only from a client started with `-u` (`listTmuxSessions`). In a locale that
+  is not UTF-8 (`LANG=C` or none, usual over SSH and in containers) tmux replaces every tab and
+  non-ASCII character it prints with `_`, so the session list loses its delimiters and its
+  Unicode session names, and no session is found by identity. tmux rewrites only what it
+  prints: commands that only take a target (`has-session`, `kill-session`, `set-option`,
+  `rename-session`) reach Unicode session names without the flag.
 - confirm renderer event flow if hook/plugin payload or agent status behavior changes
 - a Git credential channel handed in with a start request belongs to the session runtime from
   the moment the request arrives, queued or not: hold it for the session that spawns with it,
@@ -70,3 +84,12 @@
   so proxies and the user's curlrc cannot reroute them and the nonce never enters argv; pass
   `windows` when the command runs under Git for Windows' sh, whose native curl cannot read the
   POSIX form's `/dev/fd/3` config
+- Emdash tmux launchers start their client from a stable directory and pass the task cwd with
+  `new-session -c`. tmux keeps the cwd of the first client on its shared server, so starting
+  that client in a disposable worktree leaves the server with a deleted cwd after the worktree
+  is removed. The pane's `-c` directory is independent of the server cwd, but older tmux
+  versions can still fork a new pane with the server's deleted cwd. The launcher therefore
+  drains and closes the environment FIFO before changing to the requested directory inside
+  the pane. It resolves omitted and relative cwd values before changing the launcher to `/`.
+  The launcher still restores the task environment after unsetting `PWD`, which lets the shell
+  derive `PWD` from the pane directory without exposing helper variables.

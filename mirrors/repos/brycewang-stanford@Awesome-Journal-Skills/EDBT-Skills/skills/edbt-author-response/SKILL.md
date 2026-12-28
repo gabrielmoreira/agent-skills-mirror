@@ -1,14 +1,14 @@
 ---
 name: edbt-author-response
-description: Use when drafting EDBT author responses across the two turns of a cycle — the short author-feedback reply on the initial reviews, and the in-cycle revise-and-resubmit change letter that maps every reviewer request to a concrete revision re-read by the original reviewers under the OpenProceedings process.
+description: Use when drafting EDBT author responses across the two turns of a cycle — the short author-feedback reply on the initial reviews, and the in-cycle revise-and-resubmit change letter that maps every reviewer request to a concrete revision for the second round of reviews under the OpenProceedings process.
 ---
 
 # EDBT Author Response
 
 Use this after EDBT reviews are released. An EDBT cycle has **two distinct speaking turns**, and
 conflating them is a common mistake: a short **author-feedback** reply on the initial reviews, and —
-if you receive a **revise** — a full **change letter** accompanying a revised paper that the
-original reviewers re-read **within the same cycle**. The revision, not the letter, carries the
+if you receive a **revise** — a full **change letter** accompanying a revised paper that
+gets a second round of reviews **within the same cycle**. The revision, not the letter, carries the
 argument.
 
 ## Triage (both turns)
@@ -19,12 +19,13 @@ argument.
 - Use evidence that already exists or that the revision will concretely add — never a vague promise.
 - Correct factual misreadings first; a reviewer who misread a figure or a configuration is often
   persuadable.
-- If the cycle is double-blind (**待核实** per cycle), keep every word anonymous — no tool/repository
-  names or affiliations that reveal identity.
+- EDBT 2027 reviews **single-blind**, so naming your own system or repository is fine; do not try to
+  identify the reviewers.
 
 ## Turn 1 — the author-feedback reply
 
-Short and decision-focused. One decision-critical point per reviewer beats an exhaustive reply.
+The 2027 reviewer guidelines limit this turn to **clarifying misunderstandings** in the initial
+reviews. Short and decision-focused. One decision-critical point per reviewer beats an exhaustive reply.
 Concede what is true, correct what is misread, and point to exactly where the answer lives in the
 submitted paper or artifact. Do not paste large new result tables the reviewers cannot yet verify;
 signal what the revision will add if a *revise* follows.
@@ -47,8 +48,9 @@ request, either make the change and show it, or decline it with a reason.
 ```
 
 The rule that turns a revise into an acceptance: **no silent omissions.** A request that is neither
-done nor explicitly declined is what the second read punishes. Because the same reviewers re-read the
-paper, the letter should let them find each change in seconds — quote the request, name the action,
+done nor explicitly declined is what the second read punishes. The 2027 reviewer guidelines let a revised paper be
+rejected only when a requested item was not satisfactorily implemented. Because the revision gets a
+second round of reviews, the letter should let reviewers find each change in seconds — quote the request, name the action,
 point to the section, table, and artifact path.
 
 ## Reviewer pushback patterns (database-systems flavor)
@@ -67,7 +69,7 @@ point to the section, table, and artifact path.
 - Respond to the criterion the reviewer actually raised, not the one you would rather defend.
 - Length and format norms for both turns vary by cycle; confirm the current CMT instructions before
   sending.
-- Fit the revision to the **in-cycle window** — the revised paper is scored *within* the cycle, so
+- Fit the revision to the **in-cycle window** (about one month in 2027) — the revised paper is scored *within* the cycle, so
   scope the changes to what can genuinely be finished and verified in time.
 - The PC discussion decides; write the letter as evidence for an advocate, and make the revised
   paper — not the letter — carry the argument.

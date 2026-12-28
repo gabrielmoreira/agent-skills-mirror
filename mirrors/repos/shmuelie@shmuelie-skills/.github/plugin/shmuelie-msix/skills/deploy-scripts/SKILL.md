@@ -54,6 +54,31 @@ Add-AppxPackage -Register "$layoutDir\\AppxManifest.xml"
 - App appears in Start menu immediately.
 - Use `-ForceUpdateFromAnyVersion` if re-registering.
 
+### Release Native AOT Loose Registration (Survives `bin/`/`obj/` Cleans)
+Release Native AOT (`PublishAot=true`) builds emit the native executable under
+`win-<arch>\native\` and assemble the complete self-contained payload (including
+`Assets\*`, `resources.pri`, and WinAppSDK DLLs) via `package.map.txt` into the
+`.msix` archive — **not** into a single ready-to-register `bin\` folder:
+
+1. Build and verify the Release Native AOT `.msix` package first.
+2. Extract the `.msix` to a stable per-user directory outside `bin\`/`obj\`
+   (for example `%LOCALAPPDATA%\Programs\<AppName>`) so later `dotnet clean` or
+   worktree removal never breaks the registered app.
+3. Register the extracted manifest with `Add-AppxPackage -Register` (removing
+   any prior registration after backing up `LocalCache` if swapping between
+   packaged and loose installs).
+
+### Upstream `Microsoft.Windows.SDK.BuildTools.MSIX` Tasks vs. Raw `<Exec>`
+Before writing custom `<Exec Command="makeappx.exe ...">` MSBuild wrappers,
+inspect `Microsoft.Windows.SDK.BuildTools.MSIX.dll` (already restored by
+MSIX SDK projects). It ships compiled MSBuild tasks including:
+- **`WinAppSdkGenerateAppxSymbolPackage`** — supports multi-architecture PDB
+  collection, `StripPrivateSymbols`, `MsPdbCmfExeFullpath`, and `IsDebugFastLink`.
+- **`WinAppSdkMakeAppxBundle`** — compiled bundle generation with proper input
+  mapping and diagnostics.
+
+Prefer wiring these upstream compiled tasks over ad-hoc CLI `<Exec>` targets.
+
 ### Unregistration & State Preservation
 ```powershell
 Get-AppxPackage -Name "MyApp.PackageName" | Remove-AppxPackage

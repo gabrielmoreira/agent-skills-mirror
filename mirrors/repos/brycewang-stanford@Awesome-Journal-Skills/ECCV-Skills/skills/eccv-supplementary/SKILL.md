@@ -5,9 +5,9 @@ description: Use when assembling ECCV supplementary material under its own deadl
 
 # ECCV Supplementary
 
-Use this when planning the ECCV supplement. ECCV 2026 kept the classic
-vision-conference structure the CVF siblings have moved away from: the
-supplement had **its own deadline a week after the paper** (paper March 5,
+Use this when planning the ECCV supplement. ECCV 2026 used the
+trailing structure that CVPR 2027 also uses (ICCV 2025 had one shared
+deadline): the supplement had **its own deadline a week after the paper** (paper March 5,
 supplement March 12). That week is a gift with sharp edges — the paper is
 already frozen, so the supplement can only *support* claims, never *add*
 them.
@@ -29,6 +29,10 @@ Illegitimate uses that reviewers punish:
   the main PDF must be able to reimplement the core.
 - Adding experiments the frozen body never mentions, hoping reviewers credit
   them anyway.
+- Uploading results from an improved version of the method, or a corrected paper PDF; ECCV 2026
+  policy bans both, and violations may be summarily rejected.
+- Linking out: external links that expand content (including anonymous GitHub links and dataset
+  links) are not allowed, so everything must be inside the upload.
 
 ## Supplement inventory for a vision paper
 
@@ -64,8 +68,9 @@ lands, and the protection (recipes, breakdowns) where suspicion lands.
 
 ## Size and format constraints
 
-Upload caps and allowed formats are set per cycle in OpenReview and were
-not re-verified for 2026 (待核实) — check the submission form early, because
+Upload caps and allowed formats are set per cycle in OpenReview; the 2026
+[policies](https://eccv.ecva.net/Conferences/2026/SubmissionPolicies) and FAQs do not state
+them (read 2026-12-27) — check the submission form early, because
 video compression to meet a cap takes an evening you do not want to
 discover on March 11. Keep one master script that rebuilds the whole
 supplement archive from sources so a size cut does not require manual

@@ -1,6 +1,6 @@
 ---
 name: sigmetrics-supplementary
-description: Use when deciding what belongs in an ACM SIGMETRICS paper body versus its appendices and anonymized artifact, covering the 20-page single-column acmsmall budget, the rule that decision-critical claims (theorem statements, assumptions, headline validation) stay inside the reviewed pages, full proofs in appendices, double-anonymous supplementary material, and how to split a proof-plus-measurement paper.
+description: Use when deciding what belongs in an ACM SIGMETRICS paper body versus its appendices and anonymized artifact, covering the 20-page single-column acmsmall budget, the rule that decision-critical claims (theorem statements, assumptions, headline validation) stay inside the reviewed pages, full proofs in the separate, unlimited, correctness-only appendix, double-anonymous supplementary material, and how to split a proof-plus-measurement paper.
 ---
 
 # SIGMETRICS Supplementary
@@ -28,13 +28,14 @@ claim holds, the paper is mis-partitioned — move that evidence into the body.
 
 ## The page-budget discipline
 
-SIGMETRICS's acmsmall budget (2026: 20 pages of technical content including tables and figures; plus
-**unlimited references**) is single-column and finite for everything except references. Consequences:
+SIGMETRICS's acmsmall budget (2027: 20 pages of technical content including tables and figures; plus
+**unlimited references** and an **appendix of unconstrained length**) is single-column. Consequences:
 
 - Keep every **theorem statement, its assumptions, and the one figure showing
   analysis-vs-simulation agreement in the body** — they are decision-critical.
-- **Full proofs** typically go to an appendix; confirm on the current call whether appendices count
-  against the 20 pages or attach separately, because that changes the split.
+- **Full proofs** can go to the appendix, which does **not** count against the 20 pages. The call limits
+  it to justifying the technical correctness of claims in the body (a subset of proofs, additional
+  experimental validation). Reviewers are not obliged to read it, and novelty is judged from the body.
 - Do not use the appendix or artifact to smuggle in a result that would not fit — a bound whose
   proof only closes in supplementary material the reviewer may not read reads as unreviewable.
 
@@ -42,8 +43,8 @@ SIGMETRICS's acmsmall budget (2026: 20 pages of technical content including tabl
 
 ```text
 [No identity]   no authors, affiliations, acknowledgements, grants, cluster paths, group/system
-                names, or trace provenance revealing the institution -- except in the Operational
-                Systems Track, which may name the system/org
+                names, or trace provenance revealing the institution. A system name may stay if reviewers
+                need it; the Operational Systems Track may also name the deploying org, not the authors
 [Anonymized links] any code/data link points at an anonymizing host, not a personal repo
 [Clean archive]  no .git history, .DS_Store, credentials, caches, or large irrelevant files
 [Opens clean]    verify the archive unzips and a README orients a reader in one minute on a fresh
@@ -72,7 +73,7 @@ artifact, because artifact inspection is discretionary and the reviewers judge f
 ```text
 [Supplement status] ready / needs fixes / not ready
 [Partition check] anything decision-critical (theorem/assumption/headline validation) outside the body? <none / move: what>
-[Page budget] body within 20 pages? appendices counted correctly per the call? yes/no
+[Page budget] body within 20 pages? appendix used only to justify correctness? yes/no
 [Anonymity] archive + appendix clean of identity + metadata? passed/issues (note Operational-track exception)
 [Body dependency] <what a reviewer can decide without opening the artifact>
 ```

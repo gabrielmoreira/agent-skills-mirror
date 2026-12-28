@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `777genius/agent-teams-ai` — 26 default patterns, 18 followed patterns, 75 file(s) materialized.
+Mirror of `777genius/agent-teams-ai` — 26 default patterns, 19 followed patterns, 76 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 18 followed patter
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 18 |
-| Files         | 75 |
+| Followed pats | 19 |
+| Files         | 76 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,6 +60,7 @@ Mirror of `777genius/agent-teams-ai` — 26 default patterns, 18 followed patter
 - `tools/agent-debug/README.md`
 - `docs/GIT_DELIVERY_POLICY.md`
 - `docs/development/ui-form-conventions.md`
+- `docs/research/muse-dots-comparison-2026-12-27.md`
 - `docs/research/desktop-comparison-2026-11-06.md`
 - `src/features/organizations/README.md`
 - `docs/research/openrig-comparison-2026-10-06.md`
@@ -144,13 +145,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 66 | → | [`docs/RELEASE.md`](docs/RELEASE.md) |
 | 67 | → | [`docs/research/desktop-comparison-2026-11-06.md`](docs/research/desktop-comparison-2026-11-06.md) |
 | 68 | → | [`docs/research/gastown-paperclip-comparison-2026-06-25.md`](docs/research/gastown-paperclip-comparison-2026-06-25.md) |
-| 69 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
-| 70 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
-| 71 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
-| 72 | → | [`README.md`](README.md) |
-| 73 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
-| 74 | → | [`src/features/README.md`](src/features/README.md) |
-| 75 | → | [`tools/agent-debug/README.md`](tools/agent-debug/README.md) |
+| 69 | → | [`docs/research/muse-dots-comparison-2026-12-27.md`](docs/research/muse-dots-comparison-2026-12-27.md) |
+| 70 | → | [`docs/research/openrig-comparison-2026-10-06.md`](docs/research/openrig-comparison-2026-10-06.md) |
+| 71 | → | [`docs/team-management/debugging-agent-teams.md`](docs/team-management/debugging-agent-teams.md) |
+| 72 | → | [`docs/team-management/team-provisioning-target-architecture.md`](docs/team-management/team-provisioning-target-architecture.md) |
+| 73 | → | [`README.md`](README.md) |
+| 74 | → | [`src/features/organizations/README.md`](src/features/organizations/README.md) |
+| 75 | → | [`src/features/README.md`](src/features/README.md) |
+| 76 | → | [`tools/agent-debug/README.md`](tools/agent-debug/README.md) |
 
 ---
 

@@ -1,7 +1,6 @@
 ---
 name: recap
-description: Restate everything agreed so far in the agent's own words, with diagrams where they help, so you can confirm you both mean the same thing.
-disable-model-invocation: true
+description: Use when the user asks whether you both mean the same thing, or when a long discussion with many decisions is about to turn into work.
 compatibility: Works best with a harness that renders Mermaid or HTML inline.
 ---
 

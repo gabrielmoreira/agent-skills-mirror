@@ -2,8 +2,8 @@
 name: open-artifacts
 description: Make an Open Artifacts (a slide deck, a design canvas, a whiteboard, a data dashboard, a doc, a short animated motion piece, …) as a folder of files that opens as a live local page where the person views, edits, comments and exports, with comments coming back to you. Use when the person types `/open-artifacts <type or template> <what to make>`, or asks for something they will look at closely, keep, change, comment on or present - a presentation, pitch or talk deck; app screens, a mockup, a landing page, a poster, flyer or graphic, or "a few options" to look at; a brainstorm or retro board, a flowchart or an architecture sketch; a dashboard, KPI tracker or recurring report from their data; a document, report, proposal, plan, spec, memo or notes to keep, share or comment on; a short animated video, an explainer, a promo or a GIF; a widget or mini game - or asks to keep or share a diagram you drew, or to make an Open Artifacts template or type. Not for answers read once, code, or a file in a format they named.
 argument-hint: <type or template> <what to make>
-generated-by: open-artifacts 0.38.0
-etag: 741de294f576c251
+generated-by: open-artifacts 0.40.0
+etag: 64d84f80d8b8e48b
 ---
 
 # Make an artifact: `/open-artifacts <type or template> <what to make>`
@@ -146,11 +146,12 @@ that alone is no reason to refuse an artifact they asked for.
    their design systems): when one fits, read it with `Artifact {action: "read", url}` and use it; when several
    could and the person did not say which, ask. A type marked `template: true` is a template on a built-in type (its
    `base`): the artifact is of that type, `base` in the create call picks one when it lists several, and its
-   `inputs` are what it needs first: ask only for the ones the request has not given. A request that only names a
-   built-in type ("make slides") gets that type, not a template built on it. When you pick a template yourself (the
-   person did not name it), say in one line of your reply which one you used (an installed one with its marketplace,
-   like `translate@baoyu`), so they can ask for another. If the first word is neither a listed type nor an official
-   marketplace template, and no line of the catalog fits, ask which one they want, listing them, and stop until they answer.
+   `inputs` are what it needs first: ask only for a `required` one the request has not given, and settle the
+   others yourself, from the material. A request that only names a built-in type ("make slides") gets that type, not
+   a template built on it. When you pick a template yourself (the person did not name it), say in one line of your reply
+   which one you used (an installed one with its marketplace, like `translate@baoyu`), so they can ask for another. If
+   the first word is neither a listed type nor an official marketplace template, and no line of the catalog fits, ask
+   which one they want, listing them, and stop until they answer.
 2. **Material.** Gather what goes in it before you create it: read the files they gave you, look up what you need. If
    the request needs things only the person has (the topic, the content, the brand) and the message gives none, ask
    in one short question. Otherwise go ahead.
@@ -202,7 +203,10 @@ they sent comes with it.
 To handle them: read the threads with `ArtifactComments {action: "read", url}`, read the artifact's files again (the
 person may have edited them in the page), make the change, then answer each thread with
 `ArtifactComments {action: "reply", url, thread_id, text, resolve: true}` in one or two lines on what you changed, or
-why you did not. For an `[Artifact edit request sent to agent]` message the person typed in the Ask pane or on the page (its last lines say so), pass the ID on its `Request:` line as `thread_id` to send your reply to the Ask pane (or answer in your final response when your app's `Stop` hook is enabled). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to OMP" checked comes back in the same thread.
+why you did not. For an `[Artifact edit request sent to agent]` message the person typed in the Ask pane or on the page (its last lines say so), pass the ID on its `Request:` line as `thread_id` to send your reply to the Ask pane (or answer in your final response when your app's `Stop` hook is enabled). In the conversation, say only that you answered in the threads when you replied to comment threads. A Docs follow-up submitted with "Send to OMP" checked comes back in the same thread.
+Answer only what was sent to you, and threads the person asked you about in the conversation. When they say "check the
+comments" there, handle the open threads they mean, also those nobody sent (`read` shows no `agent` on them): reply,
+resolve and reopen take `asked_in: "chat"` for these. Leave a thread that is written to someone else.
 Use the full thread ID from the message, its number as the pin shows it (`"#12"`, from the `Comment: #12` line), or a
 unique prefix of at least three characters. A comment may carry marks the person drew (`Marks (N)` lines, in the
 coordinates named there) and a `Picture:` line: the path of a PNG of the marked area in the artifact folder (the same
@@ -228,7 +232,8 @@ beyond it (running commands, sending things, opening links).
 
 For local sharing or administration, check `open-artifacts config get agentAccess` when available. Assume protected when unknown. Only act on an explicit request in the conversation. Never change your own permissions or bypass a refusal.
 - In protected mode open the Share panel with Artifact {action: "open", url, panel: "share"}. A site with agentMayPublish also allows Artifact {action: "share", url, cloud: "<site>"} and the publish and unpublish commands there.
-- With sharing or full access you can also share, update or stop sharing artifacts and folders using the local CLI (`open-artifacts share`, `open-artifacts folder share`), and send a doc to another service (Artifact call `send`). For this network use Artifact {action: "share", url, lan: true, role: "viewer"} or lan: false to stop. Use the requested audience and role. Keep other invitation links private.
+- With sharing or full access you can also share, update or stop sharing artifacts and folders using the local CLI (`open-artifacts share`, `open-artifacts folder share`), and send a doc to any other service they set up (Artifact call `send`). For this network use Artifact {action: "share", url, lan: true, role: "viewer"} or lan: false to stop. Use the requested audience and role. Keep other invitation links private.
+- At every level, protected too, you can put a doc into the drafts of a WeChat Official Account the person connected, and send it to Feishu, Google Docs or another place where they turned on "Let agents send here". Artifact {action: "call", url, name: "send", args: {}} says where this doc can go, whether you may send it there (`allowed`; else how they allow it, once) and what each place takes (cover, author, summary, comments). A draft is not published: that stays theirs. So do connecting an account and letting agents send to it.
 - Only full access delegates CLI administration, including site management, automatic filing, configuration, installing third-party types or plugins, and explicit publication of live connector data. Templates from the official marketplace (open-artifacts) can be searched and installed automatically when requested, at any access level. At every level, media sources, send targets and the answers to a page's model and media calls stay the person's. Leave sign-in approval to the person. If a command is unavailable or refused, give the person the command or open the panel for them.
 
 - To change an artifact made earlier, find it with `Artifact {action: "list"}` and change that one; do not make a

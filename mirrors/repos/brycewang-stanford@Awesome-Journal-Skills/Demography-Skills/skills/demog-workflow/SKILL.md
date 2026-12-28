@@ -27,7 +27,7 @@ study that merely uses demographic data in passing.
 | Short response/perspective on published work or a debate | **Commentary** (<= 2,000 words) | `demog-literature-positioning` + `demog-writing-style` |
 
 > Word caps are **main-text** counts (exclude abstract, keywords, footnotes, acknowledgments). Confirm
-> current caps on the official page (see 待核实).
+> current caps on the official page.
 
 ## Routing map (stage -> skill)
 
@@ -58,7 +58,7 @@ among life-table, decomposition, event-history, or APC framings) before writing-
 - Treating Demography like a generic applied-stats venue — the question must be about population change
 - Forcing one demographic method (e.g., a regression) when the question calls for a life table, a
   decomposition, or an event-history model
-- Calling the $1,000 editorial-management fee an open-access charge (Demography is free to read via S2O)
+- Calling the $1,000 editorial-management fee an open-access charge (open access follows from the S2O threshold)
 - Leaving the data availability statement until acceptance — build it as you go
 
 

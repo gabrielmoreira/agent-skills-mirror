@@ -27,8 +27,8 @@ A strong SPQ paper usually clears all four:
    verification, sentiment/affect, meaning negotiation, social comparison — name the process.
 3. **Credible on its own methodological terms.** Experiment, survey/secondary analysis, or
    observation/ethnography — each is welcome but must be done rigorously (see `spq-research-design`).
-4. **A clean, answerable scope.** Sharp enough to answer convincingly within ~10,000 words (Article) or
-   ~5,000 (Note).
+4. **A clean, answerable scope.** Sharp enough to answer convincingly within 10,000 words (Article) or
+   5,000 (Note).
 
 ## Tradition framing (locate your paper)
 
@@ -44,8 +44,8 @@ A strong SPQ paper usually clears all four:
 
 - **Article** — full study, developed theory and evidence, **≤ 10,000 words** (all parts, excl.
   supplementary materials).
-- **Note** — one crisp contribution (a decisive experiment, a focused replication/extension, a
-  measurement advance), **≤ 5,000 words**. Faster to read; do not pad it toward Article length.
+- **Note** — one crisp contribution (a new empirical test of existing theory, a replication, a theoretical
+  contribution, or a methodological advance), **≤ 5,000 words**. Faster to read; do not pad it toward Article length.
 
 ## Anti-patterns
 

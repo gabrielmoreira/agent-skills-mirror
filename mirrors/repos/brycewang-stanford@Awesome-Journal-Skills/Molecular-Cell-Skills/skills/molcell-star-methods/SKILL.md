@@ -1,6 +1,6 @@
 ---
 name: molcell-star-methods
-description: Use to build Molecular Cell's mandatory STAR Methods — the Key Resources Table, the Resource Availability subsections, Experimental Model and Subject Details, Method Details, and Quantification and Statistical Analysis, in the required order and with the reagent transparency Molecular Cell reviewers demand.
+description: Use to build Molecular Cell's mandatory STAR Methods — the Key Resources Table, the Resource Availability subsections, Experimental Model and Study Participant Details, Method Details, Quantification and Statistical Analysis, and Additional Resources, in the required order and with the reagent transparency Molecular Cell reviewers demand.
 ---
 
 # STAR Methods (molcell-star-methods)
@@ -9,23 +9,30 @@ description: Use to build Molecular Cell's mandatory STAR Methods — the Key Re
 
 - The manuscript has a free-text Methods section (Molecular Cell requires STAR Methods).
 - There is no **Key Resources Table**, or reagents lack identifiers/RRIDs/catalog numbers.
-- The **Resource Availability** block is missing one of its required subsections.
+- The **Resource Availability** section is missing, misplaced, or lacks one of its required subsections.
 - Statistics are scattered in legends with no consolidated analysis section.
 
 **STAR Methods = Structured, Transparent, Accessible Reporting.** It is a Cell Press signature and is **mandatory** at Molecular Cell. Because Molecular Cell papers live or die on reagent- and construct-level detail, this is the single most scrutinized methods deliverable.
 
-## Mandatory STAR Methods structure (exact order)
+> **Timing:** the first submission has no fixed format. Cell Press asks for these components at revision, though the initial manuscript must already give enough experimental detail to be judged.
+
+## Required structure
+
+**Resource Availability is now a main-text section**, placed after the Discussion and before the Acknowledgments, not a STAR Methods subsection. It has three required subsections:
+
+- **Lead Contact** (exactly one, who must also be a corresponding author)
+- **Materials Availability**
+- **Data and Code Availability**
+
+**STAR Methods**, after the figure legends and tables, in this order:
 
 1. **Key Resources Table (KRT)**
-2. **Resource Availability** — required subsections:
-   a. **Lead Contact**
-   b. **Materials Availability**
-   c. **Data and Code Availability**
-3. **Experimental Model and Subject Details** (or **Experimental Model and Study Participant Details**)
-4. **Method Details**
-5. **Quantification and Statistical Analysis** (QSA)
+2. **Experimental Model and Study Participant Details**
+3. **Method Details**
+4. **Quantification and Statistical Analysis** (QSA)
+5. **Additional Resources** (websites, clinical trial registry numbers and links)
 
-> Some versions add **Additional Resources** at the end. Confirm the current Cell Press STAR Methods structure and headings.
+> Headings per the [STAR Methods guide for authors](https://www.cell.com/pb-assets/journals/research/cell/methods/Methods_Guide_general-1678470557763.pdf) dated April 10, 2026 (read 2026-12-28). Method Details is required for every manuscript; omit another heading only if it does not apply. Subheadings: at most two levels, at most 45 characters, unnumbered.
 
 ## 1. Key Resources Table (KRT)
 
@@ -58,7 +65,7 @@ Rules:
 - [ ] Deposited data list the **accession/DOI** for *this paper's* data (see `molcell-data`).
 - [ ] Software lists version and an identifier (RRID:SCR___ or DOI); custom code points to its archived repository.
 
-## 2. Resource Availability (required subsections)
+## 2. Resource Availability (main-text section, required subsections)
 
 - **Lead Contact** — one named corresponding author who fields resource/reagent requests, with email.
 - **Materials Availability** — how unique reagents (plasmids, cell lines, antibodies, purified proteins, mouse lines) are shared, via Addgene/repository or under an MTA; or "This study did not generate new unique reagents."
@@ -66,7 +73,7 @@ Rules:
 
 All subsections must be present even when the answer is "none/not applicable."
 
-## 3. Experimental Model and Subject Details
+## 3. Experimental Model and Study Participant Details
 
 Organisms, strains, cell lines (sex, age, source, passage, authentication, mycoplasma), yeast/bacterial genotypes, recombinant expression hosts, patient/participant details (with ethics approvals and consent), housing and husbandry. State IRB/IACUC approvals and protocol numbers here.
 
@@ -83,7 +90,7 @@ A consolidated section: for each quantified result, the **statistical test**, de
 ```
 【KRT present】 yes/no — categories covered; antibodies w/ Cat#+RRID; purified proteins w/ constructs; deposited data w/ accession
 【Resource Availability】 Lead Contact ☐ / Materials Availability ☐ / Data & Code Availability ☐
-【Exp. Model & Subject Details】 organisms/lines/hosts/participants + ethics (IRB/IACUC)? yes/no
+【Exp. Model & Study Participant Details】 organisms/lines/hosts/participants + ethics (IRB/IACUC)? yes/no
 【Method Details】 reproducible, KRT-linked, purification/reconstitution described? yes/no
 【QSA】 per-result test + n-definition + dispersion + software + structure/genomics stats? yes/no
 【Gaps】 [...]

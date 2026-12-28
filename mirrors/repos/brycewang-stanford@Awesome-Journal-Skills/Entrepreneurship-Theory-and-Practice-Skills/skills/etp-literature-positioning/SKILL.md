@@ -1,7 +1,6 @@
 ---
 name: etp-literature-positioning
-description: Use when staking the contribution of an Entrepreneurship Theory and Practice (ETP) manuscript against the entrepreneurship frontier and its sibling journals (JBV, SEJ, AMJ, Research Policy).
-Locates the gap and the conversation; it does not build the mechanism (etp-theory-development) or sharpen the headline claim (etp-contribution-framing).
+description: Use when staking the contribution of an Entrepreneurship Theory and Practice (ETP) manuscript against the entrepreneurship frontier and its sibling journals (JBV, SEJ, AMJ, Research Policy). Locates the gap and the conversation; it does not build the mechanism (etp-theory-development) or sharpen the headline claim (etp-contribution-framing).
 ---
 
 # Literature Positioning (etp-literature-positioning)
@@ -44,7 +43,7 @@ Pick the strongest move your evidence supports — and only that move. ETP punis
 
 | Sibling | Their center of gravity | Your ETP defense |
 |---------|------------------------|------------------|
-| **JBV** | Broad, multidisciplinary, narrative-tolerant venturing | "We build tight theory with a practice implication, ETP's dual mandate" |
+| **JBV** | Broad, multidisciplinary, narrative-tolerant venturing | "We build tight theory with a practice implication" |
 | **SEJ** | Strategy of entrepreneurial firms; advantage, scaling | "Our contribution is entrepreneurship theory, not competitive strategy" |
 | **AMJ** | General management theory | "Entrepreneurship is the theory here, not just the setting" |
 | **Research Policy** | Innovation systems, R&D, policy | "Our unit is founders/ventures, not the innovation system" |

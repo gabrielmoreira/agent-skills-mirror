@@ -1,5 +1,5 @@
 interface:
   display_name: "Perf Hunter"
-  short_description: "Hunt a codebase for big wins in speed, CI time, or costs and open a measured pull request for each"
+  short_description: "Hunt a codebase for big wins in speed, CI time, and costs and open a measured pull request for each"
 policy:
   allow_implicit_invocation: false

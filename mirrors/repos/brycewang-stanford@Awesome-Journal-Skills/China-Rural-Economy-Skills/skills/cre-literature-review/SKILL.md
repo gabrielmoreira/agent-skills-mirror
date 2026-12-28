@@ -1,6 +1,6 @@
 ---
 name: cre-literature-review
-description: Use when drafting or revising the literature-review section for a 《中国农村经济》 manuscript, when the Chinese / English reference balance is off, or when canonical 三农 theory references are missing. 本技能服务于《中国农村经济》(China Rural Economy, CRE)。
+description: Use when drafting or revising the literature-review section for a 《中国农村经济》 manuscript, when the Chinese / English reference balance is off, or when canonical 三农 theory references are missing. 本技能服务于《中国农村经济》(Chinese Rural Economy, CRE)。
 ---
 
 # 中国农村经济文献综述（cre-literature-review）
@@ -21,13 +21,13 @@ description: Use when drafting or revising the literature-review section for a �
 
 ### 与综合经济学期刊综述的差异
 
-《中国农村经济》尤其看重**三农领域文献是否到位**：既要有国际理论与方法文献，也要充分对话国内农经学界的权威研究。一篇只引国际顶刊、不引国内农经经典的稿件，会被审稿人认为"未扎根本土文献"。
+《中国农村经济》尤其看重**三农领域文献是否到位**：既要有国际理论与方法文献，也要充分对话国内农经学界的权威研究。只引国际期刊、不引国内农经经典的稿件，容易显得未扎根本土文献（本包判断）。
 
 ## 中外文献配比
 
 经验法则（具体不必拘泥，导向是"中外并重 + 理论扎实"）：
 
-- 总引文 40–80 条（投稿前请到官网"投稿须知"核对当年参考文献条数上限）
+- 总引文 40–80 条（经验值；官网未规定条数上限，2026-12-27 复核）
 - 中文文献占比 **40%–60%**（三农领域本土实证不能缺位）
 - **理论文献占比 ≥ 20%**（理论推导 / 综述，不是实证应用）
 - 五年内文献占比 **≥ 40%**

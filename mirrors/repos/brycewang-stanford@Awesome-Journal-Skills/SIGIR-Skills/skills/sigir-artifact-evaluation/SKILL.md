@@ -13,7 +13,7 @@ skill covers packaging that artifact — and the routing decision that comes fir
 
 ## Routing: artifact-in-paper vs Resources paper
 
-SIGIR explicitly forbids double-dipping (2026 policy page; SIGIR 2027 Resource call: "a
+SIGIR explicitly forbids double-dipping (2026 and 2027 policies pages; SIGIR 2027 Resource call: "a
 resource paper and a paper in another track may not describe the construction of the
 same resource"). Decide ownership:
 
@@ -22,6 +22,7 @@ same resource"). Decide ownership:
 | Code/runs that back a method claim | Repository cited from the full/short paper |
 | New corpus/judgments, and the *resource itself* is the contribution | Resource track (6 pages + refs, **single-anonymous**; SIGIR 2027, as in 2026) |
 | New resource used incidentally by a method paper | Method paper cites it; release separately; do not also submit it as a Resource paper in the same cycle |
+| A deployed system and what it taught you | Industry Track (SIGIR 2027: papers up to 10 pages, single-anonymous) |
 | Reproduction study of published results | Reproducibility and Replicability track (SIGIR 2027: 9 pages + refs, double-anonymous) |
 
 The anonymity asymmetry matters operationally: Resources reviewers may inspect the
@@ -78,6 +79,10 @@ If you built topics, judgments, or a corpus:
 
 ## Anonymized review packaging (full/short papers)
 
+SIGIR 2027 accepts code and data links only through anonymous repositories; an identifying link is a
+desk-reject trigger (policies page, checked 2026-12-27). A public arXiv preprint is allowed, so the
+mirror must not point to it.
+
 - Mirror the repo to an anonymous host; scrub commit history (fresh export, not a
   redacted clone), usernames in paths, and institution-specific cluster scripts.
 - Keep the mirror **small and runnable**: reviewers grant minutes, not hours. The
@@ -106,8 +111,8 @@ Observed failure modes, in descending frequency:
   DOI (Zenodo or institutional) for the frozen state the paper describes.
 - Register resources where the community looks: `ir_datasets` integration, a
   Hugging Face dataset card, or TREC-adjacent registries as fits the artifact.
-- Badging: ACM defines artifact badges, but whether SIGIR applies them this cycle was
-  not verifiable (待核实) — treat badges as optional polish, run-file hygiene as core.
+- Badging: ACM defines artifact badges, but no SIGIR 2027 call or policies
+  page offers them (read 2026-12-28) — treat badges as optional polish, run-file hygiene as core.
 
 ## Output format
 

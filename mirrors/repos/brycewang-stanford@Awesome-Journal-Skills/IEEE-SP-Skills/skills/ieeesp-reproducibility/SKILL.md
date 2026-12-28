@@ -53,15 +53,15 @@ target later.
 
 ## When ethics limits release, say exactly what and why
 
-S&P reviewers accept withheld material when the reasoning is specific:
+Give a specific reason for anything withheld:
 
 - "Exploit for CVE-pending issue withheld until the fix ships; released to
   reviewers via the chairs on request" beats a silent gap.
 - User-derived datasets: describe schema and collection so others can
   re-collect ethically, even when raw data cannot ship.
 - Never fabricate openness — a promised-but-empty repository found during
-  review or after publication is a reputation event, and at this venue
-  reviewers do check.
+  review or after publication damages
+  the authors' credibility.
 
 ## Cheap habits that pay at rebuttal time
 
@@ -77,7 +77,7 @@ S&P reviewers accept withheld material when the reasoning is specific:
 ## What this venue does not require
 
 Keep effort calibrated: S&P has no submission-time reproducibility checklist
-in the verified 2026/2027 materials (待核实 each cycle), artifact evaluation
+in the 2027 CFP (read 2026-12-27; recheck each cycle), artifact evaluation
 is post-acceptance and optional, and appendices are explicitly not
 guaranteed reader attention. The reproducibility work above is therefore
 aimed at three audiences in order: your own rebuttal, the shepherd, and the

@@ -8,7 +8,7 @@ description: Use when finalizing regression tables and figures for an Economic-R
 ## 触发时机
 
 - 主表 8 列以上，审稿人吐槽"信息密度过高"
-- 表格用了边框 / 阴影 / 颜色 —— 不符合《经济研究》规范
+- 表格用了左右边框 / 阴影 / 颜色
 - 图形分辨率不足 / 配色不专业
 
 ## 表格规范（三线表 / booktabs）
@@ -37,7 +37,7 @@ R²               0.213    0.247    0.251
 ### 严守约束
 
 - **列数克制**（经验值约 ≤6 列；信息密度过高时拆表，以投稿当期官网为准）
-- **三线表**：顶线粗、中线细、底线粗，无竖线
+- **三线表**：顶线粗、中线细、底线粗，无竖线（经验值；官网体例范本的示例表左右不封边，但带内部横竖线，官方未明文要求三线表）
 - 制表用代码导出（`esttab`/`outreg2`），不手抄；见 `resources/code/stata/09_tables.do`
 - 显著性标记 `*** ** *` 统一用三档
 - 标准误在系数下方括号内，**不要用 t 值或 z 值**
@@ -78,7 +78,7 @@ R²               0.213    0.247    0.251
 ### 必备结构
 
 - 字体：宋体 / Times New Roman 9–11 pt
-- 颜色：黑白 + 1–2 种主色调（推荐深蓝 / 暗红）
+- 颜色：**黑白图** [官：体例范本]，用线型、标记和灰度区分
 - 分辨率：≥ 300 dpi
 - 图号 + 图名在**图下方**
 - 注释：必须有数据来源 + 关键变量定义
@@ -94,7 +94,7 @@ R²               0.213    0.247    0.251
 ## 执行桥（StatsPAI / Stata MCP）
 
 表格图形**从拟合结果生成**，不要手抄数字。完整映射见
-[`execution-with-mcp`](../../resources/shared/empirical-methods/execution-with-mcp.md)。《经济研究》是中文经济学顶刊，识别可信度通常是约束；交错 DID、弱工具稳健 IV、RDD 与机制检验。
+[`execution-with-mcp`](../../resources/shared/empirical-methods/execution-with-mcp.md)。《经济研究》是综合性经济学期刊，识别可信度通常是约束；交错 DID、弱工具稳健 IV、RDD 与机制检验。
 
 - **表：**`etable`（多列）或 `did_summary_to_latex` 直接从 `result_id` 生成。
 - **图：**`plot_from_result` / `enhanced_event_study_plot` / `event_study_table`，坐标单位与

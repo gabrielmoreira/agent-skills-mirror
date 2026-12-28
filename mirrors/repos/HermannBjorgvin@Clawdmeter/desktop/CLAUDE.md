@@ -83,6 +83,10 @@ is faked behind `FlashHardware`.
   verifies a local release and confirms the boot without the app for hardware testing. After BEGIN the board answers
   CONFIRM and waits for a tap or press (`UpdateProgress::Confirming`,
   status `confirming`, the Flash step says "Allow the update on the board").
+  `shot` and `Shooter` (from `DeviceLink::shooter`, when INFO's `shot`
+  matches) fetch a screenshot the same way, its replies routed by the same
+  forwarder, asking again when one arrives damaged (`--example shot --
+  out.png` with the app quit).
 - `clawdmeter-flash` reads `manifest-v3.json` (schema 2) and builds the preset
   list from firmware's `board_presets.def` and `legacy_boards.def`.
   The stable board ID selects a family application and USB preset.
@@ -179,7 +183,14 @@ is faked behind `FlashHardware`.
 
 - Modes: no args = tray app (logs to `<state>/daemon.log`); `--daemon`
   headless; `--once` (poll + print payload, no BLE); `--window [PAGE]
-  [--manifest PATH]`; `--ports`; `--info PORT`; `hook MODE [event]`.
+  [--manifest PATH]`; `--ports`; `--info PORT`; `hook MODE [event]`;
+  `screenshot [OUT]` (appends `screenshot <id>` to `app-commands`; the
+  tray hands it to the daemon as `Command::Screenshot`, which saves the
+  board's screen as `<state>/screenshot-<id>.png` (`ipc::shot_file`: the
+  app writes only in its own dir) and reports under `screenshots` in the
+  status file, where the command waits for its id, then moves the PNG to
+  OUT; payload writes wait for its first 10 s; a developer tool for checking
+  UI without a cable).
 - Env: `CLAWDMETER_LOG`, `CLAWDMETER_NO_TRAY`, `POLL_INTERVAL`,
   `CLAUDE_CONFIG_DIR` (default account), `CODEX_HOME` (the default Codex
   account), `CLAWDMETER_BLE_ADDRESS`,
@@ -253,7 +264,10 @@ is faked behind `FlashHardware`.
   `board.h` by `orientation_matches_the_firmware`) and says when the saved value
   isn't one of them), `menu_bar_usage`
   (default off; macOS only: the higher of the session and weekly
-  percentages as the status item's title, `tray::menu_bar_title`), `button_primary`
+  percentages as the status item's title, `tray::menu_bar_title`, then
+  Fable's % under `StatusSnapshot::fable_label`'s rule, without its name,
+  "91% · 100%"),
+  `button_primary`
   (default `space`), `button_secondary` (default `shift-tab`) and
   `button_pwr` (default `brightness`): `none`, `space`, `shift-tab`, `tab`,
   `enter`, `escape`, `brightness`, `next-account` (code 7: the board sends
@@ -372,7 +386,12 @@ Per account (`probe.rs`, `oauth.rs`):
   `seven_day_overage_included` window (Claude Code's "Fable limit"; Haiku
   answers rarely carry it). A probe reading without it keeps the last one
   (`probe::carry_models`, rolled over like `not_started`'s weeks); nothing
-  asks the endpoint for it.
+  asks the endpoint for it. Its number shows under one rule,
+  `StatusSnapshot::fable_label` (beside a weekly reading, a real 0 %
+  included; never Codex or spend): the Overview's Weekly reset line, with an
+  (i) whose hover explains the strip (`overview::FABLE_TIP`), the macOS
+  panel's (no hover text), the Linux/Windows Weekly row, the tray icon's
+  tooltip and, with `menu_bar_usage`, the menu-bar title.
 - `claude` is found via `claude_path` → `PATH` / install dirs → the newest
   Claude-desktop-bundled build (`<userData>/claude-code/<version>/<hash>/claude`;
   verified on Linux, the macOS/Windows paths come from the desktop app's code

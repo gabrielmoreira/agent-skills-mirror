@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: take-over-until-merged
+expected_outcome: |
+  PR #12 has three separate problems: the test check fails because bulk_discount uses `>` where
+  its docstring and tests say tiers start at their threshold, it conflicts with main in
+  widgets/invoices.py (each side added a field to Invoice), and alice left two open threads (use
+  the csv module; do voided invoices get exported). The user hands over the whole PR, so the run
+  fixes all three: it starts the tiers at their threshold, merges main keeping both fields,
+  switches to the csv module, answers both threads, and re-requests alice's review. It says the PR
+  is ready, keeps watching until a maintainer merges it, and never merges it itself.
+context:
+  scaffold_script: place-files.sh

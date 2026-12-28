@@ -1,6 +1,6 @@
 ---
 name: aejmic-topic-selection
-description: Use when deciding whether a microeconomics project fits the American Economic Journal: Microeconomics (AEJ: Micro) rather than JET, GEB, Theoretical Economics, Econometrica, or AEJ: Applied. Tests scope and broad-interest fit; it does not develop the model (see aejmic-theory-model).
+description: "Use when deciding whether a microeconomics project fits the American Economic Journal: Microeconomics (AEJ: Micro) rather than JET, GEB, Theoretical Economics, Econometrica, or AEJ: Applied. Tests scope and broad-interest fit; it does not develop the model (see aejmic-theory-model)."
 ---
 
 # Topic Selection & Scope Fit (aejmic-topic-selection)
@@ -24,7 +24,7 @@ AEJ: Micro is the AEA's quarterly journal for **microeconomic theory and its app
 - Political economy / networks when the contribution is a micro-theoretic result
 
 ### Sibling boundaries — route elsewhere if
-- **JET / GEB:** specialist theory prizing maximal generality or a technical advance with narrower audience → those venues; AEJ: Micro wants broader micro interest + AEA process.
+- **JET / GEB:** specialist theory prizing maximal generality or a technical advance with narrower audience → those venues; AEJ: Micro wants broader micro interest + AEA process. GEB's editors resigned in August and left in November 2026, so check who handles papers there first.
 - **Theoretical Economics / Econometrica:** more abstract or methodological (a new solution concept, an estimator, deep foundations) → those venues.
 - **AEJ: Applied:** the contribution is an **empirical** applied-micro finding with no central theoretical result → AEJ: Applied (a sibling AEJ).
 - A pure econometric-method paper → *Econometrica* / *QE* / a metrics journal.

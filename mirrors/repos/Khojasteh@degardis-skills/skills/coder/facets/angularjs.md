@@ -2,8 +2,6 @@
 title: AngularJS
 category: Framework and library
 x-claim-provenance:
-- claim: AngularJS support officially ended in January 2022.
-  source: https://docs.angularjs.org/misc/version-support-status
 - claim: Code the browser calls outside the AngularJS execution context modifies the model without AngularJS being aware until execution enters the context through $apply; AngularJS APIs such as $http, $timeout, and $interval do this implicitly, while custom event callbacks and third-party library callbacks need it explicitly; the $digest loop keeps iterating until the $evalAsync queue is empty and the $watch list detects no changes.
   source: https://github.com/angular/angular.js/blob/master/docs/content/guide/scope.ngdoc
 - claim: The infdig error is thrown when the model becomes unstable and each $digest cycle triggers a state change and another cycle, past a maximum iteration count configured through $rootScopeProvider.
@@ -12,7 +10,7 @@ x-claim-provenance:
   source: https://github.com/angular/angular.js/blob/master/docs/content/guide/di.ngdoc
 ---
 
-AngularJS support officially ended in January 2022. The configured AngularJS version, module graph, annotation or minification strategy, routing, promise implementation, and third-party directive set decide which APIs and migration boundaries are available.
+The configured AngularJS version, module graph, annotation or minification strategy, routing, promise implementation, and third-party directive set decide which APIs and migration boundaries are available.
 
 AngularJS notices model changes only through its digest. Code the browser calls outside the AngularJS execution context, such as a custom event callback or a third-party library callback, changes the model without AngularJS knowing until execution enters the context through `$apply`, which `$http`, `$timeout`, and `$interval` do on their own. The `$digest` loop then re-runs watchers until the model stops changing, and a model that never stabilizes exceeds the configured iteration limit and throws. Scope ownership, two-way binding, watcher scheduling, digest integration, directive compile and link behavior, transclusion, HTTP interceptors, and form validation are observable responsibilities rather than implementation details, and an extra digest or timeout can mask an ownership defect rather than repair it.
 

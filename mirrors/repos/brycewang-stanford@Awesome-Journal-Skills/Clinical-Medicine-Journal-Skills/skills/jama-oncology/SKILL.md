@@ -52,7 +52,7 @@ the live JAMA Oncology author instructions.
 - Trials must be adequately powered with a prespecified primary endpoint; overall
   survival and validated surrogates are preferred, and surrogate-only endpoints need
   explicit justification of clinical relevance.
-- The applicable reporting guideline and checklist are required: CONSORT for trials,
+- The applicable reporting guideline must be followed: CONSORT for trials,
   STROBE for observational/registry studies, PRISMA for systematic reviews, REMARK-style
   rigor for tumor-marker work.
 - Trials require prospective registration; registration number, protocol, and
@@ -83,12 +83,30 @@ the live JAMA Oncology author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE and JAMA Network
   anchors, then cite the current JAMA Oncology page you checked.
-- Search the live site for "JAMA Oncology instructions for authors" and follow the
-  current version.
+- Official author guidelines:
+  https://jamanetwork.com/journals/jamaoncology/pages/instructions-for-authors (read
+  2026-12-27 in the archive snapshot of 2026-12-21; the live site refuses automated
+  reads).
+- Verified essentials, as of that snapshot. Original Investigation: 3000 words of text,
+  at most 5 tables/figures, structured abstract up to 350 words, Key Points of 75-100
+  words. Research Letter: 800 words, 10 references, 2 small tables/figures, no abstract
+  or Key Points. Brief Report: 1200 words recommended, at most 3 tables/figures and 15
+  references, structured abstract and Key Points.
+- Review is single-anonymized. Causal language (including "effect" and "efficacy") is
+  reserved for randomized trials; every other design, including meta-analyses of trials,
+  must report associations.
+- Trials need registration, the full protocol with statistical analysis plan, and a
+  completed checklist (CONSORT, or TREND if nonrandomized); systematic reviews and
+  meta-analyses need a completed PRISMA checklist (MOOSE for meta-analyses of
+  observational studies). For other designs the guide says to follow the EQUATOR
+  guideline without asking for a checklist upload. All research needs a Data Sharing
+  Statement. Observational data older than 5 years at submission get lower
+  priority unless justified.
+- Fees: none for the public-access option; optional open access costs US$6000.
 - Re-check article types and word/reference/table limits, structured-abstract and Key
   Points format, and the JAMA Network statistical-reporting requirements.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA), the
-  data-sharing statement, and protocol/SAP submission.
+- Confirm trial registration, the reporting guideline and any checklist to upload (see
+  above), the data-sharing statement, and protocol/SAP submission.
 - Re-check IRB/ethics and consent statements, ICMJE authorship and conflict-of-interest
   disclosure (industry ties are scrutinized in oncology), funding, and AI-use disclosure.
 - If the live official instructions conflict with this skill, the official instructions
@@ -98,7 +116,7 @@ the live JAMA Oncology author instructions.
 
 - [ ] The study answers a decision-relevant cancer question with a clinically meaningful endpoint and net-benefit framing.
 - [ ] The primary endpoint is prespecified; survival/toxicity are reported with absolute and relative measures and adequate follow-up.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA) is completed and attached.
+- [ ] The correct reporting guideline is followed, with the completed checklist attached for trials (CONSORT/TREND) and systematic reviews (PRISMA/MOOSE).
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Registry/real-world analyses address immortal-time, selection, and indication bias; biomarkers are independently validated.
 - [ ] IRB/consent, ICMJE disclosures (including industry funding), and a data-sharing statement are prepared.
@@ -114,7 +132,7 @@ the live JAMA Oncology author instructions.
 
 ## Re-routing decision
 
-- ESMO-society readership or European practice framing → `annals-of-oncology`.
+- Systemic-therapy or translational study for medical oncologists, or ESMO-guideline framing → `annals-of-oncology` (ESMO, with the Japanese Society of Medical Oncology).
 - Broadly practice-changing, top-tier cancer trial → general medicine (`jama` / NEJM / The Lancet in the natural-science bundle).
 - General internal-medicine relevance over oncology specialty → `jama-internal-medicine`.
 - Cancer imaging with an imaging-method core → `radiology`.

@@ -42,9 +42,14 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Entrepreneurship Theory and Practice submission guidelines / SAGE author guidelines" and follow the current version.
-- Re-check word/length limits, abstract format, anonymization for double-blind review, reference style, and article-type rules (empirical, conceptual).
-- Re-check current open-science, data-availability, and AI-use disclosure policies, and any open special-issue calls.
+- Official author guidelines: https://journals.sagepub.com/author-instructions/ETP (taken from the ETP depth pack's source map, verified 2026-12-27; SAGE refuses automated reads, so that map used an archive snapshot of 2025-06-24 plus search renderings of the current page).
+- Verified essentials, as of that date:
+  - Double-anonymized review; the journal does not accept reviewer recommendations from authors.
+  - Original Articles typically at most 40 pages, all inclusive; unstructured abstract of 100 words (papers that miss this are not considered); 2-5 keywords; APA references. Research Briefs are shorter, but the page gives two different limits (20 pages plus tables and references, and 25 pages), so ask the office.
+  - Required: cover letter, title page with a Statements and Declarations section (ethics, consent, conflicts, funding, data availability), and an ORCID iD for the submitting author. Per ETP's undated Dataset Guidelines (https://journals.sagepub.com/pb-assets/cmscontent/ETP/ETP_%20Dataset_Guidelines-1562010339180.pdf), the cover letter lists all prior or ongoing work from the same dataset, with a comparison table.
+  - No fee to submit or publish; open access is optional and paid.
+- Re-check SAGE's generative-AI policy and any open special-issue calls; neither was verified.
+- For the full workflow install `entrepreneurship-theory-and-practice-skills`.
 - If the live official instructions conflict with this skill, the official instructions win.
 
 ## Pre-submission self-check
@@ -66,8 +71,8 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - A paper centered tightly on the venturing process / opportunity with strong empirics → `journal-of-business-venturing`.
 - Entrepreneurship with a firm-strategy/performance core → `strategic-management-journal`; theory-driven management empirics → `academy-of-management-journal`.
-- Pure management theory beyond entrepreneurship → `academy-of-management-review`; entrepreneurship-stream review → `academy-of-management-annals`.
-- Org theory of new organizations → `organization-science`; broad management empirics → `journal-of-management-en`; European theory-method → `journal-of-management-studies` or `organization-studies`; international entrepreneurship → `journal-of-international-business-studies`; innovation-driven venturing → `research-policy`.
+- Pure management theory beyond entrepreneurship → `academy-of-management-review`; entrepreneurship-stream review → `academy-of-management-annals` (proposals only).
+- Org theory of new organizations → `organization-science`; broad management empirics → `journal-of-management-en`; European theory-method → `journal-of-management-studies` or, for empirical papers only, `organization-studies`; international entrepreneurship → `journal-of-international-business-studies`; innovation-driven venturing → `research-policy`.
 
 ## Output format
 

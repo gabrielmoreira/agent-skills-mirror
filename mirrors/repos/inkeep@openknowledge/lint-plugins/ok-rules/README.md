@@ -112,7 +112,7 @@ Retired names are only for recognizing or moving old data and reserving those na
 After pruning, the highest remaining `seq` can give the wrong document head.
 DocLog alone owns `doc_log_state`, head reads and inserts of updates and keyframes, including their chunks.
 Seed tests through DocLog unless the test needs a state it would refuse or one that predates it.
-Review any new helper exemption against the [log seeding allowlist](tests/no-doclog-bypass.uncached.test.mjs).
+A new log-seeding helper needs two entries, in the same order: its path excluded in [`scope.mjs`](scope.mjs) and listed in [`LOG_SEEDING_HELPERS`](tests/no-doclog-bypass.uncached.test.mjs).
 
 ### `path-conditional-map-driven-origin`
 
@@ -147,6 +147,10 @@ For another use of a name already stored there, call the existing local function
 3. Move entries with renamed or split files and lower each changed entry to the actual count.
    Remove the entry at zero and never increase the total for existing storage kinds.
    When the list empties, remove it together with its uses in the rule and upstream check.
+
+The rule also refuses the IndexedDB cursor directions `nextunique` and `prevunique`, in listed files too.
+Safari 26 fails to open one where nothing would be found ([WebKit/WebKit#69619](https://github.com/WebKit/WebKit/pull/69619)), and no engine our tests run in shows it.
+Remove this case when Safari 26 is no longer supported.
 
 Review storage a dependency writes under its own names separately.
 1. When the accessor gains a storage kind, add it to `RAW_BROWSER_STORAGE` in [browser-storage-forms.mjs](browser-storage-forms.mjs) with fixture cases in the same change.
@@ -321,12 +325,11 @@ For a row with body text, signal status with a border and an icon or title becau
 Keep `left-1/2` paired with `-translate-x-1/2` for centering because the translation keeps pulling the same way in right-to-left layouts.
 `inset-x-*` already uses the inline axis.
 
-1. To clear a backlog file, replace directional margins `ml/mr` with `ms/me`, padding `pl/pr` with `ps/pe` and insets `left/right` with `start/end`.
-2. Then remove the file header and check the layout in a right-to-left locale.
+To clear a backlog file, do what its header says and check the layout in a right-to-left locale.
+Look at borders too: the rule doesn't report `border-l` or `border-r`, and they stay on their side.
 
 ### `no-raw-html-interactive-element`
 
-Before using a missing kit control, run `pnpm dlx shadcn@latest add <name>` from `packages/app`.
 For a field that should look like text until focus, use `PLAIN_FIELD_CLASS` with `Input` or `Textarea`.
 A hidden file picker or a control drawn by another library can require a raw tag.
 Explain that one tag with a [line directive](#suppression), never a file header.
@@ -391,10 +394,7 @@ Keep production loads deferred until render or an explicit preload.
 
 ### Playwright fixed waits
 
-Outside `packages/app/tests/stress`, a test that requires a particular duration may keep `waitForTimeout`.
-Put `// oxlint-disable-next-line eslint-js/no-restricted-syntax -- <why this duration>` immediately above that wait.
-The exception never applies to app stress tests.
-A delay to give the UI time to catch up can still expire under load.
+A delay that gives the UI time to catch up can still expire under load.
 See [the config rule's cases](../oxlint-config-bans.uncached.test.mjs).
 
 ### `playwright-prefer-to-have-count`
@@ -454,7 +454,6 @@ Include the closest valid example to a violation.
 
 Use [the microcopy test](tests/microcopy-ellipsis.uncached.test.mjs) as the template for `tests/<rule-name>.uncached.test.mjs`.
 For a TypeScript rule, name the test `tests/<rule-name>.uncached.test.ts`.
-A cached package test can replay a pass after only the plugin or config changes.
 Run the test in the uncached tier so [lintOkRulesFixture](../../test-support/read-ok-rules-config.test-helper.ts) receives the shared fixture report.
 If several rules lose diagnostics on one fixture, check for a thrown rule or a parse failure before changing expectations.
 

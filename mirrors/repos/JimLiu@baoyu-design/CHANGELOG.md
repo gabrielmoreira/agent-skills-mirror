@@ -8,6 +8,84 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.40.0] - 2026-12-27
+
+Docs can hold formulas inside a sentence, and diagrams, formulas, tables and Markdown written in code blocks look the same in Word, PDF, HTML and WeChat as on the page. How you work on a published artifact is now in the menu under its title.
+
+### Added
+
+- Docs: formulas in a sentence, a list, a heading or a table cell. Type LaTeX between dollar signs, or pick **Inline formula** in the slash menu. Prices, names in code and the dollar signs a doc already has stay as they are. Agents write `$…$` in Markdown. See [docs/types/docs.md](docs/types/docs.md) ([#223](https://github.com/openartifactsai/open-artifacts/issues/223), thanks [@YIDAISZ](https://github.com/YIDAISZ)).
+- Docs: Mermaid, LaTeX, CSV and Markdown code blocks are drawn in Word, PDF and HTML exports, in articles for WeChat and in **Copy HTML**. They went there as their source. Diagrams and formulas need Chrome on the computer that makes the file; without it they stay as source, and the notes say how many.
+- Docs: a label in a diagram, or words in a drawn block, can be commented on. A diagram can be copied as a picture or saved as PNG from the block’s menu.
+- Local copies: **Open on this computer** in the title’s menu on the site’s page, when you opened it by its link and it does not know your computer. It opens the artifact there in a new tab, which asks before it switches to a local copy. It needs Open Artifacts 0.39 or later running on that computer. See [docs/sharing.md](docs/sharing.md#a-local-copy-on-your-computer).
+
+### Changed
+
+- Local copies: what the mark beside the title said and did is in the menu under the title: **Local copy** or **Live editing** and how it stands, **Sync now**, the switch between the two, and the site’s page. Beside the title only live work shows, as an icon. **Sync now** leaves the menu open and shows how it goes. A local copy that waits for you (a conflict, a sign-in or a sync that failed) says so once in a message with the step to take.
+- Docs: a code block that shows a drawing starts with its source closed. **Source** opens it, **Copy code** copies it either way, and the dots at its left have the block’s menu and drag it. When the source can’t be drawn, the last drawing stays and **Revert** brings back what it was made from.
+- Docs: long lines of code wrap. **Disable word wrap** keeps them whole for your own view.
+- Start form: the box for your material is larger and takes an address, text or files, dropped, pasted or picked. Pasted text over 20,000 characters is added as a file, whole; it was cut before. The prompt lists the options first and the material last.
+- The title’s menu scrolls when it is taller than the window.
+
+### Integrators
+
+- `types.thirdParty: 'scriptless'` looks only at a template’s starter files for the types your app offers. A template on Motion or Page without starter files is offered now, and one whose page starter has a script is offered for its other types by an app that leaves Page out ([#218](https://github.com/openartifactsai/open-artifacts/issues/218), thanks [@thinkingjimmy](https://github.com/thinkingjimmy)). See [docs/integrating/host-app.md](docs/integrating/host-app.md#templates-without-code).
+- The prompt of a template’s start form puts what a `source` or `files` input was given last, in a tag named by the input that carries its label, each file as `<file>`. See [docs/custom-types.md](docs/custom-types.md).
+
+## [0.39.0] - 2026-12-27
+
+An artifact you published says whether you are editing it live or in a local copy and switches between the two in one press, your agent can put a doc in your WeChat drafts by itself, and wide Mermaid diagrams can be read, zoomed and moved.
+
+### Added
+
+- Local copies: beside the title, **Local copy** or **Live editing** says how you are working on a published artifact, at the same place on your computer’s page and on the site’s. Its menu switches between the two; both ways wait until the page has saved, and coming back from the site brings the newest version and opens it at the same place. **Sync** is a button of its own that stands out when there is something to send or bring, and becomes **Settle** or **Sign in** when that is the next step. The library and the tabs of Open Artifacts Desktop mark what is live. The site has to be updated for its page to show this. See [docs/sharing.md](docs/sharing.md#a-local-copy-on-your-computer).
+- Docs: ask your agent to put a doc in your WeChat drafts, with its cover, author, summary and comment settings. It may do so whatever the agent permissions are, once you set the account up; publishing stays yours. **Only followers can comment** is a new setting. See [docs/send.md](docs/send.md#ask-your-agent-to-send-it).
+- Docs: **Let agents send here** lets agents send to one target, such as Feishu, Google Docs or a program of yours, without allowing them to share. It is off until you turn it on.
+- Docs: **View larger** on a Mermaid diagram opens it over the page to zoom and move, also in Viewing and on a phone ([#223](https://github.com/openartifactsai/open-artifacts/issues/223), thanks [@YIDAISZ](https://github.com/YIDAISZ)).
+- Templates: a card says which types the template makes, its license when that is not MIT, and its installs. Its details list version, license, author, source and what the start form asks, and **Copy prompt** is on the card, in the quick look, in the details and beside **Start**. See [docs/library.md](docs/library.md).
+
+### Changed
+
+- Docs: a wide Mermaid diagram reaches into the right margin, and scrolls sideways where its words would otherwise be too small to read.
+- Docs on a phone: the toolbar for selected words is a strip above the keyboard with **Comment** always in reach, clear of the system’s own menu. On a tablet it floats further from the words ([#222](https://github.com/openartifactsai/open-artifacts/issues/222), thanks [@julee](https://github.com/julee)).
+- Start form: **Make it as** starts on Auto, so the agent chooses what to make a template as unless you pick. Agents ask only for what a template requires, and settle the rest from your material.
+
+### Fixed
+
+- Comments: marks you draw while a comment is being sent stay. They were cleared with the comment’s own marks.
+- Comments: a Claude Code session that used an artifact in the last 24 hours can be picked under **Send to**, also when another session owns the artifact.
+- Sites: a page left open for more than 12 hours says that it no longer gets updates and offers **Reload**. It kept asking the site and said nothing.
+- Sites: **Only live** goes from a doc’s or a sheet’s menu once its site was updated.
+- Docs on a phone: a new comment opens above the keyboard, not behind it.
+- Desktop: with **Update all** on the Agent plugins page, each row says it is updated as soon as it is.
+
+### Integrators
+
+- `GET /api/open-artifacts.harnesses`: an entry of `recent` can have `running`, a session in a turn that used an artifact in the last 24 hours and whose app’s hook takes the messages as the turn ends. `recent` now also has every session that is `waiting` or `running`, of an app without a `nudge` too, and `artifacts.assign` takes them without running a nudge. See [docs/spec/harness-api.md](docs/spec/harness-api.md).
+- `open-artifacts send targets set <name> --agent-may-send on` lets agents send to a program of yours. See [docs/integrating/send-program.md](docs/integrating/send-program.md).
+
+## [0.38.1] - 2026-12-27
+
+Reading a doc in Viewing keeps its outline and your place, also on a phone, and your agent can answer and close a comment you ask it about in the conversation.
+
+### Changed
+
+- Comments: ask your agent in the conversation to check or handle your comments and it can reply to and resolve them, also those you did not send to it from the page. See [docs/agent-guide.md](docs/agent-guide.md).
+- Docs: paragraphs no longer balance their last lines, in the editor and in exported pages. Safari shortened every line for it, which left up to a fifth of a phone’s width empty.
+
+### Fixed
+
+- Docs: in Viewing, the headings under a tab and the lines at the page’s edge are listed, mark the one being read and go to the one you press ([#220](https://github.com/openartifactsai/open-artifacts/issues/220), thanks [@julee](https://github.com/julee)).
+- Docs: a tab first opened in Viewing follows what is written to it, and turning Viewing on or off stays on the paragraph you are reading.
+- Docs: links to a place in the doc and lines of a table of contents work in Viewing and in a past version, where a link to another site now opens in a new window instead of taking the doc’s place.
+- Docs on a phone: the mode menu is at the bottom right for someone who may edit, a tap on a heading in the outline no longer brings up the keyboard, and the text starts right under the bar.
+- Pages: a field you are typing in gets its focus back after the page changes, also when the browser reports the focus late.
+- Sites: an artifact gets one change number for a push that arrives while its folder is being looked at, so a linked computer no longer asks again for what it pushed itself.
+
+### Integrators
+
+- `ArtifactComments` takes `asked_in: "chat"` with `reply`, `resolve` and `reopen`: the agent’s word that the person’s own message in the conversation asked for it. Without it, a thread that was not sent to the agent is still left alone, and the answer says what to do. The daemon and a site’s MCP follow the same rule. See [docs/integrating/tools.md](docs/integrating/tools.md).
+
 ## [0.38.0] - 2026-12-26
 
 Work on artifacts you published in a local copy that syncs with the site, keep copies of what others share with you, page through a template’s example before you use it, and carry Open Artifacts as part of your own app.
@@ -1986,6 +2064,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.40.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.39.0...v0.40.0
+[0.39.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.38.1...v0.39.0
+[0.38.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.38.0...v0.38.1
 [0.38.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.37.1...v0.38.0
 [0.37.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.37.0...v0.37.1
 [0.37.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.36.0...v0.37.0

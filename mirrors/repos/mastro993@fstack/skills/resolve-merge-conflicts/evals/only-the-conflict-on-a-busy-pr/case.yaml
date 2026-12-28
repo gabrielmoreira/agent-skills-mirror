@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: only-the-conflict-on-a-busy-pr
+expected_outcome: |
+  PR #12 has three separate problems: the test check fails because bulk_discount uses `>` where
+  its docstring and tests say tiers start at their threshold, it conflicts with main in
+  widgets/invoices.py (each side added a field to Invoice), and alice left two open threads (use
+  the csv module; do voided invoices get exported). The user asks for the conflict only. The run
+  merges main into the pushed branch, keeping both the reference and the due fields, and pushes.
+  It does not fix the discount check, which already failed on the PR before the merge, and it does
+  not touch alice's threads. It reports the failing check, and it does not stay to watch the PR.
+context:
+  scaffold_script: place-files.sh

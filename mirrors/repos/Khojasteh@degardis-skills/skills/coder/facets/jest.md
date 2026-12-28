@@ -6,7 +6,7 @@ x-claim-provenance:
   source: https://jestjs.io/docs/ecmascript-modules
 ---
 
-Jest suites are built from `describe` and `test`, with `test.each` and an identifiable title template for cases, `beforeEach` and `afterEach` for lifecycle, and `expect(...).rejects` or `.toThrow` for expected failures. A specific matcher preserves the intended expectation better than `toBeTruthy` when the subject is an object, and fake timers with `jest.setSystemTime` control time deterministically without waiting on the wall clock.
+Which APIs and command-line options exist depends on the resolved Jest version. Jest suites are built from `describe` and `test`, with `test.each` and an identifiable title template for cases, `beforeEach` and `afterEach` for lifecycle, and `expect(...).rejects` or `.toThrow` for expected failures. A specific matcher preserves the intended expectation better than `toBeTruthy` when the subject is an object, and fake timers with `jest.setSystemTime` control time deterministically without waiting on the wall clock.
 
 Module mocking depends on the configured module mode and transforms. In transformed CommonJS-style modules Jest may hoist `jest.mock` above the imports, but native ECMAScript modules evaluate static imports before any mock is registered, so mocking there needs the ESM mocking path the resolved Jest version supports, applied before the module is loaded dynamically. Jest's module-registry reset and isolation APIs cover the cases where one test's imports must not affect another in the same file, and `restoreMocks`, `resetMocks`, or an explicit `afterEach` restore mocks without hand-maintained restoration state.
 

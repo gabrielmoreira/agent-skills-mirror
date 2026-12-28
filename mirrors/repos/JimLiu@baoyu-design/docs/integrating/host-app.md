@@ -40,7 +40,7 @@ or with a daemon in your own process, it answers `unsupported` until you restart
 | --- | --- | --- |
 | `title` | the harness name | What people and agents read as your app's name. |
 | `types.builtins` | all of them | The built-in types you offer: `slides`, `design`, `design-system`, `whiteboard`, `sheets`, `data`, `docs`, `motion`, `page`. |
-| `types.thirdParty` | `all` | Other people's work: `all`; `templates` (no type with a page of its own); `scriptless` (only templates whose files bring no code, judged on the side of caution); `none`. This holds for your own marketplace too. |
+| `types.thirdParty` | `all` | Other people's work: `all`; `templates` (no type with a page of its own); `scriptless` (only templates whose [starter files bring no code](#templates-without-code)); `none`. This holds for your own marketplace too. |
 | `types.local` | `true` | Types from folders on the computer: the home's `artifact-types`, a project's `.agents/artifact-types`, and `types new`. |
 | `marketplaces.default` | the official one | The marketplaces that are there from the start, in this order. `[]`: none. |
 | `marketplaces.userAdded` | `true` | Whether the person may add others, or install a template from a file or an address. |
@@ -73,6 +73,21 @@ Listing, installing, creating, importing and opening all ask the same question, 
 - Artifacts made before you added the limit stay in the library. Opening one says why it does not open; its files are
   untouched, and lifting the limit opens it again.
 
+### Templates without code
+
+`thirdParty: 'scriptless'` looks at a template's starter files, the ones a new artifact begins with:
+
+- A template without starter files brings no code, on `motion` and `page` too. Which kinds of artifact agents may make is
+  what `builtins` says.
+- Starter files for `motion` or `page` count as code whatever is in them, except pictures, fonts and other media. For
+  the other types, a script file, a script or a frame in the markup, an event handler or a `javascript:` address counts,
+  and so does a file of an unknown kind. The boards of a `design` starter hold a script, so such a template is refused.
+- Only the starters for the types you offer are looked at. A template on `docs` and `page` whose page starter has a
+  script is offered, for docs, by an app that leaves `page` out. An app that offers `page` too refuses the whole template.
+
+A marketplace's list knows at most the names of a template's files. One whose code is inside a file is refused when it is
+previewed or installed.
+
 ## Your marketplace
 
 A marketplace is a folder or a GitHub repository with a `marketplace.json`
@@ -98,9 +113,10 @@ one source sets `sameSourceOnly: true`. Then, for every marketplace of the home:
 
 - only entries with a relative path (`"source": "./types/brief"`) are offered. Others are refused with the reason, and
   nothing of theirs is fetched: not their manifest, not their pictures, not their package.
-- an answer that redirects to another origin is not followed. GitHub's API and its raw files are the source of a
-  marketplace on GitHub.
-- the public install counts of the official marketplace are not asked for, as they come from our website.
+- an answer that redirects to another origin is not followed. GitHub's API, its raw files and, when the API
+  refuses, the repository's list of branches on `github.com` are the source of a marketplace on GitHub.
+- the public install counts of the official marketplace are not asked for, as they come from our website. Nor is our
+  website's copy of its list, which is otherwise read the first time when GitHub does not give the list.
 
 What is installed already stays. The limit is about marketplaces: to also stop a file or an address the person gives, set
 `userAdded: false`.

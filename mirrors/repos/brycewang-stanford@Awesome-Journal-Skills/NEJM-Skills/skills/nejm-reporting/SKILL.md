@@ -1,6 +1,6 @@
 ---
 name: nejm-reporting
-description: Use to select and enforce the correct EQUATOR reporting guideline for a clinical study headed to NEJM — CONSORT for RCTs (with the participant flow diagram), STROBE for observational, PRISMA for systematic reviews — and to build the required checklist and diagram before submission.
+description: Use to select and enforce the correct EQUATOR reporting guideline for a clinical study headed to NEJM — CONSORT for RCTs (with the participant flow diagram), STROBE for observational, PRISMA for systematic reviews — and to build the matching checklist and flow diagram before submission.
 ---
 
 # Reporting Guidelines (nejm-reporting)
@@ -16,9 +16,9 @@ description: Use to select and enforce the correct EQUATOR reporting guideline f
 
 The [EQUATOR Network](https://www.equator-network.org/) indexes reporting guidelines by study type. The core ones NEJM cares about:
 
-| Study type                              | Guideline | Required artifact(s)                                   |
+| Study type                              | Guideline | Guideline artifact(s)                                  |
 |-----------------------------------------|-----------|--------------------------------------------------------|
-| Randomized controlled trial             | **CONSORT** | 25-item checklist **+ participant flow diagram**      |
+| Randomized controlled trial             | **CONSORT** | 30-item checklist (CONSORT 2025) **+ participant flow diagram**      |
 | Observational (cohort/case-control/XS)  | **STROBE**  | 22-item checklist (often a flow/eligibility diagram)  |
 | Systematic review / meta-analysis       | **PRISMA**  | checklist **+ study-selection flow diagram**          |
 | Trial protocol                          | **SPIRIT**  | protocol-reporting checklist                          |
@@ -26,6 +26,8 @@ The [EQUATOR Network](https://www.equator-network.org/) indexes reporting guidel
 | Diagnostic accuracy study               | **STARD**   | checklist + flow diagram                              |
 | Cluster / non-inferiority / pragmatic   | CONSORT **extension** | the relevant CONSORT extension                |
 
+> NEJM asks for the flow diagram in CONSORT format and encourages, rather than requires, the CONSORT checklist information (new-manuscripts page, archive copy of 2025-07-07); completed checklists for the other designs are this pack's own control.
+>
 > Match the extension, not just the base guideline: a cluster-randomized or non-inferiority trial uses the corresponding CONSORT extension.
 
 ## The CONSORT participant flow diagram (mandatory for RCTs)
@@ -55,8 +57,8 @@ Treat the completed checklist as a living index, not a one-time export:
 
 ### Worked micro-example — one checklist row (before → after)
 
-- Before (too thin): `Item 8a — Sequence generation: "Methods"`
-- After: `Item 8a — Sequence generation: p. 6, lines 112–115 — "randomization was performed centrally in permuted blocks, stratified by site"`
+- Before (too thin): `Items 17a–17b — Sequence generation: "Methods"`
+- After: `Items 17a–17b — Sequence generation: p. 6, lines 112–115 — "randomization was performed centrally in permuted blocks, stratified by site"`
 
 ## Reconciliation arithmetic (do it on paper)
 

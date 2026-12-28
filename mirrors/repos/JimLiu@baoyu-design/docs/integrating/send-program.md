@@ -43,6 +43,9 @@ open-artifacts send targets test blog
 open-artifacts send <artifact> --to blog --field slug=hello
 ```
 
+Add `--agent-may-send on` to let agents send to it too when you ask them ([Ask your agent to send
+it](../send.md#ask-your-agent-to-send-it)).
+
 ## The two commands
 
 ```text

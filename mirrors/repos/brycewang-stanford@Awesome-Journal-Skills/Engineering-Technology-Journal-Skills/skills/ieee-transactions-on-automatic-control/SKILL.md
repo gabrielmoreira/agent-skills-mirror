@@ -14,7 +14,7 @@ and networked systems, and the mathematics of dynamical systems. The defining
 expectation is a **provable, general result**: a new theorem, a new method with
 guarantees, or a sharp answer to an open systems-and-control question. Application
 papers that tune a known controller for one plant, or simulation studies without a
-generalizable theoretical contribution, are a poor fit and are routinely returned.
+generalizable theoretical contribution, are a poor fit.
 This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 the journal's current official author information. Before submitting, re-check the
 live IEEE TAC author guidance and submission system.
@@ -70,15 +70,24 @@ live IEEE TAC author guidance and submission system.
   not survey applications.
 - Figures are used sparingly and purposefully (block diagrams, convergence/phase
   plots); the paper stands on its theorems, not its plots.
-- Supplementary proofs/appendices carry length-limited material per current rules.
+- The page caps below are firm, so decide early which proofs the paper itself must carry.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the IEEE Author Center
   anchors, then cite the current TAC-specific page you checked.
-- Search the live site for "IEEE Transactions on Automatic Control information for
-  authors" and follow the current ScholarOne/IEEE version.
+- Official author guidelines: https://ieeecss.org/publication/transactions-automatic-control and
+  https://ieeecss.org/publication/transactions-automatic-control/author-info (read 2026-12-27).
+- Verified essentials, as of that date:
+  - Submission is through PaperPlaza (http://css.paperplaza.net/journals/tac/), not ScholarOne; the
+    Editorial Board prescreens, and prescreening rejections are final. The pages read do not state
+    whether review is single- or double-anonymous.
+  - Full Papers: 12 double-column pages, hard cap 16 including the mandatory photos and bios. Technical
+    Notes: 6 pages, hard cap 8, no photos or bios. $125 for each page over 12 or 6.
+  - Abstract: one paragraph, at most 300 words (Papers) or 75 words (Technical Notes).
+  - Authors certify the manuscript bears no relation to a paper already rejected by TAC **or another
+    journal**; the only exception is a TAC decision that invited a new submission.
 - Re-check article types (Paper vs. Technical Note), page/length limits and
   overlength policy, and the IEEE double-column template.
 - Confirm reproducibility/data/code expectations for any numerical or experimental
@@ -106,12 +115,15 @@ live IEEE TAC author guidance and submission system.
 - Incremental extension of an existing result with no weakening of assumptions or
   broadening of the system class.
 - Incorrect, incomplete, or hand-waved proofs; mismatched or undefined notation.
+- A manuscript already peer-reviewed and rejected elsewhere: TAC policy excludes it, so TAC
+  has to come before `automatica`, not after it.
 - Scope mismatch: a signal-processing, pure-optimization, or machine-learning paper
   with control only as a label.
 
 ## Re-routing decision
 
-- Methodological control breadth, longer development → `automatica`.
+- Same field, with methodological breadth as the strength → `automatica` (its nominal paper length is 12
+  pages, so it is not an outlet for a longer version).
 - Signal-processing estimation/detection as the core → `ieee-transactions-on-signal-processing`.
 - Power-system or power-electronics control application → `ieee-transactions-on-power-systems` / `ieee-transactions-on-power-electronics`.
 - Robotics planning/control as the central contribution → `ieee-transactions-on-robotics` / `the-international-journal-of-robotics-research`.

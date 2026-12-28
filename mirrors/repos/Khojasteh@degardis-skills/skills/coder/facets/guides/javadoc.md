@@ -5,7 +5,6 @@ applicability:
 x-claim-provenance:
 - claim: The first sentence of the main description is a summary sentence, @param documents type parameters written in angle brackets, {@linkplain} differs from {@link} only in showing its label in plain text, {@code} is equivalent to {@literal} in code font, @since names the release since which the feature has existed, and @deprecated is used together with the @Deprecated annotation.
   source: https://docs.oracle.com/en/java/javase/21/docs/specs/javadoc/doc-comment-spec.html
-  scope: JDK 21 documentation comment specification.
 ---
 
 Configured Javadoc indexes consume the opening summary sentence as the compact description of an element. `@param` covers value and type parameters, `@return` covers non-void results, and separate `@throws` entries preserve distinct documented failure conditions; the prose attached to those tags adds behavior that declared types alone do not communicate. For futures and stages, an immediate throw and exceptional completion are observably different failure timings.

@@ -21,7 +21,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Scope & topic fit
 
 - Bounded rationality, heuristics, and behavioral foundations of economic decision-making.
-- Lab and field experiments on individual and strategic behavior, cooperation, social preferences, and markets.
+- Lab and field experiments on individual and strategic behavior, cooperation, social preferences, and markets; the aims encourage empirical work, including controlled laboratory experimentation.
 - Evolutionary economics, learning, agent-based and computational modeling of economic dynamics.
 - Organizational economics: incentives, firms, institutions, and the behavioral side of organizations.
 - Pluralistic in method, but every paper needs a clear economic contribution.
@@ -37,14 +37,20 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The introduction should state the behavioral / institutional question, the approach, and what the result teaches about how agents or organizations behave.
 - Frame the contribution in behavioral / institutional terms and connect to the relevant model or theory; situate among the standard behavioral and institutional literatures.
-- Use an abstract and JEL codes; relegate instructions, robustness, and additional treatments to an online appendix.
+- Use an abstract and JEL codes; relegate robustness and additional treatments to an online appendix, but keep experimental instructions as their own file.
 - Exhibits should make treatment effects, mechanisms, or model dynamics legible.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Economic Behavior and Organization guide for authors" and follow the current Elsevier version.
-- Re-check word/figure limits, abstract and JEL/keyword requirements, reference style, declaration of interests, and anonymization expectations.
+- Official author guidelines: https://www.sciencedirect.com/journal/journal-of-economic-behavior-and-organization/publish/guide-for-authors (verified 2026-12-27 in the JEBO depth pack's source map; ScienceDirect blocks automated reads, so the current guide was read in part through search renderings).
+- Verified essentials, as of that date:
+  - Single-anonymized review; non-refundable US$175 fee for new and unsolicited manuscripts, kept even if the paper is rejected without review.
+  - Abstract at most 250 words; 1-7 keywords; required highlights (separate file, 3-5 bullets of at most 85 characters). No length limit was found.
+  - Research data: deposit and link, or state why not. Generative-AI use is declared before the references.
+  - Experiments: the February 2024 guide returned papers without a separate file of full instructions (original language and English, with screenshots), unevaluated, and asked for up to 6 JEL codes. The current wording of both rules was not readable; prepare both.
+- For the full workflow install `jebo-skills`.
+- Re-check the fee, abstract and JEL/keyword requirements, reference style, and declaration of interests.
 - Re-check the current research-data and code availability policy, experimental-materials / pre-registration expectations, and ethics approval for human-subjects experiments.
 - If the live official instructions conflict with this skill, the official instructions win.
 
@@ -66,7 +72,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Re-routing decision
 
 - Core decision-under-risk / risk-preference theory and valuation → `journal-of-risk-and-uncertainty`.
-- Decision theory / game theory for general-theory audiences → `journal-of-economic-theory` or `games-and-economic-behavior`.
+- Decision theory / game theory for general-theory audiences → `journal-of-economic-theory` or `games-and-economic-behavior` (its editors resigned in August and left in November 2026; check who handles papers first).
 - Top-5 general-interest behavioral results → `american-economic-review`; narrower applied micro → `aej-applied-economics`.
 - Behavioral work centered on organizations / management theory → `organization-science` or `academy-of-management-journal`.
 
@@ -78,6 +84,6 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 [Topic tags] <2–3 closest topics>
 [Method/evidence] <does the behavioral / institutional contribution clear this venue's bar?>
 [Top risk] <the single most likely reason for rejection>
-[Official items to re-check] <submission system / JEL-keywords / data-code / pre-registration / ethics>
+[Official items to re-check] <submission system / fee / experimental instructions / JEL-keywords / data-code / pre-registration / ethics>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

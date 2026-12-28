@@ -1,6 +1,6 @@
 ---
 name: aejmic-theory-model
-description: Use when the model setup, equilibrium concept, or proof architecture is the bottleneck for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript — the central skill for a theory-first paper. Builds the model to the AEJ: Micro bar (clean, general, well-motivated result); it does not check whether your theorem is correct.
+description: "Use when the model setup, equilibrium concept, or proof architecture is the bottleneck for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript — the central skill for a theory-first paper. Builds the model to the AEJ: Micro bar (clean, general, well-motivated result); it does not check whether your theorem is correct."
 ---
 
 # Theory Model & Proof Architecture (aejmic-theory-model)
@@ -46,7 +46,7 @@ AEJ: Micro wants the **economics to be the point**: the model should be the *sim
 - [ ] Main result stated as a numbered **Proposition/Theorem** in words a non-specialist can parse
 - [ ] Proof architecture chosen and stated; candidate optima verified global, both directions of a characterization proved
 - [ ] Generality-vs-tractability call made deliberately, with the cost of any simplification stated
-- [ ] Key proofs in main text; appendix carries the rest; main paper self-contained
+- [ ] Key proofs in main text; in-paper appendix carries the rest; paper self-contained without the Supplemental Appendix
 
 ## Anti-patterns
 

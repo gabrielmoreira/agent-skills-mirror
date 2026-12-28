@@ -1,6 +1,6 @@
 ---
 name: interspeech-topic-selection
-description: Use when deciding whether a project belongs at INTERSPEECH, the ISCA flagship speech conference, or should be routed to ICASSP, ASRU/SLT, Odyssey, SSW, ACL/EMNLP, or a speech journal — testing whether spoken language is the contribution, matching subfields to the reviewer pool, and choosing between the 4-page and Long Paper tracks.
+description: Use when deciding whether a project belongs at INTERSPEECH, the ISCA flagship speech conference, or should be routed to ICASSP, IEEE ASLI (formerly ASRU/SLT), Odyssey, SSW, ACL/EMNLP, or a speech journal — testing whether spoken language is the contribution, matching subfields to the reviewer pool, and choosing between the 4-page, Long Paper and Industry tracks.
 ---
 
 # INTERSPEECH Topic Selection
@@ -32,7 +32,7 @@ Ask: **if the audio were replaced by its transcript, would the contribution surv
 |---|---|---|
 | Speech science *or* technology, any subfield | **Interspeech** | — (this is home turf) |
 | General signal processing, radar, imaging | ICASSP (IEEE) | Interspeech reviewers expect speech, not DSP breadth |
-| ASR-only deep dive, workshop-scale | ASRU / SLT (IEEE, biennial) | Smaller, narrower; fine for follow-ups |
+| ASR or spoken-language-technology work for the IEEE community | IEEE ASLI (from 2027, the merger of ASRU and SLT; https://2027.ieeeasli.org/about/, read 2026-12-28) | New, wider audio scope than the old workshops; no track record yet to compare |
 | Speaker/language recognition depth | Odyssey (ISCA workshop) | Specialist audience; Interspeech still fine |
 | TTS system depth | SSW (ISCA Speech Synthesis Workshop) | Same trade-off as Odyssey |
 | Text NLP, LLM reasoning, no audio analysis | ACL / EMNLP / NAACL | Fails the modality test |
@@ -57,12 +57,20 @@ self-inflicted rejection at this venue; pick the area for the *claim*, not the t
 ## Track choice inside Interspeech (since 2026)
 
 Interspeech 2026 introduced a **Long Paper track** (up to 8 pages plus 2 pages for
-references and acknowledgments, targeted acceptance below 30%), and Interspeech 2027
+the AI-use disclosure, references and acknowledgments, targeted acceptance below 30%), and Interspeech 2027
 keeps it alongside the classic 4-page regular paper; the same work may not go to
 both. Choose long only when the contribution genuinely cannot be stated in four
 pages — a benchmark with extensive analysis, a theory-plus-system arc. A padded
 4-page idea in the long track competes against a stricter bar. Verify the current
-track rules; this split is two cycles old.
+track rules; this split is two cycles old. Special Sessions (eight in 2027) and
+Challenges (three) accept regular papers only.
+
+**Industry Track (new in 2027):** for deployment case studies, systems heading to
+deployment and operational lessons, including negative results and proprietary-data studies
+with enough evidence to judge them. Same dates and 4 + 2 pages as regular papers; at least
+one author must have had an industry affiliation when the work was done. Out-of-scope papers
+are desk rejected and not moved to the main track, and submitting to both is a desk rejection
+in both. Its papers count toward the two-first-author-papers cap.
 
 ## Signals the project is Interspeech-shaped
 
@@ -96,7 +104,7 @@ track rules; this split is two cycles old.
 ## Questions to settle before committing
 
 - Which two or three scientific areas could plausibly host the claim, and which
-  reviewer pool do you actually want? (Decide now; it is frozen at submission.)
+  reviewer pool do you actually want? (Decide now; in 2026 topics were frozen at the deadline.)
 - Is there a running challenge whose test set and baseline make your evaluation
   legible for free?
 - Does the evidence you can gather by the deadline fill 4 pages convincingly, or
@@ -110,12 +118,12 @@ track rules; this split is two cycles old.
 [Modality test] survives transcript-only? yes / no / partial — <one line>
 [Interspeech fit] strong / plausible / reroute
 [Area match] <scientific area the claim belongs to>
-[Track] 4-page regular / Long Paper (verify current rules) / workshop or challenge
-[Reroute target] <ICASSP / ASRU / SLT / Odyssey / SSW / ACL-family / journal + reason>
-[Cycle reality] next deadline and source URL, or 待核实
+[Track] 4-page regular / Long Paper / Industry Track (verify current rules) / workshop or challenge
+[Reroute target] <ICASSP / ASLI / Odyssey / SSW / ACL-family / journal + reason>
+[Cycle reality] next deadline and source URL, or "not yet posted"
 ```
 
-## Cycle anchor (re-verified 2026-11-24)
+## Cycle anchor (re-verified 2026-12-27)
 
 Interspeech 2027: São Paulo, Brazil, 29 August – 2 September 2027 — the first South
 American edition — with papers due **9 February 2027**. Interspeech 2026 (Sydney, 27

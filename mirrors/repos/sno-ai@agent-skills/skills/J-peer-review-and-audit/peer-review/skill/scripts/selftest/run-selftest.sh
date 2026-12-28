@@ -1448,7 +1448,16 @@ case_plan_cap_window() {
     seed_plan_rows "$ledger" 2 "$plan" adhoc "$old_b"
     REVIEW_CAP_WINDOW_HOURS=0 REVIEW_KIND=plan KEEP=1 run_review "$plan" || rc=$?
     [[ "$rc" -eq 10 ]] || return 1
-    has '"reason":"plan-file-cap"'
+    has '"reason":"plan-file-cap"' || return 1
+
+    # A leading zero is decimal: 08 is an eight-hour window, so the same
+    # old rows age out instead of counting as all history.
+    : > "$ledger"
+    seed_plan_rows "$ledger" 3 "$plan" adhoc "$old_a"
+    seed_plan_rows "$ledger" 2 "$plan" adhoc "$old_b"
+    REVIEW_CAP_WINDOW_HOURS=08 REVIEW_KIND=plan KEEP=1 run_review "$plan" || return 1
+    has '"reason":"plan-file-cap"' && return 1
+    return 0
 }
 check "planning passes older than the cap window do not refuse a fresh one" case_plan_cap_window
 

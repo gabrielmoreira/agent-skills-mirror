@@ -6,9 +6,9 @@ description: Use when judging whether computation belongs in a STOC (ACM Symposi
 # STOC Experiments
 
 The ground truth about this venue: STOC papers are accepted on the strength of
-theorems, and the STOC 2026 Call for Papers asks for original research on the
+theorems, and the STOC 2027 Call for Papers asks for original research on the
 theory of computation with no empirical-evaluation requirement of any kind
-(checked 2026-07-08). Most STOC papers contain zero computation. The question
+(checked 2026-12-27). Most STOC papers contain zero computation. The question
 this skill answers is not "how do I run experiments for STOC" but "does this
 computation have a legitimate job in a STOC paper, and if so, which job?"
 
@@ -104,7 +104,7 @@ ESA, or an applied venue where empirical craft is rewarded instead of tolerated.
 ## Cycle-volatility warnings
 
 - The theorems-first culture is structural, but scope sentences are rewritten
-  each cycle; check the live CFP's topics list before arguing fit (待核实).
+  each cycle; check the live CFP's topics list before arguing fit.
 - Subcommunities differ: algorithmic game theory and quantum papers at STOC
   carry numerics somewhat more often than complexity papers do. Calibrate
   against recent accepted-paper lists (`acm-stoc.org/stoc2026/accepted-papers.html`).

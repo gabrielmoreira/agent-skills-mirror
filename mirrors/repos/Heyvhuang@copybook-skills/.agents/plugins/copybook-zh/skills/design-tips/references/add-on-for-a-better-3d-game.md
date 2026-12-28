@@ -5,7 +5,7 @@ Your AI stops at its first draft of a 3D game: the game played, compared with re
 ## Steps
 
 1. Copy the prompt.
-2. Paste it below your own request for a 3D game.
+2. In Claude Code or Codex on your computer, paste it below your own request for a 3D game.
 3. You get: A 3D game your AI has played, compared and fixed, and a note on what's still weak or unchecked.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

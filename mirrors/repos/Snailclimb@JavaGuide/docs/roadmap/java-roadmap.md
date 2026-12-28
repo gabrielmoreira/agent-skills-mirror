@@ -758,6 +758,8 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 
 **调用超时，只能说明调用方没能按时收到结果。** 比如，订单已经创建成功，响应却在网络中丢了。用户再次提交同一笔请求时，服务端要能识别出重复请求，避免多创建一笔订单。
 
+![建单成功但响应丢失时，用原编号 R1 能查到原单，换成 R2 重提可能多建一单](https://oss.javaguide.cn/projects/shared/timeout-retry-application-id.webp)
+
 先想清楚调用能否安全重试。参数错误，原样再发一次也没用。遇到短暂的网络故障，确认操作具备[幂等性](../high-availability/idempotency.md)后，再根据整次请求还剩多少时间，决定[重试次数和间隔](../high-availability/timeout-and-retry.md)。网关、调用方和客户端库各自重试，很容易让下游在最忙的时候收到更多请求。
 
 ## 云原生（可选）
@@ -781,7 +783,7 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 - [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](./java-to-ai-roadmap.md)：面向后端开发者，按大模型基础、LLM API、Prompt、RAG、Agent、工程化和项目实战拆解学习路径。
 - [后端开发者转型 AI Agent 学习建议（2026 最新版）](./backend-to-ai-agent-roadmap.md)：如果你不确定要不要转 AI、Java AI 和 Python AI 怎么选、能投什么岗位，可以先看这篇。
 - [AI 应用开发知识体系](../ai/)：学习路线之外的系统文章入口，覆盖大模型基础、Agent、RAG、MCP、Prompt 工程、评测和 AI 系统设计。
-- [AI 编程实践指南](../ai-coding/)：日常编码提效路线，重点看 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
+- [AI 编程实践指南](https://ai.javaguide.cn/)：日常编码提效路线，重点看 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
 
 ## 总结
 

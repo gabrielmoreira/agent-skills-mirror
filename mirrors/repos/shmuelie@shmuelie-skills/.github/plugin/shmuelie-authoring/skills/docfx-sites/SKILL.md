@@ -408,3 +408,18 @@ jobs:
   and pure doc checks (`-p:EnableWindowsTargeting=true -p:RuntimeIdentifier=`)
   to Linux runners (`ubuntu-latest` or self-hosted Linux) — see
   `windows-self-hosted-runner`.
+
+## 9. Microsoft Store Badges & Legacy Privacy URL Preservation
+
+- **Microsoft Store `<ms-store-badge>` web component:** For published Microsoft
+  Store apps, embed the official Microsoft Store badge script and web component
+  on landing/installation pages:
+  ```html
+  <script type="module" src="https://get.microsoft.com/badge/ms-store-badge.bundled.js"></script>
+  <ms-store-badge productid="<STORE_PRODUCT_ID>" window-mode="direct" theme="auto" size="large"></ms-store-badge>
+  ```
+- **Preserve legacy Jekyll Privacy Policy URLs (CRITICAL for Store apps):**
+  When migrating a published Microsoft Store app's site from Jekyll to DocFX, keep
+  the previously published Privacy Policy URL (e.g., `/privacy/`) working via a
+  redirect stub or matching output path so live Store listings and installed
+  apps never hit a 404.

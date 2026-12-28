@@ -147,7 +147,7 @@ flowchart TD
 
 ## 詳細エージェントリファレンス
 
-ここでは、各スキルのドメインと主要なルールをまとめます。正本は各スキルの SKILL.md です。その `## References` セクションにリソースファイルとそれぞれを読む条件が記載されているため、このページではその一覧を複製しません。
+ここでは、各スキルのドメインと主要なルールをまとめます。正本は各スキルの SKILL.md です。リソースファイルとそれぞれを読む条件はそこに記載されているため、このページではその一覧を複製しません。
 
 ### oma-brainstorm
 
@@ -485,10 +485,10 @@ flowchart TD
 - 他の場所で類似パターンを検索する
 - バグレポートは、ユーザーまたはアクティブなワークフローが求めた場合と、CRITICAL/HIGH のバグの場合に `.agents/results/bugs/` に書く（書式：`resources/bug-report-template.md`）
 
-**使用するコードインテリジェンスツール（`oma-code` または Gortex）：**
-- `code_symbols` または Gortex のシンボルナビゲーション：関数を特定する
-- `code_references` または Gortex の影響分析：すべての使用箇所を調べる
-- `code_search` または Gortex の検索：類似の問題を探す
+**使用するコードインテリジェンスツール（`oma-code`、Serena または Gortex）：**
+- `code_symbols`、`find_symbol` または Gortex のシンボルナビゲーション：関数を特定する
+- `code_references`、`find_referencing_symbols` または Gortex の影響分析：すべての使用箇所を調べる
+- `code_search`、`search_for_pattern` または Gortex の検索：類似の問題を探す
 
 ---
 

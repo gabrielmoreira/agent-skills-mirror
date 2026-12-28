@@ -136,9 +136,36 @@ def _stripper(command, path, *flags, timeout=300):
     return data
 
 
-def strip_all(path, *, dry_run=False):
-    flags = ("--new-fork", "--dry-run") if dry_run else ("--new-fork",)
-    data = _stripper("strip-all", path, *flags)
+MAIL_PREVIEW = True
+KEEP_MESSAGES = True     # strip_all, slim_preview and trim_rows can leave the newest messages untouched
+
+
+def _strip_all(path, flags, agents):
+    if agents is None:
+        return _stripper("strip-all", path, *flags)
+    with tempfile.NamedTemporaryFile(mode="w", suffix=".json", encoding="utf-8") as f:
+        json.dump(agents, f)
+        f.flush()
+        return _stripper("strip-all", path, *flags, "--mail-agents", f.name)
+
+
+def _keep(messages):
+    return ("--keep-messages", str(messages)) if messages else ()
+
+
+DROP_GROUPS = ("calls", "mail", "hooks", "notices")      # what strip_all(drop=...) can remove as whole records
+
+
+def strip_all(path, *, dry_run=False, mail=False, agents=None, keep_messages=0, drop=(), file_list=False):
+    flags = (("--new-fork", "--dry-run") if dry_run else ("--new-fork",)) + _keep(keep_messages)
+    if drop:
+        flags += ("--drop", ",".join(drop))
+        mail = mail or "mail" in drop
+    if file_list:
+        flags += ("--file-list",)
+    if mail:
+        flags += ("--mail",)
+    data = _strip_all(path, flags, agents if mail else None)
     if dry_run:
         if type(data.get("tokens_saved")) is not int:
             raise RuntimeError("stripper estimate returned no token savings")
@@ -187,15 +214,34 @@ def collapse(path, end, summary=None):
     _stripper("apply", path, timeout=900)
 
 
+def trim_rows(path, *, keep_messages=0):
+    """The numbered dialogue lines of a transcript: {"digest", "lines", "blocks"}."""
+    data = _stripper("trim-rows", path, *_keep(keep_messages))
+    if not isinstance(data.get("digest"), str) or not isinstance(data.get("blocks"), list):
+        raise RuntimeError("stripper returned no dialogue lines")
+    return data
+
+
+def trim_apply(path, digest, ranges, *, keep=()):
+    """Delete those dialogue lines in a fork nobody has resumed yet."""
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as file:
+        json.dump({"digest": digest, "ranges": ranges, "keep": list(keep)}, file)
+        file.flush()
+        data = _stripper("trim-apply", path, "--ranges-file", file.name, timeout=900)
+    if Path(data["path"]).resolve() != Path(path).expanduser().resolve():
+        raise RuntimeError("stripper trimmed another file than the fork")
+    return data
+
+
 def verify(path):
     """Return normally only when the stripper verified the transcript at path."""
     if _stripper("verify", path).get("valid") is not True:
         raise RuntimeError("stripper did not verify the transcript")
 
 
-def slim_preview(path, min_chars):
+def slim_preview(path, min_chars, *, agents=None, keep_messages=0):
     """Get all Slim inputs from one read of the original session."""
-    data = _stripper("strip-all", path, "--new-fork", "--dry-run", "--preview-min-chars", str(min_chars))
+    data = _strip_all(path, ("--new-fork", "--dry-run", "--preview-min-chars", str(min_chars), *_keep(keep_messages)), agents)
     if (type(data.get("tokens_saved")) is not int or not isinstance(data.get("chain"), list)
             or ("tool_error" not in data and not isinstance(data.get("tool_lengths"), list))):
         raise RuntimeError("stripper returned an incomplete Slim preview")

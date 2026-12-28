@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openai/codex` — 26 default patterns, 4 followed patterns, 76 file(s) materialized.
+Mirror of `openai/codex` — 26 default patterns, 4 followed patterns, 77 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openai/codex` — 26 default patterns, 4 followed patterns, 76 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 76 |
+| Files         | 77 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -128,16 +128,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 64 | ✓ | [`scripts/codex_package/README.md`](scripts/codex_package/README.md) |
 | 65 | ✓ | [`scripts/mcp_conformance/README.md`](scripts/mcp_conformance/README.md) |
 | 66 | ✓ | [`sdk/python-runtime/README.md`](sdk/python-runtime/README.md) |
-| 67 | ✓ | [`sdk/python/examples/README.md`](sdk/python/examples/README.md) |
-| 68 | ✓ | [`sdk/python/README.md`](sdk/python/README.md) |
-| 69 | ✓ | [`sdk/typescript/README.md`](sdk/typescript/README.md) |
-| 70 | ✓ | [`third_party/v8/README.md`](third_party/v8/README.md) |
-| 71 | ✓ | [`third_party/voice/README.md`](third_party/voice/README.md) |
-| 72 | ✓ | [`tools/argument-comment-lint/README.md`](tools/argument-comment-lint/README.md) |
-| 73 | → | [`docs/contributing.md`](docs/contributing.md) |
-| 74 | → | [`docs/install.md`](docs/install.md) |
-| 75 | → | [`docs/open-source-fund.md`](docs/open-source-fund.md) |
-| 76 | → | [`README.md`](README.md) |
+| 67 | ✓ | [`sdk/python/docs/README.md`](sdk/python/docs/README.md) |
+| 68 | ✓ | [`sdk/python/examples/README.md`](sdk/python/examples/README.md) |
+| 69 | ✓ | [`sdk/python/README.md`](sdk/python/README.md) |
+| 70 | ✓ | [`sdk/typescript/README.md`](sdk/typescript/README.md) |
+| 71 | ✓ | [`third_party/v8/README.md`](third_party/v8/README.md) |
+| 72 | ✓ | [`third_party/voice/README.md`](third_party/voice/README.md) |
+| 73 | ✓ | [`tools/argument-comment-lint/README.md`](tools/argument-comment-lint/README.md) |
+| 74 | → | [`docs/contributing.md`](docs/contributing.md) |
+| 75 | → | [`docs/install.md`](docs/install.md) |
+| 76 | → | [`docs/open-source-fund.md`](docs/open-source-fund.md) |
+| 77 | → | [`README.md`](README.md) |
 
 ---
 

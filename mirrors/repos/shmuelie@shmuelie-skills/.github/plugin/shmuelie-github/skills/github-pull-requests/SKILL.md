@@ -29,6 +29,11 @@ motivation, scope, actual validation and limitations, issue references, and
 breaking changes. Use closing keywords only when the PR really resolves the
 issue and closure is intended; otherwise use a non-closing reference.
 
+- **Multi-line bodies starting with `- ` (`gh` flag parsing):** Never pass
+  bullet-starting Markdown directly via `--body "..."`; `gh` can misparse a
+  leading `- ` as a CLI flag. Always pipe multi-line bodies through
+  `--body-file -` (stdin) or a file.
+
 Use existing labels/milestones within authorized scope. Changing definitions or
 bulk reassignment requires a separate administration plan. Avoid duplicate
 review requests or comments. Do not manufacture reviewers or mark an
@@ -45,6 +50,17 @@ Missing, unknown, pending, failed, or canceled checks are not a green result.
 Check repository requirements even if the CLI returns no required checks.
 Coordinate existing review tools instead of treating this workflow as code
 review. Summarize blockers without bypassing them.
+
+- **Matrix jobs breaking required status-check rulesets:** Turning a required
+  single job (e.g., `test`) into a matrix (`Test (Windows)`, `Test (Linux)`,
+  `Test (macOS)`) removes the literal `test` check name and blocks merges under
+  strict branch rulesets. Keep a lightweight aggregator job with the exact
+  required name (`needs: [test-matrix]`, `if: always()`, failing unless every
+  matrix job succeeded) rather than bypassing branch protection.
+- **Updating stacked PRs without local `git rebase`:** When local `git rebase`
+  is restricted or undesirable after merging a parent PR, retarget and update
+  the child PR server-side with `gh pr edit <n> --base main` followed by
+  `gh pr update-branch <n>`, wait for fresh CI checks, and squash-merge.
 
 A PR-management or readiness request alone does not authorize a merge, closure,
 auto-merge, branch deletion, force push, or protection override. For an explicitly

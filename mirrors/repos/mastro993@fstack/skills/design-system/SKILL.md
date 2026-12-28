@@ -2,7 +2,7 @@
 name: design-system
 description: Create, audit, or consolidate a design system and its spec, and plan how to build it.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues. Hands off to the create-issues and implement skills from the same plugin, and to chef for issues.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues. Hands off to the create-issues, implement, and implement-issues skills from the same plugin.
 ---
 
 # Design system
@@ -16,7 +16,7 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 - **Tier**: atom, molecule, or organism, noted in the doc comment and the README, never in folders.
 - **Opportunity**: app code the module should absorb, with every `file:line`: *duplicate*, *scattered* (one pattern inlined and drifted), *reinvented* (the UI library has it), *loose* (generic, in a feature folder), *off-token* (a raw value).
 
-1. **Ground**: the stack and UI libraries, the existing module and how much of the app uses it, every spec file, tests, lint, and ADRs. Use MECHANICAL agents in parallel.
+1. **Ground**: the stack and UI libraries, the existing module and how much of the app uses it, every spec file, tests, lint, and ADRs. Use subagents in parallel.
 2. **Critique** every component of an existing module: app imports, bypassed tokens, tiers in folders, inconsistent props, missing states, keyboard support, or labels, missing tests, extra dependencies, a stale README. Each with `file:line` and the change.
 3. **Direction**, only when there are no tokens or the user wants a new look: [references/direction.md](references/direction.md).
 4. **Spec**: read [references/design-md.md](references/design-md.md). Write a missing `DESIGN.md` at the root from the tokens, else the direction, else the values used most; compare an existing one with the tokens and code. Lint it. List each proposed spec change with its reason, and apply none.

@@ -28,11 +28,16 @@ short papers ≤2), so this is a real allocation problem, not a dumping ground.
 - The **evaluation platform description** sufficient to trust the numbers (topology, hardware,
   scale).
 
-Reviewers are not required to read appendices or run artifacts to reach a decision; if acceptance
-hinges on it, it is body content.
+The call does not say that reviewers must read appendices or run artifacts, so assume they may not;
+if acceptance hinges on it, it is body content.
 
 ## What the appendix is for
 
+- **The artifact summary — mandatory if you plan any release.** The CoNEXT 2027 call requires a
+  description of the artifacts and how they will be made available, in the appendix; accepted papers
+  are checked for it at camera-ready.
+- **Not the AI-use description or the ethics statement.** AI use in the research must be described in
+  the body, not the appendix; keep the required ethics statement in the body too.
 - Extra results that reinforce a body claim (additional paths, parameter sweeps, secondary metrics).
 - Detailed protocol/algorithm listings, proofs, or derivations that support but do not carry the
   contribution.

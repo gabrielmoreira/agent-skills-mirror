@@ -23,7 +23,7 @@ The root `README.md` is the catalog and entry point only: what the collection is
 
 ## Voice
 
-Every reader-facing page reads like a helpful colleague: second person, short plain sentences, one idea per paragraph, contractions where natural, and a reason rather than an order. Assume the reader knows the basics of AI agents and skills but is new to this collection.
+Every reader-facing page reads like a helpful colleague: second person, short plain sentences, one idea per paragraph, contractions where natural, and a reason rather than an order. Assume the reader knows what AI agents and skills are, but may have little experience using them and is new to this collection. Explain any other special term where it first appears.
 
 Many readers read English as a second language, so write plain English:
 

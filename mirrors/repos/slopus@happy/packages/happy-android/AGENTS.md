@@ -178,7 +178,7 @@ Preserve credential and push compatibility on upgrades.
    never pushes: home opens through a `MainPanelOpener`, and the sidebar's
    (`MainPanel.opener`) makes what it opens the main panel's new root at
    once (`NavMotion.cutting`, no slide), or goes back to the root when it
-   is already that (`MainPanelKey`: the route, the agent, the Surface),
+   is already that (`MainPanelKey`: the route, the agent, the vault),
    which is also the row it selects. A new home action goes through `go`
    with its key, never `nav` directly. The main panel's screens keep their
    own back; wrap a screen's back in `BackOrSidebarToggle`, which is the
@@ -272,27 +272,50 @@ win:
   its own back stack. **Connect** (the account menu's one add row, "+ Add" as iOS's, with
   nothing of Happy Cloud's beside it (Steve), and
   Settings' accounts card's Add, `LocalConnect`) opens the first screen
-  itself with a ✕ (`ConnectRoute`, as iOS's): Self Hosted or Happy Cloud,
-  and Scan QR code either way. Self Hosted's Start goes to Open Happy on
-  your computer and then the scanner, which says at its top where the code
-  is (`scan_explanation`: Local Happy's setup, or Settings › Mobile
-  access). Scan QR code is **Add**, the scanner straight away (the app's
-  one `LocalAddFlow`; without a scanner it asks for the link): a terminal code adds a Happy
-  account that approves it, a pairing code adds an agent connection. The
-  open account stays signed in. A Happy account added while one is open
-  goes to that account's server; with an agent connection open, to the
-  server chosen on the first screen.
-- **First screen** (`ui/start`), a splash shown only while the phone has
-  no Happy account and no agent connection; never again once one is
-  added. Deliberately not iOS's:
-  Paper's Grain Gradient (AGSL port, Apache-2.0, attribution in
-  `GrainGradient.kt`) behind everything, edge to edge; no logotype (Steve),
-  only the self-hosted flow's ⋮ top right
-  (`StartMore`: Enter link manually, Restore Happy CLI account, Happy CLI
-  server, then Get help, `GetHelpAlert`'s iOS four links; Steve); the
-  original welcome deck (`StartSlides`, desktop's happyAgentWelcomeSlides:
-  what Happy is). First run and Add are the same screen, as on iOS (Steve,
-  2026-12-14): the Self Hosted / Happy Cloud toggle (its Beta tag, or
+  itself with a ✕ (`ConnectRoute`). The open account stays signed in. A
+  Happy account added while one is open goes to that account's server.
+  With an agent connection open, it uses the configured Happy CLI server.
+- **First launch and Add** share one of five equally likely assignments.
+  `HappyApplication` reads `welcomeAssignment` on the graph thread before
+  the first frame. It keeps the variant alone in `noBackupFilesDir` across
+  relaunches and account changes, independent of analytics and the network.
+  Existing assignments stay put. Fixtures select `AppGraph.welcomeVariant`
+  and default to classic. The original welcome (`classic`, `StartScreen`)
+  and QR first (`qr_first`, `ConnectScreen`) share `StartFrame`, with the
+  same four slides, animation and paging dots over the Grain Gradient.
+  On QR first a centred instruction, with happy.engineering in semibold plain
+  text, stays 16 above the one filled Scan QR code pill, 24 above the bottom
+  inset. The slides centre over this group, with
+  no room kept for setup's controls. The ⋮ holds Set up a server and Get
+  help. The scanner uses the app's `LocalAddFlow` and `ScanRoute` without a preselected setup or
+  a switch prompt. It shows the neutral viewfinder hint, and offers Enter
+  link manually and Get help. Without a camera it asks for the link.
+  A scanned or pasted terminal opens `TerminalRoute` with its `PairingStart`
+  for explicit approval as a **new** Happy CLI account, even when a
+  different account is open. Only Accept creates it. A tapped external
+  link keeps the saved-account rules under “Deep links” below.
+- **Sign in first** shows the standard four welcome slides (`StartSlides`)
+  with the same motion, art, dots and type as classic and QR first. The
+  existing sign-in providers stay in place below them while swiping.
+  It uses the account service without starting the Cloud server flow. Its
+  email, verification and retry messages are for a Happy account. Explicit
+  Cloud sign-in keeps its own gallery. `auth_first` shows Continue without an account as a
+  button, `auth_menu` shows it only under ⋮ and `auth_required` omits it.
+  Skip, successful authentication and an existing valid Cloud session lead
+  to the same QR screen. Scanning waits for a tap. Back after Skip returns
+  to sign-in. Add keeps Close. With Cloud unavailable these entries open QR.
+  The required entry keeps signed-out terminal, agent, computer sign-in and
+  restore links in the in-memory inbox until authenticated. A newer link
+  replaces a waiting one and leaving Add discards its waiting link. Cloud
+  invites and phone sign-in retain their own approval paths. The account
+  service keeps the session in memory without opening a server.
+- **Set up a server** (`ServerSetupRoute`) pushes the original `StartScreen`.
+  Back returns to the QR screen. The classic welcome opens this same layout
+  directly, with no Back on first launch and ✕ on Add. Its ⋮ offers Enter link manually, Restore
+  Happy CLI account, Happy CLI server and Get help (`GetHelpAlert`).
+  The original welcome deck (`StartSlides`, desktop's happyAgentWelcomeSlides)
+  explains what Happy is. Below it are the Self Hosted / Happy Cloud toggle
+  (its Beta tag, or
   Waitlist while a server keeps the phone waiting), Start (Pair my computer,
   which opens the desktop instructions, or Sign up) and a faint "or" over
   Scan QR code (Add's scanner, which reads a Local pairing code or a
@@ -335,14 +358,14 @@ win:
   32 bytes of base64url is "Invalid authentication URL" before any account
   is made, `createAccountForTerminal`), `happy:///account?`
   says it needs a signed-in phone, `happy://direct?` pairs an agent. The
-  other ways in are the self-hosted flow's: the next screen's ⋮
+  other ways in are the self-hosted flow's. The desktop instructions’ ⋮
   (`StartMenu`) and the scanner's (`ScannerWay`) hold Enter link manually
   (same routing), Restore Happy CLI account, Happy CLI server and Get help,
-  and nothing else: no Happy Cloud (its ways in are Start's button and the
-  account menu's row), and no "Create account" because a Happy account is
-  only ever made by a terminal code. A pasted link routes exactly as the scanned code does
-  (`ConnectFlow.connectWithUrl` through `route`); only a link of no known
-  kind reads differently, as "Invalid authentication URL". Dialogs are Material 3
+  with the Local Happy explanation above the viewfinder. There is no
+  "Create account" because only a terminal code makes a Happy CLI account.
+  A pasted link uses the same table (`ConnectFlow.connectWithUrl` through
+  `ScanRoute.of`), with a separate invalid URL message and the camera-only
+  restriction for team server codes. Dialogs are Material 3
   (`HappyAlert`, `PromptModal`), not happy-app's iOS-style card, and only
   screens with a text field of their own move for the keyboard
   (`Screen(avoidKeyboard = true)`); the first screen never does. Palette: blue and violet
@@ -400,8 +423,8 @@ win:
   go to a computer whose Happy Agent makes them and answers
   (`MachineTarget`, `NewSessionServices.setKind`), moved off an offline
   one unless the person picked it. Short of room (the keyboard up, the
-  composer grown) it moves as Happy Agent's new work does: nothing closes
-  or shrinks; it stands 12 over the composer and runs up under the bar,
+  composer grown) nothing closes
+  or shrinks, unlike Happy Agent's new work: it stands 12 over the composer and runs up under the bar,
   picture first. The bar has no glass while a chat is being started
   (`GlassBarLayout(clear = true)`): only Back draws there, so the picture
   stays seen as it slides under it (Kirill). Nothing of it shows until the account's computers are
@@ -628,10 +651,11 @@ win:
   `capabilities.systemMonitorSurfaces` or `hostSystemMonitor`
   (`AgentSession.systemMonitorAvailable`). It reads `GET
   /v0/system-monitor` where health says `hostSystemMonitor`, else through
-  the first `system_monitor` Surface the catalog lists, else says there is
+  the first `system_monitor` Surface a local daemon's catalog lists (a
+  cluster's holds none, so it never asks there), else says there is
   none to read yet (`SystemMonitorSource.of`); it never makes one. It polls
   at the snapshot's `intervalMs` only while on screen (`MonitorModel`). A
-  system monitor is no Surface page any more.
+  system monitor has no page of its own any more.
 - **Settings › Inference on a Happy Agent** (`ui/connection/ProviderAccounts.kt`,
   `agent/ProviderSignIn.kt`, `agent/ProviderAccounts.kt`; named as desktop's
   Settings › Inference, and iOS has the same pages and words; code keeps
@@ -708,9 +732,9 @@ win:
   daemon has answered with anything. It is the only search over vaults; a
   vault has none of its own.
   - The phone's half (`localSearch`), at keystroke speed, from what it
-    holds: home's conversations (`agent:`), the catalog's Surfaces with a
-    page of their own (`surface:`), joined or not (`AgentSearchSources`,
-    read only while search is open), the kept artifact page (`artifact:`;
+    holds: home's conversations (`agent:`), the vaults (`vault:`; on a
+    local daemon every Surface with a page of its own, `surface:`, joined or
+    not) (`AgentSearchSources`, read only while search is open), the kept artifact page (`artifact:`;
     a document `document:`, the daemon's key for it), and home's own pages
     (`home:`, phone only). Each kind is ranked by desktop's
     `AgentSearch.rank` (words in any order, a kind's name three below a
@@ -747,13 +771,30 @@ win:
     around one (`AgentHomeActions.onOpenMessage`).
   - Every found row is a title and desktop's meta under it (66 high): a
     conversation's kind (Bot, Task, Subtask) or, for a project's chat, its
-    project and worktree; a Surface's kind; an artifact's type; a todo's
+    project and worktree; "Vault", or a local Surface's kind; an artifact's type; a todo's
     list (its artifact's title), "Done" first when done; a vault item's vault and path; an
     event's calendar and day; a message is its words, under its
     conversation, "Agent" when an agent wrote it, and its day. A content
     match's words take that line, on the phone's row too when both found
     it. The phone's own rows wear home's marks and open as home opens
     them; home's own pages draw as home draws them.
+  - What it looks in (`ui/connection/SearchScopes.kt`, `search/SearchScope`):
+    desktop's palette tabs, in its order and words, one row right under the
+    open field that scrolls sideways: Everything, Channels, People, Agents,
+    Artifacts. All above is Everything. A narrowed scope (`scopedResults`,
+    desktop's `scopedSections`) is one card of its own kind: at most 50 of
+    the phone's, then up to 50 more of the daemon's under them, so an answer
+    moves nothing; no quick actions, settings, pages or Spaces. Nothing
+    typed, it lists what the phone holds: every channel and DM joined, hidden
+    ones too (`searchChannels`), the team, home's conversations and the
+    automata, the kept artifacts. With `searchV2` the ask names only the
+    scope's `types`; without, none, and `SearchScope.of` keeps what is the
+    scope's: a message is its channel's (Channels) or its agent's (Agents).
+    An answer is kept with the scope and the query it was asked for and
+    shows for no other. Picking one keeps the query and the keyboard; closing
+    search goes back to Everything. The row is drawn over the bar's glass and
+    fades with the results (`searchResultsFade`). `SearchScopesTest` pins it,
+    `SearchScopeShots` writes it.
   What a result opens leaves the search for coming back; new work, X, Cancel
   or back, and a pull down from the results' top end it.
   The Happy CLI home has no search, as on iOS.
@@ -1087,7 +1128,7 @@ first traversal. That thread then starts reading the open home from disk
 first frame (research/cold-start.md, `ColdStartTest`). An agent
 connection keeps, beside its catalog, each opened
 conversation's newest 100 runs (`KeptConversation`, iOS's
-`conversation:<agentId>`), its Surfaces' last read, and bots' and
+`conversation:<agentId>`), its vaults' (a local daemon's Surfaces') last read, and bots' and
 projects' pictures; a chat shows its kept runs, then normally asks only
 `messages?after=` the newest finished run's last message. A chat restored for
 connection startup adopts the session's prefetched latest page instead. The journal
@@ -1607,7 +1648,12 @@ rotation or a return, and the same screen again within 5 s is dropped
 for the getting-in steps, once per arrival (`OnboardingStepShown` on each
 step's page, keyed by its entry and step, and the same listener's top
 page: `OnboardingSteps`; the scanner and link prompt from Start, Add and
-Pair my computer are `pair` as they open); model and effort ride on
+Pair my computer are `pair` as they open). Only the assigned welcome on
+first launch or Add carries `welcome_variant`, once per arrival. Classic
+and QR first tag `welcome`. The provider entries tag `sign_in` only while
+displayed. The subsequent QR page records a normal `welcome` step. A link
+or session bypassing the provider screen, the subsequent QR screen, nested setup and
+other steps omit the variant. Model and effort ride on
 `message_sent`. Each event goes once its step worked (or failed, for the
 `*_failed`/`_error` ones). The "fires" rules are `AnalyticsRules.kt`:
 `error_shown`'s throttle, `chat_failure_shown`'s fresh-and-unseen check,
@@ -1723,9 +1769,9 @@ the flows are tested with a fake.
   top right (= back), a scrim with a centred square viewfinder, a hint
   under it, and a torch toggle when the camera has a flash. Close and
   system back return `Cancelled`. Add's scan (`ScanRequest`) also has a ⋮
-  top left with the other ways in (iOS's `AccountAdding.otherWays`): enter
-  a link, Restore Happy CLI account, Happy CLI server; a pick returns
-  `ScanResult.Chose`.
+  top left with Enter link manually and Get help. The scanner inside server
+  setup also offers Restore Happy CLI account and Happy CLI server. A pick
+  other than Get help returns `ScanResult.Chose`.
 - As iOS's ff88dfcd6: the preview and analysis follow the display's
   rotation (a display listener, since the activity handles rotation and a
   180° turn reports no configuration change), and a camera whose nearest
@@ -1844,6 +1890,8 @@ the one open last, kept as `lastHappyId`, else the newest added) and its
 stack shows the confirm screen; with no Happy CLI account on the phone the
 confirm screen says a new one is made, and Accept makes it, as Add does.
 The confirm screen names the account ("Account" in Connection Details).
+A malformed terminal public key opens the invalid-link message and cannot
+trigger an account switch or offer approval.
 
 ### Team servers behind SSO (edge SSO)
 
@@ -2549,12 +2597,11 @@ change its wire behaviour on Android alone.
   editing, adding or moving calendar events, or vault changes, and a chat
   says it can't send messages in the composer's place; settings' asks of
   the Chief of Staff need `bots.manage` (its chat, each member's own,
-  needs `content.write` like any other). A vault
-  Surface's `access` (`none` locks it: its name, and nothing asked;
-  `read` hides every change) and `policyVault` (its `Global` and
-  `Security` folders and their `AGENTS.md` / `SECURITY.md` keep their
-  names and places, `PolicyPlaces`; no retention settings) come with the
-  snapshot, read again on `vault.settings.updated`. A `403 forbidden`
+  needs `content.write` like any other). A
+  vault's `access` (`none` locks it: its name, and nothing asked;
+  `read` hides every change) comes with the snapshot; no vault is special
+  for its `policyVault`, which nothing here reads on Happy Cloud. It is
+  read again on `vault.settings.updated`. A `403 forbidden`
   reads "You don't have permission to do that." (`Problem.Forbidden`,
   `IntentRefusal.FORBIDDEN`), never the server's words. Mobile edits no
   access rules, and of teams only their names and direct people (above). Where the copy used
@@ -3144,7 +3191,10 @@ runs. `AgentBubbles.of` moves how the turn ended to the foot of its answer's
 bubble, at the start of the time's line, for display only: the state keeps
 its `TurnEnd` row. The page is the channels' wallpaper. A question, a
 failure and a message that can't be shown are in the words' bubble too, so
-everything the agent says starts at one edge. In the Chief of Staff's own
+everything the agent says starts at one edge, the composer's. Words stop
+36 short of the far side (`PeerSpec.opposite`), as the reader's own do;
+work, cards and attachments may reach the composer's other edge
+(`PeerSpec.far`), so a running call's line is as wide as the composer. In the Chief of Staff's own
 conversation its face (28, round) is beside the last of its bubbles, which
 all start after its lane (48 in); a column under 380 wide has neither
 (`AgentBubbleSpec.faceWidth`, iOS `AgentReplyLayout.faceWidth`; change both
@@ -3605,8 +3655,8 @@ thing whose picture can't change opens the picker without Upload and Remove
 - A Space is always called by its own title: a rename makes no version, so a
   version keeps the title it was made with. A `spaces.changed` has `/v0/shares`
   read again too.
-- Happy Cloud reads no Surface on its own, so a vault is renamed without a
-  version (`AgentSession.renameSurface`).
+- A Happy Cloud vault is renamed without a version, a local daemon's with one
+  (`AgentSession.renameVault`).
 - `task.created` leaves out `canEdit` and `canArchive`: `AgentCatalog` keeps
   what it held, else gives both for the person's own task; a new bot's event
   that says neither has the bot read again.
@@ -4130,19 +4180,58 @@ iOS's `docs/browser-proxy.md` is the contract; `browser/` ports it
 
 ### Vaults
 
-A vault Surface (`type: "vault"`) is a versioned folder tree. The contract
-is happy-agent API.md, "Vault Surfaces"; the product is task_221's
-vaults-design.md; iOS's port is `packages/happy-ios`. `vaults/` is the wire
+A vault is a versioned folder tree, and on Happy Cloud an ordinary sidebar
+item and tab (`vault:<id>`), like a task or an artifact. The product is
+task_221's vaults-design.md; iOS's port is `packages/happy-ios`. `vaults/` is the wire
 and state, `ui/vaults/` the screens. Strings are `strings_vaults.xml` in
 every locale, not happy-i18n.
 
-**Shown again (2026-12-15).** Vaults are on behind
-`SurfaceType.VAULTS_ENABLED` (true; desktop's
-`HAPPY_AGENT_SURFACE_VAULTS_ENABLED`), so agents' `happy://surfaces/<id>`
-links to a vault open it. Chat Surfaces stay retired for Happy Messaging and
-a system monitor is in Settings, not a Surface: `SurfaceType.shown` is false
-for both, search finds neither, and a link to one opens "Not available"
-(`SurfaceNotAvailable`) and joins nothing.
+**No Surfaces on Happy Cloud (2026-12-26).** A cluster connection
+(`AgentClient.cloud`) has no "Surface", in words, requests or events. One
+model, two wires, chosen by `client.cloud`:
+
+- **Happy Cloud**: `GET /v0/vaults` where health says `capabilities.vaultsApi`
+  (the older `vaults` means they were Surfaces, and shows none: there is no
+  fallback). `AgentCatalog.vaults`, read after every snapshot and again on any
+  `vault.*` event that is not about what is in one
+  (`AgentCatalog.vaultCatalogEvent`). A bootstrap's `surfaces` and every
+  `surface.*` event are ignored, and `/v0/surfaces` is never asked
+  (`CloudVaultsTest`). No join, leave, members or shared chat: seeing a vault
+  is its `access`. One gone (404) and one not theirs (403) are both "Not
+  available".
+- **A local daemon** (paired): vaults are still its vault Surfaces
+  (happy-agent API.md, "Vault Surfaces"), with everything Surfaces do there:
+  `Surfaces.kt`, `ui/surfaces/`, joining, leaving, the shared chat, documents
+  and lists of the older kind. That code is for local connections alone; keep
+  it as it is and add nothing to it. Chat and system monitor Surfaces stay
+  retired there (`SurfaceType.shown`, `SurfaceNotAvailable`).
+- **Both** read `AgentSession.vaultList` (`VaultList`, `Vault`), rename with
+  `renameVault`, open with `openVault`, and take `VaultClient.base` for a
+  vault's own routes.
+- **Links.** `happy://vaults/<id>[/files/<path>]` and the older
+  `happy://surfaces/<id>…` are both read, always; IDs didn't change.
+  `happy://vaults/` is written into what others read only where the server
+  says `vaultLinks`. A web address (the server's, link.happy.page's) always
+  carries `surfaces/<id>` (`HappyLink.shared`), the only form apps already out
+  open. On a cluster an old `surfaces/<id>` is, in order, a channel or DM the
+  person is in, a vault, the artifact a document or list became, else "Not
+  available" (`vaultPlace`).
+- **Access lost and gained** (cluster only). A cluster sends no event for a
+  vault that stopped being the person's, so the list is read again on
+  `policies.changed`, `member.updated`, `team.*`, `role.*` and every resumed
+  `hello`, once for a burst (`Stale.VAULTS`). `AgentSession.vaultAccess` takes
+  each answer. A vault gone from it (or `access: none`) loses its kept folders,
+  staged files (`VaultDownloads.staged`) and link previews, and its open
+  folders empty (`VaultEvent.AccessLost`); every page in it goes through
+  `VaultHeld` and says "Not available". Never take it out of the sidebar's
+  layout: its place waits. A waiting rename is kept as failed (`IntentHeld`,
+  `Intent.held`) and so are its uploads (`Task.lost`), shown under "Not
+  available", each theirs to drop; both go by themselves once it is back.
+- **What an earlier build kept** of a cluster is read into this
+  (`AgentCatalog.surfacesToVaults`): its vault Surfaces, a rename still
+  waiting (kind `surface`), a sidebar's `surface:<id>`, a folder's
+  `surfaceId`, a feed's seen `surface:<id>`. Never write those names anew,
+  but the feed's, which the server still takes.
 
 - **Items** (`VaultItem`): the wire's folders (`/folders`,
   `vault.folder.*`) and files (`/files`, `vault.file.*`, plain or
@@ -4177,6 +4266,16 @@ for both, search finds neither, and a link to one opens "Not available"
   and a `200` with `version: null` is success. A Restore version tap keeps its
   own `operationId` through its `If-Match` retry. Uploads live in memory, so
   they don't resume after the process dies.
+- **Happy Cloud's vaults have no apps** (Steve: "Remove artifacts from
+  vaults"). An artifact already in one is a file like any other:
+  `VaultClient.here` reads every item, event and kept folder's entry as
+  `VaultItem.plain` (`zipped`), so nothing past it sees an artifact. It has
+  its whole name (`VaultClient.shown`), no label or live page, and is
+  renamed, moved, deleted, restored and downloaded as `name.artifact.zip`,
+  but offers no new version and no Restore version. Uploading a
+  "*.artifact" is a file's upload the server refuses, for good
+  (`VaultPlainArtifactsTest`). The rest of this section's apps are a local
+  daemon's.
 - **Apps**: people call an artifact an app, in every string. Its stored name
   keeps the ".artifact" suffix (API calls, and the `.artifact` file a download
   or share writes from `/versions/:n/zip`), but no screen shows it:
@@ -4203,7 +4302,7 @@ for both, search finds neither, and a link to one opens "Not available"
 
 ### Viewers
 
-Who else is on a conversation or a Surface, in its header (happy-agent
+Who else is on a conversation, a vault or an artifact, in its header (happy-agent
 API.md, "Viewers"; the same contract happy-cluster serves). `viewers/` is
 the wire and state, `ui/viewers/` the slot; words are
 `strings_viewers.xml` in every locale.
@@ -4257,9 +4356,9 @@ the wire and state, `ui/viewers/` the slot; words are
   viewers don't name (older clients). Right to left it mirrors; at large
   text the minutes grow past their cell over the faces. `+N` is always
   drawn over the faces.
-- **Where:** the chat's bar (`ConversationScreen(viewers)`) and every
-  Surface's bar beside its menu (vault, references and the
-  rest), and a document's, todo list's or calendar's (`ViewerTarget.artifact`).
+- **Where:** the chat's bar (`ConversationScreen(viewers)`) and a
+  vault's beside its menu (`ViewerTarget.vault`; a local daemon's Surface,
+  `surface`), and a document's, todo list's or calendar's (`ViewerTarget.artifact`).
 - **Fixture:** debug builds have `ui.viewers.ViewersFixturesActivity`: the
   real store and slot over an in-memory computer (`--es viewers.screen
   chat|todo --es viewers.scene tiers|none|ten|live`). `LiveViewersTest`
@@ -4383,6 +4482,9 @@ voice call's `CallTool`s are another feature.
 
 ### Documents, todo lists and calendars are artifacts
 
+(A Happy Cloud server also has documents and todo lists that are not: see
+"Documents and todo lists that are tasks".)
+
 happy-agent API.md, "Collaborative artifacts" (desktop 52d4dab55): a
 `rich_document`, `todo` or `calendar` artifact (`CollaborativeType`;
 `document` stays the uploaded file, "File") opens in its live editor, not
@@ -4410,13 +4512,13 @@ shows the artifact's picture where it has no cover; kinds are desktop's
 names (Markdown, Document, Todo list, Calendar, File). The Feed's entries
 about them are `artifact` entries: a new todo's words are read from
 `/v0/artifacts/:id/todos/:todoId`. There is nothing else: no Documents or
-TODOs place, no Surface pages or create paths for them, no fallback for
+TODOs place, no other pages or create paths for them, no fallback for
 an older daemon (desktop f911c0a44). Search finds them as artifacts (a
 document under `document:<id>`, the daemon's key), and a daemon's
 document, todo or calendar event opens its artifact. A
-`happy://surfaces/<id>` the loaded catalog has no Surface by opens
-`ArtifactRoute(id)` (`SurfaceScreens`, `openSurface`): they kept their
-IDs.
+`happy://surfaces/<id>` that names no vault, channel or DM (on a local
+daemon, no Surface) opens `ArtifactRoute(id)` (`vaultPlace`,
+`openSurface`): they kept their IDs.
 
 ### Activity: Highlights and All
 
@@ -4507,8 +4609,9 @@ next screen, no inputs on this screen"; the same on iOS, not on desktop).
 `ui/conversation/NewTab.kt` draws it and `NewTabRoutes.kt` has its routes. No
 field, composer, checkmark or keyboard, nothing remembered, and opening it
 makes no draft and asks the server for nothing. Rows: Thread, Channel and DM,
-then nine places (Spaces, Plugins, Automations, Widgets, Artifacts on its own
-tab, Activity, the `AgentFeedRoute`, Handbook, Memory, Files).
+then Document and Todo list where the server has them (below), then nine
+places (Spaces, Plugins, Automations, Widgets, Artifacts on its own tab,
+Activity, the `AgentFeedRoute`, Handbook, Memory, Files).
 
 A row (`NewTabRow`) is edge to edge, at least 56 and growing with the font: a
 32 picture 16 in, 12 on the name (16/21) over one truncated line of what it is
@@ -4523,9 +4626,17 @@ the content column (`contentMaxWidth`).
   empty conversation with its picture and note, home cards or private panel.
   The keyboard comes up as it opens, once, unless home cards show
   (`ConversationScreen(opensKeyboard)`).
-  Short of room a private thread's timer never goes under the bar: only the
-  picture does, and the words under the timer are cut
-  (`NewWorkRoom(holdsTop)`, wherever there is no Task | Bot).
+  Short of room (a small screen, the keyboard up) nothing of it runs under the
+  bar or the composer (`NewWorkRoom`, `newWorkPlaces`): the room Shared keeps
+  empty for Private is given up, then the picture shrinks from 128 to 48, then
+  it goes, and only then are the last words cut. A room under a row and its
+  margin (56) shows none of it. With room for all, it is centred as ever.
+- Document and Todo list make one with a tap, one however fast
+  (`rememberContentCreation`, home's too), and open it in the list's place,
+  its title to type. Refused, the list stays and says so, and a retry asks
+  under the same IDs, so a lost answer never makes two. The rows are the kinds
+  the server offers that the app knows, in its order (`ContentTasks.offer`),
+  dimmed for someone who may not write.
 - Channel and DM push their pickers (`NewTabFinderScreen`): a search field,
   "New channel" or "New group DM" (the existing `CreateChannelRoute` and
   `NewDirectMessageRoute`), Recent, and for DMs the people there is none with
@@ -4773,8 +4884,8 @@ through `HomeRowOpeners.onOpenTeamPage` / `LocalTeamPageOpener` and
   placed selection first, then classes, and never cross. The table has one
   column per field, links as chips. An entity's page is its Gen UI card
   (only HTTPS opens), its links and its history.
-- **Files** (`ui/vaults/FilesScreen.kt`): every vault Surface the reader
-  sees; a row opens the vault viewer (`openSurface`).
+- **Files** (`ui/vaults/FilesScreen.kt`): every vault the reader
+  sees; a row opens the vault (`openVault`).
 - **Fixtures.** `KnowledgeFixturesActivity` (debug):
   `--es knowledge.open handbook|page|draft|memory|table|entity|files`,
   `--ez knowledge.offline true`, `--ez knowledge.memoryOff true`.
@@ -4796,7 +4907,7 @@ out. It is the one place; never add a per-tap or per-screen open call.
   row), `automaton:` (a shared row or `AgentKinds`), else `agent:<id>`, which
   the server turns into a root conversation's own item; `channel:` (channels
   and DMs), `space:`, `widget:` (Widgets opened on one), `project:` (flag
-  `projects`), `artifact:<id>`, `surface:<id>` (a Surface or any vault page),
+  `projects`), `artifact:<id>`, `vault:<id>` (any page of a vault),
   and the pages `nav:activity` (the Feed), `nav:inbox`, `nav:artifacts`,
   `nav:spaces` (Artifacts opened on Spaces), `nav:automations`, `nav:files`,
   `nav:handbook`, `nav:memory`, `nav:pipelines`, `nav:plugins`,
@@ -4807,7 +4918,8 @@ out. It is the one place; never add a per-tap or per-screen open call.
 - **Drawing the newer kinds.** `sidebarEntryRows` makes the rows of placed
   `artifact:` (the artifacts catalog, else `GET /v0/artifacts/:id` through
   `ReferenceReader.readEntries`; `AgentFeedRow.Artifact`, its avatar or kind's
-  glyph), `surface:` (the Surface catalog; `AgentFeedRow.Surface`) and
+  glyph), `vault:` (`AgentSession.vaultList`; `AgentFeedRow.Vault`; one
+  sent or kept as `surface:<id>` is the same item, `SidebarItem.read`) and
   `agent:` (the catalog's title, else `GET /v0/agents/:id`;
   `AgentFeedRow.AgentEntry`, home's mark where home lists it) entries; one
   whose data isn't here is not drawn. `nav:spaces` is
@@ -4819,7 +4931,7 @@ out. It is the one place; never add a per-tap or per-screen open call.
 - **Only what the server places** (Steve, "Close this gaps"): the new sidebar
   draws nothing outside the layout; Inbox, Plugins and Spaces stand where the
   server places `nav:inbox`, `nav:plugins` and `nav:spaces` (it places them by
-  default, with every joined Surface as `surface:<id>`). Only bots, tasks and
+  default, with every vault as `vault:<id>`). Only bots, tasks and
   channels the server keeps in the recents on its own show before their
   placement arrives. A server's Projects section is the entry `nav:projects`
   (flag `projects`): its title and its projects in the person's order (Move
@@ -4830,10 +4942,68 @@ out. It is the one place; never add a per-tap or per-screen open call.
 - **Pages within pages** are visited as their page: a pipeline, run or node
   `nav:pipelines`, a plugin's pages `nav:plugins`, a handbook page
   `nav:handbook`, a memory entity `nav:memory`, a vault's or document's or
-  todo list's history, trash or version `surface:<id>`. Settings pages (a
+  todo list's history, trash or version `artifact:<id>`. Settings pages (a
   channel's, a bot's, a conversation's details) are no visit. The one switch
   the stack doesn't see, Artifacts' Recent/Spaces chips, visits
   `nav:artifacts` / `nav:spaces` itself (`ArtifactsScreen.onPicked`).
+
+### Documents and todo lists that are tasks
+
+Steve, 2026-12-27: "creating a doc === create a task. Moreover task can
+transform itself to a document or todo. But only once", and "it is either
+private or shared for now remove all sharing". On a Happy Cloud server a
+document or todo list is an ordinary task with content (happy-cluster's
+docs/documents.md). Its ID is its agent's; its name, picture, owner, privacy,
+menu, row, link, mentions and pushes are the task's, and nothing of them is
+written a second time. The task and its agent say so in
+`about: { kind, id, format }`. The `rich_document` and `todo` artifacts stay
+untouched, and neither's ID is ever asked on the other's routes.
+
+- **Kinds.** `ContentKind` is the one list of what this app can show and in
+  which `format`; `ContentLook` how each looks and its page. Never compare with
+  a kind elsewhere. An unknown kind or format is the plain task it is, never an
+  error and never dropped. Another kind is an entry in both and its own
+  module; there is no generic content layer, and don't build one (Steve).
+- **When shown.** `ContentTasks.offer`: `GET /v0/config`'s `featureFlags` hold
+  `documents`, and `taskContentKinds` lists what New Tab makes, in its order.
+  Off, a task with content is a plain conversation. No list, no rows.
+- **Page.** `ContentPageEntry`, in the conversation's own route, shows the
+  conversation alone, or the content with it in the right sidebar
+  (`ContentWithSidebar`: beside where `ContentSidebarSpec.fits`, else over it,
+  back returns). The chat is one place in the composition, so a task that gets
+  content while on screen turns in place, once, its sidebar open and its unsent
+  words kept. A message link, a prefill or a reply opens the sidebar. An agent
+  this phone hasn't met is read first (`meetContent`).
+- **Name.** Null until it has one; "Untitled document" / "Untitled list" is a
+  placeholder, never sent. An untouched title saves nothing. The name the
+  server gives it shows live without touching the keyboard, and what the
+  person typed wins (`TitleField`). The title has all
+  the bar's free room (`ViewersRoom`): as viewers' faces come, where a whole
+  `ViewersSlot` has them, only its end shortens; while it is edited they wait.
+  Every other bar keeps the fixed slot.
+- **Drafts.** One from New Tab is its creator's until its first title, content
+  or message, by the server. `createContent` returns to the empty draft of the
+  same kind; New task never does. Opening one writes nothing: the editor's own
+  first line waits for the first real change (`DocumentEditor.startLine`).
+- **Writing.** The task's `canEdit` and the person's role (`ContentTask.writes`);
+  a 403 from a content route turns it off too. Someone who only reads has no
+  fields, ticks, drag or cursor, and "View only", live.
+- **Editors.** The artifacts' own (`DocumentScreen`, `TodoListContent`), their
+  routes and frames chosen by `DocumentHome` / `TodoHome`. A todo list lies on
+  the channels' wallpaper ("Let's use same bg as in chats"), still under the
+  list, its cards filled (`LocalCardGround`); documents and the old artifacts
+  keep the plain page.
+- **Loss.** Made private, a policy, or gone: `ContentTasks` settles it by
+  asking for the agent, and only an answer that it isn't theirs is a loss.
+  Then the content, conversation, unsent work and alerts leave the phone at
+  once, and nothing under way writes them back (`forgetTask`, `goneChats`).
+  `ContentEffects` closes its pages and says so. Keep the tests for it.
+- **Refused edits** (403 or 404) stop, and `UnsavedEditsAlert` says so with
+  the words to copy.
+- **Tests.** `FakeContentServer` answers as happy-cluster does;
+  `ContentScreensTest`, `ContentTasksTest`, `ContentCatalogTest` and
+  `NewTabFlowTest` run over it. `ContentLiveTest` runs two members' phones on
+  a real local happy-cluster, and is skipped without `HAPPY_LIVE_CLUSTER`.
 
 ### Happy Cloud projects (prototype)
 
@@ -4963,7 +5133,7 @@ settings page is its own `happy://settings/<page>`, which has no share form.
 Where it is offered: the agent page's bar (task, bot, subtask, subagent, session, `as=`), every
 conversation's hold on home, a channel's or DM's details bar (`surfaces/<channelId>`), a
 person's profile, the artifact viewer's and artifact rows' menus (collaborative ones too), a
-Surface's bar (vault, chat, todo list, document, calendar: `LocalPageShare` read by
+vault's bar (and a local daemon's Surfaces': `LocalPageShare` read by
 `PlaceScaffold` and `StackHeader`), a vault entry's menu (`surfaces/<vault>/files/<path>`),
 a workspace file's bar, every message's hold in conversations and channels (a picture's,
 video's or file's link is its message's), Spaces and automata as before, and the settings pages
@@ -4974,7 +5144,7 @@ feed, automations, widgets, pipelines, plugins, handbook, memory) have no Share.
 The share links also carry `spaces/<id>`, `agents|channels/<id>/messages/<id>` and
 `surfaces/<id>/files/<path>` (`HappyShareLinks`, `ShareAnythingLinksTest`, the same payloads as
 desktop's and link.happy.page's), and `HappyUrls` reads `happy://surfaces/<id>/files/<path>`
-(`HappyLink.SurfaceFile`), opened by `VaultPathRoute`, which finds the entry folder by folder.
+(`HappyLink.SurfaceFile`; `vaults/…`, `HappyLink.VaultFile`), opened by `VaultPathRoute`, which finds the entry folder by folder.
 A `surfaces/<id>` link naming a channel or DM the person is in opens the channel, and reads as
 its name (`ReferenceReader`'s `channels`); a `users/<id>` link opens the profile.
 
@@ -4983,7 +5153,7 @@ DM) that shares a Happy link (`HappyReferences.firstLink`: Markdown or bare, not
 tag, not in code) closes its bubble with the link's card, the artifact card's box: its picture
 (artifact cover, face) or its kind's glyph, its live name, its kind and what else is known
 (members, role, "Working", the vault). It is filled at once from what the phone holds
-(`LinkPreviews.of` over the references, Surfaces, channels, team), and what is missing is read
+(`LinkPreviews.of` over the references, vaults, channels, team), and what is missing is read
 in the background through the reference reader (kept per connection) or, for a Space, `GET
 /v0/spaces/:id` (kept while the app runs). Another server's link, or one the reader may not
 see, is a neutral "No access" card. A tap opens it through `HappyLinks`.
@@ -5517,14 +5687,15 @@ way.
     come: the most anything may move is 0.
   - *Sides*: where names and faces show (a channel, a group DM) another
     person's bubble starts 48 in, after the face's lane (12, the 28 face,
-    8); in a DM with one person (`Person.named` false) theirs starts 20 in
-    and nobody has a name or a face. The reader's own ends 12 in
+    8); in a DM with one person (`Person.named` false) theirs starts 12 in
+    (the composer's edge) and nobody has a name or a face. The reader's own ends 12 in
     (`PeerSpec.far`) in every conversation: every own bubble, picture and
     file ends on that one line, and no face lane is kept at that side
     (`theReadersOwnEndOnOneLineInEveryConversationWhateverTheyHold`
     measures each, right to left too).
-  - *Width*: at most 76% of the row and never past 480, and no wider than
-    the longest line and the padding: a wrapped paragraph is laid out
+  - *Width*: everyone's stops 36 short of the side across from its own
+    (`PeerSpec.opposite`, iOS `messagingOpposite`; change both together),
+    never past 480, and no wider than the longest line and the padding: a wrapped paragraph is laid out
     again at its longest line's width (`Prose.tightened`, which keeps the
     first layout if a word would move) and a list is as wide as it draws,
     so a bubble never fills its share with the words short of its end.
@@ -5903,8 +6074,8 @@ the chat itself (never offered) and a channel's leading `@happy` and
 those who wrote there; in a channel or DM its members) and then anyone on the
 server, five together; then, five of each, the reader's tasks, bots, project
 chats, automata, artifacts (the catalog), Spaces (the joined ones, read as
-Spaces' own list reads them) and Surfaces, each written as its
-`happy://users|agents|artifacts|spaces|surfaces` link (Steve: "just like in
+Spaces' own list reads them) and vaults (a local daemon's Surfaces), each written as its
+`happy://users|agents|artifacts|spaces|vaults` link (a vault `surfaces/` without `vaultLinks`) (Steve: "just like in
 tasks"). The list follows what loads while it shows (`SuggestionSource.updates`):
 a composer opened from launch or a push, before the places are derived, fills
 in as they come. `#` (at the start or after a space; a space closes it, so `# Heading`
@@ -5914,7 +6085,7 @@ their own, then every public one on the server, which the first `#` reads
 runs, into `browsed`), never a DM or an archived one, five at most, written
 `[name](happy://channels/<id>)`. Both read `AgentSession.mentionPlaces`
 (`MentionSource`) through `LocalMentionPlaces`. The field shows a
-person, agent, artifact, Space or Surface link as "@Name" and a channel link as "#name", one
+person, agent, artifact, Space or vault link as "@Name" and a channel link as "#name", one
 token each (`composerMentions`). Only the channel's members go into a
 message's `mentions`, which the server holds to them (`channelDraftMessage`):
 a member's link is sent as "@Name" with their ID, anyone else's stays its
@@ -5926,7 +6097,7 @@ the public ones) that opens the channel, and one the reader can't see as
 "#label", inert. A Space link reads as the Space's title now where the reader joined it
 (`References.spaces`). In a message, agent chat or channel alike, every
 Happy reference link the reader's references resolve (a person, task, bot,
-chat, automaton, artifact, Space, Surface or channel) is a mention chip
+chat, automaton, artifact, Space, vault or channel) is a mention chip
 (Steve): `HappyReferences.markdown` titles it `"mention"` (`MENTION_TITLE`,
 never in an artifact's document, where labels stand), the Markdown parser
 reads that as `SpanStyle.Mention`, and the row draws it in the mention's

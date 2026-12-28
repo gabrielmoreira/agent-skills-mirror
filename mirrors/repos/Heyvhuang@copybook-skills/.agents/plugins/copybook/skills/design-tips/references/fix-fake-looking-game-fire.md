@@ -5,7 +5,7 @@ Orange cones for a fire: your AI studies a real campfire frame by frame, then re
 ## Steps
 
 1. Copy the prompt.
-2. Send it to your AI in your game's project.
+2. On your computer, open your game’s folder in Claude Code or Codex and send the prompt.
 3. You get: A fire that moves like a real one and still fits your game, with before and after pictures.
 
 The user chose this tip. The steps above are written for a person; do them for the user.

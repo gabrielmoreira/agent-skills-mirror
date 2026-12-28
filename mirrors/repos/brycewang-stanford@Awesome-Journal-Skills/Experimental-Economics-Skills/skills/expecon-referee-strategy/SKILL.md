@@ -14,12 +14,12 @@ description: Use when anticipating the experimentalist referee's objections for 
 
 ## Who reviews you here, and what they look for
 
-Experimental Economics uses **anonymous (double-blind) refereeing**, and accepted papers need the approval of **two editors** (检索于 2026-06；以官网为准). Your referees are practicing experimentalists. They are unimpressed by topical novelty and intensely focused on **design integrity**. They read in a predictable order: gates first, then the contrast, then inference, then reproducibility. Pre-empt each.
+Experimental Economics uses **single-anonymized review** — referees know who you are, you do not know who they are — and accepted papers need the approval of **two editors** (检索于 2026-12-27；以官网为准). Your referees are practicing experimentalists. They are unimpressed by topical novelty and intensely focused on **design integrity**. They read in a predictable order: gates first, then the contrast, then inference, then reproducibility. Pre-empt each.
 
 ## The standard pushbacks, ranked by lethality
 
-1. **"This is deception / the incentives aren't real."** Lethal and binary. If any procedure could be read as deceptive, name it explicitly and explain why it is *not* deception under the ESA definition (withholding ≠ misstating). Confirm every elicitation is incentive-compatible and report realized payments. Do not leave the referee to wonder.
-2. **"It's underpowered / the unit of inference is wrong."** The most common substantive rejection. Pre-empt with a power/MDE statement at the **session/matching-group** level and group-level inference. A precise null beats a noisy positive.
+1. **"This is deception / the incentives aren't real."** Lethal and binary. If any procedure could be read as deceptive, name it explicitly and explain why it is *not* deception (withholding ≠ misstating; the journal's pages state the no-deception condition but give no definition). Confirm every elicitation is incentive-compatible and report realized payments. Do not leave the referee to wonder.
+2. **"It's underpowered / the unit of inference is wrong."** A common substantive objection. Pre-empt with a power/MDE statement at the **session/matching-group** level and group-level inference. A precise null beats a noisy positive.
 3. **"A confound, not the mechanism."** Referees hunt for the alternative explanation: comprehension differences, session effects, order/learning, demand effects, experimenter effects. For each plausible alternative, show the design rules it out *or* report the test that does.
 4. **"The treatment contrast is impure."** If a treatment changes more than one thing, a referee will say the effect is unattributable. Show the minimal-pair logic, or add the control treatment that isolates the dimension.
 5. **"The behavioral models aren't actually distinguished."** If rival accounts predict the same data, the experiment is undiscriminating. Show where predictions diverge and that your design sits on that divergence.
@@ -63,7 +63,7 @@ An auction experiment expects the "your stakes are hypothetical in the practice 
 
 ## Shaping the cover letter and reviewer pool
 
-Under double-blind review you cannot influence the referees' identities, but you can influence *who the editors think should review it* and *how they frame the contribution*. A cover letter that names the methods advance in one crisp sentence steers the paper toward experimentalist referees rather than topical ones. Suggesting two or three non-conflicted experts who know the *procedure* you use (not just the topic) helps the editors route the paper to readers who can evaluate the design on its merits — and who are less likely to mistake a methods paper for a JEBO-style topic paper.
+Under single-anonymized review the referees can see your names and your earlier work, and you will not learn theirs; what you can influence is *who the editors think should review it* and *how they frame the contribution*. A cover letter that names the methods advance in one crisp sentence steers the paper toward experimentalist referees rather than topical ones. Suggesting two or three non-conflicted experts who know the *procedure* you use (not just the topic) helps the editors route the paper to readers who can evaluate the design on its merits — and who are less likely to mistake a methods paper for a JEBO-style topic paper.
 
 ## Checklist
 
@@ -85,7 +85,7 @@ Under double-blind review you cannot influence the referees' identities, but you
 
 ## What the desk editor screens before referees ever see it
 
-Two editors stand between you and acceptance, and a desk screen comes first. The fastest desk rejects at this journal are: a **deception** procedure; **non-incentivized** choices; **missing instructions**; and an obvious **method mismatch** (a topic paper that should be at JEBO, or a short note that should be at JESA). None of these are about quality — they are about fit and gates. Clear all four in the first read of your own draft, because no amount of clever analysis survives a procedure the editor reads as deceptive on page 6.
+Two editors stand between you and acceptance, and a desk screen comes first. The stated entry conditions and scope make these the clearest desk-reject risks: a **deception** procedure; **non-incentivized** choices; **missing instructions**; and an obvious **method mismatch** (a topic paper that should be at JEBO, or a short note that should be at JESA). None of these are about quality — they are about fit and gates. Clear all four in the first read of your own draft, because no amount of clever analysis survives a procedure the editor reads as deceptive on page 6.
 
 ## Output format
 

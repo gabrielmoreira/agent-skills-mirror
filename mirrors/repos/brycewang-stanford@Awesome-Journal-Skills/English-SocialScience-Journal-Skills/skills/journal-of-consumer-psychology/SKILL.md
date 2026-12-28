@@ -7,9 +7,9 @@ description: Use when targeting Journal of Consumer Psychology (JCP) or deciding
 
 ## Journal positioning
 
-JCP is the official journal of the Society for Consumer Psychology and a leading outlet for the psychology of the consumer. It publishes experimental work grounded in psychological theory that explains the mechanisms behind consumer judgment, affect, motivation, and behavior. Its taste is more squarely psychological than JCR's broad interdisciplinarity: a JCP paper advances psychological theory and demonstrates the underlying process with clean experiments. Readership is the consumer-psychology community across marketing and psychology.
+JCP is the official journal of the Society for Consumer Psychology, published by Wiley, and a leading outlet for the psychology of the consumer. It publishes mainly experimental work grounded in psychological theory, along with conceptual reviews, that explains the mechanisms behind consumer judgment, affect, motivation, and behavior. Its taste is more squarely psychological than JCR's broad interdisciplinarity: a JCP paper advances psychological theory and demonstrates the underlying process with clean experiments. Readership is the consumer-psychology community across marketing and psychology.
 
-This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the SCP / publisher site and the submission system.
+This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the SCP / Wiley site and the submission system.
 
 ## When to trigger
 
@@ -22,29 +22,36 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - Psychology of consumption: judgment and decision-making, affect and emotion, motivation, goals, self and identity, social cognition applied to consumers.
 - Process-oriented experimental work that tests psychological theory in consumption contexts.
-- Theory-extending and theory-testing contributions, including well-justified replications and methodological/measurement notes where the venue invites them.
+- Theory-extending and theory-testing contributions. The guidelines list four article types: Research Articles, Research Reports, Conceptual Reviews, and Research Dialogues (by invitation).
 - Phenomena explained through cognitive, affective, and social-psychological mechanisms.
 
 ## Method & evidence bar
 
 - Psychological theory and mechanism are central: the contribution is a process account, not just an effect.
-- Multi-study experimental designs are the norm, with mediation evidence for the proposed process and moderation evidence for boundary conditions.
-- Internal validity, adequate power, and ruled-out alternative explanations are scrutinized; clean experimental control is expected.
+- Multi-study experimental designs are the norm, with mediation evidence for the proposed process and moderation evidence for boundary conditions. Survey, correlational, and other methods are also welcomed when they extend knowledge of consumer judgment and behavior (https://myscp.org/journals/jcp/, read 2026-12-28).
+- Internal validity, adequate power, and ruled-out alternative explanations are scrutinized; experiments need clean control.
 - Transparency and replicability (materials, data, pre-registration where relevant) are taken seriously.
 
 ## Structure & house style
 
 - The front end develops the psychological theory and the proposed mechanism before the studies.
 - A strong JCP paper reports a coherent experiment chain (effect → process → boundary) and a general discussion centered on the theoretical contribution to consumer psychology.
-- JCP expects a web/online appendix for additional studies, stimuli, and analyses; some article types (e.g., research reports/dialogues) have distinct formats — re-check current types.
+- JCP requires a Methodological Details Appendix (full scales, scenarios, stimuli, procedure, extra statistics) for empirical papers; Research Reports have their own word limit.
 - Writing is psychological and process-focused; managerial implications are secondary to the theoretical advance.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Journal of Consumer Psychology submission guidelines / author instructions" and follow the current SCP/publisher version.
+- Official author guidelines: https://myscp.onlinelibrary.wiley.com/hub/journal/15327663/forauthors.html (verified 2026-12-27 from an archive snapshot of 2024-03-16 and a search rendering of the current page; the live page blocks automated reads).
+- Verified essentials, as of that date:
+  - Review is double-blind. Remove author identifiers and the place where the data were collected.
+  - Research Articles and Conceptual Reviews: at most 50 double-spaced pages including references, tables, and figures. Research Reports: under 4,000 words excluding abstract, title page, references, tables, and figures. Abstract: at most 175 words.
+  - Empirical papers need a Methodological Details Appendix. Revisions must link to the data online. Rejected manuscripts are not considered again, even if revised.
+  - Papers submitted 2027-01-01 to 2027-01-31 are not assigned or reviewed until 2027-02-01 (https://myscp.org/news/30903/).
+  - AI use is disclosed at submission under Wiley's general rule, in the Acknowledgments, Methods, or figure captions by type of use; AI tools cannot be authors (https://www.wiley.com/en-us/publish/article/ai-guidelines/, read 2026-12-28). No JCP-specific rule was found, but the live JCP page could not be opened.
+- For the full workflow install `jcp-skills`.
 - Re-check the available article types and their formats, abstract conventions, length, anonymization, reference style, and the supplementary-materials requirement.
-- Re-check current pre-registration, open-data/materials, ethics/IRB, and AI-use disclosure policies.
+- Re-check current open-data/materials, ethics/IRB, and AI-use disclosure policies; pre-registration was optional in the 2024 guidelines.
 - If the live official instructions conflict with this skill, the official instructions win.
 
 ## Pre-submission self-check
@@ -57,7 +64,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Common desk-reject triggers
 
-- An effect with no psychological-process account or mechanism evidence.
+- An effect with no psychological-process account or mechanism evidence. (A Research Report needs only a preliminary explanation; inconclusive process evidence alone is normally not a reason to reject it.)
 - Single-study or underpowered designs offered as theory tests.
 - Mediation asserted without adequate evidence; alternative explanations left open.
 - An applied or modeling paper with no psychological-theory contribution.

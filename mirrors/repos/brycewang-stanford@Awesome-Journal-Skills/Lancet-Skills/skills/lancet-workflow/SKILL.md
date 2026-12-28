@@ -20,12 +20,12 @@ Default assumption: unless the user states otherwise, the target is **The Lancet
 
 ## The single most important gate
 
-The Lancet rejects **most submissions without external review**. The editorial bar is not technical correctness alone — it is **clinical or public-health importance, global relevance, and impact on practice or policy**, often with an equity lens. So the first question is never "is the trial sound?" — it is **"does this change practice or policy for a globally relevant problem?"** Route to `lancet-fit` first, always.
+The Lancet **turns many papers away on in-house assessment alone** and accepts about 5% overall. The editorial bar is not technical correctness alone — it is **clinical or public-health importance, global relevance, and impact on practice or policy**, often with an equity lens. So the first question is never "is the trial sound?" — it is **"does this change practice or policy for a globally relevant problem?"** Route to `lancet-fit` first, always.
 
 ## How The Lancet differs from NEJM / JAMA / BMJ
 
 - **The Lancet** — international and global-health-forward; an explicit **advocacy voice**; strong on **health equity, public health, and policy**; large multi-country trials; article types include **Articles** (original research), **Seminars**, **Reviews**, **Comment**, and **Correspondence**, plus the Lancet family of specialty journals.
-- **NEJM** — clinically definitive, often US-centric, conservative house style; no Research-in-context panel.
+- **NEJM** — clinically definitive trials, terse and plain prose; no Research-in-context panel.
 - **JAMA** — clinical + health-policy, structured abstracts, strong methods/statistics editing.
 - **BMJ** — open access, generalist, strong on EBM and patient partnership; "What this paper adds" box.
 
@@ -71,7 +71,7 @@ The Lancet's distinctive artifacts are the **Research in context panel** (with a
 - "We never did a systematic search of prior evidence" → `lancet-research-in-context`
 - "Our abstract says Results and Conclusions" → `lancet-abstract` (Lancet uses Findings / Interpretation)
 - "We report odds ratios but no absolute risk" → `lancet-statistics`
-- "We didn't state who had final responsibility to submit" → `lancet-ethics` (role of the funding source)
+- "We didn't state data access and responsibility to submit" → `lancet-ethics` (role of the funding source)
 
 ## Worked routing example (illustrative)
 
@@ -90,13 +90,13 @@ Resolved order (illustrative):
   -> lancet-statistics -> lancet-figures-tables
   -> lancet-research-in-context -> lancet-abstract -> lancet-writing
   -> lancet-ethics -> lancet-submission -> (after decision) lancet-rebuttal
-Gate rule: never start prose polish before lancet-fit clears; the modal outcome is
-  rejection without review.
+Gate rule: never start prose polish before lancet-fit clears; many papers are turned
+  away without external review.
 ```
 
 ## Anti-patterns
 
-- **Do not** skip `lancet-fit` and start polishing prose — the modal outcome is rejection without review.
+- **Do not** skip `lancet-fit` and start polishing prose — many papers are turned away without external review.
 - **Do not** draft the Research in context panel before the systematic search is actually run.
 - **Do not** generate a rebuttal before the main text is actually revised.
 - **Do not** treat the abstract or panel as optional formatting — they are load-bearing at triage.

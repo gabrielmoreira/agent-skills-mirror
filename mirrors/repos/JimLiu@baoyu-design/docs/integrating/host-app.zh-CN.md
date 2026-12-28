@@ -33,7 +33,7 @@ kit 在启动 daemon 之前，把它写进主目录的 `host.json`。daemon、�
 | --- | --- | --- |
 | `title` | harness 名 | 用户和 Agent 看到的应用名字。 |
 | `types.builtins` | 全部 | 你提供的内置类型：`slides`、`design`、`design-system`、`whiteboard`、`sheets`、`data`、`docs`、`motion`、`page`。 |
-| `types.thirdParty` | `all` | 别人做的东西：`all` 全部；`templates` 只要模板（自带页面的类型不要）；`scriptless` 只要文件里不带代码的模板（拿不准的算带代码）；`none` 都不要。对你自己的市场同样有效。 |
+| `types.thirdParty` | `all` | 别人做的东西：`all` 全部；`templates` 只要模板（自带页面的类型不要）；`scriptless` 只要[起始文件不带代码的模板](#不带代码的模板)；`none` 都不要。对你自己的市场同样有效。 |
 | `types.local` | `true` | 电脑上文件夹里的类型：主目录的 `artifact-types`、项目的 `.agents/artifact-types`，以及 `types new`。 |
 | `marketplaces.default` | 官方市场 | 一开始就有的市场，按这个顺序显示。`[]` 表示一个也没有。 |
 | `marketplaces.userAdded` | `true` | 用户能不能再加别的市场，能不能从文件或网址安装模板。 |
@@ -56,6 +56,16 @@ kit 在启动 daemon 之前，把它写进主目录的 `host.json`。daemon、�
 - 有几种 base 的模板只保留你提供的那几种，一种都不剩才拒绝。一个作品只用一种 base，去掉的那些只是不再可选：列表、预览、表单和 agent 都看不到它们，也看不到用它们的开头提示；模板更新时多出一种，照样能更新。以模板自己的文件为准，不以市场的列表为准：安装和更新时都会重新读一遍。
 - 加限制之前做的作品留在作品库里。打开时会说明为什么打不开；文件不动，取消限制后又能打开。
 
+### 不带代码的模板
+
+`thirdParty: 'scriptless'` 看的是模板的起始文件，也就是新作品一开始就有的那些文件：
+
+- 没有起始文件的模板不算带代码，`motion` 和 `page` 的模板也一样。Agent 能做哪几种作品，由 `builtins` 决定。
+- `motion` 和 `page` 的起始文件，不管内容是什么都算代码，图片、字体等素材除外。其他类型里，脚本文件、标记里的脚本或框架、事件处理属性、`javascript:` 地址都算代码，认不出种类的文件也算。`design` 起始文件里的画板带有脚本，所以这样的模板会被拒绝。
+- 只看你提供的那几种类型的起始文件。一个模板能做 `docs` 和 `page`，它的 page 起始文件里有脚本：应用不提供 `page` 时，这个模板照样可以用来做 docs；应用也提供 `page` 时，整个模板都会被拒绝。
+
+市场的列表最多只知道模板有哪些文件名。代码写在文件内容里的模板，要到预览或安装时才会被拒绝。
+
 ## 你自己的市场
 
 市场是一个带 `marketplace.json` 的文件夹或 GitHub 仓库（[格式](../custom-types.zh-CN.md#市场)）。`source` 可以是 `owner/repo[/path][#ref]`、`https://` 地址，或者文件夹的绝对路径。
@@ -72,8 +82,8 @@ kit 在启动 daemon 之前，把它写进主目录的 `host.json`。daemon、�
 市场的列表可以写放在别处的模板：另一个 GitHub 仓库的文件夹，或者某个网址上的包。没有 `marketplace.lock.json` 时，光是读列表就会访问那些地方。如果你的应用向用户保证只有一个来源，就设 `sameSourceOnly: true`。这样，对这个主目录里的每个市场：
 
 - 只提供用相对路径写的条目（`"source": "./types/brief"`）。其他的会被拒绝并说明原因，它们的任何东西都不会去取：清单、图片、安装包都不取。
-- 回答要跳转到别的源时，不跟过去。对 GitHub 上的市场，GitHub 的 API 和原始文件就是它的来源。
-- 不去查官方市场的公开安装次数，因为那来自我们的网站。
+- 回答要跳转到别的源时，不跟过去。对 GitHub 上的市场，它的来源是 GitHub 的 API、原始文件，以及 API 拒绝回答时 `github.com` 上这个仓库的分支列表。
+- 不去查官方市场的公开安装次数，因为那来自我们的网站。也不读我们网站上的官方列表副本；没有这个限制时，第一次读取而 GitHub 没有给出列表，就会读它。
 
 已经安装的会留下。这个限制只管市场：要连用户给的文件和网址也不许安装，另设 `userAdded: false`。
 

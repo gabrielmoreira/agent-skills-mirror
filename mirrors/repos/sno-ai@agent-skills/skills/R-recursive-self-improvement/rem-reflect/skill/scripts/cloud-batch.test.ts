@@ -1,16 +1,17 @@
 import { test } from 'node:test';
 import { saveLocalSettings } from './local-settings.ts';
 import assert from 'node:assert/strict';
-import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildCloudBatch, sendCloudBatch } from './cloud.ts';
 import { chunkRendering } from './chunk.ts';
 import { appendLedger } from './ledger.ts';
+import { serializeTrace } from './harvest.ts';
 import type { Trace, StoredRecord } from './harvest.ts';
 import { renderTrace, loadRenderBudgets } from './render.ts';
 import { limits } from './config.ts';
 import { run } from './rem-reflect.ts';
-import { writeJson } from './store.ts';
+import { atomicWrite, writeJson } from './store.ts';
 import { FixtureBackend, fixtureConfig, makeStore, tmp, writeInstalledSkill } from './test-helpers.ts';
 import { fileURLToPath } from 'node:url';
 
@@ -268,6 +269,91 @@ test('a night stops uploading when its time is used up and leaves the rest for t
   const result = run(store, new Date('2026-10-20T00:00:00Z'), 'u', new FixtureBackend());
   assert.equal(result.code, 0, result.lines.join('\n'));
   const answered = Array.from({ length: 9 }, (_, i) => existsSync(join(store, 'staging', `2026101${i + 1}-0000`, 'cloud-response.json')));
-  assert.ok(answered[0] && !answered[8], answered.join(' '));
+  assert.ok(answered[8] && !answered[0], answered.join(' '));
   assert.match(result.lines.join('\n'), /time for uploads is used up|gave no answer/);
+});
+
+test('the newest night goes first, and an upload cut off halfway goes before it once', t => {
+  // Oldest first, a two-month pile used up every day's budget and no new night was ever judged. Without the one turn for
+  // a cut upload, answers that were paid for would wait behind every newer night.
+  const store = makeStore(fixtureConfig());
+  const bin = tmp('sno-bin');
+  const capture = join(bin, 'sent.txt');
+  const down = join(bin, 'down');
+  writeFileSync(join(bin, 'sno'), [
+    '#!/usr/bin/env node',
+    "const fs = require('node:fs'); const batch = JSON.parse(fs.readFileSync(0, 'utf8'));",
+    `fs.appendFileSync(${JSON.stringify(capture)}, batch.run_id + '\\n');`,
+    `if (fs.existsSync(${JSON.stringify(down)})) { console.error('connection lost'); process.exit(1); }`,
+    "console.log(JSON.stringify({schema_version:1,run_id:batch.run_id,history_acknowledged:true,history_links:[],halves:[]}));",
+  ].join('\n') + '\n');
+  chmodSync(join(bin, 'sno'), 0o755);
+  const oldPath = process.env.PATH;
+  process.env.PATH = `${bin}:${oldPath ?? ''}`;
+  t.after(() => { if (oldPath === undefined) delete process.env.PATH; else process.env.PATH = oldPath; });
+  const night = (id: string): void => writeJson(join(store, 'staging', id, 'cloud-request.json'), { schema_version: 1, run_id: id, catalogue: [],
+    halves: [{ harness: 'codex', sessions: [{ session_id: id, version: 1, chunks: [] }] }], usage_reads: [], usage_shown: [], outcome_summary: {} });
+  for (const id of ['20261219-0337-part2', '20261219-0337-part3', '20261227-0337']) night(id);
+  writeFileSync(down, '');
+  assert.throws(() => sendCloudBatch(store, undefined), /connection lost/);
+  night('20261228-0337');
+  assert.throws(() => sendCloudBatch(store, undefined), /connection lost/);
+  assert.throws(() => sendCloudBatch(store, undefined), /connection lost/);
+  unlinkSync(down);
+  for (let left = 4; left > 0; left--) sendCloudBatch(store, undefined);
+  assert.deepEqual(readFileSync(capture, 'utf8').trim().split('\n'), [
+    '20261227-0337', // cut
+    '20261227-0337', // goes before the newer night, cut again
+    '20261228-0337', // had its turn: now the newest night, cut
+    '20261228-0337', '20261227-0337', '20261219-0337-part2', '20261219-0337-part3',
+  ]);
+});
+
+test('a saved upload leaves out a session that was marked drop after it was saved', t => {
+  // 162 test conversations were found in a saved night: marking them has to be enough to keep them from being paid for.
+  const store = makeStore(fixtureConfig());
+  const bin = tmp('sno-bin');
+  const capture = join(bin, 'sent.jsonl');
+  writeFileSync(join(bin, 'sno'), [
+    '#!/usr/bin/env node',
+    "const fs = require('node:fs'); if (process.argv[3] !== 'judge') process.exit(0);",
+    "const batch = JSON.parse(fs.readFileSync(0, 'utf8'));",
+    `fs.appendFileSync(${JSON.stringify(capture)}, JSON.stringify(batch.halves.flatMap(half => half.sessions.map(row => row.session_id))) + '\\n');`,
+    "console.log(JSON.stringify({schema_version:1,run_id:batch.run_id,history_acknowledged:true,history_links:[],halves:[]}));",
+  ].join('\n') + '\n');
+  chmodSync(join(bin, 'sno'), 0o755);
+  const oldPath = process.env.PATH;
+  process.env.PATH = `${bin}:${oldPath ?? ''}`;
+  t.after(() => { if (oldPath === undefined) delete process.env.PATH; else process.env.PATH = oldPath; });
+  const saved = ['work', 'grading'].map(trace);
+  for (const item of saved) {
+    const path = join(store, 'raw', 'local-u', 'p', 'codex', item.trace_id);
+    atomicWrite(`${path}.json`, serializeTrace(item));
+    writeJson(`${path}.label.json`, { decision: item.session_id === 'work' ? 'keep' : 'drop', outcome: 'unknown', reason: 'test', evidence: [], key_ranges: [], labeled_by: 'codex', model: '' });
+  }
+  writeJson(join(store, 'staging', '20260922-0337', 'cloud-request.json'), { schema_version: 1, run_id: '20260922-0337', catalogue: [],
+    halves: [{ harness: 'codex', sessions: saved.map(item => ({ trace_id: item.trace_id, session_id: item.session_id, version: 1, chunks: [] })) }],
+    usage_reads: [], usage_shown: [], outcome_summary: {} });
+  const result = run(store, new Date('2026-10-20T00:00:00Z'), 'local-u', new FixtureBackend());
+  assert.equal(result.code, 0, result.lines.join('\n'));
+  const sent = readFileSync(capture, 'utf8').trim().split('\n').flatMap(line => JSON.parse(line) as string[]);
+  assert.deepEqual(sent, ['work']);
+});
+
+test('an upload that cannot be made smaller keeps its id on every night', t => {
+  // The cloud keeps paid answers under the upload's id. A part just over the limit got a new id at every look.
+  const store = makeStore(fixtureConfig());
+  const bin = tmp('sno-bin');
+  const capture = join(bin, 'sent.txt');
+  writeFileSync(join(bin, 'sno'), `#!/usr/bin/env node\nconst fs = require('node:fs');\nfs.appendFileSync(${JSON.stringify(capture)}, JSON.parse(fs.readFileSync(0, 'utf8')).run_id + '\\n');\nprocess.exit(1);\n`);
+  chmodSync(join(bin, 'sno'), 0o755);
+  const oldPath = process.env.PATH;
+  process.env.PATH = `${bin}:${oldPath ?? ''}`;
+  t.after(() => { if (oldPath === undefined) delete process.env.PATH; else process.env.PATH = oldPath; });
+  writeJson(join(store, 'staging', '20261227-0337-part2', 'cloud-request.json'), { schema_version: 1, run_id: '20261227-0337-part2', catalogue: [],
+    halves: [{ harness: 'codex', sessions: [{ session_id: 's', version: 1, chunks: [{ text: 'x'.repeat(24_990_000) }] }] }],
+    usage_reads: [], usage_shown: [{ session_id: 's', lesson_ids: ['L'.repeat(20_000)] }], outcome_summary: {} });
+  assert.throws(() => sendCloudBatch(store, undefined));
+  assert.throws(() => sendCloudBatch(store, undefined));
+  assert.deepEqual(readFileSync(capture, 'utf8').trim().split('\n'), ['20261227-0337-part2', '20261227-0337-part2']);
 });

@@ -32,15 +32,15 @@ State the bottom line early. A review that withholds its conclusions to the end 
 
 ## The forward-looking close
 
-ARSoc prizes the **future-agenda** ending more than most outlets: the empty/thin cells of the framework become a concrete research agenda — what we do not yet know, what evidence or data would resolve it, which methods or theoretical moves are ripe. An ARSoc review that ends with "more research is needed" has wasted its most valuable section; name the specific open questions instead.
+A **future-agenda** ending suits an ARSoc review (Annual Reviews offers an optional Future Issues list of up to 8 items): the empty/thin cells of the framework become a concrete research agenda — what we do not yet know, what evidence or data would resolve it, which methods or theoretical moves are ripe. An ARSoc review that ends with "more research is needed" has wasted its most valuable section; name the specific open questions instead.
 
 ## The abstract
 
-A review abstract describes **what the review does for the reader** — the subfield, why a synthesis now, the organizing idea, the headline state-of-knowledge takeaway, and the forward agenda — not a single empirical finding. Avoid "we estimate / we find a coefficient of…"; that is a primary-paper abstract. Confirm length/format limits on the Annual Reviews author pages (检索于 2026-06；以官网为准).
+A review abstract describes **what the review does for the reader** — the subfield, why a synthesis now, the organizing idea, the headline state-of-knowledge takeaway, and the forward agenda — not a single empirical finding. Avoid "we estimate / we find a coefficient of…"; that is a primary-paper abstract. The limit is **150 words**, with up to **6 keywords** (检索于 2026-12-27；以官网为准).
 
 ## House style notes
 
-Annual Reviews uses its own format, including a **name/numbered reference style** distinct from ASA author-date (检索于 2026-06；以官网为准); the production editor applies house style at acceptance, so the delivered draft need not pre-conform, but the reference data must be complete and accurate. Keep prose crisp: length is a privilege, and every section must earn its pages by advancing the argument about the subfield. Mind that sociology is attentive to language about race, gender, and groups — write with current, precise terminology.
+Annual Reviews uses its own format. For ARSoc that means the **unnumbered name-and-year (Harvard) style**, close to ASA author-date but not identical (检索于 2026-12-27；以官网为准): (Allen et al. 2009, Zhang 2010), no comma before the year, ampersand for two authors, and a section headed "Literature Cited". Its checklist asks for references "formatted per journal specifications", so conform before delivery. Footnotes are discouraged. Keep prose crisp: length is a privilege, and every section must earn its pages by advancing the argument about the subfield. Mind that sociology is attentive to language about race, gender, and groups — write with current, precise terminology.
 
 ## Checklist
 

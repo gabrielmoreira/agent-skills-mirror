@@ -8,8 +8,8 @@ description: Use when strengthening the reproducibility of a WACV paper, coverin
 Use this to make a WACV result checkable — by a reviewer now and by you at the Round 2
 resubmission. WACV's applications framing raises the bar in one direction (a systems claim
 must be reproducible *as deployed*), and the two-round model adds a second (paper and
-artifact must not drift between rounds). Facts are the WACV 2026/2027 cycles as read on
-2026-07-09.
+artifact must not drift between rounds). Facts are the WACV 2027 cycle as read on
+2026-12-27.
 
 ## The recipe ledger
 
@@ -19,7 +19,7 @@ artifact cannot diverge:
 | Ledger entry | Why WACV cares |
 |---|---|
 | Exact data splits and preprocessing | Applications datasets are often custom; a hidden split invalidates a comparison |
-| Seeds (and sessions/devices for field work) | Reviewers distrust single hero runs |
+| Seeds (and sessions/devices for field work) | A single best run does not show reliability |
 | Hyperparameters per reported row | Lets a reviewer see the comparison was matched |
 | **Device, power meter, and measurement method** | An applications latency/wattage claim is only reproducible if the rig is named |
 | Baseline re-tuning under your constraint | Proves the comparison was fair, not defaults-vs-yours |
@@ -56,9 +56,11 @@ revised submission should find the package and the paper telling one story.
 
 ## Reverify each cycle
 
-- Whether the current guidelines request a reproducibility statement or checklist.
+- Whether the current guidelines require a reproducibility statement or checklist (2027 offered
+  the Reproducibility Checklist as a guide only, and asked that LLMs or other tools important to
+  the methodology be described).
 - Data-release and licensing rules for any dataset used as evidence.
-- Supplementary size/format caps that constrain what you can ship (待核实 for 2026).
+- Supplementary size/format caps that constrain what you can ship (2027: PDF or ZIP, 200 MB).
 
 ## Output format
 

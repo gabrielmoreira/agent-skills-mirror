@@ -26,7 +26,7 @@ Done when every case has 2 runs per version, each with its final reply saved as 
 
 ## 3. Grade blind
 
-Delete each run's `brief.md` (it names the snapshot). Give one Sonnet grader per case: the prompt, `expected_outcome`, every `graders/*.md`, and its runs' dirs, final replies, and transcripts, in shuffled order. Keep `map.tsv` outside every folder a grader lists, and scrub version names from anything you copy in. Each grader writes `<ws>/grades/<case>.json` (per run: each assertion with pass and evidence, a rank with its reason, and every false claim the reply makes about the fixture) and replies in one line.
+Delete each run's `brief.md` (it names the snapshot). Give one Sonnet grader per case: the prompt, `expected_outcome`, every `graders/*.md`, and its runs' dirs, final replies, and transcripts, in shuffled order. Runs read skills as files, so a grader with `tool: Skill` passes when the transcript shows a read of that skill's `SKILL.md`; say so in the grader's prompt. Keep `map.tsv` outside every folder a grader lists, and scrub version names from anything you copy in. Each grader writes `<ws>/grades/<case>.json` (per run: each assertion with pass and evidence, a rank with its reason, and every false claim the reply makes about the fixture) and replies in one line.
 
 Against bare, count only assertions about the result: the code, the files, the facts in the reply. One that asks for the skill's own format or steps passes with the skill by design, so report it apart.
 

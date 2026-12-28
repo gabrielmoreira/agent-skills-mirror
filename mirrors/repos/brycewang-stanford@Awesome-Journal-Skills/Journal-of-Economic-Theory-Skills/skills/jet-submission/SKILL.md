@@ -11,36 +11,43 @@ description: Use when running the final pre-submission preflight for the Journal
 - Unsure which files JET expects at initial submission
 - Confirming elsarticle formatting, abstract references, and the AI declaration are compliant
 
-## Process facts (verified 2026-06-20; re-confirm on the official page)
+## Process facts (verified 2026-12-27; re-confirm on the official page)
 
 - JET is published by **Elsevier (Academic Press / Elsevier Science)**, **print ISSN 0022-0531**,
   electronic **1095-7235**. Submission is via **Elsevier Editorial Manager** through the journal's
   portal (attach-files page).
 - **Source must be editable**: `.doc/.docx` for Word or `.tex` for LaTeX. **PDF is not accepted as a
-  source file.** For LaTeX submissions, use Elsevier `elsarticle` and upload every file needed for the
+  source file.** For LaTeX submissions, Elsevier `elsarticle` is a safe default (not a rule we found in the Guide); upload every file needed for the
   system-built peer-review PDF.
 - **Reference formatting is flexible at first submission** if references are complete and consistent.
   JET's proof-stage style is **name-year / author-year**; abstract references must be written in full.
 - **References cited in the abstract must be given in full.** Keep **unpublished results / personal
-  communications out of the reference list.**
-- **Authors must disclose generative-AI use at submission.**
+  communications out of the reference list** ("not recommended" there in the February 2024 Guide).
+- **Generative-AI use** in preparing the manuscript is declared in a **new section before the reference list**
+  at first submission; basic grammar/spelling/reference tools are exempt, and nothing is needed if no such
+  tool was used.
+- **Author contributions**: corresponding authors must acknowledge co-author contributions using **CRediT**
+  roles.
+- **Competing interests**: always complete Elsevier's declarations tool and upload the Word file it produces;
+  disclose funding sources and any sponsor role.
+- **Overlapping work**: the February 2024 Guide requires you to tell the editors at submission about any
+  submission or publication with non-trivial overlap, with copies and an explanation of the differences.
 - **Research data policy**: Elsevier **Option C** applies. If the paper has research data, deposit it
   in a relevant repository and cite/link it, or explain why sharing is not possible. Pure theorem
   papers should still make any numerical or computer-assisted artifact reproducible.
-- **Submission fee vs APC**: the official pages inspected do not list a JET submission fee. Do **not**
-  confuse that with the separate **open-access APC, last verified at USD 3,130** excl. tax (hybrid
-  journal; APC applies only if you choose OA after acceptance). A 2026-06-23 re-audit could not
-  independently re-confirm the exact figure (Elsevier now serves APCs through its personalized
-  submission flow, not a static public number), so treat USD 3,130 as the last-verified value and
-  confirm the live amount in the submission system before relying on it.
+- **Submission fee vs APC**: the Guide text read does not state a JET submission fee. Do **not**
+  confuse that with the separate **open-access APC of USD 3,190** excl. tax (home page, 2026-10-17; hybrid
+  journal, so it applies only if you choose OA after acceptance). Elsevier shows a personalized amount
+  during submission.
 - **Abstract / keywords / Highlights**: abstract must not exceed **250 words**; provide **1-7 English
-  keywords**. Highlights are encouraged as a separate editable file with **3-5 bullets**, each no more
+  keywords**. The February 2024 Guide also asks for up to 6 JEL codes; the current wording was not
+  readable, so supply them. Highlights are encouraged as a separate editable file with **3-5 bullets**, each no more
   than **85 characters**.
 
 ## Preflight checklist
 
 ### Format & source
-- [ ] Compiled from **editable `.tex`** in `elsarticle`; no PDF-as-source
+- [ ] Built from **editable `.tex` or Word** source; no PDF-as-source
 - [ ] **Full references inside the abstract**; reference list excludes personal communications
 - [ ] Abstract is **250 words or fewer**; **1-7 English keywords** supplied
 - [ ] Highlights file prepared if used: **3-5 bullets**, each **85 characters or fewer**
@@ -48,13 +55,14 @@ description: Use when running the final pre-submission preflight for the Journal
 - [ ] Definition/assumption/proposition/theorem/proof structure renders cleanly; cross-refs resolve
 
 ### Declarations
-- [ ] **Generative-AI use disclosed** (or explicit "none")
-- [ ] Conflict-of-interest / funding statements prepared
+- [ ] **Generative-AI use disclosed** before the reference list, if any such tool was used
+- [ ] **CRediT** contribution statement prepared (co-authored papers)
+- [ ] Declarations-tool Word file (competing interests) ready; funding disclosed
 - [ ] Option C data statement prepared: repository citation/link, or no-data / cannot-share explanation
-- [ ] Confirmed not under review elsewhere
+- [ ] Confirmed not under review elsewhere; overlapping papers disclosed to the editors with copies
 
 ### Files for Editorial Manager
-- [ ] Main `.tex` + `.bib` + figure sources; cover letter (scope-fit pitch to the matching editor)
+- [ ] Main `.tex` + `.bib` (or the Word file) + figure sources; cover letter (scope-fit pitch to the matching editor)
 - [ ] Suggested / excluded referees (expert, conflict-free)
 
 ## elsarticle theorem preamble that compiles cleanly
@@ -83,7 +91,8 @@ clashes between `elsarticle` options and `amsthm` are easier to fix on an empty 
 ## Cover letter for editor routing
 
 - One paragraph: the **theorem sentence** plus the named subfield (mechanism design, decision
-  theory, matching, information design, …) so the field-matching editor claims the paper.
+  theory, matching, information design, …) so a field-matching editor can take the paper. Address it to "the Editors": the
+  masthead changed in 2026.
 - One paragraph: the **closest published theorem** and your delta in one clause each.
 - Declarations recap: generative-AI disclosure, not under review elsewhere, any conflicts.
 - Suggested referees: experts on the closest theorems, conflict-free; an excluded-referee request
@@ -92,7 +101,7 @@ clashes between `elsarticle` options and `amsthm` are easier to fix on an empty 
 
 ## Common Editorial Manager bounces for theory papers
 
-- Source rejected because only a compiled PDF was uploaded — Editorial Manager needs the `.tex`.
+- Source rejected because only a compiled PDF was uploaded — Editorial Manager needs the editable `.tex` or Word file.
 - The system-built PDF breaks theorem environments because a custom `.sty` file was not uploaded
   alongside the source.
 - Bibliography file missing, so abstract references and the reference list fail to render.
@@ -132,7 +141,7 @@ it lists as *not checked* still needs the manual items below.
 ## Output format
 
 ```
-【Source】editable .tex (elsarticle), no PDF source? [Y/N]
+【Source】editable .tex or Word, no PDF source? [Y/N]
 【Abstract/keywords】≤250 words; 1-7 keywords; abstract refs in full? [Y/N]
 【AI disclosure】declared? [Y/N]
 【Data】Option C statement ready: repository/link or explain? [Y/N]

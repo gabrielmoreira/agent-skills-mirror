@@ -15,7 +15,7 @@ submission-process page because resubmission and dual-submission rules are polic
 - If the paper was rejected by another peer-reviewed conference in the last 12 months,
   check whether the current cycle requires a disclosure package. IJCAI-ECAI 2026 required the
   anonymized rejected version and reviews; the IJCAI 2027 CFP and submission-process page do
-  not mention it (unverified, re-check when the submission site opens).
+  not ask for it (re-checked 2026-12-27; check the fields on the ChairingTool form).
 - Cite author preprints and prior work in third person. A non-anonymous arXiv version may be
   allowed, but the IJCAI submission itself must remain anonymous.
 - Do not submit a paper that is under review, accepted, or published at another formal
@@ -36,7 +36,7 @@ the authors'. A reviewer from that adjacent area will know the literature you sk
 | Archival proceedings (DOI/ISBN/ISSN) | Cite normally; counts as published | Distinguish your claim from it |
 | Non-archival workshop/poster | Usually citable, not a dual-submission bar | Declare if a shorter prior version |
 | Author arXiv preprint | Non-anonymous arXiv may be allowed; submission stays anonymous | Cite in third person |
-| Recent rejected version (≤12 months) | Prepare anonymized rejected version and reviews | Disclose per current rules |
+| Recent rejected version (≤12 months) | 2026 required the anonymized rejected version and reviews; the 2027 pages do not ask for them | Disclose if the form asks |
 | Concurrent archival submission | Not permitted during the review period | Resolve before upload |
 
 ## Worked vignette: a search paper missing an adjacent baseline
@@ -52,8 +52,8 @@ technical content.
 
 - "Missed obvious prior art." Search the adjacent subfield, not just your home venue, since
   IJCAI reviewers cross subcommunities.
-- "Looks like double submission." Confirm no concurrent archival submission and prepare the
-  resubmission package if a recent rejection exists.
+- "Looks like double submission." Confirm no concurrent archival submission; prepare a
+  resubmission package only if the current form asks for one.
 - "Related work is a list, not an argument." Convert it to closest claims, why insufficient, and
   what is new.
 

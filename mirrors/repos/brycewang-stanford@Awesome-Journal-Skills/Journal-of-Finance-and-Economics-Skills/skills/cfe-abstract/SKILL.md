@@ -8,7 +8,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 ## 触发时机
 
 - 摘要写成了一段"为...提供了新的视角"式套话
-- 中文摘要过长或过短（具体字数以官网投稿须知为准）
+- 中文摘要超过 500 字（官网：500 个字以内），或过短
 - 英文摘要与中文摘要语义不对齐
 - 投稿前发现摘要里没出现核心方法 / 数据 / 发现
 
@@ -22,7 +22,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 | 第 4 句 | 机制 / 异质性：通过什么机制、在什么条件下效应更强 / 更弱 |
 | 第 5 句 | 贡献与启示：为什么这个发现重要（**意义层，不要写"应该 XX"**）|
 
-> 字数：以官网"投稿须知"当年要求为准（CSSCI 财经类期刊中文摘要通常为数百字的规范段落）。不要超出或过短。
+> 字数：官网《投稿指南》要求 **500 字以内**（2026-12-27 复核）。
 
 ### 范例
 
@@ -30,7 +30,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 
 ## 英文摘要
 
-英文摘要不是中文逐句翻译，结构调整为：
+官网要求把中文摘要译成英文：内容须与中文摘要一致，但不必逐字直译，建议结构为：
 
 1. **Background & question**（1–2 句，落到中国现实）
 2. **Data & method**（1 句）
@@ -38,7 +38,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 4. **Mechanism / heterogeneity**（1–2 句）
 5. **Contribution**（1 句，置于摘要末尾，**避免** "this paper has important policy implications"）
 
-> 英文摘要字数 / 字符数以官网投稿须知为准；与中文摘要逐句对齐。
+> 官网要求摘要译成英文，未规定英文长度；要点与中文摘要一一对应。
 
 ## 自检清单
 
@@ -48,7 +48,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 - [ ] 体现了机制 / 异质性
 - [ ] 体现了文章的独特贡献
 - [ ] 中英文摘要语义对齐（一句一句对得上）
-- [ ] 字数 / 字符数符合官网当年要求
+- [ ] 中文摘要 500 字以内，关键词 3–6 个
 
 ## 反模式（黑名单短语）
 
@@ -80,7 +80,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 
 ## 关键词与摘要的配套
 
-- 关键词数量与格式以官网投稿须知为准；候选词从摘要第 1、2、4 句中提取——现实问题词、政策 / 制度词、机制词各取其一；
+- 关键词 **3–6 个**（官网要求）；候选词从摘要第 1、2、4 句中提取——现实问题词、政策 / 制度词、机制词各取其一；
 - 不把通用方法名（如"双重差分"）单独占一个关键词坑，除非方法本身构成贡献；
 - 关键词之间不重复、不互为上下位词（"减税"与"减税政策"只留一个）；
 - 中英文关键词一一对应，顺序一致。
@@ -88,8 +88,8 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 ## 输出格式
 
 ```
-【中文字数】X（对照官网要求）
-【英文字符 / 词数】X（对照官网要求）
+【中文字数】X（上限 500 字）
+【英文字符 / 词数】X（官网未规定）
 【五句法合规】是 / 否（缺哪一句）
 【量化结果】有 / 无
 【机制/异质性体现】有 / 无
@@ -99,7 +99,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 
 ## 《财经研究》操作性加固
 
-把本 skill 当作一次可验收的投稿前审查，而不是泛泛润色。先锁定核心问题、识别链条、机制证据和可执行的政策含义，再判断当前稿件是否真的满足《财经研究》的读者预期：中文财经学术审稿人会同时追问选题政策价值、识别可信度和本刊栏目适配。
+把本 skill 当作一次可验收的投稿前审查，而不是泛泛润色。先锁定核心问题、识别链条、机制证据和意义层的政策含义，再判断当前稿件是否真的满足《财经研究》的读者预期：中文财经学术审稿人会同时追问选题政策价值、识别可信度和本刊栏目适配。
 
 - **Abstract pass**：Compress to question, design/object, result, mechanism, and contribution; remove generic importance sentences that do not change target-venue fit.
 - **证据账本**：输出“主张-证据-风险”三列；每条建议必须指向正文段落、表图、附录或待补材料。

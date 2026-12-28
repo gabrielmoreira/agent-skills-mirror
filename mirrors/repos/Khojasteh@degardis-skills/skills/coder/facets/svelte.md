@@ -1,7 +1,6 @@
 ---
 title: Svelte
 category: Framework and library
-description: Svelte compiler-driven components and reactivity; include SvelteKit only when its routing and server features are configured.
 x-claim-provenance:
 - claim: "Svelte 5 reactivity uses runes, with $state replacing reactive let declarations, $derived and $effect replacing $: statements, and $props replacing export let; on:click directives become onclick properties and createEventDispatcher is deprecated in favor of callback props; legacy Svelte 4 syntax still works in components not using runes mode."
   source: https://svelte.dev/docs/svelte/v5-migration-guide
@@ -13,7 +12,7 @@ x-claim-provenance:
   source: https://svelte.dev/docs/kit/load
 ---
 
-The configured Svelte version and reactivity model, compiler, build tooling, component conventions, and whether SvelteKit supplies routing, loading, actions, server boundaries, and deployment define the Svelte environment. In Svelte 5 the reactivity model is a per-component fact: a component in runes mode declares state with `$state`, derived values with `$derived`, side effects with `$effect`, and props with `$props`, and takes event handlers as properties such as `onclick`, while a component without runes keeps Svelte 4's reactive `let`, `$:`, `export let`, and `on:` directives, so the same syntax can be current in one file and legacy in the next.
+The configured Svelte version and reactivity model, compiler, build tooling, component conventions, and whether SvelteKit supplies routing, loading, actions, server boundaries, and deployment define the Svelte environment. Where the version has runes, the reactivity model is a per-component fact: a component in runes mode declares state with `$state`, derived values with `$derived`, side effects with `$effect`, and props with `$props`, and takes event handlers as properties such as `onclick`, while a component without runes uses reactive `let`, `$:`, `export let`, and `on:` directives, so two neighboring files can follow different models.
 
 Prop and binding ownership, derived state, effects, stores, events, actions, context, keyed identity, lifecycle, accessibility, server/client execution, hydration, transitions, errors, and cleanup are behavioral contracts. An `$effect` never runs during server rendering, only in the browser after mount and after state it read changes, and it tracks only values read synchronously, so a value read after an `await` or inside a timer does not re-run it. An unkeyed `{#each}` block updates items in place by position, while a keyed one inserts, moves, and deletes them, which decides where item state and DOM go when a list reorders. In SvelteKit, a `+page.server` load runs only on the server and returns serializable data, while a universal `+page` load also runs in the browser, so code there cannot assume server-only access.
 

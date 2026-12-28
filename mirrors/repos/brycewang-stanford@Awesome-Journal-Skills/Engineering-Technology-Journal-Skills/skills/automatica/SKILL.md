@@ -14,10 +14,13 @@ The defining expectation is a **method with theoretical guarantees** — stabili
 convergence, optimality, robustness — developed with enough breadth and depth to
 constitute an archival advance, not a single narrow result. Compared with its
 sibling `ieee-transactions-on-automatic-control`, Automatica leans toward fuller
-methodological development and breadth, whereas TAC also carries sharp short
-Technical Notes; route by the **form and length of the main result**. Application
-papers that tune a known controller, and simulation studies with no
-generalizable guarantee, are a poor fit. This skill is a **fit / venue-selection
+methodological development and breadth. Both carry short formats: TAC has Technical
+Notes; Automatica has Brief Papers and Technical Communiqués. Route by the **form and
+length of the main result**. The publisher describes a "blend of theoretical and applied
+papers of archival, lasting value"
+(https://shop.elsevier.com/journals/automatica/0005-1098, read 2026-12-28), so applied
+work is in scope when its result carries beyond one system. Papers that only tune a known
+controller, and simulation studies with no generalizable result, are a poor fit. This skill is a **fit / venue-selection
 / re-framing** tool. It does not replace the journal's current official author
 guidelines. Before submitting, re-check the live Automatica author information.
 
@@ -46,7 +49,7 @@ guidelines. Before submitting, re-check the live Automatica author information.
 
 ## Method & evidence bar
 
-- The central object is a **method backed by theorems** with correct, complete
+- In a theoretical paper the central object is a **method backed by theorems** with correct, complete
   proofs under clearly stated, non-vacuous assumptions; breadth of applicability is valued.
 - Assumptions must be reasonable and explicitly discussed; a guarantee that holds
   only under assumptions presupposing the conclusion is not a contribution.
@@ -62,8 +65,11 @@ guidelines. Before submitting, re-check the live Automatica author information.
 ## Structure & house style
 
 - Standard journal article in the systems-and-control style; Automatica publishes
-  full papers and shorter **Brief Papers** — match the article type to the scope and
-  re-check current definitions and length policy on the live guide.
+  Papers, shorter **Brief Papers**, **Technical Communiqués** (new ideas and brief
+  technical comments), Survey Papers, and Correspondence Items — match the type to the
+  scope.
+- Survey Papers start with a 3-page proposal; a full survey sent without one is returned
+  without review.
 - The introduction frames the open methodological problem and the gap, then states
   the contribution; it is not an application survey.
 - Main results are numbered theorems/propositions/lemmas with proofs (in-text or
@@ -77,10 +83,21 @@ guidelines. Before submitting, re-check the live Automatica author information.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the Elsevier anchors, then
   cite the current Automatica author-information page you checked.
-- Search the live site for "Automatica guide for authors" and follow the current
-  Elsevier/Editorial Manager version.
-- Re-check article types (regular paper vs. Brief Paper), length limits, and the
-  Automatica/Elsevier manuscript format.
+- Official author guidelines: https://www.sciencedirect.com/journal/automatica/publish/guide-for-authors
+  (publisher refused automated reads on 2026-12-27; facts below come from the search
+  rendering of that page, 2026-12-27 and the archive snapshot of 2024-03-23).
+- Verified essentials (confirm on the live page before relying on a number):
+  - Current rendering: abstract up to 250 words; nominal lengths in the two-column format
+    are 12 pages for Papers, 8 for Brief Papers, and 5 for Technical Communiqués.
+  - Current rendering: single-anonymized review, typically at least two reviewers.
+  - Snapshot only: nominal sizes include figures, tables, and references.
+  - Snapshot only: submission is a PDF through PaperCept. The current rendering did not
+    name the system, so follow the journal page's submit link.
+  - LaTeX is encouraged; for a first submission use the standard `article` style or the
+    journal's `autart.cls`, without your own macros (snapshot).
+  - Work based on a conference paper must be substantially different, cite it, and
+    explain the difference in the cover letter (snapshot).
+- Re-check article types, length limits, and the submission system.
 - Confirm reproducibility/data/code expectations for any numerical results.
 - Re-check competing-interests, funding, author-contribution (CRediT), and AI-use
   disclosure requirements, and open-access options.
@@ -89,24 +106,24 @@ guidelines. Before submitting, re-check the live Automatica author information.
 
 ## Pre-submission self-check
 
-- [ ] The contribution is a method with explicit guarantees and developed generality — not one solved instance.
-- [ ] Every main result has a complete, correct proof under non-vacuous, discussed assumptions.
+- [ ] The contribution is a method with explicit guarantees and developed generality (or, for an applied paper, a result that carries beyond one system) — not one solved instance.
+- [ ] Every theoretical result has a complete, correct proof under non-vacuous, discussed assumptions.
 - [ ] Novelty is pinned to specific prior methods (weaker assumptions / wider class / tighter bound / better computation).
 - [ ] The methodological development is fuller than a single short note; scope and limitations are discussed.
 - [ ] The problem formulation is mathematically precise before any result is stated.
-- [ ] Article type (regular vs. Brief Paper) matches the scope and length fits current limits.
+- [ ] Article type (Paper / Brief Paper / Technical Communiqué) matches the scope and length fits current limits.
 
 ## Common desk-reject triggers
 
-- Application/tuning paper: a known method applied to one system with no general guarantee.
-- Simulation-only "validation" with no theorem, or a theorem whose assumptions assume the result.
+- Application/tuning paper: a known method applied to one system with no guarantee or lesson that generalizes.
+- A claimed new method with simulation-only "validation" and no theorem, or a theorem whose assumptions assume the result.
 - Incremental extension with no weakening of assumptions or broadening of the system class.
 - Incorrect, incomplete, or hand-waved proofs; inconsistent or undefined notation.
 - Scope mismatch: a signal-processing, pure-optimization, or machine-learning paper with control as a label.
 
 ## Re-routing decision
 
-- Rigorous theory better suited to a short Technical Note, or sharp single theorem → `ieee-transactions-on-automatic-control`.
+- Sharp single theorem or short note → an Automatica Brief Paper or Technical Communiqué, or a Technical Note in `ieee-transactions-on-automatic-control`.
 - Signal-processing estimation/detection as the core → `ieee-transactions-on-signal-processing`.
 - Robotics planning/control as the central contribution → `ieee-transactions-on-robotics` / `the-international-journal-of-robotics-research`.
 - Industrial-application control with hardware as the contribution → `ieee-transactions-on-industrial-electronics`.
@@ -121,7 +138,7 @@ guidelines. Before submitting, re-check the live Automatica author information.
 [Contribution type] method-with-guarantee / analysis result / identification-estimation method
 [Method/evidence] <does the result clear Automatica's breadth + proof-rigor bar?>
 [Top risk] <the single most likely reason for rejection>
-[Article type] Regular paper / Brief Paper
+[Article type] Paper / Brief Paper / Technical Communiqué / Survey (proposal first)
 [Official items to re-check] <article type / length / format / data-code / disclosures>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

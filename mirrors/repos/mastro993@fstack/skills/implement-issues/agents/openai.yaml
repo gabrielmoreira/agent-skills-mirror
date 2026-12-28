@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Issues"
+  short_description: "Take several issues or a plan to one tested pull request each, linked as GitHub stacks"
+policy:
+  allow_implicit_invocation: false

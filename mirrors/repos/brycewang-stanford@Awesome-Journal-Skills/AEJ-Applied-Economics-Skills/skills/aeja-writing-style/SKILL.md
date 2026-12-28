@@ -1,6 +1,6 @@
 ---
 name: aeja-writing-style
-description: Use when revising the prose, abstract, and introduction of an American Economic Journal: Applied Economics (AEJ: Applied) manuscript so the design and headline estimate land in the first paragraph in AEA house style. Polishes exposition; it does not change the result (aeja-identification / aeja-robustness) or the exhibits.
+description: "Use when revising the prose, abstract, and introduction of an American Economic Journal: Applied Economics (AEJ: Applied) manuscript so the design and headline estimate land in the first paragraph in AEA house style. Polishes exposition; it does not change the result (aeja-identification / aeja-robustness) or the exhibits."
 ---
 
 # Writing Style (aeja-writing-style)
@@ -18,7 +18,7 @@ AEJ: Applied prose is **plain, direct, and design-forward**. The introduction sh
 
 | Section | What it must do at AEJ: Applied |
 |---------|--------------------------------|
-| Abstract | question + design + headline estimate (with units & SE) + lesson, in ≤ the AEA word norm |
+| Abstract | question + design + headline estimate (with units & SE) + lesson, in ≤100 words |
 | Intro ¶1 | the economic question and the headline number, with uncertainty, no throat-clearing |
 | Intro ¶2–3 | why naive estimates fail + the source of variation that fixes it |
 | Intro mid | the estimate, the mechanism, and the magnitude's economic meaning |
@@ -35,7 +35,7 @@ AEJ: Applied prose is **plain, direct, and design-forward**. The introduction sh
 
 ## Checklist
 
-- [ ] Abstract states question + design + headline estimate (units & SE) + lesson, within the AEA word norm
+- [ ] Abstract states question + design + headline estimate (units & SE) + lesson, within 100 words
 - [ ] Intro ¶1 gives the economic question and the headline number with uncertainty — no throat-clearing
 - [ ] The naive-estimate problem and the identifying variation appear by ¶2–3
 - [ ] Magnitudes written into sentences with units and standard errors
@@ -72,7 +72,7 @@ moves to Section 2. The full before→after is in
 ## Output format
 
 ```
-【Abstract】question + design + estimate(units,SE) + lesson within word norm? [Y/N]
+【Abstract】question + design + estimate(units,SE) + lesson within 100 words? [Y/N]
 【Intro ¶1】headline number + uncertainty up front? [Y/N]
 【Identification legible by ¶3】[Y/N]
 【Magnitudes in prose】units + SEs in sentences? [Y/N]

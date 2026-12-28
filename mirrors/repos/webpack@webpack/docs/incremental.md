@@ -19,6 +19,12 @@ runs the complete `seal`: chunks, optimizations and output are built again. Ther
   is removed with the others no entry reaches.
 - Keeps the entries a function `entry` returns again under the same name and
   request; it adds the new ones and drops the ones it no longer returns.
+- Keeps the graph when the previous build ran child compilations, as
+  html-webpack-plugin's; each child builds its own graph, from its own module
+  cache, so a file only a child reads is no module of the parent's. With
+  `cache: false`, or a read-only filesystem cache with
+  `maxMemoryGenerations: 0`, it builds the graph again, as a fresh graph runs
+  each loader, and the child compilations a loader starts, again.
 - Removes modules no entry reaches any more, before `finishMake` taps run.
   Kept modules reached only through an entry of the previous build are reported
   once a `finishMake` tap adds that entry again, and removed otherwise.
@@ -47,8 +53,11 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
 `thisCompilation`, `compilation` and `make` twice for that rebuild, and
 `finishMake` too when the reason shows only there:
 
-- The changed module requests other exports of side-effect-free modules.
-- A module the rebuild dropped requested exports of side-effect-free modules.
+- The changed module requests other exports of side-effect-free modules that
+  import others.
+- A module the rebuild dropped requested exports of side-effect-free modules
+  that import others. One without imports, as an ignored module, defers nothing
+  in either case.
 - A module requests exports a kept side-effect-free module still defers: a new
   or cached importer, or one an entry added in `finishMake` reaches.
 - A kept side-effect-free module is built again: a file its loader reads
@@ -63,21 +72,27 @@ see `beforeCompile`, `compile`, `normalModuleFactory`, `contextModuleFactory`,
   drop the importer, so a fresh graph decides whether the build fails.
 
 - No file changed, a changed or removed file is neither a module resource nor
-  read by a module's build (a file only a plugin watches),
+  read by a module's build (a file only a plugin watches), a plugin read a
+  changed file before `make`, even one a module imports or a loader reads (a
+  `DllReferencePlugin` manifest),
   the changed files are unknown, or resolving a request of another module read
   a changed or removed file, or found missing or listed a path a module's
   build read.
 - A module factory marked a resolution uncacheable, so it resolves that
   request on every build.
-- The previous build had errors or child compilations, executed modules while
-  building (`importModule`), did not finish sealing, or a plugin changed module
+- The previous build had errors, executed modules while building
+  (`importModule`), did not finish sealing, or a plugin changed module
   connections after `make`.
 - The previous build was superseded before its files were watched:
   `watching.invalidate()` ran while it built, or before `Watching` started the
   watcher on the next tick (from an `afterDone` tap).
-- A module isn't a normal or external module or isn't cacheable, a changed
-  module is side-effect-free (a lazy barrel), or a description file of a module
-  changed.
+- A module isn't a normal, external, raw, context, DLL or delegated module (a
+  `false` in `resolve.fallback` or `resolve.alias` makes a raw one;
+  `require.context` and an `import()` with an expression make a context one;
+  `DllPlugin` makes DLL ones, `DllReferencePlugin` delegated ones) or isn't
+  cacheable, a changed module is side-effect-free (a lazy barrel), or a
+  description file of a module changed. A context module builds again when its
+  directory changes, as in a fresh build.
 - `optimization.concatenateModules`, `module.unsafeCache: true`, a custom
   `module.unsafeCache` function (only the default one is allowed),
   or `experiments.deferImport` is in use.

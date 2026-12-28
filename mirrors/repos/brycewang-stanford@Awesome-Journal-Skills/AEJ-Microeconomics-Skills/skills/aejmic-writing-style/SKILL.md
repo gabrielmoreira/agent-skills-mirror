@@ -1,6 +1,6 @@
 ---
 name: aejmic-writing-style
-description: Use when prose buries the result or the abstract/intro do not land for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript. Applies AEA house style and the theory-paper intro arc; it does not produce the result (see aejmic-theory-model) or build exhibits (see aejmic-tables-figures).
+description: "Use when prose buries the result or the abstract/intro do not land for an American Economic Journal: Microeconomics (AEJ: Micro) manuscript. Applies AEA house style and the theory-paper intro arc; it does not produce the result (see aejmic-theory-model) or build exhibits (see aejmic-tables-figures)."
 ---
 
 # Writing Style & the AEJ: Micro Intro Arc (aejmic-writing-style)
@@ -30,7 +30,7 @@ A theory-first AEA journal rewards an introduction that makes a **broad micro au
 - **JEL codes and keywords** customary (the current AEJ pages do not state them as a rule).
 - **Statistical presentation:** for any empirical/experimental content, report **standard errors / confidence sets, not significance asterisks**.
 - **Notation discipline:** define on first use; consistent throughout; avoid clutter.
-- **Proofs:** key proofs self-contained in the paper (main text or appendix), not exiled to supplementary files.
+- **Proofs:** proofs of the formal results must be in the paper (main text or in-paper appendix), not only in the Supplemental Appendix.
 - **Anonymization note:** since fall 2026 AEJ: Micro submissions must be **author-anonymized** (AEA three-year RCT of anonymized review): no names, affiliations, or acknowledgement footnote in the manuscript (they go in a separate title page), and self-citations by name in the third person, never "my/our previous work".
 
 ## Checklist

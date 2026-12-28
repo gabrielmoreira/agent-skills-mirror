@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
+Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `webbrain-one/webbrain` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 18 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,13 +70,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`docs/fr/architecture.md`](docs/fr/architecture.md) |
 | 10 | ✓ | [`docs/fr/privacy-and-data-flow.md`](docs/fr/privacy-and-data-flow.md) |
 | 11 | ✓ | [`docs/fr/skills.md`](docs/fr/skills.md) |
-| 12 | ✓ | [`docs/privacy-and-data-flow.md`](docs/privacy-and-data-flow.md) |
-| 13 | ✓ | [`docs/skills.md`](docs/skills.md) |
-| 14 | ✓ | [`docs/zh-CN/agent-tools.md`](docs/zh-CN/agent-tools.md) |
-| 15 | ✓ | [`docs/zh-CN/architecture.md`](docs/zh-CN/architecture.md) |
-| 16 | ✓ | [`docs/zh-CN/privacy-and-data-flow.md`](docs/zh-CN/privacy-and-data-flow.md) |
-| 17 | ✓ | [`docs/zh-CN/skills.md`](docs/zh-CN/skills.md) |
-| 18 | ✓ | [`web/llms.txt`](web/llms.txt) |
+| 12 | ✓ | [`docs/memcode-recall.md`](docs/memcode-recall.md) |
+| 13 | ✓ | [`docs/privacy-and-data-flow.md`](docs/privacy-and-data-flow.md) |
+| 14 | ✓ | [`docs/skills.md`](docs/skills.md) |
+| 15 | ✓ | [`docs/zh-CN/agent-tools.md`](docs/zh-CN/agent-tools.md) |
+| 16 | ✓ | [`docs/zh-CN/architecture.md`](docs/zh-CN/architecture.md) |
+| 17 | ✓ | [`docs/zh-CN/privacy-and-data-flow.md`](docs/zh-CN/privacy-and-data-flow.md) |
+| 18 | ✓ | [`docs/zh-CN/skills.md`](docs/zh-CN/skills.md) |
+| 19 | ✓ | [`web/cloud-mcp/llms.txt`](web/cloud-mcp/llms.txt) |
+| 20 | ✓ | [`web/llms.txt`](web/llms.txt) |
 
 ---
 

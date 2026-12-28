@@ -9,7 +9,7 @@ description: Use when targeting International Economic Review (IER) or deciding 
 
 IER is a leading general-economics journal with particular strength in economic theory, econometrics, and macroeconomics, known for technical rigor. It rewards papers that make a clean, formal contribution — a theoretical result, a structural/econometric advance, or a quantitative-macro analysis executed with precision. The readership is technically oriented economists, so the bar is on rigor and the generality of the contribution, not on broad popular appeal.
 
-This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the journal/Wiley site and the editorial submission system.
+This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the Penn IER site (Wiley is the publisher) and the editorial submission system.
 
 ## When to trigger
 
@@ -23,7 +23,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - Economic theory: micro and macro theory, dynamic models, mechanism and equilibrium analysis.
 - Econometrics: estimation and inference methods, identification theory, structural econometrics.
 - Macroeconomics, including quantitative and structural models disciplined by data.
-- Applied work is in scope when it carries a substantive theoretical or methodological contribution.
+- Applied economics is named in the journal's own scope statement (https://economics.sas.upenn.edu/ier, read 2026-12-28); a substantive theoretical or methodological contribution strengthens the fit.
 
 ## Method & evidence bar
 
@@ -36,21 +36,28 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The introduction states the problem, the formal setup, the main result, and its generality early, and explains the technical contribution.
 - Position against the relevant theory/econometrics/macro literature; relate assumptions and results to prior work explicitly.
-- Uses an unstructured abstract and JEL codes; an online appendix or supplement carries proofs, derivations, and computational detail.
+- Uses an abstract of not more than 100 words. The style guidelines place a single appendix before the references; long proofs, derivations, and computational detail go there. They do not mention a separate online supplement, so ask before relying on one.
 - Exhibits and propositions should be self-contained; the central result (theorem, estimator property, or quantitative finding) should be clearly stated.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "International Economic Review submission guidelines / author guidelines" and follow the current version.
-- Re-check submission fee, formatting, abstract/JEL requirements, anonymization, and proof/appendix conventions on the submission system.
+- Official author guidelines: https://economics.sas.upenn.edu/ier/submissions and https://economics.sas.upenn.edu/ier/submissions/style-guidelines (read directly, verified 2026-12-27).
+- Verified essentials, as of that date:
+  - At most 50 pages, single sided and double spaced; abstract of not more than 100 words.
+  - The submission fee is US$150 (¥15,000 via the Japan office). The paper is not reviewed until it is paid. Submit a PDF through Editorial Express (editorialexpress.com/ier).
+  - IER adopted the AER data availability policy: acknowledge it at first submission, request exceptions then, and archive data in a public repository before publication.
+  - Review is single-anonymized (referees see the authors' names), per [Wiley's Author Compliance Tool](https://authors.wiley.com/asset/ACT.xlsx) (read 2026-12-28); the Penn pages do not name the model.
+  - The Penn pages do not state keywords, JEL codes, or an AI policy.
+- For the full workflow install `ier-skills`.
+- Re-check the submission fee, formatting, and proof/appendix conventions, and ask or check whether JEL codes apply.
 - Re-check the current data and code availability / replication policy for empirical and quantitative papers.
 - If the live official instructions conflict with this skill, the official instructions win.
 
 ## Pre-submission self-check
 
 - [ ] One sentence stating the formal/quantitative contribution and why it generalizes.
-- [ ] The contribution is stated as a theorem / estimator property / structural result, not as statistical significance.
+- [ ] The contribution is stated as a theorem / estimator property / structural or applied result, not as statistical significance.
 - [ ] The introduction positions the paper against the current theory/econometrics/macro frontier.
 - [ ] Proofs are complete and correct, or identification and inference meet current standards.
 - [ ] Appendix, derivations, and (if empirical) data/code are ready for the official policy.
@@ -64,7 +71,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Re-routing decision
 
-- General-interest at the top → `american-economic-review`; pure microeconomic theory → `journal-of-economic-theory`; game theory / mechanism → `games-and-economic-behavior`.
+- General-interest at the top → `american-economic-review`; pure microeconomic theory → `journal-of-economic-theory`; game theory / mechanism → `games-and-economic-behavior` (its editors resigned in August and left in November 2026; check who handles papers first).
 - Econometric methods core → `journal-of-econometrics`; methods-in-application → `journal-of-applied-econometrics` or `journal-of-business-and-economic-statistics`.
 - Quantitative macro → `review-of-economic-dynamics` or `journal-of-monetary-economics`; broad general field → `european-economic-review` or `journal-of-the-european-economic-association`.
 

@@ -33,7 +33,7 @@ citation on dblp and the ACM DL, and watch the traps:
 | RADAR (RF localization) as "MobiCom" | IEEE INFOCOM 2000 | check dblp before attributing |
 | "XORs in the Air" as "MobiCom" | ACM SIGCOMM 2006 | wireless topic ≠ MobiCom venue |
 | WiSee *demo* as the WiSee paper | demo is SIGCOMM '13; paper is MobiCom '13 | cite the MobiCom DOI |
-| ArrayTrack as "MobiCom" | USENIX NSDI 2013 | Test-of-Time mention ≠ MobiCom publication |
+| ArrayTrack as "MobiCom" | USENIX NSDI 2013 | SIGMOBILE Test-of-Time Award (2024) ≠ MobiCom publication |
 
 The full verified/omitted list and the venue-verification recipe are in
 [`../../resources/exemplars/library.md`](../../resources/exemplars/library.md).
@@ -64,7 +64,9 @@ MobiCom review is double-blind. Cite your own prior work in the **third person**
 work [12] showed..."), never "our previous paper." Do not drop a needed citation to preserve
 anonymity — a conspicuous gap where the obvious reference should be is itself a
 de-anonymizing tell. For a concurrent submission of your own, refer to it neutrally without
-identifying the authorship (`mobicom-submission`).
+identifying the authorship (`mobicom-submission`). If the submission extends your own poster,
+demo, or workshop paper, the CFP instead asks for an anonymized citation and a statement of the
+differences in the PDF, and for the full citation plus the differences on the submission form.
 
 ## Audit checklist
 

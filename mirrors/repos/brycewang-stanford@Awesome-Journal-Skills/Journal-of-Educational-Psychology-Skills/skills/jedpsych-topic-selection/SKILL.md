@@ -6,7 +6,7 @@ description: Use when deciding whether an educational-psychology project fits th
 # Topic Selection & Fit (jedpsych-topic-selection)
 
 The Journal of Educational Psychology publishes **original, primary psychological research pertaining to
-education across all ages and educational levels** (检索于 2026-06；以官网为准). The bar is a finding
+education across all ages and educational levels** (检索于 2026-12-28；以官网为准). The bar is a finding
 that is **theoretically grounded**, **methodologically rigorous**, and **educationally consequential** —
 it should change how psychologists understand learning, motivation, achievement, or instruction *and*
 matter for learners in schools, classrooms, or online settings. Use this skill to pressure-test fit
@@ -68,7 +68,7 @@ Candidate B (strong): cluster-randomized comprehension-strategy intervention,
 |-------------------|-------------|-----|
 | One completed learning study, results in hand | Primary empirical article | the standard JEP slot |
 | A cumulative claim built across studies | Multi-study article | each study must add inference, not repeat |
-| A prospective classroom/school trial, not yet run | Primary article (preregister) | settle nesting + power before recruiting |
+| A prospective classroom/school trial, not yet run | Registered Report, or primary article (preregister) | JEP invites two-stage Registered Reports, especially for interventions; settle nesting + power before recruiting |
 | A field-defining quantitative synthesis | Meta-analysis | only if "exceptionally important"; follow MARS |
 | Validation of one instrument | Specialty measurement journal | JEP does not typically publish these |
 

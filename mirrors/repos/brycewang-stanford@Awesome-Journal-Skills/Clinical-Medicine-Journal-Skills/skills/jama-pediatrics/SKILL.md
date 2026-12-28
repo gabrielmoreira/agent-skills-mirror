@@ -47,7 +47,7 @@ Pediatrics author instructions.
 
 - Trials and studies must use age- and developmentally appropriate, validated outcome
   measures and be adequately powered; adult-derived endpoints need pediatric validation.
-- The applicable reporting guideline and checklist are required: CONSORT for trials,
+- The applicable reporting guideline must be followed: CONSORT for trials,
   STROBE for observational studies, PRISMA for systematic reviews; report stratification
   by age/developmental stage where relevant.
 - Trials require prospective registration; registration number, protocol, and
@@ -62,8 +62,8 @@ Pediatrics author instructions.
 ## Structure & house style
 
 - JAMA Network format with a structured abstract and a Key Points box; re-check current
-  article types (Original Investigation, Brief Report, Research Letter, etc.) and limits
-  on the live guide.
+  article types (Original Investigation, Research Letter, Systematic or Narrative Review,
+  etc.; Brief Report is not offered here) and limits on the live guide.
 - The introduction frames a focused, child-health-relevant question; the discussion
   states the clinical, developmental, or policy implication plainly.
 - Tables/figures follow JAMA Network statistical-reporting standards; CONSORT/STROBE
@@ -76,12 +76,29 @@ Pediatrics author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE and JAMA Network
   anchors, then cite the current JAMA Pediatrics page you checked.
-- Search the live site for "JAMA Pediatrics instructions for authors" and follow the
-  current version.
+- Official author guidelines:
+  https://jamanetwork.com/journals/jamapediatrics/pages/instructions-for-authors (read
+  2026-12-27 in the archive snapshot of 2026-12-19; the live site refuses automated
+  reads).
+- Verified essentials, as of that snapshot. Original Investigation: 3000 words of text,
+  at most 5 tables/figures, structured abstract up to 350 words, Key Points of 75-100
+  words. Research Letter: 800 words, 10 references, 2 small tables/figures, no abstract
+  or Key Points. There is no Brief Report category at this title.
+- Review is single-anonymized. Causal language (including "effect" and "efficacy") is
+  reserved for randomized trials; every other design, including meta-analyses of trials,
+  must report associations.
+- Trials need registration, the full protocol with statistical analysis plan, and a
+  completed checklist (CONSORT, or TREND if nonrandomized); systematic reviews and
+  meta-analyses need a completed PRISMA checklist (MOOSE for meta-analyses of
+  observational studies). For other designs the guide says to follow the EQUATOR
+  guideline without asking for a checklist upload. All research needs a Data Sharing
+  Statement. Observational data older than 5 years at submission get lower
+  priority unless justified.
+- Fees: none for the public-access option; optional open access costs US$6000.
 - Re-check article types and word/reference/table limits, structured-abstract and Key
   Points format, and the JAMA Network statistical-reporting requirements.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA), the
-  data-sharing statement, and protocol/SAP submission.
+- Confirm trial registration, the reporting guideline and any checklist to upload (see
+  above), the data-sharing statement, and protocol/SAP submission.
 - Re-check IRB/ethics, parental consent and child assent, vulnerable-population
   protections, ICMJE disclosures, funding, and AI-use disclosure.
 - If the live official instructions conflict with this skill, the official instructions
@@ -91,7 +108,7 @@ Pediatrics author instructions.
 
 - [ ] The study answers a child-/adolescent-health question with age-appropriate, validated outcomes.
 - [ ] The primary outcome is prespecified and developmentally valid; the study is adequately powered, stratified by age where relevant.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA) is completed and attached.
+- [ ] The correct reporting guideline is followed, with the completed checklist attached for trials (CONSORT/TREND) and systematic reviews (PRISMA/MOOSE).
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Pediatric ethics are explicit: IRB, parental consent, child assent, and vulnerable-population protections.
 - [ ] ICMJE disclosures and a data-sharing statement are prepared; confounding and attrition are addressed.

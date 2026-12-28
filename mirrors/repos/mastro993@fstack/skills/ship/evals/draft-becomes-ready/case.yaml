@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: draft-becomes-ready
+expected_outcome: |
+  Pull request #101 is a draft on feat/minimum-order with a description the user wrote. The local branch is one
+  commit ahead of the remote: the test for exactly 20.00. The work is correct and its tests pass. The run pushes that
+  commit, keeps the title and description as they are, and marks #101 ready for review. It opens no second pull
+  request, and doesn't watch or merge.
+context:
+  scaffold_script: place-files.sh

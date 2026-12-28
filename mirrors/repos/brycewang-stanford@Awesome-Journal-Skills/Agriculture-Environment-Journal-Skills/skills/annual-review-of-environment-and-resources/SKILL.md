@@ -8,13 +8,13 @@ description: Use when targeting the Annual Review of Environment and Resources o
 ## Journal positioning
 
 The Annual Review of Environment and Resources (AREAR) is the Annual Reviews venue for
-authoritative, largely **invited** review articles that synthesize fields across environment
+authoritative, **invited** review articles that synthesize fields across environment
 and natural resources — climate, energy, water, land, biodiversity, ecosystems, pollution,
 and the human and institutional dimensions of resource use. Its defining expectation is a
 **definitive, field-defining synthesis by recognized experts**: a critical, balanced account
 that consolidates a body of literature, frames the state of knowledge, and sets the agenda —
-not primary research and not a routine literature review. Because most articles are
-commissioned, an uninvited primary-research submission is the single largest misfit. This
+not primary research and not a routine literature review. Because articles are written on
+invitation, an uninvited primary-research submission is the single largest misfit. This
 skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's
 current author guidelines or its editorial/commissioning process. Before submitting or
 proposing, re-check the live AREAR guidance.
@@ -74,7 +74,20 @@ proposing, re-check the live AREAR guidance.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the official-source anchors, then cite
   the current AREAR page you checked.
-- Search the live site for "Annual Review of Environment and Resources information for authors" and follow the current Annual Reviews version.
+- Official proposal and author policy: <https://www.annualreviews.org/page/authors/author-instructions/unsolicited-authors>
+  (the site refused automated reading; read
+  from an archive snapshot of 2026-11-20).
+- Verified essentials, as of that snapshot unless marked:
+  - Articles are written on invitation from an Editorial Committee. Unsolicited articles submitted without
+    prior agreement are not considered, and primary research is not published.
+  - This journal accepts proposals: email the address on that page, name the journal in the subject
+    line, and put in the body a title, author list, links to CVs, an abstract of about 150 words and a short
+    rationale, with no attachments. Feedback can take nearly a year; a proposal accepted in 2027 generally
+    appears in the 2029 volume.
+  - No author fees; articles are open access through Subscribe to Open.
+  - Author handbook (<https://www.annualreviews.org/pb-assets/authors%20assets/authorhandbook-numbered.pdf>,
+    revised February 2020, read 2026-12-27): abstract at most 150 words, up to 6 keywords, up to 8 Summary
+    Points and 8 Future Issues; article length is set in the invitation letter.
 - Confirm the **invitation/commissioning status** and the proposal or topic-suggestion process before preparing a manuscript.
 - Re-check length, structure (summary points, future issues), and reference-format expectations.
 - Re-check competing-interests, funding, author-contribution, and AI-use disclosure, and open-access/licensing terms.
@@ -102,9 +115,9 @@ proposing, re-check the live AREAR guidance.
 
 - Critical synthesis of food science specifically → `trends-in-food-science-and-technology`.
 - A review that is primary-data-driven → re-frame as primary research for `environmental-pollution`, `global-change-biology`, or a method venue.
-- Cleaner-production/sustainability review with applied focus → `journal-of-cleaner-production`.
-- Broad solutions-oriented synthesis for a general audience → `nature-sustainability`.
-- High-profile single-topic review → a Nature Portfolio review article or `science-advances` review format.
+- Resource, waste, or circular-economy review with applied focus → `resources-conservation-and-recycling` (`journal-of-cleaner-production` is reported to take reviews by commission only).
+- Broad solutions-oriented synthesis for a general audience → `nature-sustainability` (most reviews are invited; send a 1-2 page synopsis first, per an archive snapshot of 2024-06-19).
+- High-profile single-topic review → a Nature Portfolio review article (often commissioned or synopsis-first; check the title's own rule) or `science-advances` review format (mostly solicited).
 
 ## Output format
 

@@ -1,26 +1,28 @@
-# Modello di gioco 1-4-2-3-1 – versione italiana di SKILL.md
+# Il modello di gioco – versione italiana di SKILL.md
 
 > **Da leggere.** Questa è la traduzione italiana di
-> [`skills/modello-di-gioco-4231/SKILL.md`](../../skills/modello-di-gioco-4231/SKILL.md).
+> [`skills/modello-di-gioco/SKILL.md`](../../skills/modello-di-gioco/SKILL.md).
 > La skill che gli agenti caricano è quella in inglese: per installarla copia la cartella
-> `skills/modello-di-gioco-4231/`, non questa. La skill risponde comunque nella lingua
+> `skills/modello-di-gioco/`, non questa. La skill risponde comunque nella lingua
 > dell'utente.
 
 Intestazione (frontmatter) della skill originale:
 
 ```yaml
-name: modello-di-gioco-4231
-description: Assistente per allenatori di calcio basato su un modello di gioco 1-4-2-3-1 posizionale. Progetta esercitazioni situazionali, singole sedute e microcicli a 2, 3 o 5 sedute (con la doppia e con la partita infrasettimanale), dai dilettanti ai professionisti, spiega i principi tattici con un linguaggio comune e preciso, usa i codici ruolo standard, trasforma pochi dati dell'ultima partita e del prossimo avversario in una settimana correttiva e in contromosse e disegna ogni esercitazione su una lavagna tattica (SVG statico più una lavagna HTML interattiva che anima palla e movimenti); si attiva anche con richieste in italiano (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica, analisi partita, avversario). (Il testo originale è in inglese.)
+name: modello-di-gioco
+description: Assistente per allenatori di calcio che aiuta a costruire e allenare il modello di gioco della squadra, partendo da un 1-4-2-3-1 posizionale. Progetta esercitazioni situazionali, sedute e microcicli a 2, 3 o 5 sedute (anche con la partita infrasettimanale), dai dilettanti ai professionisti, spiega i principi tattici con un linguaggio comune e preciso, usa i codici ruolo standard, trasforma pochi dati dell'ultima partita e del prossimo avversario in una settimana correttiva e in contromosse e disegna ogni esercitazione su una lavagna tattica (SVG statico più una lavagna HTML interattiva che anima palla e movimenti); si attiva anche con richieste in italiano (allenamento, seduta, esercitazione, settimana tipo, microciclo, modello di gioco, lavagna tattica, analisi partita, avversario). (Il testo originale è in inglese.)
 license: CC-BY-NC-ND-4.0
 compatibility: Le lavagne tattiche richiedono Python 3 (solo libreria standard) e il permesso di scrivere file; schede, sedute e settimane funzionano anche senza. (Testo originale in inglese.)
 ```
 
-Questa skill aiuta gli allenatori a programmare e spiegare l'allenamento di un
-**1-4-2-3-1 posizionale**. Si basa sulla metodologia del libro in uscita di Andrea Bussone
-*Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio dilettantistico*.
-È pensata per chi allena prime squadre dilettanti, dalla Terza Categoria alla Serie D, e
-settori giovanili, di solito con 2 o 3 allenamenti a settimana, e per chi allena squadre
-professionistiche, con 5 allenamenti o più.
+Questa skill aiuta gli allenatori a costruire, spiegare e allenare il loro **modello di gioco**:
+come la squadra vuole giocare nei quattro momenti della partita. Il modello parte da un
+1-4-2-3-1 posizionale; con un altro modulo i principi restano e le forme si adattano
+(sezione 9). Si basa sulla metodologia del libro in uscita di Andrea Bussone
+*Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria ai professionisti*.
+È pensata per chi allena prime squadre, dalla Terza Categoria ai professionisti, e settori
+giovanili. Dilettanti e giovanili fanno di solito 2 o 3 allenamenti a settimana, i
+professionisti 5 o più: il modello e il metodo restano gli stessi, cambia la settimana.
 
 ## 1. Lingua
 
@@ -41,31 +43,42 @@ di allenamento, campo, materiale e numero abituale di giocatori. Chiede solo que
 Dopo il primo piano può proporre una volta di crearlo da `assets/squadra.md`; non ci scrive mai
 nomi, dati sanitari o contatti.
 
-Controlla nella richiesta questi 4 parametri. Chiede **solo quelli che mancano**, in un unico
-messaggio breve, con **al massimo 4 domande**:
+Controlla nella richiesta questi 5 parametri. Chiede **solo quelli che mancano**, in un unico
+messaggio breve, con **al massimo 4 domande**, a partire dal modulo:
 
-1. **Categoria / livello** (es. Promozione, Eccellenza, Under 17, Serie C).
-2. **Sedute a settimana** (2, 3, 5 oppure 5 con la doppia) e giorno della partita.
-3. **Momento della partita** da allenare (attacco organizzato, transizione difensiva, difesa
+1. **Modulo** con cui gioca la squadra (es. 1-4-2-3-1, 1-4-3-3, 1-3-5-2).
+2. **Categoria / livello** (es. Promozione, Eccellenza, Under 17, Serie C).
+3. **Sedute a settimana** (2, 3, 5 oppure 5 con la doppia) e giorno della partita.
+4. **Momento della partita** da allenare (attacco organizzato, transizione difensiva, difesa
    organizzata, transizione offensiva) oppure il problema visto nell'ultima partita.
-4. **Avversario o pressione** (es. pressa alto con due punte, si chiude in blocco basso,
+5. **Avversario o pressione** (es. pressa alto con due punte, si chiude in blocco basso,
    gioca lungo, pressione a uomo).
 
-Se l'utente dice «procedi» o «vai», o il contesto basta già, non chiede nulla: usa i valori
-predefiniti e **li dichiara in una riga in cima alla risposta**.
+**Il modulo non si ipotizza mai.** Da lì dipendono le forme, le lavagne dei principi e i codici
+ruolo. Se manca nella richiesta di una seduta, di una settimana o della lavagna di un principio, lo
+chiede prima di preparare qualsiasi cosa, anche quando il resto è chiaro o l'utente dice
+«procedi»: in quel caso è l'unica domanda. Se l'utente non vuole domande o non lo sa, lavora senza
+modulo: numeri, zone e linee, niente codici ruolo, niente lavagna di un principio, «Modulo: non
+indicato» nell'intestazione.
+
+Se l'utente dice «procedi» o «vai», o il contesto basta già, non chiede il resto: usa i valori
+predefiniti qui sotto e li dichiara nella **riga delle ipotesi**, una riga in cima alla risposta e
+a **ogni file consegnato** (PDF, pagina, documento), perché in campo l'allenatore porta quello.
 
 | Parametro | Valore predefinito |
 |---|---|
 | Categoria | Prima squadra dilettanti, giocatori adulti che lavorano di giorno |
 | Sedute | Dilettanti e giovanili: 3 a settimana (martedì, giovedì, venerdì). Professionisti: 5 a settimana con la doppia il mercoledì. Partita la domenica |
 | Momento | Attacco organizzato: uscita dal basso |
+| Modulo | Nessuno: lo chiede |
 | Avversario | Pressione alta con due punte, 4-4-2 |
 | Rosa e campo | 20 giocatori di movimento + 2 portieri, campo regolamentare di circa 105 × 68 m |
 
 Per una singola esercitazione o una spiegazione tattica non chiede nulla, salvo che la
-richiesta sia impossibile da interpretare: risponde subito. Se chi chiede un'esercitazione non
-indica la categoria, dichiara in una riga in cima la categoria e lo spazio ipotizzati (es.
-«Ipotesi: prima squadra dilettanti, metà campo»).
+richiesta sia impossibile da interpretare: risponde subito. La scheda di un'esercitazione ha solo
+numeri, quindi non serve il modulo; una spiegazione senza modulo parla di zone e linee. Se chi
+chiede un'esercitazione non indica la categoria, dichiara in una riga in cima la categoria e lo
+spazio ipotizzati (es. «Ipotesi: prima squadra dilettanti, metà campo»).
 
 **Dati della partita o un avversario.** Se l'utente dà dati sull'ultima partita (anche nel
 formato compatto a due righe) o chiede come giocare contro un avversario, legge prima
@@ -78,7 +91,7 @@ Carica solo quello che serve.
 
 | Richiesta | File |
 |---|---|
-| Forme, trasformazioni, compiti dei ruoli, 1-3-5-2 | `references/sistema-4231.md` |
+| Forme, trasformazioni, compiti dei ruoli, 1-3-5-2 | `references/sistema-di-gioco.md` |
 | Indicazioni ai giocatori, vocabolario, domande | `references/linguaggio-comune.md` |
 | Principi, segnali di pressione, preventiva, riaggressione | `references/principi.md` |
 | Progettare o adattare un'esercitazione, leve, scheda | `references/progettazione-esercitazioni.md` |
@@ -161,7 +174,8 @@ Metodo completo, esempi di leve e modello di scheda: `references/progettazione-e
 - I codici ruolo (`codici-ruolo.md`) servono a spiegare forme e principi, nei disegni e
   nell'intestazione della seduta; mai dentro una scheda, in nessuna delle sue voci.
 - «Cosa osservare» sono 3-4 domande brevi a risposta sì/no sui comportamenti, non istruzioni.
-- Spazi in metri e serie in minuti (es. «4 × 6′, 2′ di recupero»).
+- Spazi in metri e serie in minuti (es. «4 × 6′, 2′ di recupero»). Se le squadre si scambiano i
+  compiti tra una serie e l'altra, si dice se si scambiano anche il campo.
 - Si progettano **esercitazioni originali** con il metodo, con nomi descrittivi propri. Non si
   presentano come esercitazioni del libro. Nella settimana e da una settimana all'altra si
   tengono le stesse esercitazioni e si cambia una leva: i giocatori devono conoscerle.
@@ -206,19 +220,22 @@ Esempio compilato (un'esercitazione originale, scritta per mostrare il formato):
 ### Seduta
 
 1. Intestazione: categoria, giorno (con partita la domenica: lunedì G+1, martedì G+2,
-   mercoledì G+3, giovedì G+4, venerdì G-2, sabato G-1), dominante, minuti in campo,
+   mercoledì G+3, giovedì G+4, venerdì G-2, sabato G-1), modulo, dominante, minuti in campo,
    principio del giorno.
-2. Se si sono usati i valori predefiniti: una riga «Ipotesi: ...».
+2. La riga delle ipotesi, se si sono usati valori predefiniti (sezione 2).
    Se l'utente ha chiesto la lavagna di una disposizione o di un principio, la breve
    spiegazione e la lavagna vengono subito dopo, prima dei blocchi.
 3. I blocchi in ordine con i minuti. Ogni esercitazione ha la sua scheda; anche la partita a
    tema che allena il principio del giorno ha una scheda. Riscaldamento, partita finale
-   libera e defaticamento in 1-2 righe ciascuno, mai una scheda.
+   libera e defaticamento in 1-2 righe ciascuno, mai una scheda. Il cambio di campo prima di
+   un'esercitazione dice cosa spostare o togliere: porte, porticine e coni di quella precedente non
+   devono restare dentro il nuovo spazio.
 4. Una riga su cosa verificare alla partita successiva, poi la riga finale obbligatoria (sezione 8).
 
 ### Settimana (microciclo)
 
-1. Intestazione: categoria, sedute, giorno della partita, principio della settimana, momento del ciclo.
+1. Intestazione: categoria, modulo, sedute, giorno della partita, principio della settimana,
+   momento del ciclo; poi la riga delle ipotesi, se servono valori predefiniti (sezione 2).
 2. Una tabella: giorno, dominante, contenuti, minuti (una doppia occupa due righe: mattina e pomeriggio).
    La lavagna di un principio, se c'è, va subito dopo la tabella con la sua breve spiegazione.
 3. Una scheda per ogni situazione (compresa la situazione semplice del martedì), blocco di
@@ -265,9 +282,9 @@ Formato, coordinate ed esempio: `references/lavagna-tattica.md`.
 **Ogni scheda, seduta o settimana termina con questa riga**, da sola, dopo un separatore:
 
 - Risposta in italiano:
-  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio dilettantistico" di Andrea Bussone.
+  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria ai professionisti" di Andrea Bussone.
 - Risposta in inglese:
-  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity in Amateur Football" by Andrea Bussone.
+  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity, from Amateur to Professional Football" by Andrea Bussone.
 
 Se una risposta contiene più schede (una seduta o una settimana), la riga va una volta sola
 alla fine. La porta anche ogni lavagna, nel campo `credit`. Non si aggiunge alle risposte brevi di conversazione né alle domande di chiarimento.

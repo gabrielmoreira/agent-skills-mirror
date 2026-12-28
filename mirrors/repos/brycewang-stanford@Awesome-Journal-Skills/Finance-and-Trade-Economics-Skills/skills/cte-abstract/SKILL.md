@@ -1,6 +1,6 @@
 ---
 name: cte-abstract
-description: Use when drafting or revising the 中文摘要 or 英文 abstract for a 《财贸经济》(Finance & Trade Economics, CTE) manuscript — the CSSCI 财经权威期刊 run by 中国社会科学院财经战略研究院. 当摘要写成"为高质量发展提供新思路"式套话、缺核心数据 / 识别策略 / 量化发现、或中英文语义不对齐时使用。Enforces the five-sentence pattern, requires quantified findings with named data sources (CSMAR / WIND / CEIC / 统计年鉴), and forbids empty-significance phrases.
+description: Use when drafting or revising the 中文摘要 or 英文 abstract for a 《财贸经济》(Finance & Trade Economics, CTE) manuscript — the CSSCI 财经期刊 run by 中国社会科学院财经战略研究院. 当摘要写成"为高质量发展提供新思路"式套话、缺核心数据 / 识别策略 / 量化发现、或中英文语义不对齐时使用。Enforces the five-sentence pattern, requires quantified findings with named data sources (CSMAR / WIND / CEIC / 统计年鉴), and forbids empty-significance phrases.
 ---
 
 # 摘要写作（cte-abstract）
@@ -10,7 +10,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 - 摘要写成了一段"为高质量发展提供了新思路"式套话
 - 摘要里没出现核心数据 / 识别策略 / 量化发现
 - 英文摘要与中文摘要语义不对齐
-- 投稿前发现摘要超出 / 不足官网规定字数（具体字数到官网"投稿须知"核对当年要求）
+- 摘要不在官网要求的 **300～400 字**内（现行《投稿须知》，2026-12-27 复核；较早的《编辑规范》写一般 300～500 字，按须知从严）
 
 ## 中文摘要五句法
 
@@ -20,7 +20,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 | 第 2 句 | 数据与方法：什么数据（CSMAR / WIND / CEIC / 工业企业 / 海关 / 统计年鉴等）、什么识别策略 |
 | 第 3 句 | 核心发现：用了什么 → 发现了什么（**数字 + 方向**）|
 | 第 4 句 | 机制 / 异质性与边界：通过什么可识别渠道实现，在哪类主体 / 地区上更强 |
-| 第 5 句 | 贡献与启示：为什么这个发现对相关财经政策重要（**意义层，不写"应该 XX"**）|
+| 第 5 句 | 贡献与启示：为什么这个发现对相关财经政策重要（**意义层，不写"应该 XX"式口号**；官方《编辑规范》要求提要体现研究建议，用一句点明政策方向）|
 
 ### 范例
 
@@ -28,7 +28,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 
 ## 英文摘要
 
-英文摘要不是中文逐句翻译。结构调整为：
+英文摘要须与中文提要内容一致（《编辑规范》：翻译应力求贴切、准确），但不必逐字直译。建议结构：
 
 1. **Background & question**（1–2 句，点明 fiscal / financial / trade 问题）
 2. **Data & method**（1 句，点名数据与识别策略）
@@ -57,7 +57,7 @@ description: Use when drafting or revising the 中文摘要 or 英文 abstract f
 
 ## 本刊摘要决策表（按已刊形态校准）
 
-下表把《财贸经济》摘要的常见取舍锚定到可判定的规则。本刊已刊实证论文的摘要多为单段、200—350 字量级的紧凑结构（确切字数到官网"投稿须知"核对当年要求）。
+下表把《财贸经济》摘要的常见取舍锚定到可判定的规则。本刊已刊实证论文的摘要多为单段、紧凑结构；官网要求 300～400 字，并应涵盖研究对象、方法、发现和建议，不得与引言或结论雷同。
 
 | 决策点 | 本刊偏好（合格） | 退稿 / 退修信号 |
 |---|---|---|

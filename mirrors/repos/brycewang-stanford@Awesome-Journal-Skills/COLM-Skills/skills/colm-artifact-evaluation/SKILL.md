@@ -5,8 +5,8 @@ description: Use when packaging the artifacts of a COLM paper — model weights,
 
 # COLM Artifact Evaluation
 
-COLM had no formal artifact-evaluation track verifiable for the 2026 cycle (checked
-2026-07-08; 待核实 each edition). That absence does not lower the bar — it moves the
+The COLM 2026 pages mention no formal artifact-evaluation track (CFP, Author Guide, FAQ and
+Dates read 2026-12-28; recheck each edition). That absence does not lower the bar — it moves the
 audit into ordinary review, where artifact quality influences scores without a
 rubric to appeal to. Package as if a skeptical reviewer will spend ten minutes with
 your materials, because at this venue one usually will.
@@ -102,9 +102,9 @@ sequence they follow is predictable, so optimize for it in order:
    string ends your anonymity.
 
 Sizing note: keep the review package lean — cached outputs can be sampled down to
-what `verify` needs, with the full archive promised for release. No supplementary
-size cap was verifiable for COLM 2026 (待核实), but a multi-gigabyte upload fails
-socially even where it succeeds technically.
+what `verify` needs, with the full archive promised for release. The COLM 2026 author guide
+caps the supplementary zip at 50 MB and allows an anonymous URL for anything larger; a
+multi-gigabyte download fails socially even where it is permitted.
 
 ## Longevity: the two-year test
 

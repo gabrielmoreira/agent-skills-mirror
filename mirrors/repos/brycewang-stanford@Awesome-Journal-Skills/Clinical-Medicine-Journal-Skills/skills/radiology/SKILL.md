@@ -71,11 +71,28 @@ instructions. Before submitting, re-check the live Radiology author instructions
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and RSNA
   anchors, then cite the current Radiology page you checked.
-- Search the live site for "Radiology RSNA instructions for authors" and follow the
-  current version.
-- Re-check article types, abstract/summary format, and word/figure limits.
-- Confirm the STARD (diagnostic) or CLAIM (AI) checklist, and prospective registration
-  where the study design requires it.
+- Official author guidelines: https://pubs.rsna.org/page/radiology/author-instructions
+  (read 2026-12-27 as an archive snapshot of 2026-06-05; the live page returned HTTP
+  403). Suite policies: https://pubs.rsna.org/page/policies (archive snapshot of
+  2025-06-13).
+- Verified essentials, as of those snapshots:
+  - Double-anonymized review; anonymize the main manuscript and supply a separate full
+    title page.
+  - Original Research: up to 3000 words (Introduction to Discussion), structured
+    abstract up to 300 words, 35 references (may be extended for meta-analyses), 6
+    figures, 4 tables, Key Results up to 75 words, one-sentence Summary Statement up to
+    30 words.
+  - Human-subject Original Research and Technical Developments must include one
+    completed checklist (STARD, CONSORT, PRISMA, or STROBE) at first submission or the
+    paper is sent back. That list does not name CLAIM, so for AI studies confirm with
+    the editorial office whether to add it.
+  - Review articles: email the editorial office a proposal with an outline or extended abstract
+    first; most are solicited. Systematic reviews and meta-analyses go in as Original Research.
+  - Trial registration at or before first enrollment, a data sharing statement on the
+    full title page, and disclosure of AI-tool use in both cover letter and manuscript.
+- Submission is free. Publication and open-access charges were not on the pages read; check
+  RSNA's policy at
+  https://pubs.rsna.org/page/openaccess.
 - Re-check IRB/ethics and consent, patient-image de-identification and consent, ICMJE
   authorship and conflict-of-interest disclosure, funding, data/code availability, and
   AI-use disclosure.
@@ -87,7 +104,7 @@ instructions. Before submitting, re-check the live Radiology author instructions
 - [ ] The study asks a clinically meaningful imaging question with a valid, independent reference standard.
 - [ ] Sample size/power is justified; reader studies report inter-/intra-reader agreement.
 - [ ] AI/ML work separates train/validation/test data and includes external/multi-site validation (CLAIM).
-- [ ] Diagnostic-accuracy reporting follows STARD with a flow diagram; spectrum/verification bias addressed.
+- [ ] Diagnostic-accuracy reporting follows STARD with a flow diagram; spectrum/verification bias addressed; human-subject work uploads one completed checklist (STARD/CONSORT/PRISMA/STROBE) with the first submission.
 - [ ] Images are de-identified, high-quality, and annotated; acquisition parameters reported.
 - [ ] IRB/consent, disclosures, and a data/code-availability statement are prepared.
 

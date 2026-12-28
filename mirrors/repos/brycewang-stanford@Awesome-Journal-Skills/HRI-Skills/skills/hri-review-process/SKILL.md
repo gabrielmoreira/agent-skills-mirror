@@ -1,6 +1,6 @@
 ---
 name: hri-review-process
-description: Use to understand and navigate the ACM/IEEE HRI full-paper review pipeline — the initial desk check and track assignment, the 1AC/2AC plus three external reviewers, the double-blind two-phase model, the author rebuttal, the online reviewer discussion, the program-committee meeting, and the per-track subcommittees — and to see where author leverage exists.
+description: Use when working out or navigating the ACM/IEEE HRI full-paper review pipeline — the initial desk check and track assignment, the 1AC plus three external reviewers, the author rebuttal, the 2AC who joins after it, the online reviewer discussion, the program-committee meeting, the per-track subcommittees, and the THRI Revision Option — and to see where author leverage exists.
 ---
 
 # HRI Review Process
@@ -10,28 +10,33 @@ Understanding HRI's pipeline tells you where your effort actually moves the outc
 closer to a rigorous conference model than to a journal R&R, but with a discussion culture that
 gives the rebuttal genuine weight. Contribution-typed **subcommittees** mean your paper is judged by
 reviewers matched to its track. This skill models the pipeline; `hri-author-response` covers writing
-the rebuttal. Mechanics below are the HRI 2026 cycle (see `resources/official-source-map.md`).
+the rebuttal. Mechanics below are the HRI 2027 cycle, read 2026-12-27 (see
+`resources/official-source-map.md`).
 
 ## The pipeline, stage by stage
 
 1. **Initial check (desk stage).** Program-Committee Chairs, Track Chairs, and Area Chairs screen
    submissions for **desk rejections** (over length, anonymity violations, out of scope) and
-   **track changes** (moving a paper to a better-fitting subcommittee). Clearing this stage is
+   **track changes** (HRI 2027: the committee may suggest a better-fitting track; the final choice is
+   yours, confirmed by the paper deadline). Clearing this stage is
    entirely in your control — see `hri-submission`.
-2. **Assignment.** Each paper is assigned within its **track/subcommittee** to a **1AC (primary area
-   chair)** and a **2AC (secondary)**. The 1AC recruits **three external reviewers** — experts in the
-   topic who are not on the program committee.
-3. **Reviewing.** The three externals write reviews; the ACs read the paper and the reviews. So a
-   typical paper has **three external reviews plus two AC perspectives**.
-4. **Rebuttal (phase two for authors).** Authors receive the reviews and submit **one rebuttal**
-   (HRI 2026: due ~12 Nov 2025), addressing misunderstandings, factual errors, and specific concerns.
+2. **Assignment.** The Track Chair assigns each paper to one program committee member, the **1AC**, who
+   recruits **three external reviewers**.
+3. **Reviewing.** The three externals write reviews; the 1AC reads the paper and the reviews and writes
+   a **meta-review with an initial recommendation**. Authors receive both.
+4. **Rebuttal.** Authors may submit **one rebuttal** (HRI 2027: reviews out October 28, rebuttal due
+   November 3, 2026) in a 5000-character text box, without links.
 5. **Discussion.** After the rebuttal, the 1AC leads an **online discussion** among the reviewers,
-   who may revise scores in light of the rebuttal and each other's points.
-6. **Program-committee meeting.** The PC meets to make final decisions, with the ACs championing or
-   critiquing papers based on reviews, rebuttal, and discussion.
-7. **Decision** (HRI 2026: December). Some editions may use light shepherding/conditional acceptance
-   (**待核实** per cycle). There is **no in-cycle major-revision round** — a reject is a reject for
-   that edition.
+   who may update their reviews.
+6. **Second reader.** Only now is a **2AC** assigned. The 2AC reads the reviews, meta-review, and
+   rebuttal, and writes an overall review.
+7. **Program-committee meeting.** The PC meets, in person or virtually, and makes final decisions.
+8. **Decision** (HRI 2027: November 30, 2026). The 2027 pages mention no shepherding or conditional
+   acceptance, but [HRI 2025](https://humanrobotinteraction.org/2025/full-papers/) first accepted 16 papers
+   conditionally; recheck each cycle. There is **no in-cycle major-revision round** — a reject is a
+   reject for that edition. The one exception is the **THRI Revision Option**: the committee may
+   nominate a few promising rejects (typically 5-10 a year) to revise for the journal THRI. You must
+   opt in on the submission form, and accept a nomination within 30 days.
 
 ## What reviewers are told to value
 
@@ -39,7 +44,7 @@ HRI reviewer guidance steers toward **impact over polish**: reviewers are asked 
 **slightly flawed but impactful** work over **perfectly executed but low-impact** work, and to judge
 the paper **as the contribution type of its track** (a Design paper by design criteria, a User
 Studies paper by study rigor, and so on). The reviewer form asks reviewers to identify the paper's
-**key findings** and **claimed contribution** and to assess how well the evidence supports them.
+**key findings** and **claimed contribution** and to say how well the two align.
 Write so those are effortless to state — an ambiguous contribution is a reviewing risk.
 
 ## Where author leverage actually is
@@ -55,18 +60,20 @@ Write so those are effortless to state — an ambiguous contribution is a review
 
 ## Calibrating your expectations
 
-- HRI is **highly selective** — recent editions accepted roughly a quarter of full-paper submissions
-  (HRI 2025 reported ~100/400 ≈ 25%; HRI 2024 ~24.7%; treat exact figures as reported, **待核实** to
-  the official program). A strong paper still faces a hard bar.
-- **Three externals + two ACs** means disagreement is normal; a split (e.g., two positive, one
+- HRI is **highly selective** — the HRI 2027 reviewer guidelines put acceptance at "typically around
+  25%" ([HRI 2025](https://humanrobotinteraction.org/2025/full-papers/) accepted 100 of 400, 25%; HRI 2024's
+  ~24.7% is reported only). A strong paper still faces a hard bar.
+- **Three externals + a 1AC and a later 2AC** means disagreement is normal; a split (e.g., two positive, one
   negative) is common and is exactly where the rebuttal and discussion decide the paper.
 - **Best-paper awards are given per track**, so excellence is judged within your contribution type,
   not across the whole conference.
 
 ## Reading your reviews
 
+- Reviewers are told to recommend rejection when fixing a paper needs new data, new analysis, or major
+  restructuring. Weigh each concern against that line.
 - Separate **fatal** concerns (a design confound, an unsupported central claim, an ethics gap) from
-  **fixable** ones (a missing citation, a clarification, an added analysis you can describe).
+  **fixable** ones (a missing citation, a clarification, an analysis you have already run).
 - Identify each reviewer's **decisive objection** — the one thing that, if resolved, flips them — and
   aim the rebuttal there.
 - Note where reviewers **disagree**; the rebuttal can help the discussion resolve the split in your
@@ -74,9 +81,10 @@ Write so those are effortless to state — an ambiguous contribution is a review
 
 ## Reverify each cycle
 
-- Reviewer/AC counts (3 externals + 1AC/2AC is the recent norm) and the desk-check ownership.
+- Reviewer/AC counts, when the 2AC joins, and the desk-check ownership.
 - Whether the edition uses shepherding/conditional acceptance.
-- Rebuttal timing, length, and whether referencing new results is allowed (**待核实**).
+- Rebuttal timing and length, and whether the THRI Revision Option runs: HRI offers it only in years
+  when ACM is the primary sponsor.
 
 ## Output format
 

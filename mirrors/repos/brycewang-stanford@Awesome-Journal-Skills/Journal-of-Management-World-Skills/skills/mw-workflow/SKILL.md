@@ -9,7 +9,7 @@ description: Use when deciding which mw-* sub-skill to invoke next, or when sequ
 
 这是路由器，它不替代任何专用 Skill。它告诉你**当前阶段应该用哪一个 mw-* skill**。
 
-默认假设：除非用户明确说明目标期刊不是《管理世界》，否则按 CSSCI / 北大核心 一区《管理世界》的编委口味处理。
+默认假设：除非用户明确说明目标期刊不是《管理世界》，否则按 CSSCI 来源期刊《管理世界》处理。
 
 ## 触发时机
 
@@ -31,7 +31,7 @@ description: Use when deciding which mw-* sub-skill to invoke next, or when sequ
 | 文末没有政策启示，或政策建议太空                    | `mw-policy-implication`         |
 | 准备投稿，需要 checklist                          | `mw-submission`                 |
 | 收到 R&R，需要写回复信                            | `mw-rebuttal`                   |
-| 条件录用后要交数据与代码复现包                       | `mw-replication`                |
+| 编辑部或读者索取数据、想整理数据与代码复现包 | `mw-replication`                |
 
 ## 默认顺序
 
@@ -46,7 +46,7 @@ description: Use when deciding which mw-* sub-skill to invoke next, or when sequ
 7. `mw-policy-implication` — 政策启示分层
 8. `mw-submission` — 投稿前 preflight
 9. `mw-rebuttal` — 外审后
-10. `mw-replication` — 条件录用后，向编辑部提交数据与代码包
+10. `mw-replication` — 整理数据与代码包（推荐做法；官网只要求编辑部或读者索取时提供研究数据）
 
 ## 决策口诀
 
@@ -63,7 +63,7 @@ description: Use when deciding which mw-* sub-skill to invoke next, or when sequ
 
 ## 本刊路由决策表
 
-《管理世界》由国务院发展研究中心主办，是管理学与经济学并重、服务国家重大战略的 CSSCI 权威顶级综合期刊。路由时除判断"当前瓶颈"外，还要在每一阶段反问"是否仍服务国家战略导向、是否守住中国情境与政策落点"。下表锚定本刊语境下的阶段诊断信号：
+《管理世界》由国务院发展研究中心主办，是管理学与经济学并重、服务国家重大战略的 CSSCI 综合期刊。路由时除判断"当前瓶颈"外，还要在每一阶段反问"是否仍服务国家战略导向、是否守住中国情境与政策落点"。下表锚定本刊语境下的阶段诊断信号：
 
 | 阶段症状（本刊语境） | 路由结论 | 本刊特有把关点 |
 |---|---|---|
@@ -105,7 +105,7 @@ description: Use when deciding which mw-* sub-skill to invoke next, or when sequ
 - 追问"为何如此强调制度背景独立成节？" → 修法：制度背景是本刊识别策略的地基与"研究是否扎实"的第一信号，路由器默认在实证前插入该步。
 - 追问"流程末尾如何保证政策含义不空？" → 修法：每轮路由结束回扣"是否服务国家战略 + 是否可导出部门可执行建议"，未达标则回流 `mw-policy-implication`。
 
-## 校准锚点
+## 校准锚点（除注明官网要求外，为本包经验归纳，未附统计依据）
 
 本刊已刊实证论文的成稿路径普遍遵循"选题（战略+贡献）→ 综述（中外并重）→ 制度背景（独立成节）→ 识别（准实验+偏误诊断）→ 机制与异质性 → 表图 → 政策启示（分层+战略对接）→ 投稿"。各 skill 的具体阈值与本刊年度要求以编辑部最新稿约为准。
 

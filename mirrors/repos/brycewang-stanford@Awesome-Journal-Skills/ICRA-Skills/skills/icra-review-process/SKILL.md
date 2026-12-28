@@ -13,16 +13,16 @@ mis-model them — most consequentially around the rebuttal that never comes.
 ## The pipeline
 
 ```text
-Sep 15   PaperPlaza deadline
+Sep 16   PaperPlaza deadline (ICRA 2027 dates)
    │
-   ▼     Editor (area lead) assigns paper to an Associate Editor (AE)
-   │     by keyword match from your chosen PaperPlaza topics
+   ▼     Editor (about 24 of them) assigns paper to an Associate Editor (AE,
+   │     about 450) by keyword match from your chosen PaperPlaza topics
    ▼
-Oct-Dec  AE recruits 2-3 reviewers; reviews written on the standard
-   │     RAS form (contribution, technical soundness, clarity,
-   │     experimental validation, video comments)
+Oct-Nov  AE must obtain at least 2 reviews (due Nov 6); each gives a
+   │     letter grade (A to D, or U for unsuitable) and at least
+   │     1,200 non-white characters of comments
    ▼
-Dec-Jan  AE writes a summary report reconciling the reviews and
+Dec-Jan  AE writes a summary report (due Dec 1; Editor report Dec 8) reconciling the reviews and
    │     recommends; Editors + program committee calibrate across areas
    ▼
 Jan 31   accept or reject — no conditional accepts, no shepherding,
@@ -35,13 +35,13 @@ Two structural notes. First, keyword choice at submission is not paperwork — i
 routes the manuscript to an Editor's area and thereby to the reviewer pool most
 or least sympathetic to it. Second, reviewer identity practice: reviewers are
 anonymous to authors, and from the 2026 cycle authors are anonymous to reviewers
-too (double-anonymous; before 2025 inclusive, single-blind). Policies are set
+too (double-anonymous, kept for 2027; up to and including 2025, single-blind). Policies are set
 per cycle — confirm on the current year-site.
 
 ## No rebuttal: consequences, not complaints
 
 The classic ICRA pipeline gives authors no reply channel between submission and
-decision (individual cycles have experimented; verify the current one). Plan
+decision (none in the ICRA 2027 timeline; verify the current one). Plan
 for it:
 
 - **The paper must anticipate objections in advance** — the limitations
@@ -56,9 +56,9 @@ for it:
 - Reviews arrive *with* the decision, and for accepted papers they function as
   camera-ready guidance (`icra-author-response` covers using them well).
 
-## What the review form rewards
+## What to have in place for reviewers (working checklist, not the official form)
 
-| Form dimension | What strong looks like at ICRA |
+| Dimension | What strong looks like at ICRA |
 |---|---|
 | Technical soundness | assumptions stated; math checkable; no hidden human-in-the-loop |
 | Experimental validation | evidence rung matches claims; trials, dispersion, failure analysis |
@@ -66,8 +66,8 @@ for it:
 | Clarity | figure chain self-sufficient; task-first narrative |
 | Multimedia | uncut executions, labeled speeds, failure shown |
 
-Borderline papers typically die on validation ("promising but insufficient
-experimental support") rather than novelty — allocate effort accordingly.
+Validation takes hardware time and cannot be repaired after upload, so check that row
+first.
 
 ## Where author leverage actually exists
 
@@ -75,8 +75,8 @@ With no rebuttal, influence concentrates before upload:
 
 1. **Keyword selection** — the only routing input you control; choose for the
    reviewer pool you want, within honesty.
-2. **The video** — the one channel that reaches reviewers with evidence after
-   the PDF freezes their reading order but before they form judgments.
+2. **The video** — the one channel that can still add evidence after the PDF
+   deadline, through the second upload window.
 3. **Ambiguity elimination** — every sentence a reviewer could misparse is a
    decision risk with no correction mechanism.
 4. **The limitations paragraph** — converts predicted objections from "flaw
@@ -84,15 +84,15 @@ With no rebuttal, influence concentrates before upload:
 
 ## Calibrating expectations
 
-- ICRA is large (thousands of submissions; Vienna 2026 drew 8,000+ attendees);
-  historical acceptance rates have floated in the 40-45% band, far gentler than
-  ML flagship venues but with high variance across areas. Treat any specific
-  rate as unverified until the year's numbers are published.
+- ICRA is large (5,088 submissions for Vienna 2026, by its call page);
+  the ICRA and RAS pages read on 2026-12-28 state no acceptance rate for 2026 or
+  2027. The rates that circulate come from third parties and conflict, so do not
+  plan around one.
 - Acceptance is to the program as a whole; presentation format (interactive/
   poster session structure) is a program decision, not a quality tier ranking
   in the proceedings record.
-- Decisions are binary. "Reject with encouraging reviews" is the common fate of
-  good-but-thin papers; the correct read is "fund one more experiment rung and
+- Decisions are binary. "Reject with encouraging reviews" can happen to
+  a good but thin paper; a sensible read is "fund one more experiment rung and
   resubmit" (IROS in March, RA-L any time).
 
 ## Contrast with RA-L review
@@ -105,8 +105,8 @@ review differences, not just the deadlines:
   authors answer reviewers with a response letter — the interaction ICRA lacks.
 - RA-L decisions bind publication in the journal; conference presentation is a
   separate transfer step afterward.
-- The reviewer pools overlap heavily; a paper rejected at ICRA and sent to
-  RA-L unchanged may meet the same reviewer with the same objection — revise
+- Both venues draw on the RAS community, so assume that a paper rejected at ICRA and
+  sent to RA-L unchanged may meet the same reviewer with the same objection — revise
   first.
 
 ## Reading a decision packet

@@ -11,7 +11,7 @@ arguments and [the agent guide](../docs/agent-guide.md) for handling requests ac
 
 | Folder | For | Gives the agent | Comments sent from the page reach the agent |
 |---|---|---|---|
-| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor, a [read-only preview in the desktop app](claude-code/README.md#claude-code-sessions-in-the-desktop-app) with MCP Apps | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns an artifact); where neither listens, the page asks the person to send the session a message |
+| [`claude-code/`](claude-code/README.md) | Claude Code (CLI, desktop, IDE) | MCP tools, skill, hooks, monitor, a [read-only preview in the desktop app](claude-code/README.md#claude-code-sessions-in-the-desktop-app) with MCP Apps | at session start, with the person's next message, at the end of a turn (the turn goes on), and while the session idles (in the terminal a monitor, once the session has used the skill; in the desktop app a background hook, once it owns or used an artifact); where neither listens, the page asks the person to send the session a message |
 | [Local MCP server](claude-code/README.md#claude-desktop) | Claude Desktop chat | MCP tools and a read-only preview with `ShowArtifact` | comment in the browser, then press **Send comments** on the card or ask Claude to read the thread with `ArtifactComments` |
 | [`codex/`](codex/README.md) | Codex (CLI, app) and ChatGPT desktop | MCP tools, skill, hooks, a [read-only preview in Codex Desktop](codex/README.md#the-card-in-the-conversation) with MCP Apps | at session start, with the next message, at the end of a turn; an idle thread gets a message queued with `codex queue` |
 | [`cursor/`](cursor/README.md) | Cursor (editor) | MCP tools, skill, hooks | at session start, after each tool call, and at the end of a turn as a follow-up message |
@@ -66,6 +66,8 @@ page too, with what the person says it should be; once a session has it, the sam
 that session and lets the person move the artifact to another one or to a new session; a comment offers the same
 choice where it names the agent it goes to, and moves the artifact when it is sent). A comment that names the agent with `@` is sent
 the same way as **Send to agent**. Docs follow-ups submitted with that box checked reach the same owner session.
+A comment posted without sending it stays on the page and reaches no session. Ask for it in the conversation ("check the
+comments") and the agent can read it, answer in its thread and resolve it all the same, with `asked_in: "chat"` on the call.
 
 For an empty artifact handed to a local session, the Ask history shows the person’s brief. The agent gets the brief
 followed by the instructions for taking over the artifact.
@@ -193,9 +195,10 @@ agent makes media for a published artifact on the computer it was published from
 
 Every agent also gets the `send` action on a doc of this computer (`Artifact {action: "call", url, name: "send"}`): it puts
 the doc into WeChat drafts, Feishu, Google Docs or a program of the person's ([Sending a doc](../docs/send.md), [for
-agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). Without `to` it lists the places. With `to` it sends,
-which `sharing` and `full` access allow; under `protected` it answers `not_granted` with the call that opens the Export page. The
-places, their keys and their sign-ins are the person's at every level: `open-artifacts send targets` (but `list`) refuses inside
+agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). Without `to` it lists the places. With `to` it sends:
+into WeChat drafts at every access level, as nothing is published there, and to another place once the person turned on **Let
+agents send here** for it, or with `sharing` and `full` access. Else it answers `not_granted` with the call that opens the
+Export page, where that switch is too. The places, their keys, that switch and their sign-ins are the person's at every level: `open-artifacts send targets` (but `list`) refuses inside
 an agent's session. No plugin adds or changes anything for it, and a site's remote MCP answers `unsupported`.
 
 Pages open in the app itself when its adapter can show them. DeepSeek Harness can do this, as can OpenCode
@@ -210,7 +213,8 @@ daemon cannot open a browser (no screen, as on a Remote Orca Server) and Orca's 
 a tab in the Orca workspace that holds the agent's folder, on the Orca desktop paired with it (`opened_in: "orca"`).
 So does a page of an agent in a terminal of an Orca server that has a screen (`orca status` says which Orca it is).
 `OPEN_ARTIFACTS_BROWSER=orca` asks for that for every agent, `OPEN_ARTIFACTS_BROWSER=none` turns all automatic
-opening off, and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
+opening off (the launcher's `open <url> --browser` then opens nothing either, and answers `opened: false` with the
+link), and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 
 Comments for an idle agent in an Orca terminal where no Orca plugin runs (a Remote Orca Server) start its turn the same
 way the Orca plugin does: the daemon types one fixed line into the agent's terminal once Orca says it is done (`orca

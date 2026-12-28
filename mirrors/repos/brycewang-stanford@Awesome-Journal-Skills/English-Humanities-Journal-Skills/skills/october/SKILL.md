@@ -61,27 +61,32 @@ instructions.
 
 ## Structure & house style
 
-- Critical/theoretical essay with a sustained argument; re-check current length
-  expectations and article/section types on the live guide.
-- Citation follows the journal's current style; notes carry qualification and secondary
+- Critical/theoretical essay with a sustained argument; up to 8,500 words.
+- Citation follows the Chicago Manual of Style; notes carry qualification and secondary
   dialectic per the journal's form.
-- Double-blind review where applicable: anonymize per current policy (self-citations and
-  acknowledgements).
+- The submission page does not say whether review is anonymous; ask before anonymizing (self-citations
+  and acknowledgements) or assuming double-blind review.
 - Image rights are central: secure reproduction permissions for every illustration —
   often of in-copyright contemporary works and film stills — and budget for fees and
   estate restrictions before acceptance.
-- Figures must meet the journal's specifications (resolution, format, captions, credit
-  lines), with permissions documentation for in-copyright material.
-- Foreign-language sources are quoted and translated per policy; theoretical prose is
-  precise rather than merely allusive.
+- The submission page gives no figure specifications: ask the editors about resolution, format,
+  captions, and credit lines, and keep permissions documentation for in-copyright material.
+- Quote foreign-language sources with translations (ask the editors for the preferred form);
+  theoretical prose is precise rather than merely allusive.
 
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the MIT Press anchors, then cite
   the current October page you checked.
-- Search the live site for "October journal MIT Press submission guidelines" and follow
-  the current version.
+- Official author guidelines: https://direct.mit.edu/octo/pages/submission-guidelines (the live page
+  refuses automated reads; read 2026-12-27 in the archive snapshot of 2026-01-10, and a search
+  rendering agreed on length and style).
+- Verified essentials, as of that snapshot:
+  - Manuscripts should not exceed 8,500 words and should follow the Chicago Manual of Style as closely as
+    possible. Submission is by email to the address on that page.
+  - The page is very short: it states no abstract requirement, review model, anonymization rule, image
+    specification, or AI policy. Ask the editors about any of these before relying on them.
 - Re-check article/essay types, length expectations, and the abstract requirement.
 - Confirm the citation/style format and anonymization for review.
 - Re-check image-reproduction permissions (especially in-copyright contemporary art and
@@ -96,9 +101,9 @@ instructions.
 - [ ] There is an original, theoretically rigorous intervention that reshapes a problem or concept.
 - [ ] Close analysis of works/films/images is inseparable from the theoretical claim, not illustration.
 - [ ] Primary sources are read critically and the claims respect their limits.
-- [ ] The manuscript is anonymized per current policy and follows the journal's citation style.
-- [ ] Reproduction permissions are secured for in-copyright works and figures meet specifications.
-- [ ] Foreign-language sources are quoted and translated per policy.
+- [ ] The manuscript follows Chicago style, and any anonymization question is settled with the editors.
+- [ ] Reproduction permissions for in-copyright works are secured or planned, and figure requirements are settled with the editors.
+- [ ] Foreign-language sources are quoted with translations.
 
 ## Common desk-reject triggers
 
@@ -106,14 +111,14 @@ instructions.
 - Theory name-dropped or used as a label rather than developed and tested against the material.
 - A review-style survey or appreciation with no conceptual intervention.
 - Thin engagement with the relevant critical literature, or claims out of proportion to the analysis.
-- Missing or unsecured permissions for in-copyright contemporary art or film stills.
+- No plan for permissions for in-copyright contemporary art or film stills.
 - Wrong venue: a pre-modern or connoisseurial subject with no contemporary-critical stake.
 
 ## Re-routing decision
 
 - Broad, all-periods generalist art-history article → `the-art-bulletin`.
 - Theoretically engaged art history outside October's contemporary/avant-garde focus → `art-history`.
-- Connoisseurship, attribution, provenance, or museum/exhibition scholarship → `the-burlington-magazine`.
+- Connoisseurship, attribution, provenance, or museum/exhibition scholarship → `the-burlington-magazine` (email a synopsis first).
 - Interdisciplinary critical theory across the humanities → `critical-inquiry`.
 - Aesthetics / philosophy of art is the core contribution → `the-journal-of-aesthetics-and-art-criticism`.
 

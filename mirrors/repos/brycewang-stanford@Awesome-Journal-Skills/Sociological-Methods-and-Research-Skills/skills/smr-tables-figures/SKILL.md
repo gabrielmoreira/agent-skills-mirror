@@ -1,6 +1,6 @@
 ---
 name: smr-tables-figures
-description: Use when designing tables and figures for a Sociological Methods & Research (SMR) paper — self-contained simulation grids, method-comparison tables, diagnostic plots, and equation/notation exhibits in ASA-styled format. Designs exhibits; does not write prose or run analyses.
+description: Use when designing tables and figures for a Sociological Methods & Research (SMR) paper — self-contained simulation grids, method-comparison tables, diagnostic plots, and equation/notation exhibits, with SMR's title and note placement. Designs exhibits; does not write prose or run analyses.
 ---
 
 # SMR Tables and Figures
@@ -20,8 +20,8 @@ This is the most-scrutinized table in a methods paper. Design rules:
   standard error or replication count so the precision of the simulation is visible.
 - **Mark the contribution cell** (where the incumbent breaks and the method holds) and the **boundary
   cell** (where the method degrades). Honesty about the boundary reads as rigor.
-- Avoid burying the headline in a 40-row table; lead with a compact summary and put the full grid in an
-  appendix if needed.
+- Avoid burying the headline in a 40-row table; lead with a compact summary and put the full grid in the
+  online supplement if needed.
 
 ## Method-comparison and notation exhibits
 
@@ -40,14 +40,18 @@ This is the most-scrutinized table in a methods paper. Design rules:
 - Keep figures legible in grayscale where possible and ensure every figure is referenced and
   interpreted in the text.
 
-## ASA and SAGE formatting discipline
+## SMR and SAGE formatting discipline
 
-- Follow **ASA style** for table titles, notes, and numbering (检索于 2026-06；以官网为准); put method
+- Number exhibits in order of appearance; a table's label and brief descriptive title go above it and its
+  notes below, a figure's title and notes below it (检索于 2026-12-27；以官网为准). Put method
   abbreviations and Monte Carlo details in the table note so the exhibit is self-contained.
 - Under **double-anonymized** review, exhibits must not deanonymize: no author-identifying file paths,
   software-account names, or "as in our earlier work" captions.
-- Confirm figure/table file-format and resolution requirements on the live SAGE author page before
-  final submission.
+- For review, place tables and figures **in the text near their first citation**; articles typically carry up
+  to six, with the rest in the online supplement. Print is grayscale, so color figures must also read in
+  black and white. Production files: at least 300 dpi for raster images and 800 dpi for line art.
+- SMR recommends point estimates with **confidence intervals**; stars or p-values need standard errors or
+  intervals beside them and a statement of whether tests are one- or two-sided.
 
 ## Checklist
 
@@ -57,7 +61,7 @@ This is the most-scrutinized table in a methods paper. Design rules:
 - [ ] A method × property comparison table orients the reader.
 - [ ] Notation is identical across equations, tables, and figures.
 - [ ] Inference figures show the nominal line and each method's departure.
-- [ ] Table notes make every exhibit self-contained; ASA style followed.
+- [ ] Table notes make every exhibit self-contained; table titles above, figure titles below.
 - [ ] No exhibit deanonymizes the authors.
 
 ## Anti-patterns

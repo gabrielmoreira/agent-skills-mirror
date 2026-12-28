@@ -7,7 +7,7 @@ description: Use when targeting Management Science (MS) or deciding whether an o
 
 ## Journal positioning
 
-Management Science is INFORMS's flagship umbrella journal and one of the most cited business journals across the entire management spectrum. It is unusual in that it is not a single-subfield outlet: it is organized into many departments — operations management, optimization, stochastic models, finance, accounting, information systems, marketing, decision analysis, behavioral economics, entrepreneurship/innovation, strategy, organizations, healthcare, and more — each run by a department editor (DE) who owns the standards for that area. A paper succeeds when it clears the uniformly high rigor bar of the *right department*, whether it is a clean analytical model or a clean empirical study. The readership is the broad quantitative management community, so a paper must matter beyond its niche and be legible to scholars who are not specialists in its method.
+Management Science is INFORMS's flagship umbrella journal, covering the entire management spectrum. It is unusual in that it is not a single-subfield outlet: it is organized into many departments — operations management, optimization, stochastic models, finance, accounting, information systems, marketing, decision analysis, behavioral economics, entrepreneurship/innovation, strategy, organizations, healthcare, and more — each run by a department editor (DE) who owns the standards for that area. A paper succeeds when it clears the uniformly high rigor bar of the *right department*, whether it is a clean analytical model or a clean empirical study. The readership is the broad quantitative management community, so a paper must matter beyond its niche and be legible to scholars who are not specialists in its method.
 
 This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the INFORMS / Management Science site and the editorial submission system.
 
@@ -23,7 +23,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - Analytical / modeling work: optimization, stochastic models, game-theoretic and mechanism-design models of operations, pricing, contracting, finance, and information economics — with a clear managerial or economic insight, not math for its own sake.
 - Rigorous empirics: causal-inference field studies, structural estimation, lab and field experiments, and large-scale data work across operations, finance, IS, marketing, and behavioral domains.
 - Decision analysis, behavioral operations/economics, judgment under uncertainty, and prescriptive analytics.
-- Topics that fit a named department; submitting to the wrong department is the single most common avoidable error.
+- Topics that fit a named department; check the fit against the department list before submitting, because choosing the wrong department is an avoidable error.
 
 ## Method & evidence bar
 
@@ -42,9 +42,15 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Search the live site for "Management Science submission guidelines / author instructions" and follow the current INFORMS version, including the list of departments and their stated scope.
-- Re-check the current department list and DE assignments, formatting, abstract length, anonymization/double-blind policy, and reference style.
-- Re-check the current data and code availability / reproducibility policy, electronic-companion rules, and disclosure/ethics requirements.
+- Official author guidelines: https://pubsonline.informs.org/page/mnsc/submission-guidelines (the live page refuses automated reads; checked 2026-11-23 through a search rendering and an archive snapshot of 2026-03-09, as recorded in the depth pack's source map).
+- Verified essentials, as of that date:
+  - Double-anonymous review; authors choose a department and a preferred Department Editor.
+  - US$79 fee per original submission, waived for INFORMS members, authors in low- and lower-middle-income countries, and on request; no fee on invited revisions.
+  - No page limit in the first round, though Department Editors may reject over-long papers; invited revisions are capped at 47 double-spaced pages or 32 at 1.5 spacing. At least 1.5 spacing, 11-point type, 1-inch margins.
+  - Abstract of at most 250 words and 3-5 keywords (seen in the archive snapshot only).
+  - The submission form asks for the URL of an AsCollected project page recording who did what and which data were used; a missing or invalid link can delay processing (Code and Data Disclosure Policy, revised 20 April 2026; search rendering read 2026-12-27). Accepted numerical and computational papers must provide data and code, or an approved alternative plan.
+- For the full workflow install `mgsci-skills`.
+- Re-check the department list and editors at https://pubsonline.informs.org/page/mnsc/editorial-board: the Editor-in-Chief's term ends on 31 December 2026.
 - If the live official instructions conflict with this skill, the official instructions win.
 
 ## Pre-submission self-check
@@ -67,7 +73,7 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 - OR methodology, optimization, queueing, stochastic theory → `operations-research`; computational/algorithmic OR or ML-for-OR → `informs-journal-on-computing`.
 - OM theory/models or empirical OM → `manufacturing-and-service-operations-management`, `production-and-operations-management`, or `journal-of-operations-management`.
 - IS-core contribution → `mis-quarterly`, `information-systems-research`, `journal-of-management-information-systems`, or `journal-of-the-association-for-information-systems`.
-- Finance-core → the finance top-3 (`journal-of-finance`, `journal-of-financial-economics`, `review-of-financial-studies`); management-theory-core → `academy-of-management-journal`.
+- Finance-core → the finance top-3 (`journal-of-finance`, `journal-of-financial-economics`, `review-of-financial-studies`); theory-driven management empirics → `academy-of-management-journal`.
 
 ## Output format
 
@@ -77,6 +83,6 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 [Topic tags] <2–3 closest topics + target department>
 [Method/evidence] <does the model result or identification clear the department's bar?>
 [Top risk] <the single most likely reason for rejection>
-[Official items to re-check] <department list / submission system / blinding / electronic companion / data-code>
+[Official items to re-check] <department list / submission fee / AsCollected page / blinding / electronic companion / data-code>
 [Re-route suggestion] <if not a fit, a better-matched venue>
 ```

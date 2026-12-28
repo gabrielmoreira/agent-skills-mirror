@@ -21,13 +21,13 @@ sound argument**. The router's first job is to make sure that argument exists be
 
 | Situation | Type | Route to |
 |-----------|------|----------|
-| Original, free-standing argument | **Article** (~8,000 words) | normal pipeline below |
-| Short response to a specific published paper | **Discussion** | `mind-thesis-and-argument` + `mind-objections-and-replies`, tighter scope |
-| Evaluative summary of a recent book | **Book review** | `mind-literature-positioning` + `mind-writing-style` |
-| Longer engagement developing your own ideas from a book | **Critical notice** | `mind-thesis-and-argument` + `mind-objections-and-replies` |
+| Original, free-standing argument | **Article** (no formal limit; ~8,000 words is the benchmark) | normal pipeline below |
+| Short response to work published **in Mind** | **Discussion** (≤ ~4,000 words) | `mind-thesis-and-argument` + `mind-objections-and-replies`, tighter scope |
+| Evaluative summary of a recent book | **Book review** (commissioned only) | `mind-literature-positioning` + `mind-writing-style` |
+| Longer engagement developing your own ideas from a book | **Critical notice** (commissioned only) | `mind-thesis-and-argument` + `mind-objections-and-replies` |
 
-> Most submissions are **articles**. Discussions, reviews, and critical notices are tighter; do not
-> inflate one into an article (or pad an article down into a note).
+> Only **articles** and **discussions** are open to submission; uninvited reviews and critical notices
+> will not be read. Discussions, reviews, and critical notices are tighter; do not inflate one into an article (or pad an article down into a note).
 
 ## Routing map (stage → skill)
 
@@ -67,7 +67,7 @@ Use this as a second-pass capability check. First lock the target thesis, argume
 
 - **Primary move:** Run fit gate, evidence gate, writing gate, source-map gate, and output contract; stop when a gate lacks evidence.
 - **Decision ledger:** return `claim / evidence / blocker / next edit` rows so the next pass can patch the manuscript directly.
-- **Neighbor test:** compare against Philosophical Review for broader top philosophy, Nous for analytic breadth, Ethics for normative/political theory; if the neighboring outlet has the stronger audience claim, recommend re-routing before polishing.
+- **Neighbor test:** compare against Philosophical Review as another top generalist venue, Nous for analytic breadth, Ethics for normative/political theory; if the neighboring outlet has the stronger audience claim, recommend re-routing before polishing.
 - **Verification floor:** before submission-ready advice, re-open `resources/official-source-map.md` for volatile rules and name the one unresolved fact that could change the recommendation.
 
 ## Output format
@@ -82,5 +82,5 @@ Use this as a second-pass capability check. First lock the target thesis, argume
 
 ## Supplementary resources
 
-- [`../../resources/external_tools.md`](../../resources/external_tools.md) — philosophy reference works, logic tools, the MIND Stylesheet
+- [`../../resources/external_tools.md`](../../resources/external_tools.md) — philosophy reference works, logic tools, the MIND house style
 - [`../../resources/official-source-map.md`](../../resources/official-source-map.md) — official Mind URLs behind every fact in this pack

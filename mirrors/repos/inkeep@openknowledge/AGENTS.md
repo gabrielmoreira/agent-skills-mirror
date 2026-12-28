@@ -28,7 +28,7 @@ pnpm run typecheck
 pnpm run test
 ```
 
-A test that reads files outside its own package's Turbo inputs is named `*.uncached.test.ts` (or `.tsx`, `.mjs`, matching the file's language); `pnpm run test:uncached` runs those on every call, and no cached tier does.
+While you work, run `pnpm exec turbo run test --filter=./packages/<pkg>` for each package you change. It first builds what those tests need.
 
 Run local apps:
 

@@ -50,7 +50,8 @@ live Diabetologia author instructions.
 - Clinical studies must be adequately powered with prespecified, patient-centered diabetes
   endpoints; trials require prospective registration and the registration number.
 - The applicable reporting guideline and checklist are expected: CONSORT for trials, STROBE
-  for observational/epidemiologic work, PRISMA for systematic reviews, ARRIVE for animal studies.
+  for observational/epidemiologic work, PRISMA for systematic reviews, and the
+  journal's own Preclinical checklist (adapted from ARRIVE) for animal, cell, and islet studies.
 - Basic/translational work needs rigorous controls, biological replication, validated
   reagents/models, and blinded/randomized animal experiments where applicable.
 - Mechanistic claims require perturbation evidence and, where feasible, anchoring to human
@@ -76,11 +77,22 @@ live Diabetologia author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and EASD/Springer
   anchors, then cite the current Diabetologia page you checked.
-- Search the live site for "Diabetologia EASD instructions for authors" and follow the
-  current version.
+- Official author guidelines: https://diabetologia-journal.org/for-authors-and-reviewers/instructions-to-authors/
+  (read 2026-12-27).
+- Verified essentials, as of that date:
+  - Original article: 4,000 words, 50 references; Short communication: 1,500 words, about 10
+    references. Structured abstract (Aims/hypothesis, Methods, Results, Conclusions/interpretation)
+    with no word limit. Length and formatting rules are not enforced at first submission, but
+    overlength papers must be shortened later.
+  - Research in context (under 200 words) is required for original articles, short communications,
+    systematic reviews, and meta-analyses.
+  - Every submission needs the completed reporting checklist for its study type (the journal has its
+    own preclinical and human-islet checklists); AI use is disclosed in the manuscript and the cover letter.
+  - No submission fee or page charge; open access is optional. Presubmission enquiries are
+    not considered, and unsolicited narrative reviews are not routinely considered.
 - Re-check article types, abstract structure and research-in-context format, and
   word/figure/reference limits.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/ARRIVE),
+- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/Preclinical),
   data/code-availability, and protocol/SAP submission.
 - Re-check IRB/ethics and consent, animal-care/IACUC approval, ICMJE authorship and
   conflict-of-interest disclosure, funding, and AI-use disclosure.
@@ -91,7 +103,7 @@ live Diabetologia author instructions.
 
 - [ ] The study delivers a clear diabetes mechanism, prevention/treatment, or complications advance.
 - [ ] Clinical diabetes endpoints are prespecified and powered; trials are registered with the number in the manuscript.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/ARRIVE) is completed and attached.
+- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA, or the journal's Preclinical checklist) is completed and attached.
 - [ ] Basic/translational work shows controls, replication, model validation, and human anchoring.
 - [ ] Epidemiologic claims address confounding and generalizability; causal language matches the design.
 - [ ] IRB/consent, IACUC (if animal), ICMJE disclosures, and a data-availability statement are prepared.
@@ -118,7 +130,7 @@ live Diabetologia author instructions.
 [Fit] High / Medium / Low (one-line reason)
 [Target] Diabetologia (EASD)
 [Specialty tags] <T1D / T2D / islet biology / complications / epidemiology + clinical/basic>
-[Study design / reporting guideline] <RCT-CONSORT / cohort-STROBE / review-PRISMA / animal-ARRIVE>
+[Study design / reporting guideline] <RCT-CONSORT / cohort-STROBE / review-PRISMA / animal-Preclinical checklist>
 [Method/evidence] <power, mechanism, controls/replication, registration>
 [Top risk] <the single most likely reason for rejection>
 [Official items to re-check] <article type / registration / checklist / IACUC / ethics / disclosures>

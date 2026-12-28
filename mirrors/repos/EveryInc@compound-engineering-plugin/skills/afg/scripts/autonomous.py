@@ -954,11 +954,15 @@ def machine_busy():
         return False
 
 
+def require_token(token):
+    if not token:
+        raise Failure("token-missing: pass --token with the token `begin` returned")
+
+
 def require_lease(repo, token):
     """Inside locked(): the caller still holds the run, and its lease is renewed."""
     state = read_state(repo)
-    if not token:
-        raise Failure("token-missing: pass --token with the token `begin` returned")
+    require_token(token)
     if state.get("token") != token:
         raise Failure("lease-lost: another run holds or took over the lease")
     if parse_iso(state["at"]) + LEASE_TTL < now():
@@ -1941,11 +1945,12 @@ def not_the_maintainer(repo, policy):
     return "fork" if facts.get("fork") and "config.local.yaml" not in policy["source"] else None
 
 
-def one_answer_blocks(repo, rows):
+def one_answer_blocks(repo, policy, rows):
     """The parked repair of the default branch that every landing waits for, once a run has come back with nothing because of it.
 
     One run a day still looks, and so does one after the tip moved, the owner answered, or anything landed.
     """
+    local = policy["autonomous_landing"] == "direct" and policy["autonomous_ci"] == "ignored"
     for item, p in parked(rows).items():
         if p.get("needs") not in ("authority", "access") or p.get("tip") != repo.tip():
             continue
@@ -1957,7 +1962,7 @@ def one_answer_blocks(repo, rows):
         since = rows[at:]
         runs = [r for r in since if r["event"] == "run"]
         if runs and parse_iso(runs[-1]["at"]) > now() - timedelta(days=1) and not any(r["event"] in ("land", "close", "answer", "rejected", "adopt") for r in since) \
-                and (checks_at(repo, repo.tip())[0] not in ("green", "not-run") or fails_here(repo, rows)):
+                and (not local and checks_at(repo, repo.tip())[0] not in ("green", "not-run") or fails_here(repo, rows)):
             return p
     return None
 
@@ -1986,7 +1991,7 @@ def cmd_begin(a, repo):
         token = secrets.token_hex(TOKEN_HEX // 2)
         settle(repo, ledger(repo))
         rows = ledger(repo)
-        held = None if a.anyway or repo.upstream else one_answer_blocks(repo, rows)
+        held = None if a.anyway or repo.upstream else one_answer_blocks(repo, policy, rows)
         if held:
             first = not any(r["event"] == "blocked" and r["item"] == held["item"] and r["parked_at"] == held["at"] for r in rows)
             if first:
@@ -2100,9 +2105,17 @@ def owner_question(rows, item):
 
 def parked(rows):
     out, taken = {}, {}
+    own_prs = {f"pr:{r['pr']}" for r in rows if r["event"] == "adopt" and r.get("pr")}
+
+    def external_question(item):
+        # Neither a deferral nor a local replacement answers the question about its source PR.
+        return (item in out and item.startswith("pr:") and item not in own_prs
+                and out[item].get("needs") != "later")
+
     for n, r in enumerate(rows):
         if r["event"] == "park":
-            out[r["item"]] = r
+            if r.get("needs") != "later" or not external_question(r["item"]):
+                out[r["item"]] = r
         elif r["event"] == "answer":
             out.pop(r["item"], None)
             taken.pop(r["item"], None)
@@ -2119,6 +2132,8 @@ def parked(rows):
         elif r["event"] == "adopt":
             # Work on it exists now; a job that only started may end with nothing.
             origin = (job_of(rows, r["job"]) or {}).get("origin")
+            if r.get("sha") and external_question(origin):
+                continue
             if not (origin or "").startswith("idea:") or not was_owners(rows, origin):
                 p = out.pop(origin, None)
                 if p and origin.startswith("idea:"):
@@ -2460,8 +2475,10 @@ def cmd_looked(a, repo):
     """This motion was looked at on this tip and held nothing to do, so the next run need not read it all again."""
     with locked(repo):
         require_lease(repo, a.token)
-        append(repo, "looked", motion=a.motion, tip=repo.tip(), what=a.what)
-    return emit({"looked": a.motion, "tip": repo.tip()})
+        if a.tip != repo.tip():
+            return deny("base-moved")
+        append(repo, "looked", motion=a.motion, tip=a.tip, what=a.what)
+    return emit({"looked": a.motion, "tip": a.tip})
 
 
 def looked_at(repo, rows):
@@ -2533,7 +2550,7 @@ def cmd_adopt(a, repo):
         if not SHA.match(a.sha):
             return deny("sha-invalid")
         if not local_commits_own(repo, a.sha, tended(repo, a.sha, job_of(ledger(repo), a.job))):
-            return deny("author-not-trusted")
+            return deny("base-moved" if not repo.upstream and on_earlier_tip(repo, a.sha) else "author-not-trusted")
         job = job_of(ledger(repo), a.job)
         if repo.upstream and job and job["motion"] == "tend":
             why = upstream.message_reasons(sys.modules[__name__], repo.tip(), a.sha, None, tended(repo, a.sha, job))
@@ -3534,7 +3551,7 @@ def cmd_digest(a, repo):
                            "flags": [f for f in seen["flags"] if parse_iso(f["at"]) > cutoff]},
                  "prepared": upstream.waiting(sys.modules[__name__], repo, ledger(repo)) if repo.upstream and "problem" not in repo.upstream else [],
                  "parked": [brief(r, "at", "item", "needs", "why", "recommend")
-                            for r in sorted(parked(rows).values(), key=lambda r: r["at"])]})
+                            for r in sorted(current_parks().values(), key=lambda r: r["at"]) if parse_iso(r["at"]) > cutoff]})
 
 
 # --- the trail: what a run chose, what the script could check, what a reader flagged ---
@@ -3645,31 +3662,39 @@ def evidence_found(repo, ref):
     return {"found": "exists", **({"state": state} if kind != "commit" and state else {})}
 
 
-def job_report(repo, rows, job_id, head):
+def job_report(repo, rows, job_id, head, token=None):
     """What the ledger holds for an adopted head. The skills are the run's word; the receipts are the script's."""
     adopts = [r for r in rows if r["event"] == "adopt" and r["job"] == job_id]
     subject = f"pr:{adopts[-1]['pr']}" if adopts[-1].get("pr") else f"direct:{adopts[-1]['sha']}"
     job = job_of(rows, job_id) or {}
 
-    def passed(kind):
+    def receipt_of(kind):
         # On whatever base it was made: a base that has since moved does not unmake a check of this head.
         r = next((r for r in reversed(rows) if r["event"] == "receipt" and r.get("kind") == kind and r.get("subject") == subject
-                  and r.get("head") == head and r.get("ok")), None)
+                  and r.get("head") == head), None)
         if not r and kind == "review":
             try:
                 r = audit_carried_review(repo, rows, subject, head, adopts[-1])
             except UNREADABLE:
                 r = None
             return {"base": r["base"], "carried_from": r["head"]} if r else None
-        return {"base": r["base"]} if r else None
+        if not r:
+            return None
+        if r.get("ok"):
+            return {"base": r["base"]}
+        failed = {"base": r["base"], "ok": False}
+        raw_id = str(r["run_id"]) if r.get("run_id") is not None else ""
+        if raw_id and raw_id != "None" and not (token and token.lower() in raw_id.lower()):
+            failed["run_id"] = clean(raw_id)
+        return failed
 
     out = {"job": job_id, "head": head, "subject": subject, "motion": job.get("motion"), "what": job.get("what"),
            "named_by_run": sorted({v for r in adopts for v in r.get("via") or []}),
            "choices": sum(1 for r in rows if r["event"] == "chose" and r.get("job") == job_id)}
     if repo.upstream:
         verdict = next((r for r in reversed(rows) if r["event"] == "upstream-verdict" and r["job"] == job_id and r["sha"] == head), None)
-        return {**out, "reproduce": passed("reproduce"), "verdict": {"ok": verdict["ok"], "no": verdict["no"]} if verdict else None}
-    return {**out, "test": passed("test"), "review": passed("review")}
+        return {**out, "reproduce": receipt_of("reproduce"), "verdict": {"ok": verdict["ok"], "no": verdict["no"]} if verdict else None}
+    return {**out, "test": receipt_of("test"), "review": receipt_of("review")}
 
 
 def audit_carried_review(repo, rows, subject, head, adoption):
@@ -3699,7 +3724,7 @@ def cmd_audit(a, repo):
     t = trail(rows)
     # Read before the lock, and one at a time: what cannot be read is unchecked for that choice alone.
     choices = [{**r, **evidence_found(repo, r.get("evidence"))} for r in t["live"] if r["id"] in t["unchecked"]]
-    jobs = [job_report(repo, rows, j["job"], j["head"]) for j in t["unchecked_jobs"]]
+    jobs = [job_report(repo, rows, j["job"], j["head"], token=a.token) for j in t["unchecked_jobs"]]
     done = {r["job"] for r in rows if r["event"] in ("adopt", "job-end")}
     cutoff = now() - timedelta(days=TRAIL_DAYS)
     going = [{"job": r["job"], "what": r.get("what")} for r in rows
@@ -3723,6 +3748,7 @@ def cmd_flags(a, repo):
         if not (a.why or "").strip():
             return deny("why-missing")
     else:
+        require_token(a.token)
         d = upstream.stdin_json(sys.modules[__name__])
         flags = (d or {}).get("flags")
 
@@ -3810,6 +3836,7 @@ def main():
     p.add_argument("--wait", type=int, default=0, help="seconds to wait for a place, up to two hours; any other denial answers at once")
     p.add_argument("--gap", help="the open gap this job takes, where its kind fits a map (references/map.md)")
     p = add("looked", cmd_looked)
+    p.add_argument("--tip", required=True, help="the full tip from observe that was inspected")
     p.add_argument("--motion", required=True, choices=MOTIONS)
     p.add_argument("--what", required=True, help="what was read")
     p = add("adopt", cmd_adopt)

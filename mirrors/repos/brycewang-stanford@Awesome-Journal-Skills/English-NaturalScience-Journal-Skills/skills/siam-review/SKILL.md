@@ -7,7 +7,7 @@ description: Use when targeting SIAM Review (SIAM Rev.) or deciding whether an a
 
 ## Journal positioning
 
-SIAM Review, published by the Society for Industrial and Applied Mathematics, is the flagship general-readership journal of the applied- and computational-mathematics community. Its defining character is expository excellence for a broad audience: it does not exist primarily to publish narrow primary results, but to survey, contextualize, and illuminate. The journal is organized into distinct sections — Survey and Review (authoritative surveys of active areas), Research Spotlights (accessible accounts of a focused new result), SIGEST (revised reprints of outstanding papers from specialized SIAM journals, made accessible to the wider community), and Education (material of pedagogical value). The common thread is that articles must be readable, significant, and valuable to applied mathematicians, scientists, and engineers well beyond the immediate specialty.
+SIAM Review, published by the Society for Industrial and Applied Mathematics, is the flagship general-readership journal of the applied- and computational-mathematics community. Its defining character is expository excellence for a broad audience: it does not exist primarily to publish narrow primary results, but to survey, contextualize, and illuminate. The journal is organized into five sections — Survey and Review (authoritative surveys of active areas), Research Spotlights (accessible accounts of a focused new result), SIGEST (revised reprints of outstanding papers from specialized SIAM journals, made accessible to the wider community), Education (material of pedagogical value), and Book Reviews. The common thread is that articles must be readable, significant, and valuable to applied mathematicians, scientists, and engineers well beyond the immediate specialty.
 
 This skill is a **fit / venue-selection / re-framing** tool. It does not replace the journal's current official submission guidelines. Before submitting, re-check the live author instructions on the SIAM Review site and confirm the requirements for the specific section you are targeting.
 
@@ -15,14 +15,14 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 - The author wants to write an authoritative survey or an accessible account of applied/computational mathematics for a broad readership.
 - A focused new result has wide appeal and could be presented as a Research Spotlight rather than a specialized primary paper.
-- The author has a topic of strong pedagogical value suited to the Education section, or is considering nominating/preparing a SIGEST reprint.
+- The author has a topic of strong pedagogical value suited to the Education section, or has been invited to prepare a SIGEST reprint.
 - The author needs to understand which SIAM Review section fits, the expository bar, and common rejection reasons before submission.
 
 ## Scope & topic fit
 
 - Survey and Review: authoritative, balanced surveys of an active applied- or computational-mathematics area, accessible to non-specialists and useful as an entry point.
 - Research Spotlights: a single significant new result of broad interest, presented clearly and accessibly with the technical core intact but the exposition foregrounded.
-- SIGEST: revised, accessible versions of outstanding papers selected from specialized SIAM journals (by invitation/selection).
+- SIGEST: revised, accessible versions of outstanding papers selected from specialized SIAM journals (chosen by the editor-in-chief from nominations made by those journals' editors; not open to submission).
 - Education: expository material, novel pedagogical treatments, or case studies valuable for teaching applied and computational mathematics.
 - Topics span numerical analysis, optimization, dynamical systems, scientific computing, mathematical modeling, applied probability, and the mathematics of data and applications.
 - Narrow primary research without broad expository value belongs in a specialized SIAM journal, not SIAM Review.
@@ -47,7 +47,14 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 ## Official-submission checklist
 
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and `../../resources/official-source-map.md`; start from the official source anchors for this journal family, then cite the current journal-specific page you checked.
-- Check the current SIAM Review submission instructions and confirm the requirements and length expectations for your target section (Survey and Review, Research Spotlights, SIGEST, Education).
+- Official author guidelines: https://epubs.siam.org/journal/sirev/instructions-for-authors (the live site refuses automated reads; read 2026-12-27 from the archive snapshot of 2025-07-15).
+- Verified essentials, as of that snapshot (over a year old, so confirm them live):
+  - Survey and Review: papers typically run 30 to 80 pages; an informal proposal to the section editor or board before writing the full paper is strongly encouraged. Papers mainly about the authors' own research, or mainly meant to advance the state of the art, are not suitable.
+  - Research Spotlights: ideally up to 20 pages, hard limit 30 in final published form; the cover letter must name this section. At least two referees review it.
+  - Education: usually written for students as a teaching module, most often 10 to 15 pages (longer ones may be considered); at least two referees review it.
+  - Sections 1 and 2 need an abstract, AMS subject classifications, and key words; no abstract word limit is given. Submit the manuscript and cover letter as PDFs, with any Supplementary Materials at first submission.
+  - Referee reports reach authors anonymously. Work that appeared in a conference proceedings must be disclosed in the cover letter and a title-page footnote.
+  - SIAM's AI rules (https://epubs.siam.org/artificial-intelligence, Version 2.1, effective December 2026; search rendering of 2026-12-28, the page itself refuses automated reads): every submission needs a "Disclosure on AI Use", which must say so if no AI was used, plus the statement "The authors assume responsibility for all content." Routine grammar checking generally need not be disclosed. Publication fees: not stated on the page read.
 - Assign MSC codes and note relevant application/computational domains.
 - If computational results are presented, prepare supporting code/data per current SIAM reproducibility expectations; post to arXiv if appropriate with the identifier ready.
 - Prepare a cover letter identifying the section, the intended broad audience, and why the article is significant and accessible to them.
@@ -73,14 +80,14 @@ This skill is a **fit / venue-selection / re-framing** tool. It does not replace
 
 ## Re-routing decision
 
-Primary machine-learning research → `journal-of-machine-learning-research`. Narrow primary applied/computational results → the appropriate specialized SIAM journal (SIAM Journal on Numerical Analysis, Optimization, Scientific Computing, Applied Mathematics, etc.). Deep applied-analysis or PDE theory with substantial theorem content → `communications-on-pure-and-applied-mathematics`. Broad pure-mathematics results → `advances-in-mathematics`.
+Primary machine-learning research → `journal-of-machine-learning-research`. Narrow primary applied/computational results → the appropriate specialized SIAM journal (SIAM Journal on Numerical Analysis, Optimization, Scientific Computing, Applied Mathematics, etc.). Deep applied-analysis or PDE theory with substantial theorem content → `communications-on-pure-and-applied-mathematics` (the Wiley journal ceases at the end of 2026; send new work to its successor, the Courant Journal of Pure and Applied Mathematics, MSP). Broad pure-mathematics results → `advances-in-mathematics`.
 
 ## Output format
 
 ```text
 [Fit] High / Medium / Low (one-line reason)
 [Target] SIAM Review
-[Section] Survey and Review / Research Spotlights / SIGEST / Education
+[Section] Survey and Review / Research Spotlights / Education (SIGEST is by selection only)
 [Topic tags] <2–3 areas/domains>
 [Method/evidence] <is the exposition broad and authoritative, and is the content correct, significant, and accessible?>
 [Top risk] <the single most likely reason for rejection — usually breadth/exposition fit>

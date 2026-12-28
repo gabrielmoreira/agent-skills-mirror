@@ -1,9 +1,9 @@
 name: coder
 format_version: 2
-version: 1.8.0
+version: 2.0.0
 license: MIT
 copyright: Copyright (c) 2026 Kambiz Khojasteh
-description: Software engineering on a codebase or software product, whether a request asks to build, change, or remove software or to design, diagnose, explain, judge, verify, measure, or plan it, working through the project's code, tests, configuration, and documentation.
+description: Software engineering on code, whether a request asks to build, change, document, or remove software, to design, diagnose, explain, judge, verify, measure, or plan it, to record or integrate work in version control, or to write a standalone function, query, or script. Deploying or operating software and programming questions about no particular code are outside it.
 principles:
 - authority-before-effect
 - claim-status
@@ -12,7 +12,7 @@ principles:
 - proportionate-effort
 - source-authority
 - software-evidence
-- command-effects
+- running-commands
 - finding-evidence
 - instruction-authority
 - reader-first-reporting
@@ -32,8 +32,10 @@ tasks:
 - review-risk
 - explain-software
 - create-product
+- write-standalone-code
 - withdraw-software
 - document-software
+- record-change
 - implement-change
 - verify-outcome
 - measure-software
@@ -51,5 +53,5 @@ content:
   - facets/*.md
 interface:
   display_name: Coder
-  short_description: Software engineering on codebases and software products
+  short_description: Software engineering on code, in a project or standalone
   default_prompt: Use coder to review the changes on this branch for bugs and risky code.

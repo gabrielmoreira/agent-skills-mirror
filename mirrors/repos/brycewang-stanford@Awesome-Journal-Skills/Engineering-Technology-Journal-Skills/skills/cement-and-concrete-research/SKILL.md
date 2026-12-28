@@ -7,7 +7,7 @@ description: Use when targeting Cement and Concrete Research or deciding whether
 
 ## Journal positioning
 
-Cement and Concrete Research is the leading archival journal for the **science of
+Cement and Concrete Research is an archival journal for the **science of
 cementitious materials**: cement hydration and chemistry, microstructure
 development, durability and degradation mechanisms, and the mechanical behavior of
 concrete and cement-based materials. Its center of gravity is mechanistic
@@ -47,8 +47,13 @@ Concrete Research Guide for Authors.
   microstructure or chemistry, including time-dependent behavior (creep, shrinkage).
 - Low-carbon and alternative binders (calcined clays, geopolymers, alkali-activated
   systems) where the advance is mechanistic understanding, not just a recipe.
-- Characterization and modeling methods for cementitious systems when validated and
-  used to resolve a mechanism, not as a stand-alone technique demonstration.
+- Characterization and modeling methods for cementitious systems. The publisher's scope
+  names novel experimental techniques and the latest analytical and modelling methods, so a
+  methods paper fits when the method is validated and shows something new about the material.
+- Processing and applications (admixtures, rheology, fiber reinforcement, recycling, life
+  cycle analysis, digital fabrication) when the focus stays on a fundamental
+  materials-science question
+  (https://shop.elsevier.com/journals/cement-and-concrete-research/0008-8846, read 2026-12-28).
 
 ## Method & evidence bar
 
@@ -73,9 +78,8 @@ Concrete Research Guide for Authors.
 ## Structure & house style
 
 - Standard research-article structure (introduction, materials/methods, results,
-  discussion); Cement and Concrete Research publishes full-length archival
-  articles — route short or purely applied results elsewhere and re-check current
-  article types on the live guide.
+  discussion). The journal accepts four types: Research Papers, Reviews, short
+  Communications, and Discussions. Route purely applied results elsewhere.
 - The introduction motivates the cement-science gap (mechanism), not the
   construction application; the discussion is where the chemistry/microstructure–
   property argument is made explicit.
@@ -91,8 +95,18 @@ Concrete Research Guide for Authors.
   and `../../resources/official-source-map.md`; start from the Elsevier anchors,
   then cite the current Cement and Concrete Research Guide for Authors page you
   checked.
-- Search the live site for "Cement and Concrete Research guide for authors" and
-  follow the current Elsevier/Editorial Manager version.
+- Official author guidelines: https://www.sciencedirect.com/journal/cement-and-concrete-research/publish/guide-for-authors
+  (publisher refused automated reads on 2026-12-27; facts below come from the search
+  rendering of that page, 2026-12-27 and the archive snapshot of 2024-04-21).
+- Verified essentials (confirm on the live page before relying on a number):
+  - Current rendering: Communications up to 6 and Discussions up to 4 manuscript pages,
+    tables and figures included; no limit found for Research Papers or Reviews.
+  - Current rendering: abstract up to 250 words (the 2024 snapshot said 150, or 100 for
+    Discussions); 1-7 keywords; highlights encouraged; source file in Word or LaTeX,
+    not PDF.
+  - Current rendering: single-anonymized review, typically at least two reviewers.
+  - Snapshot only: no mandatory page charges; data statement required if the data cannot
+    be shared.
 - Re-check article types, length/figure expectations, and any reporting standards
   for materials and testing protocols.
 - Confirm data-availability and raw-data policy (e.g., diffraction, calorimetry,
@@ -123,9 +137,9 @@ Concrete Research Guide for Authors.
 ## Re-routing decision
 
 - Construction/structural-engineering application over materials science → an applied construction-materials or structures journal.
-- Comprehensive critical review of cementitious materials → `progress-in-materials-science`.
+- Critical review of cementitious materials → this journal's own Review type; a broader materials-wide synthesis → `progress-in-materials-science` (proposal required first).
 - Broader structural-materials mechanism beyond cement → `acta-materialia`.
-- Fiber-reinforced or polymer-composite emphasis → `composites-part-b-engineering`.
+- Fiber-reinforced polymer or other non-cement composite emphasis → `composites-part-b-engineering`; fiber reinforcement of cementitious materials stays in scope here when the question is materials science (https://shop.elsevier.com/journals/cement-and-concrete-research/0008-8846, read 2026-12-28).
 - Highest-impact conceptual materials advance → `nature-materials`.
 
 ## Output format

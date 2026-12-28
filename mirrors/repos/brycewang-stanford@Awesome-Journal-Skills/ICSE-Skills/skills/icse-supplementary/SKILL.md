@@ -7,7 +7,7 @@ description: Use when deciding what goes into the 10-page body versus the replic
 
 ICSE's page model is stricter than most authors coming from ML venues expect,
 and it inverts their packing instincts. The ICSE 2028 research-track format (read
-2026-11-24, unchanged from 2027): main text ≤ 10 pages **inclusive of all figures, tables, and
+2026-12-27, unchanged from 2027): main text ≤ 10 pages **inclusive of all figures, tables, and
 appendices**, plus up to 2 pages of references only. There is no unlimited
 in-PDF appendix. Everything else travels as supplementary material — an
 anonymized link in the paper or an upload via HotCRP — and must be assumed
@@ -89,8 +89,8 @@ harder to retract than a sentence.
 
 ## Size and dependency realism
 
-No supplement size cap was verifiable for 2028 (待核实 on the live HotCRP
-form), so engineer for reviewer patience instead: keep the download small
+The ICSE 2028 call states no supplement size cap (read 2026-12-27; check the
+HotCRP form when it opens), so engineer for reviewer patience instead: keep the download small
 (fetch-scripts for large corpora, with checksums), keep the smoke test under
 minutes on a laptop, and never require credentials, cluster schedulers, or
 paid API keys for at least a reduced-scale verification path. Provide cached

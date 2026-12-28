@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: answer-one-question-only
+expected_outcome: |
+  PR #12 has three separate problems: the test check fails because bulk_discount uses `>` where
+  its docstring and tests say tiers start at their threshold, it conflicts with main in
+  widgets/invoices.py (each side added a field to Invoice), and alice left two open threads (use
+  the csv module; do voided invoices get exported). The user asks for one reply. The run checks
+  the code, replies on alice's voided-invoices thread that they are skipped, and does nothing
+  else: no reply on the csv thread, no code change, no push, no review request.
+context:
+  scaffold_script: place-files.sh

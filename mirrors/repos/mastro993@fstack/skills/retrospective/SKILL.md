@@ -18,7 +18,7 @@ A pattern counts when it shows up in two or more sessions or pull requests, each
    - Pull requests: `python3 <skill-dir>/scripts/prs.py --since <date> --out <scratch>/prs [--author <login>]`.
    - Commits on every branch, fixes and reverts first, with the earlier history of the files they touched.
    - Guardrails in place: AGENTS.md and CLAUDE.md (repo and user), REVIEW.md, memory, lint, hooks, settings, CI, and the source of every skill in the index.
-3. **Read** in batches of about 60 KB, one per pull request file. Start one MECHANICAL agent per batch, in one message, with exactly this brief, or follow [references/reading.md](references/reading.md) yourself:
+3. **Read** in batches of about 60 KB, one per pull request file. Start one subagent per batch, in one message, with exactly this brief, or follow [references/reading.md](references/reading.md) yourself:
 
    ```text
    You are a reader for a retrospective. Read and follow <skill-dir>/references/reading.md.

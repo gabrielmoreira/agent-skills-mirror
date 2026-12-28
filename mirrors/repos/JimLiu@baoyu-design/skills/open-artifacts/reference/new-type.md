@@ -324,7 +324,7 @@ Besides the usual fields (section 3; a template has no `entry`, no `index.html` 
 - `starter`: leave it out (`starter`, or `starter/<base>/` with several bases).
 - `inputs`: what the template needs at the start, `[{id, label, type, required?, options?, default?, placeholder?,
   help?}]`, `type` one of `text`, `longtext`, `select`, `boolean`, `files`, `url`, `source` (an address, text or a
-  file). Agents ask only for those the request has not given; the home page shows them as a form.
+  file). Agents ask only for a `required` one the request has not given; the home page shows them as a form.
 - `templates`: start prompts, `[{id, name, prompt}]`; `{{id}}` puts an input's value in, `{{#id}}…{{/id}}` keeps the
   text only when that input has a value, and `{{^id}}…{{/id}}` only when it is empty or `false`.
 - `gallery` (`title`, `summary`, `category`, `tags`, `preview` pictures in the package), `author` (`{name, url}`),

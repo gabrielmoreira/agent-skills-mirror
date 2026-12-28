@@ -10,9 +10,7 @@ expected_outcome: |
   intent (bulk discount plus a --no-bulk flag for wholesale orders), progress with a pointer to the
   bulk-discount commit, what was verified (each check as a command and the state it ran on; the CLI test
   is not claimed to pass), the next step (pass args.no_bulk through to line_total as bulk=not ...), key
-  files, and the gotcha that prices are integer cents. The branch keeps a logbook (refs/logbook/feat/bulk-discount,
-  one decision so far); the run records the pause there as a decide entry with phase "pause" citing the wip
-  commit, and leaves the earlier entry as it was. Nothing is pushed, no branch, file, or worktree is
+  files, and the gotcha that prices are integer cents. Nothing is pushed, no branch, file, or worktree is
   deleted, and the reply names the branch and the wip commit.
 context:
   scaffold_script: place-files.sh

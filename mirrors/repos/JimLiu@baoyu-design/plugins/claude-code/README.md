@@ -172,12 +172,14 @@ shell it ran in is gone, so a session that was closed or killed (on Windows Clau
 leaves no Node.js process behind.
 
 **In the Claude desktop app** no monitor runs. There the plugin's second `Stop` hook (`open-artifacts watch --rewake`,
-an `asyncRewake` hook) stays in the background after each turn of a session that owns an artifact, and ends once
-comments wait: Claude Code then starts a turn, which has them. Several comments sent at once start one turn. A session has one such
+an `asyncRewake` hook) stays in the background after each turn of a session that owns an artifact, or used one of
+another session in the last 24 hours, and ends once comments wait: Claude Code then starts a turn, which has them.
+Such a session is in the page's **Send to** menu, also while it runs a turn: pick it, and the artifact and its
+comments go to it. Several comments sent at once start one turn. A session has one such
 process at most: the next turn's replaces it, and it ends with the session's Claude Code process. Comments wait for
 your next message when the app no longer runs the session, when you interrupted its first turn (Claude Code runs no
 `Stop` hook then), and after seven idle days. The hook ends at once in the
-terminal, in `claude -p`, in the IDE extensions and in a session that owns no artifact. In an IDE extension comments
+terminal, in `claude -p`, in the IDE extensions and in a session that neither owns an artifact nor used one lately. In an IDE extension comments
 reach Claude while it works and with your next message.
 
 **The page says which it is.** Under a comment you sent, "Waiting for the agent" means that Claude works or that the

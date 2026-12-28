@@ -29,7 +29,7 @@ If yes, the paper is not yet a JIM paper. The cross-national element — differe
 - **The relabel test.** Delete every country name from the pitch. If the sentence still describes the contribution, the international dimension is cosmetic.
 - **The two-country test.** Can you name at least two countries where theory predicts *different* outcomes, and say why? "We collected data in the U.S. and China" is a sampling fact, not a prediction.
 - **The manager test.** Which decision of a firm operating across borders changes if the answer flips — market selection, adaptation depth, partner choice, brand positioning, resource allocation across subsidiaries?
-- **The conversation test.** Point to an active thread in JIM's last five volumes (or a JIM call for papers — e.g., the 2025–2026 calls on global sustainability and on AI in international marketing) that this paper would extend or correct.
+- **The conversation test.** Point to an active thread in JIM's last five volumes (or an open JIM call for papers — the AI in International Marketing call closed December 15, 2026, so check the JIM home page) that this paper would extend or correct.
 - **The feasibility test.** Multi-country primary data, matched secondary panels, or a credible cross-cultural experiment must be attainable; a JIM question without JIM-grade data is a trap.
 
 ## Domains where JIM currently lives
@@ -60,7 +60,7 @@ Write the one-sentence boundary claim now; the cover letter and introduction wil
 
 ## Anti-patterns
 
-- "Prior work studied X in the West; we study X in country Y" — new-context replication, JIM's most common desk reject
+- "Prior work studied X in the West; we study X in country Y" — new-context replication, a likely desk reject at JIM
 - Choosing countries by data convenience and inventing the cultural story afterwards
 - Framing an international *business* question (FDI, governance, HQ-subsidiary politics) with a thin marketing veneer
 - A 40-country secondary dataset with no theory about why country membership matters

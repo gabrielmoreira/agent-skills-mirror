@@ -14,10 +14,10 @@ adrenal, pituitary/neuroendocrine, bone and mineral, reproductive endocrinology,
 obesity, lipid, and diabetes/metabolism — with an emphasis on human, patient-oriented
 studies that inform endocrine diagnosis and management. Its defining expectation is a
 **clinically important advance in the diagnosis, treatment, or pathophysiology of an
-endocrine or metabolic disorder in humans**, not a narrow single-center series, a pure
-animal study with no human translation, or a diabetes-only paper better placed in a
-dedicated diabetes journal. Breadth across endocrine organs is a feature: JCEM is the
-generalist endocrine venue. This skill is a **fit / venue-selection / re-framing** aid;
+endocrine or metabolic disorder in humans**, not a narrow single-center series or a pure
+animal study with no human translation. Diabetes is explicitly in scope ("clinical
+endocrinology, diabetes, and metabolism"). Breadth across endocrine organs is a feature:
+JCEM is the generalist endocrine venue. This skill is a **fit / venue-selection / re-framing** aid;
 it is not clinical or regulatory advice and does not replace the journal's current
 instructions for authors. Before submitting, re-check the live JCEM author instructions.
 
@@ -51,9 +51,10 @@ instructions for authors. Before submitting, re-check the live JCEM author instr
 
 - Studies must be adequately powered with prespecified, patient-centered endocrine
   endpoints; surrogate hormone endpoints need clinical justification.
-- The applicable reporting guideline and checklist are expected: CONSORT for trials,
-  STROBE for observational work, PRISMA for systematic reviews, STARD for diagnostic/assay
-  accuracy.
+- Follow the applicable reporting guideline (the journal strongly encourages this, but
+  requires a completed checklist only for Mendelian randomization, STROBE-MR): CONSORT for
+  trials, STROBE for observational work, PRISMA for systematic reviews, STARD for
+  diagnostic/assay accuracy.
 - Trials require prospective registration and the registration number; protocol/SAP are
   expected.
 - Hormone assays and biomarker methods must be validated and described (platform,
@@ -65,9 +66,10 @@ instructions for authors. Before submitting, re-check the live JCEM author instr
 
 ## Structure & house style
 
-- Endocrine Society/OUP format with a structured abstract and a precis/context-and-significance
-  statement; re-check current article types (Clinical Research Article, etc.) and limits on
-  the live guide.
+- Endocrine Society/OUP format with an abstract under 250 words that states purpose, methods,
+  results, and main findings (the guide asks for no precis or significance statement);
+  re-check current article types (Research Article, Mini-review, Meta-analysis, etc.) on the
+  live guide.
 - The introduction frames the endocrine clinical question; the discussion states the
   diagnostic or management implication plainly.
 - A CONSORT/STROBE/PRISMA/STARD flow diagram is expected for the relevant design.
@@ -79,9 +81,20 @@ instructions for authors. Before submitting, re-check the live JCEM author instr
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and Endocrine
   Society/OUP anchors, then cite the current JCEM page you checked.
-- Search the live site for "JCEM Endocrine Society instructions for authors" and follow
-  the current version.
-- Re-check article types, abstract and precis format, and word/figure/reference limits.
+- Official author guidelines: https://academic.oup.com/jcem/pages/author_guidelines
+  (read 2026-12-27 in the archive snapshot of 2026-11-25).
+- Verified essentials, as of that snapshot. Research Articles have no word, figure, or
+  table limits; the abstract is under 250 words; initial submission is format-neutral.
+  An Associate Editor screens, then review is single-anonymized.
+- Required: Data Availability statement, disclosure summary, prospective trial
+  registration with the number on the title page, sex of research subjects, RRIDs for
+  antibodies and ELISA kits, an institutional or employer email for every author (one
+  co-author may lack one if there are 5 or fewer authors, two if more, with a signed
+  affirmation; the submitting author must have one), and AI-use disclosure. CONSORT and STROBE are strongly encouraged; the STROBE-MR checklist
+  is mandatory for Mendelian randomization.
+- Fees: page charges of US$99 (Endocrine Society members) or US$119 (non-members) per
+  PDF page, plus US$235/US$735 per color figure; optional open access is charged on top.
+- Re-check article types, abstract format, and the title limit (120 characters with spaces).
 - Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/STARD),
   assay-validation reporting, data/code-availability, and protocol/SAP submission.
 - Re-check IRB/ethics and consent, ICMJE authorship and conflict-of-interest disclosure,
@@ -93,7 +106,7 @@ instructions for authors. Before submitting, re-check the live JCEM author instr
 
 - [ ] The study answers a patient-oriented endocrine diagnostic, therapeutic, or pathophysiologic question.
 - [ ] Endocrine endpoints are prespecified and powered; trials are registered with the number in the manuscript.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/STARD) is completed and attached.
+- [ ] The applicable reporting guideline (CONSORT/STROBE/PRISMA/STARD) is followed; Mendelian randomization studies upload the completed STROBE-MR checklist.
 - [ ] Hormone assays/biomarkers are validated and fully described.
 - [ ] Confounding, bias, and missing data are addressed; causal language matches the design.
 - [ ] IRB/consent, ICMJE disclosures, and a data-availability statement are prepared.
@@ -103,8 +116,8 @@ instructions for authors. Before submitting, re-check the live JCEM author instr
 - Single-center descriptive series with limited generalizability and no clear management change.
 - Pure animal/cell endocrine studies with no human translation or clinical relevance.
 - Unvalidated or poorly described hormone assays underpinning the main claim.
-- Missing trial registration, protocol, or the required reporting checklist.
-- Diabetes-only or single-trial work better placed in a dedicated diabetes or high-impact venue.
+- Missing trial registration, or a Mendelian randomization study without the completed STROBE-MR checklist.
+- Categories the journal says it will not consider: isolated association studies without validation, Mendelian randomization lacking a clear mechanistic basis, research based primarily on self-reported patient data, and case reports (send those to JCEM Case Reports).
 
 ## Re-routing decision
 

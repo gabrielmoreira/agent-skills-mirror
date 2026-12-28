@@ -7,7 +7,7 @@ The **Fake world**, **Anatomy**, and **Driving rules** are in the skill's `SKILL
 **Edit scope** is the verification skill's own folder. Never change the product code. Keep run notes in a scratch folder outside the repository.
 
 1. **Index.** Match `features/README.md` to the files beside it: fix missing, extra, duplicate, and dead entries.
-2. **Read** the source behind each feature. With subagents, start one MECHANICAL agent per feature file, all in one message, each briefed with exactly this; without, work through the files the same way:
+2. **Read** the source behind each feature. With subagents, start one subagent per feature file, all in one message, each briefed with exactly this; without, work through the files the same way:
 
    ```text
    Explain how this user-facing feature works, from the source of the repository at <repo path>. Feature file: <path>. Read only: drive nothing and edit nothing.

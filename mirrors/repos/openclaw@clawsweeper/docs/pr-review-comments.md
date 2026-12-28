@@ -224,10 +224,17 @@ editing its acknowledgement, then converges on one status comment containing
 both `clawsweeper-command-ack:<source-comment-id>` and a version-specific
 `clawsweeper-command-status` marker. Retries may repeat GitHub reads and writes,
 but they must reuse the command receipt and must not enqueue the same comment
-version twice. An edit that only adds or removes trailing whitespace on an
-accepted re-review keeps the original review and status marker. Editing the
-requested focus creates a new version with its own receipt. The first progress update replaces the queued notice, so the
-receipt shows the current command state.
+version twice. Editing an accepted command keeps the original review and status
+marker when the reviewer gets the same focus. Text before the command and notes
+from authors without write access do not supply focus. Changing the authorized
+focus or posting a new command creates a separate request with its own receipt.
+[Scanner retries](scheduler.md) keep their existing rules. Older receipts have
+no saved focus. Until the queue accepts a new request, only edits that add or
+remove trailing whitespace reuse those receipts. Restoring the original text
+can submit instructions that the author now has permission to give.
+
+The first progress update replaces the queued notice, so the receipt shows
+the current command state.
 
 Automatically received pull requests keep their lightweight
 `clawsweeper-pr-ack` receipt separate from command status. The opening text only
@@ -333,6 +340,10 @@ merge, and why not yet" in this order:
 3. `## Merge readiness` leads with one dynamic plain-language outcome, the
    number of real items remaining, a short bottom line, priority, the reviewed
    head, and an owner-decision pointer only when a decision packet exists.
+   The summary may suggest one clarification about the problem, change or
+   impact. Formatting has no effect on readiness or scores. Required behavior
+   proof is assessed separately. For ClawSweeper itself, the checklist directs
+   authors to put required evidence in the main PR body.
    **Next action** follows the checklist rather than the label's display priority.
    An author hold pauses work; independent fixes come before proof. Proof of a
    pending choice waits, but a separate upgrade request still needs evidence.
@@ -967,6 +978,15 @@ review onward, using this lifetime count plus the current review. A first review
 and issue comments have no revision suffix; re-syncing the same review keeps
 the same revision number.
 
+**Checkpoint** appears beside **Next action** when consecutive completed
+reviews found P0–P2 patch blockers across at least three distinct commits,
+including the current head. The same line stays visible while the retained
+history supports it. It does not imply the same defect recurred or change
+the action, readiness or labels. Each full head SHA counts once. An earlier
+cycle needs a recognized blocking verdict and a retained P0–P2 finding;
+a pass, advice alone, proof or maintainer requests alone, or an uncertain
+cycle breaks the sequence. The lifetime revision count is not evidence.
+
 Each ledger line records one completed earlier cycle: reviewed-at timestamp,
 reviewed head sha, verdict, and finding titles. The marker's `total` attribute
 keeps the lifetime count when the visible ledger is capped. When the apply lane
@@ -980,8 +1000,12 @@ The review lane feeds the parsed ledger back to the reviewer as
 `previousClawSweeperReview.earlierReviewCycles` plus a
 `completedReviewCycles` count, and the review prompt requires re-review
 continuity. The first pass covers the full introduced change and reports
-independent defects together, even when one would already block the PR. Later
-passes verify repairs and inspect new changes and their effects, including
+independent defects together, even when one would already block the PR.
+On each pass, reviewers check a nearby path governed by the same rule and
+group confirmed cases that need the same repair. For example, evidence that
+a PR must stay open does not by itself require an approval reminder.
+
+Later passes verify repairs and inspect new changes and their effects, including
 failures outside the latest diff. An unresolved failure, a regression and a
 previously missed blocker all still need reporting.
 
@@ -1087,7 +1111,52 @@ hands, ClawSweeper emits a human-only verdict:
 <!-- clawsweeper-verdict:needs-human item=<number> sha=<pull-head-sha> confidence=<confidence> hold=<hold> findings=<count> -->
 ```
 
-Every PR `needs-human` verdict has two typed attributes for review consumers.
+A blocked `needs-human` verdict may also carry `handoff=waiting_on_maintainer`
+or `handoff=needs_maintainer_proof_decision`. This is the review’s ownership
+assessment, not permission to merge. For inactivity decisions, match the live
+status, item, head, review timestamp and lease to the same durable review. A
+generic `blocked` marker does not assign ownership. The explicit v1
+`hold=maintainer_decision` state remains readable.
+
+A replacement verdict on the same head may preserve `handback` (the outgoing
+maintainer status kind) and `handoff_reviewed_at` (its original review time).
+These fields travel with the current item, head and lease. They are evidence
+for the matching label removal, not a standalone release or an active hold.
+They follow `source_revision` and precede any incoming `handoff`, so switching
+from review to a proof decision preserves both assignments in the verdict.
+
+On a confirmed continuation, optional `handoff_since=<UTC timestamp>` follows
+`handoff=<kind>` before `hold`. On a `pass` verdict it follows `source_revision`
+and any outgoing handback pair, without `handoff`. It preserves the first typed review time for
+reminders only. It does not authorize a hold or date a handback. Without it,
+use the current typed review time. A push, changed assignment, intervening
+removal or untyped block breaks continuity.
+
+When a verified maintainer assignment on one head becomes `needs-changes` on
+another, the verdict may carry `prior_head`, `prior_head_reviewed_at` and
+`prior_handoff` after `source_revision` and before any `handback`. These identify
+the previous head, its review and the assigned status kind, not the push time.
+An older pair without the kind remains readable but cannot identify which
+wait ended. Never infer the kind from leftover labels. Same-head author confirmations retain the three fields
+independently of the visible history limit. A different state or another push
+clears it. A leased v1 `blocked` decision with `hold=maintainer_decision` also
+qualifies as the prior assignment without a newer `handoff` field. Consumers
+still need independent evidence of the new head.
+
+If stale-head cleanup runs first, the stale status records the old assignment
+kind and review date against the reviewed and current heads. It is not a
+verdict or a live hold. Only a later author verdict on that specific current
+head can carry the assignment forward. Older stale notices without those
+fields do not establish an assignment.
+
+When a required check also blocks a verified return to the author, the
+review state and history record `needs-changes` for the handback. The human
+verdict, merge-readiness block and failed-check checklist remain in place.
+An explicit contributor proof request preserves the same handback even
+after the check recovers. Neither a required check alone nor a proof
+decision owned by a maintainer is a return to the author.
+
+Every PR `needs-human` verdict has two required typed attributes for review consumers.
 Neither attribute enrolls a repair or merge workflow.
 
 - `hold` tells why the verdict is human-only: `normalization_failed`,

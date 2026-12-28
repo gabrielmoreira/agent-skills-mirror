@@ -134,6 +134,8 @@ python -IB scripts/b6_author/kit.py example race DEMO_TALL --ratio 9:16 --previe
 
 ## 预览与验收
 
+只看开头可运行 `node scripts/autopilot.mjs preview PROJECT --seconds 1`。时长至少一帧，按 30 fps 就近取整。短于全片时单独写入 `preview-short.mp4` 和 `preview-short.json`，不能用于审片或批准。省略时长或达到全长时仍生成完整的 `preview.mp4` 和 `preview.json`。预览和正式渲染会在标准错误流显示帧数进度，标准输出保留 JSON。
+
 按 workflow 顺序跑 preflight、probe --times、preview。时间用逗号分隔，包含每个接触点和切点前后、运镜极值。preflight 校验逐帧参数和音频范围，不判断画面。probe 看静帧，preview 为短边 540 的带声预览。重做前归档旧版本和证据。
 
 对当前 MP4 跑 review-pack、caption-check、style-check --beats，带声原速完整看一遍，另查各镜头和关键帧。逐项写下实际观察，问题未解决保留 pending。确认原速听审和观察结果后才能填写 observed 与各项 pass。check-review 绑定最新清单、项目、字体、音轨及影片。用对应的 index 和实际对照片填写[完整性检查](b-delivery-completeness.md)，再 verify-delivery。模拟项目仅可 local_preview。

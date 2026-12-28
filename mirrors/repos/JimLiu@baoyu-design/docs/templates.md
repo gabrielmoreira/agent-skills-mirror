@@ -109,12 +109,14 @@ When you have an example you like (a file, a link, an artifact), give it to your
   using it; for any other marketplace, the agent says it is not installed and gives a link that opens it on that
   computer's home page, where its owner installs it with one click (or you can explicitly ask an agent with
   [full access](settings.md#agent-permissions) to install it).
-  An official template not installed here is also installed first when you press **Start** or **Copy**.
+  An official template not installed here is also installed first when you press **Start** (or **Copy**, with **Copy
+  prompt** picked under **Hand to**). **Copy prompt** beside **Start** only copies.
 - In any agent's chat, with the short line the form shows on its left (**Or say it in any conversation**):
   `/open-artifacts <template> <material>`, and only what differs from the template's defaults. A marketplace's template
   is always `<id>@<marketplace>` there, installed or not, so the line works on another computer too.
-- With no form at all: a template's details have **Ask your agent**, a prompt with the template and the language only.
-  Press **Copy**, paste it into your chat and say what to make, there or in the box before you copy.
+- With no form at all: press **Copy prompt** at the corner of the template's card, in its quick look or at the top of its
+  details, paste it into your chat and say what to make. The prompt has the template and the language only. In the
+  details it is in a box (**Ask your agent**), where you can add what to make before you copy.
 
 An artifact made with a template is an artifact of its built-in type: it opens and exports the same way on any
 computer, even one without the template. When you change the template later, artifacts made already stay as they are;

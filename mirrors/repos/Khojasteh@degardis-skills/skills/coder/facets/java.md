@@ -6,7 +6,6 @@ guides:
 x-claim-provenance:
 - claim: javac --release compiles for the specified Java SE release against that release's combined Java SE and JDK API; when --source or --target is used instead, the platform classes must be set separately, with the boot class path options for JDK 8 and earlier or --system for JDK 9 and later.
   source: https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html
-  scope: JDK 21 javac documentation.
 - claim: A comparator is consistent with equals when compare(e1, e2) == 0 has the same boolean value as e1.equals(e2); a sorted set or sorted map using a comparator inconsistent with equals violates the general Set or Map contract, for example a TreeSet keeps two elements that are equal but compare as different.
   source: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Comparator.html
 - claim: Stream intermediate operations are lazy and traversal of the source does not begin until the terminal operation executes; after the terminal operation the pipeline is consumed and cannot be used again.

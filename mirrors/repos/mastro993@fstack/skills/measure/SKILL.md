@@ -1,7 +1,6 @@
 ---
 name: measure
-description: Measure a number such as speed, size, or an eval score, or check a number someone else reported.
-disable-model-invocation: true
+description: Use when a decision or claim rests on a number, such as speed, size, or an eval score, or when checking a number someone reported.
 ---
 
 # Measure
@@ -22,6 +21,6 @@ Many attempts at one claim, each measured by the same script:
 
 1. Show the script tells a slow case from an easy one, record the baseline and its spread, and commit it. If it has to change, start over with a new baseline.
 2. Measure each attempt against what has been kept so far, and judge it yourself.
-3. Get a fresh REVIEW agent's verdict on any attempt that reaches the target alone or moves the number by a quarter or more, and on the whole kept diff when the caller asks.
+3. Get a fresh subagent's verdict on any attempt that reaches the target alone or moves the number by a quarter or more, and on the whole kept diff when the caller asks.
 
 **Reply:** the verdict, then the number with its run count, median, range, and limiter, and where the script and the run details are. For example: **Faster.** Thumbnail p50 dropped from 812 ms to 571 ms (−30%) on the 2,000-image set, 7 runs each, ranges 798–830 and 560–592 ms. Image decoding limits both sides.

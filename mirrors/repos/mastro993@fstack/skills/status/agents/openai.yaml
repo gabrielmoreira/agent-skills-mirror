@@ -2,4 +2,4 @@ interface:
   display_name: "Status"
   short_description: "Catch up on work: what waits on you, what changed, and what is blocked, with evidence links"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

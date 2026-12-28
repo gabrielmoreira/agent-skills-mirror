@@ -47,7 +47,7 @@ for authors. Before submitting, re-check the live JAMA Cardiology author instruc
 - Trials must be adequately powered with a prespecified primary endpoint, ideally a
   hard clinical outcome or validated composite (with the composite components reported);
   surrogate-only endpoints need strong justification.
-- The applicable reporting guideline and checklist are required: CONSORT for trials
+- The applicable reporting guideline must be followed: CONSORT for trials
   (with device/procedure extensions where relevant), STROBE for observational studies,
   PRISMA for systematic reviews; risk-model work should follow TRIPOD-style reporting.
 - Trials require prospective registration; registration number, protocol, and
@@ -62,8 +62,8 @@ for authors. Before submitting, re-check the live JAMA Cardiology author instruc
 ## Structure & house style
 
 - JAMA Network format with a structured abstract and a Key Points box; re-check current
-  article types (Original Investigation, Brief Report, Research Letter, etc.) and limits
-  on the live guide.
+  article types (Original Investigation, Research Letter, Systematic or Narrative Review,
+  etc.; Brief Report is not offered here) and limits on the live guide.
 - The introduction frames a focused, practice-relevant cardiovascular question; the
   discussion states the clinical implication and absolute benefit/harm plainly.
 - Tables/figures follow JAMA Network statistical-reporting standards; CONSORT/STROBE
@@ -76,12 +76,29 @@ for authors. Before submitting, re-check the live JAMA Cardiology author instruc
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE and JAMA Network
   anchors, then cite the current JAMA Cardiology page you checked.
-- Search the live site for "JAMA Cardiology instructions for authors" and follow the
-  current version.
+- Official author guidelines:
+  https://jamanetwork.com/journals/jamacardiology/pages/instructions-for-authors (read
+  2026-12-27 in the archive snapshot of 2026-12-23; the live site refuses automated
+  reads).
+- Verified essentials, as of that snapshot. Original Investigation: 3000 words of text,
+  at most 5 tables/figures, structured abstract up to 350 words, Key Points of 75-100
+  words. Research Letter: 800 words, 10 references, 2 small tables/figures, no abstract
+  or Key Points. There is no Brief Report category at this title.
+- Review is single-anonymized. Causal language (including "effect" and "efficacy") is
+  reserved for randomized trials; every other design, including meta-analyses of trials,
+  must report associations.
+- Trials need registration, the full protocol with statistical analysis plan, and a
+  completed checklist (CONSORT, or TREND if nonrandomized); systematic reviews and
+  meta-analyses need a completed PRISMA checklist (MOOSE for meta-analyses of
+  observational studies). For other designs the guide says to follow the EQUATOR
+  guideline without asking for a checklist upload. All research needs a Data Sharing
+  Statement. Observational data older than 5 years at submission get lower
+  priority unless justified.
+- Fees: none for the public-access option; optional open access costs US$6000.
 - Re-check article types and word/reference/table limits, structured-abstract and Key
   Points format, and the JAMA Network statistical-reporting requirements.
-- Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA), the
-  data-sharing statement, and protocol/SAP submission.
+- Confirm trial registration, the reporting guideline and any checklist to upload (see
+  above), the data-sharing statement, and protocol/SAP submission.
 - Re-check IRB/ethics and consent statements, ICMJE authorship and conflict-of-interest
   disclosure (device/industry ties scrutinized), funding, and AI-use disclosure.
 - If the live official instructions conflict with this skill, the official instructions
@@ -91,7 +108,7 @@ for authors. Before submitting, re-check the live JAMA Cardiology author instruc
 
 - [ ] The study answers a practice-relevant cardiovascular question with a hard or validated clinical endpoint.
 - [ ] The primary endpoint is prespecified and adjudicated where feasible; the study is adequately powered.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/TRIPOD) is completed and attached.
+- [ ] The matching reporting guideline (CONSORT/STROBE/PRISMA/TRIPOD) is followed; the completed checklist is attached for trials and systematic reviews.
 - [ ] Trials are prospectively registered with the number in the manuscript; protocol/SAP provided.
 - [ ] Confounding by indication, immortal-time bias, and missing data are addressed; causal language matches the design.
 - [ ] IRB/consent, ICMJE disclosures (including device/industry ties), and a data-sharing statement are prepared.
@@ -102,7 +119,7 @@ for authors. Before submitting, re-check the live JAMA Cardiology author instruc
 - Imaging-technique papers with no clinical-outcome or prognostic link.
 - Registry/observational analyses with confounding by indication or immortal-time bias and overstated causal claims.
 - Risk models or biomarkers without validation, calibration, or discrimination reporting.
-- Missing trial registration, protocol, endpoint adjudication, or the required reporting checklist.
+- Missing trial registration, protocol, or the required reporting checklist.
 - Mechanistic/basic cardiology better served by a cardiovascular-science journal.
 
 ## Re-routing decision

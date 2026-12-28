@@ -5,7 +5,6 @@ applicability:
 x-claim-provenance:
 - claim: The list tag takes type bullet, number, or table, uses listheader to define the heading row of a table or definition list, and structures items with term and description elements.
   source: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags
-  scope: Page dated 2026-09-10.
 ---
 
 The project's configured XML documentation generator determines the accepted schema and supported containers. List content remains well-formed XML nested within the member's supported summary, remarks, returns, value, or comparable container.

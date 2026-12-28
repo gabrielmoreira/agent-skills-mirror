@@ -1,12 +1,13 @@
 # fstack
 
-## Skills and recipes
+## Skills
 
-- A **skill** (`skills/<name>/SKILL.md`) does one specialized action. It may call other skills, never a recipe. It names a skill that agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
-- A **recipe** (`skills/chef/recipes/<name>.md`) coordinates skills and agents toward one goal. chef routes to it, and to the next one when the work needs it.
-- What comes before or after a skill's action goes in the recipe.
+- A **focused skill** (`skills/<name>/SKILL.md`) does one specialized action, plus the next one only when the user asked for it. What else comes before or after it goes in a workflow skill.
+- A **workflow skill** takes a request to its end through other skills: `implement`, `implement-issues`, `optimize`, `perf-hunter`, and `ship`. Only the user starts one, with `disable-model-invocation: true`.
+- A skill names the ones agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
+- A step that needs another agent asks for a subagent, on the session's model unless the user names one.
 
-Write both as a goal and a path, and nothing else:
+Write each as a goal and a path, and nothing else:
 
 - `**Goal:**`, one sentence. Then the path: short numbered steps, each naming the skill that does it. Then `**Reply:**`.
 - A line stays only if deleting it changes what the agent does. No reasons, narration, examples of the obvious, or rule said twice.

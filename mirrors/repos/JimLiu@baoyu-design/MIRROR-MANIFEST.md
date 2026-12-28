@@ -152,20 +152,20 @@ Mirror of `JimLiu/baoyu-design` — 26 default patterns, 117 followed patterns, 
 - `docs/plugins.md`
 - `apps/desktop/DEVELOPMENT.md`
 - `apps/desktop/RELEASING.md`
+- `docs/custom-types.md`
+- `docs/spec/harness-api.md`
+- `docs/integrating/send-program.md`
+- `docs/integrating/tools.md`
 - `docs/integrating/host-app.md`
 - `examples/host-app/README.md`
-- `docs/custom-types.md`
 - `docs/integrating/wake.md`
-- `docs/integrating/send-program.md`
 - `docs/spec/share-service.md`
-- `docs/integrating/tools.md`
 - `docs/spec/profile.md`
 - `docs/integrating/embedding.md`
 - `docs/integrating/runtime.md`
 - `artifact-types/sheets/reference/core.md`
 - `docs/sharing.md`
 - `docs/integrating/mcp-events.md`
-- `docs/spec/harness-api.md`
 - `docs/spec/site-discovery.md`
 - `docs/spec/embed.md`
 

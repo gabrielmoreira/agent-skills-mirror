@@ -1,20 +1,20 @@
 ---
 name: govern-transparency-and-data
-description: Use when preparing the Data Availability Statement and replication materials for a Governance: An International Journal of Policy, Administration, and Institutions manuscript. Governance requires the statement (mandatory) and encourages sharing data/code in a DOI-citable repository, but does not run a verified pre-publication reproduction check like APSR. Builds the statement and materials; it does not waive requirements.
+description: "Use when preparing the Data Availability Statement and replication materials for a Governance: An International Journal of Policy, Administration, and Institutions manuscript. Governance requires the statement (mandatory) and encourages sharing data/code in a DOI-citable repository, but does not run a verified pre-publication reproduction check like APSR. Builds the statement and materials; it does not waive requirements."
 ---
 
 # Transparency & Data (govern-transparency-and-data)
 
-*Governance* requires a **Data Availability Statement** with the manuscript — a statement of whether
+*Governance* requires a **Data Availability Statement** — a statement of whether
 replication materials (data, code) exist and how a reader can access them. Be clear-eyed about the bar:
-the **statement is mandatory**, and sharing in a DOI-citable repository is recommended and increasingly
-expected, but *Governance* does **not** run a verified, editor-checked pre-publication reproduction gate
+the **statement is mandatory**, and sharing in a DOI-citable repository is recommended but "not a
+pre-publication requirement" (检索于 2026-12-27；以官网为准). *Governance* does **not** describe a verified, editor-checked pre-publication reproduction gate
 the way APSR's Dataverse workflow does. That makes the statement an honesty-and-access commitment, not a
 reproduction certificate — so write it precisely and build the materials as you go.
 
 ## When to trigger
 
-- Writing the **Data Availability Statement** for submission (it is required at submission)
+- Writing the **Data Availability Statement** for submission (the statement is required)
 - Building the replication package (data, code, documentation) to back that statement
 - Data cannot be fully shared (privacy, ethics, legal/provider restrictions) and you need the
   exemption/access path
@@ -27,7 +27,7 @@ The statement must say, plainly, **whether** replication materials are available
 Pick the case that matches reality and state it exactly:
 
 - **Openly available** — "The data and code that support the findings of this study are openly available
-  in [repository] at [DOI/URL]." Name a **DOI-citable** repository (Harvard Dataverse, OSF, or Zenodo
+  in [repository] at [DOI/URL]." Name a **DOI-citable** repository (Harvard Dataverse or Zenodo
   are good choices) rather than a personal website or a generic cloud link.
 - **Available on request / restricted** — say why (provider terms, privacy, ethics) and give the **exact
   access route** (application process, provider contact, data-use agreement).
@@ -82,7 +82,7 @@ real; a package that does not reproduce your tables is a reputational liability.
 
 ```
 【Statement case】openly available / restricted-with-access / not applicable
-【Repository】DOI-citable (Dataverse / OSF / Zenodo)? DOI in statement? [Y/N]
+【Repository】DOI-citable (Dataverse / Zenodo)? DOI in statement? [Y/N]
 【Reproduces tables/figures?】master script verified locally? [Y/N]
 【Documentation】README + provenance + seeds + pinned versions? [Y/N]
 【Restricted data?】reason + access path + synthetic data? [Y/N/NA]
@@ -93,5 +93,5 @@ real; a package that does not reproduce your tables is a reputational liability.
 
 ## Supplementary resources
 
-- [`../../resources/external_tools.md`](../../resources/external_tools.md) — repositories (Dataverse/OSF/Zenodo), reproducibility tooling, QDR
+- [`../../resources/external_tools.md`](../../resources/external_tools.md) — repositories (Dataverse/Zenodo), reproducibility tooling, QDR
 - [`../../resources/official-source-map.md`](../../resources/official-source-map.md) — *Governance* Data Availability Statement policy and Wiley data-sharing guidance

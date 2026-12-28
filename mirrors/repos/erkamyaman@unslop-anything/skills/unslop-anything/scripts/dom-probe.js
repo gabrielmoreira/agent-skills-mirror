@@ -11,6 +11,9 @@
   // a note is written TODO; "todo" is a word in any task app
   var NOTE = /\bTODO\b/;
 
+  // the browser writes these on a submit or reset input that has no value attribute
+  var DEFAULT_NAME = { __proto__: null, submit: "Submit", reset: "Reset" };
+
   // Headless UI and MUI open a dialog without <dialog>, and a closed one can stay in the page
   function openModal(doc) {
     var found = doc.querySelectorAll ? [].slice.call(doc.querySelectorAll("[aria-modal=true]")) : [];
@@ -42,7 +45,7 @@
     var hiddenIn = function (n, stop) {
       for (var cur = n; cur && cur !== stop; cur = cur.parentElement) {
         var st = cs(cur);
-        if (cur.getAttribute("aria-hidden") === "true" || cur.getAttribute("hidden") !== null || st.display === "none" || st.visibility === "hidden") return true;
+        if (cur.getAttribute("aria-hidden") === "true" || cur.getAttribute("hidden") !== null || st.display === "none" || (cur === n && st.visibility === "hidden")) return true;
       }
       return false;
     };
@@ -60,6 +63,13 @@
         return c.nodeType === 1 && !hiddenIn(c, n) ? said(c) : "";
       }).join("");
     };
+    // a drawn switch often has an empty label for its track and another one with the words
+    var labelText = function (e, tr) {
+      return [].map.call(e.labels || [], function (l) {
+        // A hidden native label contributes its whole subtree, unlike a visible label with a hidden icon.
+        return tr(l.getAttribute && hiddenIn(l) ? l.textContent : said(l));
+      }).filter(Boolean).join(" ");
+    };
     var name = function (e) {
       var ids = (e.getAttribute("aria-labelledby") || "").match(/\S+/g) || [];
       var referencedName = ids.map(function (id) {
@@ -70,10 +80,14 @@
       // an input's typed value or a select's option text is not its name; only button-like inputs use value, image inputs use alt
       var own = tag === "SELECT" || tag === "TEXTAREA" ? "" : tag === "INPUT" ? (/^(button|submit|reset)$/.test(type) ? e.value : type === "image" ? e.getAttribute("alt") : "") : said(e);
       var tr = function (v) { return (v || "").trim(); };
-      var named = tr(e.getAttribute("aria-label")) || referencedName || tr(own) || tr(e.getAttribute("title")) || (e.labels && e.labels[0] && tr(e.labels[0].textContent)) || "";
+      var named = tr(e.getAttribute("aria-label")) || referencedName || tr(own) || tr(e.getAttribute("title")) || labelText(e, tr) || "";
       // an option's label is not the name of its select
       if(named || !e.querySelectorAll || tag === "SELECT") {
         return named;
+      }
+
+      if(tag === "INPUT" && e.getAttribute("value") === null && DEFAULT_NAME[type]) {
+        return DEFAULT_NAME[type];
       }
 
       return [].slice.call(e.querySelectorAll("img[alt],[aria-label]")).map(function (i) {
@@ -134,10 +148,10 @@
     R.small = controls.filter(function (e) { var r = aim(e); return (r.width < min || r.height < min) && (r.width > 1 || r.height > 1) && !inText(e); })
       .map(function (e) { var r = aim(e); return name(e).slice(0, 24) + " " + Math.round(r.width) + "x" + Math.round(r.height); });
     R.positiveTabindex = all("[tabindex]").filter(function (e) { return parseInt(e.getAttribute("tabindex"), 10) > 0; }).length;
-    // a decorative role, aria-hidden or another accessible name is as good as an alt, like the img-no-alt rule
+    // a decorative role, aria-hidden (its own or a parent's) or another accessible name is as good as an alt, like the img-no-alt rule
     R.imgNoAlt = all("img").filter(function (e) {
       var role = (e.getAttribute("role") || "").trim().toLowerCase();
-      return e.getAttribute("alt") === null && role !== "presentation" && role !== "none" && e.getAttribute("aria-hidden") !== "true" && !(e.getAttribute("aria-label") || "").trim() && !(e.getAttribute("aria-labelledby") || "").trim();
+      return e.getAttribute("alt") === null && role !== "presentation" && role !== "none" && !hiddenIn(e) && !(e.getAttribute("aria-label") || "").trim() && !(e.getAttribute("aria-labelledby") || "").trim();
     }).length;
     R.h1 = all("h1").length;
     var seen = {};

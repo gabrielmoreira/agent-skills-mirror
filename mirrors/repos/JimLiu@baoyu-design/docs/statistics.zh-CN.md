@@ -80,6 +80,12 @@ GET https://open-artifacts.ai/api/v1/stats/templates
 
 这个请求不带你的任何信息。匿名统计关闭时，或者还没有告诉过你时，不会读取，也不显示次数。
 
+### 不属于统计的请求
+
+官方模板的列表从 GitHub 读取。第一次读取时如果 GitHub 没有给出，就从
+`https://open-artifacts.ai/templates/official.json` 读一份副本。这只是普通的下载：不发送你的任何内容，不据此计数，
+下面的开关也不影响它。
+
 ## 从不发送什么
 
 - 作品的内容、标题、文件夹和文件名。

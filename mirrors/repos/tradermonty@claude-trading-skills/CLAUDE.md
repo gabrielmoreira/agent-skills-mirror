@@ -240,6 +240,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | Skill | FMP API | FINVIZ Elite | Alpaca | Notes |
 |-------|---------|--------------|--------|-------|
 | **Backtest Expert** | ❌ Not used | ❌ Not used | ❌ Not used | User provides strategy parameters |
+| **Blind Backtest Replication** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Frozen study plan, reviewer and author files, submission records |
 | **Breadth Chart Analyst** | ❌ Not used | ❌ Not used | ❌ Not used | Chart screenshot input |
 | **Breakout Breadth Analyzer** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional daily update of split-adjusted daily bars using FMP_API_KEY, cached locally |
 | **Breakout Trade Planner** | ❌ Not used | ❌ Not used | ❌ Not used | Consumes VCP screener output; pure calculation + Alpaca order templates |
@@ -265,6 +266,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Edge Strategy Designer** | ❌ Not used | ❌ Not used | ❌ Not used | Converts edge concepts into strategy drafts |
 | **Edge Strategy Reviewer** | ❌ Not used | ❌ Not used | ❌ Not used | Deterministic scoring on local YAML drafts |
 | **Event Edge Miner** | ❌ Not used | ❌ Not used | ❌ Not used | Checked research_panel 1.0 snapshot and timestamped earnings events JSON |
+| **Execution Feasibility Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Timestamped order intents, market observations, calendar and funding rules |
 | **Exit Manager** | ❌ Not used | ❌ Not used | ❌ Not used | Saved long-position data; no broker execution |
 | **Exposure Coach** | ❌ Not used | ❌ Not used | ❌ Not used | Synthesizes signals from other skills; pure calculation |
 | **FTD Detector** | ✅ Required | ❌ Not used | ❌ Not used | Daily ^GSPC and ^IXIC history and quotes via FMP. --nasdaq-symbol QQQ selects an ETF proxy. --input-dir reads an existing snapshot without live calls. |
@@ -278,6 +280,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Kanchi Dividend Review Monitor** | 🟡 Optional (Recommended) | ❌ Not used | ❌ Not used | Dividend / price monitoring via FMP |
 | **Kanchi Dividend SOP** | 🟡 Optional (Recommended) | ❌ Not used | ❌ Not used | US dividend stock data via FMP |
 | **Kanchi Dividend US Tax Accounting** | ❌ Not used | ❌ Not used | ❌ Not used | US tax workflow guidance; pure calculation |
+| **Lookahead Bias Tester** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Cutoffs, declared input availability and local data or comparison runs |
 | **MT5 Robot Tester** | ❌ Not used | ❌ Not used | ❌ Not used | Local Windows MT5 terminal, EA and set files, and broker tick data; no API key; Offline report parsing, gates, metrics, checkpoints, and learning aggregation |
 | **Macro Regime Detector** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional FMP market and Treasury data; unavailable ETF history falls back to yfinance |
 | **Market Breadth Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | TraderMonty public CSV; no API key required |
@@ -293,6 +296,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Position Sizer** | ❌ Not used | ❌ Not used | ❌ Not used | Pure calculation; works offline |
 | **Pre-Trade Discipline Gate** | ❌ Not used | ❌ Not used | ❌ Not used | Reads local checklist, workflow artifacts, and trader-memory-core state; works offline |
 | **Quant Method Selector** | ❌ Not used | ❌ Not used | ❌ Not used | — |
+| **Rebound Episode Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Dated prices, episode and execution rules, optional as-of breadth and uptrend readings |
 | **Relative Strength Ranker** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional standalone acquisition using FMP_API_KEY and applicable endpoint entitlements |
 | **Residual Edge Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Analyzes aligned local CSV and JSON inputs; works offline |
 | **Scenario Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Headline / news search via WebSearch |
@@ -307,6 +311,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Stockbee Exhaustion Hammer Screener** | ✅ Required | ❌ Not used | ❌ Not used | Live US universe, daily OHLCV, and optional quote-derived near-close bar via Financial Modeling Prep; --fmp-universe needs a plan that includes the company screener |
 | **Stockbee Momentum Burst Screener** | ✅ Required | ❌ Not used | ❌ Not used | Live US universe and daily OHLCV via Financial Modeling Prep; --fmp-universe needs a plan that includes the company screener |
 | **Stockbee Setup Fluency Trainer** | 🟡 Optional | ❌ Not used | ❌ Not used | Financial Modeling Prep daily OHLCV for automatic outcome updates when local prices are unavailable |
+| **Strategy Ablation Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Strategy components, dependencies and dated net results with exposure and turnover |
 | **Strategy Pivot Designer** | ❌ Not used | ❌ Not used | ❌ Not used | Pivot proposal generator; pure calculation |
 | **Strategy Portfolio Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI on local files; works offline; Dated net NAV or return CSVs bound by SHA-256, and optional holdings snapshots |
 | **Strategy Research Journal** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI with an append-only local log; works offline; JSON research events entered by the user; evidence files are hashed, never read |

@@ -224,6 +224,26 @@ if ! bash "$selftest_dir/../fence-check.sh" --repo "$fence_repo" --commit HEAD -
     exit 1
 fi
 
+git -C "$fence_repo" mv docs/résumé.md evil.md
+status=0
+bash "$selftest_dir/../fence-check.sh" --repo "$fence_repo" --worktree --fence "$test_dir/docs.fence" \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -ne 3 ]] || ! grep -Fxq '  evil.md' "$test_dir/stdout"; then
+    printf 'fence-check.sh --worktree: a rename out of the fence was not reported, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
+
+mkdir -p "$test_dir/not a repo"
+status=0
+bash "$selftest_dir/../fence-check.sh" --repo "$test_dir/not a repo" --worktree --fence "$test_dir/docs.fence" \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -eq 0 ]] || grep -q '^PASS' "$test_dir/stdout"; then
+    printf 'fence-check.sh --worktree: a non-repository folder was reported as PASS, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
+
 status=0
 PATH="$test_dir/bin" "$BASH" "$selftest_dir/../docker-env-doctor.sh" \
     >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
@@ -345,6 +365,25 @@ for flag in --journey --remaining --note --class --cycle; do
     fi
 done
 
+state_dir=$test_dir/home/.local/state/convergence
+mkdir -p "$state_dir"
+cat >"$state_dir/mixed.jsonl" <<'JSON'
+[1]
+{"remaining":3,"class":"closure"}
+null
+{"remaining":2,"class":"closure"}
+[1]
+JSON
+status=0
+HOME="$test_dir/home" bash "$selftest_dir/../convergence-watch.sh" verdict --journey mixed \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -ne 0 || -s "$test_dir/stderr" ]] ||
+    ! cmp -s - "$test_dir/stdout" <<< "CONVERGING (3 -> 2)"; then
+    printf 'Expected convergence despite non-object JSON lines, got exit %s\n' "$status" >&2
+    cat "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
+
 for flag in --log --repo --pl --cos --journey --stall-min --tick-secs --from; do
     status=0
     HOME="$test_dir/home" bash "$selftest_dir/../exec-sentinel.sh" "$flag" \
@@ -403,6 +442,23 @@ for flag in --spawn-id --term-after --kill-after --events; do
         exit 1
     fi
 done
+
+# Leading zeros are decimal: 010 is ten and 09 is nine, so this order is
+# refused with the plain message and no bash base error on stderr. The wall
+# checks Linux before the wall times and refuses with exit 69 elsewhere, so
+# this case only runs on Linux, as in executor-wall.t.
+if [[ "$(uname -s)" == Linux ]]; then
+    status=0
+    HOME="$test_dir/home" bash "$selftest_dir/../executor-wall.sh" --spawn-id decimal-check \
+        --term-after 010 --kill-after 09 --events "$test_dir/events.log" \
+        >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+    if [[ "$status" -ne 2 || -s "$test_dir/stdout" ]] ||
+        ! cmp -s - "$test_dir/stderr" <<< 'executor-wall: require 0 < --term-after < --kill-after'; then
+        printf 'executor-wall.sh decimal wall times: expected exit 2 and only the order error, got exit %s\n' "$status" >&2
+        cat -- "$test_dir/stderr" >&2
+        exit 1
+    fi
+fi
 
 for flag in --repo; do
     status=0

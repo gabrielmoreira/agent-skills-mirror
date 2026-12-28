@@ -32,6 +32,18 @@ When working on projects related to shell scripting and wsl patterns, apply this
   - `-u`: treat unset variables as errors
   - `-o pipefail`: pipe fails if any command fails (not just the last)
 - Chain with `&&` when you want dependent commands to stop on failure.
+- **`if ! func` silently disables `set -e` inside `func`:** Calling a helper
+  function in an `if`, `while`, `||`, or `&&` condition turns off `errexit` for
+  the entire function body, so failed `mv`, `mkdir`, or `ln` commands can fall
+  through and print success. Check every critical command explicitly inside
+  helpers (`mkdir -p "$dir" || return 1`) instead of relying on top-level
+  `set -e`.
+- **ShellCheck `SC2337` (`grep -q` under `pipefail`):** Piping a command into
+  `grep -q` exits the reader early and can trigger `SIGPIPE` (exit 141) on the
+  writer under `set -o pipefail`. Capture output once or use `awk` instead.
+- **ShellCheck `SC1003` (trailing `\` in single quotes):** When emitting
+  ST-terminated escape sequences inside single quotes, use octal `\134`
+  (e.g., `printf '\033]9;4;0\033\134'`) instead of a trailing `\\`.
 
 ## Upgrade / Update Script Patterns
 
@@ -101,13 +113,30 @@ fi
 - Then restart: `wsl --shutdown` from PowerShell.
 - Without systemd: snap, polkit, fwupd, and other systemd-dependent tools fail.
 
-### Terminal / Progress Indicators
+### Terminal / Progress Indicators & Hyperlinks (`tmux 3.8a` + Windows Terminal)
 - `TERM=xterm-color` is too limited — causes Copilot CLI to skip progress indicators.
 - Fix: set `TERM=xterm-256color` in tmux config:
-  ```
+  ```tmux
   set -g default-terminal "xterm-256color"
   ```
-- Then restart tmux (`tmux kill-server`).
+- **OSC `9;4` progress bars & OSC `8` clickable hyperlinks over SSH + `tmux 3.8a`:**
+  - Inside `tmux`, Copilot CLI ignores `WT_SESSION` and inspects
+    `tmux list-clients` (`client_termfeatures`) and `XTVERSION`.
+  - Add both capabilities to `~/.tmux.conf`:
+    ```tmux
+    set -as terminal-features ",xterm*:progressbar"
+    set -as terminal-features ",*:hyperlinks"
+    ```
+  - **`terminal-features` only applies on client attach** — after reloading
+    (`tmux source-file ~/.tmux.conf`), detach and reattach, then verify with:
+    ```bash
+    tmux list-clients -F '#{client_termname} #{client_termfeatures}'
+    ```
+  - With `mouse on` in `tmux` and mouse capture enabled in TUIs, open OSC 8
+    links in Windows Terminal with **`Shift+Ctrl+Click`**.
+  - `tmux 3.8a` exposes `pane_pb_progress` for window-tab status indicators;
+    clear stale progress states on return to bash with a `PROMPT_COMMAND` hook
+    emitting `printf '\033]9;4;0\033\134'`.
 
 ### tmux Server and Pane Environment Boundaries
 - tmux has a long-lived **server** process and one or more short-lived **clients** attached to it. Starting or attaching a client does not replace the server's baseline environment.
@@ -138,9 +167,26 @@ fi
   (e.g., Edge repo pointing at Chrome URL).
 - **Legacy keyrings**: `/etc/apt/trusted.gpg` is deprecated — migrate keys to
   `/etc/apt/trusted.gpg.d/` as individual `.gpg` files.
+- **Expired signing keys (`NO_PUBKEY`) & temp artifacts**: Refresh rotated
+  vendor keyrings under `/etc/apt/keyrings/*.gpg` (for example `githubcli-archive-keyring.gpg`),
+  and clean up 0-byte `*.gpg~` backups and `/etc/apt/apt.conf.d/zzzz-temp-*`
+  leftovers that cause noisy `apt-get update` warnings.
 - **Stale local repos**: Check `/var/cuda-repo-*` and similar — can waste gigabytes.
   Remove the `.list` file and the local repo directory.
 - `apt-key` is deprecated — use `signed-by=` in repo definitions.
+
+### Python User Site-Packages & `pipx` Gotchas
+- **`~/.local/lib/python3.*/site-packages` shadowing distro packages:**
+  Installing user-level Python packages into `~/.local` (for example a newer
+  `cryptography` wheel) shadows `/usr/lib/python3/dist-packages`, causing system
+  scripts such as `/usr/bin/landscape-sysinfo` (invoked on every new tmux login
+  shell via `update-motd`) to emit `CryptographyDeprecationWarning` or break.
+  - Fix: migrate user CLI tools to isolated **`uv tool install`** environments
+    and remove the conflicting packages from `~/.local/lib/python3.*/site-packages`.
+- **`pipx install --force` metadata loop:** Running `pipx install --force`
+  records `pip_args: ['--force-reinstall']` permanently in the package metadata
+  so every future `pipx upgrade-all` needlessly reinstalls from scratch. Clear
+  it with a clean `pipx uninstall <pkg> && pipx install '<pkg>'`.
 
 ### Cross-Compilation from WSL
 - Rsync sources to WSL native filesystem for better build performance

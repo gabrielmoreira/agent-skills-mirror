@@ -1,6 +1,6 @@
 ---
 name: fcr-review-process
-description: Use to understand how Field Crops Research (FCR) evaluates a manuscript — initial editor screening against the journal's scope boundary, the single-anonymized review model with typically two or more reviewers, and the common reasons for desk rejection (controlled-environment-only, single-site single-season, descriptive/local, out-of-scope species). Sets expectations and shapes the paper to survive review; it does not contact editors.
+description: Use when you need to understand how Field Crops Research (FCR) evaluates a manuscript — initial editor screening against the journal's scope boundary, the single-anonymized review model with typically two or more reviewers, and the common reasons for desk rejection (controlled-environment-only, single-site single-season, descriptive/local, out-of-scope species). Sets expectations and shapes the paper to survive review; it does not contact editors.
 ---
 
 # Review Process (fcr-review-process)
@@ -20,7 +20,7 @@ at least two reviewers**.
 1. **Editor scope screening first.** Editors assess suitability before review. The most common
    **desk-rejection** grounds are scope failures:
    - **Controlled-environment only** — greenhouse, pots, or any root-restricting system as the main evidence.
-   - **Single site, single season** — not the expected ≥ 2 seasons and/or multiple environments.
+   - **Single site, single season** — field experiments must be repeated in at least two seasons or locations.
    - **Descriptive / corroborative / local** — no new scientific insight of general relevance.
    - **Out-of-scope species** — horticultural, woody-perennial, medicinal, or non-cultivated species.
    - **Inadequate English** or methods too incomplete to evaluate.

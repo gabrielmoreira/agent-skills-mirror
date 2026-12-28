@@ -33,6 +33,7 @@ description: Use when a 《经济学(季刊)》 (China Economic Quarterly, CEQ) 
 ## 易踩坑
 
 - 用 TWFE 事件研究图当"平行趋势成立"——其前置系数本身被污染
+- 写"通过了平行趋势检验"——编辑部 2025-06-27 说明认为该假设无法直接检验，建议写"未拒绝事前趋势平行的假设"，小标题用"事前趋势检验"（https://nsd.pku.edu.cn/xzyj/cbw/jjxjk/xwsd/541717.htm ）
 - 把 not-yet-treated 与 already-treated 混作对照而不说明
 - 连续处理直接套 Callaway–Sant'Anna（其默认针对二元吸收处理）
 - 只报现代估计量的点估计，不报其聚合方式与对照组定义
@@ -48,13 +49,13 @@ description: Use when a 《经济学(季刊)》 (China Economic Quarterly, CEQ) 
 
 ## 反模式
 
-- 裸 TWFE 跑交错处理直接声称因果（CEQ 退稿高发）
+- 裸 TWFE 跑交错处理直接声称因果（常见退稿原因，本包经验判断）
 - 不做负权重/坏比较诊断
 - "我们也跑了 Callaway-Sant'Anna，结果稳健"但不展示、不解释
 
 ## 现代 DID 合规对照表（症状→估计量→必报项）
 
-下表把交错 DID 的常见症状映射到本刊期待的估计量与必须报告的内容。CEQ 对此把关在国内刊中最严：裸 TWFE 跑交错+异质处理几乎是确定退稿。具体口径以编辑部最新稿约与外审为准。
+下表把交错 DID 的常见症状映射到本刊期待的估计量与必须报告的内容。裸 TWFE 跑交错+异质处理是方法上的硬伤，投稿前必须处理。具体口径以编辑部最新稿约与外审为准。
 
 | 数据症状 | 本刊期待估计量 | 必报项 |
 |----------|----------------|--------|
@@ -73,7 +74,7 @@ description: Use when a 《经济学(季刊)》 (China Economic Quarterly, CEQ) 
    "坏比较"（already-treated 作对照）权重占 31% → 不可忽视
 ② 现代估计量交叉验证：
    TWFE 事件研究：前置系数 t=-3..-1 显著为负（疑似偏误污染）
-   Callaway–Sant'Anna：前置 [-0.01,0.02] 跨 0（平行趋势可视）
+   Callaway–Sant'Anna：前置 [-0.01,0.02] 跨 0（未拒绝事前趋势平行）
    Sun–Abraham：与 CS 一致，处理后 t=+2 约 +0.08
 ③ 事件研究图：用 CS/SA 系数画，前置近零、处理后单调
 ④ 对照报告：TWFE β=+0.045，CS β=+0.079

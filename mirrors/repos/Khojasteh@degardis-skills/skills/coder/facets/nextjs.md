@@ -4,16 +4,13 @@ category: Framework and library
 x-claim-provenance:
 - claim: Next.js 15 changed fetch requests, GET Route Handlers, and client navigations from cached by default to uncached by default; GET Route Handlers had been cached in Next.js 14 unless they used a dynamic function or option, and the Client Router Cache staleTime for page segments became 0.
   source: https://nextjs.org/blog/next-15
-  scope: Next.js 15 release announcement, 2024-10-21.
 - claim: Next.js 16 introduced Cache Components, an entirely opt-in caching model built around the "use cache" directive in which dynamic code runs at request time by default, and replaced middleware.ts with proxy.ts, which runs on the Node.js runtime, deprecating middleware.ts while keeping it for Edge runtime use.
   source: https://nextjs.org/blog/next-16
-  scope: Next.js 16 release announcement, 2025-10-21.
 - claim: NEXT_PUBLIC_ variables are inlined into the JavaScript sent to the browser at next build, so the built app no longer responds to changes in them.
   source: https://nextjs.org/docs/app/guides/environment-variables
-  scope: Next.js 16.3 documentation, updated 2026-08-25.
 ---
 
-The configured Next.js and React versions, router generation, rendering modes, runtime targets, bundler, cache settings, middleware, and deployment adapter decide which APIs apply, and only APIs supported by the configured router and version apply. The version decides even what is cached. Next.js 15 stopped caching `fetch` requests, `GET` route handlers, and client navigations to page segments by default, where Next.js 14 had cached them, and Next.js 16 added Cache Components, an opt-in model in which caching is declared with `"use cache"`, and replaced `middleware.ts` with `proxy.ts`, which runs on Node.js, deprecating `middleware.ts` while keeping it for the Edge runtime. The same source can therefore serve cached data under one version and fresh data under another.
+The configured Next.js and React versions, router generation, rendering modes, runtime targets, bundler, cache settings, middleware, and deployment adapter decide which APIs apply, and only APIs supported by the configured router and version apply. The version decides even what is cached. Whether `fetch` requests, `GET` route handlers, and client navigations to page segments are cached by default differs between major versions, as do whether caching is declared through an opt-in model such as `"use cache"` and which file convention and runtime intercept requests, `middleware.ts` or `proxy.ts`. The same source can therefore serve cached data under one version and fresh data under another.
 
 The server/client component boundary, route ownership, data loading and mutation, cache and revalidation semantics, dynamic versus static rendering, authentication, error and loading states, and environment exposure are behavioral contracts, as are public URLs, generated parameters, metadata, redirects, cookies, headers, server actions, API routes, and deployment-runtime limits. Environment exposure is decided at build time: the `NEXT_PUBLIC_` prefix marks the variables that are inlined into the client bundle when `next build` runs, so which variables reach the browser follows from that rule as the resolved version applies it, and a built image promoted to another environment keeps the values it was built with.
 

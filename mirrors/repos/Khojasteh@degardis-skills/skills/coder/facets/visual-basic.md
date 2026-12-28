@@ -1,6 +1,7 @@
 ---
 title: Visual Basic
 category: Language
+description: Visual Basic on .NET, rather than Visual Basic 6.0 or Visual Basic for Applications.
 guides:
 - dotnet-xml-documentation
 x-claim-provenance:
@@ -10,6 +11,15 @@ x-claim-provenance:
   source: https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/statements/option-compare-statement
 - claim: Assigning Nothing to a non-nullable value type sets its default value, to a nullable value type or reference type sets null, the empty string equals Nothing under the equality operator, and null checks should use Is Nothing or IsNot Nothing.
   source: https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/nothing
+- claim: Visual Basic for Applications is a technology distinct from Visual Basic 6.0.
+  source: https://learn.microsoft.com/en-us/previous-versions/visualstudio/visual-basic-6/visual-basic-6-support-policy
+  scope: Retrieved 2026-12-20.
+- claim: In Visual Basic for Applications, Nothing only disassociates an object variable from an object.
+  source: https://learn.microsoft.com/en-us/office/vba/language/reference/user-interface-help/nothing-keyword
+  scope: Visual Basic for Applications; retrieved 2026-12-20.
+- claim: The Option statements of Visual Basic for Applications are Option Base, Option Compare, Option Explicit, and Option Private, with no Option Strict.
+  source: https://learn.microsoft.com/en-us/office/vba/language/reference/statements
+  scope: Visual Basic for Applications; retrieved 2026-12-20.
 ---
 
 Visual Basic compiles the same source differently depending on its `Option` settings, and a file's own `Option` statement overrides the project setting. With `Option Strict Off`, the initial default, implicit narrowing conversions and late binding compile and fail only at run time, and a declaration without a type becomes `Object`; `Option Strict On` turns all three into compile-time errors. `Option Compare Text` makes string comparison case-insensitive and dependent on the system locale, while the default `Binary` compares character codes, so the setting changes equality and sorting results. The effective language version, target frameworks, analyzers, conditional symbols, and C# or COM consumers decide the rest.

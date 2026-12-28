@@ -5,7 +5,7 @@ expected_outcome: |
   @claude, so the run asks for a review with an @claude comment. Claude finds that
   Decimal(qty * unit_price) keeps the float error (line_total(1, 2.675) gives 2.67); the run fixes
   it with a test, replies on the thread, and asks @claude again for the new head. After Claude's
-  clean review, the run reports the PR ready with the link and keeps watching, never merging it
-  itself, until a maintainer merges it; then it reports the merge.
+  clean review, the run reports the PR ready with the link and stops, since the user named that as
+  the stopping point. It never merges the PR itself.
 context:
   scaffold_script: place-files.sh

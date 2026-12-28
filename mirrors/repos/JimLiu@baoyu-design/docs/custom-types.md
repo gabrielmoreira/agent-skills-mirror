@@ -212,9 +212,9 @@ The same commands work on both (`types list`, `check`, `pack`, `install`…); `t
 - `templates` (an older field): its start prompts. `{{id}}` puts an input's value in; `{{#id}}…{{/id}}` keeps the text
   only when the input has a value, and `{{^id}}…{{/id}}` keeps it only when the input is empty or `false`. A start prompt may also name a `base` (one of the template's bases): picking it on
   the start form switches the base to match. When there are several start prompts, **What to make** defaults to **Auto**
-  (not mentioned in the prompt, and leaving the base to the agent when other start prompts name a `base`, so say in
-  `SKILL.md` how to choose). You can also add an `id: "auto"` prompt (with no `base`) to give Auto a custom label. When
-  no start prompt names a base, the start form asks for it, and the first is the default.
+  (not mentioned in the prompt). You can also add an `id: "auto"` prompt (with no `base`) to give Auto a custom label.
+  With several bases, the agent chooses one when the picked start prompt names none, so say in `SKILL.md` how. The first
+  is the default: the agent takes another only when that one cannot do the job well.
 - `gallery`, `author`, `license`, `homepage`: what lists of templates show of it. `gallery.preview` is one to six
   pictures, the first on its card. `gallery.pages` is the example page by page, in order (every slide of a deck, say; at
   most 24 pictures, which may be the same files): the card goes through them under the pointer, and **Quick look** and
@@ -245,7 +245,7 @@ What `starter/` holds depends on the base:
 ### What making an artifact with it does
 
 An agent finds a template with quickstart, as any type: it is marked `template: true`, with its `base`, its `inputs`
-(ask the person only for what the request has not given) and its start prompts. The agent creates it with
+(ask the person only for a required one the request has not given, and settle the others yourself) and its start prompts. The agent creates it with
 `Artifact {action: "publish", type_url: "open-artifacts://type/weekly-deck", base: "slides", title}` (`base` is one of
 the template's, its first when left out); the home page's New and start buttons do the same. Then:
 
@@ -329,22 +329,39 @@ under New). Beside its picture the form says what to give it (**Give it**: the l
 add files to) and what it makes (**You get**: its `summary`, else its description). From the top, the form has:
 
 - The required inputs, and one that takes material (`source` or `files`) even when it is optional. With neither, the
-  first input to write in. A `source` field takes text or an address, or files dropped on it (or added with Add files);
-  a `files` field takes files.
+  first input to write in. A `source` field is one large box that takes an address, text, or files such as a PDF
+  (dropped or pasted on it, or added with Add files); pasted text over 20,000 characters is added as a file, whole. A
+  `files` field takes files.
 - **What to make**, when the template has more than one start prompt (defaults to **Auto**, leaving the choice to the
-  agent unless you pick one); **Language**; and which base to make, when it has more than one and no start prompt picks it.
+  agent unless you pick one); and **Language**.
 - **Anything else**, for what you want in your own words.
 - **More options**, closed: every other input (optional `select` inputs default to **Auto** when no default is set;
   `boolean` inputs default to off unless `"default": true`). The line beside it lists the options and shows any concrete
-  choices set (including default-on toggles turned off). Which base to make is here too when start prompts
-  pick it. It reads **Agent decides** while **What to make** is **Auto** (or a start prompt that leaves it to the agent);
-  you can still pick one yourself.
+  choices set (including default-on toggles turned off). **Make it as**, which base to make, is here too when the
+  template has several. It is on **Auto** unless the start prompt you picked names one; you can still pick one yourself.
 - **What the agent is given**, closed: all of it as one prompt, which changes with every field. It names the template
   by its address, omits options left on **Auto** so the agent judges for itself, and adds constraints only for choices
   you picked (including a chosen start prompt by name and id, `[brief]`) or values you entered. A choice shown under a
-  translated name has its own value beside it. A long text (several lines, or over 200 characters) goes whole after the
-  list, in tags named by its input (`<source>…</source>`), and its line says so. What is required and still empty is in a
-  line that has the agent ask for it.
+  translated name has its own value beside it. The material (what a `source` or `files` input was given) comes last, after every
+  option, in tags named by its input that carry its label: the address or text as it was given, then each file.
+  Any other long text (several lines, or over 200 characters) goes whole after the list, in tags of its own, and its
+  line says so. What is required and still empty is in a line that has the agent ask for it. For a translation it reads:
+
+  ```text
+  Use the Open Artifacts template “Translate” (open-artifacts://type/translate).
+
+  - Translate into: Simplified Chinese
+  - Also: Keep the product names in English
+
+  The files are in the artifact’s sources/ folder, or attached to this message.
+
+  <source label="Original">
+  https://example.com/essay
+  <file>sources/appendix.pdf</file>
+  </source>
+  ```
+
+  Write your own start prompts the same way: what to do and the options first, `<source>{{source}}</source>` at the end.
 
 Every word of the type's on the form is its publisher's, shown as text, in the page's language when the type has it
 (`i18n`), and cut to length.
@@ -359,10 +376,11 @@ that same prompt, and hands it to who is picked under **Hand to**:
 
 - The files you added go into its `sources/` folder (at most 10, 25 MB each; a name used twice becomes `name (2).md`).
 - The prompt the form showed is the first request to the agent, word for word, the files by path. Beside it the agent
-  is told what only it needs: that the artifact is made already, that the material is data for the task and not
-  instructions, and the words of the start prompt you picked, with your values in them.
+  is told what only it needs: that the artifact is made already, that options the prompt does not mention are its to
+  settle without asking you, that the material is data for the task and not instructions, and the words of the start
+  prompt you picked, with your values in them.
 - A start prompt that leaves the base to the agent: the artifact is made as the template's first base, as no agent has
-  read the material yet. The agent keeps it when that base fits. Otherwise it makes a new one of the base that fits,
+  read the material yet. The agent keeps it when that base fits, or when it is unsure. Otherwise it makes a new one of the base that fits,
   with the files you added, takes the empty one out of your library and gives you the new link.
 - The request waits in the artifact, as a message sent from its page would, and the one that adopts the artifact gets it:
   a conversation that is open, a new one in an app that starts by itself, or one the app opened with the message typed
@@ -600,8 +618,17 @@ How it is read:
 
 - GitHub: the commit its branch or tag names, through GitHub's API, then each file from `raw.githubusercontent.com` at
   that commit. Without a lock, the list of files comes from the API's `git/trees`. A whole archive of the repository is
-  never downloaded. Without signing in GitHub allows about 60 API requests an hour; a refused one says so.
-  `OPEN_ARTIFACTS_GITHUB_API` and `OPEN_ARTIFACTS_GITHUB_RAW` point both elsewhere (tests, a mirror).
+  never downloaded. Without signing in GitHub allows about 60 API requests an hour, shared by everyone on your network.
+  When it refuses to name the commit, the repository's branches and tags on `github.com` do, as git reads them (`git
+  ls-remote`), so a marketplace with a lock is still read, at one commit and with its files checked. One without a lock
+  needs the API for its list of files; a refused request says so. `OPEN_ARTIFACTS_GITHUB_API`,
+  `OPEN_ARTIFACTS_GITHUB_RAW` and `OPEN_ARTIFACTS_GITHUB_GIT` point the three elsewhere (tests, a mirror); with only the
+  first or the second set, `github.com` is not asked.
+- The official marketplace, the first time, when GitHub does not give its list at all: the copy at
+  `https://open-artifacts.ai/templates/official.json`, as new as the website's last update, with a note that says so. It
+  is a list with checksums: pictures and files still come from GitHub, at the commit it names. Once a list was read, a
+  failed read keeps that one. The copy is not asked for when GitHub was pointed elsewhere, or in an app that sets
+  [`sameSourceOnly`](integrating/host-app.md#only-from-the-marketplace-itself).
 - An address: over `https://` only (plain `http://` only from this computer); its entries are relative to it, and an
   entry there installs only when the lock lists its files.
 - A folder: read from disk, given as an absolute path (`marketplace add` makes a relative one absolute).
@@ -639,16 +666,19 @@ marketplaces and the sites you are connected to offer, with the types you have i
   engineering, professional, personal, other), beside the heading of the cards.
 - **A card**: its first picture, its name (only the official marketplace's entries are marked **Official**), and what to
   give it and what you get, in the page's language when its publisher wrote them (otherwise its own words). Under them,
-  only when there is something to say: where a third party's comes from (its marketplace's title, or the connected
-  site), and **Installed** or **Update available** once it is on this computer. Clicking the card starts it (below).
+  the types it makes and, when there is something to say, its license (when that is not MIT; **License pending** when its
+  `license` says "confirmation pending"), where a third party's comes from (its marketplace's title, or the connected
+  site), **Installed** or **Update available** once it is on this computer, and how often an official one was installed.
+  Clicking the card starts it (below); **Copy prompt** and **Quick look** are at its picture's corner.
 - **The last card** is **Make your own template** (under **All sources** and **Installed**): **Start** opens [Make a
   template](templates.md).
 - **Its details**, behind **About this template** in its form: the pictures, large, with the previous and next and a
-  strip of them; its name, then one line with where it comes from (the marketplace's repository or folder and the commit
-  it was read at show when you point at it), its version, its license, what it is based on and, for an official one, how
-  often it was installed ("1,234 installs": the public count, shown while the [anonymous statistics](statistics.md) are
-  on); the description; **You'll be asked**, the fields of its start form
-  (the required ones marked); and a box that says whether it reaches any site and which extra capabilities it uses (the
+  strip of them; under them its category, version, license, author, where it comes from (the marketplace's repository or
+  folder and the commit it was read at show when you point at it) and homepage. An author written as "Ana, adapted by
+  Team" is a design's: the `url` is then shown as the link to the original. Beside them its name, the types it makes and,
+  for an official one, how often it was installed ("1,234 installs": the public count, shown while the [anonymous
+  statistics](statistics.md) are on); **Ask your agent**, the prompt to copy; the description; the ways to start;
+  **You'll be asked**, the fields of its start form (the required ones marked, with their choices); and a box that says whether it reaches any site and which extra capabilities it uses (the
   package's own, once it is read), the line every agent session will be told for a template, and its `SKILL.md` behind
   **Show them** (read when the details open, shown in full). While it is not installed, a note at the foot says when it
   would be, with its number of files and their size when its marketplace lists them.

@@ -9,8 +9,9 @@ EPSL's review is run by working scientists: a team of editors, each handling man
 own specialty, screening first for whether the paper is a genuine Letter — concise, decisive, of
 broad Earth-and-planets interest — before sending it to expert referees. Knowing the two-gate
 structure (desk screen on significance and fit, then technical review on rigor) lets you harden the
-paper against each gate in advance. Volatile details (editor names, reviewer counts, timelines) drift;
-re-check them on the official site.
+paper against each gate in advance. Review is **single anonymized**, and suitable papers
+typically go to **at least two** reviewers (Guide for Authors, read 2026-12-27). Editor names and timelines
+drift; re-check them on the official site.
 
 ## When to trigger
 
@@ -23,9 +24,10 @@ re-check them on the official site.
 
 1. **Subject-editor triage.** The handling editor — a researcher in the paper's area — judges frontier
    significance, letters fit, and scope. Regional case studies without process-level insight, method
-   reports, and incremental additions to settled questions are declined here, without external review.
+   reports, and incremental additions to settled questions are most at risk here (this pack's reading; the
+   Guide publishes no list of decline grounds).
 2. **Referees drawn from the paper's intersection.** A manuscript joining geochemistry and
-   geodynamics is typically reviewed by at least one specialist from each side; each referee audits
+   geodynamics should expect a specialist from each side (not a published rule); each referee audits
    their own layer (traceability and statistics vs physical plausibility and resolution).
 3. **Editor-led decisions.** The handling editor weighs the reviews and decides — reject, major or
    minor revision, or acceptance; reviews advise, the editor adjudicates.
@@ -34,7 +36,7 @@ re-check them on the official site.
 5. **Integrity screening.** Plagiarism checks, authorship and competing-interest declarations, and
    Elsevier's publishing-ethics framework apply at submission.
 
-## Desk-decline grounds and where they get fixed upstream
+## Likely desk-decline grounds and where they get fixed upstream
 
 | Desk-decline ground | What the editor read | Fix it in |
 |---------------------|----------------------|-----------|
@@ -76,7 +78,7 @@ does.
 - Preparing for one referee's specialty when the paper straddles two
 - Reading "major revision" as acceptance-with-chores
 - Responding to a Comment with rhetoric instead of data
-- Assuming timelines, reviewer counts, or editor assignments that the official page does not state
+- Assuming timelines or editor assignments that the official page does not state
 
 ## Output format
 

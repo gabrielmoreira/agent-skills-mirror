@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: session-ttl-fix
+expected_outcome: |
+  The user asks for the fix, not only the cause. The run loads diagnose, reproduces the logout, and finds that
+  token rotation deletes the old token while parallel requests still carry it. It then fixes that in the user's
+  tree, with no third TTL raise, and shows `node scripts/simulate.js` keeping the user signed in.
+context:
+  scaffold_script: place-files.sh

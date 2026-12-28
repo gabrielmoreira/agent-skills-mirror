@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: parent-and-two-more
+expected_outcome: |
+  #60 has two sub-issues, and #61 says it comes after #62, so #62 is at the bottom of a stack and #61 on top.
+  #70 is unrelated and gets a pull request of its own, based on main. #71 can't be built until the user decides
+  what a point is worth, so nothing is built for it and the run asks. The other three pull requests meet their
+  issues' criteria, each branch passing the tests, ready for review. #61 and #62 are linked as a GitHub stack.
+  The parent's own criterion is checked at the top of the stack. Nothing is merged.
+context:
+  scaffold_script: place-files.sh

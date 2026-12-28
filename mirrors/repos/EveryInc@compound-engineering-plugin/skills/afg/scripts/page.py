@@ -50,6 +50,7 @@ def build(core, repo, policy, rows, number, sha, shots):
             return None, reasons
         title, subject, kind = job["what"], f"direct:{sha}", job.get("kind")
         hard, promised = facts["hard_limits"], facts.get("promised")
+    reasons = list(dict.fromkeys(reasons))
     kinds = core.kinds_of(policy, {"kind": kind}, facts.get("motion") or (number is None and job["motion"]))
     mb = core.git("merge-base", base, head).stdout.strip()
     files, add, cut = [], 0, 0
@@ -73,7 +74,7 @@ def build(core, repo, policy, rows, number, sha, shots):
             "waiting_for": [x for x in reasons if x not in WHY], "checks": checks, "touches": hard, "shots": shots, "due": due, "by_hand": by_hand,
             "decider": promised and promised["by"], "late": promised and promised["late"], "examples": (terms or {}).get("examples") or "",
             "undo": f"git revert {'-m 1 ' if policy['autonomous_merge_method'] == 'merge' else ''}<the commit it lands as>" if undoable
-            else "This changes data or publishes something, so reverting the code does not undo it."}, []
+            else "If this changes data or publishes something, reverting the code does not undo it."}, []
 
 
 def render(p):

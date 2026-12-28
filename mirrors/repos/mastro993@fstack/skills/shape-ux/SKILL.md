@@ -2,7 +2,7 @@
 name: shape-ux
 description: Help the user settle how a product, screen, or flow should work and look, through questions and prototypes.
 disable-model-invocation: true
-compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, recap, create-issues, and implement skills from the same plugin, and to chef for issues.
+compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, recap, create-issues, implement, and implement-issues skills from the same plugin.
 ---
 
 # Shape the UX
@@ -11,7 +11,7 @@ compatibility: Works best with the Mobbin MCP, subagents, and a harness that ren
 
 fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. The user decides UX and behavior; you decide architecture.
 
-`OUT` holds what lasts: `<project>/.shape-ux/<YYYYMMDD>-<slug>/`, with `.shape-ux/` added to the file `git rev-parse --git-path info/exclude` prints. `RUN` holds working files: the harness's scratchpad, else `OUT`. An **area** is one screen, component, or flow; a **variant** is one structural answer for it. Give subagents this file's path and their part, `decisions.md`, and `references.md`: MECHANICAL for research, BUILD for prototypes, REVIEW for checks.
+`OUT` holds what lasts: `<project>/.shape-ux/<YYYYMMDD>-<slug>/`, with `.shape-ux/` added to the file `git rev-parse --git-path info/exclude` prints. `RUN` holds working files: the harness's scratchpad, else `OUT`. An **area** is one screen, component, or flow; a **variant** is one structural answer for it. Give subagents this file's path and their part, `decisions.md`, and `references.md`: one for research, one per prototype, and a fresh one for the checks.
 
 1. **Map** what each affected screen does today, its rules and data, the components, tokens, icons, and glossary, before asking anything. Screenshot the app when you can start it. List what conflicts or is open in `RUN/decisions.md`.
 2. **Interview**, asking only what would change the design, and proposing to split it into rounds when that takes more than about 15 questions. Ask about behavior, rules, scope, and edge cases, starting from what the user is unsure about. Leave layout to the prototypes, and don't ask about architecture. Name what the user will notice, put your recommendation first, and say when an option changes today's behavior. With little to go on, also ask who uses it, the main action, realistic volumes, constraints, and what is out of scope. Settle domain words with **domain-driven-design**'s language part. Keep the answers as numbered decisions; restate them for confirmation when any was free text.
@@ -25,4 +25,4 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
 
 Ask before creating a component or icon that doesn't exist.
 
-**Reply:** the paths or links, a three-line summary, and whether to build it now with **implement**, or with chef when issues were filed.
+**Reply:** the paths or links, a three-line summary, and whether to build it now with **implement**, or with **implement-issues** when issues were filed.

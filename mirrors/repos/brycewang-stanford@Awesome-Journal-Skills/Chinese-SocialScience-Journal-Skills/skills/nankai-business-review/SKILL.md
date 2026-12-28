@@ -1,13 +1,13 @@
 ---
 name: nankai-business-review
-description: Use when targeting 《南开管理评论》(Nankai Business Review) — a top Chinese business-school journal for strategy, organizational behavior, HRM, marketing, and corporate governance. Apply when a paper builds management theory grounded in the China context, uses survey/SEM or multi-case methods, and needs theoretical contribution framed for an OB/strategy audience rather than econometric policy evaluation.
+description: Use when targeting 《南开管理评论》(Nankai Business Review) — a Nankai University business-school journal for strategy, organizational behavior, HRM, marketing, and corporate governance. Apply when a paper builds management theory grounded in the China context, uses survey/SEM or multi-case methods, and needs theoretical contribution framed for an OB/strategy audience rather than econometric policy evaluation.
 ---
 
 # 《南开管理评论》投稿（nankai-business-review）
 
 ## 期刊定位
 
-国内**商学/组织管理**顶刊。学科底色是**管理学理论建构**：战略管理、组织行为、人力资源、市场营销、公司治理、创业。与《管理世界》相比更"学院派管理学"，与《管理科学学报》相比更"行为/理论"而非"数理优化"。核心评判：**理论贡献 + 中国情境 + 方法规范（问卷实证 / 多案例）。**
+教育部主管、南开大学主办（1998 年创刊，现为月刊），**商学/组织管理**期刊。学科底色是**管理学理论建构**：战略管理、组织行为、人力资源、市场营销、公司治理、创业。与《管理世界》相比更"学院派管理学"，与《管理科学学报》相比更"行为/理论"而非"数理优化"。核心评判：**理论贡献 + 中国情境 + 方法规范（问卷实证 / 多案例）。**
 
 ## 触发时机
 
@@ -22,12 +22,13 @@ description: Use when targeting 《南开管理评论》(Nankai Business Review)
 2. **战略与创业**：战略选择、动态能力、商业模式、创业过程
 3. **市场营销**：消费者行为、品牌、渠道、数字营销
 4. **公司治理**：董事会、股权、高管激励（偏管理学视角而非纯财务）
+5. **官网另列的收稿领域**：财务与会计、运营管理、国际商务、电子商务、旅游与服务等；方法含实证、案例、实验和模型
 
 ## 方法与规范
 
 - **问卷实证**：量表需有信度（Cronbach's α、CR）、效度（收敛/区分效度、AVE）、共同方法偏差检验（Harman/标记变量）
 - 模型多为**中介/调节/被调节的中介**（Bootstrap 检验间接效应）；多层数据用 HLM
-- 实验法日益受欢迎：操纵检验、随机化、效应量
+- 实验法：操纵检验、随机化、效应量
 - **质性研究**：多案例比较、扎根理论编码（开放-主轴-选择），讲清理论饱和与可信度
 - 重点不是因果识别的"干净"，而是**构念清晰 + 理论逻辑 + 测量规范**
 
@@ -36,18 +37,22 @@ description: Use when targeting 《南开管理评论》(Nankai Business Review)
 - 引言立**理论缺口**：现有理论解释不了什么，本文补什么命题
 - 假设推演：每条假设有理论机理支撑（而非"我觉得正相关"）
 - 讨论部分要回扣理论贡献（对哪个理论的扩展/边界条件/整合）
-- 中国情境是加分项：情境如何改变构念关系，提炼情境化理论
+- 写清中国情境：情境如何改变构念关系，提炼情境化理论
 
 ## 路由防误投
 
-- 本刊快速定位属于“管理科学与工商管理”通道；只有当稿件的核心贡献满足“组织、战略、创新管理、管理科学模型、系统工程或企业管理机制必须是核心贡献”时，才把 《南开管理评论》 作为首选。
-- 相近 profile 先比较：`modern-finance-and-economics`（《现代财经（天津财经大学学报）》） / `modern-financial-research`（《现代金融研究》） / `nankai-economic-studies`（《南开经济研究》） / `organization-and-management`（《组织与管理》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
+- 本刊快速定位属于“管理科学与工商管理”通道；只有当稿件的核心贡献满足“对工商管理理论（战略、创业、组织行为与人力、营销、公司治理等，见“选题偏好”）的贡献必须是核心”时，才把 《南开管理评论》 作为首选。
+- 相近 profile 先比较：`management-review`（《管理评论》） / `chinese-journal-of-management`（《管理学报》） / `foreign-economics-and-management`（《外国经济与管理》） / `business-management-journal`（《经济管理》）。若这些刊物的读者对象更贴近，不要因为名称、地区或变量相似而强行投本刊。
 - 常见误投：若只是宏观政策效果，比较经济/产业/公共管理刊。 正式建议前仍需进入官方核验清单。
 
 ## 官方核验清单
 
 - 正式给出投稿格式/流程建议前，先读取 `../../resources/source-basis.md` 和 `../../resources/official-source-map.md`，从其中的官方来源锚点或同一主办/出版体系入口开始核验，并在回答中说明核验日期。
-- 检索“《南开管理评论》 投稿须知 / 征稿简则 / 作者指南”，以官网、主办单位页面、采编系统或期刊官方 CNKI 页面为准
+- 官方投稿指南：https://nbr.nankai.edu.cn/nkglpl/site/menu/20250409113634001 ；作者投稿入口 https://nbr.nankai.edu.cn/nkglpl/author/login 。以下据该页（2026-12-27 重读）及 `Nankai-Business-Review-Skills/resources/official-source-map.md`（核验日期 2026-11-24）
+- 截至该日已核实：外审材料不得出现任何个人信息，基金只在系统中填写；正文 1.5万—2万字为宜；中文标题不超过 20 个字、关键词 3-6 个，摘要字数官网未规定；参考文献顺序编号、一般不超过 60 篇
+- 须另附投稿信（写明研究方法、创新点、不足与局限）和作者学术简历；案例论文加附一页“案例研究贡献说明”。费用官网投稿指南未提
+- 刊期：官网过刊目录 https://nbr.nankai.edu.cn/nkglpl/issue/browser 2026 年已列到第 12 期，国家哲学社会科学文献中心也标为月刊；旧资料中的“双月刊”已过时
+- 完整投稿流程：安装 `nankai-business-review-skills`（入口 `nbr-workflow`）
 - 核对是否要求匿名正文、作者信息页、基金信息单列、摘要/关键词/JEL 或中图分类号、图表/参考文献格式
 - 核对是否有数据、程序、补充材料、版权协议、不收费声明或特殊栏目要求
 - 若本 skill 与最新官方要求冲突，以官方要求为准

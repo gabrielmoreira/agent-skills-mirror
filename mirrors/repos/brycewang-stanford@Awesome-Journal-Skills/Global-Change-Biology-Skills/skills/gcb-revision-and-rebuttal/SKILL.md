@@ -28,7 +28,7 @@ stay consistent with the **archived data and code**.
    figure/panel/equation/line; where you disagree, ground the pushback in the mechanism, the experimental
    or modelling design, or the data — a defensible biogeochemical argument lands better than a reflexive
    concession that erodes the result.
-4. **Defend mechanism, scale, and uncertainty head-on.** GCB referees routinely press on extrapolation
+4. **Defend mechanism, scale, and uncertainty head-on.** Expect questions on extrapolation
    from plot to ecosystem/biome, on confounding and pseudoreplication, and on whether uncertainty was
    propagated — meet each with a new robustness, sensitivity, or ensemble analysis rather than prose.
 5. **Surface reviewer disagreements rather than papering over them.** When two referees pull in opposite
@@ -93,7 +93,7 @@ cites the new panel and line; the archived code is re-tagged so the figures repr
 【Mechanism/scale/uncertainty】defended with added analyses? [Y/N]
 【Reviewer conflicts】reconciled and explained to editor? [Y/N]
 【Archive updated】data/code DOI + availability statement in sync? [Y/N]
-【Next】resubmit via ScholarOne
+【Next】resubmit via the journal's submission portal, with a graphical abstract
 ```
 
 ## Supplementary resources

@@ -402,7 +402,8 @@ open-artifacts sync art_0mwrwt1jtf8c269e185698c2e --local
   the folder. If both change the same file at the same moment, the site's version stays and yours is kept in
   `_agent/conflicts/` in the folder; the agent is told.
 - It becomes a local copy again by itself, 30 minutes after its last page closed and its last change. `--local` does it
-  now.
+  now, and so does **Work on a local copy** in the title's menu on the site's page
+  ([more](sharing.md#a-local-copy-on-your-computer)). The daemon keeps running until then.
 - For a [Data](types/data.md) dashboard whose **Refresh** other people press on the site, `--live` is the better choice:
   its queries run on your computer, and a local copy hears of the press only at its next sync.
 - While the site cannot be reached, `/a/<id>` on your computer shows the folder as it is, and changes wait. What is

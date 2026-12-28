@@ -89,6 +89,12 @@ GET https://open-artifacts.ai/api/v1/stats/templates
 It sends nothing of yours. While the statistics are off, or before you were told of them, it is not asked, and no counts
 are shown.
 
+### Not part of the statistics
+
+The list of official templates comes from GitHub. The first time, when GitHub does not give it, a copy is read from
+`https://open-artifacts.ai/templates/official.json`. That is a plain download: it sends nothing of yours, nothing is
+counted from it, and the switch below does not affect it.
+
 ## What is never sent
 
 - What is in your artifacts, their titles, folders and file names.

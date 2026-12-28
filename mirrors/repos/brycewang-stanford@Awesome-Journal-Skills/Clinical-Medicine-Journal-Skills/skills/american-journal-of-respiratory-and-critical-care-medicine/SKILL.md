@@ -65,8 +65,8 @@ the live AJRCCM author instructions.
 ## Structure & house style
 
 - ATS format with a structured abstract and an "At a Glance Commentary" / scientific
-  knowledge statement; re-check current article types (Original Article, Concise
-  Clinical Study, etc.) and limits on the live guide.
+  knowledge statement (requested at revision for Original Research); re-check current
+  article types (Original Research, Research Letter, Meta-Analysis/Systematic Review, etc.) and limits on the live guide.
 - The introduction frames the biological or clinical gap; the discussion states the
   mechanistic insight or practice implication plainly and bounds overreach.
 - A CONSORT/STROBE/PRISMA flow diagram is expected for the relevant clinical design;
@@ -79,8 +79,18 @@ the live AJRCCM author instructions.
 - Before giving submission-ready advice, read `../../resources/source-basis.md` and
   `../../resources/official-source-map.md`; start from the ICMJE/EQUATOR and ATS anchors,
   then cite the current AJRCCM page you checked.
-- Search the live site for "AJRCCM American Thoracic Society instructions for authors"
-  and follow the current version.
+- Official author guidelines: https://academic.oup.com/ajrccm/pages/author-guidelines (read
+  2026-12-27 in the archive snapshot of 2026-10-17; the live site refuses automated reads). Oxford University Press has published the ATS journals since 2026; older
+  atsjournals.org author pages are superseded.
+- Verified essentials, as of that snapshot:
+  - Original Research: 3,500 words, 50 references, no figure/table limit; structured abstract of
+    up to 250 words (Rationale, Objectives, Methods, Measurements and Main Results, Conclusions).
+  - At a Glance Commentary (up to 200 words) is required for Original Research revisions only.
+  - Single-anonymized review; the cover letter must state that no research was funded by tobacco
+    industry sources and disclose preprints and AI use. A conflicts-of-interest paragraph is
+    needed, but ICMJE forms are no longer required (since June 1, 2026).
+  - Publication fee on acceptance under the standard license: $2,240 (ATS members) or $2,800
+    (non-members), not levied when an open-access fee is paid; no page or color charges.
 - Re-check article types, abstract and At-a-Glance format, and word/figure/reference limits.
 - Confirm trial registration, the reporting checklist (CONSORT/STROBE/PRISMA/ARRIVE),
   data/code-availability, and protocol/SAP submission.
@@ -93,10 +103,10 @@ the live AJRCCM author instructions.
 
 - [ ] The study delivers a clear mechanistic insight or practice-changing respiratory/critical-illness finding.
 - [ ] Clinical endpoints are prespecified and powered; trials are registered with the number in the manuscript.
-- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/ARRIVE) is completed and attached.
+- [ ] The correct reporting checklist (CONSORT/STROBE/PRISMA/ARRIVE) is completed and ready to supply (for randomized trials the guide asks for it on request).
 - [ ] Basic/translational work shows controls, biological replication, and model validation.
 - [ ] Mechanistic claims rest on perturbation evidence and are anchored to human relevance.
-- [ ] IRB/consent, IACUC (if animal), ICMJE disclosures, and a data-availability statement are prepared.
+- [ ] IRB/consent, IACUC (if animal), a conflicts-of-interest paragraph, and a data-availability statement are prepared.
 
 ## Common desk-reject triggers
 
@@ -104,14 +114,16 @@ the live AJRCCM author instructions.
 - Association-only biomarker or -omics studies with no validation cohort or functional follow-up.
 - Animal/cell work without disease relevance, replication, or ARRIVE-aligned rigor.
 - Missing trial registration, protocol, or the required reporting checklist.
-- Narrow ICU-management question better served by an intensive-care journal, or a purely clinical trial with limited mechanistic depth.
+- Narrow ICU-management question better served by an intensive-care journal.
 
 ## Re-routing decision
 
-- High-impact respiratory clinical trial without a mechanistic core → `the-lancet-respiratory-medicine`.
+- Respiratory clinical trial aimed first at a Lancet-family clinical readership (AJRCCM itself says it is particularly interested in clinical trials) → `the-lancet-respiratory-medicine`.
 - ICU-management / organ-support focus over pulmonary biology → `critical-care-medicine`.
 - Perioperative respiratory or sedation/ventilation in surgery → `anesthesiology` / `jama-surgery`.
 - Broad practice-changing significance beyond pulmonology → general medicine (`jama` / NEJM / The Lancet in the natural-science bundle).
+- Lung work that is entirely or mainly cell and molecular biology → the ATS companion title
+  American Journal of Respiratory Cell and Molecular Biology (no profile in this bundle).
 - Pure basic immunology/cell biology with no lung-disease anchor → a basic-science venue in the natural-science bundle.
 
 ## Output format

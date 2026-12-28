@@ -31,21 +31,21 @@ reaching population scientists and respecting the format — not about generatin
 ## Format to the house style
 
 - **References**: **loosely APA** (author-date); keep one consistent style (manage with Zotero/BibTeX).
-  Articles **recommend <= 75 references**; Notes/Commentaries **<= 15**. References excluded from the
-  word count.
+  Articles **recommend <= 75 references**; Notes/Commentaries **<= 15**. They are listed after
+  the main text; the official word-count exclusions do not name them.
 - **Front matter**: **abstract <= 200 words**; **up to 5 keywords/phrases**; **3-5 highlights**, each a
   complete sentence **<= 85 characters** including spaces.
 - **Spelling**: Merriam-Webster conventions.
 - **Anonymize**: review is **double-blind** — avoid self-identifying references ("as we showed in…")
   and strip identifying file metadata (see `demog-submission`).
 
-## Fit the limits (main-text counts exclude abstract, keywords, footnotes, acknowledgments, references)
+## Fit the limits (main-text counts exclude abstract, keywords, footnotes, acknowledgments)
 
 - Move full life tables, sensitivity grids, and extended results to the **online appendix**.
 - Cut throat-clearing and literature dumps; engage the demographic conversation, not every paper (see
   `demog-literature-positioning`).
 - Prefer one decisive figure (a Lexis surface, an age schedule) to three redundant tables.
-- Keep within the **table/figure limit** (~8 for Articles, 4 for Notes — see `demog-tables-figures`).
+- Keep within the **table/figure limit** (8 combined for Articles, 4 for Notes — see `demog-tables-figures`).
 
 ## Anti-patterns
 
@@ -57,7 +57,7 @@ reaching population scientists and respecting the format — not about generatin
 
 ## Calibration anchor: write the population process, not the association
 
-Demography, the open-access flagship of the Population Association of America at Duke University Press,
+Demography, the flagship of the Population Association of America at Duke University Press,
 reads as population science when the prose names a *process* — fertility, mortality, migration, family
 formation, or compositional change — and the quantity that measures it. Two illustrative rewrites
 (language invented to show the move):

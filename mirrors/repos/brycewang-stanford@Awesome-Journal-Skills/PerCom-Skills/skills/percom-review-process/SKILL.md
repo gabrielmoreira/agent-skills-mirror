@@ -22,10 +22,12 @@ on what it submitted, with one bounded chance to answer questions.
   to publication are **early-rejected** and notified (PerCom 2027: ~20 November 2026), so authors
   can improve and target another venue promptly. There is **no rebuttal** for these papers.
 - **Rebuttal (bounded).** Papers with **at least one "weak accept"** (a reviewer sees a path) are
-  **invited to submit a rebuttal** (~26 November 2026) addressing explicit reviewer questions. The
+  **invited to submit a rebuttal** (27 November 2026) addressing explicit reviewer questions. The
   rebuttal resolves misunderstandings and clarifies; **new experiments are not expected.**
-- **Final decision** (accept / reject) follows TPC discussion; notification PerCom 2027:
-  ~18 December 2026. Accepted papers publish in **IEEE Xplore**.
+- **Final decision** (accept / reject) follows a discussion moderated by a meta-reviewer, with an online
+  TPC meeting for papers without consensus; notification PerCom 2027:
+  18 December 2026. Accepted papers publish in **IEEE Xplore** and are presented as an *interactive*
+  (longer) or *spotlight* (brief) talk plus a poster.
 
 ## Reading a decision against the stages
 
@@ -36,7 +38,7 @@ on what it submitted, with one bounded chance to answer questions.
 | Accept | Contribution and evaluation hold | Camera-ready + dataset release; do not reopen scope |
 | Reject after rebuttal | Doubts not resolved, or discussion turned | Use the reviews to rework; the study likely needs stronger cross-subject or deployment evidence |
 
-The strategic reading: because the rebuttal cannot add experiments, **write the initial submission
+The strategic reading: because the rebuttal is not expected to add experiments, **write the initial submission
 so its weakest point is a *misreading you can correct* or a *clarification you can give*, not a
 missing experiment.** The process rewards papers that arrive complete and only need
 disambiguating.
@@ -85,8 +87,8 @@ in the paper**.
 
 ## Misreadings to avoid
 
-- **Treating the rebuttal as a revision** — you cannot add experiments; you can only clarify and
-  correct.
+- **Treating the rebuttal as a revision** — additional experiments are not expected; use it to
+  clarify and correct.
 - **Assuming every paper gets a rebuttal** — the early-rejection gate ends many papers first.
 - **Treating the rebuttal as a debate** — the TPC discussion decides; your text is evidence for an
   advocate, not a closing argument.
