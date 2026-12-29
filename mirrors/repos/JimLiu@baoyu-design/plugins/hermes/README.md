@@ -147,7 +147,8 @@ set). A classic CLI session has no key, and the tools use its session id instead
 
 Settings, all optional: `OPEN_ARTIFACTS_CLI` (how to run the command line instead of the runtime the folder carries, e.g. `npx @openartifactsai/cli`),
 `OPEN_ARTIFACTS_HERMES_AGENT_NAME` (what the Shell calls the agent, default `Hermes`), `OPEN_ARTIFACTS_HERMES_DATA`
-(where it keeps its sessions), `OPEN_ARTIFACTS_HERMES_DISABLE` (load nothing). To check a session, run
+(where it keeps its sessions), `OPEN_ARTIFACTS_HERMES_DISABLE` (load nothing; `OPEN_ARTIFACTS_PLUGIN=off` does the same for
+[any app's plugin](../README.md#off-in-one-session)). To check a session, run
 `open-artifacts doctor --harness hermes --session <session key or id>`.
 
 ## Multiple profiles in one gateway

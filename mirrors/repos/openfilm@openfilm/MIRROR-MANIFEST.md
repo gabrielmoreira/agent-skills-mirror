@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openfilm/openfilm` — 26 default patterns, 0 followed patterns, 17 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,22 +60,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`plugins/asana/skills/asana/SKILL.md`](plugins/asana/skills/asana/SKILL.md) |
-| 3 | ✓ | [`plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md`](plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md) |
-| 4 | ✓ | [`plugins/blender/skills/blender/SKILL.md`](plugins/blender/skills/blender/SKILL.md) |
-| 5 | ✓ | [`plugins/box/skills/box/SKILL.md`](plugins/box/skills/box/SKILL.md) |
-| 6 | ✓ | [`plugins/browser/skills/browser/SKILL.md`](plugins/browser/skills/browser/SKILL.md) |
-| 7 | ✓ | [`plugins/canvas/skills/canvas/SKILL.md`](plugins/canvas/skills/canvas/SKILL.md) |
-| 8 | ✓ | [`plugins/cut/skills/cut/SKILL.md`](plugins/cut/skills/cut/SKILL.md) |
-| 9 | ✓ | [`plugins/davinci-resolve/skills/davinci-resolve/SKILL.md`](plugins/davinci-resolve/skills/davinci-resolve/SKILL.md) |
-| 10 | ✓ | [`plugins/film/skills/film/SKILL.md`](plugins/film/skills/film/SKILL.md) |
-| 11 | ✓ | [`plugins/iqiyihao/skills/iqiyihao/SKILL.md`](plugins/iqiyihao/skills/iqiyihao/SKILL.md) |
-| 12 | ✓ | [`plugins/jianying/skills/jianying/SKILL.md`](plugins/jianying/skills/jianying/SKILL.md) |
-| 13 | ✓ | [`plugins/media/skills/media/SKILL.md`](plugins/media/skills/media/SKILL.md) |
-| 14 | ✓ | [`plugins/shopify/skills/shopify/SKILL.md`](plugins/shopify/skills/shopify/SKILL.md) |
-| 15 | ✓ | [`plugins/sound/skills/sound/SKILL.md`](plugins/sound/skills/sound/SKILL.md) |
-| 16 | ✓ | [`plugins/wecom/skills/wecom/SKILL.md`](plugins/wecom/skills/wecom/SKILL.md) |
-| 17 | ✓ | [`skills/openfilm/SKILL.md`](skills/openfilm/SKILL.md) |
+| 2 | ✓ | [`plugins/after-effects/skills/after-effects/SKILL.md`](plugins/after-effects/skills/after-effects/SKILL.md) |
+| 3 | ✓ | [`plugins/asana/skills/asana/SKILL.md`](plugins/asana/skills/asana/SKILL.md) |
+| 4 | ✓ | [`plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md`](plugins/baidu-netdisk/skills/baidu-netdisk/SKILL.md) |
+| 5 | ✓ | [`plugins/blender/skills/blender/SKILL.md`](plugins/blender/skills/blender/SKILL.md) |
+| 6 | ✓ | [`plugins/box/skills/box/SKILL.md`](plugins/box/skills/box/SKILL.md) |
+| 7 | ✓ | [`plugins/browser/skills/browser/SKILL.md`](plugins/browser/skills/browser/SKILL.md) |
+| 8 | ✓ | [`plugins/canvas/skills/canvas/SKILL.md`](plugins/canvas/skills/canvas/SKILL.md) |
+| 9 | ✓ | [`plugins/capcut/skills/capcut/SKILL.md`](plugins/capcut/skills/capcut/SKILL.md) |
+| 10 | ✓ | [`plugins/computer/skills/computer/SKILL.md`](plugins/computer/skills/computer/SKILL.md) |
+| 11 | ✓ | [`plugins/cut/skills/cut/SKILL.md`](plugins/cut/skills/cut/SKILL.md) |
+| 12 | ✓ | [`plugins/davinci-resolve/skills/davinci-resolve/SKILL.md`](plugins/davinci-resolve/skills/davinci-resolve/SKILL.md) |
+| 13 | ✓ | [`plugins/film/skills/film/SKILL.md`](plugins/film/skills/film/SKILL.md) |
+| 14 | ✓ | [`plugins/godot/skills/godot/SKILL.md`](plugins/godot/skills/godot/SKILL.md) |
+| 15 | ✓ | [`plugins/houdini/skills/houdini/SKILL.md`](plugins/houdini/skills/houdini/SKILL.md) |
+| 16 | ✓ | [`plugins/iqiyihao/skills/iqiyihao/SKILL.md`](plugins/iqiyihao/skills/iqiyihao/SKILL.md) |
+| 17 | ✓ | [`plugins/jianying/skills/jianying/SKILL.md`](plugins/jianying/skills/jianying/SKILL.md) |
+| 18 | ✓ | [`plugins/media/skills/media/SKILL.md`](plugins/media/skills/media/SKILL.md) |
+| 19 | ✓ | [`plugins/premiere-pro/skills/premiere-pro/SKILL.md`](plugins/premiere-pro/skills/premiere-pro/SKILL.md) |
+| 20 | ✓ | [`plugins/shopify/skills/shopify/SKILL.md`](plugins/shopify/skills/shopify/SKILL.md) |
+| 21 | ✓ | [`plugins/sound/skills/sound/SKILL.md`](plugins/sound/skills/sound/SKILL.md) |
+| 22 | ✓ | [`plugins/unity/skills/unity/SKILL.md`](plugins/unity/skills/unity/SKILL.md) |
+| 23 | ✓ | [`plugins/unreal-engine/skills/unreal-engine/SKILL.md`](plugins/unreal-engine/skills/unreal-engine/SKILL.md) |
+| 24 | ✓ | [`plugins/wecom/skills/wecom/SKILL.md`](plugins/wecom/skills/wecom/SKILL.md) |
+| 25 | ✓ | [`skills/openfilm/SKILL.md`](skills/openfilm/SKILL.md) |
 
 ---
 

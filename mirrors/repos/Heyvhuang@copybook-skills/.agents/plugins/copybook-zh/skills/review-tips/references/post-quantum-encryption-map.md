@@ -1,6 +1,6 @@
 # Post-quantum encryption map for your codebase
 
-Code that still relies on RSA, ECC or Diffie-Hellman: one row per use with its post-quantum replacement, long-lived secrets first.
+Your code still relies on RSA, ECC or Diffie-Hellman: get one row for each use with its replacement, long-lived secrets first.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 # Blast radius, red team and 3 more prompts
 
-'Fix this bug' hands you defaults: what your diff touches, an end-to-end goal, a red-teamed plan, a user walk, a thinking budget.
+'Fix this bug' gets you default answers: 5 prompts to map what a change touches, attack your plan or do a real user walk.
 
 ## Steps
 

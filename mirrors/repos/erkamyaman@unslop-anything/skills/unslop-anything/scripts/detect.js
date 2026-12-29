@@ -4691,6 +4691,19 @@ function isGlowValue(value, stack) {
 
 const SCAN_BUDGET = 10_000_000;
 
+// A library's own row or card is a plain box, and one of these props turns it into a real button or link.
+const REAL_CONTROL = [
+  [/^<ListItem\b/, /\s(?:(?:href|to)\s*=|(?:button|link)(?=[\s=\/>]))/],
+  [/^<(?:IonItem|ion-item|IonCard|ion-card)\b/, /(?:^|[\s{:[])(?:href|attr\.href|routerLink|router-link|to)\]?\s*=|[\s:[]button(?=[\s=\]\/>])/],
+  [/^<(?:ElMenuItem|el-menu-item)\b/, /(?:^|[\s{:[])(?:href|attr\.href|route|to)\]?\s*=/],
+  [/^<(?:VanCell|van-cell)\b/, /[\s:](?:(?:href|to|url)\s*=|(?:is-link|isLink|clickable)(?=[\s=\/>]))/],
+  [/^<(?:ListGroupItem|ListGroup\.Item|BListGroupItem|b-list-group-item)\b/, /(?:^|[\s{:[])(?:href|attr\.href|to)\]?\s*=|[\s:](?:action|button)(?=[\s=\/>])/],
+  [/^<(?:NzListItem|nz-list-item)\b/, /(?:^|[\s{:[])(?:href|attr\.href|routerLink|nzHref|to)\]?\s*=/],
+  [/^<(?:NListItem|n-list-item|AListItem|a-list-item|TListItem|t-list-item|VCard|v-card|UCard|u-card|BCard|b-card)\b/, /(?:^|[\s{:[])(?:href|attr\.href|to)\]?\s*=/],
+];
+// `tag` in the Vue libraries and `as` in Nuxt UI and React Bootstrap pick the element these render.
+const PICKS_ELEMENT = /^<(?:VCard|v-card|QCard|q-card|NCard|n-card|UCard|u-card|BCard|b-card|ListGroupItem|ListGroup\.Item|BListGroupItem|b-list-group-item)\b/;
+
 // input:-webkit-autofill { -webkit-background-clip: text } clips away the browser's autofill color. No gradient is drawn.
 function hidesAutofillBackground(code, index) {
   const before = code.slice(Math.max(0, index - 1000), index);
@@ -10016,16 +10029,23 @@ const rules = [
       // Each opening tag is read to its real end first, so an arrow function in an earlier
       // attribute (`onKeyDown={(e) => ...}`) does not hide the click handler after it.
       // An icon written as <i> (Font Awesome, Bootstrap Icons) or an inline <svg> with a click
-      // handler is just as unreachable by keyboard (#358); <input>, <iframe> and <svgIcon> are other tags.
+      // handler is just as unreachable by keyboard (#358), and so are a <canvas>, a <video> and a <picture>;
+      // <input>, <iframe> and <svgIcon> are other tags.
       // A tiny text link is often an inline <small> or <strong> with the handler on it, which the
-      // browser does not focus either. A clickable <Card> or <Paper> renders a div too.
+      // browser does not focus either. A clickable <Card> or <Paper> renders a div too, and so do the rows
+      // and cards of the component libraries below, unless a prop turns them into a control (REAL_CONTROL).
       const budget = { spent: 0 };
       const quoted = [];
       let quotedIdx = 0;
+      const flowbite = /["']flowbite-react\b/.test(code);
+      const action = /\s(?:on[cC]lick|@click|v-on:click|on:click|\(click\))\s*=\s*["'{]\s*(?:\(\w*\)\s*=>\s*)?([\w$.]+)/;
+      let buttonActions = null;
+      let menus = null;
+      let horizontal = false;
       // MUI and Chakra layout components (Box, Stack, Flex, Grid, Typography) render a div, p or span (#713),
       // and so do Chakra's HStack, VStack, Center and Text and Mantine's Group and Center (#1103).
       // A list or description list (an FAQ as <dt onClick>) is no more reachable than an <li> (#849).
-      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|aside|main|nav|address|small|strong|em|b|i|svg|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip|List\.Item|Card\.Body|Tabs\.Tab|Menu\.Item|Accordion\.Item)(?=[\s/>])/, code)) {
+      for (const m of matches(/<(?:div|span|li|ul|ol|dl|dt|dd|td|th|tr|img|a|article|section|h[1-6]|p|header|footer|figure|aside|main|nav|address|small|strong|em|b|i|svg|picture|video|canvas|mark|code|time|blockquote|abbr|cite|kbd|samp|sub|sup|del|ins|Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip|VanCard|van-card|Card\.Root|FastCard|fast-card|BCard|b-card|PCard|p-card|TCard|t-card|UCard|u-card|NzCard|nz-card|mat-card|sl-card|ACard|a-card|NCard|n-card|NzListItem|nz-list-item|TListItem|t-list-item|ElCard|el-card|VCard|v-card|QCard|q-card|TableRow|IonCard|ion-card|ListGroupItem|ListGroup\.Item|BListGroupItem|b-list-group-item|VanCell|van-cell|AListItem|a-list-item|NListItem|n-list-item|ElMenuItem|el-menu-item|IonItem|ion-item|ListItem|List\.Item|Card\.Body|Tabs\.Tab|Menu\.Item|Accordion\.Item)(?=[\s/>])/, code)) {
         while (quotedIdx < quoted.length && quoted[quotedIdx][1] <= m.index) quotedIdx++;
         if (quotedIdx < quoted.length && m.index >= quoted[quotedIdx][0]) continue;
         if (budget.spent > SCAN_BUDGET) break;
@@ -10068,9 +10088,35 @@ const rules = [
         // The attribute names come from `top`, so an `href=` written inside another attribute's
         // quoted text (`title="Use href=/plans"`) does not exempt the anchor.
         if (/^<a\b/.test(tag) && /(?:^|[\s{:[])(?:href|attr\.href|routerLink)\]?\s*=/.test(top)) continue;
+        if (REAL_CONTROL.some(([name, prop]) => name.test(tag) && prop.test(top))) continue;
+        if (
+          PICKS_ELEMENT.test(tag) &&
+          (/\s(?:tag|as)\s*=\s*(?:["']button["']|\{\s*(?:["'`]button["'`]|[\w.]*(?:Button|Link))\s*\})/.test(tag) ||
+            (/\s(?:tag|as)\s*=\s*["']a["']/.test(tag) && /[\s:]href\s*=/.test(top)))
+        ) {
+          continue;
+        }
+        // Flowbite React's ListGroupItem is always a button.
+        if (flowbite && /^<ListGroupItem\b/.test(tag)) continue;
+        // Element Plus gives the items of a horizontal menu focus and keys itself.
+        if (/^<(?:ElMenuItem|el-menu-item)\b/.test(tag)) {
+          menus ??= [...code.matchAll(/<(?:ElMenu|el-menu)(?=[\s>])[^>]*/g)].reverse();
+          while (menus.length && menus.at(-1).index < m.index) horizontal = /\smode\s*=\s*["']horizontal["']/.test(menus.pop()[0]);
+          if (horizontal) continue;
+        }
+        // A canvas that takes focus and reads keys, and Fluent's selection row with onKeyDown, work by keyboard.
+        if (/^<canvas\b/.test(tag) && /(?:^|[\s{:[])(?:attr\.)?tab[iI]ndex\]?\s*=/.test(top) && /\s(?:on[kK]ey|@key|v-on:key|on:key|\(key)(?:[dD]own|[uU]p)/.test(top)) continue;
+        if (/^<TableRow\b/.test(tag) && /\sonKeyDown\s*=/.test(top)) continue;
+        // So does a video with controls, and one whose click only repeats a button beside it.
+        if (/^<video\b/.test(tag)) {
+          if (/[\s:[]controls(?=[\s=\]\/>])/.test(top)) continue;
+          buttonActions ??= new Set([...code.matchAll(/<[\w.-]*[bB]utton\b[^<]*/g)].map((b) => action.exec(b[0])?.[1]));
+          const handler = action.exec(tag)?.[1];
+          if (handler && buttonActions.has(handler)) continue;
+        }
         // MUI `component` and Chakra `as` pick the element rendered: a button, or an anchor with href, is a real control (#713).
         if (
-          /^<(?:Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip)\b/.test(tag) &&
+          /^<(?:Box|Stack|HStack|VStack|Center|Text|Group|Flex|Grid|Typography|Card|Paper|Avatar|Chip|Card\.Root|TableRow|ListItem)\b/.test(tag) &&
           /\s(?:component|as)\s*=/.test(top) &&
           // A spread written after the target can override it, so the explicit
           // value no longer decides what renders (review of #1026).

@@ -77,7 +77,7 @@ An exec import keeps the catalog bit only when replacing a document deleted in t
 Other exec imports, copies and duplicates start non-executable.
 Without a verified request or a bit to preserve, write `false`.
 For a new [counted exception](#exceptions-counted-by-tests), name the bit's source in the reason.
-Update `SANCTIONED_SITES` in [the test](tests/no-unchecked-executable-bit-write.uncached.test.mjs) and, for a new file, `SANCTIONED_WRITERS` in [the read declaration](tests/no-unchecked-executable-bit-write.reads.mjs).
+Update `SANCTIONED_SITES` in [the test](tests/no-unchecked-executable-bit-write.test.mjs) and, for a new file, `SANCTIONED_WRITERS` in [the read declaration](tests/no-unchecked-executable-bit-write.reads.mjs).
 
 ### `no-atomic-temp-prefix`
 
@@ -112,7 +112,7 @@ Retired names are only for recognizing or moving old data and reserving those na
 After pruning, the highest remaining `seq` can give the wrong document head.
 DocLog alone owns `doc_log_state`, head reads and inserts of updates and keyframes, including their chunks.
 Seed tests through DocLog unless the test needs a state it would refuse or one that predates it.
-A new log-seeding helper needs two entries, in the same order: its path excluded in [`scope.mjs`](scope.mjs) and listed in [`LOG_SEEDING_HELPERS`](tests/no-doclog-bypass.uncached.test.mjs).
+A new helper that has to write around DocLog needs two entries, in the same order: its path excluded in [`scope.mjs`](scope.mjs) and listed in [`LOG_SEEDING_HELPERS`](tests/no-doclog-bypass.test.mjs).
 
 ### `path-conditional-map-driven-origin`
 
@@ -128,7 +128,7 @@ Device settings stay on this computer but share the same file and writer.
 
 ### `no-personal-settings-startup-reader-import`
 
-Desktop main and the CLI's [startup settings module](../../packages/cli/src/settings-at-start.ts) need values before the background process can answer.
+Desktop main's [`personal-settings.ts`](../../packages/desktop/src/main/personal-settings.ts) and the CLI's [startup settings module](../../packages/cli/src/settings-at-start.ts) need values before the background process can answer.
 `readSettingsAtStart` is a read-only exception for those modules.
 Use the background process for live values and refuse any extra direct reader.
 
@@ -221,21 +221,21 @@ A test can import the barrel, but its mocks have to target the subpath productio
 
 For a missing module subpath, work in `packages/core/`.
 
-1. Add the module under `exports` in `package.json` with `@inkeep/source`, `development`, `types` and `default` in that order.
+1. Add the module under `exports` in `package.json` with `@inkeep/source`, `development` and `default` in that order.
    Name the subpath after the path under `src/` without the extension or a final `/index`.
 2. Add the source to the shared `entry` in `tsdown.config.ts` under the flat output name used by `default`.
 3. Import the subpath in [module-subpaths.test.ts](../../packages/core/tests/contract/module-subpaths.test.ts) and add it to `MODULE_SUBPATHS`.
    A module that only the `public-api` barrel exports also needs its key in the list there that selects `publicApiBindings`, or the test compares it with the wrong barrel.
    Modules of the server and other packages with a barrel of their own have their own map in that file.
-4. Re-export its types from [subpath-types/consumer.ts](../../packages/core/tests/contract/subpath-types/consumer.ts) so `typecheck` and `check:dts` check the source and emitted declarations.
+4. Re-export its types from [subpath-types/consumer.ts](../../packages/core/tests/contract/subpath-types/consumer.ts) so `typecheck` checks the subpath against source.
 
 For a `.css` or `.woff` asset, set only `@inkeep/source` and `default` to the same file under `src/` and skip steps 2 through 4.
 
 ### `require-windowshide-on-spawn`
 
 **A GUI program can start with its first window hidden** if you hide the console.
-Use `startsGuiApp: true` with `spawnDetachedScrubbed` or `spawnDetachedScrubbedAndWait` in [detached-spawn.ts](../../packages/cli/src/utils/detached-spawn.ts).
-For a direct GUI launch, set `windowsHide: false` and name the executable in a [next-line exception](#suppression).
+To start one whose window must show, use `startsGuiApp: true` with `spawnDetachedScrubbed` or `spawnDetachedScrubbedAndWait` in [detached-spawn.ts](../../packages/cli/src/utils/detached-spawn.ts).
+To start one directly, set `windowsHide: false` and name the executable in a [next-line exception](#suppression).
 For a command that runs only on macOS or Linux, keep the harmless flag or explain in a next-line exception why it never runs on Windows.
 For an injected function also called `spawn`, explain in a next-line exception why it isn't `node:child_process` and check the real adapter.
 
@@ -258,6 +258,8 @@ A browser can leave `#`, `?` and `%` untouched in a fragment, so a working link 
 `app-route.ts` moves already encoded routes between address forms.
 
 ### `no-raw-route-hash-access`
+
+Write addresses through [app-route](../../packages/app/src/lib/app-route.ts) or the router. Calling `pushState` directly leaves the router without an index for Back. The [history rule](../../oxlint.config.ts) catches property access, but misses a method destructured from `history`.
 
 On the Cloud web a fragment can identify a heading on the current page.
 Pass an internal route through [routeHref](../../packages/app/src/lib/app-route.ts) before `window.open` or a new tab can reopen the same page.
@@ -312,7 +314,7 @@ If lint flags already translated copy named `error`, call it `errorCopy` or expl
 
 The [theme shim](../../packages/app/src/lib/pierre-theming-themes-shim.ts) ships no fallback themes, so a missing theme can leave the pane blank.
 A split diff puts the sides in separate trees and can make the stepper count more changes than it can reach.
-Check the rendered theme and unified layout as in [ActivityPanelDiffView.browser.test.tsx](../../packages/app/src/components/ActivityPanelDiffView.browser.test.tsx), even for renderers outside the lint rule.
+Check the rendered theme, and for a diff the unified layout, as in [ActivityPanelDiffView.browser.test.tsx](../../packages/app/src/components/ActivityPanelDiffView.browser.test.tsx), even for renderers outside the lint rule.
 
 ### `no-fixed-palette-color`
 
@@ -377,6 +379,8 @@ A trash icon alone stays `ghost` with an accessible label.
 
 ### `no-hand-rolled-spinner`
 
+Use `<Button pending>` for an action in progress. Give a standalone `Spinner` an `aria-label` naming what is loading. Leave one beside text, or one that marks a background refresh of what is already shown, silent.
+
 Slowing `animate-spin` still leaves a loading indicator that can spin through reduced motion.
 For a rotation unrelated to loading, put the class attribute on its own line with a [next-line reason](#suppression) immediately above it.
 
@@ -395,7 +399,7 @@ Keep production loads deferred until render or an explicit preload.
 ### Playwright fixed waits
 
 A delay that gives the UI time to catch up can still expire under load.
-See [the config rule's cases](../oxlint-config-bans.uncached.test.mjs).
+See [the config rule's cases](../oxlint-config-bans.test.mjs).
 
 ### `playwright-prefer-to-have-count`
 
@@ -452,9 +456,9 @@ Include the closest valid example to a violation.
 
 ### 5. Author the fixture-file test
 
-Use [the microcopy test](tests/microcopy-ellipsis.uncached.test.mjs) as the template for `tests/<rule-name>.uncached.test.mjs`.
-For a TypeScript rule, name the test `tests/<rule-name>.uncached.test.ts`.
-Run the test in the uncached tier so [lintOkRulesFixture](../../test-support/read-ok-rules-config.test-helper.ts) receives the shared fixture report.
+Use [the microcopy test](tests/microcopy-ellipsis.test.mjs) as the template for `tests/<rule-name>.test.mjs`.
+For a TypeScript rule, name the test `tests/<rule-name>.test.ts`.
+Lint the fixture through [lintOkRulesFixture](../../test-support/read-ok-rules-config.test-helper.ts), with every rule on.
 If several rules lose diagnostics on one fixture, check for a thrown rule or a parse failure before changing expectations.
 
 1. Filter the fixture diagnostics by `ok(<rule-name>)` and assert the exact `line:column` list with the message branch at each position when messages differ.
@@ -471,7 +475,7 @@ If several rules lose diagnostics on one fixture, check for a thrown rule or a p
 Run these steps from the OpenKnowledge root.
 
 1. Run `pnpm run lint:oxlint` and confirm the rule loads and the main lint stays clean.
-2. Run `pnpm exec vitest run --config vitest.uncached.config.ts <rule-name>` and confirm the fixture test passes.
+2. Run `pnpm exec vitest run --config vitest.scripts.config.ts <rule-name>` and confirm the fixture test passes.
 3. Once during development, temporarily break the predicate and rerun the test.
    Confirm it fails, restore the predicate and rerun to confirm it passes.
 4. Once, add a positive fixture case without adding its position to the test.

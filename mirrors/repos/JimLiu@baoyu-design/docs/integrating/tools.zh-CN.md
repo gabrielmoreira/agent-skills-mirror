@@ -14,6 +14,9 @@ daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；
 | `ArtifactData` | `get`、`list`、`query`、`set`、`update`、`delete`、`str_replace`、`batch` | 带数据存储的类型（白板、看板、短片）里的文档 |
 | `ArtifactComments` | `read`、`reply`、`resolve`、`reopen`、`wait` | 页面上的评论线程；`thread_id` 可以是 id、唯一前缀或编号（`"#12"`），`read` 给出每个线程的编号 `n` 和消息的 `annotation`（标注，以及 `picture`：作品文件夹里的一张 PNG，在这台电脑上是绝对路径；通过站点的远程 MCP 时是作品文件夹下的路径）。用户没有发给 Agent 的线程，只有带 `asked_in: "chat"` 才能回复、`resolve` 或 `reopen`：Agent 以此声明用户在对话里要求过 |
 
+读本地文档时，`Artifact {action: "read", url}` 在文件列表前返回 `send_targets` 和 `send_hint`。
+只读会话（`modify: false`）也能查看目标。此时摘要和[完整的发送表单](../agent-guide.zh-CN.md#把文档发到别的服务send)中，每个目标都是 `allowed: false`。
+
 ### 版本历史
 
 `Artifact {action: "history", url, all?}` 按新到旧列出作品的版本，编号和页面 History 面板里的一致：`n`、时间

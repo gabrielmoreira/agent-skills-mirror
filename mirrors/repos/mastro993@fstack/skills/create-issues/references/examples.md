@@ -4,7 +4,7 @@ One per tier, plus a bug, from one grocery-ordering app.
 
 ## XS: delivery fee on the receipt
 
-About 40 lines in one module. Triggers: none. One issue, minimal template: "Receipts show the delivery fee".
+About 40 lines in one module. Triggers: none. One issue: "Receipts show the delivery fee".
 
 ## S: favourite shops
 

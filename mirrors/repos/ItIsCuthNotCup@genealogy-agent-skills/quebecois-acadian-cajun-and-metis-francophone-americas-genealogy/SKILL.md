@@ -1,35 +1,39 @@
 ---
 name: quebecois-acadian-cajun-and-metis-francophone-americas-genealogy
 description: >-
-  Evidence-first genealogy protocol for Québécois (Canadien), Acadian, Cajun,
-  Franco-American (New England/Midwest), Franco-Ontarian, Louisiana Creole
-  (Gens de couleur libres), and Red River / Western Métis lineages across North
-  America. Covers Quebec/Acadian dit-names, female maiden-name persistence in
-  Catholic registers, New England/Midwest literal English translations/calques
-  and phonetic Anglicizations (Boisvert->Greenwood, Courtemanche->Shortsleeve,
-  Beauchamp->Fairfield, Ouellet->Willett, Gauthier->Gokey, Hébert->Abare),
-  the 1755 Grand Dérangement deportation corridors, 1767 Belle-Île-en-Mer and
-  Nantes/Châtellerault rolls, the 1785 7-Ship Spanish Convoy to Louisiana,
-  Filles du Roi (1663-1673) & BAnQ notarial contrats de mariage, Gens de
-  couleur libres (f.m.c./f.w.c.), LAC Métis Scrip (RG 15), extreme founder
-  endogamy / pedigree collapse warnings, and strict anti-myth & living-privacy
-  firewalls. Bundles a 100% stdlib Python 3.10+ CLI with 4 verified live
-  HTTP-200 APIs and 3 deterministic forensic/routing subcommands.
+  Evidence-first, Free-First genealogy protocol for Québécois (Canadien),
+  Acadian, Cajun, Franco-American (New England/Midwest), Franco-Ontarian,
+  Louisiana Creole (Gens de couleur libres), and Red River / Western Métis
+  lineages across North America. Leads with 100% FREE original-act archives
+  (FamilySearch Quebec Catholic Parish Registers 1621–1979, free BAnQ Numérique
+  greffes & notarial acts, free BAnQ card -> remote PRDH-IGD, free Fichier
+  Origine, free LAC censuses & live WikiTree primary-pointer extraction) before
+  optional paid/society conveniences (SGVQ / GénéalogieQuébec / BMS2000),
+  enforces inspecting actes originaux and cross-checking sources over secondary
+  trees (NosOrigines/WikiTree/Tanguay), and bundles a 100% stdlib Python 3.10+
+  CLI with 5 verified live HTTP-200 APIs and 4 deterministic forensic/handoff
+  subcommands (88 dit-clusters, 76 English calques, 1755 Grand Dérangement &
+  1785 7-Ship Convoy, bilingual Acte Original checklist).
 ---
 
 # Québécois, Acadian, Cajun, Franco-American, Creole & Métis Genealogy
 
 ## Overview
 
-Francophone North American genealogy spans four centuries across **New France (*Canada* & *Acadie*), the Maritime Provinces, Spanish/French Louisiana (*Acadiana* & *Nouvelle-Orléans*), New England mill towns, the Old Northwest/Midwest (*Détroit*, *Pays des Illinois*), Ontario, and the Red River / Western Métis Homeland**. It boasts some of the deepest continuous vital records in the Americas — **provided** researchers avoid five classic failure modes:
+Francophone North American genealogy spans four centuries across **New France (*Canada* & *Acadie*), the Maritime Provinces, Spanish/French Louisiana (*Acadiana* & *Nouvelle-Orléans*), New England mill towns, the Old Northwest/Midwest (*Détroit*, *Pays des Illinois*), Ontario, and the Red River / Western Métis Homeland**. Quebec's Catholic parish registers (*actes originaux*) are among the best preserved in the world — **provided** researchers respect six essential rules:
 
-1. **Quebec/Acadian *dit*-Name Splits:** Early settlers and *Carignan-Salières* soldiers carried secondary aliases (`Roy dit Desjardins`, `Gauthier dit Landreville`, `Antoine Courtemanche dit Jolicoeur`). Descendants frequently dropped one half, turning one family into two apparently unrelated surnames (or merging unrelated lines sharing a common *dit* such as *Deslauriers* or *Saint-Onge*).
-2. **New England & Midwest Calques & Phonetic Shifts:** US clerks and bilingual mill-town families regularly translated French surnames literally into English (`Boisvert` → `Greenwood`, `Courtemanche` → `Shortsleeve`, `Beauchamp` → `Fairfield`, `Lacroix` → `Cross`) or spelled them phonetically (`Ouellet` → `Willett`, `Gauthier` → `Gokey`, `Hébert` → `Abare`).
-3. **1755–1785 *Grand Dérangement* Scatter:** A single Acadian sibling set deported in 1755 could be scattered across Massachusetts, Maryland, England (POW ports), Brittany/Poitou in France, Quebec, and the **1785 7-Ship Spanish Convoy** to Louisiana.
-4. **Extreme Founder Endogamy & Pedigree Collapse:** Virtually the entire historic Québécois population descends from ~3,000–4,000 17th-century founders (and Acadians from ~60–100 core families). Autosomal DNA cM totals routinely appear **1–3 generations closer** than true genealogical degree, and Catholic *dispenses de consanguinité* are mandatory archival goldmines.
-5. **1860 St. Boniface Cathedral Fire & Cross-Border Métis Mobility:** Red River Métis research requires bridging pre-1860 gaps through *Saint-François-Xavier* (1834+), Red River/1870 Manitoba censuses, HBCA servant contracts, and **LAC Métis Scrip (`RG 15`)** alongside US **NARA `RG 75`** (*Pembina* / *Turtle Mountain*).
+1. **Free-First Original Acts & AI Access Honesty (Zero Paywall Required):** You do **NOT** need a commercial subscription to inspect original Quebec parish and notarial acts (*actes originaux*). Because **BAnQ Numérique** (Radware), **Library and Archives Canada / BAC** (WAF), **FamilySearch** (login), and **PRDH-IGD / GénéalogieQuébec** block automated AI cloud fetches, **never let an AI substitute secondary trees (`NosOrigines`, `WikiTree`, `Tanguay`) for an *acte original*!** Instead follow the **\$0 Free-First Ladder**:
+   - **100% FREE Worldwide:** Browse millions of original handwritten parish scans on **FamilySearch — Quebec, Catholic Parish Registers (1621–1979)** (plus free FamilySearch Affiliate Libraries), read original civil *greffes* & notarial *contrats de mariage* free on **BAnQ Numérique**, verify French pioneer origins free on **Fichier Origine** (`fichierorigine.com`), and pull free nominal censuses (1851–1931) & CEF/Scrip files on **LAC**.
+   - **100% FREE with a Public Library Card:** Quebec residents get a **FREE BAnQ library card** (`banq.qc.ca`) granting free remote access to **PRDH-IGD** (1621–1849 complete New France parish reconstitution), and many Canadian/US public library branches provide free in-library access to GénéalogieQuébec, Ancestry Library, or BMS2000.
+   - **Consult Original Acts (*Actes Originaux*) & Cross-Check Sources (*Croiser vos sources*):** Use `wikitree-source-leads` or `NosOrigines` strictly as **Grade C/D hypothesis leads** to discover candidate parishes, years, PRDH IDs, and *Fichier Origine* dossiers — then read the original handwritten parish act and corroborate across at least two independent primary records!
+   - **Optional Paid/Society Convenience (Last Resort Only):** Only if you want faster indexed browsing beyond free portals, joining a local Quebec society such as **SGVQ** (`sgvq.org`, ~$50 CAD/yr bundling GénéalogieQuébec/Drouin + BMS2000 + MyHeritage) is an optional paid convenience that also supports local archivists — never a requirement!
+2. **Quebec/Acadian *dit*-Name Splits:** Early settlers and *Carignan-Salières* soldiers carried secondary aliases (`Roy dit Desjardins`, `Gauthier dit Landreville`, `Antoine Courtemanche dit Jolicoeur`). Descendants frequently dropped one half, turning one family into two apparently unrelated surnames (or merging unrelated lines sharing a common *dit* such as *Deslauriers* or *Saint-Onge*).
+3. **New England & Midwest Calques & Phonetic Shifts:** US clerks and bilingual mill-town families regularly translated French surnames literally into English (`Boisvert` → `Greenwood`, `Courtemanche` → `Shortsleeve`, `Beauchamp` → `Fairfield`, `Lacroix` → `Cross`) or spelled them phonetically (`Ouellet` → `Willett`, `Gauthier` → `Gokey`, `Hébert` → `Abare`).
+4. **1755–1785 *Grand Dérangement* Scatter:** A single Acadian sibling set deported in 1755 could be scattered across Massachusetts, Maryland, England (POW ports), Brittany/Poitou in France, Quebec, and the **1785 7-Ship Spanish Convoy** to Louisiana.
+5. **Extreme Founder Endogamy & Pedigree Collapse:** Virtually the entire historic Québécois population descends from ~3,000–4,000 17th-century founders (and Acadians from ~60–100 core families). Autosomal DNA cM totals routinely appear **1–3 generations closer** than true genealogical degree, and Catholic *dispenses de consanguinité* are mandatory archival goldmines.
+6. **1860 St. Boniface Cathedral Fire & Cross-Border Métis Mobility:** Red River Métis research requires bridging pre-1860 gaps through *Saint-François-Xavier* (1834+), Red River/1870 Manitoba censuses, HBCA servant contracts, and **LAC Métis Scrip (`RG 15`)** alongside US **NARA `RG 75`** (*Pembina* / *Turtle Mountain*).
 
-> **Companion Skills:** Pair with [`french-belgian-francophone-genealogy`](../french-belgian-francophone-genealogy/SKILL.md) (for Metropolitan France *INSEE*, *GeoAPI*, Republican Calendar, and *Archives départementales* mechanics), [`canadian-australian-nz-commonwealth-genealogy`](../canadian-australian-nz-commonwealth-genealogy/SKILL.md), [`caribbean-west-indian-and-creole-genealogy`](../caribbean-west-indian-and-creole-genealogy/SKILL.md) (for Saint-Domingue 1791–1809 refugees), [`dna-genetic-genealogy-methodology`](../dna-genetic-genealogy-methodology/SKILL.md), [`genealogy-gps-research`](../genealogy-gps-research/SKILL.md), and [`evidence-citation-and-gps-proof-writer`](../evidence-citation-and-gps-proof-writer/SKILL.md).
+> **Companion Skills:** Pair with [`french-belgian-francophone-genealogy`](../french-belgian-francophone-genealogy/SKILL.md) (for Metropolitan France *INSEE*, *GeoAPI*, Republican Calendar, and *Archives départementales* mechanics), [`canadian-australian-nz-commonwealth-genealogy`](../canadian-australian-nz-commonwealth-genealogy/SKILL.md), [`caribbean-west-indian-and-creole-genealogy`](../caribbean-west-indian-and-creole-genealogy/SKILL.md) (for Saint-Domingue 1791–1809 refugees), [`dna-genetic-genealogy-methodology`](../dna-genetic-genealogy-methodology/SKILL.md), [`genealogy-gps-research`](../genealogy-gps-research/SKILL.md), and [`evidence-citation-and-gps-proof-writer`](../evidence-citation-and-gps-proof-writer/SKILL.md) (global `free-research-handoff`).
 
 ---
 
@@ -42,64 +46,72 @@ Francophone North American genealogy spans four centuries across **New France (*
 ## Quick Start (`uv run`)
 
 ```bash
-# 1. Live NARA Catalog v3 (St. Albans M1464/M1461 border crossings, New England mills, Louisiana/Midwest)
+# 1. LIVE WikiTree Public API — extract PRDH, Fichier Origine, Drouin & BAnQ primary-act pointers (tagged secondary lead ONLY!)
+uv run scripts/acadian_quebec_cajun_cli.py wikitree-source-leads \
+  --wikitree-id "Tremblay-156" --output /tmp/wt_tremblay156.json
+
+uv run scripts/acadian_quebec_cajun_cli.py wikitree-source-leads \
+  --last-name "Tremblay" --first-name "Pierre" --birth-date "1626" --limit 5 \
+  --output /tmp/wt_search.json
+
+# 2. Free-First Quebec Original-Act Access Matrix (FamilySearch 1621-1979, FREE BAnQ->PRDH, Fichier Origine, LAC) + Bilingual Checklist
+uv run scripts/acadian_quebec_cajun_cli.py quebec-society-and-act-handoff \
+  --ancestor "Pierre Tremblay" --parish "Baie-Saint-Paul" --year-min 1650 --year-max 1700 \
+  --is-quebec-resident --output /tmp/qc_handoff.json
+
+# 3. Live NARA Catalog v3 (St. Albans M1464/M1461 border crossings, New England mills, Louisiana/Midwest)
 uv run scripts/acadian_quebec_cajun_cli.py nara-franco-american \
   --query "St. Albans" --scope st-albans-border --limit 5 --output /tmp/nara_st_albans.json
 
 uv run scripts/acadian_quebec_cajun_cli.py nara-franco-american \
   --query "Acadian" --scope louisiana-cajun-creole --limit 5 --output /tmp/nara_acadian.json
 
-# 2. Live Internet Archive (Tanguay, Arsenault, Acadian Exiles, Filles du Roi, Dictionnaire National)
+# 4. Live Internet Archive (Tanguay, Arsenault, Acadian Exiles, Filles du Roi, Dictionnaire National)
 uv run scripts/acadian_quebec_cajun_cli.py ia-acadian-quebec \
   --query "Tanguay" --scope tanguay-quebec-filles-du-roi --limit 5 --output /tmp/ia_tanguay.json
 
-# 3. Live Wikidata MediaWiki API (New France seigneuries, Acadian parishes, Acadiana & Red River + P625)
+# 5. Live Wikidata MediaWiki API (New France seigneuries, Acadian parishes, Acadiana & Red River + P625)
 uv run scripts/acadian_quebec_cajun_cli.py wikidata-new-france \
   --query "Grand-Pré" --language fr --limit 3 --output /tmp/wd_grand_pre.json
 
-# 4. Live Europeana Search API v2 (La Rochelle, Nantes, Saint-Malo, Belle-Île-en-Mer & Acadian exiles)
+# 6. Live Europeana Search API v2 (La Rochelle, Nantes, Saint-Malo, Belle-Île-en-Mer & Acadian exiles)
 uv run scripts/acadian_quebec_cajun_cli.py europeana-acadian-france \
   --query "Acadiens" --scope belle-ile-en-mer-brittany --limit 5 --output /tmp/eur_acadiens.json
 
-# 5. Deterministic bidirectional dit-name & Franco-American calque/phonetic resolver
+# 7. Deterministic bidirectional dit-name & Franco-American calque/phonetic resolver
 uv run scripts/acadian_quebec_cajun_cli.py resolve-dit-and-anglicization \
   --name "Greenwood" --output /tmp/dit_greenwood.json
 
-uv run scripts/acadian_quebec_cajun_cli.py resolve-dit-and-anglicization \
-  --name "Shortsleeve" --output /tmp/dit_shortsleeve.json
-
-uv run scripts/acadian_quebec_cajun_cli.py resolve-dit-and-anglicization \
-  --name "Roy dit Desjardins" --output /tmp/dit_roy.json
-
-# 6. Deterministic 1755-1785 Grand Dérangement & 1785 7-Ship Spanish Convoy tracker
+# 8. Deterministic 1755-1785 Grand Dérangement & 1785 7-Ship Spanish Convoy tracker
 uv run scripts/acadian_quebec_cajun_cli.py route-grand-derangement \
   --origin grand-pre-minas --output /tmp/gd_grand_pre.json
 
-# 7. Deep 7-corridor archival router (Quebec, Acadia, Cajun, Franco-American, Creole, Métis, Franco-Ontarian)
+# 9. Deep 7-corridor archival router (Quebec, Acadia, Cajun, Franco-American, Creole, Métis, Franco-Ontarian)
 uv run scripts/acadian_quebec_cajun_cli.py route-francophone-americas \
-  --corridor red-river-western-metis --output /tmp/route_metis.json
+  --corridor quebec-new-france --output /tmp/route_quebec.json
 ```
 
 ---
 
-## Live APIs vs. Documented Archives (`VERIFIED` vs `DOCUMENTED`)
+## Live APIs vs. Free Human-Browser & Optional Society Archives (`VERIFIED` vs `DOCUMENTED`)
 
-Every resource below is strictly tagged `VERIFIED` (queried live with HTTP 200 by this skill's CLI) or `DOCUMENTED` (authoritative archival portals consulted interactively in a browser, via subscription/institutional databases, or in-person/FOIA requests — never fabricated as live CLI output).
+Every resource below is strictly tagged `VERIFIED` (queried live with HTTP 200 by this skill's CLI) or `DOCUMENTED` (free human-browser portals behind login/Radware/WAF, or optional paid/society services — **never bypassed or misrepresented as AI-accessible**).
 
 | Source / CLI Subcommand | Coverage & Record Classes | Status | Practical Access & Verification Notes |
 |---|---|---|---|
-| `nara-franco-american` (`catalog.archives.gov/proxy/v3/records/search`) | **US National Archives Catalog v3** — St. Albans Canadian Border Crossings (`M1464/M1461/M1463`, `RG 85`), New England District Court naturalizations (`RG 21`), Louisiana/Missouri/Michigan French private land claims (`RG 49`), New Orleans arrivals (`RG 36/85`), Pembina/Turtle Mountain Métis (`RG 75`) | `VERIFIED` | Live HTTP 200 JSON API (no key). `st-albans-border` auto-scopes `RG 85`; strips Boolean punctuation for WAF safety and rejects HTML SPA fallbacks. |
-| `ia-acadian-quebec` (`archive.org/advancedsearch.php`) | **Internet Archive** — Mgr. Cyprien Tanguay's *Dictionnaire généalogique des familles canadiennes* (`1871–1890`), Bona Arsenault, *Filles du Roi*, *Dictionnaire national*, Acadian exile compilations & Franco-American directories | `VERIFIED` | Live HTTP 200 JSON API (no key). Excludes `usfederalcourts` by default and sorts by downloads; returns `_djvu.txt` OCR links. Treat Tanguay/Arsenault as finding aids only! |
-| `wikidata-new-france` (`wikidata.org/w/api.php`) | **Wikidata MediaWiki API** — Historic Quebec *seigneuries*, Acadian parishes (*Grand-Pré*, *Beaubassin*, *Port-Royal*, *Pisiquid*, *Cobequid*), Louisiana *Acadiana* parishes, & Red River settlements (`fr/en`) + `P625` coordinates | `VERIFIED` | Live HTTP 200 JSON API (no key; uses `wbsearchentities`/`wbgetentities`, not SPARQL) with curated historical crosswalk notes. |
-| `europeana-acadian-france` (`api.europeana.eu/record/v2/search.json`) | **Europeana Search API v2** — French Atlantic departure ports (*La Rochelle*, *Nantes*, *Saint-Malo*, *Belle-Île-en-Mer*, *Rochefort*, *Châtellerault*), Acadian exile collections (*BnF/Gallica*), & New France maps | `VERIFIED` | Live HTTP 200 JSON API (`wskey=api2demo` default or `EUROPEANA_API_KEY`). |
-| ***PRDH-IGD*** (*U. de Montréal*, `prdh-igd.com`) | Complete reconstituted St. Lawrence Valley Catholic population (`1621–1849`): linked family sheets, baptisms, marriages, burials, & immigrant profiles | `DOCUMENTED` | Authoritative subscription database; verify Mgr. Tanguay's 19th-century errors here before accepting any early Quebec link. |
-| ***BAnQ* Pistard / Numérique & Notaires** (`numerique.banq.qc.ca`) | **FREE** digitized Quebec *greffes* civil registers (pre-1920), **notarial *greffes*** (*contrats de mariage*, *inventaires après décès*, *donations*), seigneurial *aveux*, & Montreal/Quebec/Trois-Rivières court records | `DOCUMENTED` | Interactive Quebec national archive portal. Pull *contrats de mariage* whenever parish marriage acts omit parents or *dit* origins! |
-| ***Drouin Collection* & *Généalogie Québec / LAFRANCE*** | Digitized Quebec Catholic & Protestant parish registers (`1621–1967`), Ontario/Acadia/Franco-American French parishes, & `1926–1997` Quebec vital indexes | `DOCUMENTED` | Commercial/institutional portals (*Généalogie Québec*, Ancestry, FamilySearch). Check original register scans, never transcribed indexes alone. |
-| ***Fichier Origine*** (`fichierorigine.com`) | Peer-reviewed **France-to-Quebec** dossier database linking 17th–18th c. New France immigrants directly to verified French parish baptismal acts & *Filles du Roi* contracts | `DOCUMENTED` | Free public research database maintained by the *Fédération québécoise des sociétés de généalogie*. |
-| ***Centre d'études acadiennes Anselme-Chiasson*** (*Moncton*) & Stephen A. White *DGFA* | Gold-standard Acadian archival holdings and *Dictionnaire généalogique des familles acadiennes* (`1636–1714+` & ongoing post-1714 files) | `DOCUMENTED` | Authoritative Acadian center (Université de Moncton). Always prefer Stephen A. White's *DGFA* over Bona Arsenault. |
-| ***Diocese of Baton Rouge* & Rev. Donald J. Hébert** | *Diocese of Baton Rouge Catholic Church Records* (holding original **1707–1748 Grand-Pré registers!**) + Hébert's *Southwest Louisiana Records* (*Attakapas/Opelousas*) & *South Louisiana Records* (*Lafourche/Terrebonne*) | `DOCUMENTED` | Published multi-volume canonical abstracts & diocesan archives (Baton Rouge, New Orleans, Lafayette, Houma-Thibodaux). |
-| ***LAC Métis Scrip (`RG 15`) & *St. Boniface Historical Society*** (`SHSB`) | **Library and Archives Canada `RG 15`** (Manitoba & North-West Half-Breed Scrip affidavits) + *Société historique de Saint-Boniface* (1870 Manitoba census, post-1860 registers, *St-François-Xavier* 1834+) + *HBCA* (Winnipeg) | `DOCUMENTED` | Free digitized *LAC* Scrip index/PDFs & *SHSB* / *Archives of Manitoba* portals. Essential to bridge the 1860 St. Boniface Cathedral fire! |
-| **French *Archives départementales*** (*Charente-Maritime, Loire-Atlantique, Ille-et-Vilaine, Morbihan, Vienne*) | *La Rochelle/Rochefort* passenger & notarial *minutes*; *1767 Belle-Île-en-Mer* declarations (`Morbihan`); *1758–1772 Saint-Malo* rolls (`Ille-et-Vilaine`); *1772–1775 Châtellerault* (`Vienne`) & *Nantes* (`Loire-Atlantique`) Acadian rolls | `DOCUMENTED` | Free interactive French departmental archive viewers (each department runs its own web viewer). |
+| `wikitree-source-leads` (`api.wikitree.com/api.php`) | **WikiTree Public API** — Collaborative profiles & biography source extraction (`PRDH`, *Fichier Origine*, *Drouin/GénéalogieQuébec*, *BAnQ*, *FamilySearch* pointers separated from secondary mirrors) | `VERIFIED` (100% FREE) | Live HTTP 200 JSON API (no key; `appId=GenealogyAgentSkills`; skips private profiles). **STRICTLY Grade C/D lead** — use ONLY to find exact *actes originaux* to inspect! |
+| `nara-franco-american` (`catalog.archives.gov/proxy/v3/records/search`) | **US National Archives Catalog v3** — St. Albans Canadian Border Crossings (`M1464/M1461/M1463`, `RG 85`), New England District Court naturalizations (`RG 21`), Louisiana/Missouri/Michigan French private land claims (`RG 49`), New Orleans arrivals (`RG 36/85`), Pembina/Turtle Mountain Métis (`RG 75`) | `VERIFIED` (100% FREE) | Live HTTP 200 JSON API (no key). `st-albans-border` auto-scopes `RG 85`; strips Boolean punctuation for WAF safety and rejects HTML SPA fallbacks. |
+| `ia-acadian-quebec` (`archive.org/advancedsearch.php`) | **Internet Archive** — Mgr. Cyprien Tanguay's *Dictionnaire généalogique des familles canadiennes* (`1871–1890`), Bona Arsenault, *Filles du Roi*, *Dictionnaire national*, Acadian exile compilations & Franco-American directories | `VERIFIED` (100% FREE) | Live HTTP 200 JSON API (no key). Excludes `usfederalcourts` by default and sorts by downloads; returns `_djvu.txt` OCR links. Treat Tanguay/Arsenault as finding aids only! |
+| `wikidata-new-france` (`wikidata.org/w/api.php`) | **Wikidata MediaWiki API** — Historic Quebec *seigneuries*, Acadian parishes (*Grand-Pré*, *Beaubassin*, *Port-Royal*, *Pisiquid*, *Cobequid*), Louisiana *Acadiana* parishes, & Red River settlements (`fr/en`) + `P625` coordinates | `VERIFIED` (100% FREE) | Live HTTP 200 JSON API (no key; uses `wbsearchentities`/`wbgetentities`, not SPARQL) with curated historical crosswalk notes. |
+| `europeana-acadian-france` (`api.europeana.eu/record/v2/search.json`) | **Europeana Search API v2** — French Atlantic departure ports (*La Rochelle*, *Nantes*, *Saint-Malo*, *Belle-Île-en-Mer*, *Rochefort*, *Châtellerault*), Acadian exile collections (*BnF/Gallica*), & New France maps | `VERIFIED` (100% FREE) | Live HTTP 200 JSON API (`wskey=api2demo` default or `EUROPEANA_API_KEY`). |
+| **FamilySearch — *Quebec, Catholic Parish Registers (1621–1979)*** (`familysearch.org/en/search/collection/1321742`) | **Millions of ORIGINAL handwritten Quebec Catholic parish register scans** browsable by parish & year worldwide | `DOCUMENTED` (**100% FREE** human browser account + free Affiliate Libraries) | **Start here for \$0 worldwide original-act verification!** |
+| **BAnQ (`banq.qc.ca`) — BAnQ Numérique + FREE Card → *PRDH-IGD* (1621–1849)** | **100% FREE** original civil *greffes* & notarial *contrats de mariage* worldwide in browser + **FREE Quebec resident BAnQ card** unlocking remote **PRDH-IGD** (1621–1849)! | `DOCUMENTED` (**100% FREE** human browser / Radware bot guard — AI cannot access) | Essential free primary archive; inspect *contrats de mariage* and *inventaires après décès* alongside church acts! |
+| ***Fichier Origine*** (`fichierorigine.com`) | Peer-reviewed **France-to-Quebec** dossier database linking 17th–18th c. New France immigrants directly to verified French parish baptismal acts & *Filles du Roi* contracts | `DOCUMENTED` (**100% FREE** human browser portal) | Maintained by the *Fédération québécoise des sociétés de généalogie (FQSG)*. |
+| ***LAC Métis Scrip (`RG 15`) & Censuses (1851–1931)*** (`bac-lac.gc.ca`) + ***SHSB*** | **Library and Archives Canada** nominal censuses, CEF dossiers & `RG 15` Scrip affidavits + *Société historique de Saint-Boniface* + *HBCA* (Winnipeg) | `DOCUMENTED` (**100% FREE** human browser portal; LAC WAF returns 403 to cloud CLIs) | Essential to bridge 19th-c. censuses and the 1860 St. Boniface Cathedral fire! |
+| **French *Archives départementales*** (*Charente-Maritime, Loire-Atlantique, Ille-et-Vilaine, Morbihan, Vienne*) | *La Rochelle/Rochefort* passenger & notarial *minutes*; *1767 Belle-Île-en-Mer* declarations (`Morbihan`); *1758–1772 Saint-Malo* rolls (`Ille-et-Vilaine`); *1772–1775 Châtellerault* (`Vienne`) & *Nantes* (`Loire-Atlantique`) Acadian rolls | `DOCUMENTED` (**100% FREE** official French viewers) | Free interactive French departmental archive viewers (each department runs its own web viewer). |
+| **NosOrigines (`nosorigines.qc.ca`)** | Free collaborative Quebec / New France family tree index bridging 19th-century lines back to New France | `DOCUMENTED` (**100% FREE Secondary Tree Lead ONLY — Grade C/D!**) | Great starting hypothesis once you reach the 1800s; **NEVER cite as proof** until every generation is verified on an *acte original*! |
+| ***Centre d'études acadiennes Anselme-Chiasson*** (*Moncton*) & ***Diocese of Baton Rouge*** / Rev. Donald J. Hébert | Gold-standard Acadian archival holdings (*DGFA* by Stephen A. White) & Louisiana sacramental records (holding original **1707–1748 Grand-Pré registers!**) | `DOCUMENTED` (Free reference libraries / archival collections) | Canonical Acadian & Louisiana parish references. |
+| **OPTIONAL Paid/Society Convenience: SGVQ (`sgvq.org`, ~$50 CAD/yr) & GénéalogieQuébec / BMS2000** | Optional paid indexed convenience for LAFRANCE / Drouin scans & BMS2000 (also often free in-branch at Quebec municipal public libraries!) | `DOCUMENTED` (**OPTIONAL PAID LAST RESORT** — AI cannot access) | Never required when free FamilySearch/BAnQ/library access covers the act; if chosen for extra indexed convenience, local societies like SGVQ directly support archivists. |
 
 ---
 

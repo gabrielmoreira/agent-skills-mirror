@@ -1,11 +1,14 @@
 /**
  * `popost video voice narrator`: makes the narration voice of a speaker whose AI clips speak (voice/narration.ts), so
- * that the narration over the video's other spans speaks with the voice of the clips. A catalog voice the user named
- * is that voice as it is; an upload is cloned with the user's statement (--consent); the model's own voice is cloned
- * from the speaker's speech in the generated clips: the first (voice) clip's, and, while that is under the platform's
- * recommended length (SAMPLE.goodSeconds), the speech of their next clips joined to it. When the clips are not made yet the command
- * says so and makes nothing (the clone comes after the clips). When cloning is not possible it records the --fallback
- * catalog voice with the reason, which every fill that speaks it repeats for the delivery notes.
+ * that the narration over the video's other spans speaks with the voice of the clips. Whether the AI clips keep the
+ * model's own voice or are conditioned on a catalog voice the user named, the narration voice is cloned from the
+ * speaker's actual speech in the generated clips (the first clip's, and while that is under the platform's recommended
+ * length SAMPLE.goodSeconds, the speech of their next clips joined to it), so it matches the model's rendered timbre
+ * and room sound rather than drifting against raw studio TTS. A catalog voice for a speaker in no AI clip is used as
+ * it is; an upload is cloned with the user's statement (--consent). When the clips are not made yet the command says
+ * so and makes nothing (the clone comes after the clips). When cloning is not possible it records the fallback catalog
+ * voice (--fallback, or the user's named catalog voice when there is one) with the reason, which every fill that
+ * speaks it repeats for the delivery notes.
  */
 import type { Runtime } from '../../runtime';
 import { PopostApiError } from '../../providers/errors';
@@ -102,7 +105,11 @@ const cloneNative = async (rt: Runtime, dir: string, profile: VoiceProfile | und
   const { pieces, seconds } = gather(made);
   const waiting = missing.length > 0 && !o.ignoreMissing;
   if (seconds < SAMPLE.goodSeconds && waiting) throw new ClipsFirst(o.speaker + '\'s narration voice is made from their speech in the AI clips, and ' + (made.length ? 'the clips made so far hold ' + seconds.toFixed(1) + ' s of it (' + SAMPLE.goodSeconds + ' s make a good voice)' : 'none of their clips is made yet') + '. Make the planned clips first (not made yet: ' + missing.slice(0, 3).join(', ') + (missing.length > 3 ? ', …' : '') + '), then run this again; if those clips will not be made, add --ignore-missing.');
-  if (!heard) throw new Error(o.speaker + ' speaks in no AI clip of this project, so there is no voice of theirs to keep. A narrator who is in no clip gets a catalog voice as usual: popost video voice use <project> --speaker ' + o.speaker + ' --voice <voice>.');
+  if (!heard) {
+    if (profile?.origin === 'preset' && profile.chosenByUser && profile.providerVoice)
+      return { speaker: o.speaker, voice: profile.providerVoice, from: 'chosen' };
+    throw new Error(o.speaker + ' speaks in no AI clip of this project, so there is no voice of theirs to keep. A narrator who is in no clip gets a catalog voice as usual: popost video voice use <project> --speaker ' + o.speaker + ' --voice <voice>.');
+  }
   if (!made.length) throw new NoClone(o.speaker + ' speaks in the AI clips only together with others, and a voice is made from one person speaking alone');
   if (seconds < SAMPLE.minSeconds) throw new NoClone(o.speaker + ' speaks ' + seconds.toFixed(1) + ' s alone in the AI clips, and a voice needs ' + SAMPLE.minSeconds + ' s');
   if (!hasHostedVoice(rt)) throw new NoClone('cloning a voice needs a connected popost.ai account (popost auth login)');
@@ -160,11 +167,12 @@ export const makeNarrator = async (rt: Runtime, dir: string, o: NarratorOptions)
     const upload = profile !== undefined && (profile.origin === 'user' || (!profile.origin && conditionsClips(profile)));
     const narration = upload ? await cloneUpload(rt, dir, profile, o) : await cloneNative(rt, dir, profile, o, notes);
     await recordNarration(rt, dir, narration);
-    return { narration, made: true, notes };
+    return { narration, made: narration.from === 'clone', notes };
   } catch (e) {
     if (!(e instanceof NoClone)) throw e;
-    if (!o.fallback) throw new NoClone('The narration cannot speak with ' + o.speaker + '\'s voice: ' + e.message + '. Run this again with --fallback <catalog voice> (default-male, default-female or an id from popost video voice list): the narration then speaks with that one voice, and the fill says so for the delivery notes.');
-    const chosen = await fallbackVoice(rt, o.fallback);
+    const fallback = o.fallback ?? (profile?.origin === 'preset' && profile.chosenByUser ? profile.providerVoice : undefined);
+    if (!fallback) throw new NoClone('The narration cannot speak with ' + o.speaker + '\'s voice: ' + e.message + '. Run this again with --fallback <catalog voice> (default-male, default-female or an id from popost video voice list): the narration then speaks with that one voice, and the fill says so for the delivery notes.');
+    const chosen = await fallbackVoice(rt, fallback);
     const narration: NarrationVoice = { speaker: o.speaker, voice: chosen.voice, from: 'fallback', reason: e.message, ...(chosen.name ? { name: chosen.name } : {}) };
     await recordNarration(rt, dir, narration);
     return { narration, made: true, notes };

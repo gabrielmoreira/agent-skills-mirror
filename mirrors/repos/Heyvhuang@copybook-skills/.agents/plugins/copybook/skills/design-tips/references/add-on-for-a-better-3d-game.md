@@ -1,6 +1,6 @@
 # Prompt add-on for a better-looking 3D game
 
-Your AI stops at its first draft of a 3D game: the game played, compared with real references and fixed before you see it.
+Your AI hands you its first draft of a 3D game: this prompt has it play the game, compare it with references and fix it first.
 
 ## Steps
 

@@ -121,6 +121,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2 if exc.code else 0
     try:
         text = Path(args.paper).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        print(f"error: {args.paper} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
+        return 2
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

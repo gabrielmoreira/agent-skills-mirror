@@ -12,7 +12,7 @@ compatibility: Needs git and a way to drive the app's surface (browser automatio
 1. Find the existing one: `.agents/skills/verify-*/`, or any project skill with launch and drive sections and a feature map. With several, ask which.
 2. With none, follow [references/create.md](references/create.md). With one, follow [references/maintain.md](references/maintain.md).
 
-Write it with [**writing-for-agents**](../writing-for-agents/SKILL.md).
+Write it with the **writing-for-agents** skill.
 
 ## Fake world
 

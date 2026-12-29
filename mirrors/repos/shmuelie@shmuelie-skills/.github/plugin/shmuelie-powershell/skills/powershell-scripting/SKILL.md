@@ -184,3 +184,21 @@ repo-local `nuget.config`, `<packageSources><clear /></packageSources>` does
 `NuGet.Config`. If a user disabled a source (such as `nuget.org`) globally,
 clean-cache restores fail with `NU1100` unless `<disabledPackageSources>` is
 explicitly cleared or overridden in the repo config.
+
+## Dot-Sourced Script `param(...)` Clobbering & `AllScope` Globals
+
+- **Dot-sourced top-level `param(...)` wipes matching caller variables**: if
+  script A sets `$RepoRoot = 'C:\work'` and dot-sources `. .\Helper.ps1` whose
+  top-level `param([string]$RepoRoot)` is omitted, PowerShell binds `$RepoRoot`
+  to `''` directly in script A's scope. Keep dot-sourced helper scripts free of
+  top-level `param()` blocks (place reusable functions in `.psm1` modules or
+  param-free library files, separate from runnable entry-point scripts).
+- **Avoid `AllScope` on shared globals**: `New-Variable -Option Constant,AllScope`
+  (or `ReadOnly,AllScope`) copies the variable reference into every child scope,
+  crashing unrelated functions, parameters, or `foreach` loops that reuse the
+  name case-insensitively (`Cannot overwrite variable <Name> because it is
+  read-only or constant.`); mutable `AllScope` silently overwrites the global.
+  Use `-Scope Global -Option Constant` (or `ReadOnly`) without `AllScope` so
+  callers can still read the global via dynamic scoping while safely shadowing
+  local names. See `powershell-profile` for the loaded-profile + AST guard test
+  that catches collisions missed by `-NoProfile` test runs.

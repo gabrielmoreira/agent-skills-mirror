@@ -2,7 +2,7 @@
   "name": "gabrandalisse-skills",
   "plugins": [
     {
-      "name": "gabrandalisse-skills",
+      "name": "gabrandalisse",
       "source": "./"
     }
   ]

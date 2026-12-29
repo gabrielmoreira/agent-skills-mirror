@@ -139,7 +139,7 @@ The rules OpenKnowledge code cites as `precedent #<name>`, or as `precedent #<na
 ## Settings forms, writes and project actions
 
 - `record-fields-one-write-helper`: A record's own fields save through one write helper, and each write declares once, beside its operation, its read, the reads it makes stale and what its failures mean.
-- `settings-forms`: A settings section is a react-hook-form form built from the settings kit, fed from each setting's latest committed value; a switch or select saves at once and a text value saves from its edit dialog.
+- `settings-forms`: A settings section is a set of rows from the settings kit, each showing its setting's latest committed value; a switch or select saves at once and a text value saves from its edit dialog.
 - `settings-permissions-from-capabilities`: Settings permissions come from the capabilities the server's reads carry, decided for each settings write and mapped action in one access module, never from a role or a separate access request.
 - `brain-actions-through-runner`: Every brain action goes through an action runner, and each action declares once, beside its operation, how it is sent, how an unanswered send is confirmed and the reads it makes stale.
 

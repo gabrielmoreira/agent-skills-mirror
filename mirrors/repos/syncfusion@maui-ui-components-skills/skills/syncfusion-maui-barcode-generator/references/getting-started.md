@@ -435,7 +435,7 @@ Now that you have a basic barcode set up, explore:
 1. **[One-Dimensional Barcodes](one-dimensional-barcodes.md)** - Learn about all 11 linear barcode types
 2. **[Two-Dimensional Barcodes](two-dimensional-barcodes.md)** - QR Code and Data Matrix configuration
 3. **[Customization](customization.md)** - Style barcodes with colors, fonts, and sizing
-4. **[API Reference](api-reference.md)** - Complete property and method documentation
+4. **[API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Barcode.html)** - Complete property and method documentation
 
 ## Additional Resources
 

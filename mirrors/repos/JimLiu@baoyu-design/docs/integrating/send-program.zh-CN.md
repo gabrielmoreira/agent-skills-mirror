@@ -68,7 +68,8 @@ daemon 运行目标的 `command`（一个列表：程序和它的参数），在
 | `leaves` | 发送后在那边留下什么：`document`（不写就是它）或 `draft`（草稿） |
 | `article` | `format` 为 `"article"` 时用：`{pictures: {types, maxBytes?, maxWidth?}, links?}` |
 
-设置页、测试和每次发送开始时都会问一次说明，所以回答时不要真的发送。时限 15 秒。不合规则的说明会被拒绝，设置页会写明哪里不对。
+Agent 读取本地文档时，`send_targets` 可以列出你的程序，但不会运行它。Agent 用 `Artifact {action: "call", url, name: "send", args: {}}`
+查最新字段时，和设置页、测试、发送一样，都可能向程序询问说明。请在 15 秒内回答，别真的发送。说明有误时，设置页会写明哪里不对。
 
 ### `run`
 

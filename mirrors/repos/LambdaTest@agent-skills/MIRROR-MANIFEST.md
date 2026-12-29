@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 96 file(s) materialized.
+Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns, 97 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `LambdaTest/agent-skills` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 96 |
+| Files         | 97 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -116,45 +116,46 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 55 | ✓ | [`kobiton-migration-skill/SKILL.md`](kobiton-migration-skill/SKILL.md) |
 | 56 | ✓ | [`laravel-dusk-skill/SKILL.md`](laravel-dusk-skill/SKILL.md) |
 | 57 | ✓ | [`lettuce-skill/SKILL.md`](lettuce-skill/SKILL.md) |
-| 58 | ✓ | [`lowcode-tools-migration-skill/SKILL.md`](lowcode-tools-migration-skill/SKILL.md) |
-| 59 | ✓ | [`mocha-skill/SKILL.md`](mocha-skill/SKILL.md) |
-| 60 | ✓ | [`mstest-skill/SKILL.md`](mstest-skill/SKILL.md) |
-| 61 | ✓ | [`nemojs-skill/SKILL.md`](nemojs-skill/SKILL.md) |
-| 62 | ✓ | [`nightwatchjs-skill/SKILL.md`](nightwatchjs-skill/SKILL.md) |
-| 63 | ✓ | [`nunit-skill/SKILL.md`](nunit-skill/SKILL.md) |
-| 64 | ✓ | [`percy-migration-skill/SKILL.md`](percy-migration-skill/SKILL.md) |
-| 65 | ✓ | [`perfecto-migration-skill/SKILL.md`](perfecto-migration-skill/SKILL.md) |
-| 66 | ✓ | [`phpunit-skill/SKILL.md`](phpunit-skill/SKILL.md) |
-| 67 | ✓ | [`playwright-patterns-skill/SKILL.md`](playwright-patterns-skill/SKILL.md) |
-| 68 | ✓ | [`playwright-skill/SKILL.md`](playwright-skill/SKILL.md) |
-| 69 | ✓ | [`protractor-skill/SKILL.md`](protractor-skill/SKILL.md) |
-| 70 | ✓ | [`puppeteer-skill/SKILL.md`](puppeteer-skill/SKILL.md) |
-| 71 | ✓ | [`pytest-skill/SKILL.md`](pytest-skill/SKILL.md) |
-| 72 | ✓ | [`real-device-skill/SKILL.md`](real-device-skill/SKILL.md) |
-| 73 | ✓ | [`reqnroll-skill/SKILL.md`](reqnroll-skill/SKILL.md) |
-| 74 | ✓ | [`robot-framework-skill/SKILL.md`](robot-framework-skill/SKILL.md) |
-| 75 | ✓ | [`rook-skill/SKILL.md`](rook-skill/SKILL.md) |
-| 76 | ✓ | [`rspec-skill/SKILL.md`](rspec-skill/SKILL.md) |
-| 77 | ✓ | [`saucelabs-migration-skill/SKILL.md`](saucelabs-migration-skill/SKILL.md) |
-| 78 | ✓ | [`selenide-skill/SKILL.md`](selenide-skill/SKILL.md) |
-| 79 | ✓ | [`selenium-patterns-skill/SKILL.md`](selenium-patterns-skill/SKILL.md) |
-| 80 | ✓ | [`selenium-skill/SKILL.md`](selenium-skill/SKILL.md) |
-| 81 | ✓ | [`selfhosted-grid-migration-skill/SKILL.md`](selfhosted-grid-migration-skill/SKILL.md) |
-| 82 | ✓ | [`serenity-bdd-skill/SKILL.md`](serenity-bdd-skill/SKILL.md) |
-| 83 | ✓ | [`smartui-skill/SKILL.md`](smartui-skill/SKILL.md) |
-| 84 | ✓ | [`specflow-skill/SKILL.md`](specflow-skill/SKILL.md) |
-| 85 | ✓ | [`test-coverage-teardown-skill/SKILL.md`](test-coverage-teardown-skill/SKILL.md) |
-| 86 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
-| 87 | ✓ | [`test-plan-from-url-skill/SKILL.md`](test-plan-from-url-skill/SKILL.md) |
-| 88 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
-| 89 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
-| 90 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
-| 91 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
-| 92 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
-| 93 | ✓ | [`web-automation-skill/SKILL.md`](web-automation-skill/SKILL.md) |
-| 94 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
-| 95 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
-| 96 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
+| 58 | ✓ | [`lost-pixel-migration-skill/SKILL.md`](lost-pixel-migration-skill/SKILL.md) |
+| 59 | ✓ | [`lowcode-tools-migration-skill/SKILL.md`](lowcode-tools-migration-skill/SKILL.md) |
+| 60 | ✓ | [`mocha-skill/SKILL.md`](mocha-skill/SKILL.md) |
+| 61 | ✓ | [`mstest-skill/SKILL.md`](mstest-skill/SKILL.md) |
+| 62 | ✓ | [`nemojs-skill/SKILL.md`](nemojs-skill/SKILL.md) |
+| 63 | ✓ | [`nightwatchjs-skill/SKILL.md`](nightwatchjs-skill/SKILL.md) |
+| 64 | ✓ | [`nunit-skill/SKILL.md`](nunit-skill/SKILL.md) |
+| 65 | ✓ | [`percy-migration-skill/SKILL.md`](percy-migration-skill/SKILL.md) |
+| 66 | ✓ | [`perfecto-migration-skill/SKILL.md`](perfecto-migration-skill/SKILL.md) |
+| 67 | ✓ | [`phpunit-skill/SKILL.md`](phpunit-skill/SKILL.md) |
+| 68 | ✓ | [`playwright-patterns-skill/SKILL.md`](playwright-patterns-skill/SKILL.md) |
+| 69 | ✓ | [`playwright-skill/SKILL.md`](playwright-skill/SKILL.md) |
+| 70 | ✓ | [`protractor-skill/SKILL.md`](protractor-skill/SKILL.md) |
+| 71 | ✓ | [`puppeteer-skill/SKILL.md`](puppeteer-skill/SKILL.md) |
+| 72 | ✓ | [`pytest-skill/SKILL.md`](pytest-skill/SKILL.md) |
+| 73 | ✓ | [`real-device-skill/SKILL.md`](real-device-skill/SKILL.md) |
+| 74 | ✓ | [`reqnroll-skill/SKILL.md`](reqnroll-skill/SKILL.md) |
+| 75 | ✓ | [`robot-framework-skill/SKILL.md`](robot-framework-skill/SKILL.md) |
+| 76 | ✓ | [`rook-skill/SKILL.md`](rook-skill/SKILL.md) |
+| 77 | ✓ | [`rspec-skill/SKILL.md`](rspec-skill/SKILL.md) |
+| 78 | ✓ | [`saucelabs-migration-skill/SKILL.md`](saucelabs-migration-skill/SKILL.md) |
+| 79 | ✓ | [`selenide-skill/SKILL.md`](selenide-skill/SKILL.md) |
+| 80 | ✓ | [`selenium-patterns-skill/SKILL.md`](selenium-patterns-skill/SKILL.md) |
+| 81 | ✓ | [`selenium-skill/SKILL.md`](selenium-skill/SKILL.md) |
+| 82 | ✓ | [`selfhosted-grid-migration-skill/SKILL.md`](selfhosted-grid-migration-skill/SKILL.md) |
+| 83 | ✓ | [`serenity-bdd-skill/SKILL.md`](serenity-bdd-skill/SKILL.md) |
+| 84 | ✓ | [`smartui-skill/SKILL.md`](smartui-skill/SKILL.md) |
+| 85 | ✓ | [`specflow-skill/SKILL.md`](specflow-skill/SKILL.md) |
+| 86 | ✓ | [`test-coverage-teardown-skill/SKILL.md`](test-coverage-teardown-skill/SKILL.md) |
+| 87 | ✓ | [`test-framework-migration-skill/SKILL.md`](test-framework-migration-skill/SKILL.md) |
+| 88 | ✓ | [`test-plan-from-url-skill/SKILL.md`](test-plan-from-url-skill/SKILL.md) |
+| 89 | ✓ | [`testcafe-skill/SKILL.md`](testcafe-skill/SKILL.md) |
+| 90 | ✓ | [`testng-skill/SKILL.md`](testng-skill/SKILL.md) |
+| 91 | ✓ | [`testunit-skill/SKILL.md`](testunit-skill/SKILL.md) |
+| 92 | ✓ | [`unittest-skill/SKILL.md`](unittest-skill/SKILL.md) |
+| 93 | ✓ | [`vitest-skill/SKILL.md`](vitest-skill/SKILL.md) |
+| 94 | ✓ | [`web-automation-skill/SKILL.md`](web-automation-skill/SKILL.md) |
+| 95 | ✓ | [`webdriverio-skill/SKILL.md`](webdriverio-skill/SKILL.md) |
+| 96 | ✓ | [`xcuitest-skill/SKILL.md`](xcuitest-skill/SKILL.md) |
+| 97 | ✓ | [`xunit-skill/SKILL.md`](xunit-skill/SKILL.md) |
 
 ---
 

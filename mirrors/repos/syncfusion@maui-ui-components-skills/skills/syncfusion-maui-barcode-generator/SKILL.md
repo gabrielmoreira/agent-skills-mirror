@@ -28,12 +28,12 @@ Use this skill when you need to:
 The Barcode Generator control enables you to create barcodes for various industry-standard formats including retail (UPC, EAN), inventory management (Code128, Code39), logistics (Codabar), and modern 2D codes (QR Code, Data Matrix). It offers extensive customization for appearance, text display, and barcode sizing.
 
 **Key capabilities:**
-- **13 barcode symbologies** - 11 one-dimensional + 2 two-dimensional types
-- **One-dimensional barcodes** - Code128, EAN8, EAN13, UPC-A, UPC-E, Code39, Code39 Extended, Code93, Codabar, and Code128 variants (A, B, C)
-- **Two-dimensional barcodes** - QR Code with error correction, Data Matrix with multiple encodings
-- **Visual customization** - Foreground/background colors, bar/dot sizing, text styling
-- **Text display** - Show input values with custom fonts, colors, spacing, and alignment
-- **Flexible sizing** - Module property for precise control, auto-sizing for optimal display
+- Choose from **13 barcode symbologies** - 11 one-dimensional + 2 two-dimensional types
+- Use **one-dimensional barcodes** - Code128, EAN8, EAN13, UPC-A, UPC-E, Code39, Code39 Extended, Code93, Codabar, and Code128 variants (A, B, C)
+- Use **two-dimensional barcodes** - QR Code with error correction, Data Matrix with multiple encodings
+- Customize **visuals** - Foreground/background colors, bar/dot sizing, text styling
+- Show **input values** with custom fonts, colors, spacing, and alignment
+- Set the **Module property** for precise sizing, or rely on auto-sizing for optimal display
 
 ## Documentation and Navigation Guide
 
@@ -41,58 +41,58 @@ The Barcode Generator control enables you to create barcodes for various industr
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
 
 Use this reference when setting up the Barcode Generator for the first time:
-- NuGet package installation (`Syncfusion.Maui.Barcode`)
-- Handler registration in MauiProgram.cs
-- Basic barcode initialization and namespace imports
-- Setting default symbology (Code128) or QR Code
-- Displaying input values with ShowText property
-- Multi-IDE setup (Visual Studio, VS Code, JetBrains Rider)
+- Install the NuGet package (`Syncfusion.Maui.Barcode`)
+- Register the handler in MauiProgram.cs
+- Initialize a basic barcode and import namespaces
+- Set the default symbology (Code128) or QR Code
+- Display input values with the ShowText property
+- Follow multi-IDE setup (Visual Studio, VS Code, JetBrains Rider)
 
 ### One-Dimensional Barcodes
 📄 **Read:** [references/one-dimensional-barcodes.md](references/one-dimensional-barcodes.md)
 
 Use this reference when working with linear/1D barcodes:
-- **Codabar** - Libraries, blood banks, numeric + special characters
-- **Code39** - Alphanumeric with optional check digit, self-checking
-- **Code39 Extended** - Full ASCII support including lowercase
-- **Code93** - Enhanced Code39 with higher density
-- **Code128** - High efficiency, full ASCII, automatic character set selection
-- **Code128A** - Uppercase, control characters (ASCII 0-95)
-- **Code128B** - Upper/lowercase, standard keyboard characters (ASCII 32-127)
-- **Code128C** - Numeric pairs (00-99) for dense numeric encoding
-- **UPC-A** - 12-digit retail product codes (North America)
-- **UPC-E** - Zero-suppressed UPC for small packaging
-- **EAN-13** - 13-digit international product codes
-- **EAN-8** - 8-digit short product codes
-- Module property for bar width control
+- Use **Codabar** - Libraries, blood banks, numeric + special characters
+- Use **Code39** - Alphanumeric with optional check digit, self-checking
+- Use **Code39 Extended** - Full ASCII support including lowercase
+- Use **Code93** - Enhanced Code39 with higher density
+- Use **Code128** - High efficiency, full ASCII, automatic character set selection
+- Use **Code128A** - Uppercase, control characters (ASCII 0-95)
+- Use **Code128B** - Upper/lowercase, standard keyboard characters (ASCII 32-127)
+- Use **Code128C** - Numeric pairs (00-99) for dense numeric encoding
+- Use **UPC-A** - 12-digit retail product codes (North America)
+- Use **UPC-E** - Zero-suppressed UPC for small packaging
+- Use **EAN-13** - 13-digit international product codes
+- Use **EAN-8** - 8-digit short product codes
+- Set the Module property for bar width control
 
 ### Two-Dimensional Barcodes
 📄 **Read:** [references/two-dimensional-barcodes.md](references/two-dimensional-barcodes.md)
 
 Use this reference when working with 2D matrix barcodes:
-- **QR Code** - Square grid barcodes for URLs, text, large data capacity
-  - Error correction levels (Low 7%, Medium 15%, Quartile 25%, High 30%, Auto)
-  - Input modes (Numeric, AlphaNumeric, Binary, Auto)
-  - Code versions (1-40, scaling from 21×21 to 177×177 modules)
-  - Reading damaged codes with error correction
-- **Data Matrix** - Rectangular/square grid for labels, small packaging
-  - Data types (Numeric, AlphaNumeric, Binary)
-  - Encoding methods (Auto, ASCII, ASCIINumeric, Base256)
-  - Capacity up to 2335 alphanumeric or 3116 numeric characters
-- Module property for dot/cell size control
+- Use **QR Code** - Square grid barcodes for URLs, text, large data capacity
+  - Configure error correction levels (Low 7%, Medium 15%, Quartile 25%, High 30%, Auto)
+  - Select input modes (Numeric, AlphaNumeric, Binary, Auto)
+  - Choose code versions (1-40, scaling from 21×21 to 177×177 modules)
+  - Read damaged codes with error correction
+- Use **Data Matrix** - Rectangular/square grid for labels, small packaging
+  - Select data types (Numeric, AlphaNumeric, Binary)
+  - Choose encoding methods (Auto, ASCII, ASCIINumeric, Base256)
+  - Check capacity up to 2335 alphanumeric or 3116 numeric characters
+- Set the Module property for dot/cell size control
 
 ### Customization and Styling
 📄 **Read:** [references/customization.md](references/customization.md)
 
 Use this reference when customizing barcode appearance:
-- **Text customization**
-  - ShowText property to display input values
-  - TextStyle (font family, size, color, attributes like italic/bold)
-  - TextSpacing (gap between barcode and text)
-  - TextAlignment (Start, Center, End)
-- **Bar/dot customization**
-  - Module property (size of smallest bar line or dot)
-  - ForegroundColor (bar/dot color)
-  - BackgroundColor (barcode background)
-  - Behavior differences for 1D vs 2D barcodes
-  - Auto-sizing when Module is not set
+- Customize **text**
+  - Enable the ShowText property to display input values
+  - Set TextStyle (font family, size, color, attributes like italic/bold)
+  - Set TextSpacing (gap between barcode and text)
+  - Set TextAlignment (Start, Center, End)
+- Customize **bars/dots**
+  - Set the Module property (size of smallest bar line or dot)
+  - Set ForegroundColor (bar/dot color)
+  - Set BackgroundColor (barcode background)
+  - Check behavior differences for 1D vs 2D barcodes
+  - Rely on auto-sizing when Module is not set

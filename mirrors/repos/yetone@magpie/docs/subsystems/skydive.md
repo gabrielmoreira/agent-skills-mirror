@@ -12,8 +12,10 @@ Any other model magpie serves that sees images can work the screen in its
 place, over the same protocol ([Another model](#another-model)). What the rest
 of this page says of a session holds for both, but where it names one.
 
-Only in a Mac build with cgo (`skydive.Available`). It is off until the user
-turns it on.
+Only in a Mac build with cgo (`skydive.Available`). In the window it is a
+plugin to install (`Optional`, [plugin runtime](plugin-runtime.md)): until
+then the sidebar has no Skydive. Installed, it is still off until the user
+turns it on. The gateway's proxy below doesn't depend on the plugin.
 
 ## Parts
 
@@ -559,8 +561,9 @@ and a change in Settings ends the wait of that read (`skydiveDesk.looked`,
   is cut a point inside the glass's corners. The page is as large as that
   content; Wails has it a point larger (`skydiveDress`, `skydiveFit`,
   `TestSkydiveWindowGround`, in a real window).
-- The window has no shadow, for macOS's is a hard line round the glass. A soft
-  one is drawn in a window of its own under it (`skydiveShade`). See-through
+- The window has no shadow, for macOS's is a hard line round the glass. Its
+  options say so too (`skydiveOptions`), or Wails would give it back each time
+  the window is shown. A soft one is drawn in a window of its own under it (`skydiveShade`). See-through
   room for it in the same window wouldn't do: glass takes every click in its
   window, so those just beside the capsule would never get to the app there.
   The shade lets all of them through, and has a hole where the glass is, which

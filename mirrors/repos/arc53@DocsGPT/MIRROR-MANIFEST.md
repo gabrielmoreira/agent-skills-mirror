@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `arc53/DocsGPT` — 26 default patterns, 6 followed patterns, 21 file(s) materialized.
+Mirror of `arc53/DocsGPT` — 26 default patterns, 6 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `arc53/DocsGPT` — 26 default patterns, 6 followed patterns, 21 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 6 |
-| Files         | 21 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,18 +73,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`docs/public/llms.txt`](docs/public/llms.txt) |
 | 8 | ✓ | [`docsgpt/connectors/presets/mcp/README.md`](docsgpt/connectors/presets/mcp/README.md) |
 | 9 | ✓ | [`docsgpt/core/models/README.md`](docsgpt/core/models/README.md) |
-| 10 | ✓ | [`extensions/chatwoot/README.md`](extensions/chatwoot/README.md) |
-| 11 | ✓ | [`extensions/react-widget/README.md`](extensions/react-widget/README.md) |
-| 12 | ✓ | [`frontend/PATTERNS.md`](frontend/PATTERNS.md) |
-| 13 | ✓ | [`scripts/e2e/mock_llm_fixtures/README.md`](scripts/e2e/mock_llm_fixtures/README.md) |
-| 14 | ✓ | [`tests/fixtures/many_attachments/README.md`](tests/fixtures/many_attachments/README.md) |
-| 15 | ✓ | [`tests/fuzz/README.md`](tests/fuzz/README.md) |
-| 16 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 17 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 18 | → | [`docs/README.md`](docs/README.md) |
-| 19 | → | [`frontend/DESIGN.md`](frontend/DESIGN.md) |
-| 20 | → | [`README.md`](README.md) |
-| 21 | → | [`tests/e2e/README.md`](tests/e2e/README.md) |
+| 10 | ✓ | [`docsgpt/visuals/frame_src/README.md`](docsgpt/visuals/frame_src/README.md) |
+| 11 | ✓ | [`extensions/chatwoot/README.md`](extensions/chatwoot/README.md) |
+| 12 | ✓ | [`extensions/react-widget/README.md`](extensions/react-widget/README.md) |
+| 13 | ✓ | [`frontend/PATTERNS.md`](frontend/PATTERNS.md) |
+| 14 | ✓ | [`scripts/e2e/mock_llm_fixtures/README.md`](scripts/e2e/mock_llm_fixtures/README.md) |
+| 15 | ✓ | [`tests/fixtures/many_attachments/README.md`](tests/fixtures/many_attachments/README.md) |
+| 16 | ✓ | [`tests/fuzz/README.md`](tests/fuzz/README.md) |
+| 17 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 18 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 19 | → | [`docs/README.md`](docs/README.md) |
+| 20 | → | [`frontend/DESIGN.md`](frontend/DESIGN.md) |
+| 21 | → | [`README.md`](README.md) |
+| 22 | → | [`tests/e2e/README.md`](tests/e2e/README.md) |
 
 ---
 

@@ -203,8 +203,8 @@ world.addChild(emitter, z);     // the depth slice the burst belongs to
 emitter.burstParticles();
 ```
 
-`speed` is the length of the whole 3D vector, so an "all directions" burst
-covers the sphere evenly instead of bunching toward the poles.
+`speed` is the length of the whole 3D vector, and an "all directions" burst
+covers the sphere evenly (before 20.26.0 it bunched toward the poles).
 
 Both default to `0`, and that is a gate rather than the 3D path with zeros in
 it: an emitter that asks for no elevation runs the same two trig calls it
@@ -229,7 +229,8 @@ pair of variations gets there.
 
 Set `maxSpread` and `angle`/`elevation` become an AXIS instead. Each particle
 leaves at a polar angle between `minSpread` and `maxSpread` off that axis,
-around a uniformly random azimuth:
+around a uniformly random azimuth, spread evenly over the shape (before 20.26.0
+they bunched around the axis):
 
 | `minSpread` … `maxSpread` | shape |
 |---|---|
@@ -467,6 +468,7 @@ answer when you want discrete puffs rather than a continuous ribbon.
 | assigning `maxPoints` throws | `Trail3d` sizes its geometry once; pass `length` to the constructor |
 | `Trail3d: \`length\` must be a finite number` | a computed `length` came out `NaN`; it is refused rather than silently rendering nothing |
 | emitter added but nothing appears | `streamParticles()` / `burstParticles()` never called |
+| particles with `minStartScale: 0, maxStartScale: 0` are never seen, whatever their end scale | before 20.26.0 a scale of 0 never grew: update, or start at a small one such as `0.05` |
 | the cloud follows a moving emitter | default `referenceSpace: "local"` — use `"world"` for trails |
 | particles do not travel far enough | settings tuned pre-20.2, when drawn travel was doubled |
 | one-shot emitters, or trails fed by hand, accumulate | missing `autoDestroyOnComplete: true` |

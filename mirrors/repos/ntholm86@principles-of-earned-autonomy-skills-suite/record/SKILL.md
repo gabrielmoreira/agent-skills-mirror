@@ -201,13 +201,19 @@ The four-trigger evaluation and any resulting macro-Hansei are never skipped, ev
 
 ---
 
-## Three markers
+## Four markers
 
 Insert these inline wherever they occur — inside any section, not only Decision:
 
 **`[!DECISION]`** — A choice that could have gone differently. Always include rationale and at least one rejected alternative. Also state a precedent check: whether the scope's learning (`learning.md`, and `generated/trail-markers.md` where it exists) was checked for anything directly relevant to *this specific* decision, and what was found (or that nothing relevant was found). A read of the learning at the start of a session is not sufficient insurance against contradicting a precedent recorded earlier in that same session, once a new idea or framing is in play — the check has to happen again, at the point of deciding, not only once at the start.
 
 **`[!REALIZATION]`** — Something discovered during the work that changed understanding.
+
+**`[!CORRECTION]`** — Operator feedback that changes, rejects, or materially redirects
+the work. Record the correction automatically when the operator rejects an interpretation,
+calls an output wrong, repeats a requirement, or identifies a failure the agent missed.
+Include the corrected outcome, the prior failure, and the affected scope/surface. Do not
+require the operator to type the marker; ordinary corrective language is sufficient.
 
 **`[!REVERSAL]`** — A decision made and then undone. **Both kinds count:** reversing a prior run's decision, *and* backing out of a step planned earlier in the same iteration ("attempted X, then removed it after Y"). Reversals are more valuable than decisions — they show the reasoning evolved. A healthy trail demonstrates consistent reversal density: a long run of entries lacking `[!REVERSAL]`, `[!REALIZATION]`, or outcome-mismatches should be treated as suspect (likely post-hoc rationalization) rather than celebrated as perfection. If your Action and Outcome section narrates "I tried X then removed it," mark it.
 
@@ -218,6 +224,10 @@ Alternative: keep all six, add cross-references — rejected, complexity without
 Precedent check: learning.md had no prior realization about skill count or collapsing; nothing relevant found.
 
 [!REALIZATION] The debug log captures zero conversation content — only session_start metadata.
+
+[!CORRECTION] Operator corrected the visual acceptance bar: the KPI cards occupied a 4+2 grid
+at wide desktop even though every card rendered. Corrected outcome: one 6-card row and occupied-geometry checks.
+Scope: Medical Steward KPI strip and reusable visual verification behavior.
 
 [!REVERSAL] Initially planned to keep the PowerShell scripts. Reversed after confirming
 they bind the suite to one OS for no reason a few hundred lines of Python won't satisfy.
@@ -230,7 +240,7 @@ The data-loss problem is solved at the source by the regex fix; the style check 
 To find every load-bearing decision across all sessions:
 
 ```sh
-grep -rn '\[!DECISION\]\|\[!REALIZATION\]\|\[!REVERSAL\]' <scope>/   # the bound scope, or .acm/ in legacy memory
+grep -rn '\[!DECISION\]\|\[!REALIZATION\]\|\[!REVERSAL\]\|\[!CORRECTION\]' <scope>/   # the bound scope, or .acm/ in legacy memory
 ```
 
 ---
@@ -242,7 +252,7 @@ Record serves three observer resolutions:
 | Resolution | Source | Answers |
 |---|---|---|
 | **Digest** | `outcome` and `delta` in the trail | What happened? |
-| **Indexed** | `[!DECISION]`, `[!REALIZATION]`, and `[!REVERSAL]` markers | What changed in the reasoning? |
+| **Indexed** | `[!DECISION]`, `[!REALIZATION]`, `[!REVERSAL]`, and `[!CORRECTION]` markers | What changed in the reasoning and what the operator corrected? |
 | **Full** | A harness ledger or the host's session history | What was the complete interaction, including dead ends? |
 
 The Full source must be captured independently of the audited agent. Record does not routinely create a second, agent-authored session summary; structured reasoning belongs in the trail, while full-fidelity telemetry belongs in the harness or host that observed the session.
@@ -251,8 +261,9 @@ For every entry:
 
 1. Record the prediction before acting: a Change writes a checkpoint record before its first change or other consequential action (accepted intent, evidence examined, decision and rationale, rejected alternative, authority, falsifiable prediction) and a completion record after it that names the checkpoint with `completes:`; any other outcome writes one record. A mechanical change with no real alternative says so instead of inventing one.
 2. Mark within-iteration reversals with `[!REVERSAL]`.
-3. Name and reject at least one alternative when a decision exists.
-4. Prefer literal operator text and tool evidence over paraphrase.
+3. Mark operator corrections with `[!CORRECTION]`, using ordinary operator language as the input evidence.
+4. Name and reject at least one alternative when a decision exists.
+5. Prefer literal operator text and tool evidence over paraphrase.
 
 Independent capture (ACM R-04, the evidence tier of full conformance) is required here for work that takes effect with no human gate. If that capture is unavailable or unverified, pause for a human gate; do not proceed on agent testimony alone. For gated work it is optional. When the operator wants it surfaced in memory, link or copy it at `evidence/<date>-<slug>.md` in the active scope and add `transcript-file:` plus `transcript-fidelity:`:
 

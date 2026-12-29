@@ -1286,11 +1286,11 @@ def build_html(
         "border-bottom: 1px solid var(--border); background: var(--surface-bg); "
         "font-weight: 700; color: var(--accent-strong); font-size: 13px; }\n"
         ".toc-list, .file-tree-group { list-style: none; margin: 0; padding: 0; }\n"
-        ".toc-item a { display: block; padding: 4px 9px; border-left: 2px solid transparent; border-radius: 3px; "
+        ".toc-item a { display: block; padding: 4px 9px; border-radius: 3px; "
         "color: var(--text); text-decoration: none; overflow-wrap: anywhere; }\n"
-        ".toc-item a:hover { color: var(--accent-strong); background: var(--accent-soft); border-left-color: var(--accent); }\n"
+        ".toc-item a:hover { color: var(--accent-strong); background: var(--accent-soft); }\n"
         ".toc-item a.is-active { color: var(--accent-strong); background: var(--accent-soft); "
-        "border-left-color: var(--accent); font-weight: 700; }\n"
+        "font-weight: 700; }\n"
         ".toc-level-2 a { padding-left: 18px; }\n"
         ".toc-level-3 a { padding-left: 30px; font-size: 12px; }\n"
         ".toc-level-4 a { padding-left: 42px; font-size: 12px; }\n"
@@ -1633,6 +1633,7 @@ html[data-theme="dark"] .content-area mjx-container.user-highlight[data-note] { 
         '    </nav>\n'
         "    <script>\n"
         + js
+        + "\n" + (Path(__file__).parent / "live_file_tree.js").read_text(encoding="utf-8")
         + "\n    </script>\n"
         "</body>\n"
         "</html>\n"

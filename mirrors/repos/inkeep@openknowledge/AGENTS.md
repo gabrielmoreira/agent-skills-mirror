@@ -17,7 +17,7 @@ pnpm --filter @inkeep/openknowledge-app exec playwright install --with-deps chro
 pnpm run check
 ```
 
-`pnpm run check` includes the build and uses Playwright Chromium for uncached tests. For an extended local check, run `pnpm run check:full:parallel` once. It includes `pnpm run check` and adds repository checks, integration tests, and the health, end-to-end and performance suites.
+`pnpm run check` includes the build. One desktop test in it uses Playwright Chromium and skips itself without it. For an extended local check, run `pnpm run check:full:parallel` once. It includes `pnpm run check` and adds repository checks, integration tests, and the end-to-end and performance suites.
 
 Use these during development:
 

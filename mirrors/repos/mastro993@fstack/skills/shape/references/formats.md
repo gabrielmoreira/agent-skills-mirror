@@ -18,7 +18,7 @@ One or two sentences on what it is in the domain, the type, method, or event tha
 
 Numbered after the highest existing one. A title that states the decision, then one to three sentences: the context, the decision, and why. Add **Considered** for rejected options worth remembering, above all the ones the user turned down, and a status only when it isn't simply accepted: `superseded by [NNNN](…)` on the old record, `supersedes [NNNN](…)` on the new one.
 
-## Spec: `docs/specs/<slug>.md`
+## Spec
 
 ```md
 # {Feature name}
@@ -35,6 +35,9 @@ In, and explicitly out.
 ## Behavior
 The numbered decisions as rules, then each flow step by step: what the user does, what they see,
 and every state (first use, empty, loading, error, limits). Edge cases with the agreed result.
+
+## Domain
+The terms the feature relies on, each with its definition from the glossary or the proposed one.
 
 ## UX
 Screens or surfaces touched, with the mockup, diagram, or prototype path that settled each choice.

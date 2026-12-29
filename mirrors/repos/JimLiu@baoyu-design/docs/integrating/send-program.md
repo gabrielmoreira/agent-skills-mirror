@@ -70,8 +70,9 @@ Answer one JSON object. Every field is optional, so `{}` is a description too.
 | `leaves` | `document` (when left out) or `draft`: what a send leaves there |
 | `article` | with `format: "article"`: `{pictures: {types, maxBytes?, maxWidth?}, links?}` |
 
-A description is asked for in Settings, by a test and when a send begins, so answer it without sending anything. It has
-15 seconds. One that breaks these rules is refused, and Settings says what is wrong with it.
+Reading a local doc can list your program in `send_targets` without running it. To get the current fields, an agent
+uses `Artifact {action: "call", url, name: "send", args: {}}`. This can request a description, as can Settings, a test
+and a send. Answer within 15 seconds without sending anything. Settings reports any errors in the description.
 
 ### `run`
 

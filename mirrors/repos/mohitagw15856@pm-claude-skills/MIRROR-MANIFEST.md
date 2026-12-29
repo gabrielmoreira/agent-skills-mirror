@@ -65,7 +65,7 @@ Mirror of `mohitagw15856/pm-claude-skills` — 26 default patterns, 18 followed 
 - `docs/DEPRECATION.md`
 - `SECURITY.md`
 - `SKILLSPEC.md`
-- `TIERS.md`
+- `docs/TIERS.md`
 - `docs/COMMUNITY-LISTING-RULES.md`
 - `docs/FOUNDATION.md`
 - `docs/PIPELINES.md`
@@ -4669,12 +4669,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4591 | → | [`docs/PIPELINES.md`](docs/PIPELINES.md) |
 | 4592 | → | [`docs/prose-style.md`](docs/prose-style.md) |
 | 4593 | → | [`docs/REPO-MAP.md`](docs/REPO-MAP.md) |
-| 4594 | → | [`evals/README.md`](evals/README.md) |
-| 4595 | → | [`output-styles/plain-honest-prose.md`](output-styles/plain-honest-prose.md) |
-| 4596 | → | [`SECURITY.md`](SECURITY.md) |
-| 4597 | → | [`SKILL-AUTHORING-STANDARD.md`](SKILL-AUTHORING-STANDARD.md) |
-| 4598 | → | [`SKILLSPEC.md`](SKILLSPEC.md) |
-| 4599 | → | [`TIERS.md`](TIERS.md) |
+| 4594 | → | [`docs/TIERS.md`](docs/TIERS.md) |
+| 4595 | → | [`evals/README.md`](evals/README.md) |
+| 4596 | → | [`output-styles/plain-honest-prose.md`](output-styles/plain-honest-prose.md) |
+| 4597 | → | [`SECURITY.md`](SECURITY.md) |
+| 4598 | → | [`SKILL-AUTHORING-STANDARD.md`](SKILL-AUTHORING-STANDARD.md) |
+| 4599 | → | [`SKILLSPEC.md`](SKILLSPEC.md) |
 
 ---
 

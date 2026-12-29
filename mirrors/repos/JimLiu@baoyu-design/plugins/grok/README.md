@@ -106,7 +106,8 @@ Grok Build has no page view of its own, so an artifact opens in your computer's 
 
 Grok starts an MCP server with only the variables its `.mcp.json` names, so the plugin passes on
 `OPEN_ARTIFACTS_REMOTE`, `OPEN_ARTIFACTS_REMOTE_NAME`, `OPEN_ARTIFACTS_REMOTE_TOKEN`, `OPEN_ARTIFACTS_PUBLISH` and
-`OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` from the environment `grok` starts in. `~/.agents/open-artifacts/preset.json` works
+`OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` from the environment `grok` starts in, and
+[`OPEN_ARTIFACTS_PLUGIN`](../README.md#off-in-one-session), which turns the plugin off there. `~/.agents/open-artifacts/preset.json` works
 however Grok was started, and `open-artifacts remote add <name> <https://host>` links a server yourself. See
 [the plugins README](../README.md#use-a-server-instead-of-this-computer).
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 98 file(s) materialized.
+Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 106 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/agent-skills` — 26 default patterns, 3 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 98 |
+| Files         | 106 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -154,11 +154,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 91 | ✓ | [`skills/session-viewer/scripts/styles.ts`](skills/session-viewer/scripts/styles.ts) |
 | 92 | ✓ | [`skills/session-viewer/SKILL.md`](skills/session-viewer/SKILL.md) |
 | 93 | ✓ | [`skills/session-viewer/tsconfig.json`](skills/session-viewer/tsconfig.json) |
-| 94 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
-| 95 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
-| 96 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
-| 97 | → | [`README.md`](README.md) |
-| 98 | → | [`VISION.md`](VISION.md) |
+| 94 | ✓ | [`skills/team-handoff/CODEC-NOTICES.txt`](skills/team-handoff/CODEC-NOTICES.txt) |
+| 95 | ✓ | [`skills/team-handoff/scripts/big5-index.bin`](skills/team-handoff/scripts/big5-index.bin) |
+| 96 | ✓ | [`skills/team-handoff/scripts/big5.mjs`](skills/team-handoff/scripts/big5.mjs) |
+| 97 | ✓ | [`skills/team-handoff/scripts/big5hkscs-index.bin`](skills/team-handoff/scripts/big5hkscs-index.bin) |
+| 98 | ✓ | [`skills/team-handoff/scripts/file-codec.mjs`](skills/team-handoff/scripts/file-codec.mjs) |
+| 99 | ✓ | [`skills/team-handoff/scripts/file-codecs.bin`](skills/team-handoff/scripts/file-codecs.bin) |
+| 100 | ✓ | [`skills/team-handoff/scripts/file-codecs.json`](skills/team-handoff/scripts/file-codecs.json) |
+| 101 | ✓ | [`skills/team-handoff/scripts/team-handoff.mjs`](skills/team-handoff/scripts/team-handoff.mjs) |
+| 102 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
+| 103 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
+| 104 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
+| 105 | → | [`README.md`](README.md) |
+| 106 | → | [`VISION.md`](VISION.md) |
 
 ---
 

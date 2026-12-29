@@ -535,7 +535,8 @@ at a file that exists in this repository.
   restarts. The daemon dispatches authenticated editor requests by internal name with port `0`, through the same
   control-path filter as local named requests. The type server receives `ownerOrigins` on open. Its Shell allowlist
   is separate from local requests. The frame host gets the outer Shell, inner shell and content origins for that
-  artifact. Browser tests live in `e2e/owner-access.test.mjs`.
+  artifact. The HTTPS surface is tested in `packages/daemon/test/owner-access.test.ts`; browser tests live in
+  `e2e/owner-access.test.mjs`.
 - The global `agentAccess` setting defaults to `protected`. `agentMay` in `agent-session.ts` applies to the CLI and
   daemon. `sharing` delegates artifact and folder shares. `full` also delegates CLI administration. Neither grants
   control of delegation, HTTPS access or browser-only consents. `access.status` reads the agent permission and
@@ -601,6 +602,15 @@ when its controller is released, another replaces it or the page reloads.
     `allowedMarketplaces`) and automatically verifies and installs an exact match (`Daemon.installOfficialType`,
     deduplicated per slug, refusing local id clashes and read-only sessions, broadcasting `types/changed`, auditing, and
     counting anonymous statistics only when the person was already told), returning `installed_template` and a note.
+    One that is here goes through `Tools.upToDate` instead (`resolveType` with `autoInstall`, and quickstart's exact
+    match): `TemplateUpdates.latest` (`template-updates.ts`) reads the official list again when it is older than
+    `MARKET_STALE_MS` (`Marketplaces.latestOfficial`), compares the entry's digest and version with `types.json`, and
+    installs the entry's package over it. It answers `held` instead when `folderDigest` is not the digest recorded at the
+    install (files changed here), or the list or then the package asks for a capability or site the folder's manifest
+    does not (`typeChanges`); `publish` turns that into a note. Types without a `base`, other marketplaces, disabled
+    types and sessions that may not create are left alone. A call waits 5 s for the list and 15 s for the package; a
+    package that comes later is kept for the next call and never installed behind an answer. Updates are audited and
+    not counted in the statistics.
     Partial matches or ties return `type_missing` with official candidates in `current.available`; `read {type_url}`
     stays read-only. For a non-official marketplace entry not installed here, `missingType` answers `type_missing` with
     `current.entry`, `install_url` (`homeUrl` + `#templates/<entry>`, the template's details) and, when listed,
@@ -696,6 +706,15 @@ when its controller is released, another replaces it or the page reloads.
   daemon keeps a known working folder but leaves new artifacts unowned so the next hook cannot take their feedback
   from the workspace inbox. Without a workspace, normal home placement and workspace confinement still apply.
 - **Plugin launchers**. A harness reached only through the command line (`entry: "cli"`, Doubao Work) runs it through its skill's launcher, `plugins/doubao/src/launch.ts`, which sets `OPEN_ARTIFACTS_HARNESS` and `OPEN_ARTIFACTS_PLUGIN_DIR` (the skill folder) and takes `DOUBAO_*` credential variables out of the runtime's environment. MiniMax Code's plugin runs its MCP server and its hooks through the same kind of launcher (`plugins/minimax/src/launch.ts`, `OPEN_ARTIFACTS_PLUGIN_DIR` the plugin's folder, `MCODE_PROVIDER_API_KEY` and `MINIMAX_`/`MAVIS_`/`MCODE_` credential variables taken out). Both are settings over `packages/daemon/src/light-launcher.ts` (`launch`, `LightPlugin`), which picks the runtime, downloads the plugin's version when there is none, and never downloads for a `hook`: with no runtime, a hook exits 0 at once.
+- **A plugin that is off in one session** (`OPEN_ARTIFACTS_PLUGIN=off`, for an app that runs another agent app and
+  brings Open Artifacts itself). `pluginOff` is in the kit (`plugin-switch.ts`). `packages/daemon/src/plugin-off.ts` has what
+  the commands then do: `servePluginOff`, an MCP server over stdio with no tools and no instructions that stays up until its
+  client leaves, and `pluginOffRefusal`, the `plugin_off` answer of `artifact`, `data`, `comments`, `open` and `wait` when a
+  plugin's launcher runs them (`OPEN_ARTIFACTS_PLUGIN_DIR`). `cli-main.ts` asks it in `mcp`, `hook` and `watch`, before
+  anything starts a daemon; the light launcher asks it before it looks for a runtime; the plugins with code of their own
+  return before they register anything. `harness --stdio`, an app's own connection, does not read it. `daemon run` drops the
+  variable, so sessions the daemon starts later do not inherit one session's switch. Tests: `plugin-off.test.ts`, and one
+  case in each plugin's suite.
 - **Hosted permissions**. The Shell reloads the caller's `permissions.ask` and `permissions.export` on access
   changes and reconnect. The downloads capability reports availability to open editors and checks again at
   delivery. Page checks the sender at the host before queueing. Its comment and the agent request have separate
@@ -1172,6 +1191,11 @@ when its controller is released, another replaces it or the page reloads.
     line. The Shell asks `send.facts` of every artifact with `probe=1`: one that cannot be sent is then answered
     `{unsupported}`, not refused, so its console stays clean. The streams get `send/progress` and `send/changed`. A running send keeps the daemon from idling out or switching
     runtimes.
+  - The `Artifact` description and the unified skill direct agents to `Artifact read {url}` for an existing local doc.
+    Its `send_targets` summarizes compatible targets, including those that need permission, with `send_hint` for the
+    next step. Both the summary and the form check the session's `modify` permission as well as the target's grant.
+    Reading does no export and runs no target program. `Artifact call send` with empty arguments gets
+    the full fields and can refresh program descriptions.
   - `Artifact call send` (`Tools.sendOp`) is the daemon's own action, as `media` is, and `open-artifacts send`
     (`cli-send.ts`) the command line. Both keep the fields of the send they replace when they leave them out. A site
     answers `unsupported`. Artifact's `openWorldHint` is set when there is a target agents may send to.
@@ -1599,7 +1623,8 @@ when its controller is released, another replaces it or the page reloads.
   not running, a missing program or a failed command answers `unavailable` (502). `startedSession` reads the new
   session's id at the profile's `session` path in the JSON printed: with one, that session becomes the owner as after
   an adapter's `session.start`; without, the session adopts the artifact itself. Shipped: `antigravity`
-  (`agentapi new-conversation`; models from the language server's `GetAvailableModels`, else `flash_lite`, `flash`,
+  (`agentapi new-conversation`, on Windows `language_server.exe agentapi …`, since `agentapi` is a `.bat` there and
+  is never run; models from the language server's `GetAvailableModels`, else `flash_lite`, `flash`,
   `pro`). `appHome` in `nudge.ts` is the folder `~/`
   stands for in a profile's `nudge` and `start`: `OPEN_ARTIFACTS_APP_HOME`, else the person's home; the tests point it
   at an empty folder (`scripts/test-env.mjs`, `e2e/lib/target.mjs`), so a daemon under test never offers, wakes or starts a
@@ -1682,19 +1707,20 @@ when its controller is released, another replaces it or the page reloads.
 - **Agents' artifacts in Orca** (`packages/daemon/src/orca-open.ts`, for a Remote Orca Server: `orca-ide serve` on a
   machine without a screen, the Orca desktop a paired client): after `HarnessHub.show`'s browser step did not open the
   page (`systemBrowse` is false on Linux without `DISPLAY`/`WAYLAND_DISPLAY`, and for `OPEN_ARTIFACTS_BROWSER=orca`),
-  or skipped it and the Desktop step for a session in an Orca pane whose Orca is a server (`HarnessHubOptions.orcaServer`:
+  or skipped it and the Desktop step for a session in an Orca pane or chat whose Orca is a server (`HarnessHubOptions.orcaServer`:
   the daemon's `OrcaKindProbe` in `orca-cli.ts` runs `orca status --json` in the session's folder; `orcaKindOf` reads
   `runtime.remoteUpdateSupport.installMode`, `interactive` the app and `…-headless-serve` a server, else
   `app.desktopWindowStatus` `available`/`blocked`; a known answer holds 10 minutes, none 30 s, and the hook route reads
-  it as soon as a hook names a pane, so a server with a screen is told apart from the app),
+  it as soon as a hook names a pane or chat, so a server with a screen is told apart from the app),
   `DaemonOptions.openInOrca` (default `openPageInOrca`; `null` never) gets the session's `workspace` and the
   `view_url`. Nothing runs when `OPEN_ARTIFACTS_BROWSER` is `none`/`off`/`0`/`false` (`browserOff` in `packages/protocol`,
   which every opener of ours asks: `systemBrowse`, the type servers' `open --browser` and, in its own words, the
   launcher's), for an address that is not
   http(s), a workspace that is not an absolute folder, or no command line (`hostProgram('orca')`). It runs Orca's
-  command line without a shell, in the workspace, with `ORCA_CLI_CWD`, `ORCA_WORKTREE_ID`, `ORCA_WORKSPACE_ID`,
-  `ORCA_TERMINAL_HANDLE`, `ORCA_PANE_KEY`, `ORCA_TAB_ID` and `ORCA_ENVIRONMENT` left out of its environment (the daemon
-  may have them from the terminal that started it; `ORCA_USER_DATA_PATH` stays): `tab list --worktree active --json`
+  command line without a shell, in the workspace, with the variables of `ORCA_CONTEXT_ENV` left out of its environment
+  (those that name a terminal, pane, workspace or machine, such as `ORCA_PANE_KEY`, and those that say which chat or bot
+  is calling, such as `ORCA_AGENT_SESSION_ID`: the daemon may have them from the agent that started it;
+  `ORCA_USER_DATA_PATH` stays): `tab list --worktree active --json`
   (8 s; a failure ends it), then `tab switch --page <browserPageId>` for a tab of the same artifact on the same daemon
   (host and `/a/<id>`), else (or when the switch fails) `tab create --url <view_url>`, both `--worktree active --json
   --focus` (15 s; asked again without `--focus` when this Orca does not know it). Orca puts the tab on the paired desktop and carries its loopback
@@ -1705,37 +1731,52 @@ when its controller is released, another replaces it or the page reloads.
   envelope are `packages/daemon/src/orca-cli.ts` (`orcaProgram`, `orcaEnv`, `orcaRunner`, `envelopeOf`, `saidBy`,
   `unknownFlag`), shared with the waker below.
 
-- **Waking idle agents in Orca terminals** (`packages/daemon/src/orca-wake.ts`, for a Remote Orca Server, where the Orca
-  plugin cannot run): `open-artifacts hook` adds `orca: { pane }` to its `hook` body when `ORCA_PANE_KEY` is a pane key
-  (`orcaPaneKey` in `orca-cli.ts`: `<tab id>:<UUID or number>`, at most 200 characters); the daemon's `hook` route keeps it
+- **Waking idle agents in Orca** (`packages/daemon/src/orca-wake.ts`, for a Remote Orca Server, where the Orca
+  plugin cannot run, and for chats anywhere, which the plugin cannot type into): `open-artifacts hook` adds where in Orca its agent runs to its `hook` body (`orcaPlaceFrom` in
+  `orca-cli.ts`): `orca: { pane }` when `ORCA_PANE_KEY` is a pane key (`orcaPaneKey`: `<tab id>:<UUID or number>`, at most
+  200 characters), else `orca: { chat }` when `ORCA_AGENT_SESSION_ID` is a chat's id (`orcaChatId`: 8 to 128 letters,
+  digits, `_` and `-`). Orca gives a chat's agent no pane, and an agent process that several chats share (Codex's app
+  server, Hermes) neither, so those sessions are not known to be in Orca. The daemon's `hook` route keeps the place
   with the session in `sessions.json` (`HarnessHub.remember(ref, { orca })`; a hook without one clears it, and one that
-  names a pane clears it from any other session that had it, by key or UUID leaf, `sameOrcaPane`: a pane runs one agent
-  at a time).
-  `HarnessHub.orcaPaneOf` answers that pane, or the session id of an `orca` session (its MCP server's
+  names a place clears it from any other session that had it, `sameOrcaPlace`, a pane by key or UUID leaf: a pane or
+  chat runs one agent at a time).
+  `HarnessHub.orcaPlaceOf` answers that place, or for an `orca` session the pane its id is (its MCP server's
   `--session-env ORCA_PANE_KEY`). The `nudge` the daemon gives `WakeRouter` asks `OrcaWaker.claims(target)` first:
-  waking is on (`settings.orca.wakeIdleAgents`: `on`, or `auto`, the default, when `hasScreen` is false or
-  `OrcaKindProbe.known()` says `server`), Orca's
-  command line is found (`OPEN_ARTIFACTS_ORCA=off` turns it off), the session has a pane and a folder, and its harness
+  waking is on (`settings.orca.wakeIdleAgents`: `on`, or `auto`, the default, for a chat, for a session the Orca plugin
+  attached, and for a terminal when `hasScreen` is false or `OrcaKindProbe.known()` says `server`; the plugin's own switch
+  off is off), Orca's command line is found, or the plugin's `cli` is there (`OPEN_ARTIFACTS_ORCA=off` turns both off),
+  the session has a place and a folder, and its harness
   is not `claude-code` (its plugin's monitor wakes it; the monitor starts once the session has used the skill, so an
   idle Claude Code session that never did is not woken). Claimed, `OrcaWaker.add` replaces the profile's nudge (Codex's
-  `codex queue` too, as the Orca plugin's `held` does); `NUDGE_REPEAT_MS` in the router still joins wakes on their way.
+  `codex queue` too); `NUDGE_REPEAT_MS` in the router still joins wakes on their way.
+  The Orca plugin (`plugins/orca/src/worker.mjs`) types nothing: Orca lets a plugin type only into the workspace in front.
+  It attaches each session with `orca` (`AttachOrca`: its switch, the agent's terminal, the person's line, its command
+  line; feature `session.orca`), attaches again when one of them changes, and answers every wake `failed`, so the daemon's
+  turn comes. For such an attach the hub keeps the messages in the inbox and answers the artifacts they are about
+  (`waiting`), and `OrcaWaker.attached` wakes for them. `HarnessHub.orcaAppOf` is what the plugin said while it is
+  connected; its terminal goes before the hooks' place. `session.status` `idle` brings the next read forward
+  (`OrcaWaker.idle`), and `session.wake` (the panel's **Ask the agent**, the plugin's command) sends the line at once to an
+  agent that is `done`, whatever the switches say (`OrcaWaker.wakeNow`).
   While sessions wait the waker reads `orca worktree ps --json --agent-wait --limit 10000` once a tick for all of them
   (3 s after a wake or a change, doubling to 30 s while nothing changes; asked again without `--agent-wait` for an Orca
-  that does not know it), finds each pane's row (`paneKey`, else the same UUID leaf), forgets a session whose row shows another kind of agent
+  that does not know it), finds each pane's row (`paneKey`, else the same UUID leaf; `rowOf`) or chat's (`address`, `paneKey` or `orcaSessionId`; `chatRowOf`), forgets a session whose row shows another kind of agent
   (`agentType`, mapped by `rowHarness` to a harness with a profile, not the session's; not for `orca` sessions), and
   types only when the session's
   inbox still holds messages (`Inbox.count`; empty: forgotten), wakes came since the last line, the row is `done` with
-  an `address`, `hasLivePty` is not false, `agentWait` is null or absent, and it has been done 1.5 s (`stateStartedAt`,
-  else when the waker first saw it). It runs `orca terminal send --terminal <address> --text <line> --enter --json`:
-  `orca.wakeLine` (`wakeLine`, as the plugin's: one printable line, at most 200 characters, not starting with `-`) for a
+  an `address` (a pane's), `hasLivePty` is not false, `agentWait` is null or absent, and it has been done 1.5 s (`stateStartedAt`,
+  else when the waker first saw it). It runs `orca terminal send --terminal <address> --text <line> --enter --json`, or
+  for a chat `orca agent send --id orca_session_id:<chat> --text <line> --json` (`terminal send` takes only terminals,
+  `agent send` only chats; a busy chat would queue the line for a turn of its own, so it waits for `done` too):
+  the plugin's line, else `orca.wakeLine` (`wakeLine`: one printable line, at most 200 characters, not starting with `-`) for a
   harness whose profile has a `hookDialect`, else `toolLine` (an `ArtifactComments` call for the artifact, or `wait`).
   An `accepted: false` or error envelope is not typed and is tried again (three times); no envelope at all (a timeout)
   counts as typed. A session that left Orca, or waited 24 hours, is forgotten; `Daemon.close` stops it. Logs: `orca
-  wake: typed the wake line for <key>`, and why a session in a pane was not claimed. `DaemonOptions.orcaWake` (Orca,
+  wake: typed the wake line for <key>` (`sent` for a chat), and why a session in Orca was not claimed. `DaemonOptions.orcaWake` (Orca,
   screen, clock, timings) and `DaemonOptions.nudge` are for tests: `orca-wake.test.ts` (fake run and clock),
   `orca-wake-daemon.test.ts` (the hook route, the CLI's pane, the wiring, the settings), `orca-kind.test.ts`
   (`orcaKindOf`, the probe, `sameOrcaPane`, `rowHarness`), `orca-server-daemon.test.ts` (an Orca server with a screen:
-  pages, `auto`, a pane taken over, another kind of agent) and `packages/daemon/test/orca-wake-e2e.test.ts` (a stand-in script). The person's "assign artifact to a session" (`artifacts.assign`) still runs the profile's nudge.
+  pages, `auto` in terminals, a pane taken over, another kind of agent), `orca-chat-daemon.test.ts` (chats: the CLI's chat id, the
+  wake, a finished task, pages, the Orca app, a chat taken over) and `packages/daemon/test/orca-wake-e2e.test.ts` (a stand-in script). The person's "assign artifact to a session" (`artifacts.assign`) still runs the profile's nudge.
 
 - **Where a new artifact goes** (`Tools.place` in `packages/daemon/src/tools.ts`, `project.ts`, `settings.ts`,
   `config.ts`): a `publish` that names no `folder` is placed by `artifactsLocation`, `home`
@@ -1838,8 +1879,9 @@ when its controller is released, another replaces it or the page reloads.
   after the generated text. Edits preserve the existing language unless the person requests a change. `templateSection`
   also appends `templateAttributionLine` when `templateAttributionEnabled` (`settings.templateAttribution !== false`) is
   on, instructing the agent to credit Open Artifacts (`OPEN_ARTIFACTS_REPO_URL`) and the template (with its localized
-  names from `i18n` and its resolved `templateRepoUrl` from `homepage`, direct GitHub installs, or GitHub marketplace
-  sources, never leaking local paths) inside the artifact's metadata block or credit line unless the person asks to omit
+  names from `i18n` and a link: for an official template its page on the official website (`officialTemplatePage`:
+  installed from the official marketplace, or linked to its folder there), else its resolved `templateRepoUrl` from
+  `homepage`, direct GitHub installs, or GitHub marketplace sources, never leaking local paths) inside the artifact's metadata block or credit line unless the person asks to omit
   or removes it; `templateResult` and `templateReadFields` expose `open_artifacts_repository` and `repository` (when
   resolved) on `template` while attribution is on. `GET types` returns `templateAttribution`, `POST types.attribution`
   (`SETTINGS_ROUTES`, `owner-access.ts`, person-only unless `agentAccess: "full"`) and `open-artifacts config set
@@ -1999,6 +2041,10 @@ when its controller is released, another replaces it or the page reloads.
   `sameSourceOnly` is asked where something would be fetched: `entriesOf` (reading a list), `entryPlace` (pictures and
   packages), `fetchLimited` (redirects), `Statistics.installs`. `DaemonState.host` is the file's sha256: `servesHost` in the
   kit replaces a daemon of another file and does not use one that leaves it out.
+  What the agent reads names only the built-in types there are: the skill, the prompt and the tools' texts carry marks
+  (`{{#motion}}…{{/}}`, `{{, slides:…|docs:…}}`) that `offeredText` in `packages/protocol/src/offered-text.ts` resolves.
+  `builtinsOf` in `harness-skill.ts` says which (offered, on and able to run), the kit reads `host.types.builtins`, and
+  the site its own list. A sentence that speaks of one type goes in a mark, or `offered-text.test.ts` fails.
   Preinstall: `Daemon.preinstall` installs each entry once (`<home>/preinstalled.json`), follows a folder
   marketplace's newer files, and tries again every five minutes what could not be read.
   An agent that needs a template: a marketplace with `agentInstall` installs it (`installDirect`, as for the official
@@ -2007,6 +2053,13 @@ when its controller is released, another replaces it or the page reloads.
   (`install.request`, `caps.installs`, only the harness `host.json` names), takes `install.answer`, and tells the
   sessions with `WakeRouter.send` (reason `task`). Every sentence that would name our home page or a terminal goes
   through `personStep`, `personDecides`, `placeName` or `oursOnly` in `person-step.ts`: a new one must too.
+- **The language of a page** (`viewerLanguage` in `packages/shell/src/lib/language.ts`): what the address says (`lang`),
+  then what the app said (kept in the tab's session storage, so a reload keeps it), then the person's setting, then the
+  browser. An app says it in `host_hello.language` (feature `embed.language`), read by `languageTagOf`; `host-language.ts`
+  loads the page again at its place when `sameLanguage` says the words would change, and waits while something is unsaved
+  or the page fills the screen. Only the outermost Shell takes it: one inside another artifact follows its address.
+  `boot` carries `lang` when the address or the app said one (`langOf` in `daemon.ts`), for a type whose entry has
+  `{lang}`. The address the title menu hands to the browser leaves the app's language out.
 - **Marketplaces** (`packages/protocol/src/marketplace.ts` for the shapes, `packages/daemon/src/marketplaces.ts`,
   `marketplace-build.ts`, `cli-marketplace.ts`): `settings.marketplaces` (the official `open-artifacts` by default: `OFFICIAL_MARKETPLACE`, the repository
   openartifactsai/open-artifacts-templates)
@@ -2054,7 +2107,7 @@ when its controller is released, another replaces it or the page reloads.
   even in `protected` mode when `officialMarketplaceAllowed` holds, while third-party installs, updates, uninstalls and
   `marketplace add | update | remove` still require full access. When no installed type matches an open-ended
   `quickstart` intent (including ties), `ToolsOptions.officialQuickstart` (`Marketplaces.officialQuickstart`) ensures
-  the official marketplace is read (`ensureOfficial`, with 24 h stale / 5 min miss / 60 s error cooldowns; third-party
+  the official marketplace is read (`ensureOfficial`, with 1 h stale (`MARKET_STALE_MS`) / 5 min miss / 60 s error cooldowns; third-party
   marketplaces are never fetched), surfacing uninstalled official lines in `official_templates` and high-precision
   official matches alongside exact cached matches in `available` (three slots: exact entry keys and slugs before titles
   and intents, original spelling then official marketplace on ties). `marketplace
@@ -2097,7 +2150,13 @@ when its controller is released, another replaces it or the page reloads.
   Templates (`gallery`), the new tiles are the built-in types only; under them, the home page's Templates shelf
   (`gallery/HomeTemplates.tsx`) lists the installed templates by the last `PageArtifact.template` use, then the official
   marketplace's `marketplaces.entries` not installed (`templateShelf` in `gallery/logic.ts`; an installed one that is an
-  official entry is one card, keyed by its card, else `local:<id>`, which `cardAt` resolves). The shelf is one row that
+  official entry is one card, keyed by its card, else `local:<id>`, which `cardAt` resolves). `useOfficialTemplates`
+  shows the entries as last read, then asks with `refresh=1` when `marketStale` (`MARKET_STALE_MS`), also on
+  `visibilitychange`. A card's version is `cardVersion`: the folder's own when the type is here (`siteTypeStanding`'s
+  `local.version`), with the listed one as `newer`. In a start form `newer` is a link (`updateLink`): `here` runs
+  `types.preview` and `types.update`, then the store's `templateUpdated` opens the new version's form with what was
+  filled in (`carryStartForm`); `details`, or a preview that is not a `plainUpdate` (it asks for more, or
+  `changes.edited`: the installed files' digest is not the one recorded), opens the details. The shelf is one row that
   scrolls sideways, as many columns as fit at 240 px (`rowColumns`), with ‹ › paging a row's width and an end card to
   Templates; narrow, it is the first four as rows. With no template at all the shelf is left out and the tiles end with
   Browse templates…. A card is one button that starts its template, on the shelf and in Templates (`TemplateCard.tsx`,
@@ -2136,6 +2195,10 @@ when its controller is released, another replaces it or the page reloads.
   `#version-short-watch-t4.5` via `goto_moment`. The film chooses the cut before seeking and reports its
   lasting version and watch mode with `film_place`. The Shell updates its own URL and the host's `place`.
   An empty fragment clears the host's saved place. `copy_moment_link` carries a requested fragment intact.
+  A place asked for while the page loads is sent once more when the page can follow it (`early-goto.ts` in the Shell):
+  for `slides`, `docs`, `sheets`, `design` and `motion` when it first says its place, for the others at its first ready
+  report. A dashboard keeps it until it is drawn (`keepEarlyAnchor`), a free page's inner shell until the page in it
+  first says its anchor, and `harness-kit`'s `goto` until `shell_ready`.
   A design canvas keeps its own address on what is shown (`services/page-link.ts` in the editor): `#page=<id>`, or
   `#play-<name>` while one artboard is shown on its own (the focused view, or Prototype view's screen), replaced at
   each step; a page switch pushes a history entry. It reports both to the Shell as `design_page` (`page`, and `hash`
@@ -2461,6 +2524,33 @@ The Data editor loads one language pack at startup and keeps page code, ids and 
 File validation and the owner's browser report are separate. The type server includes `pageCheck` in the check
 response and compares the report time with file changes. The first visit between turns records failures only.
 
+### A page after the service started again
+
+A page's address has a token (`/<type>/<token>/`): it is the right to edit, so it is never kept on disk. It is an HMAC
+over the release, the type and its files' stamp, and the artifact and its folder (`lastingName`,
+`packages/daemon/src/home-key.ts`), with the key of `<home>/home-key.json` (0600, made once). The daemon passes it when
+it opens a page (`page` of `OpenRequest`), so the same release gives the same address after a restart, while a type
+server started on its own makes a random one. So does an artifact opened again after it was closed on a running server
+(a pull it has to read anew, another folder, a restriction lifted): a page from before then says that it ended. The server
+keeps that in memory only, and gives the named address again once it has started again. Who can read the key can read `daemon.json` and the artifacts too. A page
+left open sends its calls again once the server has the page open: `_api/*` answers a marked 404 (`reason: 'not_open'`)
+for a page that is not open yet, `createLocalProvider` asks the Shell's broker (`onNotOpen`), and that has the daemon
+open it (`openForCall` in `actions.ts`) before the call goes out again. Nothing in the page is loaded again.
+
+When the address does change, a Shell left open asks for the address again (`packages/shell/src/shell/moved-page.ts`,
+`checkPageAddress` in `actions.ts`) when the daemon's shared event stream opens again, or when the page's provider was
+cut off and its server answers `_api/session` with 404 (`onNotOpen` of `createLocalProvider`, only given by the Shell's
+broker). The same address: nothing happens. Another one: the page opens there in place, so a view keeps what it was
+opened with; it stays, with `pageMoved` and its line at the top (`PageEndedNotice.tsx`), while the page reports work that
+would be lost (`leaveLosesWork`, or `saving`, `waiting`, `unsaved`). An editor that keeps unsaved work in the browser
+keys it by artifact and viewer in the Shell, never by the page's path (Design: `stashKey`). The harness kit takes an
+app's views back after a reconnect (`view.resume`: `EmbedViews.resume` in `harness-embed.ts` checks the ticket itself,
+whose second half is an HMAC over the release, the harness, the artifact, the session and the first half, so the daemon keeps no list
+of tickets), and says which of them ended (`view_ended`, `viewsBack` in `packages/harness-kit/src/harness.ts`). The
+Shell's channel asks until a daemon answers (`comeBack` in `packages/shell/src/shell/view-channel.ts`), and stops after
+90 seconds of refusals. See
+[embed.md](../spec/embed.md#when-the-service-starts-again).
+
 ## Project file sync (`files`)
 
 `design` and `slides` keep their project as files under `<root>/project/`, saved and merged by editor-kit's
@@ -2602,7 +2692,7 @@ never written: `copyPlan` (`web-share-flatten.ts`) makes a page flattened from a
 `copyTypeFinder` finds a type of its uid here (its page's files left out), else a page with `flattenedFrom` and the
 capabilities a copied page may have, the copy's `notes` saying which type and how to install it; a `template` goes into
 the marker. Tests: `packages/daemon/test/share-copy.test.ts` (a copy-link service of its own on `127.0.0.1`),
-`e2e/share-copy.test.mjs` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`) and
+`packages/daemon/test/share-copy-cli.test.ts` (the fake, a deck shared by the CLI and copied by the CLI and over `/mcp`; `e2e/share-copy.test.mjs` opens the copy in Chrome) and
 `e2e/share-flatten.test.mjs` (a frame type's artifact shared as a page and copied back both ways).
 
 **A copy of a design canvas, a slide deck, a design system or a page shared on claude.ai**
@@ -2707,13 +2797,14 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 | `stdio-bridge.ts` | `harness --stdio`: JSON lines on stdin/stdout; starts the daemon, says `hello` with the token, reconnects and attaches sessions again. |
 | `idle-wait.ts` | Idle sessions whose own background hook waits for messages (`session.idle`, `watch --rewake`), and whether a session listens that way (`listening`) |
 | `harness-profiles.ts`, `hook-dialects.ts`, `hook-reply.ts`, `nudge.ts`, `session-starter.ts`, `session-open.ts` | Shipped (`packages/daemon/harnesses/*.json`), adapter-reported and person-added profiles; hook input/output formats and `Stop`-hook reply extraction; waking idle sessions; starting a session of an app by its profile's `start` command; opening an owner session or activating its app (`openSession`). |
-| `orca-cli.ts`, `orca-open.ts`, `orca-wake.ts` | Orca's command line as the daemon runs it (where it is, its environment, its envelope, pane keys); agents' pages in Orca's browser; waking idle agents in Orca terminals by typing a line. |
+| `orca-cli.ts`, `orca-open.ts`, `orca-wake.ts` | Orca's command line as the daemon runs it (where it is, its environment, its envelope, pane keys); agents' pages in Orca's browser; waking idle agents in Orca's terminals and chats by a line. |
 | `harness-skill.ts` | `skill.get` and `commands.list`: the skill and the per-type commands rendered for a harness. The menu lists built-in types, other types, then templates with their `base`; a marketplace's template goes by its entry. |
-| `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.context` for the owner session. |
+| `harness-embed.ts`, `harness-view.ts` | Declared host origins and view tickets for top-level views; `view.open` (this daemon's own artifacts only, `localArtifactIdOf`; no session); `view.resume` (a view goes on with a new connection of its harness); `view.context` for the owner session. |
 | `ownership.ts`, `release-guard.ts` | Which session owns an artifact (and when that moves); artifacts written by a newer type release are read-only. |
-| `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifacts runtime …`; the single executable's entry (`scripts/build-sea.mjs`). Updates always come from `@openartifactsai/cli`, also when the running runtime is the bridge `@open-artifact/cli` 0.23.0 (`REGISTRY_SCOPES`: an `.npmrc` registry for either scope, the new one first); a runtime registered by a 0.22 adapter is copied in as well. |
+| `runtime.ts`, `cli-runtime.ts`, `sea.ts` | Runtimes on this computer, update policy and checked updates, `open-artifacts runtime …` (`runtime pack` runs without a daemon, on the kit's `packRuntime`); the single executable's entry (`scripts/build-sea.mjs`). Updates always come from `@openartifactsai/cli`, also when the running runtime is the bridge `@open-artifact/cli` 0.23.0 (`REGISTRY_SCOPES`: an `.npmrc` registry for either scope, the new one first); a runtime registered by a 0.22 adapter is copied in as well. |
 | `runtime-download.ts` | Downloading and installing one runtime version, with nothing of the daemon (Node built-ins, the kit's runtime folders, the protocol's error), exported as `@openartifactsai/daemon/runtime-download`: the machine policy (`machineOff`), the registry of npm's configuration (`npmRegistryUrl`: `$npm_config_*`, the user `.npmrc`, then the global npmrc `$NPM_CONFIG_GLOBALCONFIG` names), https only but for loopback, `fetchPackument`, the sha512 check, the tarball reader (plain files and folders only), and `installVersion` (a staging folder renamed into `<home>/runtime/<version>/`; the second of two installs at once drops its own). `runtime.ts` and the light launcher share it. |
 | `light-launcher.ts` | The launcher of a light plugin, exported as `@openartifactsai/daemon/light-launcher` and bundled with each plugin's settings (`LightPlugin`: harness, credential patterns, the lines for its agent, its folder) into the skill's `scripts/open-artifacts.mjs` (`plugins/doubao/src/`, `plugins/minimax/src/`): it picks the highest runtime here at least the plugin's version, within the pin and the Harness API range, downloads exactly that version when there is none (never for `hook`, which then exits 0), runs it with the plugin's harness and `OPEN_ARTIFACTS_PLUGIN_DIR`, the credentials taken out, and answers `runtime-path`. |
+| `plugin-off.ts` | What a plugin's commands answer in a session started with `OPEN_ARTIFACTS_PLUGIN=off`. |
 | `minimax-package.ts` | The rules MiniMax Code loads a local plugin by, read from its code (`miniMaxPluginProblems`, `MINIMAX_LIMITS`): its limits (1024 files, 2048 entries, 16 MiB a file, 64 MiB in all; no links), portable ASCII paths, its manifest `.minimax-plugin/plugin.json` and no root `plugin.json`, the MCP file's schema, the hooks (known events, `type: "command"`, an integer timeout of 1 to 10 seconds, no `args`/`shell`/`if`/`async`) and each skill's front matter; `MINIMAX_HOOK_VARIABLES`, the variables its hooks get. The build checks `dist/plugins/minimax/` and the skill's `vendor/agent-plugins/minimax/` with it. |
 | `doubao-package.ts` | The Doubao Work plugin as the ZIP a person uploads directly (`open-artifacts-doubao.zip` on GitHub Releases, without a wrapper folder): the light skill's SKILL.md (`doubaoSkillFile`: the body rendered for harness `doubao` with the command line `node "<skill>/scripts/open-artifacts.mjs"`, a section on the launcher, front matter of `name`, a `description` of at most 300 characters and `metadata` with `generated-by`), the checks of Doubao Work's rules (`doubaoZipProblems`) and the ZIP itself (`writeDoubaoZip`, the same bytes for the same folder). |
 | `doctor.ts`, `doctor-checks.ts`, `doctor-location.ts`, `doctor-sync.ts`, `doctor-remote.ts`, `doctor-conformance.ts` | `open-artifacts doctor`: setup checks (including `node-children`, how type servers run), where artifacts go (`home-workspace`, `artifacts-location`, `project-settings`, `settings-projects`, for `--workspace` or the current folder), what the syncs of local copies came to (`local-copies`), remote-type probes, and with `--session` the conformance run of a running app. |
@@ -2723,8 +2814,17 @@ Agent apps integrate through the Harness API, JSON-RPC 2.0 over the WebSocket `/
 The kit (`packages/harness-kit/src/`) mirrors this from the app side: `harness.ts` (`createHarness`), `client.ts`
 (the JSON-RPC client), `runtimes.ts` (which runtime to start), `runtime-copy.ts` (copies in `<home>/runtime/<version>/`:
 the daemon's of the newest runtime a host registered, and `ensureDaemon`'s of an own runtime marked `copy`, one a
-package manager replaces in place, which then starts from its copy), `daemon.ts` (`ensureDaemon`; a host's `daemon.spawn` starts
+package manager replaces in place, which then starts from its copy; `pruneShared` in the daemon's `runtime.ts` removes the
+old ones: three stay in a shared home, one app's own keeps the version that runs), `runtime-pack.ts` (`packRuntime`:
+a runtime folder with some of the built-in types, below), `daemon.ts` (`ensureDaemon`; a host's `daemon.spawn` starts
 the process itself, as an Electron app does with `utilityProcess.fork`), `host.ts` (`host.json`: `declareHost`, `servesHost`), `templates.ts` (`Harness.templates`, over the Library API), `skill.ts`, `context.ts`, `legacy.ts` (the names before 0.23), `embed/` and `testing.ts`.
+A runtime made by `packRuntime` (`open-artifacts runtime pack`) lists its types in `vendor/runtime.json`; without that
+list a runtime has all of them. The rules that follow from it: `runtimeInfo().types` and `coversTypes` in `runtimes.ts`
+decide which runtime starts and whether a running daemon (`types` in `daemon.json`) will do, so one with fewer types than
+the caller's is replaced and one with more is kept; `runtimeFolderName` names the copy `<version>+types.<hash>`; the
+daemon's `builtin-types.ts` (`packagedTypes`) and `embedding-host.ts` (`builtinsHere`, `refusalHere`) treat a type that is
+not there like one `host.json` does not offer, with a reason of its own; `packagedNotes` refuses to start such a runtime
+in the shared home, and `RuntimeManager` neither records nor adopts it there.
 A runtime folder built here also answers to its names before the rename (`LEGACY_RUNTIME` in `runtimes.ts`; the folder's
 `scripts/open-artifact.mjs`, `vendor/open-artifact.mjs` and `openArtifact.protocols`, see
 `docs/references/build-test-release.md`), so the kit and daemon of 0.22 inside plugins installed then find, copy and

@@ -36,7 +36,8 @@ open-artifacts send <artifact> --to <target> --field author=Lin --field cover=co
 
 ### Ask your agent to send it
 
-Once a WeChat account is set up, ask for it in the conversation:
+Give your agent the doc link and say where to send it. It checks the targets set up on this computer first. If you
+connected several accounts, name the one to use.
 
 > Put this doc in my WeChat drafts. Author Lin, make a cover for it, and let only followers comment.
 

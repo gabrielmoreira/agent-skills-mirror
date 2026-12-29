@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `1jehuang/jcode` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
+Mirror of `1jehuang/jcode` — 26 default patterns, 1 followed patterns, 5 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `1jehuang/jcode` — 26 default patterns, 0 followed patterns, 4 file(
 | Ref Type      | `branch` |
 | Ref           | `master` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 4 |
+| Followed pats | 1 |
+| Files         | 5 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `1jehuang/jcode` — 26 default patterns, 0 followed patterns, 4 file(
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `verification/hosted/form/README.md`
 
 ## File Index
 
@@ -63,6 +63,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 4 | ✓ | [`tools/private-firefox/skills/private-checkout/SKILL.md`](tools/private-firefox/skills/private-checkout/SKILL.md) |
+| 5 | → | [`verification/hosted/form/README.md`](verification/hosted/form/README.md) |
 
 ---
 

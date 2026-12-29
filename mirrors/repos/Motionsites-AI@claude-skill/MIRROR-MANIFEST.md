@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Motionsites-AI/claude-skill` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `Motionsites-AI/claude-skill` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Motionsites-AI/claude-skill` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 3 |
+| Files         | 4 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,9 +59,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md`](plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md) |
-| 2 | ✓ | [`plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md`](plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md) |
-| 3 | ✓ | [`plugins/motionsites-web-builder/skills/walk-in/SKILL.md`](plugins/motionsites-web-builder/skills/walk-in/SKILL.md) |
+| 1 | ✓ | [`plugins/motionsites-web-builder/skills/3d-website-builder/SKILL.md`](plugins/motionsites-web-builder/skills/3d-website-builder/SKILL.md) |
+| 2 | ✓ | [`plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md`](plugins/motionsites-web-builder/skills/cinematic-scroll-websites/SKILL.md) |
+| 3 | ✓ | [`plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md`](plugins/motionsites-web-builder/skills/motionsites-web-builder/SKILL.md) |
+| 4 | ✓ | [`plugins/motionsites-web-builder/skills/walk-in/SKILL.md`](plugins/motionsites-web-builder/skills/walk-in/SKILL.md) |
 
 ---
 

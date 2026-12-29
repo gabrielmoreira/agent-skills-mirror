@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openai/openai-agents-python` — 26 default patterns, 5 followed patterns, 81 file(s) materialized.
+Mirror of `openai/openai-agents-python` — 26 default patterns, 5 followed patterns, 91 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openai/openai-agents-python` — 26 default patterns, 5 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 81 |
+| Files         | 91 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -135,15 +135,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 70 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 71 | ✓ | [`docs/llms.txt`](docs/llms.txt) |
 | 72 | ✓ | [`docs/ref/sandbox/capabilities/skills.md`](docs/ref/sandbox/capabilities/skills.md) |
-| 73 | ✓ | [`examples/sandbox/docs/skills/credit-note-fixer/SKILL.md`](examples/sandbox/docs/skills/credit-note-fixer/SKILL.md) |
-| 74 | ✓ | [`examples/sandbox/healthcare_support/skills/prior-auth-packet-builder/SKILL.md`](examples/sandbox/healthcare_support/skills/prior-auth-packet-builder/SKILL.md) |
-| 75 | ✓ | [`examples/sandbox/tutorials/vision_website_clone/skills/playwright/SKILL.md`](examples/sandbox/tutorials/vision_website_clone/skills/playwright/SKILL.md) |
-| 76 | ✓ | [`examples/tools/skills/csv-workbench/SKILL.md`](examples/tools/skills/csv-workbench/SKILL.md) |
-| 77 | → | [`.github/PULL_REQUEST_TEMPLATE/pull_request_template.md`](.github/PULL_REQUEST_TEMPLATE/pull_request_template.md) |
-| 78 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
-| 79 | → | [`PLANS.md`](PLANS.md) |
-| 80 | → | [`SECURITY.md`](SECURITY.md) |
-| 81 | → | [`tests/README.md`](tests/README.md) |
+| 73 | ✓ | [`examples/plugins/assets/conference/skills/directions/SKILL.md`](examples/plugins/assets/conference/skills/directions/SKILL.md) |
+| 74 | ✓ | [`examples/plugins/assets/conference/skills/sessions/SKILL.md`](examples/plugins/assets/conference/skills/sessions/SKILL.md) |
+| 75 | ✓ | [`examples/plugins/assets/returns/skills/policy/SKILL.md`](examples/plugins/assets/returns/skills/policy/SKILL.md) |
+| 76 | ✓ | [`examples/plugins/assets/returns/skills/status/SKILL.md`](examples/plugins/assets/returns/skills/status/SKILL.md) |
+| 77 | ✓ | [`examples/sandbox/docs/skills/credit-note-fixer/SKILL.md`](examples/sandbox/docs/skills/credit-note-fixer/SKILL.md) |
+| 78 | ✓ | [`examples/sandbox/healthcare_support/skills/prior-auth-packet-builder/SKILL.md`](examples/sandbox/healthcare_support/skills/prior-auth-packet-builder/SKILL.md) |
+| 79 | ✓ | [`examples/sandbox/tutorials/vision_website_clone/skills/playwright/SKILL.md`](examples/sandbox/tutorials/vision_website_clone/skills/playwright/SKILL.md) |
+| 80 | ✓ | [`examples/skills/assets/badges/SKILL.md`](examples/skills/assets/badges/SKILL.md) |
+| 81 | ✓ | [`examples/skills/assets/incident/customer-update/SKILL.md`](examples/skills/assets/incident/customer-update/SKILL.md) |
+| 82 | ✓ | [`examples/skills/assets/incident/shift-brief/SKILL.md`](examples/skills/assets/incident/shift-brief/SKILL.md) |
+| 83 | ✓ | [`examples/skills/assets/policy/SKILL.md`](examples/skills/assets/policy/SKILL.md) |
+| 84 | ✓ | [`examples/skills/assets/postage/SKILL.md`](examples/skills/assets/postage/SKILL.md) |
+| 85 | ✓ | [`examples/skills/assets/status/SKILL.md`](examples/skills/assets/status/SKILL.md) |
+| 86 | ✓ | [`examples/tools/skills/csv-workbench/SKILL.md`](examples/tools/skills/csv-workbench/SKILL.md) |
+| 87 | → | [`.github/PULL_REQUEST_TEMPLATE/pull_request_template.md`](.github/PULL_REQUEST_TEMPLATE/pull_request_template.md) |
+| 88 | → | [`.github/RELEASING.md`](.github/RELEASING.md) |
+| 89 | → | [`PLANS.md`](PLANS.md) |
+| 90 | → | [`SECURITY.md`](SECURITY.md) |
+| 91 | → | [`tests/README.md`](tests/README.md) |
 
 ---
 

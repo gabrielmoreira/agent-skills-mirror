@@ -37,6 +37,8 @@ export interface FeedbackOptions {
   readonly noTranscript?: boolean;
   /** The file --transcript names is sent in place of this session's own transcript, because the user asked for it. */
   readonly otherTranscript?: boolean;
+  /** The app the Agent says it runs in. */
+  readonly agent?: string;
   readonly session?: string;
   /** Send no pictures and no video. */
   readonly noMedia?: boolean;
@@ -119,7 +121,7 @@ const documentOf = (rt: Runtime, built: Omit<BuiltFeedback, 'gzip' | 'sha256'>, 
 export const buildFeedback = async (rt: Runtime, options: FeedbackOptions): Promise<BuiltFeedback> => {
   const cleaner = createCleaner({ homeDir: rt.homeDir, secrets: environmentSecrets(rt.env) });
   const message = cleanMessage(options.message, cleaner.text);
-  const agent = detectAgent(rt, options.session);
+  const agent = await detectAgent(rt, options);
   const before = cleaner.stats.omittedImages;
   const transcript = await readTranscript(rt, agent, cleaner, { file: options.transcript, skip: options.noTranscript, other: options.otherTranscript });
   const transcriptImages = cleaner.stats.omittedImages - before;

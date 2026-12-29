@@ -2,13 +2,13 @@
 
 [See the same page before and after this prompt](https://copybook.page/design)
 
-Pages that scream AI at first glance: every slop sign listed, then a five-line plan and nine passes, each for your OK.
+Your page looks AI-made at first glance: get every sign of it listed, then a five-line plan and nine passes, each for your OK.
 
 ## Steps
 
 1. Copy the prompt, or the install command for the full skill.
 2. In your project, send it to Claude Code, then say OK to its five-line plan and to each pass.
-3. You get: The page without its AI look, with features, content and section order untouched.
+3. You get: The page keeps its features and section order. The copy pass can rewrite headings and other text.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 

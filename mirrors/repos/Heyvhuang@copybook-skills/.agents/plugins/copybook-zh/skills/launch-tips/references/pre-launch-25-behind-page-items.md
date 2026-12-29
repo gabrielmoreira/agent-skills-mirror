@@ -1,6 +1,6 @@
 # Pre-launch check: 25 behind-the-page items
 
-Trouble behind the page: keys, billing abuse, payments, monitoring and launch day fixed in one pass; what needs you listed last.
+The page works but what's behind it may not: keys, billing abuse, payments and monitoring fixed in one pass, your to-dos listed.
 
 ## Steps
 

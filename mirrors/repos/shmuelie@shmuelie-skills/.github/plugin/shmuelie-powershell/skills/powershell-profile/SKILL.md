@@ -22,6 +22,83 @@ When working on PowerShell profile scripts, custom cmdlets, or terminal customiz
 - `Test-Interactive` should check `[Console]::IsInputRedirected` — wrap in `try/catch` for environments where the Console class isn't available.
 - Guard all interactive-only operations behind `Test-Interactive`.
 
+## Profile Global Scoping & Dot-Sourcing Hazards
+
+Two PowerShell scoping traps routinely break interactive profiles and dot-sourced helper libraries while passing `-NoProfile` unit tests cleanly:
+
+### 1. Avoid `AllScope` on Profile Globals (`Constant,AllScope` / `ReadOnly,AllScope`)
+- **`AllScope` copies the global `PSVariable` reference into every child function and script scope.**
+  - Combined with `Constant` or `ReadOnly`, any unrelated function, script, or helper that binds a parameter, assigns a local variable, or uses a `foreach` loop variable with the same case-insensitive name (e.g., `$paths`, `$repos`, `$store`) fails at runtime with:
+    `Cannot overwrite variable <Name> because it is read-only or constant.`
+  - Mutable `AllScope` is equally hazardous: assigning `$paths = ...` inside a function silently overwrites the global instead of creating a local variable.
+- **Recommended pattern**: Declare profile globals with `-Scope Global -Option Constant` (or `ReadOnly`) **without** `AllScope`:
+  ```powershell
+  New-Variable -Name Paths -Value $repoPaths -Scope Global -Option Constant
+  ```
+  Normal dynamic scoping still lets prompts and functions read `$Paths`, keeps `$global:Paths` immutable, preserves `Get-Variable -Scope Global` discovery, and lets functions safely shadow local names (`$paths = ...` creates a local variable without touching `$global:Paths`).
+
+### 2. Never Put Top-Level `param(...)` in Dot-Sourced Helper Scripts
+- When script A holds `$RepoRoot = 'C:\work'` and dot-sources script B (`. .\Helper.ps1`) that declares a top-level `param([string]$RepoRoot)` without passing `-RepoRoot`, PowerShell binds the omitted parameter in script A's scope — initializing `$RepoRoot` to `''` and silently wiping the caller's variable.
+- **Recommended pattern**: Keep dot-sourced helper files free of top-level `param()` blocks. Put reusable functions in modules (`.psm1`) or parameter-free helper scripts, and separate runnable entry-point scripts (which accept parameters) from dot-sourced libraries.
+
+### 3. Close the `-NoProfile` Test Blind Spot with a Loaded-Profile + AST Guard
+Unit tests run with `pwsh -NoProfile` never load profile globals, so `AllScope` collisions only surface interactively. Add an automated guard test that:
+1. Queries active `AllScope` globals in a child `pwsh` process with the profile loaded, subtracting the `pwsh -NoProfile` built-in baseline (PowerShell defines ~18 built-in `AllScope` variables such as `$Error`, `$Host`, `$HOME`, and `$null`).
+2. Parses tracked `.ps1` / `.psm1` files with `[System.Management.Automation.Language.Parser]::ParseFile` and flags any unqualified `AssignmentStatementAst`, `ParameterAst`, or `ForEachStatementAst` variable matching an active profile `AllScope` global (or fails outright if the profile defines *any* `AllScope` global):
+
+```powershell
+$ErrorActionPreference = 'Stop'
+
+# 1. Discover profile-defined AllScope globals (subtracting built-in -NoProfile baseline)
+$query = '(Get-Variable -Scope Global | Where-Object { $_.Options -band [System.Management.Automation.ScopedItemOptions]::AllScope }).Name'
+$baseline = [System.Collections.Generic.HashSet[string]]::new(
+    [string[]]@(pwsh -NoProfile -NonInteractive -Command $query),
+    [System.StringComparer]::OrdinalIgnoreCase
+)
+$profileAllScope = @(
+    pwsh -NonInteractive -Command $query | Where-Object { -not $baseline.Contains($_) }
+)
+$allScopeSet = [System.Collections.Generic.HashSet[string]]::new(
+    [string[]]$profileAllScope,
+    [System.StringComparer]::OrdinalIgnoreCase
+)
+
+# 2. Scan tracked .ps1/.psm1 files for local/param/foreach collisions
+$collisions = [System.Collections.Generic.List[string]]::new()
+foreach ($file in Get-ChildItem -Path $RepoRoot -Include '*.ps1', '*.psm1' -Recurse -File) {
+    $tokens = $null; $errors = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors)
+    if ($errors.Count -gt 0) { throw "Parse error in $($file.FullName): $($errors -join '; ')" }
+
+    foreach ($node in $ast.FindAll({
+        param($n)
+        $n -is [System.Management.Automation.Language.AssignmentStatementAst] -or
+        $n -is [System.Management.Automation.Language.ParameterAst] -or
+        $n -is [System.Management.Automation.Language.ForEachStatementAst]
+    }, $true)) {
+        $varAsts = switch ($node) {
+            { $_ -is [System.Management.Automation.Language.ParameterAst] } { @($_.Name) }
+            { $_ -is [System.Management.Automation.Language.ForEachStatementAst] } { @($_.Variable) }
+            { $_ -is [System.Management.Automation.Language.AssignmentStatementAst] } {
+                $target = $_.Left
+                while ($target -is [System.Management.Automation.Language.ConvertExpressionAst]) { $target = $target.Child }
+                if ($target -is [System.Management.Automation.Language.VariableExpressionAst]) { @($target) } else { @() }
+            }
+        }
+        foreach ($v in $varAsts) {
+            if ($v.VariablePath.IsUnqualified -and $allScopeSet.Contains($v.VariablePath.UserPath)) {
+                $collisions.Add("$($file.FullName):$($v.Extent.StartLineNumber) ($($node.GetType().Name): `$$($v.VariablePath.UserPath))")
+            }
+        }
+    }
+}
+if ($collisions.Count -gt 0) {
+    throw "Profile AllScope collisions detected:`n$($collisions -join "`n")"
+}
+```
+
+*(Also consider asserting `$profileAllScope.Count -eq 0` directly once existing `AllScope` globals are migrated to `-Scope Global -Option Constant`/`ReadOnly`.)*
+
 ## Windows Terminal Directory Reporting
 - Windows Terminal's documented `OSC 9 ; 9 ; <CWD>` sequence only accepts a **Windows filesystem path**. PowerShell provider-qualified paths are not sufficient when the current location is a custom PSDrive or a non-filesystem provider.
 - Build the report from `$ExecutionContext.SessionState.Path.CurrentLocation` only when the provider is `FileSystem`, and emit **`ProviderPath`** rather than `.Path`. Example: a filesystem drive `Repo:` rooted at `D:\repos` means `Repo:\project` must report `D:\repos\project`; `HKCU:\Software` or `Function:\prompt` must report nothing.
@@ -588,7 +665,7 @@ expose different identity and passthrough mechanisms.
 
 ### ForEach-Object -Parallel Gotchas
 - `$using:` **cannot pass ScriptBlock values** — PowerShell throws "script block variables are not supported". Pass function bodies as strings if needed, or dot-source the script file inside the parallel block.
-- **AllScope constant variables** (created with `New-Variable -Option Constant,AllScope`) may not resolve via `$using:`. Pre-resolve the value to a local variable before the parallel block: `$path = $PSUserRoot; ... $using:path`.
+- **Avoid `AllScope` on profile constants** (see *Profile Global Scoping & Dot-Sourcing Hazards* above — prefer `-Scope Global -Option Constant` without `AllScope`). If you must consume a legacy `AllScope` constant inside a parallel block, it may not resolve via `$using:`; pre-resolve it to a local variable first (`$path = $PSUserRoot; ... $using:path`).
 - **Switch parameters should never default to `$true`** — use opt-out names instead (e.g., `-NoPrune` instead of `-Prune = $true`). Switches always default to `$false`.
 
 ## Ownership-Preserving Updates for Symlink-Managed Copilot Configuration

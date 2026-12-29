@@ -354,7 +354,8 @@ checkpoint_path = "/lambda/nfs/shared/checkpoints/model_step_1000.pt"
 torch.save(model.state_dict(), checkpoint_path)
 
 # Instance 2: Read checkpoints
-model.load_state_dict(torch.load(checkpoint_path))
+# Load checkpoints only from people you trust.
+model.load_state_dict(torch.load(checkpoint_path, weights_only=True))
 ```
 
 ### Filesystem best practices
@@ -498,12 +499,12 @@ def save_checkpoint(model, optimizer, epoch, loss, path):
         'epoch': epoch,
         'model_state_dict': model.state_dict(),
         'optimizer_state_dict': optimizer.state_dict(),
-        'loss': loss,
+        'loss': float(loss),  # a plain number still loads with weights_only=True
     }, path)
 
 def load_checkpoint(path, model, optimizer):
     if os.path.exists(path):
-        checkpoint = torch.load(path)
+        checkpoint = torch.load(path, weights_only=True)
         model.load_state_dict(checkpoint['model_state_dict'])
         optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
         return checkpoint['epoch'], checkpoint['loss']

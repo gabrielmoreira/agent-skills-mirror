@@ -2051,7 +2051,8 @@ machine, or another with an enabled gateway key, behind the same Host check.
 A key that is held (`heldKey`: a budget, models or accounts) is refused the
 summary and gets the ledger filtered to its own `CallerKey`, with its filter
 lists cut to its own rows (`usageapi.OwnPage`): the ledger's facets are drawn
-from every call in the period, so without the cut they would name other keys.
+from every call in the period, so without the cut they would name other keys,
+and the user's other computers (`TestHeldKeyIsToldOfNoOtherComputer`).
 `TestUsageOverGateway` covers both, and a red when either cut is removed.
 Both read their query strictly
 ([`internal/usageapi/params.go`](../../internal/usageapi/params.go),
@@ -2061,8 +2062,12 @@ a period `Period.Known` doesn't take, or a `day`, `route`, `via`, `offset`,
 parameter in `param` (`refuseParam`), never the 30-day default. Before,
 `PeriodOf` read `period=1d` and an unknown `last=24h` as 30 days, so a
 dashboard summed 271,080 calls as a day's (#10921, jinpwng on X;
-`TestUsageParamsRefused`). The window's `/api/usage` reads stay lenient
-(`PeriodOf`, `FilterOf`): the GUI writes them. `magpie usage` names a
+`TestUsageParamsRefused`). A query longer than `queryMost`, or with more
+than `picksMost` agents, models or providers, is a 400 too: each pick is
+compared with those before it and with every call of the period
+(`TestUsageQueryHasALimit`). The
+window's `/api/usage` reads stay lenient (`PeriodOf`, `FilterOf`): the GUI
+writes them. `magpie usage` names a
 period or flag it doesn't take too, and points a `1d` at `--last 1d`.
 The summary takes the ledger's `agent`, `callerKey`, `model`, `provider`,
 `account`, `purpose` and `computer`, all kept together
@@ -2152,6 +2157,23 @@ group held to an account, and to a model with its own account list;
 `TestHeldKeyQuotasForUnlistedProviderInRoutingGroup` a provider reached
 through groups alone, with an account left out and a group bound to
 another key.
+
+A refusal names the account or key it is about ("Keyed (bob-private) is
+at 99% of a usage window"), so a held key is sent it without the names it
+isn't told ([`told_names.go`](../../internal/gateway/told_names.go)):
+`routingUntold`, which every reply passes, holds a status of 400 or more
+up to `refusalMost` and writes "name not shown", "e-mail not shown" or
+"key not shown" for them; `streamError` does the same for one said in a
+stream under way, and `answerMCP` for one said in a tool's result, both a
+200. Told are the accounts the key's own list names and, with Quotas on,
+those its quotas name (`pinScopeOf`). An e-mail, a masked key and a phone
+number go wherever they stand; any other name only where magpie writes an
+account's (`nameStands`: a refusal that words one a new way adds its words
+there), so a model or a word of the caller's that some key is named after
+stays. A name for an account that may be signed in no more is given with
+`hideName`. A new writer around a reply has `Unwrap` or `under`
+(`TestReplyWritersSayWhatIsBeneath`). `TestRefusalsNameNoAccountToAHeldKey`
+covers four refusals on three routes.
 
 ### The log on disk
 

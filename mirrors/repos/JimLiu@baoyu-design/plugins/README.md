@@ -193,13 +193,14 @@ order](../docs/agent-guide.md#sound-pictures-and-video-media)). A site's remote 
 agent makes media for a published artifact on the computer it was published from
 ([Hosting](../docs/hosting.md#pages-and-editors-that-make-media)).
 
-Every agent also gets the `send` action on a doc of this computer (`Artifact {action: "call", url, name: "send"}`): it puts
-the doc into WeChat drafts, Feishu, Google Docs or a program of the person's ([Sending a doc](../docs/send.md), [for
-agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). Without `to` it lists the places. With `to` it sends:
-into WeChat drafts at every access level, as nothing is published there, and to another place once the person turned on **Let
-agents send here** for it, or with `sharing` and `full` access. Else it answers `not_granted` with the call that opens the
-Export page, where that switch is too. The places, their keys, that switch and their sign-ins are the person's at every level: `open-artifacts send targets` (but `list`) refuses inside
-an agent's session. No plugin adds or changes anything for it, and a site's remote MCP answers `unsupported`.
+For an existing local doc, agents check `send_targets` in `Artifact {action: "read", url}` before looking for another tool.
+This lists compatible WeChat, Feishu, Google Docs and custom targets ([Sending a doc](../docs/send.md), [for
+agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). `Artifact {action: "call", url, name: "send", args: {}}`
+lists the fields. Passing the target's `to` in `args` sends the doc. At any access level, agents can save WeChat
+drafts without publishing. Other targets require **Let agents send here**, `sharing` or `full` access. Otherwise
+`not_granted` explains how to open the Export page, where the person can enable the switch. Only the person can set up
+targets, manage keys and permissions, and sign in. In an agent session, `open-artifacts send targets` allows only
+`list`. This works the same across plugins. A site's remote MCP answers `unsupported` to `send`.
 
 Pages open in the app itself when its adapter can show them. DeepSeek Harness can do this, as can OpenCode
 Desktop 2.6.4+ with plugin approval and the side browser enabled for a local session. Other agents open `view_url`
@@ -216,11 +217,12 @@ So does a page of an agent in a terminal of an Orca server that has a screen (`o
 opening off (the launcher's `open <url> --browser` then opens nothing either, and answers `opened: false` with the
 link), and `OPEN_ARTIFACTS_ORCA` names Orca's command line (or `off`).
 
-Comments for an idle agent in an Orca terminal where no Orca plugin runs (a Remote Orca Server) start its turn the same
-way the Orca plugin does: the daemon types one fixed line into the agent's terminal once Orca says it is done (`orca
-worktree ps`, then `orca terminal send`), instead of the profile's nudge. The agent's hooks name its terminal
-(`ORCA_PANE_KEY`); Claude Code is left to its monitor, which a session has once it has used the skill.
-`orca.wakeIdleAgents` (`auto`: where Orca is a server or the computer has no screen; `on`; `off`) and `orca.wakeLine`
+Comments for an idle agent in one of Orca's terminals start its turn: the daemon types one fixed line into the terminal
+once Orca says the agent is done (`orca worktree ps`, then `orca terminal send`), instead of the profile's nudge. An
+agent in one of Orca's chats gets the line as a message (`orca agent send`). The Orca plugin tells the daemon which
+terminal an agent is in and what the person set in Orca; with no plugin (a Remote Orca Server), the agent's hooks name its
+terminal or chat (`ORCA_PANE_KEY`, `ORCA_AGENT_SESSION_ID`); Claude Code is left to its monitor, which a session has once it has used the skill.
+`orca.wakeIdleAgents` (`auto`: in chats, and in terminals where the Orca plugin runs, Orca is a server or the computer has no screen; `on`; `off`) and `orca.wakeLine`
 are the person's settings ([Settings](../docs/settings.md#your-file)).
 
 On a Gemini model (Antigravity), design work pairs well with Google's `gemini-frontend-design` skill. No plugin
@@ -804,13 +806,32 @@ A daemon started with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` (for an app that
 call to the caller's workspace: folders, file paths in arguments and listings; see
 [docs/integrating/security.md](../docs/integrating/security.md#a-sandboxed-agent-workspace-folders-only).
 
+### Off in one session
+
+`OPEN_ARTIFACTS_PLUGIN=off` (or `none`, `0`, `false`) in the environment an agent app is started with keeps its Open
+Artifacts plugin out of that session, for an app that runs another agent app and brings Open Artifacts itself
+([when you run another agent app](../docs/integrating/host-app.md#when-you-run-another-agent-app), with what each app
+passes on). `pluginOff` in the kit reads it.
+
+- `open-artifacts mcp` answers `initialize`, and `tools/list` with an empty list, and stays up: an MCP server that ends is
+  shown as broken. It starts no daemon.
+- `open-artifacts hook` and `watch` end at once with exit code 0 and print nothing.
+- `artifact`, `data`, `comments`, `open` and `wait` answer `plugin_off` when a plugin's own launcher runs them
+  (`OPEN_ARTIFACTS_PLUGIN_DIR`), so the plugin's skill does not lead the agent around the switch.
+- The light launcher (`gemini/`, `minimax/`, `doubao/`) answers all of this itself and downloads no runtime.
+- `pi/`, `omp/`, `opencode/`, `zcode/`, `dsh/` and `hermes/` register nothing with their app.
+- `cursor/mcp.json` and `grok/.mcp.json` forward the variable, since those apps pass on only what the file names. Codex
+  passes on nothing of the kind, so its MCP server does not see the switch.
+
+A new plugin with code of its own checks `pluginOff()` before it registers anything.
+
 ## What was checked
 
 | | |
 |---|---|
 | Claude Code 2.1.318 | `claude plugin validate` passes for the plugin and the marketplace. A headless run with `--plugin-dir` lists the types through the plugin's MCP tools; with a page request queued for the session, the SessionStart hook handed it to Claude, which edited the board. |
 | GitHub Copilot CLI 1.0.105, 1.0.112 | A run with `--plugin-dir`: the plugin's MCP server and hooks load (`${PLUGIN_ROOT}` expands in the hook command); a queued page request reached Copilot, which edited the board. With 1.0.112, `copilot plugin marketplace add ./dist/plugins` and `copilot plugin install open-artifacts@open-artifacts` enable the plugin from `dist/plugins/copilot`; `copilot -p` used the skill and made a whiteboard in the run's folder, owned by the session (the page says "Ask Copilot"). A comment sent from the page reached a resumed session, which moved the card and replied, resolving the thread; one sent mid-turn came back from `agentStop` and the turn went on. `sessionStart` added context is not kept across a resume (the next resume no longer knew the request), so a session started with a prompt now gets the messages in that prompt (`userPromptTransformed`), which is kept: Copilot made the change and, resumed again, quoted the request. |
-| Antigravity 2.32.1 (app) | Installed by copying `dist/plugins/antigravity` to `~/.gemini/config/plugins/open-artifacts/` (no `agy` CLI here, so no `agy plugin validate`), conversations started with the app's `agentapi`. The skill is listed; after an app restart the MCP server loads as `open-artifacts_open-artifacts` and `Artifact {action: "list", scope: "types"}` returns the types (Antigravity asks the person to allow the call). With page messages queued for the conversation, `SessionStart` started the daemon and registered the `conversationId`, `PreInvocation` added them as a system message, and `Stop` kept the turn going once with them as its reason. A new conversation from an artifact's page was checked by hand with Antigravity 2.37.0 on macOS: `agentapi new-conversation` with a model and a title created the conversation and printed its id, which the daemon read, and a prompt beginning with `-` passed safely after `--`. Not automated, and not tried on Windows or Linux. |
+| Antigravity 2.32.1 (app) | Installed by copying `dist/plugins/antigravity` to `~/.gemini/config/plugins/open-artifacts/` (no `agy` CLI here, so no `agy plugin validate`), conversations started with the app's `agentapi`. The skill is listed; after an app restart the MCP server loads as `open-artifacts_open-artifacts` and `Artifact {action: "list", scope: "types"}` returns the types (Antigravity asks the person to allow the call). With page messages queued for the conversation, `SessionStart` started the daemon and registered the `conversationId`, `PreInvocation` added them as a system message, and `Stop` kept the turn going once with them as its reason. A new conversation from an artifact's page was checked by hand with Antigravity 2.37.0 on macOS: `agentapi new-conversation` with a model and a title created the conversation and printed its id, which the daemon read, and a prompt beginning with `-` passed safely after `--`. With 2.43.1 on Windows 11, without the plugin's hooks: a page started a conversation on the model picked, showed it as idle once it had ended its turn, and a message sent from the page started its next turn (`language_server.exe agentapi send-message`). Not automated, and not tried on Linux. |
 | Grok Build 2.0.9 (`grok`) | `grok plugin validate` passes; `grok plugin install <dist/plugins/grok> --trust` loads the skill, the three hooks and the MCP server (`grok inspect`), and takes the place of the Claude Code plugin Grok also reads. `grok -p` made a whiteboard in the run's folder, owned by the session (`SessionStart` registered it). A comment sent from the page reached a resumed session (`--resume`) through `PostToolUse` after its first tool call; another, waiting when a turn asked to use no tools ended, came back from `Stop` and the turn went on to add the sticky it asked for. The Agents Window (desktop) and Windows were not tried. |
 | Codex 0.169.0-alpha.11.1 (in ChatGPT.app) | `codex plugin marketplace add dist/plugins` and `codex plugin add open-artifacts@open-artifacts`; runs with `codex exec --approve-for-me`. The MCP server loads, the skill is read from the plugin, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the thread. Codex starts the MCP server in the plugin's folder and names only the thread (`_meta.threadId`) on each call, so the daemon takes the thread's folder from its hook, or, before the hooks are trusted, from the thread's rollout file (`~/.codex/sessions/…/rollout-…-<thread>.jsonl`). A page comment sent to the agent waited for the thread; `codex exec resume <thread>` read it, renamed the note and replied, resolving the thread. In the ChatGPT desktop app, a comment sent from a deck while its thread was idle was queued with `codex queue` and ran at once: Codex changed the title and replied. The hooks were not run here (they need trust in `/hooks`). |
 | Cursor CLI 2026.11.13 (`cursor-agent`) | Installed by copying `dist/plugins/cursor` to `~/.cursor/plugins/local/open-artifacts`; runs with `cursor-agent -p --force` (without it every tool call is refused). The MCP server loads as `plugin-open-artifacts-open-artifacts`, and a whiteboard was made in the run's folder (`artifacts/<slug>`), owned by the chat: `sessionStart` registered it. `cursor-agent -p` runs `sessionStart` (not on `--resume`), `beforeMCPExecution`, `postToolUse` and `sessionEnd`, never `stop`, and gives the MCP server no session variable (its folder is the workspace). With a page request waiting, a resumed chat asked only to run `ls` got it from `postToolUse` as added context and renamed the note. In the Cursor app (3.30.8), a deck was made and opened in its built-in browser; a comment sent to the agent while the chat was idle waited (Cursor has no way to start a turn in an idle chat from outside) and was handed over by the hooks on the person's next message: Cursor added the subtitle, but its auto-review (Smart Mode) blocked the reply as an outside write, and the model did not ask for approval, so the thread stayed waiting. The tools now carry `openWorldHint: false`, and their words say the threads are the person's own, kept in the artifact's folder. |

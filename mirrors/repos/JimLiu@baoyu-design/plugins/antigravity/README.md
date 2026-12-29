@@ -135,9 +135,9 @@ in the middle of a turn), or, when they arrive as it finishes, by keeping it goi
 
 While the conversation is idle, the daemon starts a turn in it with the app's own command line
 (`agentapi send-message <conversation> <text>`, found at `~/.gemini/antigravity/bin/agentapi`, or set
-`OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI`), pointed at the running app by its hub file in
-`~/.gemini/antigravity/daemon/`; that turn's hooks then hand over the comments. While the Antigravity app is running,
-the artifact's Ask pane shows the session as idle (ready to wake), switches to working while the turn touches the
+`OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI`; on Windows [the program behind it](#on-windows)), pointed at the running app by its
+hub file in `~/.gemini/antigravity/daemon/`; that turn's hooks then hand over the comments. While the Antigravity app is
+running, the artifact's Ask pane shows the session as idle (ready to wake), switches to working while the turn touches the
 artifact, and shows Antigravity's final reply in the Ask pane when `Stop` ends the turn (or when the agent calls
 `ArtifactComments {action: "reply", url, thread_id: "ask_…", text}`). When the app is not running, the comments wait for
 the conversation's next turn.
@@ -180,5 +180,14 @@ the page says so.
 So a page opened from the plugin's own **Open Artifacts** view in Antigravity, where no conversation made the
 artifact, still reaches an agent: write in the Ask pane, pick a new session or a recent one, and **Hand over**.
 
-Checked by hand with Antigravity 2.37.0 on macOS (a conversation is created and its id read; a message is sent to an
-existing conversation and its turn starts); not on Windows or Linux.
+Checked by hand with Antigravity 2.37.0 on macOS and 2.43.1 on Windows 11 (a conversation is created and its id read; a
+message is sent to an existing conversation and its turn starts); not on Linux.
+
+## On Windows
+
+On Windows `agentapi` is a batch file (`agentapi.bat`), which Node.js runs only through a shell, so the daemon never
+runs it. It runs the program that file calls, the app's own `language_server.exe`, with `agentapi` as its first
+argument: in `%USERPROFILE%\AppData\Local\Programs\antigravity\resources\bin`, where Antigravity's installer puts it, or in
+`C:\Program Files\antigravity\resources\bin`. For an app installed elsewhere, comments wait for the conversation's next
+turn and the page offers no new session. `OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI` does not help there: it names a program
+without arguments, and one set to the `.bat` is passed over.

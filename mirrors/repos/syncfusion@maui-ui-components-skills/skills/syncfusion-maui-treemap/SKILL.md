@@ -29,125 +29,124 @@ Common scenarios include population visualization, sales analytics, file storage
 
 **Key Features:**
 
-- **Data Binding**: Bind to hierarchical collections with automatic visualization
-- **Layout Types**: Squarified (default), SliceAndDiceAuto, SliceAndDiceHorizontal, SliceAndDiceVertical
-- **Hierarchical Levels**: Multi-level support using GroupPath for nested data structures
-- **Brush Settings**: Four types - Uniform, Range, Desaturation, and Palette for flexible coloring
-- **Legend**: Customizable legend with icon types, placement, and text styling
-- **Tooltip**: Interactive tooltips displaying data details on hover/tap
-- **Selection**: Single or multiple selection modes with customizable highlighting
-- **Accessibility**: Built-in keyboard navigation, screen reader support, and WCAG compliance
-- **Customization**: Extensive styling options for leaf items, headers, borders, labels, and spacing
+- **Bind data**: bind to hierarchical collections with automatic visualization
+- Choose **layout types**: Squarified (default), SliceAndDiceAuto, SliceAndDiceHorizontal, SliceAndDiceVertical
+- Define **hierarchical levels**: use GroupPath for multi-level nested data structures
+- Apply **brush settings**: Uniform, Range, Desaturation, and Palette for flexible coloring
+- Configure the **legend**: customize icon types, placement, and text styling
+- Enable **tooltips**: display data details on hover/tap
+- Set **selection**: use single or multiple selection modes with customizable highlighting
+- Use **accessibility support**: keyboard navigation, screen reader support, and WCAG compliance
+- Customize **styling** for leaf items, headers, borders, labels, and spacing
 
 ## Documentation and Navigation Guide
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- NuGet package installation (`Syncfusion.Maui.TreeMap`)
-- Handler registration (ConfigureSyncfusionCore in MauiProgram.cs)
-- Basic TreeMap implementation in XAML and C#
-- Data model and view model setup
-- DataSource binding and PrimaryValuePath configuration
-- Adding labels with LabelPath
-- Complete minimal working example
+- Install the NuGet package (`Syncfusion.Maui.TreeMap`)
+- Register the handler (ConfigureSyncfusionCore in MauiProgram.cs)
+- Create a basic TreeMap in XAML and C#
+- Set up the data model and view model
+- Bind DataSource and configure PrimaryValuePath
+- Add labels with LabelPath
+- Follow the complete minimal working example
 
 **When to read**: Start here for initial setup and first TreeMap implementation.
 
 ### Layout Configuration
 📄 **Read:** [references/layouts.md](references/layouts.md)
-- Squarified layout (optimal aspect ratio, default)
-- SliceAndDiceAuto layout (adaptive direction)
-- SliceAndDiceHorizontal layout (horizontal slicing)
-- SliceAndDiceVertical layout (vertical slicing)
-- LayoutType property usage
-- Choosing the right layout for your data
-- Visual comparison of layout types
+- Use the Squarified layout (optimal aspect ratio, default)
+- Use the SliceAndDiceAuto layout (adaptive direction)
+- Use the SliceAndDiceHorizontal layout (horizontal slicing)
+- Use the SliceAndDiceVertical layout (vertical slicing)
+- Set the LayoutType property
+- Choose the right layout for your data
+- See the visual comparison of layout types
 
 **When to read**: When you need to change the TreeMap layout algorithm or understand which layout works best for your data structure.
 
 ### Hierarchical Levels
 📄 **Read:** [references/hierarchical-levels.md](references/hierarchical-levels.md)
-- Understanding levels in TreeMap
-- GroupPath property for multi-level categorization
-- Adding multiple levels (n-level support)
-- Level appearance customization (Spacing, HeaderHeight, Background)
-- Stroke and StrokeWidth for level borders
-- TextStyle for header text
-- Group item brush settings (PaletteBrushSettings)
+- Understand levels in TreeMap
+- Set the GroupPath property for multi-level categorization
+- Add multiple levels (n-level support)
+- Customize level appearance (Spacing, HeaderHeight, Background)
+- Set Stroke and StrokeWidth for level borders
+- Configure TextStyle for header text
+- Apply group item brush settings (PaletteBrushSettings)
 
 **When to read**: When implementing multi-level hierarchical data (e.g., Continent → Country → City) or customizing group header appearance.
 
 ### Color and Brush Settings
 📄 **Read:** [references/brush-settings.md](references/brush-settings.md)
-- UniformBrushSettings (single color for all items)
-- RangeBrushSettings (color by value ranges with From/To)
-- DesaturationBrushSettings (gradient by saturation levels)
-- PaletteBrushSettings (multiple colors from a palette)
-- RangeColorValuePath configuration
-- LegendLabel for range definitions
-- When to use each brush type
+- Use UniformBrushSettings (single color for all items)
+- Use RangeBrushSettings (color by value ranges with From/To)
+- Use DesaturationBrushSettings (gradient by saturation levels)
+- Use PaletteBrushSettings (multiple colors from a palette)
+- Configure RangeColorValuePath
+- Set LegendLabel for range definitions
+- Choose the right brush type
 
 **When to read**: When you need to apply color schemes to visualize data values, ranges, or categories.
 
 ### Leaf Item Customization
 📄 **Read:** [references/leaf-item-customization.md](references/leaf-item-customization.md)
-- LabelPath for displaying text on leaf items
-- Spacing between leaf items
-- Stroke and StrokeWidth for leaf borders
-- TextStyle configuration (color, font, size, attributes)
-- Label overflow modes (wrap, trim)
-- Label template customization
-- ShowLabels property
+- Use LabelPath to display text on leaf items
+- Set Spacing between leaf items
+- Set Stroke and StrokeWidth for leaf borders
+- Configure TextStyle (color, font, size, attributes)
+- Choose label overflow modes (wrap, trim)
+- Customize the label template
+- Toggle the ShowLabels property
 
 **When to read**: When customizing the appearance and labeling of individual data items (leaf nodes).
 
 ### Legend Configuration
 📄 **Read:** [references/legend.md](references/legend.md)
-- Enabling legend with ShowLegend property
-- Legend placement (Top, Bottom, Left, Right)
-- LegendSettings configuration
-- Icon types (Circle, Rectangle, Diamond, Triangle, etc.)
-- Icon size customization
-- Text style for legend items
-- Legend item template
-- Integration with RangeBrushSettings
+- Enable the legend with the ShowLegend property
+- Set legend placement (Top, Bottom, Left, Right)
+- Configure LegendSettings
+- Choose icon types (Circle, Rectangle, Diamond, Triangle, etc.)
+- Customize icon size
+- Set the text style for legend items
+- Define a legend item template
+- Combine the legend with RangeBrushSettings
 
 **When to read**: When adding a legend to explain color coding or value ranges in the TreeMap.
 
 ### Tooltip Implementation
 📄 **Read:** [references/tooltip.md](references/tooltip.md)
-- Enabling tooltip with ShowToolTip property
-- Default tooltip behavior
-- Tooltip template customization
-- TooltipTemplate property usage
-- Data context in tooltips
-- Styling tooltip appearance
-- Tooltips for leaf items vs group items
+- Enable the tooltip with the ShowToolTip property
+- Review the default tooltip behavior
+- Customize the tooltip template
+- Set the TooltipTemplate property
+- Use the data context in tooltips
+- Customize tooltip appearance
+- Show tooltips for leaf items vs group items
 
 **When to read**: When adding interactive tooltips to display additional data on hover or tap.
 
 ### Selection and Interaction
 📄 **Read:** [references/selection-interaction.md](references/selection-interaction.md)
-- SelectionMode property (None, Single, Multiple)
-- Single vs multiple selection behavior
-- SelectedItems collection
-- SelectionChanged event handling
-- Highlight settings (HighlightOnSelection)
-- Selection stroke and fill customization
-- Programmatic selection
+- Set the SelectionMode property (None, Single, Multiple)
+- Compare single vs multiple selection behavior
+- Read the SelectedItems collection
+- Handle the SelectionChanged event
+- Configure highlight settings (HighlightOnSelection)
+- Customize selection stroke and fill
+- Apply programmatic selection
 
 **When to read**: When implementing user interaction features like selecting items, highlighting, or responding to selection events.
 
 ### Accessibility and Events
 📄 **Read:** [references/accessibility-events.md](references/accessibility-events.md)
-- Accessibility support overview
-- Keyboard navigation support
-- WCAG compliance features
-- ItemSelected and ItemDeselected events
-- ItemTapped event
-- Drilldown functionality
-- Right-to-left (RTL) support
-- Semantic properties for accessibility
+- See the accessibility support overview
+- Use keyboard navigation support
+- Follow WCAG compliance features
+- Handle ItemSelected and ItemDeselected events
+- Handle the ItemTapped event
+- Implement drilldown functionality
+- Enable right-to-left (RTL) support
+- Set semantic properties for accessibility
 
 **When to read**: When implementing accessible TreeMaps, handling events, or supporting RTL languages.
-

@@ -6,15 +6,33 @@
 
 ### Microphone dictation
 
-Clicking the microphone asks permission for the chosen destination before
-recording. Settings → Speech can forget that permission, choose browser
-speech recognition (provider and offline behavior depend on the browser),
-or set an OpenAI-compatible speech URL, model and optional key. Use HTTPS
-except for loopback. A failed custom provider never forwards audio elsewhere.
-If unset, dictation uses WebBrain Cloud with the device ID and an explicit
-audio consent header. Cloud sends the audio and static product vocabulary to
-OpenAI for transcription. Compass usage applies. Firefox also requests the
-optional identifying information and communications permissions when supported.
+TinyASR is the default for new profiles. It transcribes locally inside the
+extension and does not require Companion. Chrome's overlay and side panel
+share the same browser cache. The microphone requires browser permission.
+After you stop, the extension detects the language locally and downloads the
+matching language pack on first use. A language set in **Settings → Speech**
+skips detection. TinyASR never retries a failed recording with a cloud provider.
+
+The first use downloads about 6.5 MB of shared model data and roughly 30–40 MB
+per language pack from raw.githubusercontent.com. GitHub receives the normal
+download request, including the IP address and requested filename. The filename
+can indicate a group of languages. No recording, transcript, or device ID
+is sent with that request. The extension checks pinned sizes and SHA-256
+hashes before caching the data. Use **Settings → Speech** to delete it.
+Companion has a separate local cache, also used by its terminal helpers.
+Enabling the native shortcut can download shared files ahead of speech.
+Delete those files in Companion's **Models → Offline dictation** settings.
+
+Explicit browser, Companion, cloud and custom speech selections are preserved.
+The browser's speech recognition provider and offline behavior depend on the
+browser. To use an OpenAI-compatible URL, model and optional key, select the
+custom/cloud option. Use HTTPS except for loopback. Remote destinations ask
+for permission before recording. A failed custom provider never forwards
+audio elsewhere. With that option selected and no custom URL configured,
+WebBrain Cloud receives the device ID and an explicit audio consent header.
+Cloud sends the audio and static product vocabulary to OpenAI for
+transcription. Compass usage applies. Firefox also requests the optional
+identifying information and communications permissions when supported.
 
 With remembered Cloud consent, hovering over the microphone or focusing it
 with the keyboard for 150 ms can prepare a connection to Cloud and OpenAI.
@@ -82,7 +100,7 @@ On 64-bit Windows, enable the shortcut for the current session. Pressing
 class, focused control and caret locally. Companion keeps this metadata in
 memory for the gesture. It checks character counts and selection offsets
 without reading the text. Only eligible native editors start recording.
-Release to transcribe with the installed Whisper model and insert a
+Release to transcribe with TinyASR or optional Whisper and insert a
 single line at the original caret. Escape cancels. Companion uses no
 clipboard, browser pairing, cloud transcription or command model for this
 shortcut. It does not press Enter.
@@ -107,7 +125,7 @@ key to authenticate loopback polls and replies. Neither the key nor the
 shortcut recording is sent over this connection.
 
 Hold **Control + Shift + Space** outside the browser and release after
-speaking. Whisper runs locally. When a supported WebBrain browser (Chrome,
+speaking. TinyASR or optional Whisper runs locally. When a supported WebBrain browser (Chrome,
 Firefox, Murshid, Brave, Arc, Edge, etc.) is frontmost, Companion yields
 **Control + Shift + Space** without recording so the browser extension opens
 its own in-page overlay microphone directly (using the speech engine chosen in
@@ -167,7 +185,7 @@ to stop the current command.
 The optional Companion shortcut runs only at a local interactive zsh
 prompt. Press **Ctrl+X**, then **Ctrl+V** to record. Press **Space** to
 finish, or **Esc** to cancel. The packaged app transcribes audio with
-local Whisper and returns one printable line to the shell editor. The
+the selected local engine and returns one printable line to the shell editor. The
 helper receives no shell draft. It never submits the line. Check it
 before pressing Enter, since a command you run may enter shell history.
 
@@ -596,6 +614,19 @@ requests.
 
 ---
 
+### Optional transfer of site addresses to Murshid
+
+In Chrome, the WebBrain toolbar menu can list regular HTTPS tabs locally.
+The user selects site addresses and drags them to Murshid or saves a JSON
+file. The list contains origins and a fixed web client path for recognized
+Jellyfin servers. A saved file can reveal visited sites and stays on disk
+until the user deletes it. Murshid shows a preview before opening sites.
+
+The transfer uses no WebBrain server. It excludes private tabs, original
+page paths, queries, fragments, browser storage, cookies and credentials.
+Where supported, the user approves a new session directly with the site.
+The transfer feature never handles the approval code.
+
 ## What Stays in the Browser
 
 ### Conversation History
@@ -866,6 +897,7 @@ The only outbound HTTP requests are:
 2. **Other LLM provider API calls** (directly to URLs the user configured)
 3. **CAPTCHA provider API calls** (only for enabled services, or an explicit balance test)
 4. **Content fetches** via `fetch_url` / `research_url` tools (to URLs the agent is asked to fetch)
+   - In [Murshid's dual-engine preview](../apps/murshid/docs/engines.md), Blood can read approved HTTPS sites in guest mode. With **Use Chromium session** enabled per site, WebBrain can request signed-in HTML through Chromium. Applicable cookies go to the site. Blood processes the document offline. Private text, titles, URLs and links can reach your selected AI provider. Local MCP `research_read` always uses guest mode. **View with Blood** uses Chromium's cookie session for first-party requests on the selected origin. That origin’s entire `localStorage`, including tokens, drafts and preferences, syncs both ways with the live Blood window. When the original document is still open, Blood also receives a one-time copy of that tab’s `sessionStorage` and small, compatible IndexedDB databases for the same origin. Changes to these two copies stay in Blood. Site scripts can read and update the copied data. Actions in that window can change the signed-in account. Switching to Guest or navigating to another origin ends that access and discards the shared Blood process. Standalone Blood windows start as guests. Comparing the original Chromium tab uses an offline copy. Neither mode calls a model.
 5. **Skill tool calls** (to the HTTPS endpoint(s) declared by network-capable enabled skills — see "Bundled Skills" below; the default email verification-code helper declares no endpoint)
 6. **User memory extraction calls** (only if auto-learn is enabled; sent to the configured LLM provider after a completed turn)
 7. **Encrypted Cloud Sync calls** to `https://api.webbrain.one/v1/sync` (only after a subscriber explicitly enables sync; vault content is encrypted before upload)

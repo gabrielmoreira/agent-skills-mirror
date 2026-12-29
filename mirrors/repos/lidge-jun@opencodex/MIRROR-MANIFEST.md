@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 115 file(s) materialized.
+Mirror of `lidge-jun/opencodex` — 26 default patterns, 9 followed patterns, 118 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 11
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 8 |
-| Files         | 115 |
+| Followed pats | 9 |
+| Files         | 118 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -58,6 +58,7 @@ Mirror of `lidge-jun/opencodex` — 26 default patterns, 8 followed patterns, 11
 - `AGENTS_INSTALL.md`
 - `CREDITS.md`
 - `MAINTAINERS.md`
+- `structure/ops/release-promotion.md`
 - `SECURITY.md`
 
 ## File Index
@@ -142,45 +143,48 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 74 | ✓ | [`structure/config-proxy.md`](structure/config-proxy.md) |
 | 75 | ✓ | [`structure/config.md`](structure/config.md) |
 | 76 | ✓ | [`structure/dashboard-and-usage.md`](structure/dashboard-and-usage.md) |
-| 77 | ✓ | [`structure/design-methodology.md`](structure/design-methodology.md) |
-| 78 | ✓ | [`structure/desktop-recovery.md`](structure/desktop-recovery.md) |
-| 79 | ✓ | [`structure/desktop-shell.md`](structure/desktop-shell.md) |
-| 80 | ✓ | [`structure/desktop-start-at-login.md`](structure/desktop-start-at-login.md) |
-| 81 | ✓ | [`structure/desktop-terminal-command.md`](structure/desktop-terminal-command.md) |
-| 82 | ✓ | [`structure/fallback-policy.md`](structure/fallback-policy.md) |
-| 83 | ✓ | [`structure/feature-kill-switches.md`](structure/feature-kill-switches.md) |
-| 84 | ✓ | [`structure/gui-and-management-api.md`](structure/gui-and-management-api.md) |
-| 85 | ✓ | [`structure/home-lease.md`](structure/home-lease.md) |
-| 86 | ✓ | [`structure/local-messaging.md`](structure/local-messaging.md) |
-| 87 | ✓ | [`structure/ocx-wasm-bridge.md`](structure/ocx-wasm-bridge.md) |
-| 88 | ✓ | [`structure/overview.md`](structure/overview.md) |
-| 89 | ✓ | [`structure/pricing.md`](structure/pricing.md) |
-| 90 | ✓ | [`structure/provider-completion-diagnostic.md`](structure/provider-completion-diagnostic.md) |
-| 91 | ✓ | [`structure/providers-and-adapters.md`](structure/providers-and-adapters.md) |
-| 92 | ✓ | [`structure/quota-pool.md`](structure/quota-pool.md) |
-| 93 | ✓ | [`structure/quota-snapshots.md`](structure/quota-snapshots.md) |
-| 94 | ✓ | [`structure/remote-link.md`](structure/remote-link.md) |
-| 95 | ✓ | [`structure/remote-messaging.md`](structure/remote-messaging.md) |
-| 96 | ✓ | [`structure/remote-workspace.md`](structure/remote-workspace.md) |
-| 97 | ✓ | [`structure/request-history-index.md`](structure/request-history-index.md) |
-| 98 | ✓ | [`structure/routing-policy.md`](structure/routing-policy.md) |
-| 99 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
-| 100 | ✓ | [`structure/session-inspector.md`](structure/session-inspector.md) |
-| 101 | ✓ | [`structure/state-formats.md`](structure/state-formats.md) |
-| 102 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
-| 103 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
-| 104 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
-| 105 | ✓ | [`structure/unified-quota.md`](structure/unified-quota.md) |
-| 106 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
-| 107 | ✓ | [`structure/usage-ledger-storage.md`](structure/usage-ledger-storage.md) |
-| 108 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
-| 109 | → | [`CREDITS.md`](CREDITS.md) |
-| 110 | → | [`devlog/_plan/261219_rust_proxy/00_roadmap.md`](devlog/_plan/261219_rust_proxy/00_roadmap.md) |
-| 111 | → | [`devlog/_plan/261219_rust_proxy/10_e2e.md`](devlog/_plan/261219_rust_proxy/10_e2e.md) |
-| 112 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
-| 113 | → | [`native/BUILDING.md`](native/BUILDING.md) |
-| 114 | → | [`SECURITY.md`](SECURITY.md) |
-| 115 | → | [`structure/INDEX.md`](structure/INDEX.md) |
+| 77 | ✓ | [`structure/dashboard-version-mismatch.md`](structure/dashboard-version-mismatch.md) |
+| 78 | ✓ | [`structure/design-methodology.md`](structure/design-methodology.md) |
+| 79 | ✓ | [`structure/desktop-recovery.md`](structure/desktop-recovery.md) |
+| 80 | ✓ | [`structure/desktop-shell.md`](structure/desktop-shell.md) |
+| 81 | ✓ | [`structure/desktop-start-at-login.md`](structure/desktop-start-at-login.md) |
+| 82 | ✓ | [`structure/desktop-terminal-command.md`](structure/desktop-terminal-command.md) |
+| 83 | ✓ | [`structure/fallback-policy.md`](structure/fallback-policy.md) |
+| 84 | ✓ | [`structure/feature-kill-switches.md`](structure/feature-kill-switches.md) |
+| 85 | ✓ | [`structure/gui-and-management-api.md`](structure/gui-and-management-api.md) |
+| 86 | ✓ | [`structure/home-lease.md`](structure/home-lease.md) |
+| 87 | ✓ | [`structure/local-messaging.md`](structure/local-messaging.md) |
+| 88 | ✓ | [`structure/ocx-wasm-bridge.md`](structure/ocx-wasm-bridge.md) |
+| 89 | ✓ | [`structure/ops/desktop-update-channels.md`](structure/ops/desktop-update-channels.md) |
+| 90 | ✓ | [`structure/overview.md`](structure/overview.md) |
+| 91 | ✓ | [`structure/pricing.md`](structure/pricing.md) |
+| 92 | ✓ | [`structure/provider-completion-diagnostic.md`](structure/provider-completion-diagnostic.md) |
+| 93 | ✓ | [`structure/providers-and-adapters.md`](structure/providers-and-adapters.md) |
+| 94 | ✓ | [`structure/quota-pool.md`](structure/quota-pool.md) |
+| 95 | ✓ | [`structure/quota-snapshots.md`](structure/quota-snapshots.md) |
+| 96 | ✓ | [`structure/remote-link.md`](structure/remote-link.md) |
+| 97 | ✓ | [`structure/remote-messaging.md`](structure/remote-messaging.md) |
+| 98 | ✓ | [`structure/remote-workspace.md`](structure/remote-workspace.md) |
+| 99 | ✓ | [`structure/request-history-index.md`](structure/request-history-index.md) |
+| 100 | ✓ | [`structure/routing-policy.md`](structure/routing-policy.md) |
+| 101 | ✓ | [`structure/runtime.md`](structure/runtime.md) |
+| 102 | ✓ | [`structure/session-inspector.md`](structure/session-inspector.md) |
+| 103 | ✓ | [`structure/state-formats.md`](structure/state-formats.md) |
+| 104 | ✓ | [`structure/subagent-capacity.md`](structure/subagent-capacity.md) |
+| 105 | ✓ | [`structure/subagents.md`](structure/subagents.md) |
+| 106 | ✓ | [`structure/telemetry.md`](structure/telemetry.md) |
+| 107 | ✓ | [`structure/unified-quota.md`](structure/unified-quota.md) |
+| 108 | ✓ | [`structure/usage-client-attribution.md`](structure/usage-client-attribution.md) |
+| 109 | ✓ | [`structure/usage-ledger-storage.md`](structure/usage-ledger-storage.md) |
+| 110 | → | [`AGENTS_INSTALL.md`](AGENTS_INSTALL.md) |
+| 111 | → | [`CREDITS.md`](CREDITS.md) |
+| 112 | → | [`devlog/_plan/261219_rust_proxy/00_roadmap.md`](devlog/_plan/261219_rust_proxy/00_roadmap.md) |
+| 113 | → | [`devlog/_plan/261219_rust_proxy/10_e2e.md`](devlog/_plan/261219_rust_proxy/10_e2e.md) |
+| 114 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 115 | → | [`native/BUILDING.md`](native/BUILDING.md) |
+| 116 | → | [`SECURITY.md`](SECURITY.md) |
+| 117 | → | [`structure/INDEX.md`](structure/INDEX.md) |
+| 118 | → | [`structure/ops/release-promotion.md`](structure/ops/release-promotion.md) |
 
 ---
 

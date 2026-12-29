@@ -17,6 +17,20 @@
 - [How do I connect Explainer Video to an AI coding assistant with MCP?](https://doorlessai.github.io/explainer-video/mcp/)
 - [怎么用 MCP 把 Explainer Video 接入 AI 编码助手？](https://doorlessai.github.io/explainer-video/zh/mcp/)
 
+- [Resources](https://doorlessai.github.io/explainer-video/resources/)
+- [How can I make a 3D explainer without a paid API?](https://doorlessai.github.io/explainer-video/guides/free-3d-explainer/)
+- [Which open-source tool fits a faceless YouTube explainer?](https://doorlessai.github.io/explainer-video/guides/faceless-youtube-tools/)
+- [How do I keep a 3D bar chart accurate on screen?](https://doorlessai.github.io/explainer-video/guides/accurate-3d-charts/)
+- [How do I turn a README into a launch video with Claude Code or Codex?](https://doorlessai.github.io/explainer-video/guides/readme-to-launch-video/)
+- [How do I make a vertical 3D Short from a widescreen animation?](https://doorlessai.github.io/explainer-video/guides/vertical-3d-shorts/)
+- [资源库](https://doorlessai.github.io/explainer-video/zh/resources/)
+- [中文指南](https://doorlessai.github.io/explainer-video/zh/guides/)
+- [不用付费 API 怎么做 3D 科普视频](https://doorlessai.github.io/explainer-video/zh/guides/free-3d-explainer/)
+- [不露脸的 YouTube 科普视频用什么工具](https://doorlessai.github.io/explainer-video/zh/guides/faceless-youtube-tools/)
+- [3D 柱状图怎样避免透视误导](https://doorlessai.github.io/explainer-video/zh/guides/accurate-3d-charts/)
+- [怎么用 Claude Code 或 Codex 把 README 做成发布短片](https://doorlessai.github.io/explainer-video/zh/guides/readme-to-launch-video/)
+- [横屏 3D 动画怎样改成竖屏 Shorts](https://doorlessai.github.io/explainer-video/zh/guides/vertical-3d-shorts/)
+
 ## Capabilities and limits
 
 - How do I make a faceless YouTube explainer with code? Start with a scene that matches your idea. Change its data, labels and timing, preview both orientations and export a local MP4. For character-led 2D stories, try Stickman Video Director. Doorless Labs maintains both projects.

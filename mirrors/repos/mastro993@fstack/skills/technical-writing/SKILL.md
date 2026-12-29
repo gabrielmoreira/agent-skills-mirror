@@ -35,4 +35,4 @@ A calling skill's rules win over these. The project's style guide wins over this
 
 When asked to review, run steps 2 to 6 and change nothing. Each finding gives the location, the rule in words, and the fix as rewritten text, hard rules first: `docs/deploy.md`, step 3, hard, one instruction per sentence: "Build the image and push it." → step 3 "Build the image." and step 4 "Push the image."
 
-**Reply:** as **writing** does, plus each hard rule broken and why, each sample you couldn't run, and each linter warning kept.
+**Reply:** as the **writing** skill does, plus each hard rule broken and why, each sample you couldn't run, and each linter warning kept.

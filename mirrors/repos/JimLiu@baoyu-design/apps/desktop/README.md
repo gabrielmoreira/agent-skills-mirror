@@ -222,7 +222,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   Size, Zoom In and Out, Enter Full Screen `⌃⌘F`); Window (the standard items, Previous and Next Tab `⇧⌘[` `⇧⌘]`);
   Help (the logs folder, Run doctor in the service panel). Its labels follow the app's language. The items for an
   artifact are greyed out while the Library tab is in front, the ones that need the service while it is not
-  connected. Every item is a named command of the main process.
+  connected. Every item is a named command of the main process. The zoom is that of the tab in front. With the Library in
+  front it is the window's whole page, its sidebar and tab bar too (Chromium keeps it between runs): the artifacts' views
+  are placed beside and under them as they are drawn, and the macOS window buttons, which keep their size, keep their room.
 - **On Windows** (and Linux) the window keeps the system's title bar and menu bar, with the app's icon. The menu
   bar has no app menu: its titles have access keys (`&File`, `文件(&F)`: Alt+F opens File); File holds Settings…
   `Ctrl+,` and Agent Plugins… above Close Tab `Ctrl+W` and Exit (`E&xit`, `退出(&X)`); Help ends with About Open

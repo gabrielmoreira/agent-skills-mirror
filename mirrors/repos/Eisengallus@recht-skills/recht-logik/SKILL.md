@@ -1,6 +1,6 @@
 ---
 name: recht-logik
-version: 0.0.2
+version: 0.0.3
 description: >
   Die Folgerichtigkeit juristischer Argumentation im deutschen Recht prüfen — Schriftsätze,
   Gutachten, Vermerke, Bescheide, Vertragsklauseln und Normen. Gesucht wird, ob ein Ergebnis aus

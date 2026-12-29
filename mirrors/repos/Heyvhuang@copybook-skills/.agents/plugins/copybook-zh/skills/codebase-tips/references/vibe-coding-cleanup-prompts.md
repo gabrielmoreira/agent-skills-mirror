@@ -1,6 +1,6 @@
 # Vibe-coding cleanup: 5 Codex /goal prompts
 
-Half your quota left at reset: dead code, duplicates and unneeded dependencies cut; scheduled tasks and old worktrees sorted.
+Half your quota is left and it resets soon: cut dead code, duplicates and extra dependencies, list scheduled tasks and worktrees.
 
 ## Steps
 

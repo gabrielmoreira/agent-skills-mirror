@@ -32,15 +32,15 @@ Use this skill when you need to:
 2. **Tile Layer (`MapTileLayer`)**: Renders raster map tiles from web map tile services
 
 **Key Features:**
-- Multiple layer support with sublayers
-- Markers with built-in and custom templates
-- Bubble visualization for data representation
-- Color mapping (equal and range-based)
-- Interactive legends
-- Data labels with smart positioning
-- Zoom and pan capabilities
-- Shape selection and tooltips
-- AI-driven location search
+- Use multiple layers with sublayers
+- Add markers with built-in and custom templates
+- Show bubble visualization for data representation
+- Apply color mapping (equal and range-based)
+- Display interactive legends
+- Show data labels with smart positioning
+- Enable zoom and pan capabilities
+- Handle shape selection and tooltips
+- Implement AI-driven location search
 
 **Platforms Supported:** Android, iOS, Windows, macOS
 
@@ -50,12 +50,12 @@ Use this skill when you need to:
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
 
 When to read: First-time setup, installation, basic map creation
-- NuGet package installation (`Syncfusion.Maui.Maps`)
-- Handler registration in `MauiProgram.cs`
-- Creating your first map with shape layer
-- Loading shapefile data from local.
-- Creating your first map with tile layer
-- Basic configuration and map display
+- Install the NuGet package (`Syncfusion.Maui.Maps`)
+- Register the handler in `MauiProgram.cs`
+- Create your first map with shape layer
+- Load shapefile data from local.
+- Create your first map with tile layer
+- Apply basic configuration and map display
 
 ### Layer Types
 #### Shape Layer
@@ -63,24 +63,24 @@ When to read: First-time setup, installation, basic map creation
 📄 **Read:** [references/shape-layer.md](references/shape-layer.md)
 
 When to read: Working with vector maps, shapefile data, choropleth maps, data binding
-- `MapShapeLayer` overview and configuration
-- Loading shape data 
-- Data source binding with `DataSource`, `PrimaryValuePath`, and `ShapeDataField`
-- Color mapping strategies (EqualColorMapping, RangeColorMapping)
-- Shape styling (fill, stroke, hover states)
-- Shape customization and theming
-- AOT mode considerations and preservation attributes
+- Configure `MapShapeLayer`
+- Load shape data 
+- Bind data source with `DataSource`, `PrimaryValuePath`, and `ShapeDataField`
+- Apply color mapping strategies (EqualColorMapping, RangeColorMapping)
+- Customize shape styling (fill, stroke, hover states)
+- Apply shape customization and theming
+- Check AOT mode considerations and preservation attributes
 
 #### Tile Layer
 
 📄 **Read:** [references/tile-layer.md](references/tile-layer.md)
 
 When to read: Integrating OpenStreetMap, Bing Maps, or other tile providers
-- `MapTileLayer` overview
-- URL template format and WMTS specification
-- Subscription key configuration
-- Map center and zoom settings
-- Map type variations (Road, Aerial, etc.)
+- Configure `MapTileLayer`
+- Use the URL template format and WMTS specification
+- Set subscription key configuration
+- Set map center and zoom
+- Choose map type variations (Road, Aerial, etc.)
 
 ### Visual Elements
 #### Markers
@@ -88,62 +88,62 @@ When to read: Integrating OpenStreetMap, Bing Maps, or other tile providers
 📄 **Read:** [references/markers.md](references/markers.md)
 
 When to read: Adding location markers, pins, or custom markers to maps
-- `MapMarker` overview and `MapMarkerCollection`
-- Adding markers to shape layers
-- Adding markers to tile layers
-- Built-in icon types (Circle, Diamond, Rectangle, Square)
-- Marker positioning with latitude/longitude
-- Icon customization (size, color, fill, stroke)
-- Custom marker templates with `MarkerTemplate`
-- Marker alignment, offset, and anchoring
-- Marker tooltips
-- Marker events and selection
+- Configure `MapMarker` and `MapMarkerCollection`
+- Add markers to shape layers
+- Add markers to tile layers
+- Choose built-in icon types (Circle, Diamond, Rectangle, Square)
+- Set marker positioning with latitude/longitude
+- Customize icons (size, color, fill, stroke)
+- Create custom marker templates with `MarkerTemplate`
+- Set marker alignment, offset, and anchoring
+- Show marker tooltips
+- Handle marker events and selection
 
 #### Bubbles
 
 📄 **Read:** [references/bubbles.md](references/bubbles.md)
 
 When to read: Visualizing data with size/color-coded bubbles on shapes
-- Bubble visualization overview
-- Enabling bubbles with `ShowBubbles`
-- `BubbleSettings` configuration
-- Size-based bubbles with `SizeValuePath`, `MinSize`, `MaxSize`
-- Color-based bubbles with `ColorValuePath`
-- Bubble styling (fill, stroke, opacity)
-- Bubble tooltips
-- Bubble color mapping
-- Multiple bubble series
+- Use bubble visualization on shapes
+- Enable bubbles with `ShowBubbles`
+- Configure `BubbleSettings`
+- Create size-based bubbles with `SizeValuePath`, `MinSize`, `MaxSize`
+- Create color-based bubbles with `ColorValuePath`
+- Customize bubble styling (fill, stroke, opacity)
+- Show bubble tooltips
+- Apply bubble color mapping
+- Use multiple bubble series
 
 #### Data Labels
 
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
 
 When to read: Displaying text labels on map shapes
-- Data label overview and purpose
-- Enabling labels with `ShowDataLabels`
-- `DataLabelSettings` configuration
-- `DataLabelPath` for binding label text
-- Label styling (font, color, size, weight)
-- Label positioning and alignment
-- Smart label behavior (trim, hide on overflow)
-- Custom label templates
-- Label interaction and events
+- Use data labels on map shapes
+- Enable labels with `ShowDataLabels`
+- Configure `DataLabelSettings`
+- Bind label text with `DataLabelPath`
+- Customize label styling (font, color, size, weight)
+- Set label positioning and alignment
+- Handle smart label behavior (trim, hide on overflow)
+- Create custom label templates
+- Handle label interaction and events
 
 #### Legends
 
 📄 **Read:** [references/legends.md](references/legends.md)
 
 When to read: Adding legends for shapes or bubbles
-- Legend overview and `MapLegend` configuration
-- Shape legend with `SourceType.Shape`
-- Bubble legend with `SourceType.Bubble`
-- Legend placement (Top, Bottom, Left, Right)
-- Legend text customization from `ColorMapping.Text`
-- Icon customization (size, type, spacing)
-- Legend positioning and padding
-- Text style configuration with `TextStyle`
-- Custom legend templates
-- Legend visibility and toggling
+- Configure `MapLegend`
+- Show shape legend with `SourceType.Shape`
+- Show bubble legend with `SourceType.Bubble`
+- Set legend placement (Top, Bottom, Left, Right)
+- Customize legend text from `ColorMapping.Text`
+- Customize icons (size, type, spacing)
+- Set legend positioning and padding
+- Configure text style with `TextStyle`
+- Create custom legend templates
+- Control legend visibility and toggling
 
 ### Advanced Features
 
@@ -152,48 +152,48 @@ When to read: Adding legends for shapes or bubbles
 📄 **Read:** [references/sublayers.md](references/sublayers.md)
 
 When to read: Adding multiple layers, circles, arcs, lines, polygons, or polylines
-- Sublayer overview and types
-- `MapShapeSublayer` for additional shape layers
-- `MapCircle` for radius-based circles
-- `MapArc` for connecting two points with arcs
-- `MapLine` for simple line connections
-- `MapPolygon` for custom polygon shapes
-- `MapPolyline` for multi-point line paths
-- Sublayer data binding and collections
-- Sublayer styling and appearance
-- Multiple sublayers and stacking
-- Layer z-index and ordering
+- Use sublayer types
+- Add `MapShapeSublayer` for additional shape layers
+- Add `MapCircle` for radius-based circles
+- Add `MapArc` for connecting two points with arcs
+- Add `MapLine` for simple line connections
+- Add `MapPolygon` for custom polygon shapes
+- Add `MapPolyline` for multi-point line paths
+- Bind sublayer data and collections
+- Customize sublayer styling and appearance
+- Combine multiple sublayers and stacking
+- Set layer z-index and ordering
 
 #### Interaction Features
 
 📄 **Read:** [references/interaction-features.md](references/interaction-features.md)
 
 When to read: Enabling zoom, pan, selection, or tooltips
-- **Zoom and Pan:**
-  - `EnableZooming` and `EnablePanning` properties
-  - `ZoomPanBehavior` configuration
-  - `MinZoomLevel` and `MaxZoomLevel`
-  - Programmatic zoom methods
-  - Zooming to specific regions
-- **Selection:**
-  - Shape selection with `EnableSelection`
-  - Selection appearance customization
-  - Selection events and handlers
-- **Tooltips:**
-  - `ShowShapeTooltip` for shape tooltips
-  - Tooltip templates and styling
-  - Tooltips for markers and bubbles
-  - Custom tooltip content
+- Configure **zoom and pan**:
+  - Set `EnableZooming` and `EnablePanning` properties
+  - Configure `ZoomPanBehavior`
+  - Set `MinZoomLevel` and `MaxZoomLevel`
+  - Use programmatic zoom methods
+  - Zoom to specific regions
+- Configure **selection**:
+  - Enable shape selection with `EnableSelection`
+  - Customize selection appearance
+  - Handle selection events
+- Configure **tooltips**:
+  - Use `ShowShapeTooltip` for shape tooltips
+  - Customize tooltip templates and styling
+  - Show tooltips for markers and bubbles
+  - Create custom tooltip content
 
 #### AI-Driven Location Search
 
 📄 **Read:** [references/ai-location-search.md](references/ai-location-search.md)
 
 When to read: Implementing smart location search and geocoding
-- AI-driven location search overview
-- Smart search capabilities
-- Location autocomplete
-- Geocoding integration
-- Search configuration
-- Search result handling
-- Custom search providers
+- Use AI-driven location search
+- Use smart search capabilities
+- Add location autocomplete
+- Integrate geocoding
+- Configure search
+- Handle search results
+- Use custom search providers

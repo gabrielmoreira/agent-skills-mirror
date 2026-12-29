@@ -1,6 +1,6 @@
 # Nano Banana 3 page redesign in Claude Code
 
-Opus 5.5 hand-draws ugly SVGs: your page reimagined by Nano Banana 3, then built from real icons, logos and layered SVGs.
+Opus 5.5 draws ugly SVGs by hand: Nano Banana 3 reimagines your page, then it is built from real icons, logos and layered SVGs.
 
 ## Steps
 

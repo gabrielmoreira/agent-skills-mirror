@@ -1,6 +1,6 @@
 # One AGENTS.md for Claude Code and Codex
 
-Two agents, one rules file: plan first, smallest change, subagent roles, own the bug, verify before done, Lessons per correction.
+You use both agents: one rules file has them plan first, use subagents, verify before done and add a lesson per correction.
 
 ## Steps
 

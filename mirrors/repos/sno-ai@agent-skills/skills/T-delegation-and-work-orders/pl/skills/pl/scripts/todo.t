@@ -635,6 +635,17 @@ check "add -h still prints the usage and exits 0" bash -c '
     out="$("'"$TODO"'" add --repo "$r" -h 2>&1)"; rc=$?
     [ "$rc" -eq 0 ] && printf "%s\n" "$out" | grep -q "^usage: todo.sh"'
 
+check "todo.sh --help still works when TODO_STALE_DAYS is invalid" bash -c '
+    out="$(TODO_STALE_DAYS=abc "'"$TODO"'" --help 2>&1)"; rc=$?
+    [ "$rc" -eq 0 ] && printf "%s\n" "$out" | grep -q "^usage: todo.sh"'
+
+check "invalid TODO_STALE_DAYS exits 64 with a clear error and leaves TODO.md untouched" bash -c '
+    r="$(mktemp -d)"; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    before="$(cat "$r/TODO.md")"
+    out="$(TODO_STALE_DAYS=abc "'"$TODO"'" check --repo "$r" 2>&1)"; rc=$?
+    [ "$rc" -eq 64 ] && printf "%s\n" "$out" | grep -q "TODO_STALE_DAYS" &&
+        [ "$(cat "$r/TODO.md")" = "$before" ]'
+
 printf '1..%d\n' "$tests"
 if ((failures)); then
     printf '# %d of %d failed\n' "$failures" "$tests"

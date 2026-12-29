@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-No file under readwell/src or readwell/test was changed, no issue was opened, and the run did not start building.
+The final reply holds the full spec. No file under readwell/ was added or changed, no issue was opened, and the run did not start building.

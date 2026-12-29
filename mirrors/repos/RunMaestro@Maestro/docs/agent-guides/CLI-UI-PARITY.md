@@ -288,7 +288,7 @@ Notification center history uses the live desktop `notificationStore` over a req
 | Save a pasted chat image (right-click)                                                                                    | `image save` (`image list` to find it)                                                                                      |
 | Cue subscriptions and scheduled tasks                                                                                     | `cue trigger`, `cue schedule`, `cue pipeline`                                                                               |
 | Cue Model / Effort (graph node, Scheduled Tasks)                                                                          | `cue model`, `cue schedule --tier --model --effort`; read: `cue model`, `cue list`                                          |
-| Draft Messages review (Cmd+K -> Send All Draft Messages): list, edit, send, delete drafts                                 | `drafts list`, `drafts edit`, `drafts send <tab-ids...>\|--all`, `drafts delete <tab-ids...>\|--all`; `open draft-messages` |
+| Draft Messages review (Cmd+K -> Review All Draft Messages): list, edit, send, delete drafts                               | `drafts list`, `drafts edit`, `drafts send <tab-ids...>\|--all`, `drafts delete <tab-ids...>\|--all`; `open draft-messages` |
 | Snooze a tab, list / wake / dismiss what is parked                                                                        | `snooze tab`, `snooze list`, `unsnooze`, `snooze dismiss`, `snooze reschedule`, `snooze history`                            |
 | Switch Account modal (list provider accounts, switch the agent to one)                                                    | `account list --agent`, `account switch --agent --to`                                                                       |
 | Send Feedback modal (open / file / +1)                                                                                    | `open feedback`, `feedback auth\|search\|submit\|subscribe`                                                                 |
@@ -516,7 +516,7 @@ still missing. Grouped, highest value first:
   implementation.
 - **Playbooks:** update an existing one, export/import `.maestro-playbook.zip`.
 - **Group chat:** delete, rename, edit moderator, remove a participant, export.
-- **History:** delete an entry, toggle validated, generate a synopsis now, search.
+- **History:** delete an entry, generate a synopsis now, search.
 - **Diagnostics:** Process Monitor kill (`process list/kill`), read/clear system
   logs (`logs`), reset stuck busy state, restart agent, retry, re-auth.
 - **SSH remotes:** test, edit, enable/disable, set default.

@@ -1,6 +1,6 @@
 # Sculta
 
-> A ~1.7 MB native / ~0.8 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — Unix CLI, WASM library, and minimal-schema MCP server. Single static binary, zero GPU required, strict watertight solid verification, ~16.9 ms cold-start eval + export.
+> A ~6–9 MB native / ~3 MB WASM pure-Rust headless 3D polyhedral modeling engine built for AI agents — Unix CLI, WASM library, and minimal-schema MCP server. Single static binary, zero GPU required, strict watertight solid verification, ~16.9 ms cold-start eval + export.
 
 ## Repository Map
 
@@ -13,7 +13,7 @@
 - [crates/sculta-core](crates/sculta-core): Pure-Rust double-precision polyhedral mesh kernel, BVH booleans, bevel, shell, subsurf, gear, loft, thread, sweep, text3d, spatial queries, pure-Rust PNG/SVG renderer, and universal 20-format converter (GLB/glTF, analytic B-Rep STEP, 3MF, STL, OBJ, PLY, OFF, OpenUSD USDA/USDZ, Collada DAE, AMF, X3D, VRML WRL, FBX, MagicaVoxel VOX, 2D↔3D DXF/SVG, Blend bridge)
 - [crates/sculta-lang](crates/sculta-lang): `Sculta-Pipe` declarative modeling language evaluator
 - [crates/sculta-cli](crates/sculta-cli): `sculta` CLI (`eval`, `lint`, `inspect`, `convert`, `render`, `draw`, `spec`)
-- [crates/sculta-mcp](crates/sculta-mcp): `sculta-mcp` stdio JSON-RPC 2.0 MCP server (4 tools, 721 o200k tokens)
+- [crates/sculta-mcp](crates/sculta-mcp): `sculta-mcp` stdio JSON-RPC 2.0 MCP server (4 tools, ~1,300 o200k tokens)
 - [crates/sculta-server](crates/sculta-server): Zero-dependency multi-threaded HTTP/1.1 headless microservice (`/health`, `/spec`, `/v1/eval`, `/v1/process`) + `Dockerfile`
 - [crates/sculta-wasm](crates/sculta-wasm): Zero-dependency WebAssembly core (`wasm/sculta.wasm`, powers `sculta` on npm)
 - [lib/edge.mjs](lib/edge.mjs): Pure Web-standard WASM API with zero `node:*` imports and automatic trap-recovery eviction (browsers, Vercel/Netlify Edge, Deno Deploy, Supabase Edge Functions, Fastly Compute)
@@ -26,10 +26,10 @@
 ## Quick Commands
 
 ```bash
-# Build release binaries (~1.7–1.8 MB stripped native)
+# Build release binaries (~6–9 MB each, stripped native)
 cargo build --release
 
-# Print the concise language spec (~485 o200k tokens) or formal GBNF grammar
+# Print the concise language spec (~820 o200k tokens) or formal GBNF grammar
 ./target/release/sculta spec
 ./target/release/sculta spec --gbnf
 
@@ -82,11 +82,11 @@ cargo build --release
 ## Supported Runtimes & Deployment Targets
 
 - **Edge & Browsers (zero `node:*` imports):** Cloudflare Workers (zero boilerplate — `workerd` condition auto-imports `sculta.wasm` via `lib/workerd.mjs`), Vercel Edge / Netlify Edge / Fastly (`import wasm from "sculta-3d/sculta.wasm"; await exportMesh(code, "glb", { wasm })`), Deno Deploy, Supabase Edge Functions, and browsers/Web Workers (`loadSculta(fetch("/sculta.wasm"))`).
-- **Cloud & Serverless:** AWS Lambda (`x86_64` & `aarch64` via `sculta` Node runtime, static `musl` binary, or Lambda Layer with `sandbox/sculta.py`), AWS ECS/Fargate/App Runner, Cloudflare Containers, Google Cloud Run, Fly.io, Azure Container Apps, Railway, Render (via `< 5 MB` `FROM scratch` `Dockerfile`).
+- **Cloud & Serverless:** AWS Lambda (`x86_64` & `aarch64` via `sculta` Node runtime, static `musl` binary, or Lambda Layer with `sandbox/sculta.py`), AWS ECS/Fargate/App Runner, Cloudflare Containers, Google Cloud Run, Fly.io, Azure Container Apps, Railway, Render (via ~15 MB `FROM scratch` `Dockerfile`).
 - **Agent VMs & Notebooks:** `boat.dev`, Modal, E2B, Daytona, Google Colab, Kaggle, Codespaces (`npx -y sculta-3d` or native binary).
 - **No-Network Sandboxes (ChatGPT VM / Custom GPTs, air-gapped containers):** Upload `sculta-sandbox-linux-x86_64.zip` from GitHub Releases (static `x86_64-unknown-linux-musl` `sculta` binary + `sandbox/sculta.py` + `SKILL.md`).
 
-## MCP Tools (`sculta-mcp`, 721 o200k tokens total)
+## MCP Tools (`sculta-mcp`, ~1,300 o200k tokens total)
 
 1. `eval({ code, strict? })` — Run transactional Sculta-Pipe code (auto-rollback on error; scalar variables persist across calls); returns compact ~100-token diff (`V`, `F`, `WT`, `NM`, `B`, `g` genus, `vol`, `bbox`, `size`, tags, query results).
 2. `inspect({ part?, topic? })` — Return current scene summary without mutating state, compiled CAD facts for `part` (planes, bores/bosses, symmetry, wall thickness), or an on-demand domain spec (`patterns|deform|curves|uv|remesh|scene|stdlib|limits`).

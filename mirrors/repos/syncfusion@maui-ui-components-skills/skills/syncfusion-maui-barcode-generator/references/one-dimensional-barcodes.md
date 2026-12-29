@@ -940,4 +940,4 @@ barcode.Symbology = new Codabar() { Module = 3 };
 
 - **[Two-Dimensional Barcodes](two-dimensional-barcodes.md)** - QR Code and Data Matrix
 - **[Customization](customization.md)** - Styling and appearance options
-- **[API Reference](api-reference.md)** - Complete property documentation
+- **[API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Barcode.html)** - Complete property documentation

@@ -821,7 +821,7 @@ compactLabel.ShowText = false;  // No text for compact design
 
 ## Next Steps
 
-- **[API Reference](api-reference.md)** - Complete property documentation
+- **[API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Barcode.SfBarcodeGenerator.html)** - Complete property documentation
 - **[One-Dimensional Barcodes](one-dimensional-barcodes.md)** - Symbology-specific customization
 - **[Two-Dimensional Barcodes](two-dimensional-barcodes.md)** - QR Code and Data Matrix options
 - **[Getting Started](getting-started.md)** - Basic implementation guide

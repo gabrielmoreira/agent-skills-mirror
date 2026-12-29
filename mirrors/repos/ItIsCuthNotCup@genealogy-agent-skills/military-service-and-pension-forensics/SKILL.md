@@ -3,28 +3,26 @@ name: military-service-and-pension-forensics
 description: >-
   Evidence-first military service, war-pension, conscription-window, and
   fire-reconstruction forensics across US, UK, Canada, Australia, Italy,
-  France, and Germany. Queries live HTTP 200 APIs for US National Archives
+  France, and Germany. Queries 6 live HTTP 200 APIs — US National Archives
   Catalog (/proxy/v3/records/search — Rev War, War of 1812, Civil War/USCT
-  pensions, WWII records & digitized JPGs), Official UK Gazettes (London,
-  Edinburgh & Belfast military commissions, casualties & gallantry awards),
-  Internet Archive inside-book OCR rosters/regimental histories, and Wikidata
-  military personnel/ranks/conflicts, paired with deterministic
-  draft-eligibility windows (incl. WWI 3 registrations, WWII 4th "Old Man's"
-  Registration & FamilySearch PA 2603579 trap, UK WO 363/364/372/ADM 188,
-  Italy Classe di Leva, France 1 R age 20-46, Canada CEF & Australia AIF) and
-  fire-reconstruction stacks for the 1973 St. Louis NPRC Fire and 1940 UK Blitz
-  Arnside Street Fire.
+  pensions, WWII records & digitized JPGs), US VA Master Index (7M+ veterans
+  that survived the 1973 NPRC fire) & NY WWI National Guard Service Cards via
+  Reclaim The Records, Georgia & Alabama State Military Archives (Confederate
+  Pensions, Muster Rolls, Enlistment Oaths & AL Military Service Reports w/
+  IIIF scans), Official UK Gazettes, Internet Archive rosters, and Wikidata —
+  paired with deterministic 7-nation draft-eligibility windows and 1973 St.
+  Louis NPRC & 1940 UK Blitz fire-reconstruction stacks.
 ---
 
 # Military Service, Pension & Fire-Reconstruction Forensics
 
 ## Overview
 Military and war-pension files are among the **densest biographical records in genealogy**, routinely preserving exact birth dates, birth towns, physical descriptions, occupations, marriage proofs, family Bible pages, children's birthdates, and decades of post-war addresses. Yet researchers routinely stall on two avoidable traps:
-1. **Concluding "the records burned" too early:** Even when the **1973 St. Louis NPRC Fire** (~80% of 1912–1960 US Army & ~75% of 1947–1964 Air Force OMPFs) or the **1940 UK Blitz Arnside Street Fire** (~60% of WWI British Army `WO 363`) destroyed a central personnel folder, **parallel administrative layers survived intact** — VA BIRLS/`XC-Files`, county DD-214 books, state war bonuses, Morning Reports, `WO 372` Medal Index Cards, `WO 364` Unburnt Pension Files, and 1918–1921 Absent Voters Lists.
+1. **Concluding "the records burned" too early:** Even when the **1973 St. Louis NPRC Fire** (~80% of 1912–1960 US Army & ~75% of 1947–1964 Air Force OMPFs) or the **1940 UK Blitz Arnside Street Fire** (~60% of WWI British Army `WO 363`) destroyed a central personnel folder, **parallel administrative layers survived intact** — the **US VA Master Index (7M+ veterans, searchable live via `va-master-and-wwi-ny`!)**, VA BIRLS/`XC-Files`, county DD-214 books, state war bonuses, Morning Reports, `WO 372` Medal Index Cards, `WO 364` Unburnt Pension Files, and 1918–1921 Absent Voters Lists.
 2. **Missing multi-cohort & cross-border enlistments:** Men too old for early WWI drafts were swept into the **12 Sep 1918** registration (born Sep 1872–Sep 1900) and the **27 Apr 1942 "Old Man's" Registration** (born Apr 1877–Feb 1897), while many US residents and British/Irish immigrants served in the **100%-digitized Canadian CEF (`RG 150`)** or **Australian AIF (`B2455`)**.
 
 Use `scripts/military_records_cli.py` to:
-1. Search **verified live HTTP 200 APIs** (`nara-search`, `uk-gazette-military`, `ia-military`, `wikidata-military`).
+1. Search **6 verified live HTTP 200 public-domain military APIs** (`nara-search`, `va-master-and-wwi-ny`, `state-military-archives`, `uk-gazette-military`, `ia-military`, `wikidata-military`) — free public-domain alternatives to Fold3 without scraping paywalled sites!
 2. Compute **every exact conscription, draft registration, and pension window** (`draft-eligibility`).
 3. Build **10-source / 8-source fire-reconstruction playbooks** (`fire-reconstruction-plan`).
 
@@ -34,32 +32,42 @@ Use `scripts/military_records_cli.py` to:
 
 ## Quick Start
 ```bash
-# 1. Search US National Archives Catalog (Rev War/Civil War pensions RG 15, digitized JPGs) — LIVE HTTP 200
+# 1. LIVE US VA Master Index (7M+ veterans — SURVIVED 1973 NPRC Fire!) & NY WWI National Guard Service Cards
+uv run scripts/military_records_cli.py va-master-and-wwi-ny \
+  --collection both --limit 6 --output /tmp/va_wwi_ny.json
+
+# 2. LIVE Georgia & Alabama State Military Archives (Confederate Pensions/Muster/Oaths & AL Military Reports + IIIF!)
+uv run scripts/military_records_cli.py state-military-archives \
+  --source ga-pensions --query "Smith" --limit 5 --output /tmp/ga_pensions.json
+uv run scripts/military_records_cli.py state-military-archives \
+  --source al-military --query "Smith" --limit 5 --output /tmp/al_military.json
+
+# 3. Search US National Archives Catalog (Rev War/Civil War pensions RG 15, digitized JPGs) — LIVE HTTP 200
 uv run scripts/military_records_cli.py nara-search \
   --query "Cuthbertson" --record-group 15 --online-only --limit 10 \
   --output /tmp/nara_rg15.json
 
-# 2. Search Official UK Gazettes (London, Edinburgh, Belfast) for WWI/WWII commissions & awards — LIVE HTTP 200
+# 4. Search Official UK Gazettes (London, Edinburgh, Belfast) for WWI/WWII commissions & awards — LIVE HTTP 200
 uv run scripts/military_records_cli.py uk-gazette-military \
   --query "Cuthbertson regiment" --start-year 1914 --end-year 1919 --limit 10 \
   --output /tmp/gazette_wwi.json
 
-# 3. Inside-book OCR search across Internet Archive military rosters & regimental histories — LIVE HTTP 200
+# 5. Inside-book OCR search across Internet Archive military rosters & regimental histories — LIVE HTTP 200
 uv run scripts/military_records_cli.py ia-military \
   --query "Cuthbertson" --mode fts --limit 10 --output /tmp/ia_military.json
 
-# 4. Resolve Wikidata military rank, branch, conflicts, awards & TNA/ODNB/CWGC IDs — LIVE HTTP 200
+# 6. Resolve Wikidata military rank, branch, conflicts, awards & TNA/ODNB/CWGC IDs — LIVE HTTP 200
 uv run scripts/military_records_cli.py wikidata-military \
   --query "Douglas Haig" --limit 3 --output /tmp/wd_haig.json
 
-# 5. Compute exact draft, conscription & pension windows for a birth year/date
+# 7. Compute exact draft, conscription & pension windows for a birth year/date
 uv run scripts/military_records_cli.py draft-eligibility \
   --birth-year 1894 --birth-date 1894-05-12 --country us --sex M \
   --output /tmp/draft_1894_us.json
 uv run scripts/military_records_cli.py draft-eligibility \
   --birth-year 1896 --country all --sex M --output /tmp/draft_1896_all.json
 
-# 6. Generate 1973 NPRC Fire or 1940 UK Blitz Fire reconstruction plan
+# 8. Generate 1973 NPRC Fire or 1940 UK Blitz Fire reconstruction plan
 uv run scripts/military_records_cli.py fire-reconstruction-plan \
   --disaster 1973-nprc --branch army --era wwii --state PA --surname "Cuthbertson" \
   --output /tmp/fire_nprc.json
@@ -73,6 +81,8 @@ uv run scripts/military_records_cli.py fire-reconstruction-plan \
 
 | Subcommand / Source | Coverage | Status | Notes & Critical Empirical Findings |
 |---|---|---|---|
+| `va-master-and-wwi-ny` (`archive.org`, Reclaim The Records FOIA) | **US Veterans Affairs Master Index (`vamasterindex`, 7M+ veterans — survived 1973 NPRC fire!)** & **NY WWI National Guard Service Cards (`newyork_nationalguardservicewwi`)** | `VERIFIED` | Live HTTP 200 IA API returning reel PDFs/OCR links; VA Master Index gives Claim/XC-File numbers needed to pull surviving VA folders after 1973 fire! |
+| `state-military-archives` (`vault.georgiaarchives.org` & `digital.archives.alabama.gov`) | **Georgia Confederate Pensions (`/pension`, `/TestApps`), Muster Rolls (`/cmr`), Enlistment Oaths (`/confed`)** & **Alabama Military Service Reports (`/p17217coll16`) & Civil War Newspapers (`/cwnp`)** | `VERIFIED` | Live HTTP 200 CONTENTdm JSON returning structured soldier metadata + direct IIIF JPEG scan URLs! |
 | `nara-search` (`catalog.archives.gov/proxy/v3/records/search`) | US NARA Catalog (`RG 15` Pensions, `RG 94` CMSRs, `RG 407` WWII, `RG 24` Navy, `RG 389` POWs, `M804` Rev War) | `VERIFIED` | Live HTTP 200 JSON API returning `naId`, Record Group/Series hierarchy, microform IDs, and direct digitized JPG URLs. **Note:** NARA's documented `/api/v2/` path returns the React SPA HTML shell even on 200; the CLI queries `/proxy/v3/records/search` and rejects any HTML fallback. |
 | `uk-gazette-military` (`thegazette.co.uk`) | Official London, Edinburgh & Belfast Gazettes (`1665–present`) | `VERIFIED` | Live HTTP 200 JSON API for commissions, promotions, casualty lists, gallantry awards (`--awards-only`), and estate notices. **Trap:** Pre-1960 historical OCR pages carry `category=null`, so omit `--categorycode` for WWI/WWII/Boer War searches! |
 | `ia-military` (`archive.org`) | 40M+ digitized books, regimental histories, state Adjutant General rosters & war bonus volumes | `VERIFIED` | Live HTTP 200 inside-book OCR (`--mode fts`) and catalog metadata (`--mode catalog`). |
@@ -80,7 +90,7 @@ uv run scripts/military_records_cli.py fire-reconstruction-plan \
 | **Library and Archives Canada (LAC)** (`bac-lac.gc.ca`) | **WWI CEF (`RG 150`, 620k+ files 100% digitized!)**, Boer War (`RG 9/38`), WWII Fatalities (`RG 24`) | `DOCUMENTED` | Protected by Security Check WAF (`HTTP 403` to automated CLI); browse interactively in a standard browser. |
 | **National Archives of Australia (NAA)** (`recordsearch.naa.gov.au`) & **AWM** (`awm.gov.au`) | **WWI AIF (`B2455`, 376k+ dossiers 100% digitized!)**, WWII `B883`/`A9300`, Boer War | `DOCUMENTED` | NAA RecordSearch is session-driven and AWM's legacy API path returns `HTTP 404`; inspect directly in a browser. |
 | **Commonwealth War Graves Commission (CWGC)** (`cwgc.org`) | Global Commonwealth WWI & WWII dead | `DOCUMENTED` | Protected by Azure WAF JS challenge; inspect in a standard browser. |
-| **Library of Congress VHP & Chronicling America** (`loc.gov`) | Veterans History Project oral histories & US historic newspapers | `DOCUMENTED` | `loc.gov` returned `HTTP 503` / read timeouts during live probing and is excluded from the live CLI. |
+| **Fold3 (`fold3.com`) & Commercial Military Portals** | US/UK/Allied compiled military records | `DOCUMENTED` | Commercial paywall (AI cannot access — exhaust `va-master-and-wwi-ny`, `state-military-archives`, `nara-search`, and free public library Fold3 access first!). |
 | **Auckland Museum Online Cenotaph** (`aucklandmuseum.com`) | New Zealand WWI & WWII service personnel | `DOCUMENTED` | Returned `HTTP 403` to automated CLI requests; inspect in a standard browser. |
 | **Italian *Liste di Leva* / *Ruoli Matricolari*** | Salerno (`>548k`), Cosenza, Messina, provincial *Archivi di Stato* | `VERIFIED` (in `italian-state-archives-genealogy`) | Query directly via `italian-state-archives-genealogy` (`salerno`, `cosenza`, `messina`). |
 

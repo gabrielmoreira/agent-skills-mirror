@@ -148,10 +148,18 @@ def main(argv: list[str] | None = None) -> int:
         args = ap.parse_args(argv)
     except SystemExit as exc:
         return 2 if exc.code else 0
+    path = Path(args.paper)
+    failed_path = args.paper
     try:
-        path = Path(args.paper)
         text = path.read_text(encoding="utf-8-sig")
-        bib = Path(args.bib).read_text(encoding="utf-8-sig") if args.bib else None
+        if args.bib:
+            failed_path = args.bib
+            bib = Path(args.bib).read_text(encoding="utf-8-sig")
+        else:
+            bib = None
+    except UnicodeDecodeError:
+        print(f"error: {failed_path} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
+        return 2
     except OSError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

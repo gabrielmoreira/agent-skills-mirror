@@ -11,7 +11,7 @@ Copybook's 20 tips on long runs, most saved first. Each tip's text, where it goe
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 159 tips.
+- If none fits, say so and suggest copybook, which looks through all 161 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -27,7 +27,7 @@ Copybook's 20 tips on long runs, most saved first. Each tip's text, where it goe
 | [The job worth a dynamic workflow in Claude Code](references/job-worth-a-dynamic-workflow.md) `job-worth-a-dynamic-workflow` | Which job is worth many agents: repo-wide checks, migrations or fix loops, planned on one directory with at most 10 agents. |
 | [Bedtime report of tasks safe to run overnight](references/bedtime-report-of-safe-tasks.md) `bedtime-report-of-safe-tasks` | Unused quota overnight: an hour before bed, 3-5 reversible, verifiable tasks from today, prompts ready, nothing changed. |
 | [4-role AI development team for Claude Code](references/4-role-ai-development-team.md) `4-role-ai-development-team` | One session doing every job slows down: a board and a file per role; nothing merges until the tester and reviewer both pass it. |
-| [HANDOFF.md for the next agent](references/handoff-md-for-the-next-agent.md) `handoff-md-for-the-next-agent` | A task longer than one session: progress, decisions, files, checks and next steps kept current for the next agent. |
+| [HANDOFF.md for the next agent](references/handoff-md-for-the-next-agent.md) `handoff-md-for-the-next-agent` | Your agent keeps forgetting what you decided in a long task: progress, decisions, files, checks, next steps in one file. |
 | [Scheduled-agents review by Anthropic's guide](references/scheduled-agents-review.md) `scheduled-agents-review` | 'The last 24 hours' in a scheduled task skips or repeats work: fixed windows, silent read failures and risky posting flagged. |
 | [AGENTS.md rule: decisions made without asking](references/decision-page-for-long-tasks.md) `decision-page-for-long-tasks` | A summary hides choices: missed work fixed, result-changing ones put on one page, those to confirm in red; 3 of 3 runs vs 0. |
 | [Claude Code or Codex /goal for open issues and TODOs overnight](references/overnight-goal-for-open-issues.md) `overnight-goal-for-open-issues` | 3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML. |

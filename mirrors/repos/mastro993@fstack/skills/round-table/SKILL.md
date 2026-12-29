@@ -9,9 +9,9 @@ compatibility: Needs subagents, and works best when the app can start models fro
 
 **Goal:** the best of several independent attempts, improved with the others' best ideas, reading as one design.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these. Without subagents, say it needs them and stop.
+A calling skill's rules win over these. Without subagents, say it needs them and stop.
 
-1. **Frame.** Name what each candidate produces and where the result goes. Write 3 to 6 criteria a judge can mark with evidence in `criteria.md`, in a folder made with `mktemp -d`; the candidates never see them. Take the seats from the models the user names, else three: one per family the app can start, and the session's own model in the seats left. A model that can't start runs on the session's own, and the reply names it. A seat's family is the vendor of the model it runs on. Give each seat its own worktree with **workspace** for code, else its own folder.
+1. **Frame.** Name what each candidate produces and where the result goes. Write 3 to 6 criteria a judge can mark with evidence in `criteria.md`, in a folder made with `mktemp -d`; the candidates never see them. Take the seats from the models the user names, else three: one per family the app can start, and the session's own model in the seats left. A model that can't start runs on the session's own, and the reply names it. A seat's family is the vendor of the model it runs on. Give each seat its own worktree with the **workspace** skill for code, else its own folder.
 2. **Fan out.** Start every seat in one message with only this brief:
 
    ```text
@@ -32,6 +32,6 @@ fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rul
    ```
 
 4. **Pick.** Meanwhile read and score every candidate yourself, and pick as base the one a maintainer can extend most easily, the smaller on a tie. Compare with the judges, and settle each difference with a reason. When the candidates answered different questions, sharpen the task and run steps 2 to 4 once more.
-5. **Graft.** Work the one or two best ideas of each other candidate into the base by hand. Skip this when they all landed on one shape. Put the result in its place and remove the other worktrees with **workspace**.
+5. **Graft.** Work the one or two best ideas of each other candidate into the base by hand. Skip this when they all landed on one shape. Put the result in its place and remove the other worktrees with the **workspace** skill.
 
 **Reply:** where the result is; the base and why; a table of criteria by candidate, each cell the judge's score then yours; what was added and from whom; what was left out and why; the seats, their families, replaced models, and dropouts.

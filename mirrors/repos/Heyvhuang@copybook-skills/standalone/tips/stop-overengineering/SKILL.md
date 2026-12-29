@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Scope Guard: AGENTS.md rules for small tasks
 
-Asked to change a config, it builds a framework: minimum sufficient change, reuse first, ask before widening, test narrowly.
+You ask for a config change and get a framework: rules to change the minimum, reuse what is there and ask before doing more.
 
 ## Steps
 

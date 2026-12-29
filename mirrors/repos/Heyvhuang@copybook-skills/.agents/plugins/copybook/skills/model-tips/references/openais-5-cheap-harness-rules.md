@@ -1,6 +1,6 @@
 # Setup check: OpenAI's 5 cheap-harness rules
 
-Is your setup as cheap as OpenAI's harness: pass or fail on each of its 5 rules, with the file and the one thing to change.
+Your setup may cost more than OpenAI's own: get a pass or fail on each of 5 rules, with the file and the one thing to change.
 
 ## Steps
 

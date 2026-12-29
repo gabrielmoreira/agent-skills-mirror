@@ -27,7 +27,7 @@ Shared folder conventions across all types:
 | `artifact-type.json` | Yes | Machine-readable manifest read by the daemon and hosts: `slug`, `name`, `title`, `description`, `intents`, `when`, `detect`, `titleFrom`, `entry`, `openArtifacts` (`style`, `store`, `comments`, `exports`, `uses`, `openEarly`), `media` (the kinds of generated media the type uses most, such as `["image"]`: only their order in the instructions' section on what can be generated, and Settings → Models' list of types per kind; every local type can use every kind; type and template checks warn `media_invalid` on a non-list, an unknown kind or a duplicate). |
 | `SKILL.md` | Yes | Authoritative instructions returned to agents when creating/editing an artifact of this type. Only what every artifact of the type needs: see "What goes in `SKILL.md`" below. |
 | `reference/` | Yes | Progressive-loading format/craft/workflow docs referenced by `SKILL.md`, one file per kind of work. |
-| `scripts/` | No (gitignored) | Built output copied from `dist/server/` by `npm run build` (`cli.mjs`, `support.js`, `editors/`, `sheets.wasm`, etc.) so the type folder can run standalone. |
+| `scripts/` | No (gitignored) | Built output copied from `dist/server/` by `npm run build` (`cli.mjs`, `support.js`, `editors/`, `sheets.wasm`, etc.) so the type folder can run standalone. A packaged runtime has this once for all types, in `vendor/type-server/`, each file once: see "Shared page files" in [build-test-release.md](build-test-release.md). |
 
 ## What goes in `SKILL.md`, and what goes in `reference/`
 

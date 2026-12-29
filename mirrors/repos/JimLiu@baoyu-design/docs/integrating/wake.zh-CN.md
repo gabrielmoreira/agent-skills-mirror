@@ -105,7 +105,9 @@ Artifact root: <folder>. View it: <view url>.
 
 线程有编号时才有 `Comment: #<n>` 这一行（评论存储里的线程都有编号，见[评论编号和标注](#评论编号和标注n、annotation-和-picture)）。没有编号、位置和标注的线程，读起来和以前完全一样。
 
-`source` 给你的界面用（用 `summary` 做通知，用 `reason` 做标记），`text` 交给 Agent。
+`source` 给你的界面用（用 `title` 和 `summary` 做通知，用 `reason` 做标记），`text` 交给 Agent。
+
+`summary` 是用户写的话，排成一行：取 `threads[].text` 和 `requests[].userText` 里的第一句，最多 120 个字符。没有人写字时（按了页面上的按钮），是按钮的名字，再没有就是作品标题；任务的通知则写完成了什么。里面不会有写给 Agent 的文字，可以直接拿来做任务名或会话名。旧版 daemon 的 `summary` 以 `Comment on "<title>": ` 开头，后面可能接着给 Agent 的文字：遇到旧版，请自己从 `threads[].text` 和 `requests[].userText` 取。
 
 ## 用户打的字和选中的内容：`userText` 与 `selectionSnapshot`
 
@@ -242,6 +244,8 @@ export function routeOf(params) {
 回调抛出异常或超过 `wakeTimeoutMs`（默认 25 秒），都按 `failed` 回答。daemon 自己最多等适配器 30 秒。
 
 `session.attach` 会把会话收件箱里的消息从 daemon 取走：回答里的 `inbox` 从此归你。你自己 attach 时，kit 把其中每条唤醒交给你的回调，没接住的作为返回值还给你。kit 自己重新 attach 时（重连、daemon 重启或升级之后）没有调用方可还，于是它用 `inbox.return`（功能名 `inbox.return`）把你的回调没接住的消息放回会话收件箱：消息存在磁盘上，排在这之后新来的消息前面，会话的下一次工具调用（`messages`）、`ArtifactComments wait` 或 attach 都能拿到。对没有这个功能的 daemon，kit 自己留着，加进这个会话下一次 `call()` 的结果（或直接回答一次 wait），下一次 `attach()` 也会返回它。你不用为了取回它们再 attach 一次。自己实现协议的适配器，对取走却没能交出去的消息，也照样调用 `inbox.return`。
+
+带 `orca` 的 attach（功能 `session.orca`，给 Orca 应用里的插件用）什么都不取走：消息留在收件箱里，回答的 `waiting` 列出它们属于哪些作品，由 daemon 自己让空闲的 agent 开始这一轮（[Harness API](../spec/harness-api.zh-CN.md#orca-里的会话)）。
 
 `{ status, session: 'other-id' }` 表示你的另一个会话接下了它，例如一个子 Agent 的线程结束后把消息交给了它的协调者。那个会话成为作品的所有者（功能 `wake.session`），之后的评论直接送到它。
 

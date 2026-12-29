@@ -4,14 +4,14 @@ Copybook's 35 tips on codebase. The order is by saves, not by fit: read the whol
 
 | Tip | What it does |
 | --- | --- |
-| codebase-memory-repo-index | Dozens of grep and read turns per question: the repo as one graph of functions, files and dependencies; dead code found too. |
-| vibe-coding-cleanup-prompts | Half your quota left at reset: dead code, duplicates and unneeded dependencies cut; scheduled tasks and old worktrees sorted. |
+| codebase-memory-repo-index | One question takes dozens of greps and file reads: get one graph of functions, files and dependencies, and find dead functions. |
+| vibe-coding-cleanup-prompts | Half your quota is left and it resets soon: cut dead code, duplicates and extra dependencies, list scheduled tasks and worktrees. |
 | clickable-repo-map | Before you change a repo: click any module for its callers, dependencies, tests and source evidence; a rule keeps it current. |
-| scope-guard-rules | Asked to change a config, it builds a framework: minimum sufficient change, reuse first, ask before widening, test narrowly. |
+| scope-guard-rules | You ask for a config change and get a framework: rules to change the minimum, reuse what is there and ask before doing more. |
 | disk-map-of-dev-leftovers | Disk almost full: a read-only scan, a treemap of what development left behind, and a cleanup script only for what you tick. |
-| one-agents-md-for-both-agents | Two agents, one rules file: plan first, smallest change, subagent roles, own the bug, verify before done, Lessons per correction. |
-| untangle-goal | Months of vibe coding left the code in knots: an HTML wiring diagram, the worst numbered in red, then fixes tested one by one. |
-| investigate-and-plan-prompt | Codex implements on a guess: repo read, goal restated, assumptions and plan listed, stop for approval; 3 of 3 runs vs 0. |
+| one-agents-md-for-both-agents | You use both agents: one rules file has them plan first, use subagents, verify before done and add a lesson per correction. |
+| untangle-goal | Months of vibe coding left your code in knots: see them on a diagram, the worst numbered in red, then fix and test one at a time. |
+| investigate-and-plan-prompt | Codex starts building on a guess: now it reads the repo, restates the goal, lists assumptions and a plan, and waits for your OK. |
 | pr-comments-as-agents-md-rules | A reviewer keeps flagging the same things: 50 recent PRs scanned, issues ranked by count, your picks written into AGENTS.md. |
 | archify-system-diagrams | A system you have to explain: an HTML diagram you can search, trace up and downstream, compare across versions, export as PNG. |
 | rea-take-apart-a-feature | A feature you like and can't see how it's built: taken down layer by layer, each finding with evidence, then a plan for your own. |

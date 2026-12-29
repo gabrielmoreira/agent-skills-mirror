@@ -6,13 +6,13 @@ license: CC-BY-4.0
 
 # Two AGENTS.md lines: less text, UX/DX/AX
 
-Taglines, helper text and labels on every screen: one line cuts them so the layout speaks for itself; one weighs UX, DX and AX.
+Agents fill screens with taglines and helper text: one line keeps new screens clear, one weighs users, developers and agents.
 
 ## Steps
 
 1. Copy the two lines.
 2. Paste them into your AI.
-3. You get: Screens without filler text, and decisions that weigh users, developers and agents.
+3. You get: New screens without filler text, and decisions that weigh users, developers and agents.
 
 Follow the steps above within the task the user requested.
 
@@ -25,7 +25,7 @@ Follow the steps above within the task the user requested.
 ## AGENTS.md rule: screens
 
 ```text
-Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
+Don't add taglines, helper text or secondary labels. If a screen you build needs them to make sense, fix its layout. Leave existing copy alone unless the task is about it.
 ```
 
 Copybook’s notes for the agent:
@@ -41,6 +41,8 @@ Make the best decision that will elevate all three: the user experience (UX), de
 
 Vibecoders, I'm begging you, add these two lines to your AGENTS.md.
 
+The first line changed on 28 December 2026. The post's version ("Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.") also made Codex delete text a page already had.
+
 ## Source
 
-From [Copybook](https://copybook.page/t/two-agents-md-lines-for-vibecoders): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2113254050170843418) on 22 Oct 2026, 15K saves as of 19 Nov 2026. Last check: works on Opus 5.5, 19 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/two-agents-md-lines-for-vibecoders): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2113254050170843418) on 22 Oct 2026, 15K saves as of 19 Nov 2026. Last check: changed on GPT-6.3 Astra, 28 Dec 2026. For Claude Code and Codex.

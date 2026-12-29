@@ -1,16 +1,18 @@
 ---
 name: nordic-scandinavian-genealogy
 description: >-
-  Evidence-first genealogy protocol for Sweden, Norway, Denmark, Finland, and
-  Iceland. Queries live HTTP-200 verified Nordic open APIs — National Library of
+  Evidence-first, Free-First genealogy protocol for Sweden, Norway, Denmark,
+  Finland, and Iceland. Queries 5 live HTTP-200 verified, 100% FREE Nordic open
+  APIs — National Archives of Norway Digitalarkivet (digitalarkivet-no for
+  1801–1920 censuses, church books & emigration lists), National Library of
   Norway (api.nb.no for digitized bygdebøker, newspapers & books), Swedish
   National Archives Riksarkivet CC0 Search API (data.riksarkivet.se for
-  births, marriages, deeds & archival sets), and LIBRIS Sweden (libris.kb.se for
-  släktböcker & parish histories) — plus deterministic patronymic/matronymic
-  generation-shifting, Nordic orthographic/Americanization expansion (å/aa/o,
-  ä/ae, ö/oe, ø/oe, æ/ae, qv/kv, j/y, k/c, v/w), and country archival routing
-  with strict Patronymic, Farm-Name (gårdsnavn), Soldier-Name (soldatnamn), and
-  Finnish West-vs-East / Swedish-church-book firewalls.
+  births, marriages, deeds & archival sets), Swedish National Heritage Board
+  K-samsök (ksamsok-se for churches, gravestones & portraits), and LIBRIS
+  Sweden (libris.kb.se for släktböcker & parish histories) — plus deterministic
+  patronymic/matronymic generation-shifting, Nordic orthographic/Americanization
+  expansion, and country archival routing with strict Patronymic, Farm-Name
+  (gårdsnavn), Soldier-Name (soldatnamn), and Finnish firewalls.
 ---
 
 # Nordic & Scandinavian Genealogy (Sweden, Norway, Denmark, Finland & Iceland)
@@ -18,7 +20,7 @@ description: >-
 ## Overview
 Nordic countries hold some of the best-preserved, freely digitized primary population records in the world — **continuous Swedish *husförhörslängder* household books, free Norwegian censuses & duplicate parish registers, Danish *lægdsruller* military rolls, Finnish *rippikirjat* communion books, and Iceland's 1703 complete national census** — yet North American and diaspora researchers routinely hit brick walls because **Nordic "surnames" before the late 19th/early 20th century were NOT hereditary family names**.
 
-This skill pairs three **live HTTP-200 verified Nordic open APIs** with deterministic patronymic/orthographic expansion and country-specific archive routing.
+This skill pairs **five live HTTP-200 verified, 100% FREE Nordic open APIs** — including **National Archives of Norway Digitalarkivet (`digitalarkivet-no`)**, **Swedish National Archives Riksarkivet CC0 (`riksarkivet-se`)**, **National Library of Norway (`nb-no`)**, **LIBRIS Sweden (`libris-se`)**, and **Swedish K-samsök (`ksamsok-se`)** — with deterministic patronymic/orthographic expansion and country-specific archive routing.
 
 ## Dependencies
 - `uv` (to run `scripts/nordic_archives_cli.py`, 100% Python 3.10+ stdlib-only)
@@ -26,25 +28,29 @@ This skill pairs three **live HTTP-200 verified Nordic open APIs** with determin
 
 ## Quick Start
 ```bash
-# 1. Search National Library of Norway (bygdebøker farm histories, newspapers & books)
+# 1. LIVE National Archives of Norway (Digitalarkivet — 100% FREE censuses 1801-1920, church books & emigration!)
+uv run scripts/nordic_archives_cli.py digitalarkivet-no \
+  --first-name "Ole" --last-name "Olsen" --birth-year-from 1855 --birth-year-to 1860 --limit 10
+
+# 2. Search National Library of Norway (bygdebøker farm histories, newspapers & books)
 uv run scripts/nordic_archives_cli.py nb-no \
   --query "Olsen bygdebok" --media-type "bøker" --limit 10 --output /tmp/nb_olsen.json
 
-# 2. Search Swedish National Archives (Riksarkivet CC0 Open Search API — births, marriages, deeds, general)
+# 3. Search Swedish National Archives (Riksarkivet CC0 Open Search API — births, marriages, deeds, general)
 uv run scripts/nordic_archives_cli.py riksarkivet-se \
   --mode births --first-name "Anders" --place "Värmland" --year-min 1840 --year-max 1870 \
   --limit 10 --output /tmp/ra_births.json
 
-# 3. Search LIBRIS Sweden (published släktböcker genealogies & parish histories)
+# 4. Search LIBRIS Sweden (published släktböcker genealogies & parish histories)
 uv run scripts/nordic_archives_cli.py libris-se \
   --query "släktbok Andersson" --limit 10 --output /tmp/libris_andersson.json
 
-# 4. Compute patronymic shifts, orthographic/Americanization variants & naming warnings
+# 5. Compute patronymic shifts, orthographic/Americanization variants & naming warnings
 uv run scripts/nordic_archives_cli.py nordic-name-shift \
   --father-given "Ole" --mother-given "Anne" --farm-name "Bakken" \
   --country norway --output /tmp/norway_names.json
 
-# 5. Route country-specific primary archives, record classes & era traps
+# 6. Route country-specific primary archives, record classes & era traps
 uv run scripts/nordic_archives_cli.py route-nordic \
   --country finland --era 1800-1900 --output /tmp/finland_route.json
 ```
@@ -57,8 +63,8 @@ uv run scripts/nordic_archives_cli.py route-nordic \
 
 | Country | Surname Law / Cutoff | Primary Archives & Status | Essential Record Classes | Critical Brick-Wall Traps |
 |---|---|---|---|---|
-| **Sweden** (*Sverige*) | **1901** (*Släktnamnsförordningen*) | **Riksarkivet** (`sok.riksarkivet.se` & `data.riksarkivet.se` API — `VERIFIED`, free CC0); **LIBRIS** (`libris.kb.se/xsearch` — `VERIFIED`); **ArkivDigital** (`arkivdigital.se` — `DOCUMENTED`, paid); **EMIWEB** (`emiweb.eu` — `DOCUMENTED`) | *Husförhörslängder* (~1686–1894) & *Församlingsböcker* (1895+), *Flyttningslängder*, *Födelse/Vigsel/Dödböcker*, *Bouppteckningar* (probate), *Generalmönsterrullor* | **Patronymic shift** every generation; **Soldatnamn** tied to croft, not kinship! |
-| **Norway** (*Norge*) | **1923** (*Lov om personnavn*) | **Digitalarkivet** (`digitalarkivet.no` — `VERIFIED`, 100% free!); **National Library of Norway** (`api.nb.no` / `nb.no` — `VERIFIED`, 15k+ *bygdebøker*; page scans often `NORWAY`-IP Bokhylla) | Censuses (**1801, 1865, 1875, 1891, 1900, 1910, 1920** + 1701/1664–66), *Ministerialbøker* & duplicate *Klokkerbøker*, *Bygdebøker*, *Skifteprotokoller*, *Emigrantprotokoller* | **Gårdsnavn** is a farm ADDRESS, not a family surname! Siblings took different surnames in the US. |
+| **Sweden** (*Sverige*) | **1901** (*Släktnamnsförordningen*) | **Riksarkivet** (`sok.riksarkivet.se` & `data.riksarkivet.se` API — `VERIFIED`, free CC0); **LIBRIS** (`libris.kb.se/xsearch` — `VERIFIED`); **K-samsök** (`VERIFIED`); **ArkivDigital** (`arkivdigital.se` — `DOCUMENTED`, optional paid); **EMIWEB** (`emiweb.eu` — `DOCUMENTED`) | *Husförhörslängder* (~1686–1894) & *Församlingsböcker* (1895+), *Flyttningslängder*, *Födelse/Vigsel/Dödböcker*, *Bouppteckningar* (probate), *Generalmönsterrullor* | **Patronymic shift** every generation; **Soldatnamn** tied to croft, not kinship! |
+| **Norway** (*Norge*) | **1923** (*Lov om personnavn*) | **Digitalarkivet** (`digitalarkivet.no` — **`VERIFIED` LIVE CLI `digitalarkivet-no`**, 100% free!); **National Library of Norway** (`api.nb.no` / `nb.no` — `VERIFIED`, 15k+ *bygdebøker*; page scans often `NORWAY`-IP Bokhylla) | Censuses (**1801, 1865, 1875, 1891, 1900, 1910, 1920** + 1701/1664–66), *Ministerialbøker* & duplicate *Klokkerbøker*, *Bygdebøker*, *Skifteprotokoller*, *Emigrantprotokoller* | **Gårdsnavn** is a farm ADDRESS, not a family surname! Siblings took different surnames in the US. |
 | **Denmark** (*Danmark*) | **1828** Decree (rural enforcement to **1856/1904**) | **Rigsarkivet / Arkivalieronline** (`arkivalieronline.rigsarkivet.dk` / `sa.dk` — `DOCUMENTED`, free in browser, timed out in VM); **Politiets Registerblade** (`kbharkiv.dk` — `DOCUMENTED`); **DDD** (`ddd.dda.dk` — `DOCUMENTED`) | *Kirkebøger* (Amt → Herred → Sogn), *Folketællinger* (1787, 1801, 1834–1940), *Lægdsruller* (military rolls 1789–1930s), *Politiets Registerblade* (Copenhagen 1890–1923) | High homonymy (*Jensen/Nielsen/Hansen*); **Sønderjylland** (1864–1920) used German *Standesämter*! |
 | **Finland** (*Suomi*) | **1920** (*Sukunimilaki*); **1906/1935** Fennicizations | **Kansallisarkisto Astia** (`astia.narc.fi` — `VERIFIED`, free high-res scans); **HisKi** (`hiski.genealogia.fi` — `DOCUMENTED`, Cloudflare-gated); **Finna.fi** (`finna.fi` — `DOCUMENTED`, Cloudflare-gated); **SSHY / Katiha** (`sukuhistoria.fi` — `DOCUMENTED`) | *Rippikirjat* (communion books), *Henkikirjat* (poll tax), SAY (1539–1809), **1939–1944 Karelian Evacuee Archives** (*Siirtokarjalaisten tie*, Katiha, Mikkeli) | **West vs. East Divide** (West patronymics vs. East Savonia/Karelia `-nen` hereditary surnames); **Pre-1900 books written in Swedish!** |
 | **Iceland** (*Ísland*) | **Living Patronymics** (1925 & 1996 Name Acts) | **Manntalsvefur** (`manntal.is` — `VERIFIED`, free national censuses); **Íslendingabók** (`islendingabok.is` — `DOCUMENTED`, Kennitala required); **Tímarit.is** (`timarit.is` — `DOCUMENTED`, HTTP 403 to scripts) | **1703 Census** (world's first complete nominal national census!), 1801–1920 *Manntöl*, *Kirkjubækur*, *Minningargreinar* obituaries, *Vesturfaraskrá* (1870–1914) | **NEVER index by patronymic** — always search by **first given name**! |
@@ -92,9 +98,14 @@ uv run scripts/nordic_archives_cli.py route-nordic \
 
 ## Subcommands Reference (`scripts/nordic_archives_cli.py`)
 
+- **`digitalarkivet-no`**: Queries `https://www.digitalarkivet.no/en/search/persons/advanced` (`VERIFIED` HTTP 200, 100% FREE National Archives of Norway / *Arkivverket*). Searches 1801–1920 censuses, transcribed church books (*ministerialbøker*/*klokkerbøker*), emigration protocols, and probates, returning permanent `person_url` & `source_url` links straight to the free original scanned pages!
 - **`nb-no`**: Queries `https://api.nb.no/catalog/v1/items` (`VERIFIED` HTTP 200). Returns digitized Norwegian *bygdebøker*, historical newspapers, and books with `nb_url`, `iiif_manifest`, `is_public_domain`, and `access_allowed_from` (`ALL` vs `NORWAY` Bokhylla IP restriction).
 - **`riksarkivet-se`**: Queries `https://data.riksarkivet.se/api/records` (`VERIFIED` HTTP 200, CC0 1.0). Supports `--mode general`, `births` (`/birthrecords`), `marriages` (`/marriagerecords`), and `deeds` (`/indexoftitledeeds`).
 - **`libris-se`**: Queries `https://libris.kb.se/xsearch` (`VERIFIED` HTTP 200). Finds Swedish *släktböcker*, *herdaminnen*, and digitized monographs.
+- **`ksamsok-se`**: Queries **K-samsök** (`https://kulturarvsdata.se/ksamsok/api`, `VERIFIED` HTTP 200), aggregating Swedish churches, historic gravestones, farmsteads, portraits, and regional museum archives:
+  ```bash
+  uv run scripts/nordic_archives_cli.py ksamsok-se --query "Svensson" --limit 10 --output /tmp/ksamsok_svensson.json
+  ```
 - **`nordic-name-shift`**: Deterministic patronymic/matronymic generator, orthographic/Americanization expander, and country naming-law firewall for `sweden`, `norway`, `denmark`, `finland`, and `iceland`.
 - **`route-nordic`**: Deterministic archive & era router for all five Nordic countries (`sweden`, `norway`, `denmark`, `finland`, `iceland`, or `all`).
 
@@ -103,12 +114,3 @@ uv run scripts/nordic_archives_cli.py route-nordic \
 ## Rate Limiting & Ethics
 - **Cross-process rate limit:** All HTTP requests go through `fcntl.flock` on `/tmp/nordic_archives_ratelimit.lock` enforcing a strict `1 req/s` ceiling.
 - **No anti-bot bypassing:** Portals behind Cloudflare, login walls, or Kennitala restrictions (`api.finna.fi`, `hiski.genealogia.fi`, `timarit.is`, `islendingabok.is`) are documented honestly as `DOCUMENTED` and never scraped or bypassed.
-
-## Live Swedish National Heritage Board K-samsök API (`ksamsok-se`)
-
-Queries **K-samsök** (`https://kulturarvsdata.se/ksamsok/api` with `Accept: application/json`, HTTP 200 zero-key), aggregating Swedish churches, historic gravestones, farmsteads, portraits, and regional museum archives across Sweden:
-```bash
-uv run scripts/nordic_archives_cli.py ksamsok-se --query "Svensson" --limit 10 --output /tmp/ksamsok_svensson.json
-uv run scripts/nordic_archives_cli.py ksamsok-se --query "gravsten" --parish "Halmstad" --limit 10 --output /tmp/ksamsok_parish.json
-```
-Pair K-samsök hits with `riksarkivet-se` (church/vital registers) and `libris-se` (*släktböcker* & parish histories) to triangulate farmsteads (*gårdar*) and gravestones.

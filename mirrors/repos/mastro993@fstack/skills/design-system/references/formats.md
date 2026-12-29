@@ -2,10 +2,10 @@
 
 The project's own location and template win.
 
-## Plan: `docs/design-system/plan.md`
+## Spec
 
 ```md
-# Design system plan
+# Design system
 
 ## Summary
 What the module is, where it lives, and what changes for people building UI, in three or four sentences.
@@ -19,8 +19,9 @@ Each finding about the current module: the problem, its evidence (`file:line`), 
 ## Direction
 Only when the look was open: the pick, its references, and what it sets.
 
-## Spec
-The `DESIGN.md` path and the approved spec changes. Changes the user declined, and why.
+## Docs
+The exact text of `DESIGN.md` or of each approved change, the token changes, and other pages to
+correct, each with the slice that writes it. Changes the user declined, and why.
 
 ## Module
 Location, the flat layout, how tokens flow from `DESIGN.md` into code, and the dependency rule.
@@ -68,21 +69,12 @@ The module's `README.md`:
 - **Add or change a component**: check the catalog for an existing one, pick its tier, write it with its test, add it to the catalog, and lint `DESIGN.md` when tokens changed.
 - **Test**: the command and what every component's test covers (renders, variants, states, keyboard, labels).
 
-## Issue
+## Sub-issue
 
-Each design-system issue adds these to its implementation notes and acceptance criteria:
+In What to build, each design-system sub-issue names its components and the call sites it migrates by their entries in the parent's Catalog and Opportunities. It adds these acceptance criteria:
 
 ```md
-## Components
-- `Button` (atom): `variant`, `size`, `loading`. Tokens: `primary`, `rounded.md`, `label-md`.
-
-## Call sites
-- `src/features/billing/PayButton.tsx:12`: replace with `Button variant="primary"`.
-
-## Acceptance criteria
 - [ ] Each component renders and is tested in isolation, covering its variants and states.
 - [ ] Every listed call site uses the module, and no raw value remains at those sites.
 - [ ] The module README's catalog lists the new components.
 ```
-
-When the user picked Issues without a plan, put each issue's component details and call sites in full and link `DESIGN.md` for the tokens.

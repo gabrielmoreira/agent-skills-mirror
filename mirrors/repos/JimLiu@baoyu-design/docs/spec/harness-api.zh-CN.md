@@ -44,6 +44,7 @@
 | `session.may` | 执行 `session.attach` 的 `may` 和 `role` |
 | `wake.drafted` | 接受回答 `drafted` |
 | `wake.held` | 接受回答 `held`：消息留在会话收件箱里，不运行 profile 的 nudge |
+| `session.orca` | 在 Orca 应用里唤醒用 `orca` attach 的会话，并回答 `session.wake`（[见下文](#orca-里的会话)） |
 | `wake.session` | 接受 `{ status, session }`，并把归属转到那个会话 |
 | `wake.from` | 在唤醒的 `source` 里放入 `reason` 和 `from` |
 | `tools.actions` | 在 `tools.list` 里给出每个工具的 `actions`（操作 → 类别） |
@@ -53,6 +54,7 @@
 | `runtime.update` | 回答 `runtime.status` 和 `runtime.update`，并发送 `runtime/update` 事件 |
 | `types.source` | 在列出类型的地方、读取作品时，用 `source`（`builtin`、`local`、`installed`）描述类型，安装的类型还带 `installed_from` 和 `third_party_notice`；新建或接管作品时，把 `third_party_notice` 放在 `instructions` 旁边；还没信任的项目里的类型带它自己的 `third_party_notice`，读取这两种类型的作品时（`Artifact`、`ArtifactData`、`ArtifactComments`）再加一句页面内容的说明 |
 | `view.open` | 回答 `view.open`：在你的应用里显示它自己的某个作品所需的地址，不需要会话 |
+| `view.resume` | 回答 `view.resume`：让一个顶层视图接到你的新连接上 |
 | `inbox.return` | 回答 `inbox.return`：你从会话收件箱取走、却没能交给它的 agent 的消息，放回去继续等 |
 | `wake.request.parts` | 可能在唤醒的 `source.requests` 各项上放 `userText`（用户打的字）和 `selectionSnapshot`（按发送时选中的内容） |
 | `wake.comment.marks` | 可能在唤醒的 `source.threads` 各项、以及 `source.requests` 中是评论的项上，放评论编号 `n`、它的 `target` 和 `space`、最新的 `annotation`（画在作品上的标注）和 `picture`（作品文件夹里的一张 PNG）；Agent 的 `text` 里有一行 `Comment: #n`，标注用文字写出 |
@@ -63,6 +65,7 @@
 | `session.models` | 对 caps 还声明了 `sessions.models` 的适配器调用 `session.models`，之后的 `session.start` 带上用户从它的回答里选的 `model` 和 `effort` |
 | `media.create` | 对 caps 声明了 `media` 的适配器调用 `media.create`（为作品生成语音、文字稿、图片、配乐、音效和视频），接收它的 `media.progress` 通知，发送 `media.cancel`，并提供这次调用的一次性文件地址 |
 | `install.request` | 在[把 Open Artifacts 做进自己产品](../integrating/host-app.zh-CN.md)的应用的主目录里，Agent 需要一个由用户决定的模板时，对该应用的适配器调用 `install.request`，并接受 `install.requests` 和 `install.answer` |
+| `embed.language` | 用应用说的语言显示页面：页面地址上的 `lang`，以及 [`host_hello`](embed.zh-CN.md#宿主--shell) 里的 `language` |
 
 `session.*`、`tools.list`、`tools.call`、`agent.wrote`、`artifact.open`、`inbox.take`、`inbox.wait` 和 `subscribe` 是基础协议，不需要功能名。
 
@@ -89,23 +92,24 @@
 | `agentName` | string | 你的应用怎么称呼它的 Agent |
 | `tools` | `'cli' \| 'mcp' \| 'native'` | 你的 Agent 怎么调用工具 |
 | `commands` | `{ names, menu? }` | 你的命令名；`menu`：你为每个类型列一个条目 |
-| `library` | `'home' \| 'cards' \| 'own'` | 人在哪里找到作品；只是声明（见下文） |
+| `library` | `'home' \| 'cards' \| 'own'` | 人在哪里找到作品；`cards` 会改变 Agent 得到的说明（见下文） |
 | `sample` | `{ tiers?, images?, tools?, stream?, inherit? }` | 你回答 `sample.create`：用你应用自己的模型答页面的一轮模型调用（[见下文](#samplecreate)） |
 | `mcp` | boolean | 你回答 `mcp.listTools` 和 `mcp.callTool`：把你应用的 MCP 服务器以 `host:<名字>` 借给页面（[见下文](#mcpcalltool)） |
 | `media` | `{ speech?, transcript?, image?, music?, sfx?, video?, remote? }` | 你用自己应用的模型回答这几类的 `media.create`；每类写明能做什么（[见下文](#mediacreate)） |
 | `sessions` | `{ start?: boolean, models?: boolean }` | `start`：你接收 `session.start`，你的应用能新开一个会话，并把一条消息交给它的第一个回合（[见下文](#sessionstart)）。`models`：你还回答 `session.models`，列出这样的会话能用哪些模型，供用户挑选（[见下文](#sessionmodels)）；没有 `start` 时它不起作用 |
 | `installs` | boolean | 你接收 `install.request`：Agent 需要模板时，由你的应用去问用户。只对这个主目录所属的应用有效（[见下文](#installrequest)） |
 
-`library` 不改变 daemon 或 Shell 的任何行为：daemon 检查这个值、记下它、写进日志和 `GET /api/open-artifacts.harnesses`，`doctor --session` 会把它打印出来（不写时显示 `library (not said)`）。不管写哪个值或不写，作品事件、首页和 `embedLibrary` 都一样工作。你的应用没有列出作品的地方时就不写它；没有专门表示这种情况的值。
+`library: 'cards'` 改变 Agent 得到的文字（`skill.get`、其中的 `prompt`、`quickstart` 的步骤、`publish` 和 `import` 的结果）：它只说作品的标题，不给页面地址，因为你的应用里有卡片能打开它。`Artifact open` 没能在任何地方显示时，回答 `{ opened: false, next }`，不带 `view_url`，`next` 说作品已经做好、从卡片打开。别的值不改变任何行为。daemon 检查这个值、记下它、写进日志和 `GET /api/open-artifacts.harnesses`，`doctor --session` 会把它打印出来（不写时显示 `library (not said)`）。不管写哪个值或不写，作品事件、首页和 `embedLibrary` 都一样工作。你的应用没有列出作品的地方时就不写它；没有专门表示这种情况的值。
 
 ## 适配器 → daemon
 
 | 方法 | 参数 | 结果 |
 | --- | --- | --- |
-| `session.attach` | `session`、`workspace`、`title?`、`status?`（`idle` \| `running`）、`pid?`、`may?`、`role?` | `{ key, inbox }` |
+| `session.attach` | `session`、`workspace`、`title?`、`status?`（`idle` \| `running`）、`pid?`、`may?`、`role?`、`orca?` | `{ key, inbox, waiting? }` |
 | `session.status` | `session`、`workspace`、`status` | `{ ok }` |
 | `session.detach` | `session`、`workspace` | `{ ok }` |
 | `session.rename` | `session`、`workspace`、`title` | `{ ok }` |
+| `session.wake` | `session`、`workspace` | `{ ok, reason? }`；功能名 `session.orca`，[见下文](#orca-里的会话) |
 | `tools.list` | — | `{ tools }`（name、description、inputSchema、`actions`、`remoteActions`） |
 | `tools.call` | `name`、`arguments`、`caller?` | 工具的结果 |
 | `agent.wrote` | `paths`、`caller?` 或 `session`/`workspace` | `{ ok, artifacts? }` |
@@ -122,17 +126,37 @@
 | `runtime.status` | — | `RuntimeStatus` |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url`（`open-artifacts://artifact/<id>`，或这个 daemon 的 `http://<host>:<port>/a/<id>`） | `{ url, view_url, title?, view?, embed_url?, remote? }`：即 `host.open` 带的内容，没有 `session` |
+| `view.resume` | `view`、`url`（视图的 `embed_url`）、`session?` | `{ ok }` |
 | `install.requests` | — | `{ requests }`：Agent 在等、用户还没答复的，内容和 `install.request` 一样；功能名 `install.request` |
 | `install.answer` | `id`、`answer`（`install` \| `decline`） | `{ state: 'installed', type }`、`{ state: 'declined' }` 或 `{ state: 'failed', code, message }`；功能名 `install.request`，[见下文](#installrequest) |
 
 `session.status`（以及 `session.attach` 的 `status`）就是人看到的状态：会话处于 `running` 时，这一轮正在处理的作品页面会显示 Agent 正在工作（Shell 顶栏、作品库的标记和页面本身）。这一轮对某个作品调用了作品工具或创建了它、打开了它、写了它的文件（`agent.wrote`），或者收下了它的唤醒，就算在处理它；唤醒在会话空闲时到达的，算在它引起的那一轮里。它拥有的其他作品页面保持原样，这一轮结束时全部清空。这一轮结束时（包括失败或被停止）把它设回 `idle`，否则这些页面会一直这样显示。
 
+`skill.get` 的 `form`：`full`（默认）是整份 skill；`entry` 是短的一份，让 Agent 调用 `quickstart` 取得其余内容，给有工具的 Agent 用（[命令与 skill](../integrating.zh-CN.md#命令与-skill)）。
+
 `skill.get` 的 `opens` 决定 skill 里“展示给人”那一步怎么写：`host`（你的应用自己显示页面）、`agent-browser`（Agent 在它自己的浏览器面板里打开 `view_url`）、`system`（电脑的浏览器）、`link`（Agent 把 `view_url` 给人）。不传时，你的 caps（来自 `hello` 或 profile）有 `open` 就用 `host`，否则用一段兼顾内置浏览器和电脑浏览器的通用说明。
 
 `view.open` 用于人在你的应用里（最近列表、一个链接）打开作品、并没有 agent 发起的情况。它只接受这个 daemon 自己的作品：别的 daemon 的地址、已发布的页面或 `/page/` 地址是 `invalid_argument`，未知的 id 是 `not_found`。`caps.open.embed: 'view'` 的适配器拿到 `view` 和带票据的 `embed_url`；其他适配器拿到不带票据的 `embed_url`。daemon 自己不显示任何东西。
 
+`view.resume` 在你的连接断开过、或 daemon 重新启动过之后，把一个顶层视图认领回来（[视图票据](embed.zh-CN.md#视图票据)）。`session` 要填当初 `host.open` 给的会话；`view.open` 要来的视图不填。填错会被拒绝，填对了，这个视图的 `shell.event` 会继续带着它。回答 `not_found` 表示视图已经结束：用 `view.open` 换一个。
+
 `session` 和 `workspace` 指调用方 harness 的一个会话。没有 id 的会话以它的工作目录为键。`may` 是 `{ create?, modify?, remove?, reply? }`（[Agent 工具](../integrating/tools.zh-CN.md#会话权限)）。
 设为 `modify: false` 的会话可以查询媒体来源，不能调用带 `kind` 的 `media`，包括转写（`transcript`）。
+
+### Orca 里的会话
+
+给在 Orca 应用里运行、替那里的 agent 说话的适配器用（功能 `session.orca`）。`session.attach` 带上 `orca`，daemon 就用 Orca 的命令行唤醒这个会话的空闲 agent：
+
+| 字段 | 含义 |
+| --- | --- |
+| `wake` | 用户在 Orca 里的开关。`true`：`orca.wakeIdleAgents` 是 `auto` 时 daemon 也唤醒这个 agent；`false`：不自动唤醒 |
+| `terminal?` | agent 的终端，用 Orca 的叫法（`term_…`）；聊天里的不写，由 agent 的 hook 说明 |
+| `line?` | 用户在 Orca 里设的那一行，优先于 `orca.wakeLine` |
+| `cli?` | 这个 Orca 的命令行的绝对路径，daemon 自己找不到时用 |
+
+等着的消息留在会话的收件箱里：`inbox` 为空，`waiting` 列出它们属于哪些作品（id）。`wake.deliver` 回答 `failed`，照常上报 `session.status`，字段有变化时重新 attach。
+
+`session.wake` 是用户要求现在就发那一行：不管开关怎么设都发，只限这个连接用 `orca` attach 的会话。没发时回答 `ok: false` 和 `reason`：`empty`（没有消息在等）、`working`、`blocked`、`waiting`（Orca 说 agent 正在做什么）、`gone`（Orca 里没有这个 agent）、`unavailable`（没有命令行，或它没有回答）、`refused`。
 
 ## daemon → 适配器
 

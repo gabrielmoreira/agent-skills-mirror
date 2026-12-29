@@ -7,7 +7,9 @@
  * - Codex sets `CODEX_THREAD_ID` and keeps a thread as `<CODEX_HOME or ~/.codex>/sessions/YYYY/MM/DD/rollout-<time>-<thread
  *   id>.jsonl`, later moved to `archived_sessions/`. This layout is Codex's documented rollout layout; it could not be checked
  *   against a real Codex install when this was written, so a miss says where it looked and `--transcript FILE` names it.
- * - Any other agent: recognized by the variables `install/agents.ts` knows, without a transcript; `--transcript FILE` names one.
+ * - WorkBuddy, Doubao Work, Antigravity: set no variable; told by their own session files and folders (hosts.ts).
+ * - Any other agent: recognized by the variables `install/agents.ts` knows, or by the name it gives with `--agent`, without a
+ *   transcript; `--transcript FILE` names one.
  *
  * Only the end of a long transcript goes: the last 40 MB after cleaning, cut at a line (`truncated`).
  */
@@ -15,6 +17,7 @@ import { AGENTS, agentLabel } from '../install/agents';
 import { msg } from '../i18n';
 import type { Runtime } from '../runtime';
 import { cleanJsonl, type Cleaner } from './clean';
+import { findHostSession, formatOfPath, hostLabel, hostOfPath, transcriptsFolder, type HostTranscript } from './hosts';
 import { extractRequest } from './request';
 
 export const TRANSCRIPT_MAX_BYTES = 40 * 1024 * 1024;
@@ -25,12 +28,27 @@ const SESSION_ID = /^[A-Za-z0-9_-]{1,200}$/;
 const CODEX_DAYS_SEARCHED = 400;
 
 export type TranscriptStatus = 'found' | 'missing' | 'skipped';
-export type TranscriptFormat = 'claude-code-jsonl' | 'codex-jsonl' | 'jsonl' | 'text';
+/** `chat-jsonl`: plain chat messages (`role`, `content`, `tool_calls`), as Doubao Work keeps them. */
+export type TranscriptFormat = 'claude-code-jsonl' | 'codex-jsonl' | 'workbuddy-jsonl' | 'antigravity-jsonl' | 'chat-jsonl' | 'jsonl' | 'text';
 
 export interface AgentInfo {
   readonly id: string;
   readonly label: string;
   readonly sessionId?: string;
+  /** The session's transcript, when telling the agent already found it. */
+  readonly transcript?: HostTranscript;
+}
+
+export interface AgentQuery {
+  /** `--session`: the session id, before what the agent sets. */
+  readonly session?: string;
+  /** `--agent`: the name the agent gives itself, before what popost finds out. */
+  readonly agent?: string;
+  /** The report's message as given: it tells which session runs this command (hosts.ts). */
+  readonly message: string;
+  /** `--dir`, `--transcript`: their folders tell some apps. */
+  readonly dir?: string;
+  readonly transcript?: string;
 }
 
 export interface TranscriptPart {
@@ -67,18 +85,49 @@ const envValue = (rt: Runtime, name: string): string | undefined => {
   return value ? value : undefined;
 };
 
-/** The agent this command runs in, and its session: --session first, then what the agent sets. */
-export const detectAgent = (rt: Runtime, session?: string): AgentInfo => {
-  const given = session?.trim();
-  if (given !== undefined && !SESSION_ID.test(given))
-    throw new FeedbackError('BAD_SESSION', msg('--session is a session id: letters, digits, - and _ only, at most 200', '--session 是会话 id：只含字母、数字、- 和 _，最多 200 个字符'));
+/** Names an agent may give itself for one that has an id. */
+const AGENT_NAMES: Readonly<Record<string, string>> = { claude: 'claude-code', 'doubao-work': 'doubao', 豆包: 'doubao', 豆包工作: 'doubao', 'gemini-cli': 'gemini', 'kimi-code': 'kimi', 'qwen-code': 'qwen' };
+
+/** `--agent` as the id a report carries: `Doubao Work` is `doubao`, `My Agent` is `my-agent`. */
+const agentId = (name: string): string => {
+  const id = name.trim().toLowerCase().replace(/[\s_.]+/g, '-');
+  const known = AGENT_NAMES[id] ?? id;
+  if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(known))
+    throw new FeedbackError('BAD_AGENT', msg('--agent is the name of the app the Agent runs in, such as workbuddy, doubao or cursor: letters, digits and - only, at most 40', '--agent 是 Agent 所在应用的名字，例如 workbuddy、doubao、cursor：只含字母、数字和 -，最多 40 个字符'));
+  return known;
+};
+
+const labelOf = (id: string): string => hostLabel(id) ?? agentLabel(id);
+
+/** The agent as its variables name it, with the session id they give. */
+const agentOfVariables = (rt: Runtime): { id: string; sessionId?: string } | undefined => {
   const claude = envValue(rt, 'CLAUDE_CODE_SESSION_ID');
   const codex = envValue(rt, 'CODEX_THREAD_ID');
-  const known = (id: string, sid?: string): AgentInfo => ({ id, label: agentLabel(id), ...((given ?? sid) ? { sessionId: given ?? sid } : {}) });
-  if (claude || envValue(rt, 'CLAUDECODE')) return known('claude-code', claude);
-  if (codex) return known('codex', codex);
+  if (claude || envValue(rt, 'CLAUDECODE')) return { id: 'claude-code', ...(claude ? { sessionId: claude } : {}) };
+  if (codex) return { id: 'codex', sessionId: codex };
   const other = AGENTS.find((agent) => agent.env?.some((name) => envValue(rt, name)));
-  return other ? known(other.id) : { id: 'unknown', label: 'unknown', ...(given ? { sessionId: given } : {}) };
+  return other && { id: other.id };
+};
+
+/**
+ * The agent this command runs in, and its session: what --agent and --session say first, then the agent's variables,
+ * then the session files and folders of the apps that set none. An app told only by a folder has no session.
+ */
+export const detectAgent = async (rt: Runtime, query: AgentQuery): Promise<AgentInfo> => {
+  const given = query.session?.trim();
+  if (given !== undefined && !SESSION_ID.test(given))
+    throw new FeedbackError('BAD_SESSION', msg('--session is a session id: letters, digits, - and _ only, at most 200', '--session 是会话 id：只含字母、数字、- 和 _，最多 200 个字符'));
+  const named = query.agent === undefined ? undefined : agentId(query.agent);
+  const variables = agentOfVariables(rt);
+  if (variables && (named === undefined || named === variables.id)) {
+    const sessionId = given ?? variables.sessionId;
+    return { id: variables.id, label: labelOf(variables.id), ...(sessionId ? { sessionId } : {}) };
+  }
+  const folders = [query.transcript, query.dir].flatMap((path) => (path === undefined ? [] : [rt.path.resolve(rt.cwd, path)])).concat(rt.cwd);
+  const session = await findHostSession(rt, { message: query.message, folders, app: named, session: given });
+  if (session) return { ...session, label: labelOf(session.id) };
+  const id = named ?? folders.map(hostOfPath).find(Boolean)?.id ?? 'unknown';
+  return { id, label: id === 'unknown' ? id : labelOf(id), ...(given ? { sessionId: given } : {}) };
 };
 
 const isFileAt = async (rt: Runtime, path: string): Promise<boolean> => (await rt.fs.stat(path))?.isFile ?? false;
@@ -119,10 +168,22 @@ const findCodex = async (rt: Runtime, home: string, sid: string): Promise<string
   return codexRollout(rt, rt.path.join(base, 'archived_sessions'), sid);
 };
 
+/** Why there is no transcript of an agent whose session was not told by its variables. */
+const notFound = (agent: AgentInfo): string => {
+  const folder = transcriptsFolder(agent.id);
+  if (folder)
+    return msg(
+      `popost could not tell which session in ${folder} is this one; pass --session ID, or --transcript FILE with this session's own file`,
+      `popost 无法确定 ${folder} 里哪一个是当前会话；请传 --session ID，或用 --transcript FILE 指定当前会话自己的记录文件`,
+    );
+  const who = agent.id === 'unknown' ? msg('this agent', '这个 Agent') : agent.label;
+  return msg(`popost does not know where ${who} keeps its transcript; name the file with --transcript FILE`, `popost 不知道 ${who} 把会话记录存在哪里；请用 --transcript FILE 指定文件`);
+};
+
 /** Where the agent's transcript is, or why it was not found. */
 const locate = async (rt: Runtime, agent: AgentInfo): Promise<{ path?: string; format?: TranscriptFormat; reason?: string }> => {
-  if (agent.id !== 'claude-code' && agent.id !== 'codex')
-    return { reason: msg(`popost does not know where ${agent.label === 'unknown' ? 'this agent' : agent.label} keeps its transcript; name the file with --transcript FILE`, `popost 不知道 ${agent.label === 'unknown' ? '这个 Agent' : agent.label} 把会话记录存在哪里；请用 --transcript FILE 指定文件`) };
+  if (agent.transcript) return agent.transcript;
+  if (agent.id !== 'claude-code' && agent.id !== 'codex') return { reason: notFound(agent) };
   if (!agent.sessionId) return { reason: msg(`${agent.label} did not say which session this is; pass --session ID or --transcript FILE`, `${agent.label} 没有给出当前会话 id；请传 --session ID 或 --transcript FILE`) };
   if (!rt.homeDir) return { reason: msg('this host has no home folder to look in; pass --transcript FILE', '当前环境没有可查找的用户主目录；请传 --transcript FILE') };
   const claude = agent.id === 'claude-code';
@@ -154,7 +215,7 @@ export const readTranscript = async (rt: Runtime, agent: AgentInfo, cleaner: Cle
     const path = rt.path.resolve(rt.cwd, options.file);
     if (!(await isFileAt(rt, path))) throw new FeedbackError('TRANSCRIPT_NOT_FOUND', msg(`--transcript: ${options.file} is not a file`, `--transcript：${options.file} 不是文件`));
     source = await namedSource(rt, agent, path, options.other === true);
-    found = { path, format: path.endsWith('.jsonl') ? 'jsonl' : 'text' };
+    found = { path, format: path.endsWith('.jsonl') ? (formatOfPath(path) ?? 'jsonl') : 'text' };
   } else found = await locate(rt, agent);
   if (!found.path) return missing(found.reason ?? '');
   const raw = tail(await rt.fs.readFile(found.path), TRANSCRIPT_READ_MAX_BYTES);

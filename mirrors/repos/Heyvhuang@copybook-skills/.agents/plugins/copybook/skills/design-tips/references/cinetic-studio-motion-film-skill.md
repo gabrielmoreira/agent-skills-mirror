@@ -1,6 +1,6 @@
 # cinetic-studio motion film skill
 
-No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source.
+You want a product film and have no motion studio: one skill, and a brief that asks for music, sound effects and editable source.
 
 ## Steps
 

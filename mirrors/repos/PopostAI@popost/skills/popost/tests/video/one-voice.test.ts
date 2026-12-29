@@ -81,6 +81,32 @@ describe('the narration of a mixed video', () => {
     expect(fallback.notes.join(' ')).toMatch(/not with the voice host has in the AI clips: host speaks 4\.0 s.*Say so in the delivery notes/);
   });
 
+  it('requires cloning from AI clips even when the speaker has a user-named catalog voice, but uses the catalog voice directly when they are in no AI clip', async () => {
+    const rt = await withClip();
+    await registered(rt, { origin: 'preset', chosenByUser: 'use the calm male voice' });
+    // host speaks in assets/ai.mp4: raw catalog TTS must not be mixed silently against the video model's rendered voice.
+    const named = await narrationPlan(rt, dir, { ...MIXED, voice: 'speaker:host' }, true);
+    expect(named.problems).toMatchObject([{ level: 'error', at: '"voice"', fix: expect.stringContaining('popost video voice narrator <project> --speaker host') }]);
+    const raw = await narrationPlan(rt, dir, { ...MIXED, voice: 'popost:catalog-1' }, true);
+    expect(raw.problems).toMatchObject([{ level: 'error', at: '"voice"', message: expect.stringContaining('two unrelated voices') }]);
+    // A separate speaker who is in no AI clip still uses their named catalog voice directly.
+    await rt.fs.writeFile(dir + '/assets/voices/narrator.wav', 'preview');
+    await rt.fs.writeFile(dir + '/voices.json', JSON.stringify({
+      version: 1,
+      speakers: [
+        { id: 'host', reference: 'assets/voices/host.wav', sha256: sha256('preview'), mode: 'audio-first', providerVoice: 'popost:catalog-1', origin: 'preset', chosenByUser: 'use the calm male voice' },
+        { id: 'narrator', reference: 'assets/voices/narrator.wav', sha256: sha256('preview'), mode: 'audio-first', providerVoice: 'popost:catalog-2', origin: 'preset', chosenByUser: 'use the calm female voice' },
+      ],
+    }));
+    const separate = await narrationPlan(rt, dir, { ...MIXED, voice: 'speaker:narrator' }, true);
+    expect(separate).toMatchObject({ problems: [], plan: { voice: 'popost:catalog-2' } });
+    // In a non-AI video (no AI clips for host), the user-named catalog voice is used directly.
+    const nonAi = createTestRuntime();
+    await registered(nonAi, { origin: 'preset', chosenByUser: 'use the calm male voice' });
+    const direct = await narrationPlan(nonAi, dir, { shots: [{ footage: 'assets/screen.mp4' }], captions: ['Read over screen'], voice: 'speaker:host' }, true);
+    expect(direct).toMatchObject({ problems: [], plan: { voice: 'popost:catalog-1' } });
+  });
+
   it('a wholly AI video still gets no narration, whatever voice the fill names', async () => {
     const rt = await withClip();
     await recordNarration(rt, dir, { speaker: 'host', voice: 'popost:catalog-1', from: 'chosen' });
@@ -181,10 +207,15 @@ describe.skipIf(!ffmpeg)('the voice of the clips, for the narration', () => {
     expect(rt.json()).toMatchObject({ voice: 'popost:v-1', made: false });
     expect(platform.puts).toHaveLength(1);
     expect((await narrationPlan(rt, p, { shots: [{ footage: 'assets/a.mp4' }, { footage: 'assets/screen.mp4' }], voice: 'speaker:host' }, true)).plan.voice).toBe('popost:v-1');
-    // A voice the user names later is the one the narration follows.
+    // Re-registering host with a catalog voice clears the prior narration record; because host speaks in AI clips,
+    // narrator still clones from the AI clips' actual audio rather than mixing raw catalog TTS.
     expect((await runCli(rt, ['video', 'voice', 'use', p, '--speaker', 'host', '--voice', 'default-male', '--asked', 'use the default male voice'])).code).toBe(0);
     expect((await narrator(rt, p)).code).toBe(0);
-    expect(rt.json()).toMatchObject({ voice: 'popost:' + MALE.id, from: 'chosen' });
+    expect(rt.json()).toMatchObject({ voice: 'popost:v-1', from: 'clone', made: true });
+    // A separate speaker who speaks in no AI clip uses their named catalog voice directly.
+    expect((await runCli(rt, ['video', 'voice', 'use', p, '--speaker', 'narrator', '--voice', 'default-male', '--asked', 'use the default male voice'])).code).toBe(0);
+    expect((await runCli(rt, ['video', 'voice', 'narrator', p, '--speaker', 'narrator'])).code).toBe(0);
+    expect(rt.json()).toMatchObject({ voice: 'popost:' + MALE.id, from: 'chosen', made: false });
   }, 120_000);
 
   it('gives a speaker with one speaking clip that clip\'s voice, for the narration and any later clip', async () => {
@@ -219,20 +250,38 @@ describe.skipIf(!ffmpeg)('the voice of the clips, for the narration', () => {
     expect(full.rt.json()).toMatchObject({ from: 'fallback', reason: expect.stringContaining('VOICE_PLAN_LIMIT') });
   }, 120_000);
 
-  it('a catalog voice the user named is the clips\' reference sound and the narration\'s voice', async () => {
+  it('a catalog voice the user named is the clips\' reference sound and its AI-rendered voice is cloned for the narration', async () => {
     const preview = await createDiskRuntime();
     made.push(preview);
     const audio = await preview.fs.readFile(await tone(preview, preview.path.join(preview.dir, 'preview.wav'), 12));
-    const { rt, p } = await project({ audio });
+    const { rt, p, platform } = await project({ audio });
     const asked = new Map<string, GenerateRequest>();
     expect((await runCli(rt, ['video', 'voice', 'use', p, '--speaker', 'host', '--voice', 'default-male', '--asked', 'use the default male voice'])).code).toBe(0);
     expect((await readVoices(rt, p)).speakers).toMatchObject([{ id: 'host', origin: 'preset', chosenByUser: 'use the default male voice' }]);
+    // Before any AI clip exists, the named catalog voice is used directly for a non-AI video.
+    expect((await narrator(rt, p)).code).toBe(0);
+    expect(rt.json()).toMatchObject({ voice: 'popost:' + MALE.id, from: 'chosen', made: false });
+    // Once AI clips of host are made, the narration must be cloned from those clips' rendered audio, not raw catalog TTS.
     const r = await makeMaterials(rt, { dir: p, generator: generator(rt, 4, asked), requests: [says('assets/a.mp4', 'Hello there.', 4)], anchor: false });
     expect(r.problems.filter((x) => x.level === 'error')).toEqual([]);
     expect(asked.get('assets/a.mp4')?.audios).toEqual([rt.path.join(p, 'assets/voices/host.sample.wav')]);
     expect(asked.get('assets/a.mp4')?.prompt).toContain('The voice of host is @audio1');
+    const beforeClone = await narrationPlan(rt, p, { shots: [{ footage: 'assets/a.mp4' }, { footage: 'assets/screen.mp4' }], voice: 'speaker:host' }, true);
+    expect(beforeClone.problems).toMatchObject([{ level: 'error', at: '"voice"', fix: expect.stringContaining('popost video voice narrator <project> --speaker host') }]);
     expect((await narrator(rt, p)).code).toBe(0);
-    expect(rt.json()).toMatchObject({ voice: 'popost:' + MALE.id, from: 'chosen', made: false });
+    expect(rt.json()).toMatchObject({ ok: true, voice: 'popost:v-1', from: 'clone', sources: ['assets/a.mp4'], made: true });
+    expect(platform.puts).toHaveLength(1);
+    // Subsequent calls reuse the recorded clone.
+    expect((await narrator(rt, p)).code).toBe(0);
+    expect(rt.json()).toMatchObject({ voice: 'popost:v-1', from: 'clone', made: false });
+    expect(platform.puts).toHaveLength(1);
+    expect((await narrationPlan(rt, p, { shots: [{ footage: 'assets/a.mp4' }, { footage: 'assets/screen.mp4' }], voice: 'speaker:host' }, true)).plan.voice).toBe('popost:v-1');
+    // When cloning from the AI clips is not possible (e.g. too little speech), it falls back automatically to the named catalog voice with the reason recorded.
+    const shortClip = await project({ audio });
+    expect((await runCli(shortClip.rt, ['video', 'voice', 'use', shortClip.p, '--speaker', 'host', '--voice', 'default-male', '--asked', 'use the default male voice'])).code).toBe(0);
+    await makeMaterials(shortClip.rt, { dir: shortClip.p, generator: generator(shortClip.rt, 2, new Map()), requests: [says('assets/a.mp4', 'Hi.', 2)], anchor: false });
+    expect((await narrator(shortClip.rt, shortClip.p)).code).toBe(0);
+    expect(shortClip.rt.json()).toMatchObject({ ok: true, voice: 'popost:' + MALE.id, from: 'fallback', made: true, reason: expect.stringContaining('a voice needs 3 s') });
     // The same catalog voice registered without the user's words never speaks in a clip: nothing is sent.
     const picked = await project({ audio });
     expect((await runCli(picked.rt, ['video', 'voice', 'use', picked.p, '--speaker', 'host', '--voice', 'default-male'])).code).toBe(0);

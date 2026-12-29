@@ -120,6 +120,19 @@ def _resolve_title(base: str, project_dir: Path,
     return candidate
 
 
+_OWNERS = ("claude-accounts-more", "claude-accounts")
+
+
+def _owner(state, sid):
+    """The letter of the Claude account sess recorded for this session."""
+    for name in _OWNERS:
+        try:
+            return (state / name / sid).read_text().strip()
+        except FileNotFoundError:
+            pass
+    raise FileNotFoundError(sid)
+
+
 def _inherit_account(src, child):
     """Carry sess ownership before a fork becomes visible, including standalone strips."""
     if not all(re.fullmatch(r"[a-f0-9-]{36}", key) for key in (src.stem, child)):
@@ -128,7 +141,6 @@ def _inherit_account(src, child):
     state = Path(os.environ.get("SESS_DIR") or a / "sess").expanduser()
     if not state.is_dir():
         return
-    owners = state / "claude-accounts"
     # Native B sessions can be parked or stripped before the web collector sees them.
     # The sibling agent-chat module checks process start times, not just stale PID files.
     live = set()
@@ -138,7 +150,7 @@ def _inherit_account(src, child):
         spec = importlib.util.spec_from_file_location("strip_keepalive", helper)
         ka = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ka)
-        for label, root in zip("ab", ka.claude_roots()):
+        for label, root in ka.claude_accounts().items():
             for path in (root / "sessions").glob("*.json"):
                 row = ka.read_json(path, {})
                 if isinstance(row, dict) and row.get("sessionId") == src.stem and ka.session_record(str(path)):
@@ -146,24 +158,30 @@ def _inherit_account(src, child):
         if len(live) > 1:
             raise ValueError("Multiple live Claude profiles hold this session")
     try:
-        account = next(iter(live)) if live else (owners / src.stem).read_text().strip()
+        account = next(iter(live)) if live else _owner(state, src.stem)
     except FileNotFoundError:
         if src.resolve().is_relative_to((a / "projects").resolve()):
             account = "a"
         else:
             if not (state / "settings.json").is_file():
                 return
-            extra = json.loads((state / "settings.json").read_text()).get("claude_profile_b")
-            if not extra or not src.resolve().is_relative_to((Path(extra).expanduser() / "projects").resolve()):
+            settings = json.loads((state / "settings.json").read_text())
+            account = next((key[-1] for key, extra in sorted(settings.items())
+                            if re.fullmatch(r"claude_profile_[b-z]", key) and isinstance(extra, str) and extra
+                            and src.resolve().is_relative_to((Path(extra).expanduser() / "projects").resolve())), None)
+            if not account:
                 return
-            account = "b"
-    if account not in ("a", "b"):
+    if not re.fullmatch(r"[a-z]", account):
         raise ValueError("Invalid saved Claude account.")
+    # sess keeps letters after b apart: an older sess can't read them (claude_profiles.owner_folder).
+    folders = [state / name for name in _OWNERS]
+    owners, others = folders if account not in ("a", "b") else reversed(folders)
     owners.mkdir(exist_ok=True)
     for key in (src.stem, child) if live else (child,):
         with tempfile.NamedTemporaryFile(dir=owners, mode="w", delete=False) as out:
             out.write(account)
         os.replace(out.name, owners / key)
+        (others / key).unlink(missing_ok=True)
 
 
 def fork_session(session_path, *,
@@ -335,8 +353,9 @@ def resume_hint(sid, *, owner_sid=None):
     state = Path(os.environ.get("SESS_DIR") or home / "sess").expanduser()
     if re.fullmatch(r"[a-f0-9-]{36}", sid):
         try:
-            if (state / "claude-accounts" / (owner_sid or sid)).read_text().strip() == "b":
-                return f"open {sid} in sess on Claude B"
+            account = _owner(state, owner_sid or sid)
+            if account != "a":
+                return f"open {sid} in sess on Claude {account.upper()}"
         except FileNotFoundError:
             pass
     return f"claude -r {sid}"

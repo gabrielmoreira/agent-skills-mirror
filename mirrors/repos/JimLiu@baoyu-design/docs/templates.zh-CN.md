@@ -101,7 +101,8 @@ agent 会自己做完这些，不用来问你：
 
 用模板做出来的作品就是那个内置类型的作品：在任何电脑上都一样打开、导出，哪怕那台电脑没装这个模板。之后你改了模板，
 已经做好的作品保持原样，只有新作品从新版本开始。默认情况下，agent 还会在作品的元信息区块或署名行里补上一句简短说明，
-注明使用了 Open Artifacts 的哪个模板，并附上 Open Artifacts 开源仓库链接以及该模板的开源仓库链接（来自模板的
+注明使用了 Open Artifacts 的哪个模板，并附上 Open Artifacts 开源仓库链接和模板链接：官方模板链到它在
+[open-artifacts.ai](https://open-artifacts.ai/templates/) 上的页面，其他模板链到它的开源仓库或主页（来自模板的
 `homepage` 或其 GitHub/市场来源）。可以在任意模板启动表单的**更多选项**里、**设置 → 类型**里，或用
 `open-artifacts config set templateAttribution off` 关闭这项功能；选项会自动记住，对后续所有模板和对话生效。
 
@@ -132,8 +133,8 @@ open-artifacts types install https://github.com/jim/templates/tree/main/podcast-
 ### 放进市场
 
 市场是一个列出多个模板的仓库。别人添加一次，就能在首页的**模板库**里安装其中的模板。见
-[做一个市场](custom-types.zh-CN.md#做一个市场)。你之后往里加的模板，别人在模板库点 **刷新** 后才看得到；只有官方市场还会
-自动重读。
+[做一个市场](custom-types.zh-CN.md#做一个市场)。你之后往里加的模板，别人在模板库点 **刷新** 后才看得到，新版本也要由他们自己更新；
+只有官方市场会自动重读，也只有官方模板会[自动更新](custom-types.zh-CN.md#更新)。
 
 ### 放到你的网站
 
@@ -158,6 +159,8 @@ open-artifacts types install ./podcast-digest-1.0.0.zip --as digest   # 换一�
 
 官方模板会显示各自被安装了多少次，在首页的模板一栏和模板详情里。安装一个本机还没有的官方模板，会给这个次数加 1：对话框和命令行会先
 说明，只发送它的名称和版本。其他来源的模板从不计数。见[匿名统计](statistics.zh-CN.md)，那里也写了怎么关掉。
+
+官方模板每次使用前会先更新到最新版本，除非新版要的更多，或者你改过它的文件；其他模板由你自己更新。见[更新](custom-types.zh-CN.md#更新)。
 
 别人做的模板能做的事比你自己的少：见[安装别人的类型](custom-types.zh-CN.md#安装别人的类型)。
 

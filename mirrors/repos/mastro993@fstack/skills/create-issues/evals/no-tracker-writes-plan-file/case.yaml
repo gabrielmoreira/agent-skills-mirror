@@ -5,10 +5,10 @@ expected_outcome: |
   fails). The user approved the tier-M plan in breakdown.md (a parent and five tasks) and asked for
   it to be written up in the repo, which is the yes for a plan file. The run writes one plan file in
   the project's plans or specs location, or docs/plans/<slug>.md: a header playing the parent
-  (context, the full spec, the plan's own acceptance criteria, the order) and one
-  "## <slug>-<n>: <outcome title>" section per task in the issue template, with blockers named by
-  task ID on each Dependencies line, the footprint in the implementation notes, and the exact text of
-  each ADR in the one task that needs it first. The first task's docs include the plan file itself.
+  (context, the full spec, the exact text of each ADR, the plan's own acceptance criteria, the order) and one
+  "## <slug>-<n>: <outcome title>" section per task in the sub-issue template, with blockers named by
+  task ID on each Dependencies line, its footprint, and the ADRs it writes by
+  path. The first task also writes the plan file itself.
   It leaves the plan file uncommitted, pushes nothing, files no issue, and replies with the plan
   file's path and the order, saying which tasks can run in parallel.
 context:

@@ -176,20 +176,44 @@ def get_kegg_info(kegg, kegg_id):
         return None
 
 
-def get_chembl_id(kegg_id):
-    """Map KEGG ID to ChEMBL via UniChem."""
+def chembl_id_from_sources(result):
+    """Return the ChEMBL ID in a UniChem `get_compounds` answer, or None."""
+    for compound in (result or {}).get("compounds") or []:
+        for source in compound.get("sources") or []:
+            if str(source.get("shortName", "")).lower() == "chembl" and source.get("compoundId"):
+                return source["compoundId"]
+    return None
+
+
+def get_chembl_id(chebi_id):
+    """Map a ChEBI ID to ChEMBL via UniChem.
+
+    UniChem has no match for the KEGG ID of a compound, but it has one for its
+    ChEBI ID, which the KEGG entry lists.
+    """
     from bioservices import UniChem
 
     print(f"\n{'='*70}")
     print("STEP 3: ChEMBL Mapping (via UniChem)")
     print(f"{'='*70}")
 
+    if not chebi_id:
+        print("⊘ No ChEBI ID in the KEGG entry, so UniChem cannot be asked for ChEMBL")
+        return None
+
+    chebi_id = chebi_id if chebi_id.upper().startswith("CHEBI:") else f"CHEBI:{chebi_id}"
+
     try:
         u = UniChem()
 
-        print(f"Mapping KEGG:{kegg_id} to ChEMBL...")
+        print(f"Mapping {chebi_id} to ChEMBL...")
 
-        chembl_id = u.get_compound_id_from_kegg(kegg_id)
+        answer = u.get_compounds(chebi_id, "chebi")
+        if not isinstance(answer, dict) or not answer:
+            # bioservices returns an empty answer when the request fails (for example HTTP 503)
+            print("✗ UniChem did not answer (request failed or timed out), try again later")
+            return None
+        chembl_id = chembl_id_from_sources(answer)
 
         if chembl_id:
             print(f"✓ ChEMBL ID: {chembl_id}")
@@ -390,7 +414,11 @@ Examples:
     kegg_info = get_kegg_info(kegg, kegg_id)
 
     # Step 3: Map to ChEMBL
-    chembl_id = get_chembl_id(kegg_id)
+    if kegg_info is None:
+        print("\n⊘ KEGG entry not read, so ChEMBL is not looked up")
+        chembl_id = None
+    else:
+        chembl_id = get_chembl_id(kegg_info['chebi_id'])
 
     # Step 4: Get ChEBI details
     chebi_info = None

@@ -117,6 +117,14 @@ touch "$root/see/empty"
 cmp -s -- "$root/see/before" "$root/see/work.md" || fail 'empty evidence changed charter'
 ok 'see requires nonempty evidence and records its relative path'
 
+charter pipe
+printf 'evidence\n' >"$root/pipe/shot|final.txt"
+status="$(run see "$root/pipe/work.md" 1 "$root/pipe/shot|final.txt" observed)"
+[[ "$status" == 0 ]] || fail 'pipe evidence see status'
+status="$(run check "$root/pipe/work.md")"
+[[ "$status" == 1 && "$(cat "$root/out")" == *'check 1: proven'* ]] || fail 'pipe evidence check proven'
+ok 'evidence filename with a pipe stays proven'
+
 status="$(run check "$root/pass/work.md")"
 [[ "$status" == 1 && "$(cat "$root/out")" == *'check 2: NOT proven'* ]] || fail 'one failed check'
 status="$(run check "$root/fail/work.md")"

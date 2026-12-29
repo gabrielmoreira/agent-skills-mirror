@@ -134,14 +134,14 @@ Its other keys (types, trusted projects, sites, the port, the runtime) have comm
 [Sharing an artifact to the web](sharing.md#settings); the older `share`, `cloud` and `remotes` keys it replaces are still read. An install preset (`preset.json`) is a different thing: it gives a
 computer its site at install time and sets nothing on this page.
 
-`orca` is about agents in Orca's terminals on this computer when no Orca plugin speaks for them, as on a Remote Orca
-Server (see [Remote Orca servers](../plugins/orca/README.md#remote-orca-servers-ssh-and-wsl)). When page messages wait
-for such an agent and it is idle, the daemon types one fixed line into its terminal, so its turn starts:
+`orca` is about agents in Orca's terminals and chats on this computer, a Remote Orca Server included (see
+[Remote Orca servers](../plugins/orca/README.md#remote-orca-servers-ssh-and-wsl)). When page messages wait
+for such an agent and it is idle, the daemon types one fixed line into its terminal, or sends it to its chat, so its turn starts:
 
 | Key | Default | Means |
 | --- | --- | --- |
-| `orca.wakeIdleAgents` | `auto` | `auto`: where the agent's Orca is a server (`orca serve`, seen from a paired desktop) or this computer has no screen. `on`: everywhere. `off`: never. |
-| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | The line typed for agents whose Open Artifacts hooks hand them the messages. One line of printable text, at most 200 characters, not starting with `-`. |
+| `orca.wakeIdleAgents` | `auto` | `auto`: in chats; in terminals where the [Orca plugin](../plugins/orca/README.md) runs, the agent's Orca is a server (`orca serve`, seen from a paired desktop) or this computer has no screen. `on`: everywhere. `off`: never. With the plugin's own **Wake idle agents** off, the agents it speaks for are not woken, whatever this says. |
+| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | The line for agents whose Open Artifacts hooks hand them the messages (a **Wake line** you change in the Orca plugin goes first). One line of printable text, at most 200 characters, not starting with `-`. |
 
 The marketplaces Templates (on the home page) and `types search` list types from ([Marketplaces](custom-types.md#marketplaces)):
 
@@ -149,7 +149,7 @@ The marketplaces Templates (on the home page) and `types search` list types from
 | --- | --- | --- |
 | `marketplaces` | the official one, `open-artifacts` | The marketplaces added, by name: `{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}` (a `source` is `github`, `url` with its `url`, or `directory` with an absolute `path`). Written by `open-artifacts marketplace add` and `remove` (and Templates' **Add marketplace** and **Remove**); written once, it holds all of them, the official one too, which `marketplace remove` can remove (Templates has no **Remove** for it). What each was read as is kept in `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`, not here. |
 | `allowedMarketplaces` | unset | When set, a list of the only sources that may be added or read, as `marketplace list` writes them (`owner/repo/path#ref`, an address, a folder); a GitHub one without `#ref` allows any branch or tag of it. For a computer someone manages: one added before that is not on the list stays listed, with an error, and is not read. `[]` allows none. |
-| `templateAttribution` | unset (`true`) | `false`: templates no longer instruct agents to add the Open Artifacts template attribution line and repository links inside artifact metadata. `true`, or unset: on. The same switch as **Settings → Types** and the checkbox under **More options** in a template's start form (`open-artifacts config set templateAttribution off` / `on`). |
+| `templateAttribution` | unset (`true`) | `false`: templates no longer instruct agents to add the Open Artifacts template attribution line and its links inside artifact metadata. `true`, or unset: on. The same switch as **Settings → Types** and the checkbox under **More options** in a template's start form (`open-artifacts config set templateAttribution off` / `on`). |
 
 The [anonymous statistics](statistics.md):
 
@@ -228,7 +228,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
   `sharing.defaultSite`, `sharing.autoShare`, `sharing.sync`, `sharing.syncEvery`, the older `share.endpoint` and
   `share.enabled` (written as the `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
-  [waking agents in Orca's terminals](#your-file); only your own file has them.
+  [waking agents in Orca](#your-file); only your own file has them.
 - **When local copies sync:** `sharing.sync` is `auto` (the default) or `manual`, and `sharing.syncEvery` is a number of
   minutes from 5 to 1440, or 0 (the default) for never on a timer. They are about the
   [copy on your computer](connecting-agents.md#when-it-syncs) of an artifact you published.
@@ -259,7 +259,7 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | What you delegate on request |
 | --- | --- |
-| `protected` (default) | Agents check sharing status and open the Share panel for you, and can search and install templates from the official marketplace (`open-artifacts`) on request when allowed by `allowedMarketplaces`. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). They can also put a doc in the drafts of a [WeChat account you connected](send.md#ask-your-agent-to-send-it), and never publish it, and send it to the other [send targets](#send-targets) you let them use one by one. |
+| `protected` (default) | Agents check sharing status and open the Share panel for you, and can search and install templates from the official marketplace (`open-artifacts`) on request, and [keep them up to date](custom-types.md#updates), when allowed by `allowedMarketplaces`. You can still allow live publishing and removal on [individual sites](sharing.md#agent-permissions). They can also put a doc in the drafts of a [WeChat account you connected](send.md#ask-your-agent-to-send-it), and never publish it, and send it to the other [send targets](#send-targets) you let them use one by one. |
 | `sharing` | Agents can also share artifacts and folders, create network invitations, change links and automatic updates, publish to connected sites, stop sharing and [send docs](#send-targets) to any service you set up. A link may give its holder access. |
 | `full` | Also lets agents use administrative CLI commands, including changing settings, managing sites, trusting projects, installing third-party types and executable plugins, and explicitly publishing live connector rows. Choose this only if you trust every connected agent. |
 
@@ -318,7 +318,7 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
 | **Types** | Template attribution switch (**Include Open Artifacts template attribution**, remembered for all templates), where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
 | **Statistics** | The [anonymous statistics](statistics.md) of this computer (not **Usage**, which is what pages asked of models): the switch, and why they are off when the environment turns them off; what is sent and what never is; what will be sent next and what was sent, word for word; **Clear** empties that record. |
-| **Language** | The language of the home page, the toolbar and the editors: **Same as the browser**, English, 简体中文, Português (Brasil) or 한국어 ([which editors have which](library.md)). The page loads again in it. Your content stays as written. |
+| **Language** | The language of the home page, the toolbar and the editors: **Same as the browser**, English, 简体中文, Português (Brasil) or 한국어 ([which editors have which](library.md)). The page loads again in it. Your content stays as written. Not there while the app that shows the page has [a language of its own](library.md). |
 | **About** | The version running, **Check for updates**, the update mode (**Automatic**, **Notify me**, or **Off**), an update or **Restart now** when a newer version is offered or waiting, and the changelog. Clicking the `v…` badge next to the home page title opens the same update controls above the changelog. |
 
 On the daemon's page the address follows the section, `#settings/<section>`: `http://127.0.0.1:<port>/#settings/types`
@@ -745,9 +745,10 @@ A secret is never an argument, where other programs could see it. `--secret-stdi
 it. `--secret-env NAME` keeps only the name: the value is read from the environment of the daemon each time. A changed
 address or app ID drops the kept secret, so that it never goes to a new place by itself: give it again.
 
-**Let agents send here** (`--agent-may-send`) is off for each target until you turn it on. It lets an agent send there when
-you ask it to, at every [level](#agent-permissions). It goes when the target is changed to another account or program. A
-WeChat target has no such switch: an agent may always put a draft there, as nothing is published
+When an agent reads a local doc, it can see which targets accept it and whether it may send there. A target stays
+visible even when **Let agents send here** (`--agent-may-send`) is off, the default. Turn it on to let agents send
+there on request at any [access level](#agent-permissions). Changing accounts or programs turns it off again.
+WeChat has no such switch. Agents can always save drafts there, and only you can publish them
 ([Ask your agent to send it](send.md#ask-your-agent-to-send-it)).
 
 `--set` takes `appId` and `apiBase` for `wechat`, `region`, `appId` and `folder` for `feishu`, `clientId` for `google`, and any

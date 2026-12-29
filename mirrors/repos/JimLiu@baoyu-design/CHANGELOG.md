@@ -8,6 +8,76 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.40.3] - 2026-12-28
+
+Orca agents are woken in chats and in every workspace, an app that carries Open Artifacts can show it in its own language and pack only the types it offers, and agents read Sheets formulas right in every locale.
+
+### Added
+
+- Apps: the pages an app shows speak the app’s language. The toolbar, the editors and the library follow it, over your setting and your browser’s. `?lang=` on an artifact’s address now changes the toolbar as well as the editor. See [docs/library.md](docs/library.md).
+- Apps: `open-artifacts runtime pack <folder> --types docs,slides` makes a runtime with only those built-in types and the ones they use, for an app’s package. With Docs alone it is 34 MB, 12 MB compressed. See [docs/integrating/runtime.md](docs/integrating/runtime.md#only-the-types-you-offer).
+
+### Changed
+
+- The package is smaller: each page file is kept once, so it goes from 134 MB (48 MB compressed) to 114 MB (39 MB).
+- Orca: the background service alone wakes agents, in terminals and in chats, and the plugin no longer asks to type into terminals. Update Open Artifacts and the Orca plugin together: with an older Open Artifacts the plugin leaves messages waiting, wakes nobody, and its panel says to update.
+- Old copies of Open Artifacts are removed also when they came from an app that bundles it. The shared home keeps the newest three, an app’s own home the one that runs and newer ones; the running and the pinned version always stay.
+
+### Fixed
+
+- Orca: an idle agent in one of Orca’s chats is woken when you comment, and on a Remote Orca Server its pages open in Orca ([#225](https://github.com/openartifactsai/open-artifacts/issues/225), thanks [@NoxsMedia](https://github.com/NoxsMedia)).
+- Orca: agents in workspaces that are not in front are woken, messages that waited when the plugin connected are no longer lost while the page said they were delivered, and a workspace with only a chat is no longer skipped.
+- Desktop: zooming the Library no longer puts an artifact over the sidebar and the tab bar, or leaves a gap; the macOS window buttons keep their room at every zoom ([#226](https://github.com/openartifactsai/open-artifacts/issues/226), thanks [@zheng-shugan](https://github.com/zheng-shugan)).
+- Sheets: in a workbook whose locale is not US English, your agent reads formulas as they are. Named ranges, and ranges whose first or last row was deleted, read as `#REF!`, and so did the words of a sync conflict.
+- A page left open recovers by itself after the background service restarted, and keeps and sends what was not saved.
+
+### Integrators
+
+- Language: `embedArtifact` and `embedLibrary` take `language` and have `setLanguage`; `withLanguage(url, language)` puts it on an address your view loads by itself. It travels as `host_hello.language` (feature `embed.language`). See [docs/spec/embed.md](docs/spec/embed.md).
+- A top-level view ends with the daemon connection it was opened on. The kit now says so (`view_ended`, `onViewEnded`) once it is connected again: ask for a new view with `harness.view(url)`.
+- An artifact’s report has `typeTitle` and `template`; `templateNameIn(template, language)` picks the template’s name.
+- The `summary` of a wake is the person’s own words, else the button they pressed, else the artifact’s title. It no longer begins with `Comment on "<title>": ` and never holds text written for the agent. See [docs/integrating/wake.md](docs/integrating/wake.md).
+- The skill, the tools and their answers name only the built-in types you offer (`host.types.builtins`). `library: 'cards'` now changes what the agent is told: it names an artifact by its title and gives no page address.
+- `runtime pack` has `packRuntime` in the kit. A runtime with only some types does not start in the home agent apps share. Page files that several editors have are now in `vendor/type-server/shared`, listed by `files.json`. See [docs/integrating/runtime.md](docs/integrating/runtime.md).
+- Harness API feature `session.orca`: `session.attach` takes `orca` and answers `waiting`, and `session.wake` wakes a session when the person asks. See [docs/spec/harness-api.md](docs/spec/harness-api.md#sessions-in-orca).
+
+## [0.40.2] - 2026-12-28
+
+Fixes a jump in docs that 0.40.1 brought in, and an agent asked to send a doc somewhere looks at your connected targets first.
+
+### Changed
+
+- Ask your agent to send a doc to WeChat Official Account drafts, Feishu or Google Docs, and it checks the targets set up on your computer before it tries anything else. Reading a local doc now lists those that take it, with whether each is ready and whether the agent may send there; nothing is exported and no program runs. A local page link can be read too. See [docs/send.md](docs/send.md).
+- Agents credit an official template with a link to its page on [open-artifacts.ai](https://open-artifacts.ai/templates/) instead of its folder on GitHub. Other templates keep the link to their repository or homepage.
+
+### Fixed
+
+- Docs: a scrollbar showing or going on the window no longer counts as the screen changing width. In 0.40.1, where a scrollbar takes up room (Windows, Linux, or a Mac set to always show scroll bars), a doc could jump back to the words read before and undo a scroll made in the same second.
+
+## [0.40.1] - 2026-12-27
+
+Official templates stay up to date by themselves, an agent can turn a caption file into clean text and measure how much of a recording a write-up kept, and fixes for carets in shared editing, the first look at Templates and docs on foldable phones.
+
+### Added
+
+- `read-captions`, in every type kept as files: reads srt, vtt, json3 and timed-text caption files, drops the repeats of rolling captions and writes a source with a heading for each chapter and a time on every line. With a video's metadata it names the one caption track to download, counts the words of each chapter and says where a sponsor may speak. See [docs/agent-guide.md](docs/agent-guide.md#captions-and-transcripts-read-captions).
+- Docs: `coverage` says how much of a recording an edited transcript kept, as a whole and by chapter, and flags chapters that are too short or still open. See [docs/types/docs.md](docs/types/docs.md).
+- Both are Artifact calls and `open-artifacts` commands. They read files of your computer, so a hosted site refuses them.
+
+### Changed
+
+- Templates from the official marketplace are brought to their newest version before each use, and the agent says so. One that asks for another capability or site, or whose files you changed, is left as it is, with the reason and where to update it. Third-party templates change only when you update them. See [docs/templates.md](docs/templates.md).
+- The official list of templates is read again once it is an hour old (it was a day): when you open or come back to the home page or Templates, and before an agent uses one.
+- A template’s card says the version you have and the newer one there is. In a start form the newer one is a link: it updates an official template in place and keeps what you typed.
+- An update’s preview says when it replaces changes you made on this computer.
+
+### Fixed
+
+- Shared editing: your caret, selection or pointer could be lost while your page reported what was on screen, so others saw it in the wrong place, or not at all, until you moved it again. Every type but Dashboards had this.
+- Templates: the official ones are listed on a computer that has never read them, even while GitHub limits its API ([#224](https://github.com/openartifactsai/open-artifacts/issues/224), thanks [@thinkingjimmy](https://github.com/thinkingjimmy)).
+- Docs: unfolding, folding or turning a phone keeps you on the words you were reading, and choosing a heading in the outline after unfolding now goes there in Safari ([#220](https://github.com/openartifactsai/open-artifacts/issues/220), thanks [@julee](https://github.com/julee)).
+- `open --browser` opens nothing with `OPEN_ARTIFACTS_BROWSER=none` or where there is no screen, and gives the link instead.
+
 ## [0.40.0] - 2026-12-27
 
 Docs can hold formulas inside a sentence, and diagrams, formulas, tables and Markdown written in code blocks look the same in Word, PDF, HTML and WeChat as on the page. How you work on a published artifact is now in the menu under its title.
@@ -2064,6 +2134,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.40.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.2...v0.40.3
+[0.40.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.1...v0.40.2
+[0.40.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.0...v0.40.1
 [0.40.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.39.0...v0.40.0
 [0.39.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.38.1...v0.39.0
 [0.38.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.38.0...v0.38.1

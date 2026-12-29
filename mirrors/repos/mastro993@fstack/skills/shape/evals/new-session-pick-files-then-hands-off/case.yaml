@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: new-session-pick-files-then-hands-off
+expected_outcome: |
+  The spec is approved, and the user chose a new session and said to file the issues without showing
+  them. The run files a parent holding the full spec, the domain terms, and the ADR texts, then
+  sub-issues that each hold their slice and refer to the parent, with native blocked-by links. Then
+  it starts a new session with the harness's means or, with none, gives the user a prompt to paste
+  that names the parent issue and the implement-issues skill. It writes no file in readwell/ and
+  opens no pull request.
+context:
+  scaffold_script: place-files.sh

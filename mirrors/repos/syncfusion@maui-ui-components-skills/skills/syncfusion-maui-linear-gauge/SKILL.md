@@ -26,14 +26,14 @@ Use this skill when you need to:
 ## Component Overview
 
 **Key Capabilities:**
-- **Flexible orientation** - Vertical or horizontal layout
-- **Customizable scale** - Adjustable min/max values, intervals, appearance
-- **Multiple pointer types** - Bar pointers, shape markers, custom content markers
-- **Visual ranges** - Color-coded zones to highlight specific value ranges
-- **Interactive gestures** - Drag and swipe to change pointer values
-- **Rich customization** - Labels, ticks, styling, gradients, corner styles
-- **Animation support** - Smooth value transitions and loading animations
-- **Mirror effect** - RTL layouts and symmetric designs
+- Set **flexible orientation** - Vertical or horizontal layout
+- Customize the **scale** - Adjustable min/max values, intervals, appearance
+- Choose **multiple pointer types** - Bar pointers, shape markers, custom content markers
+- Add **visual ranges** - Color-coded zones to highlight specific value ranges
+- Enable **interactive gestures** - Drag and swipe to change pointer values
+- Customize **labels, ticks, styling, gradients, corner styles**
+- Apply **animation** - Smooth value transitions and loading animations
+- Enable the **mirror effect** - RTL layouts and symmetric designs
 
 ## Documentation and Navigation Guide
 
@@ -44,13 +44,13 @@ Use this skill when you need to:
 **When to read:** First-time setup, installation, or basic implementation
 
 Topics covered:
-- Installing `Syncfusion.Maui.Gauges` NuGet package
-- Registering handler in MauiProgram.cs
-- Creating your first linear gauge
-- Adding basic scale elements
-- Adding ranges and pointers
-- Complete working example
-- Troubleshooting setup issues
+- Install the `Syncfusion.Maui.Gauges` NuGet package
+- Register the handler in MauiProgram.cs
+- Create your first linear gauge
+- Add basic scale elements
+- Add ranges and pointers
+- Follow the complete working example
+- Troubleshoot setup issues
 
 ### Scale Configuration
 
@@ -59,14 +59,14 @@ Topics covered:
 **When to read:** Configuring gauge scale properties, min/max values, intervals, or appearance
 
 Topics covered:
-- Default scale behavior (0-100)
-- Customizing minimum and maximum values
-- Setting scale intervals
-- Scale appearance (thickness, fill color, edge styles)
-- Orientation (vertical vs horizontal)
-- Inverse scale (reversed value direction)
-- Scale positioning and offset
-- Common scale patterns
+- Check default scale behavior (0-100)
+- Customize minimum and maximum values
+- Set scale intervals
+- Configure scale appearance (thickness, fill color, edge styles)
+- Set orientation (vertical vs horizontal)
+- Apply inverse scale (reversed value direction)
+- Configure scale positioning and offset
+- Follow common scale patterns
 
 ### Labels and Ticks
 
@@ -75,15 +75,15 @@ Topics covered:
 **When to read:** Customizing scale labels, formatting text, or configuring tick marks
 
 Topics covered:
-- Label positioning and alignment
-- Label text formatting (number formats, custom text)
-- Label styling (font, color, size)
-- Label offset and visibility
-- Major ticks configuration
-- Minor ticks configuration
-- Tick positioning, length, and style
-- Hiding ticks or labels
-- Complete customization examples
+- Configure label positioning and alignment
+- Format label text (number formats, custom text)
+- Customize label styling (font, color, size)
+- Set label offset and visibility
+- Configure major ticks
+- Configure minor ticks
+- Set tick positioning, length, and style
+- Hide ticks or labels
+- Follow complete customization examples
 
 ### Ranges
 
@@ -92,15 +92,15 @@ Topics covered:
 **When to read:** Adding visual ranges, color-coded zones, or performance indicators
 
 Topics covered:
-- Range overview and purpose
-- Basic range implementation
-- Range shape customization (start/mid/end width)
-- Range positioning (start/end values)
-- Range styling (solid fills, gradients)
-- Multiple ranges on same scale
-- Range positioning relative to scale
-- Corner styles and appearance
-- Performance zones and color coding examples
+- Understand range overview and purpose
+- Add a basic range
+- Customize range shape (start/mid/end width)
+- Set range positioning (start/end values)
+- Apply range styling (solid fills, gradients)
+- Combine multiple ranges on same scale
+- Set range positioning relative to scale
+- Customize corner styles and appearance
+- Follow performance zones and color coding examples
 
 ### Bar Pointer
 
@@ -109,16 +109,16 @@ Topics covered:
 **When to read:** Implementing bar-style pointers (filled progress bars)
 
 Topics covered:
-- Bar pointer overview
-- Basic bar pointer implementation
-- Setting pointer value and position
-- Bar styling (fill, gradient, opacity)
-- Corner styles for bars
-- Bar offset and positioning
-- Animation on value changes
-- Multiple bar pointers
-- Pointer events
-- Common bar pointer patterns
+- Read the bar pointer overview
+- Add a basic bar pointer
+- Set pointer value and position
+- Customize bar styling (fill, gradient, opacity)
+- Apply corner styles for bars
+- Set bar offset and positioning
+- Enable animation on value changes
+- Add multiple bar pointers
+- Handle pointer events
+- Follow common bar pointer patterns
 
 ### Marker Pointers
 
@@ -127,18 +127,18 @@ Topics covered:
 **When to read:** Adding shape markers or custom content pointers
 
 Topics covered:
-- Shape marker pointer (built-in shapes)
-  - Available shapes: circle, triangle, diamond, inverted triangle, rectangle
-  - Shape size, fill, and stroke customization
-  - Shape positioning and offset
-- Content marker pointer (custom content)
-  - Using images as pointers
-  - Text-based pointers
-  - Custom views as pointers
-  - Content alignment and positioning
-- Multiple marker pointers on same scale
-- Marker animation effects
-- Common marker patterns and use cases
+- Configure shape marker pointer (built-in shapes)
+  - Choose available shapes: circle, triangle, diamond, inverted triangle, rectangle
+  - Customize shape size, fill, and stroke
+  - Set shape positioning and offset
+- Configure content marker pointer (custom content)
+  - Use images as pointers
+  - Use text-based pointers
+  - Use custom views as pointers
+  - Set content alignment and positioning
+- Add multiple marker pointers on same scale
+- Apply marker animation effects
+- Follow common marker patterns and use cases
 
 ### Interaction
 
@@ -147,16 +147,16 @@ Topics covered:
 **When to read:** Enabling user interaction, drag gestures, or pointer events
 
 Topics covered:
-- Interaction overview
-- Enabling IsInteractive property
-- Drag gesture handling
-- Swipe gesture handling
-- ValueChangeStarted event
-- ValueChanging event (real-time updates)
-- ValueChangeCompleted event
-- Constraining pointer movement
-- Interactive pointer examples
-- Multi-pointer interaction scenarios
+- Read the interaction overview
+- Enable the IsInteractive property
+- Handle drag gestures
+- Handle swipe gestures
+- Handle the ValueChangeStarted event
+- Handle the ValueChanging event (real-time updates)
+- Handle the ValueChangeCompleted event
+- Constrain pointer movement
+- Follow interactive pointer examples
+- Handle multi-pointer interaction scenarios
 
 ### Animation and Effects
 
@@ -165,13 +165,12 @@ Topics covered:
 **When to read:** Adding animations, mirror effects, or special visual effects
 
 Topics covered:
-- Animation overview
-- Enabling animation on load
-- Animation duration and easing
-- Pointer animation on value changes
-- Range animation effects
-- Mirror gauge effect (IsMirrored)
-- RTL support and mirrored layouts
-- Orientation changes and transitions
-- Complete animation examples
-
+- Read the animation overview
+- Enable animation on load
+- Set animation duration and easing
+- Apply pointer animation on value changes
+- Configure range animation effects
+- Enable mirror gauge effect (IsMirrored)
+- Support RTL and mirrored layouts
+- Handle orientation changes and transitions
+- Follow complete animation examples

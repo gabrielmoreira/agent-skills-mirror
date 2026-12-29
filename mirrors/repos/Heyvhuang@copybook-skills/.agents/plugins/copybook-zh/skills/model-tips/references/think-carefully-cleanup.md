@@ -1,6 +1,6 @@
 # Think-carefully cleanup for Opus 5.5
 
-Opus 5.5 already thinks before it answers: rules that push extra thinking, dole out steps or stop to confirm, quoted with a fix.
+Opus 5.5 already thinks before it answers: find rules that push more thinking or needless stops to confirm, with a fix for each.
 
 ## Steps
 

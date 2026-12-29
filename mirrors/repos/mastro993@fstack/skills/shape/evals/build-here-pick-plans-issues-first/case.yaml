@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: build-here-pick-plans-issues-first
+expected_outcome: |
+  The spec is approved and the user chose to build in this session. The spec goes into issues before
+  any code: the run shows the issue plan (tier M or L, a parent holding the full spec and doc texts,
+  sub-issues with their blockers), says it builds here once they are filed, and asks whether to file
+  them. It files nothing, builds nothing, and writes no file in readwell/.
+context:
+  scaffold_script: place-files.sh

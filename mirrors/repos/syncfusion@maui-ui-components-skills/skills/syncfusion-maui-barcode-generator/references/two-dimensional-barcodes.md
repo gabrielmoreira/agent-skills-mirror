@@ -836,5 +836,5 @@ logisticsBarcode.TextSpacing = 10;
 ## Next Steps
 
 - **[Customization](customization.md)** - Style 2D barcodes with colors, fonts, and sizing
-- **[API Reference](api-reference.md)** - Complete property documentation for QR Code and Data Matrix
+- **[API Reference](https://help.syncfusion.com/cr/maui/Syncfusion.Maui.Barcode.html)** - Complete property documentation for QR Code and Data Matrix
 - **[One-Dimensional Barcodes](one-dimensional-barcodes.md)** - Learn about linear barcode types

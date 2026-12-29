@@ -21,6 +21,15 @@ node scripts/build-plugins.mjs # Build unified skill + dist/plugins/<name>/ + ma
 
 `scripts/build.mjs` keeps existing editor outputs in place while rebuilding each editor (cleaning only unknown folders under `dist/server/editors/`) and verifies every server-backed type in `dist/server/` at the end of a full build. `scripts/vendor-types.mjs`, `scripts/build-skill.mjs`, `scripts/build-plugins.mjs`, `scripts/build-npm.mjs`, `scripts/build-sea.mjs`, `plugins/dsh/scripts/build.mjs`, and `apps/desktop/scripts/build-runtime.ts` all fail fast if any built-in editor (`editors/<type>/index.html`), the page a doc's export draws diagrams and formulas in (`editors/docs/draw.html`) or required runtime file is missing, so partial or concurrent builds cannot produce broken skills, plugins, npm packages, or desktop runtimes.
 
+#### Shared page files
+
+The built editors repeat fonts, workers, WebAssembly engines and the Shell. `vendorTypes()` (`scripts/vendor-types.mjs`) writes each of them once into the skill's `vendor/type-server/`: files with the same bytes become one file, in `shared/` or where the first one is, and `files.json` says where the others are. Everything made from the skill has this layout (the npm package, every plugin, Desktop's runtime through `apps/desktop/scripts/build-runtime.ts`, the single executable); `dist/server/` and a type's own `scripts/` do not. `files.json` holds:
+
+- `moved`: a place a page asks for (`editors/sheets/assets/x.woff2`) and the file that answers it. The type server reads page files only through `readPageFile` (`packages/type-server/src/page-files.ts`), which falls back to this list, so an address never changes. Code that reads a page file must go through it as well.
+- `types`: the engines outside `editors/` and the types that use them (`sheets.wasm`, `motion-tools.html`, `pdf-reader.mjs`, `pdf-cmaps`). A new file at that level that belongs to some types goes on this list; one that is not on it counts as everyone's.
+
+`packRuntime` (`packages/harness-kit/src/runtime-pack.ts`, `open-artifacts runtime pack`) reads the same file to make a runtime with some of the built-in types. It keeps the manifest of each type it leaves out, so the daemon can name it, and writes `types` and `packed: true` into `vendor/runtime.json`. Tests: `scripts/vendor-types.test.mjs`, `packages/type-server/test/page-files.test.ts`, `packages/harness-kit/test/runtime-pack.test.ts`, `packages/daemon/test/packaged-types.test.ts` and, on the real package in Chrome, `e2e/runtime-pack.test.mjs`.
+
 `scripts/plugin-wrappers.mjs` is shared by `build-skill.mjs` and `build-plugins.mjs`. `build-plugins.mjs` writes `dist/plugins/<name>/` (a plugin's own files, bundled where needed, plus the skill in `skills/open-artifacts/`, or at the plugin's root for a plugin in `SKILL_AT`: WorkBuddy, which loads every `SKILL.md` under a plugin's `skills/`, and Kimi Work, which takes a plugin's root `SKILL.md` as its only skill when its manifest names no `skills`; the build refuses plugin files where the skill goes); `build-skill.mjs` also writes the same plugin files without the skill to `skills/open-artifacts/vendor/agent-plugins/<name>/`, with the marketplace files in `vendor/agent-plugins/marketplace/`. The `open-artifacts agents` command installs from that folder, so the skill, the npm package `@openartifactsai/cli`, Desktop's runtime (`apps/desktop/scripts/build-runtime.ts`) and every plugin's copy of the skill carry it, and `scripts/vendor-types.mjs` checks it is there. A unit test (`packages/daemon/test/agent-apps-files.test.ts`) asserts a plugin the engine assembles from the skill is identical to `dist/plugins/<name>/`; it skips itself until `npm run build`, `node scripts/build-skill.mjs` and `node scripts/build-plugins.mjs` have run. After changing a plugin's files, run both skill and plugin builds.
 
 For Copilot, `scripts/publish-plugin-repo.mjs` checks that `dist/plugins/copilot/` contains the Agent Plugins 1.0.0
@@ -114,11 +123,11 @@ npm run test:integration              # Process-isolated stateful, server, Chrom
 npm run test:packaging                # No-browser packaged plugin and runtime lifecycle E2E suites (agents, doubao, grok-bot, minimax, dsh-quit, watch-exit, legacy-runtime)
 npm run check                         # typecheck + unit/integration tests
 npm run e2e                           # Full E2E suite (requires npm run build first)
-npm run e2e -- --only slides,docs     # Run selected E2E suites (docs brings docs-2/docs-3; design brings design-2/design-3; motion brings motion-2; slides brings slides-2 to slides-8)
+npm run e2e -- --only slides,docs     # Run selected E2E suites (docs brings docs-2/docs-3; design brings design-2/design-3; motion brings motion-2; slides brings slides-2 to slides-8; whiteboard brings whiteboard-2)
 npm run e2e -- --no-browser           # Skip Chrome DevTools checks (E2E_BROWSER=0)
 npm run e2e -- --keep                 # Keep temp artifact directories and print their paths
-npm run e2e -- --concurrency 4        # Suites at once (default: half the cores, 2 to 8; longest suites start first)
-npm run e2e -- --only owner-access    # OpenSSL creates a temporary test certificate. Chrome checks HTTPS login and editing.
+npm run e2e -- --concurrency 4        # Suites at once (default: two for every three cores and one for every 3 GB of memory, 2 to 12; longest suites start first)
+npm run e2e -- --only owner-access    # Chrome checks HTTPS sign-in and editing with a temporary test certificate (the rest: owner-access.test.ts in npm test)
 npm run e2e -- --only agents          # `open-artifacts agents`: fake claude/codex/copilot/grok/hermes/pi/omp/devin on PATH, a fake opencode (version 1, then 2), a fake WorkBuddy command line (OPEN_ARTIFACTS_WORKBUDDY_BIN), a fake Doubao dbx (OPEN_ARTIFACTS_DBX_BIN; elsewhere it names a missing file, so no real dbx or npx runs) and fake Orca, DeepSeek Harness, Doubao Work, Kimi Work and MiniMax Code apps (Kimi's `kimi-daimon` and the Node.js it runs with inside a fake `Kimi.app`; a fake `MiniMax Code.app` and its `~/.minimax`; a fake `Trae.app` and its `~/.trae`, whose hook and MCP server then run on a daemon of their own), throwaway HOME, no real app (needs the built skill)
 npm run e2e -- --only doubao          # The Doubao Work plugin's ZIP, unpacked where Doubao puts a skill and run in a task folder: its launcher downloads this build's runtime from a fake npm registry (needs the built skill; no network)
 npm run e2e -- --only opencode        # OpenCode 2 if installed, with GUI discovery and simulated window RPC on 2.6.4+
@@ -170,7 +179,7 @@ sign-in, fail the next matching request (`failNext`), revoke every token, and ta
 serves the share pages (`/a/<id>`: 200 live, 410 removed, 404 otherwise), their copy links (`/a/<id>/copy`,
 `/a/<id>/copy.json`, each live revision's files on a content origin of its own on `127.0.0.1`) and `/device`.
 `packages/daemon/test/web-share*.test.ts`, the Chrome suite `e2e/shell-web-share.test.mjs` (the Share panel end to end)
-and `e2e/share-copy.test.mjs` (a copy made from a copy link, by `open-artifacts import` and `Artifact import`) use it.
+and `packages/daemon/test/share-copy-cli.test.ts` (a copy made from a copy link, by `open-artifacts import` and `Artifact import`; `e2e/share-copy.test.mjs` opens it in Chrome) use it.
 `packages/daemon/test/share-copy.test.ts` serves copy links from a small service of its own, for the refusals and
 broken answers the fake does not make. No test calls the real service.
 

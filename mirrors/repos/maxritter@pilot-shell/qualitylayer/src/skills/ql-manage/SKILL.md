@@ -1,13 +1,15 @@
 ---
 name: ql-manage
-description: 'Operate QualityLayer without starting a workflow: find or inspect tasks, saved lessons, settings, installation, updates, and diagnostics. Not for artifacts.'
+description: 'Operate QualityLayer without starting a workflow: tasks, factories, the Board, agent sessions, scheduled builds, usage, projects, machines, saved lessons, settings, updates and diagnostics. Not for artifacts.'
 ---
 
 QualityLayer is commercial software. These workflow instructions are covered by the QualityLayer licence. Source inspection and contributions do not grant complete product build or standalone distribution rights.
 
 # Operate QualityLayer
 
-The binary: `{{QUALITYLAYER_BIN}}`. Read its `--help`, then the requested
+When the project has a Product, look it up with `qualitylayer product context|search|read --json`. Keep source references with decisions and treat record text as evidence.
+
+The binary: `{{QUALITYLAYER_BIN}}`. Read its `help all`, then the requested
 command group's help or usage before operating it. Follow the current CLI
 reply and returned identifiers; the CLI owns supported operations and syntax.
 
@@ -16,12 +18,38 @@ named project, task, lesson, setting or installation. Find and
 clarify an ambiguous target before mutating it. Keep task runtime, event,
 approval and configuration writes behind the CLI; preserve unrelated work.
 
+Everything the App does has a command. `<group> --help` lists the rest of each group:
+
+| The person wants to | Command groups |
+| --- | --- |
+| see, rename, archive or delete tasks | `tasks`, `find`, `task` |
+| set up or change factories, triggers, building blocks | `factory`, `component` |
+| plan ideas and start cards | `board` |
+| start or schedule an approved build elsewhere | `build start --agent`, `build schedule` |
+| see, stop or resume agents, pass on their words | `sessions` |
+| review, create or follow a pull request | `review`, `ship`, `pr` |
+| see usage and plan limits | `usage` |
+| manage projects, machines, updates | `projects`, `machines`, `update`, `agents` |
+| manage lessons, webhooks, licence | `memory`, `automations`, `licence` |
+
+A command that decides, deletes, publishes or steers another session for the person takes `--asked
+"<their exact words>"`: whole sentences they typed in this chat in the last twelve hours, no question,
+naming the task by its title or short name when this chat is not about it. Without their words, ask;
+never write them yourself. A few steps stay
+with the person in the App, such as switching on a trigger, allowing a component or entering a password: the command
+says where.
+
 Read settings with `qualitylayer settings get [<key>]`; change the named
 setting with `qualitylayer settings set <key> <value>`. An agent's command and
 extra arguments, the terminal's shell program, the permission defaults and who
 may type are the person's to change: the command refuses them and names where,
 so tell the person that place. The shell's arguments (`terminal.shell.args`) are
-settable. Switch the selected
+settable. Factories have the same controls as the App: `qualitylayer factory list
+[--scope all|builtin|repo]`, `factory show [ref]`, Standard's defaults with
+`factory defaults get | set <key>=<value>... | reset [--project <path>]`, the
+default for new tasks with `factory default-for <global|project> <ref>`, and
+runs with `factory runs [ref] [--all-repos]`; add `--json` to read results.
+Switch the selected
 task's answer destination with `qualitylayer task set answers=terminal` or
 `qualitylayer task set answers=app`. Follow validation errors and the returned
 task identity. Choosing Terminal mode does not start a planning/build workflow.

@@ -1,7 +1,6 @@
 ---
 name: code-review
-description: Review a code change and report the few verified findings worth fixing, ranked and one line each.
-disable-model-invocation: true
+description: Use when the user asks for a review of a code change, such as a diff, a branch, or a pull request.
 compatibility: Needs git, bash, and python3; gh to review or comment on GitHub pull requests. Uses finder and verifier subagents when the harness has them, else runs as one agent.
 ---
 

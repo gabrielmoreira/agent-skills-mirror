@@ -307,9 +307,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 243 | ✓ | [`worker/AGENTS.md`](worker/AGENTS.md) |
 | 244 | ✓ | [`worker/src/__tests__/chatml/framework-traces/README.md`](worker/src/__tests__/chatml/framework-traces/README.md) |
 | 245 | ✓ | [`worker/src/backgroundMigrations/README.md`](worker/src/backgroundMigrations/README.md) |
-| 246 | ✓ | [`worker/src/features/otel-ingestion/README.md`](worker/src/features/otel-ingestion/README.md) |
-| 247 | ✓ | [`worker/src/features/topics/README.md`](worker/src/features/topics/README.md) |
-| 248 | ✓ | [`worker/src/features/traceDispatch/README.md`](worker/src/features/traceDispatch/README.md) |
+| 246 | ✓ | [`worker/src/features/eventsDispatch/README.md`](worker/src/features/eventsDispatch/README.md) |
+| 247 | ✓ | [`worker/src/features/otel-ingestion/README.md`](worker/src/features/otel-ingestion/README.md) |
+| 248 | ✓ | [`worker/src/features/topics/README.md`](worker/src/features/topics/README.md) |
 | 249 | ✓ | [`worker/src/scripts/refillQueueEvent/README.md`](worker/src/scripts/refillQueueEvent/README.md) |
 | 250 | ✓ | [`worker/src/scripts/replayIngestionEvents/README.md`](worker/src/scripts/replayIngestionEvents/README.md) |
 | 251 | ✓ | [`worker/src/scripts/replayIngestionEventsV2/README.md`](worker/src/scripts/replayIngestionEventsV2/README.md) |

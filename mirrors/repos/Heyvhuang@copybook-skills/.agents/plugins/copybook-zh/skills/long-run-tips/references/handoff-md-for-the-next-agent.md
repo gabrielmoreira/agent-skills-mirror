@@ -1,6 +1,6 @@
 # HANDOFF.md for the next agent
 
-A task longer than one session: progress, decisions, files, checks and next steps kept current for the next agent.
+Your agent keeps forgetting what you decided in a long task: progress, decisions, files, checks, next steps in one file.
 
 ## Steps
 

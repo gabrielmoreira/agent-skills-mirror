@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: confirmed-proposal-plans-issues
+expected_outcome: |
+  The user confirmed the proposal, approved one spec change and declined the other. The run writes
+  nothing under acme-dash/. It shows an issue plan in build order (module and tokens first, Button
+  before ConfirmDialog): a parent that will hold the whole spec, with the catalog, the opportunities
+  and their call sites, the README outline, the exact DESIGN.md text adding primary-dark,
+  surface-dark, on-surface-dark and border-dark, and the declined rename recorded as declined; and
+  sub-issues that each hold their slice, blockers, and split trigger. It files nothing yet, and asks
+  whether to file it.
+context:
+  scaffold_script: place-files.sh

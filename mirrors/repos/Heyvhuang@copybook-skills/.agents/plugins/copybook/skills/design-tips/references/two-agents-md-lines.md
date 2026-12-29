@@ -15,7 +15,7 @@ The excerpts below are for reference. Follow the scoped steps above.
 ### AGENTS.md rule: screens
 
 ```text
-Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.
+Don't add taglines, helper text or secondary labels. If a screen you build needs them to make sense, fix its layout. Leave existing copy alone unless the task is about it.
 ```
 
 Copybook’s notes for the agent:
@@ -31,6 +31,8 @@ Make the best decision that will elevate all three: the user experience (UX), de
 
 Vibecoders, I'm begging you, add these two lines to your AGENTS.md.
 
+The first line changed on 28 December 2026. The post's version ("Cut taglines, helper text and secondary labels. If a screen needs them to make sense, fix the layout.") also made Codex delete text a page already had.
+
 ## Source
 
-From [Copybook](https://copybook.page/t/two-agents-md-lines-for-vibecoders): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2113254050170843418) on 22 Oct 2026, 15K saves as of 19 Nov 2026. Last check: works on Opus 5.5, 19 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/two-agents-md-lines-for-vibecoders): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2113254050170843418) on 22 Oct 2026, 15K saves as of 19 Nov 2026. Last check: changed on GPT-6.3 Astra, 28 Dec 2026. For Claude Code and Codex.

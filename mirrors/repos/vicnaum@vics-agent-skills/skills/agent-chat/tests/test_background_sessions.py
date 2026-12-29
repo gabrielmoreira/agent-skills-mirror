@@ -12,10 +12,14 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import threading
 import time
 import unittest
 
 from test_terminal_ownership import FixtureCase, TID, OTHER
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+import codexd  # noqa: E402
 
 JOB = 'f7e9d242'
 
@@ -132,6 +136,57 @@ class NoTerminalTest(BackgroundCase):
         self.assertEqual(self.trace.read_text(), '')
 
 
+class ThirdAccountTest(BackgroundCase):
+    """An idle worker of a further account: its records are in that account's folder, only its settings name it."""
+    def setUp(self):
+        super().setUp()
+        self.c = (self.home/'claude-c').resolve()
+        os.rename(self.home/'.claude/sessions', self.home/'gone')
+        os.rename(self.home/'.claude/jobs', self.home/'gone-jobs')
+        (self.c/'sessions').mkdir(parents=True)
+        os.rename(self.home/'gone-jobs', self.c/'jobs')
+        (self.home/'claude-b').mkdir()
+        (self.home/'.claude/sess').mkdir(parents=True, exist_ok=True)
+        (self.home/'.claude/sess/settings.json').write_text(json.dumps(
+            {'claude_profile_b': str((self.home/'claude-b').resolve()), 'claude_profile_c': str(self.c)}))
+
+    def record_c(self, **over):
+        rec = json.loads((self.home/'gone'/f'{self.pid}.json').read_text())
+        (self.c/'sessions'/f'{self.pid}.json').write_text(json.dumps({**rec, **over}))
+
+    def test_an_idle_worker_is_found_and_woken(self):
+        import socket
+        sock = Path('/tmp')/f'accn-{os.getpid()}'; sock.mkdir(); self.addCleanup(sock.rmdir)
+        path = sock/f'{self.pid}.sock'
+        srv = socket.socket(socket.AF_UNIX); srv.bind(str(path)); srv.listen(1); srv.settimeout(20)
+        self.addCleanup(path.unlink); self.addCleanup(srv.close)
+        self.record_c(messagingSocketPath=str(path), status='idle')
+        got = []
+        reader = threading.Thread(target=lambda: got.append(srv.accept()[0].recv(65536).decode()), daemon=True)
+        reader.start()
+        wake = self.reg('bg', JOB) + 'cmd_nudge peer "wake up"\n'
+        # It skips permission questions: only an explicit accept in its own account's settings lets a message in.
+        (self.home/'.claude/settings.json').write_text('{"crossSessionInbound": "accept"}')
+        self.assertIn("won't take a message", self.shell(wake).stderr)
+        (self.c/'settings.json').write_text('{"crossSessionInbound": "accept"}')
+        r = self.shell(self.reg('bg', JOB) + 'agent_state peer\ncc_inbox peer\ncc_field "$(cc_holder "$TID")" 9\necho\n')
+        lines = r.stdout.splitlines()
+        self.assertTrue(lines[0].startswith('idle\t'), r.stdout + r.stderr)
+        self.assertEqual(lines[1:3], [str(path), str(self.c)])
+        r = self.shell(wake)
+        self.assertEqual(r.stdout.strip(), 'ok (inbox)', r.stderr)
+        reader.join(20)
+        self.assertIn('wake up', got[0])
+
+    def test_job_flags_and_stop_use_its_own_folder(self):
+        self.record_c()
+        r = self.shell(f'cc_job_home {JOB} "$TID"\njob_flags {JOB}\ncc_launch_prefix "$(cc_job_home {JOB})"\n')
+        self.assertEqual(r.stdout.splitlines()[0], str(self.c), r.stderr)
+        self.assertIn('--permission-mode', r.stdout)
+        self.assertIn(f"CLAUDE_CONFIG_DIR={self.c}", r.stdout)
+        self.assertIn('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1', r.stdout)
+
+
 class LaunchTest(BackgroundCase):
     def test_launch_cmd_drops_selectors_and_the_kickoff_prompt(self):
         argv = ['/x/versions/2.1.310', '--dangerously-skip-permissions', '-n', 'lead one', '--resume', TID,
@@ -153,6 +208,48 @@ class LaunchTest(BackgroundCase):
         self.assertIn('background session abcd1234', r.stdout)
         launched = self.trace.read_text()
         self.assertIn("claude --dangerously-skip-permissions --bg -n 'kid' 'You are a fresh agent.", launched)
+
+    def test_spawn_bg_with_an_own_command_gets_the_hooks_of_sess(self):
+        sess = self.home/'.claude/sess'; (sess/'mod').mkdir(parents=True, exist_ok=True)
+        (sess/'hooks-settings.json').write_text('{}')
+        def launched(command):
+            self.trace.write_text('')
+            r = self.shell('bg_launch() { echo "$2" >> "$TRACE"; echo abcd1234; }\n'
+                           f'cmd_spawn kid --bg --cmd {shlex.quote(command)}\n')
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return shlex.split(self.trace.read_text())
+        args = launched("claude --model opus --allowed-tools 'Bash(git *)'")
+        self.assertEqual(args[args.index('--settings') + 1], str(sess/'hooks-settings.json'))
+        self.assertEqual(args[args.index('--plugin-dir') + 1], str(sess/'mod'))
+        self.assertEqual(args[args.index('--model') + 1:args.index('--model') + 4], ['opus', '--allowed-tools', 'Bash(git *)'])
+        args = launched('claude --settings /own.json')
+        self.assertEqual((args.count('--settings'), args[args.index('--settings') + 1]), (1, '/own.json'))
+        self.assertNotIn('--plugin-dir', args)
+
+    def test_daybreak_is_for_codex_workers_without_a_window(self):
+        stub = 'python3() { case "$*" in *codexd.py*start*) echo "$*" >> "$TRACE"; echo 01234567-89ab-7def-8123-456789abcdef;; *) command python3 "$@";; esac; }\n'
+        r = self.shell(stub + 'cmd_spawn kid --bg --daybreak --prompt "check it"\n')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertRegex(self.trace.read_text(), r"--codex-command codex --daybreak -- You are a fresh agent")
+        self.trace.write_text('')
+        r = self.shell(stub + 'cmd_spawn kid --bg --codex --prompt "check it"\n')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertNotIn("--daybreak", self.trace.read_text())
+        for wrong in ('--daybreak', '--bg --daybreak --cmd "claude"'):
+            r = self.shell(stub + f'cmd_spawn kid {wrong}\n')
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("--daybreak is for Codex workers", r.stderr)
+
+    def test_daybreak_model_is_one_that_offers_it(self):
+        def model(name, access):
+            return {"model": name, "availableAccessPrograms": {"daybreakAvailability": access}}
+        models = [model("new", "unavailableForModel"), model("six", "available"), model("five", "available"), {"model": "bare"}]
+        self.assertEqual(codexd.daybreak_model(models, None), "six")
+        self.assertEqual(codexd.daybreak_model(models, "five"), "five")
+        with self.assertRaisesRegex(ValueError, "new does not offer Daybreak. These do: six, five"):
+            codexd.daybreak_model(models, "new")
+        with self.assertRaisesRegex(ValueError, "not available"):
+            codexd.daybreak_model(models[:1], None)
 
     def test_background_respawn_stops_only_the_proven_job_then_starts_fresh(self):
         r = self.shell(self.reg('bg', JOB) + 'cc_bin() { echo fakeclaude; }\n'

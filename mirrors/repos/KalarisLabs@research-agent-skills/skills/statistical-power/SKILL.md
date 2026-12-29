@@ -95,6 +95,15 @@ power_curve(test="t_ind", effect_size=0.5, n_range=range(10, 120, 5),
             save="power_curve.png")
 ```
 
+The same file answers a single question from the command line, for `t_ind`, `anova` and `correlation` (two-sided):
+
+```bash
+python scripts/power.py sample-size --test t_ind --effect-size 0.5 --power 0.80
+# n per group = 64
+```
+
+`power` and `mde` work the same way with `--n`; see `--help`.
+
 Supported `test=` values: `t_ind` (two independent means), `t_paired`/`t_one` (paired or one-sample mean), `anova` (one-way), `two_proportions`, `one_proportion`, `correlation`, `chi2` (goodness-of-fit / contingency via effect size *w*), `linear_regression` (R² increment / f²). Full argument tables and the underlying statsmodels calls are in `references/closed_form_recipes.md`.
 
 ---

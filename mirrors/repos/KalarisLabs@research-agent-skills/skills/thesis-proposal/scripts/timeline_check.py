@@ -82,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         plan = json.loads(Path(a.plan).read_text(encoding="utf-8"))
         problems = check(plan)
+    except UnicodeDecodeError:
+        print(f"error: {a.plan} is not UTF-8; save it as UTF-8 and try again", file=sys.stderr)
+        return 2
     except (OSError, json.JSONDecodeError, TypeError, AttributeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

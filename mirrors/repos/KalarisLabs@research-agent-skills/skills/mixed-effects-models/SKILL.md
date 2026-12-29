@@ -1,6 +1,6 @@
 ---
 name: mixed-effects-models
-description: Fits and reports linear and generalized mixed-effects (multilevel, hierarchical, repeated-measures) models with random intercepts and slopes, checks the grouping structure first, handles singular fits and convergence, picks denominator-df methods for p-values, and reports variance components, ICC and post-hoc contrasts. Use when the user says mixed model, lmer, glmer, glmmTMB, random effects, random slope, multilevel, hierarchical model, nested or crossed, repeated measures, longitudinal, ICC, singular fit, emmeans, statsmodels MixedLM, or pymer4. Not for pooling summary statistics from studies (use meta-analysis), not for fully Bayesian multilevel models (use bayesian-workflow-stan), not for sample-size planning (use statistical-power), not for fixed-effect-only regression (use statsmodels).
+description: Fits and reports linear and generalized mixed-effects (LMM, GLMM, multilevel, hierarchical, repeated-measures) models with random intercepts and slopes for clustered data (subjects, participants, schools, sites) and continuous, binary, or count outcomes. Checks grouping structure, handles singular fits and convergence, compares fixed effects with ML (not REML), uses Kenward-Roger/Satterthwaite df for Gaussian LMMs (z tests or LRT for GLMMs; z tests in Python), checks lme4/lmerTest versions, and reports variance components, ICC, and contrasts. Use when modeling clustered, nested, crossed, or longitudinal data, or lme4, lmer, lmerTest, glmer, glmmTMB, pymer4, random slope, REML, ICC, singular fit, emmeans, or MixedLM. Not for meta-analysis, bayesian-workflow-stan, statistical-power, unclustered statistical-analysis, or r-tidyverse-analysis.
 license: MIT
 compatibility: R path needs R >= 4.0 with lme4, lmerTest, emmeans (and glmmTMB for non-Gaussian outcomes), run through the r-tidyverse-analysis skill's run_r.py; versions in references/facts.yaml. Python fallback (scripts/fit_lmm.py) needs Python >= 3.10, statsmodels, pandas, numpy; scripts/check_design.py needs only the standard library. No network.
 metadata:
@@ -10,7 +10,7 @@ metadata:
   last-reviewed: '2026-12-22'
   review-interval-days: '180'
   status: active
-  tags: mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels
+  tags: mixed models, lme4, lmer, glmmTMB, random effects, multilevel, repeated measures, ICC, emmeans, statsmodels MixedLM, hierarchical model
 ---
 
 # Mixed-effects models

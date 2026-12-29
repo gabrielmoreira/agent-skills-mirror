@@ -122,8 +122,9 @@ An artifact made with a template is an artifact of its built-in type: it opens a
 computer, even one without the template. When you change the template later, artifacts made already stay as they are;
 new ones start from the new version. By default, agents also add a concise template attribution line inside the
 artifact's metadata block or credit line naming Open Artifacts and the template used, with links to the Open Artifacts
-open-source repository and (when published with a `homepage` or installed from GitHub) the template's repository. You can
-turn this off under **More options** in any template's start form, in **Settings → Types**, or with
+open-source repository and to the template: an official template's page on
+[open-artifacts.ai](https://open-artifacts.ai/templates/), and for another one its repository or homepage (when published
+with a `homepage` or installed from GitHub). You can turn this off under **More options** in any template's start form, in **Settings → Types**, or with
 `open-artifacts config set templateAttribution off`; your choice is remembered across all templates and conversations.
 
 ## Share it
@@ -156,7 +157,8 @@ reads it again. The repository must be public; for a private one, share the `.zi
 
 A marketplace is a repository that lists several templates. People add it once and install its templates from the
 home page's **Templates**. See [Make a marketplace](custom-types.md#make-a-marketplace). A template you add later shows
-up for them once they press **Refresh** there; only the official marketplace is also read again by itself.
+up for them once they press **Refresh** there, and a new version is installed when they update it. Only the official
+marketplace is read again by itself, and only its templates are [updated by themselves](custom-types.md#updates).
 
 ### On your site
 
@@ -184,6 +186,9 @@ The official templates show how often each was installed, on the home page's she
 not on your computer yet adds one to that count: the dialog and the command line say so first, and only its name and
 version are sent. Templates from anywhere else are never counted. See [Anonymous statistics](statistics.md), which also
 says how to turn it off.
+
+An official template is brought to its newest version before each use, unless the new one asks for more or you changed
+its files; any other template changes when you update it. See [Updates](custom-types.md#updates).
 
 A template someone else made can do less than one of your own: see
 [Install someone else's type](custom-types.md#install-someone-elses-type).

@@ -8,10 +8,12 @@ them. See README.md.
 
 - `skills/<name>/SKILL.md`: one folder per skill (flat). `name` must equal the folder name.
 - `tools/`: Python tooling (validate, import, rebrand, lint, catalog). Run with `uv run`.
-- `cli/`: TypeScript installer published to npm as `research-agent-skills`.
+- `cli/`: TypeScript installer CLI (not on npm; users install with `npx skills`).
 - `web/`: the skills.kalarislabs.com site (Astro + React islands, shadcn/ui, Tailwind v4, Lenis).
   `cd web && npm ci && npm run dev` to work on it; `npm run build` writes the static site to `web/dist/`,
-  which is what gets published. `web/public/skills.json` comes from `tools/build_catalog.py` and
+  which `.github/workflows/website.yml` publishes when a change to the site, a skill or an
+  eval reaches `main` (it only warns if the `website` environment has no `CLOUDFLARE_API_TOKEN`).
+  `web/public/skills.json` comes from `tools/build_catalog.py` and
   `web/public/evals.json` from `tools/build_web_data.py`.
 - `third_party/`: upstream import config, categories, rebrand rules, patches, provenance manifest.
 - `security/`: domain allowlist and reviewed-finding baselines.
@@ -36,8 +38,10 @@ cd cli && npm ci && npm test              # CLI build + tests
 make check                                # everything CI runs on a pull request
 ```
 
+Which standard, files and checks apply to each kind of change: `docs/reference/standards.md`. Read the matching row before you edit.
+
 Benchmarks and their methodology: `benchmarks/README.md`. Every new skill needs `evals/<name>/evals.json`
-with realistic prompts and at least one near miss.
+with at least 10 realistic prompts, 3 near misses and 1 trap.
 
 ## If your user asks you to contribute
 
@@ -71,8 +75,9 @@ changes. The graphify skill is never committed: `skills/` is the only place skil
 - Scripts: standard library first, `argparse`, exit codes 0/1/2, UTF-8 console setup, timeouts on HTTP.
 - New network domains in scripts need an entry in `security/allowed-domains.txt`.
 - Never update `security/*baseline*.json` without reviewing each new finding.
-- Edits to adapted (imported) skills go through `third_party/patches/*.patch`. Otherwise
-  `tools/import_upstream.py` overwrites them.
+- A skill whose `rewrite_status` is `imported` in `third_party/upstream-manifest.json` needs its edit saved as
+  `third_party/patches/post-<issue>-<skill>.patch` too. Otherwise `tools/import_upstream.py` overwrites it. Any other skill
+  must not have a patch: it breaks the import. Commands: `docs/reference/standards.md`.
 - Don't add upstream project names outside `LICENSES/`, `THIRD_PARTY_NOTICES.md` and `third_party/`
   (enforced by `tools/brand_guard.py`).
 

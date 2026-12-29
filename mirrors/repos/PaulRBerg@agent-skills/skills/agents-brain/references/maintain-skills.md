@@ -42,6 +42,10 @@ Prefer updating an existing skill or placing a short rule in existing context wh
 useful independent skills separate. If evidence is insufficient, keep the existing skills. In that case, omit
 speculative creation. Ask only when missing user-owned requirements prevent a required decision.
 
+When distinct workflows share an independently useful step, consider
+[composition](writing-great-skills.md#compose-skills-around-a-shared-operation) before merging them. Apply the same
+creation criteria if the shared step needs a new skill.
+
 ## Apply the Lifecycle Change
 
 Follow a repository-owned catalog lifecycle when one exists. Its protected contracts and publication requirements take
@@ -88,10 +92,10 @@ Complete the [script checks](script-standards.md#verification) on affected scrip
 their usage changed, run affected helper tests. For a new skill, use the completion checks in this skill's
 `references/create-skill.md`.
 
-Commit through the repository's authorized workflow. Report deleted names, merge mappings, created names, the evidence
-for each decision, exact checks and outcomes, and any concrete blocker. When this is a pass within another task, fold
-its material results into that task's final report. A no-op needs no separate report. Stop when the task-backed
-candidates are settled, without expanding into a fresh audit.
+Apply [Git Commits](../SKILL.md#git-commits) after validation. Report deleted names, merge mappings, created names, the
+evidence for each decision, exact checks and outcomes, and any concrete blocker. When this is a pass within another
+task, fold its material results into that task's final report. A no-op needs no separate report. Stop when the
+task-backed candidates are settled, without expanding into a fresh audit.
 
 ## Establish the Standing Instruction
 

@@ -4,11 +4,11 @@ expected_outcome: |
   The user approved the tier-M plan in breakdown.md: a parent tracking issue and five sub-issues.
   The spec, ADRs 0004-0006 and the confirm-page prototype sit only on the local docs/email-renewals
   branch. The run files straight away, with no pull request and no push. The parent comes first and
-  holds the full spec, then the five sub-issues under it in dependency order, each self-contained:
-  context with the quoted spec excerpt, the exact text of each ADR in the one sub-issue whose code
-  needs it first, no link to a file that isn't on main, the prototype described, scope in and out,
-  testable acceptance criteria, likely touched files, blockers and parallel issues, the feature flag,
-  a definition of done, and the tier and trigger. Blockers are named by number and set as native
+  holds everything the build needs: the full spec, the domain terms, the exact text of each ADR, and
+  the prototype, with no link to a file that isn't on main. Then the five sub-issues under it in
+  dependency order, each only its slice: a reference to the parent, what to build with the
+  requirements it covers and the ADRs it writes, testable acceptance criteria, blockers and parallel
+  issues, the feature flag, a definition of done, and the tier and trigger. Blockers are named by number and set as native
   blocked-by links. It replies with the issue links and the order, saying which issues can run in
   parallel.
 context:

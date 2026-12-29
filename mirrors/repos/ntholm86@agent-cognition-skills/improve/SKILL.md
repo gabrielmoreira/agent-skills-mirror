@@ -134,6 +134,12 @@ If the change introduces a problem, surface it immediately. Half-done work that 
 
 **If you back out of a planned step within this iteration** (attempted X, then removed it after Y showed it was wrong), mark it `[!REVERSAL]` in the trail entry. Within-iteration reversals are as much evidence of honest reasoning as cross-iteration ones; under-marking them produces a trail with implausibly high success density and is a known confabulation pattern.
 
+**When the operator corrects or rejects the work, record `[!CORRECTION]` automatically.**
+Do not require a special token or phrase from the operator. Capture the corrected outcome,
+what the previous behavior got wrong, the affected surface/scope, and whether this is the
+first occurrence or a recurrence. A correction is operator feedback evidence; it is not a
+new command syntax and is not interchangeable with `[!REVERSAL]`.
+
 ### 6. Reflect
 
 Two operations live in this step. The first runs every iteration. The second runs only when the first surfaces a reason for it. Reflection in this skill is always *about the target* — the codebase, the system, the artefact you are working on — not about the loop that examines it. The loop is only interesting insofar as it reveals or obscures something about the target. For arc-level questions about whether the loop is examining the right parts of the target — questions this step does not answer — use [Learn](../learn/SKILL.md) as a standalone skill.
@@ -205,7 +211,7 @@ If Record is not installed, stop and say so: ACS is installed as a suite. An Imp
 - The decision (incremental, redesign argument, or silence) and the pre-commit prediction.
 - The change made and verification evidence — including a comparison of the actual outcome versus the prediction — or, if silence, a statement of what was examined.
 - Reflection about the target (per step 6): a falsifiable model-claim, a named blind spot, and an imagined-reader pushback. Across-trail reflection if its triggers fired.
-- Marked moments: `[!DECISION]`, `[!REVERSAL]`, `[!REALIZATION]`.
+- Marked moments: `[!DECISION]`, `[!REVERSAL]`, `[!REALIZATION]`, and `[!CORRECTION]` whenever operator feedback changed the target or controller.
 
 The format spec is in [record/SKILL.md](../record/SKILL.md). If you have the skills repository clone, its optional `<skills-repo>/harness/tools/record.py` helper can stub a new entry for you; the one-line skill installer does not copy this helper.
 

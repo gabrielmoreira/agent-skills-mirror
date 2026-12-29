@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `langchain4j/langchain4j` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
+Mirror of `langchain4j/langchain4j` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `langchain4j/langchain4j` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,10 +61,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`docs/docs/integrations/image-models/gemini.md`](docs/docs/integrations/image-models/gemini.md) |
 | 2 | ✓ | [`docs/docs/tutorials/skills.md`](docs/docs/tutorials/skills.md) |
-| 3 | ✓ | [`experimental/langchain4j-experimental-skills-shell/src/test/resources/skills/greeting-user/SKILL.md`](experimental/langchain4j-experimental-skills-shell/src/test/resources/skills/greeting-user/SKILL.md) |
-| 4 | ✓ | [`langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md`](langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md) |
-| 5 | ✓ | [`langchain4j-skills/src/test/resources/skills/test-skill/SKILL.md`](langchain4j-skills/src/test/resources/skills/test-skill/SKILL.md) |
-| 6 | ✓ | [`langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md`](langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md) |
+| 3 | ✓ | [`docs/docs/tutorials/tools.md`](docs/docs/tutorials/tools.md) |
+| 4 | ✓ | [`experimental/langchain4j-experimental-skills-shell/src/test/resources/skills/greeting-user/SKILL.md`](experimental/langchain4j-experimental-skills-shell/src/test/resources/skills/greeting-user/SKILL.md) |
+| 5 | ✓ | [`langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md`](langchain4j-skills/src/test/resources/skills/greeting-user/SKILL.md) |
+| 6 | ✓ | [`langchain4j-skills/src/test/resources/skills/test-skill/SKILL.md`](langchain4j-skills/src/test/resources/skills/test-skill/SKILL.md) |
+| 7 | ✓ | [`langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md`](langchain4j-skills/src/test/resources/skills/using-process-tool/SKILL.md) |
 
 ---
 

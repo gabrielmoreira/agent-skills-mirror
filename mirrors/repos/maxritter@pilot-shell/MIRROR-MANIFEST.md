@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
+Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `maxritter/pilot-shell` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 7 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,11 +61,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`docs/site/public/llms.txt`](docs/site/public/llms.txt) |
 | 2 | ✓ | [`docs/site/skills/website-screenshots/SKILL.md`](docs/site/skills/website-screenshots/SKILL.md) |
-| 3 | ✓ | [`qualitylayer/src/skills/ql-artifact/SKILL.md`](qualitylayer/src/skills/ql-artifact/SKILL.md) |
-| 4 | ✓ | [`qualitylayer/src/skills/ql-chat/SKILL.md`](qualitylayer/src/skills/ql-chat/SKILL.md) |
-| 5 | ✓ | [`qualitylayer/src/skills/ql-manage/SKILL.md`](qualitylayer/src/skills/ql-manage/SKILL.md) |
-| 6 | ✓ | [`qualitylayer/src/skills/ql-quality/SKILL.md`](qualitylayer/src/skills/ql-quality/SKILL.md) |
-| 7 | ✓ | [`qualitylayer/src/skills/ql-workflow/SKILL.md`](qualitylayer/src/skills/ql-workflow/SKILL.md) |
+| 3 | ✓ | [`factory/skills/component-authoring/SKILL.md`](factory/skills/component-authoring/SKILL.md) |
+| 4 | ✓ | [`factory/skills/factory-authoring/SKILL.md`](factory/skills/factory-authoring/SKILL.md) |
+| 5 | ✓ | [`qualitylayer/AGENTS.md`](qualitylayer/AGENTS.md) |
+| 6 | ✓ | [`qualitylayer/CLAUDE.md`](qualitylayer/CLAUDE.md) |
+| 7 | ✓ | [`qualitylayer/src/skills/ql-artifact/SKILL.md`](qualitylayer/src/skills/ql-artifact/SKILL.md) |
+| 8 | ✓ | [`qualitylayer/src/skills/ql-chat/SKILL.md`](qualitylayer/src/skills/ql-chat/SKILL.md) |
+| 9 | ✓ | [`qualitylayer/src/skills/ql-manage/SKILL.md`](qualitylayer/src/skills/ql-manage/SKILL.md) |
+| 10 | ✓ | [`qualitylayer/src/skills/ql-quality/SKILL.md`](qualitylayer/src/skills/ql-quality/SKILL.md) |
+| 11 | ✓ | [`qualitylayer/src/skills/ql-workflow/SKILL.md`](qualitylayer/src/skills/ql-workflow/SKILL.md) |
 
 ---
 

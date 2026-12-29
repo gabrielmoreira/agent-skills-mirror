@@ -111,9 +111,27 @@ only network schemes and would refuse a `file://` or `app://` page around the Sh
 frame-host serves (an `index.html` with an inline `// artifact.json` block, or a `page` artifact's own `index.html`) is instead refused to any frame but the
 one its own shell put up. Your app still has to let its frame load the daemon's origins (`embed.origins`).
 
-The ticket's rules: it is used once, belongs to the adapter connection it was issued to, expires unclaimed after two
-minutes, and ends with that connection. Commands sent before the Shell connects wait, up to 32. A Shell that reloads may
-come back within 30 seconds. One connection holds at most 64 views.
+The ticket's rules: it is used once, belongs to the adapter connection it was issued to, and expires unclaimed after two
+minutes. Commands sent before the Shell connects wait, up to 32. A Shell that reloads may come back within 30 seconds.
+One connection holds at most 64 views.
+
+When the connection drops or the daemon starts again, your views stay on screen, and the kit takes them back once it is
+connected (feature `view.resume`): the artifact goes on where it was, saves what was changed meanwhile, and `onReady` is
+called again. You have nothing to do, so do not replace a view because `on('state')` changed. Commands you send while the
+kit takes the view back wait for it.
+
+A view that cannot be taken back has ended: the daemon was updated or has another port, or it is older and has no
+`view.resume`, or your own process started again. The artifact stays on screen and recovers by itself
+([how](../spec/embed.md#when-the-service-starts-again)), but it no longer talks to your app: comments do not bring up
+the chat, a theme change does not arrive. Ask for a new view in `onViewEnded`, which comes once there is a daemon to
+ask:
+
+```js
+onViewEnded: async ({ artifact, place, unsaved }) => {
+  if (unsaved) return; // The page says so and offers Reload. Or ask the person first.
+  pane.replace(await oa.view(artifact), { place });
+},
+```
 
 ## Origins: what a view may load
 
@@ -140,7 +158,7 @@ all of this (`OriginAllowlist`: `follow(oa)`, `allows(url)`, `trust(origin)`).
 
 | Callback of `embedArtifact` | Shell message | Do |
 | --- | --- | --- |
-| `onReady(info)` | `shell_ready` | send `goto` with the place you kept; `info` has `artifact`, `id`, `title`, `type`, `version`, `protocol` |
+| `onReady(info)` | `shell_ready` | call `goto` with the place you kept; `info` has `artifact`, `id`, `title`, `type`, `version`, `protocol` |
 | `onNewSession({ prompt, artifact })` | `new_session` | start a session with that prompt (or put it in the input) |
 | `onOpenSession({ session, harness, artifact })` | `open_session` | show the session that owns the artifact (`session` is `null` when none does) |
 | `onCommentSent({ text })` | `comment_summon` | optionally show the session; the comment itself arrives as a wake |
@@ -151,6 +169,7 @@ all of this (`OriginAllowlist`: `follow(oa)`, `allows(url)`, `trust(origin)`).
 | `onSidebar(show)` | `sidebar` | show or hide your sidebar (a motion film's `⌘\` asks it with its side panel); see below |
 | `onSavedFile(path)` | `saved_file` | an export was saved to this file (absolute path) |
 | `onSaved({ state, leaveLosesWork })` | `saved` | the page's save state (`saved`, `saving`, `unsaved`, `reconnecting`, `readonly`, or `null` while none is known); with `leaveLosesWork`, ask the person before you close the view |
+| `onViewEnded({ artifact, place, unsaved })` | `view_ended`, from the kit | the connection dropped or the daemon started again, and the view could not be taken back: replace it with `oa.view(artifact)`; with `unsaved`, ask the person first |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` | with the bar hidden: show that a page uses a model (see below) |
 | `onModelNotice({ artifact, source, scope })` | `model_notice` | with the bar hidden: say that a page started using a model without asking |
 
@@ -168,11 +187,27 @@ its transport, as `shell.event`). Show them your way and send the person to the 
 no declared host, the Shell shows the notice over the top of the page. [Embed reference](../spec/embed.md#shell--host)
 has the fields.
 
-## Theme and destinations
+## Theme, language and destinations
 
 `theme: { scheme: 'light' | 'dark', accent: '#rrggbb' }` makes the Shell and the page follow your app. Call
 `setTheme(theme)` when it changes; the kit sends `host_hello` again. A theme without `accent` takes back the accent an
 earlier one set, on the Shell and on the page.
+
+`language: 'zh-Hans'` (a BCP 47 tag) shows the page in your app's language: the toolbar, the editor and the notices, over
+the person's Open Artifacts setting and the browser's. Where a part has no words in it, that part is in English. Call
+`setLanguage(language)` when the person switches; the kit sends `host_hello` again, and the page loads again in the new
+language at the same place, once nothing in it is unsaved and it does not fill the screen. In a frame the kit also puts
+`lang` on the address, so the first load is in that language. A view of its own (Electron's `WebContentsView`) loads the
+address you give it, so put it there yourself:
+
+```js
+import { embedArtifact, withLanguage } from '@openartifactsai/harness-kit/embed';
+view.webContents.loadURL(withLanguage(embedUrl, app.getLocale()));
+```
+
+`url()` and the address `onOpenBrowser` gives you carry no language: in the browser the page speaks the person's own.
+Without `language` nothing changes: the page follows the person's setting, then the browser. A runtime that knows this
+lists the feature `embed.language`; an older one ignores `language`, and `lang` on the address reaches only its editors.
 
 `destinations: [{ id, label }]` (at most 8) adds places to the Export page ("Save to project files"). Picking one sends
 the agent a page request that names the destination. Only a declared host's destinations are shown.
@@ -197,6 +232,14 @@ title menu offers "Open in browser" in place of "Open in new tab", and choosing 
 the place it shows, without the view ticket. You get it declared or not: it carries only the address you framed and
 the place `onPlace` already tells you.
 
+## When to call `goto`
+
+Call `goto(hash)` whenever you like, also right after `embedArtifact` or in `onReady`, while the editor in the frame is
+still loading: the place is kept, and shown once the artifact can go there. The last one you ask for wins. `onPlace` may
+first report where the artifact opened, then the place you asked for, so do not overwrite the place you kept until it
+arrives. A Shell of 0.40.3 or earlier loses a `goto` sent before its editor is ready; for such a runtime, send it again
+on the first `onPlace`.
+
 ## Dashboard places and embeds
 
 Opening `#traffic` in a browser tab shows the full dashboard at that card. In a running editor, call
@@ -208,7 +251,7 @@ For a same-origin iframe that points directly to the Data editor, the host can r
 `data-embed-mode="view"` on the iframe. Use `data-embed-mode="edit"` and the bare editor URL for in-place editing
 by a person who already has permission. The frame uses separate session storage and omits comments. Its toolbar
 appears on pointer entry or focus and stays visible for pending changes. Use `?lang=fr-FR` to request a language
-for the editor. See [places and commands](../spec/embed.md).
+for it. See [places and commands](../spec/embed.md).
 
 ## Design places and embeds
 
@@ -266,6 +309,9 @@ Leave `onMessage` out where there is no conversation beside the page: the form t
 and library, and `template: '<slug>@<marketplace>'` opens it on one template
 ([carry Open Artifacts as part of your app](host-app.md#our-templates-view-in-a-frame)). A runtime too old to know it shows
 the whole home page at its Templates view. Options of `embedLibrary` are only ever added.
+
+`language` and `setLanguage(language)` work as in [`embedArtifact`](#theme-language-and-destinations). While your app says
+a language, the page's Settings have no **Language** of their own: the person switches it in your app.
 
 ## A read-only snapshot for anyone with a link
 

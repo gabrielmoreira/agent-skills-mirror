@@ -124,8 +124,8 @@ Add a part on sources whenever it works from other people's material: what is pa
 much, how the source and its author are credited. Add a part on `starter/` when there is one: what it holds and which
 parts are placeholders. End with a short "Before you finish" checklist the agent can tick through. Open Artifacts
 automatically tells agents to include a brief template attribution line in the artifact's metadata block or credit line
-(naming Open Artifacts and the template, with links to the Open Artifacts repository and the template's `homepage` or
-GitHub repository when available), so templates with a metadata card should leave room for it and set `homepage` in
+(naming Open Artifacts and the template, with links to the Open Artifacts repository and to the template: an official
+template's page on open-artifacts.ai, another one's `homepage` or GitHub repository when available), so templates with a metadata card should leave room for it and set `homepage` in
 `artifact-type.json` when hosted publicly.
 
 Never repeat the base type's format, file names or commands. Long material (a style guide, a glossary, worked

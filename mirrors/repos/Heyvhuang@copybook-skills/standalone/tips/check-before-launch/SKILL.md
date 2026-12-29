@@ -6,7 +6,7 @@ license: CC-BY-4.0
 
 # Vibe-coded site pre-launch check: 20 page items
 
-A vibe-coded site about to go live: design, mobile, states and launch details fixed in one pass, followed in 10 of 10 test runs.
+Your vibe-coded site is about to go live: one pass checks and fixes design, mobile, loading and error states, and launch details.
 
 ## Steps
 

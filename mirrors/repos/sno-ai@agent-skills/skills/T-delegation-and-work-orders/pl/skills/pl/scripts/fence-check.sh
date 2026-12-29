@@ -111,23 +111,22 @@ else
     exit 3
   fi
   # --root: root commits enumerate their files (else empty list = false PASS)
-  # core.quotePath=false: a non-ASCII name would otherwise arrive quoted and match nothing
+  # -z: paths arrive unquoted and NUL-delimited even with quotes, backslashes or tabs
   # --no-renames: a rename INTO the fence must surface the out-of-fence source
-  files="$(git -C "$repo" -c core.quotePath=false diff-tree --root --no-renames --no-commit-id --name-only -r "$commit")"
+  files=()
+  diff_file="$(mktemp)"
+  trap 'rm -f -- "$diff_file"' EXIT
+  git -C "$repo" -c core.quotePath=false diff-tree --root --no-renames --no-commit-id --name-only -z -r "$commit" > "$diff_file"
+  while IFS= read -r -d '' entry; do
+    files+=("$entry")
+  done < "$diff_file"
   label="commit $commit"
 fi
 
 violations=()
-if [ "$worktree" = 1 ]; then
-  for f in ${files[@]+"${files[@]}"}; do
-    in_fence "$f" || violations+=("$f")
-  done
-else
-  while IFS= read -r f; do
-    [ -n "$f" ] || continue
-    in_fence "$f" || violations+=("$f")
-  done <<< "$files"
-fi
+for f in ${files[@]+"${files[@]}"}; do
+  in_fence "$f" || violations+=("$f")
+done
 
 if [ "${#violations[@]}" -eq 0 ]; then
   echo "PASS: all paths in $label are inside the fence"

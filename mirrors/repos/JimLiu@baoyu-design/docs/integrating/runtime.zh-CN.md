@@ -21,9 +21,52 @@ const oa = await createHarness({
 
 `hello` 会把它登记到 daemon（记在 `<home>/runtimes.json`），daemon 会把宿主带来的最新运行时复制到共享目录 `<home>/runtime/<version>/`，这样卸载你的应用不会让电脑退回到旧的 daemon。已登记但目录已不存在的运行时会被跳过。
 
+完整的包在磁盘上约 114 MB，压缩后 39 MB（2026 年 12 月）。有自己主目录的应用可以[只带它提供的类型](#只带你提供的类型)。
+
 示例用 [`examples/harness-node/harness.mjs`](../../examples/harness-node/harness.mjs) 里的 `hostRuntime()` 找到自己附带的运行时：已安装的 `@openartifactsai/cli` 包，在本仓库里则是构建好的 skill，并读出它的版本。设置了 `OPEN_ARTIFACTS_DAEMON_BIN` 时它什么都不返回；找不到运行时时它抛出错误。
 
 不传 `runtime` 时，kit 在其他应用登记的运行时和共享运行时中选择。`OPEN_ARTIFACTS_DAEMON_BIN`（一个 `open-artifacts` 入口文件）会跳过选择。没有可启动的东西时，它抛出 `no_daemon`，修复提示是：`Set OPEN_ARTIFACTS_DAEMON_BIN to the open-artifacts entry, or pass bin (createHarness: runtime.dir).`
+
+## 只带你提供的类型
+
+[把 Open Artifacts 做进自己产品](host-app.zh-CN.md)的应用，如果只提供一部分内置类型，可以不把其余的打进安装包。在应用的构建里，用 npm 包生成要发布的目录：
+
+```bash
+npx @openartifactsai/cli runtime pack resources/open-artifacts --types docs,slides
+```
+
+你列出的是要放进去的类型，所以以后版本新增的类型，在你写上名字之前不会进来。命令会说明它做了什么：有哪些类型、哪些是因为列出的类型要用到才一起放进去的（`slides`、`design`、`data`、`motion` 会用到 `design-system`）、留下了哪些、多大。
+
+| 类型 | 磁盘上 | 压缩后 |
+| --- | --- | --- |
+| 全部九种 | 114 MB | 39 MB |
+| 除 `motion` 外全部 | 97 MB | 32 MB |
+| `docs`、`slides`（带上 `design-system`） | 52 MB | 17 MB |
+| `docs` | 34 MB | 12 MB |
+
+（2026 年 12 月，用 `tar` 加 gzip 测得。）以后要加类型时，只写新的，目录里已有的会保留：
+
+```bash
+npx @openartifactsai/cli runtime pack resources/open-artifacts --add sheets
+```
+
+`--from <folder>` 指定从另一个目录取运行时，不用命令自己所在的那份。`--json` 打印 `{ dir, version, types, added, left, files, bytes, sourceBytes }`。目标目录必须是新的、空的，或由这个命令生成的；最后一种会被整个替换。构建脚本是 JavaScript 时，用 kit 做同样的事：
+
+```js
+import { packRuntime } from '@openartifactsai/harness-kit';
+
+packRuntime({ from: 'node_modules/@openartifactsai/cli', to: 'resources/open-artifacts', types: ['docs', 'slides'] });
+```
+
+**应用的用户看到什么。** 这个目录和别的运行时一样用：作为 `runtime.dir` 传入。它的 `vendor/runtime.json` 写明有哪些类型。
+
+- 智能体和模板列表里只有这些类型。`types.builtins` 可以提供得更少，但不能提供目录里没有的类型；它列了而目录里没有的，会写进 `<home>/logs/daemon.log`。
+- 其他类型的作品仍留在作品库里。打开时会说明「My App was packaged without motion artifacts.」，它的文件不受影响，当时也不会下载任何东西。
+- 应用的下一个版本带了更多类型时，kit 会换掉正在运行的 daemon，Open Artifacts 的版本没变也会换，那些作品就能打开了。已经包含你全部类型的 daemon 会继续运行，所以类型变少的版本要等 daemon 下次启动才生效。
+
+**它只用于你自己的主目录。** 只有部分类型的目录不会在用户各个智能体应用共用的主目录里启动，否则会让那些应用失去其余的类型：它的 daemon 会停下并说明原因，也不会被登记或复制到那里。在你的主目录里，它的副本放在 `<home>/runtime/<version>+types.<hash>/`，两份不同的类型清单不会共用一个目录。
+
+**更新会带来完整的包。** 从 npm 更新时装的是全部类型。想一直只保留你选的，就把运行时声明为 `update: 'bundled'`，随应用一起更新。
 
 ## 哪一份会启动
 
@@ -42,7 +85,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.40.0' },
+  runtime: { dir: runtimeDir, version: '0.40.3' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -160,7 +203,8 @@ const status = await oa.runtime.status();
 - 来源是 npm 注册表上的 `@openartifactsai/cli`：`$OPEN_ARTIFACTS_REGISTRY`，否则 `settings.json` 的 `runtime.registry`，否则通常的 npm 配置（`$npm_config_registry`、用户的 `.npmrc`，再是 `$NPM_CONFIG_GLOBALCONFIG` 指向的全局 npmrc：替 Agent 运行 npm 的应用可能在那里设了镜像），否则 `registry.npmjs.org`。只有回环地址上的注册表可以用明文 `http`。
 - 检查时不发送凭据、cookie，也不发送任何关于人或其作品的信息。它选择最新的、非预发布、未弃用、在锁定范围内、能在这个 Node 上运行、并且兼容最近见过的每个适配器的 Harness API 的版本。
 - 压缩包的 sha512 必须与注册表的 `dist.integrity` 一致，否则拒绝。注册表的来源证明（provenance attestation）会被记录并由 `runtime status` 显示，**但不做校验**。
-- 压缩包最大 256 MiB，解压后最大 1 GiB。保留三份共享运行时。
+- 压缩包最大 256 MiB，解压后最大 1 GiB。
+- `<home>/runtime` 里的旧版本，不管是下载安装的还是从应用复制来的，都会在 daemon 启动一分钟后清理，之后每小时再看一次。几个应用共用的主目录保留最新的三份；你自己的主目录（有 [`host.json`](host-app.zh-CN.md)）只保留 daemon 正在运行的那一版。正在运行的、更新的和用户锁定的版本始终保留。Windows 上还在使用的文件夹留到下次再删，你的应用不用自己清理。
 - daemon 在空闲时（没有打开的页面，没有正在运行的工具调用或长操作）、人点击**立即重启切换**（`POST /api/open-artifacts.runtime.restart`，仅限本人触发），或在下次启动时切换到新运行时。更新记录写到 `<home>/logs/daemon.log`。
 
 ## 匿名统计
@@ -189,11 +233,12 @@ daemon 沿用它启动时的环境，而且由电脑上的所有应用共用。�
 | `open-artifacts runtime update [--version <x.y.z>]` | 安装最新的兼容运行时，或指定版本 |
 | `open-artifacts runtime pin <range> \| --clear` | 把运行时限制在一个版本范围内 |
 | `open-artifacts runtime policy [auto\|prompt\|bundled\|default] [--json]` | 打印或设置人的策略 |
+| `open-artifacts runtime pack <folder> --types <type,…> [--from <folder>] [--json]` | 生成[只带这些内置类型](#只带你提供的类型)的运行时目录，放进应用的安装包；把 `--types` 换成 `--add <type,…>`，就在已有的那份上增加 |
 | `open-artifacts daemon restart` | 停下正在运行的 daemon，等它的进程退出，再启动一个（没有在运行的就只是启动） |
 
 在 Agent 会话里，`update`、`pin`、更改 `policy` 和 `daemon restart` 需要[完整访问](../settings.zh-CN.md#agent-权限)。
 
-在你的应用里，`harness.daemon.restart()` 替人做同样的事（一个“重启”按钮），并连接到新的 daemon；kit 的 `restartDaemon(options)` 是不带连接的版本。只有能回答健康检查的 daemon 才会被停下，所以只是复用了旧 pid 的进程永远不会收到信号。每个打开的页面和已连接的应用都会重新连接；顶层视图的票据随旧连接结束，所以要重新打开视图（`oa.view(url)`）。
+在你的应用里，`harness.daemon.restart()` 替人做同样的事（一个“重启”按钮），并连接到新的 daemon；kit 的 `restartDaemon(options)` 是不带连接的版本。只有能回答健康检查的 daemon 才会被停下，所以只是复用了旧 pid 的进程永远不会收到信号。每个打开的页面和已连接的应用都会重新连接，kit 会把你的顶层视图认领回来；只有 `onViewEnded` 告诉你某个视图结束了，才需要重新打开它（`oa.view(url)`）。
 
 `harness.daemon.stop()` 是人点的“停止”：用同样的办法停下 daemon，等它的进程退出；此后你的 harness 不会自己再把它启动起来：不重连，本来会去连接的调用直接以 `disconnected` 失败，而不是启动一个 daemon。`on('state')` 收到的是 `stopped`（掉线是 `disconnected`，kit 会自己重连），`harness.connected` 为假，`harness.daemon.stopped` 为真，服务面板据此显示“已停止”而不是“正在重连”。`harness.daemon.start()` 启动一个（`autoStart: false` 时也启动）并连上，重新挂上你的会话；`harness.daemon.restart()` 和 `harness.ready()` 也会结束停止状态。kit 的 `stopDaemon(options)` 是不带连接的版本。
 

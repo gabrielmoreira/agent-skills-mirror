@@ -86,7 +86,7 @@ daemon 给 Hermes 用的 profile 是 `packages/daemon/harnesses/hermes.json`（h
 
 工具用 Hermes 的会话 key（`HERMES_SESSION_KEY`，gateway、TUI 和 ACP 会话会设置）标识会话。经典 CLI 会话没有 key，工具改用它的会话 id。
 
-可选设置：`OPEN_ARTIFACTS_CLI`（不用文件夹自带的运行时，改用别的方式运行命令行，例如 `npx @openartifactsai/cli`）、`OPEN_ARTIFACTS_HERMES_AGENT_NAME`（Shell 里怎么称呼这个 agent，默认 `Hermes`）、`OPEN_ARTIFACTS_HERMES_DATA`（会话记录放在哪里）、`OPEN_ARTIFACTS_HERMES_DISABLE`（什么也不加载）。检查一个会话：`open-artifacts doctor --harness hermes --session <会话 key 或 id>`。
+可选设置：`OPEN_ARTIFACTS_CLI`（不用文件夹自带的运行时，改用别的方式运行命令行，例如 `npx @openartifactsai/cli`）、`OPEN_ARTIFACTS_HERMES_AGENT_NAME`（Shell 里怎么称呼这个 agent，默认 `Hermes`）、`OPEN_ARTIFACTS_HERMES_DATA`（会话记录放在哪里）、`OPEN_ARTIFACTS_HERMES_DISABLE`（什么也不加载；`OPEN_ARTIFACTS_PLUGIN=off` 对[每个应用的插件](../README.md#off-in-one-session)都是这个作用）。检查一个会话：`open-artifacts doctor --harness hermes --session <会话 key 或 id>`。
 
 ## 多个 profile 共用一个网关
 

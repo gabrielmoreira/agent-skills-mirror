@@ -4,6 +4,82 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- hip: support building the native server with the Windows HIP SDK (#12357). Thanks to @kirakkk.
+
+- Vulkan: Q4 projections whose grid exceeds the device's workgroup X limit now run in whole-row batches instead of failing with BadGroupCount; the reduction per output is unchanged (#12287). Thanks to @joshuaswarren.
+
+- ERNIE 5.5 CUDA: on a rank's own prompt rows, both halves of VHA's heads are mixed in one launch instead of three, with byte-identical output; about 2% faster on 2,000-token cold prompts at TP=2 (#12282). Thanks to @Bizuayeu.
+
+- muse_glimmer(metal): add Metal 4 NAX kernels and shared GEMM dispatch (#12269). Thanks to @mrv777.
+
+- DeepSeek-V4.1: raise a slot's row window (`rowtab.seg_max`) from 16 to 32 so `TF_DSV41_HYBRID_SPARK` 32-row copy tails are accepted while keeping batch-invariant shared forwards capped at 16 rows (#12242). Thanks to @micachi.
+
+- Ling-3.3 on Metal with a TFQ6 pack: decode windows of one to eight rows and prompt experts run faster with byte-identical results for finite attention scores (#12217). Thanks to @spavlenko.
+
+- ling(cuda): add Ling-3.3-flash CSA sparse attention, FP8 block-128, 1M context, and TP=2 (#11920).
+
+- cuda(sm_110): add opt-in bit-exact speculative dead-row MoE pick mask (thor_vl1_mask) (#12415). Thanks to @mcclanahanaman.
+
+- Qwen4-35B-A3B: Faster prompt reads on M5 Max (Metal) (#7853). Thanks to @ajensenwaud.
+
+- hip: bit-exact 12-bit exponent-LUT BF16 Split-K FlashDecode (with compact raw fallback) (#12286). Thanks to @discochuck.
+
+- glm: align GLM-5.4 Metal image preprocessing with aspect-preserving right/bottom black padding (#12371, fixes #12363). Thanks to @Bizuayeu.
+
+- **Inkling2 Metal/EXL3 DSpark & state deduplication**: share identical DSpark kernel helpers and state geometry declarations between `inkling2/metal` and `inkling2/metal_exl3` (#12407).
+
+- metal: add FITQ 2.0 kernels, 0-ULP oracle, kernel-contract probes, and recipe (#12365).
+
+- **Qwen4 CUDA lone-stream DFlash2 pricing with `--parallel > 1`**: apply configured `TF_QWEN4_DFLASH_PRICES_MS` lone-round prices when multiple slots are allocated while keeping shared rounds unpriced (#12413).
+
+- Harden chat-template recursion and UTF-8 validation, Qwen4 scale tensor size checks, tokenizer regex frame and file caps, Qwen27 slot 0 scope isolation, and server mailbox OOM handling (#12388).
+
+- perf(fitq2): hash shards in parallel during container open while preserving lowest-index error reporting (#12324).
+
+- flashnext: bit-exact Volta performance (qmmf, 1-warp experts, IPC P2P, TP=4 dense split) (#7888). Thanks to @jkyamog.
+
+- fix(qwen4): admit and load split per-expert BF16 MTP layer-0 weights (#12364). Thanks to @cantkow.
+
+- inkling2: stage CUDA text weights through two pinned windows (#12358). Thanks to @lotar.
+
+- fix(qwen4): support TF_QWEN4_PLE_POPULATE=1 for exact-BF16 packed PLE tables (#12362). Thanks to @cantkow.
+
+- Qwen4 Metal: release a stopped host after a reported command fault retires (#12345). Thanks to @plotarmordev.
+
+- Server & cluster: forward caller key scopes/digests across `serve --router`, accept rank-link proofs concurrently via `rank_gate`/`ring_accept`, bound cluster incarnation jumps and authenticate pairing metadata (wire v2) while surviving aborted accepts, and check Windows key-file DACLs in `file_meta`.
+
+- fitq: verify reconstructed original `config.json` digest (0 or 1 trailing LF) when a FITQ 2.0 checkpoint lacks a `source_files.config.json` pin (#12263). Thanks to @amir-ag.
+
+- hip: add bit-exact 12-bit exponent-windowed BF16 MoE expert GEMV prototype (#12293). Thanks to @discochuck.
+
+- hip: add bit-exact batched multi-vector BF16 LM-head GEMV prototype (#12292). Thanks to @discochuck.
+
+- Tokenizer: merge repeated `trainer_spec` and `normalizer_spec` records when parsing SentencePiece ModelProto files so later records update only the fields they set and BPE models are not misread as Unigram (#12326). Thanks to @joshuaswarren.
+
+- CUDA: enable embedded MTP speculative decode for Qwen4-35B-A3B (`--tp 1/2/4`) and Flash Next 125B (`--tp 4`) NVFP4 on `sm_70`, refusing external `--drafter` and `--mtp-drafts` (#7665). Thanks to @jkyamog.
+
+- Vulkan: a tokenizer.json vocabulary piece named `Metaspace` no longer switches a ByteLevel tokenizer into SentencePiece mode; the mode comes from the pre-tokenizer and decoder types, including sequences (#12323). Thanks to @joshuaswarren.
+
+- Tokenizer: read `\xHH` escapes in regex split patterns as UTF-8 bytes so consecutive escapes form one character, refusing invalid or incomplete sequences (#12317). Thanks to @joshuaswarren.
+
+- Tokenizer: drop numeric HTML references to control characters and Unicode noncharacters in UMT5 prompt cleaning, matching `html.unescape` (#12314). Thanks to @joshuaswarren.
+
+- CUDA graphs: when the device runs out of memory during a capture, drop the graphs unused for longest and try once more, and pause new captures after a failed one instead of turning graphs off for the rest of the run (#12200). Thanks to @nvmmonkey.
+
+- Server: gate `/v1/sessions/*` behind opt-in `--session-dir` with validated names, explicit `[admin]` scope, exclusive `0600` no-symlink I/O, and `--confidential` refusal; close connections on unread request bodies, trim framing headers with RFC 9110 OWS only, and bound receipt float conversions.
+
+- Desktop app: pin the bundled macOS ARM64 engine manifest to `1.5.0` and admit `1.5.0` benchmark receipts while keeping `1.2.8` receipts readable.
+
+- SiOQ v0.9.8 kernels: add shared Metal, CUDA and HIP kernels (HI6_LUT64, HI6 uniform, HSQ4-G16, FWHT-128 quantization and ReSET helpers) with Gate 1-5 contract coverage, including Volta sm_70 HSQ4 records; no serving path calls them yet (#11007). Thanks to @gilby.
+
+- qmmf: pack BF16 weights tile by tile across host threads (#12302). Thanks to @lotar.
+
+- Vulkan: use the sampling seed once per stream (#12304). Thanks to @joshuaswarren.
+
+- pdl: cover the router and qmmf kernels in the SASS fixtures (#12301). Thanks to @lotar.
+
+- Qwen4 CUDA DFlash2: detect FITQ target checkpoints at drafter startup and skip the incompatible host lm_head borrow (#12043). Thanks to @abliter8-ai.
+
 - Desktop app: harden workspace git environment overrides, macOS sandbox `.git` and private temp isolation, paired-device redaction/scope/provenance, Slack token URL checks, full local-memory and recovery-copy purge, MCP auto-connect confirmation, sandboxed loop verification, signed update freshness/pruning, and UI confirmation dialogs.
 
 - vulkan: check the affine layout before reusing QK4 tiles (#12295). Thanks to @joshuaswarren.
@@ -22,6 +98,8 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 - qwen4(metal4): admit lossless 512-expert top-10 EXL3 checkpoints on Metal 4 NAX (#10424). Thanks to @cantkow.
 
 - GLM CUDA: test that MXFP8 rows widened to bf16 multiply by their block scale at scales 2.0 and 0.5 (#12213). Thanks to @Bizuayeu.
+
+- GLM on CUDA: a weight that does not fit the `weight_scale_inv` beside it is now refused as MXFP8 by that tensor's name, not as if config.json had declared it (#12283).
 
 - Metal flash EXL3 prefill: process 1,024-token prompt chunks and stage the next chunk's lookup rows while the GPU runs, preserving exact windows and cache identity (#12192). Thanks to @ajensenwaud.
 

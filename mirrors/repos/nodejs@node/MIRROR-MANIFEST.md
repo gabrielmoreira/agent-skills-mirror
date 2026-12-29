@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 283 file(s) materialized.
+Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 284 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nodejs/node` — 26 default patterns, 14 followed patterns, 283 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 14 |
-| Files         | 283 |
+| Files         | 284 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -306,55 +306,56 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 232 | ✓ | [`test/fixtures/0-dns/README.md`](test/fixtures/0-dns/README.md) |
 | 233 | ✓ | [`test/fixtures/copy/kitchen-sink/README.md`](test/fixtures/copy/kitchen-sink/README.md) |
 | 234 | ✓ | [`test/fixtures/encoding/README.md`](test/fixtures/encoding/README.md) |
-| 235 | ✓ | [`test/fixtures/keys/selfsigned-no-keycertsign/README.md`](test/fixtures/keys/selfsigned-no-keycertsign/README.md) |
-| 236 | ✓ | [`test/fixtures/postject-copy/node_modules/postject/CODE_OF_CONDUCT.md`](test/fixtures/postject-copy/node_modules/postject/CODE_OF_CONDUCT.md) |
-| 237 | ✓ | [`test/fixtures/test-runner/coverage/README.md`](test/fixtures/test-runner/coverage/README.md) |
-| 238 | ✓ | [`test/fixtures/test426/decoding/README.md`](test/fixtures/test426/decoding/README.md) |
-| 239 | ✓ | [`test/fixtures/test426/decoding/scopes/README.md`](test/fixtures/test426/decoding/scopes/README.md) |
-| 240 | ✓ | [`test/fixtures/test426/npm-package/README.md`](test/fixtures/test426/npm-package/README.md) |
-| 241 | ✓ | [`test/fixtures/test426/README.md`](test/fixtures/test426/README.md) |
-| 242 | ✓ | [`test/fixtures/wpt/common/dispatcher/README.md`](test/fixtures/wpt/common/dispatcher/README.md) |
-| 243 | ✓ | [`test/fixtures/wpt/common/README.md`](test/fixtures/wpt/common/README.md) |
-| 244 | ✓ | [`test/fixtures/wpt/common/security-features/README.md`](test/fixtures/wpt/common/security-features/README.md) |
-| 245 | ✓ | [`test/fixtures/wpt/README.md`](test/fixtures/wpt/README.md) |
-| 246 | ✓ | [`test/fixtures/wpt/resources/webidl2/lib/README.md`](test/fixtures/wpt/resources/webidl2/lib/README.md) |
-| 247 | ✓ | [`test/fixtures/wpt/service-workers/service-worker/tentative/static-router/README.md`](test/fixtures/wpt/service-workers/service-worker/tentative/static-router/README.md) |
-| 248 | ✓ | [`test/fixtures/wpt/streams/README.md`](test/fixtures/wpt/streams/README.md) |
-| 249 | ✓ | [`test/fixtures/wpt/url/README.md`](test/fixtures/wpt/url/README.md) |
-| 250 | ✓ | [`test/fixtures/wpt/wasm/jsapi/functions/resources/README.md`](test/fixtures/wpt/wasm/jsapi/functions/resources/README.md) |
-| 251 | ✓ | [`test/fixtures/wpt/web-locks/README.md`](test/fixtures/wpt/web-locks/README.md) |
-| 252 | ✓ | [`test/fixtures/wpt/WebCryptoAPI/README.md`](test/fixtures/wpt/WebCryptoAPI/README.md) |
-| 253 | ✓ | [`test/fixtures/wpt/webidl/README.md`](test/fixtures/wpt/webidl/README.md) |
-| 254 | ✓ | [`test/fixtures/wpt/webstorage/README.md`](test/fixtures/wpt/webstorage/README.md) |
-| 255 | ✓ | [`test/fixtures/wpt/workers/README.md`](test/fixtures/wpt/workers/README.md) |
-| 256 | ✓ | [`test/README.md`](test/README.md) |
-| 257 | ✓ | [`test/system-ca/README.md`](test/system-ca/README.md) |
-| 258 | ✓ | [`test/test426/README.md`](test/test426/README.md) |
-| 259 | ✓ | [`test/trace_events/README.md`](test/trace_events/README.md) |
-| 260 | ✓ | [`test/wasi/README.md`](test/wasi/README.md) |
-| 261 | ✓ | [`test/wpt/README.md`](test/wpt/README.md) |
-| 262 | ✓ | [`tools/dep_updaters/README.md`](tools/dep_updaters/README.md) |
-| 263 | ✓ | [`tools/doc/README.md`](tools/doc/README.md) |
-| 264 | ✓ | [`tools/gyp/README.md`](tools/gyp/README.md) |
-| 265 | ✓ | [`tools/icu/README.md`](tools/icu/README.md) |
-| 266 | ✓ | [`tools/inspector_protocol/README.md`](tools/inspector_protocol/README.md) |
-| 267 | ✓ | [`tools/pgo/README.md`](tools/pgo/README.md) |
-| 268 | ✓ | [`tools/sbom/README.md`](tools/sbom/README.md) |
-| 269 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
-| 270 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
-| 271 | → | [`BUILDING.md`](BUILDING.md) |
-| 272 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 273 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
-| 274 | → | [`doc/api/intl.md`](doc/api/intl.md) |
-| 275 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
-| 276 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
-| 277 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
-| 278 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
-| 279 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
-| 280 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
-| 281 | → | [`onboarding.md`](onboarding.md) |
-| 282 | → | [`README.md`](README.md) |
-| 283 | → | [`SECURITY.md`](SECURITY.md) |
+| 235 | ✓ | [`test/fixtures/json5-tests/README.md`](test/fixtures/json5-tests/README.md) |
+| 236 | ✓ | [`test/fixtures/keys/selfsigned-no-keycertsign/README.md`](test/fixtures/keys/selfsigned-no-keycertsign/README.md) |
+| 237 | ✓ | [`test/fixtures/postject-copy/node_modules/postject/CODE_OF_CONDUCT.md`](test/fixtures/postject-copy/node_modules/postject/CODE_OF_CONDUCT.md) |
+| 238 | ✓ | [`test/fixtures/test-runner/coverage/README.md`](test/fixtures/test-runner/coverage/README.md) |
+| 239 | ✓ | [`test/fixtures/test426/decoding/README.md`](test/fixtures/test426/decoding/README.md) |
+| 240 | ✓ | [`test/fixtures/test426/decoding/scopes/README.md`](test/fixtures/test426/decoding/scopes/README.md) |
+| 241 | ✓ | [`test/fixtures/test426/npm-package/README.md`](test/fixtures/test426/npm-package/README.md) |
+| 242 | ✓ | [`test/fixtures/test426/README.md`](test/fixtures/test426/README.md) |
+| 243 | ✓ | [`test/fixtures/wpt/common/dispatcher/README.md`](test/fixtures/wpt/common/dispatcher/README.md) |
+| 244 | ✓ | [`test/fixtures/wpt/common/README.md`](test/fixtures/wpt/common/README.md) |
+| 245 | ✓ | [`test/fixtures/wpt/common/security-features/README.md`](test/fixtures/wpt/common/security-features/README.md) |
+| 246 | ✓ | [`test/fixtures/wpt/README.md`](test/fixtures/wpt/README.md) |
+| 247 | ✓ | [`test/fixtures/wpt/resources/webidl2/lib/README.md`](test/fixtures/wpt/resources/webidl2/lib/README.md) |
+| 248 | ✓ | [`test/fixtures/wpt/service-workers/service-worker/tentative/static-router/README.md`](test/fixtures/wpt/service-workers/service-worker/tentative/static-router/README.md) |
+| 249 | ✓ | [`test/fixtures/wpt/streams/README.md`](test/fixtures/wpt/streams/README.md) |
+| 250 | ✓ | [`test/fixtures/wpt/url/README.md`](test/fixtures/wpt/url/README.md) |
+| 251 | ✓ | [`test/fixtures/wpt/wasm/jsapi/functions/resources/README.md`](test/fixtures/wpt/wasm/jsapi/functions/resources/README.md) |
+| 252 | ✓ | [`test/fixtures/wpt/web-locks/README.md`](test/fixtures/wpt/web-locks/README.md) |
+| 253 | ✓ | [`test/fixtures/wpt/WebCryptoAPI/README.md`](test/fixtures/wpt/WebCryptoAPI/README.md) |
+| 254 | ✓ | [`test/fixtures/wpt/webidl/README.md`](test/fixtures/wpt/webidl/README.md) |
+| 255 | ✓ | [`test/fixtures/wpt/webstorage/README.md`](test/fixtures/wpt/webstorage/README.md) |
+| 256 | ✓ | [`test/fixtures/wpt/workers/README.md`](test/fixtures/wpt/workers/README.md) |
+| 257 | ✓ | [`test/README.md`](test/README.md) |
+| 258 | ✓ | [`test/system-ca/README.md`](test/system-ca/README.md) |
+| 259 | ✓ | [`test/test426/README.md`](test/test426/README.md) |
+| 260 | ✓ | [`test/trace_events/README.md`](test/trace_events/README.md) |
+| 261 | ✓ | [`test/wasi/README.md`](test/wasi/README.md) |
+| 262 | ✓ | [`test/wpt/README.md`](test/wpt/README.md) |
+| 263 | ✓ | [`tools/dep_updaters/README.md`](tools/dep_updaters/README.md) |
+| 264 | ✓ | [`tools/doc/README.md`](tools/doc/README.md) |
+| 265 | ✓ | [`tools/gyp/README.md`](tools/gyp/README.md) |
+| 266 | ✓ | [`tools/icu/README.md`](tools/icu/README.md) |
+| 267 | ✓ | [`tools/inspector_protocol/README.md`](tools/inspector_protocol/README.md) |
+| 268 | ✓ | [`tools/pgo/README.md`](tools/pgo/README.md) |
+| 269 | ✓ | [`tools/sbom/README.md`](tools/sbom/README.md) |
+| 270 | ✓ | [`tools/snapshot/README.md`](tools/snapshot/README.md) |
+| 271 | → | [`.github/SUPPORT.md`](.github/SUPPORT.md) |
+| 272 | → | [`BUILDING.md`](BUILDING.md) |
+| 273 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 274 | → | [`doc/api/ffi.md`](doc/api/ffi.md) |
+| 275 | → | [`doc/api/intl.md`](doc/api/intl.md) |
+| 276 | → | [`doc/contributing/ai-guidelines.md`](doc/contributing/ai-guidelines.md) |
+| 277 | → | [`doc/contributing/building-node-with-ninja.md`](doc/contributing/building-node-with-ninja.md) |
+| 278 | → | [`doc/contributing/collaborator-guide.md`](doc/contributing/collaborator-guide.md) |
+| 279 | → | [`doc/contributing/offboarding.md`](doc/contributing/offboarding.md) |
+| 280 | → | [`doc/contributing/security-release-process.md`](doc/contributing/security-release-process.md) |
+| 281 | → | [`GOVERNANCE.md`](GOVERNANCE.md) |
+| 282 | → | [`onboarding.md`](onboarding.md) |
+| 283 | → | [`README.md`](README.md) |
+| 284 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

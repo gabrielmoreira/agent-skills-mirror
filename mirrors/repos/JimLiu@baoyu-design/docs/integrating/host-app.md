@@ -63,9 +63,14 @@ Two folders move into the home, so your app touches nothing of the person's: typ
 
 Listing, installing, creating, importing and opening all ask the same question, so there is no way around one of them.
 
-- A type you do not offer is not in the agent's instructions, tools or catalog. Naming it anyway is refused, with the
-  reason: "My App does not offer page artifacts."
+- A type you do not offer is not in the agent's instructions, tools or catalog. The skill, its description, the
+  always-on prompt, the tool definitions and `quickstart`'s steps are written for the built-in types you offer, from the
+  daemon and from the kit while no daemon answers (`installSkill`, `tools()`), so there is nothing to cut out of them
+  yourself. Naming the type anyway is refused, with the reason: "My App does not offer page artifacts."
 - In a list for people it is marked, never hidden: `blocked` on the entry says why.
+- `builtins` limits what is offered, not what your app carries. To leave types out of its package as well, make the
+  runtime you ship with [`open-artifacts runtime pack`](runtime.md#only-the-types-you-offer). A type that is not in it is
+  treated like one you do not offer, and the reason says so: "My App was packaged without motion artifacts."
 - A template with several bases keeps those you offer, and is refused only when none is left. An artifact is made on one
   base, so the others are simply not a choice: lists, previews, forms and agents see neither them nor the start prompts
   that make them, and an update that adds one goes through. The template's files decide, not the marketplace's list: an
@@ -173,7 +178,7 @@ embedLibrary(iframe, { url, view: 'templates', harness: 'my-app', onOpenArtifact
 
 `template: '<slug>@<marketplace>'` opens it on one template. It shows your marketplaces under their own titles, leaves
 out what your app does not offer (adding a marketplace, making a template), and otherwise behaves as
-[the library page](embedding.md#the-library-page) does. `embedLibrary`'s options, like `oa.templates`, are only ever
+[the library page](embedding.md#the-library-page) does: pass `language` to show it in your app's. `embedLibrary`'s options, like `oa.templates`, are only ever
 added to.
 
 ## When an agent needs a template
@@ -212,6 +217,37 @@ Elsewhere our texts send people to the home page or a terminal. In your home the
 follow "in": `places: { templates: 'the Templates page of My App' }` becomes "The person can install it in the Templates
 page of My App." For a place you do not name, the agent is told that your app does not offer it.
 
+## When you run another agent app
+
+Your app may start Claude Code, Codex, Pi or another agent app as its agent, and the person may have that app's own Open
+Artifacts plugin installed. Its tools would stand beside yours and put artifacts in the person's library instead of your
+home. Start the agent with **`OPEN_ARTIFACTS_PLUGIN=off`** in its environment: the plugin then stays out of that session.
+Nothing is written down, and the person's own sessions have the plugin as before.
+
+```js
+import { PLUGIN_SWITCH } from '@openartifactsai/harness-kit';
+
+spawn('pi', args, { env: { ...process.env, [PLUGIN_SWITCH]: 'off' } });
+```
+
+With it off, the plugin's MCP server answers with no tools, its hooks and watcher say nothing, a plugin that runs inside
+its app registers nothing, and none of them starts a daemon. The plugin's skill can still be in the agent's list; the
+commands it gives are refused with `plugin_off` and a sentence that says to use your tools.
+
+| Agent app | The switch |
+| --- | --- |
+| Claude Code, Copilot CLI, Cursor, Grok Build | Reaches the plugin's MCP server from the environment you start the app with |
+| Pi, Oh My Pi, OpenCode, Hermes, ZCode, DeepSeek Harness | The plugin runs inside the app and reads the app's own environment. A gateway or server of that app that was already running keeps what it was started with |
+| MiniMax Code | Its tools go; its hooks do not get the variable, so a waiting comment can still be shown |
+| Codex | **Does not reach its MCP server**, which Codex starts with a short list of variables. Turn the plugin off with Codex's own settings for that run (`-c`) |
+| Antigravity, Devin, Kimi Work, Trae, WorkBuddy | Whether the app passes its environment on is not documented, and was not tried |
+
+- An agent the agent starts inherits the switch, as it should: it is still your session.
+- It leaves alone your own connection (`createHarness`, `open-artifacts harness --stdio`) and a runtime you carry. If you
+  give the agent our MCP server yourself (`open-artifacts mcp`), set `OPEN_ARTIFACTS_PLUGIN=on` in that server's own `env`.
+- A skill the person installed by itself, without a plugin, and an `open-artifacts` on the `PATH` still work.
+- Plugins older than the switch do not know it. Say in your agent's instructions which tools are yours as well.
+
 ## Not in JavaScript
 
 Write `<home>/host.json` yourself before you start the daemon, with the same fields and two more:
@@ -245,6 +281,6 @@ Write `<home>/host.json` yourself before you start the daemon, with the same fie
 
 ## See also
 
-- [Runtime and updates](runtime.md): carrying the runtime, and stopping it with your app
+- [Runtime and updates](runtime.md): carrying the runtime, with only the types you offer, and stopping it with your app
 - [Embedding](embedding.md): showing an artifact's page
 - [Testing](testing.md): the fake daemon and `doctor`

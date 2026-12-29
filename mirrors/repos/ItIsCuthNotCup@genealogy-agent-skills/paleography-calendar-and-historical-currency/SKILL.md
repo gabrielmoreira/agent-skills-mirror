@@ -2,16 +2,17 @@
 name: paleography-calendar-and-historical-currency
 description: >-
   Deterministic paleography, historical calendar conversion, archaic term
-  decoding, birth-window triangulation, and pre-decimal currency arithmetic for
-  genealogical records. Converts exact proleptic Julian/Gregorian dates with
-  Lady Day double-dating (e.g. 1731/32), Quaker ordinal months (pre/post-1752),
-  French Republican (An I–An XIV), and Hebrew (Dershowitz-Reingold) dates;
-  decodes 165+ archaic causes of death, historic trades, kinship/legal traps,
-  parish Latin, and 7ber–Xber Old Style months; triangulates birth windows across
-  US (1790–1950) & UK (1841–1921) censuses with automatic UK 1841 age-rounding
-  and outlier detection; and interprets English Secretary Hand, 19th-century US
-  cursive, German Kurrentschrift/Sütterlin, long-s, thorn (ye=the), ff=F, and
-  probate £/s/d sums.
+  decoding, birth-window triangulation, pre-decimal currency arithmetic, and
+  batched/blind historical handwriting recognition (HTR) for genealogical
+  records. Converts exact proleptic Julian/Gregorian dates with Lady Day
+  double-dating (e.g. 1731/32), Quaker ordinal months, French Republican
+  (An I–An XIV), Hebrew (Dershowitz-Reingold), and moveable Christian feast
+  days (incl. 1700–1775 German Protestant Easter quirk); decodes 166 archaic
+  causes of death, historic trades, kinship/legal traps, parish Latin, and
+  7ber–Xber Old Style months; triangulates US/UK census birth windows; builds
+  deduplicated Batch API HTR JSONL manifests (batch-htr-manifest); and strips
+  PNG/JPEG metadata into anonymized copies (blind-htr-prep) for cross-provider
+  blind handwriting review under strict Zero-GenAI scan cleanup rules.
 ---
 
 # Paleography, Historical Calendars & Historical Currency
@@ -202,3 +203,39 @@ uv run scripts/paleography_dates_cli.py htr-catalog --language fra --query "pari
 - **Stanford CHURRO (`https://github.com/stanford-oval/Churro`, EMNLP 2025):** 3B open-weight VLM specialized for historical OCR/HTR trained on `Churro-DS` (99,491 pages across 46 historical language clusters).
 - **Kraken + eScriptorium (`https://kraken.re/`):** Open-source HTR engine with best-in-class handling of RTL scripts (Hebrew, Arabic, Syriac), heavy diacritics, Kurrentschrift, and IIIF PAGE/ALTO XML export.
 - **PARESv3 French Historical Parish HTR (`https://zenodo.org/records/15719530`, CC-BY-4.0):** Open ground-truth corpus for French parish registers.
+
+### 3. Batched VLM Handwriting Transcription Manifests (`batch-htr-manifest`)
+Running vision models synchronously one page at a time is expensive and invites free-form hallucination on faded cursive. `batch-htr-manifest` prepares **deduplicated, magic-byte-verified Batch API `.jsonl` manifests** (~50% lower cost via Anthropic Message Batches, OpenAI Batch API / local vLLM-MLX `Qwen3-VL`, or Gemini Batch Mode) with a strict GPS diplomatic-transcription schema:
+```bash
+# Build a ready-to-submit Anthropic Batch JSONL from downloaded Missouri/Georgia certificates & scans
+uv run scripts/paleography_dates_cli.py batch-htr-manifest \
+  --dir /tmp/downloaded_certs --doc-type vital-cert \
+  --format anthropic-batch --jsonl-out /tmp/vital_batch.jsonl --output /tmp/vital_batch_summary.json
+
+# Generate a synthetic demo manifest for parish acts (actes originaux) or local OpenAI-compatible VLMs
+uv run scripts/paleography_dates_cli.py batch-htr-manifest \
+  --demo --doc-type parish-act --format openai-batch --model "Qwen3-VL-235B"
+```
+**Built-In Guardrails:**
+- **Magic-Byte Firewall:** Rejects HTML 403/login error pages silently saved with `.jpg`/`.pdf` extensions and skips 0-byte files before spending a single batch token.
+- **SHA-256 Deduplication:** Never bills twice for duplicate downloaded frames.
+- **Zero-Hallucination Diplomatic Prompt:** Forces every VLM response into structured JSON separating `verbatim_diplomatic_transcription` (marking illegible ink `[illegible]` or `[?best_guess?]`), `uncertain_tokens`, tailored `structured_fields` (`vital-cert`, `parish-act`, `census`, `newspaper`, `probate`, `military`), `paleographic_notes` (marginalia, signatures vs. `X` marks), and `evidence_evaluation` (Primary vs. Secondary fields). **Always treat VLM output as a derivative draft and spot-check uncertain tokens directly on the scan!**
+
+### 4. Cross-Provider Blind Handwriting Review (`blind-htr-prep`) & Non-Destructive Zero-GenAI Scan Cleanup Rules
+Even top vision models suffer **confirmation bias** if an archival filename (`anselmo_dileo_1881_nocara.jpg`), EXIF/XMP/tEXt comment, or prompt reveals the expected surname or date. Before treating a difficult handwritten surname, age, or date as resolved, prepare an anonymized blind copy and run a **cold second read on an independent VLM provider or unprimed session**:
+```bash
+# Run deterministic self-test proving PNG tEXt & JPEG APP1/COM spoilers are stripped cleanly
+uv run scripts/paleography_dates_cli.py blind-htr-prep --demo
+
+# Strip metadata & write neutral blind_001_<hash>.jpg copies without ever touching originals
+uv run scripts/paleography_dates_cli.py blind-htr-prep \
+  --dir /tmp/downloaded_certs --out-dir /tmp/blind_review \
+  --output /tmp/blind_chain_of_custody.json
+```
+**How `blind-htr-prep` Protects Epistemic Integrity (100% Pure Stdlib, Zero Pillow Required):**
+1. **Binary PNG & JPEG Metadata Stripping:** Removes all PNG `tEXt`/`iTXt`/`zTXt`/`eXIf`/`tIME`/`iCCP` ancillary chunks (keeping critical pixel/color chunks untouched) and all JPEG `APP1`–`APP13`, `APP15`, and `COM` comment segments (preserving `APP0` JFIF, `APP14` Adobe color transform, quantization/Huffman tables, and entropy scan bytes untouched).
+2. **Neutral Filenames + Immutable Chain of Custody:** Never modifies original scans; writes `blind_001_<sha256[:8]>.<ext>` into `--out-dir` and records `(original_path, original_sha256, blind_path, blind_sha256, bytes_stripped, segments_removed)`.
+3. **Zero-Hint Cross-Provider Diff Protocol:** Submit the `blind_*` copy to a **second independent VLM provider** using the generated zero-hint prompt (ZERO hypothesized surname, date, town, or Pass-1 reading), then diff character-by-character against Pass 1. Any disagreement stays flagged **`D · Unresolved`** until corroborated!
+4. **Non-Destructive Zero-GenAI Scan Cleanup Rule:**
+   - **Allowed (Deterministic Optics Only):** Non-destructive crop, deskew, lossless rotation, grayscale conversion, and gentle histogram/contrast stretching on a working copy (never overwriting the original SHA-256 scan).
+   - **Strictly Forbidden on Handwriting, Numerals, Dates, or Printed Text:** **NEVER** run generative AI upscalers, neural super-resolution, diffusion enhancers, or inpainting on archival text — neural enhancers hallucinate plausible-looking wrong digits (`3` vs `8`, `1` vs `7`), invented cursive loops, and phantom diacritics!

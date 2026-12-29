@@ -51,8 +51,9 @@ kit 在启动 daemon 之前，把它写进主目录的 `host.json`。daemon、�
 
 列出、安装、新建、导入和打开都问同一个地方，所以绕不过其中任何一个。
 
-- 你不提供的类型，不出现在 Agent 的说明、工具和目录里。Agent 硬要用，会被拒绝并得到原因：“My App does not offer page artifacts.”
+- 你不提供的类型，不出现在 Agent 的说明、工具和目录里。技能正文和描述、常驻提示词、工具定义、`quickstart` 的步骤都按你提供的内置类型写；daemon 给的是这样，没有 daemon 应答时 kit 自己给的（`installSkill`、`tools()`）也是这样，你不用自己删改。Agent 硬要用，会被拒绝并得到原因：“My App does not offer page artifacts.”
 - 给人看的列表里会标出来，不会藏起来：条目上的 `blocked` 写着原因。
+- `builtins` 限制的是提供什么，不是应用里带了什么。想让安装包里也不带某些类型，就用 [`open-artifacts runtime pack`](runtime.zh-CN.md#只带你提供的类型) 生成要发布的运行时。里面没有的类型，按你不提供的类型处理，原因会写明：“My App was packaged without motion artifacts.”
 - 有几种 base 的模板只保留你提供的那几种，一种都不剩才拒绝。一个作品只用一种 base，去掉的那些只是不再可选：列表、预览、表单和 agent 都看不到它们，也看不到用它们的开头提示；模板更新时多出一种，照样能更新。以模板自己的文件为准，不以市场的列表为准：安装和更新时都会重新读一遍。
 - 加限制之前做的作品留在作品库里。打开时会说明为什么打不开；文件不动，取消限制后又能打开。
 
@@ -131,7 +132,7 @@ import { embedLibrary } from '@openartifactsai/harness-kit/embed';
 embedLibrary(iframe, { url, view: 'templates', harness: 'my-app', onOpenArtifact, onMessage });
 ```
 
-传 `template: '<slug>@<marketplace>'` 时直接打开那个模板。它用市场自己的标题显示你的市场，去掉你的应用不提供的操作（添加市场、制作模板），其余和[作品库页面](embedding.zh-CN.md#作品库页面)一样。`embedLibrary` 的选项和 `oa.templates` 一样，只增不减。
+传 `template: '<slug>@<marketplace>'` 时直接打开那个模板。它用市场自己的标题显示你的市场，去掉你的应用不提供的操作（添加市场、制作模板），其余和[作品库页面](embedding.zh-CN.md#作品库页面)一样：传 `language` 让它用你应用的语言显示。`embedLibrary` 的选项和 `oa.templates` 一样，只增不减。
 
 ## Agent 需要模板时
 
@@ -155,6 +156,31 @@ Agent 可能需要一个还没安装的模板：用户点了名，或者它最�
 ## Agent 对用户说什么
 
 在别处，我们的文字会让用户去首页或终端。在你的主目录里不会。`places` 里的地点写成能接在英文 “in” 后面的词：`places: { templates: 'the Templates page of My App' }` 会变成 “The person can install it in the Templates page of My App.”。没写的地点，Agent 会被告知你的应用不提供。
+
+## 你的应用运行别的 Agent 应用时
+
+你的应用可能会启动 Claude Code、Codex、Pi 或别的 Agent 应用来当自己的 Agent，而用户可能给那个应用装了它自己的 Open Artifacts 插件。插件的工具会和你的工具并排出现，做出的作品会进用户自己的作品库，而不是你的主目录。启动 Agent 时在环境变量里加上 **`OPEN_ARTIFACTS_PLUGIN=off`**，插件就不参与这个会话。什么都不会写到磁盘上，用户自己的会话里插件照常。
+
+```js
+import { PLUGIN_SWITCH } from '@openartifactsai/harness-kit';
+
+spawn('pi', args, { env: { ...process.env, [PLUGIN_SWITCH]: 'off' } });
+```
+
+关掉后，插件的 MCP 服务器会正常应答，但一个工具也不给；它的 hook 和监听命令什么都不说；在应用内部运行的插件什么都不注册；它们都不会启动 daemon。插件的 skill 可能还在 Agent 的列表里，它给出的命令会被拒绝，错误码是 `plugin_off`，并说明应该用你的工具。
+
+| Agent 应用 | 这个开关 |
+| --- | --- |
+| Claude Code、Copilot CLI、Cursor、Grok Build | 写在启动应用的环境变量里，就能传到插件的 MCP 服务器 |
+| Pi、Oh My Pi、OpenCode、Hermes、ZCode、DeepSeek Harness | 插件在应用内部运行，读的是应用自己的环境变量。这个应用早已在运行的网关或服务，仍是启动时的设置 |
+| MiniMax Code | 工具会消失；它的 hook 拿不到这个变量，所以还在等的评论仍可能显示 |
+| Codex | **到不了它的 MCP 服务器**：Codex 启动它时只给很少几个变量。请用 Codex 自己的设置（`-c`）在这次运行里关掉插件 |
+| Antigravity、Devin、Kimi Work、Trae、WorkBuddy | 应用会不会把环境变量传下去没有文档，也没有试过 |
+
+- Agent 再启动的 Agent 会继承这个开关，这是应该的：那仍然是你的会话。
+- 它不影响你自己的连接（`createHarness`、`open-artifacts harness --stdio`），也不影响你附带的运行时。如果你自己把我们的 MCP 服务器（`open-artifacts mcp`）给了 Agent，在那个服务器自己的 `env` 里写 `OPEN_ARTIFACTS_PLUGIN=on`。
+- 用户单独安装的 skill（不带插件）和 `PATH` 上的 `open-artifacts` 仍然可用。
+- 比这个开关更早的插件不认识它。所以也要在 Agent 的说明里写清楚哪些是你的工具。
 
 ## 不用 JavaScript 时
 
@@ -186,6 +212,6 @@ Agent 可能需要一个还没安装的模板：用户点了名，或者它最�
 
 ## 另见
 
-- [运行时与更新](runtime.zh-CN.md)：附带运行时，以及随应用一起停止它
+- [运行时与更新](runtime.zh-CN.md)：附带运行时、只带你提供的类型，以及随应用一起停止它
 - [在你的界面里显示页面](embedding.zh-CN.md)：显示一件作品
 - [测试](testing.zh-CN.md)：假 daemon 和 `doctor`

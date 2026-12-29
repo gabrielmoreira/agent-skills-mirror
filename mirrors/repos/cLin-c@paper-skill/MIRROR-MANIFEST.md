@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cLin-c/paper-skill` — 26 default patterns, 26 followed patterns, 29 file(s) materialized.
+Mirror of `cLin-c/paper-skill` — 26 default patterns, 27 followed patterns, 30 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 26 followed patterns, 29
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 26 |
-| Files         | 29 |
+| Followed pats | 27 |
+| Files         | 30 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 26 followed patterns, 29
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `references/verification-policy.md`
+- `workflows/neon-codex-research.md`
 - `workflows/paper-system-eight-steps.md`
 - `references/paper-writing-prompts.md`
 - `workflows/literature-review.md`
@@ -110,9 +111,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 24 | → | [`workflows/figure-audit.md`](workflows/figure-audit.md) |
 | 25 | → | [`workflows/full-verification.md`](workflows/full-verification.md) |
 | 26 | → | [`workflows/literature-review.md`](workflows/literature-review.md) |
-| 27 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
-| 28 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
-| 29 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
+| 27 | → | [`workflows/neon-codex-research.md`](workflows/neon-codex-research.md) |
+| 28 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
+| 29 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
+| 30 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
 
 ---
 

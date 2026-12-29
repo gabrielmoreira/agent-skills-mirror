@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed patterns, 201 file(s) materialized.
+Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed patterns, 212 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `DigitalArchivst/Open-Genealogy` — 26 default patterns, 0 followed p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 201 |
+| Files         | 212 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -214,52 +214,63 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 153 | ✓ | [`skills/gra/tests/fixtures/t33-negative-evidence-overreach.md`](skills/gra/tests/fixtures/t33-negative-evidence-overreach.md) |
 | 154 | ✓ | [`skills/gra/tests/README.md`](skills/gra/tests/README.md) |
 | 155 | ✓ | [`skills/gra/tests/run_tests.py`](skills/gra/tests/run_tests.py) |
-| 156 | ✓ | [`skills/image-citation-builder/LICENSE.txt`](skills/image-citation-builder/LICENSE.txt) |
-| 157 | ✓ | [`skills/image-citation-builder/README.md`](skills/image-citation-builder/README.md) |
-| 158 | ✓ | [`skills/image-citation-builder/SKILL.md`](skills/image-citation-builder/SKILL.md) |
-| 159 | ✓ | [`skills/lingua-maven/LICENSE.txt`](skills/lingua-maven/LICENSE.txt) |
-| 160 | ✓ | [`skills/lingua-maven/README.md`](skills/lingua-maven/README.md) |
-| 161 | ✓ | [`skills/lingua-maven/SKILL.md`](skills/lingua-maven/SKILL.md) |
-| 162 | ✓ | [`skills/meeting-summarizer/LICENSE.txt`](skills/meeting-summarizer/LICENSE.txt) |
-| 163 | ✓ | [`skills/meeting-summarizer/README.md`](skills/meeting-summarizer/README.md) |
-| 164 | ✓ | [`skills/meeting-summarizer/SKILL.md`](skills/meeting-summarizer/SKILL.md) |
-| 165 | ✓ | [`skills/ocr-htr-transcription-tool/LICENSE.txt`](skills/ocr-htr-transcription-tool/LICENSE.txt) |
-| 166 | ✓ | [`skills/ocr-htr-transcription-tool/README.md`](skills/ocr-htr-transcription-tool/README.md) |
-| 167 | ✓ | [`skills/ocr-htr-transcription-tool/SKILL.md`](skills/ocr-htr-transcription-tool/SKILL.md) |
-| 168 | ✓ | [`skills/ocr-proofreading-tool/examples/picnic-notice.png`](skills/ocr-proofreading-tool/examples/picnic-notice.png) |
-| 169 | ✓ | [`skills/ocr-proofreading-tool/LICENSE.txt`](skills/ocr-proofreading-tool/LICENSE.txt) |
-| 170 | ✓ | [`skills/ocr-proofreading-tool/README.md`](skills/ocr-proofreading-tool/README.md) |
-| 171 | ✓ | [`skills/ocr-proofreading-tool/SKILL.md`](skills/ocr-proofreading-tool/SKILL.md) |
-| 172 | ✓ | [`skills/open-geneagpt/LICENSE.txt`](skills/open-geneagpt/LICENSE.txt) |
-| 173 | ✓ | [`skills/open-geneagpt/README.md`](skills/open-geneagpt/README.md) |
-| 174 | ✓ | [`skills/open-geneagpt/SKILL.md`](skills/open-geneagpt/SKILL.md) |
-| 175 | ✓ | [`skills/paper-to-podcast-script-generator/LICENSE.txt`](skills/paper-to-podcast-script-generator/LICENSE.txt) |
-| 176 | ✓ | [`skills/paper-to-podcast-script-generator/README.md`](skills/paper-to-podcast-script-generator/README.md) |
-| 177 | ✓ | [`skills/paper-to-podcast-script-generator/SKILL.md`](skills/paper-to-podcast-script-generator/SKILL.md) |
-| 178 | ✓ | [`skills/pdf-conversion-tool/examples/accession-list.pdf`](skills/pdf-conversion-tool/examples/accession-list.pdf) |
-| 179 | ✓ | [`skills/pdf-conversion-tool/LICENSE.txt`](skills/pdf-conversion-tool/LICENSE.txt) |
-| 180 | ✓ | [`skills/pdf-conversion-tool/README.md`](skills/pdf-conversion-tool/README.md) |
-| 181 | ✓ | [`skills/pdf-conversion-tool/scripts/pdf_work.py`](skills/pdf-conversion-tool/scripts/pdf_work.py) |
-| 182 | ✓ | [`skills/pdf-conversion-tool/SKILL.md`](skills/pdf-conversion-tool/SKILL.md) |
-| 183 | ✓ | [`skills/photo-tool/LICENSE.txt`](skills/photo-tool/LICENSE.txt) |
-| 184 | ✓ | [`skills/photo-tool/README.md`](skills/photo-tool/README.md) |
-| 185 | ✓ | [`skills/photo-tool/SKILL.md`](skills/photo-tool/SKILL.md) |
-| 186 | ✓ | [`skills/README.md`](skills/README.md) |
-| 187 | ✓ | [`skills/semantic-similarity-analysis/LICENSE.txt`](skills/semantic-similarity-analysis/LICENSE.txt) |
-| 188 | ✓ | [`skills/semantic-similarity-analysis/README.md`](skills/semantic-similarity-analysis/README.md) |
-| 189 | ✓ | [`skills/semantic-similarity-analysis/SKILL.md`](skills/semantic-similarity-analysis/SKILL.md) |
-| 190 | ✓ | [`skills/steves-summarizer/LICENSE.txt`](skills/steves-summarizer/LICENSE.txt) |
-| 191 | ✓ | [`skills/steves-summarizer/README.md`](skills/steves-summarizer/README.md) |
-| 192 | ✓ | [`skills/steves-summarizer/SKILL.md`](skills/steves-summarizer/SKILL.md) |
-| 193 | ✓ | [`skills/tutor-tool/LICENSE.txt`](skills/tutor-tool/LICENSE.txt) |
-| 194 | ✓ | [`skills/tutor-tool/README.md`](skills/tutor-tool/README.md) |
-| 195 | ✓ | [`skills/tutor-tool/SKILL.md`](skills/tutor-tool/SKILL.md) |
-| 196 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt`](skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt) |
-| 197 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/README.md`](skills/world-war-2-draft-card-extraction-and-analysis/README.md) |
-| 198 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md`](skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md) |
-| 199 | ✓ | [`skills/zoom-chat-log-converter/LICENSE.txt`](skills/zoom-chat-log-converter/LICENSE.txt) |
-| 200 | ✓ | [`skills/zoom-chat-log-converter/README.md`](skills/zoom-chat-log-converter/README.md) |
-| 201 | ✓ | [`skills/zoom-chat-log-converter/SKILL.md`](skills/zoom-chat-log-converter/SKILL.md) |
+| 156 | ✓ | [`skills/gracie-community/agents/openai.yaml`](skills/gracie-community/agents/openai.yaml) |
+| 157 | ✓ | [`skills/gracie-community/assets/practice.json`](skills/gracie-community/assets/practice.json) |
+| 158 | ✓ | [`skills/gracie-community/assets/workshop.html`](skills/gracie-community/assets/workshop.html) |
+| 159 | ✓ | [`skills/gracie-community/LICENSE`](skills/gracie-community/LICENSE) |
+| 160 | ✓ | [`skills/gracie-community/README.md`](skills/gracie-community/README.md) |
+| 161 | ✓ | [`skills/gracie-community/references/companion-reference.md`](skills/gracie-community/references/companion-reference.md) |
+| 162 | ✓ | [`skills/gracie-community/references/field-guide.md`](skills/gracie-community/references/field-guide.md) |
+| 163 | ✓ | [`skills/gracie-community/references/local-files.md`](skills/gracie-community/references/local-files.md) |
+| 164 | ✓ | [`skills/gracie-community/references/research-assistant-full.md`](skills/gracie-community/references/research-assistant-full.md) |
+| 165 | ✓ | [`skills/gracie-community/scripts/family_file.py`](skills/gracie-community/scripts/family_file.py) |
+| 166 | ✓ | [`skills/gracie-community/SKILL.md`](skills/gracie-community/SKILL.md) |
+| 167 | ✓ | [`skills/image-citation-builder/LICENSE.txt`](skills/image-citation-builder/LICENSE.txt) |
+| 168 | ✓ | [`skills/image-citation-builder/README.md`](skills/image-citation-builder/README.md) |
+| 169 | ✓ | [`skills/image-citation-builder/SKILL.md`](skills/image-citation-builder/SKILL.md) |
+| 170 | ✓ | [`skills/lingua-maven/LICENSE.txt`](skills/lingua-maven/LICENSE.txt) |
+| 171 | ✓ | [`skills/lingua-maven/README.md`](skills/lingua-maven/README.md) |
+| 172 | ✓ | [`skills/lingua-maven/SKILL.md`](skills/lingua-maven/SKILL.md) |
+| 173 | ✓ | [`skills/meeting-summarizer/LICENSE.txt`](skills/meeting-summarizer/LICENSE.txt) |
+| 174 | ✓ | [`skills/meeting-summarizer/README.md`](skills/meeting-summarizer/README.md) |
+| 175 | ✓ | [`skills/meeting-summarizer/SKILL.md`](skills/meeting-summarizer/SKILL.md) |
+| 176 | ✓ | [`skills/ocr-htr-transcription-tool/LICENSE.txt`](skills/ocr-htr-transcription-tool/LICENSE.txt) |
+| 177 | ✓ | [`skills/ocr-htr-transcription-tool/README.md`](skills/ocr-htr-transcription-tool/README.md) |
+| 178 | ✓ | [`skills/ocr-htr-transcription-tool/SKILL.md`](skills/ocr-htr-transcription-tool/SKILL.md) |
+| 179 | ✓ | [`skills/ocr-proofreading-tool/examples/picnic-notice.png`](skills/ocr-proofreading-tool/examples/picnic-notice.png) |
+| 180 | ✓ | [`skills/ocr-proofreading-tool/LICENSE.txt`](skills/ocr-proofreading-tool/LICENSE.txt) |
+| 181 | ✓ | [`skills/ocr-proofreading-tool/README.md`](skills/ocr-proofreading-tool/README.md) |
+| 182 | ✓ | [`skills/ocr-proofreading-tool/SKILL.md`](skills/ocr-proofreading-tool/SKILL.md) |
+| 183 | ✓ | [`skills/open-geneagpt/LICENSE.txt`](skills/open-geneagpt/LICENSE.txt) |
+| 184 | ✓ | [`skills/open-geneagpt/README.md`](skills/open-geneagpt/README.md) |
+| 185 | ✓ | [`skills/open-geneagpt/SKILL.md`](skills/open-geneagpt/SKILL.md) |
+| 186 | ✓ | [`skills/paper-to-podcast-script-generator/LICENSE.txt`](skills/paper-to-podcast-script-generator/LICENSE.txt) |
+| 187 | ✓ | [`skills/paper-to-podcast-script-generator/README.md`](skills/paper-to-podcast-script-generator/README.md) |
+| 188 | ✓ | [`skills/paper-to-podcast-script-generator/SKILL.md`](skills/paper-to-podcast-script-generator/SKILL.md) |
+| 189 | ✓ | [`skills/pdf-conversion-tool/examples/accession-list.pdf`](skills/pdf-conversion-tool/examples/accession-list.pdf) |
+| 190 | ✓ | [`skills/pdf-conversion-tool/LICENSE.txt`](skills/pdf-conversion-tool/LICENSE.txt) |
+| 191 | ✓ | [`skills/pdf-conversion-tool/README.md`](skills/pdf-conversion-tool/README.md) |
+| 192 | ✓ | [`skills/pdf-conversion-tool/scripts/pdf_work.py`](skills/pdf-conversion-tool/scripts/pdf_work.py) |
+| 193 | ✓ | [`skills/pdf-conversion-tool/SKILL.md`](skills/pdf-conversion-tool/SKILL.md) |
+| 194 | ✓ | [`skills/photo-tool/LICENSE.txt`](skills/photo-tool/LICENSE.txt) |
+| 195 | ✓ | [`skills/photo-tool/README.md`](skills/photo-tool/README.md) |
+| 196 | ✓ | [`skills/photo-tool/SKILL.md`](skills/photo-tool/SKILL.md) |
+| 197 | ✓ | [`skills/README.md`](skills/README.md) |
+| 198 | ✓ | [`skills/semantic-similarity-analysis/LICENSE.txt`](skills/semantic-similarity-analysis/LICENSE.txt) |
+| 199 | ✓ | [`skills/semantic-similarity-analysis/README.md`](skills/semantic-similarity-analysis/README.md) |
+| 200 | ✓ | [`skills/semantic-similarity-analysis/SKILL.md`](skills/semantic-similarity-analysis/SKILL.md) |
+| 201 | ✓ | [`skills/steves-summarizer/LICENSE.txt`](skills/steves-summarizer/LICENSE.txt) |
+| 202 | ✓ | [`skills/steves-summarizer/README.md`](skills/steves-summarizer/README.md) |
+| 203 | ✓ | [`skills/steves-summarizer/SKILL.md`](skills/steves-summarizer/SKILL.md) |
+| 204 | ✓ | [`skills/tutor-tool/LICENSE.txt`](skills/tutor-tool/LICENSE.txt) |
+| 205 | ✓ | [`skills/tutor-tool/README.md`](skills/tutor-tool/README.md) |
+| 206 | ✓ | [`skills/tutor-tool/SKILL.md`](skills/tutor-tool/SKILL.md) |
+| 207 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt`](skills/world-war-2-draft-card-extraction-and-analysis/LICENSE.txt) |
+| 208 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/README.md`](skills/world-war-2-draft-card-extraction-and-analysis/README.md) |
+| 209 | ✓ | [`skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md`](skills/world-war-2-draft-card-extraction-and-analysis/SKILL.md) |
+| 210 | ✓ | [`skills/zoom-chat-log-converter/LICENSE.txt`](skills/zoom-chat-log-converter/LICENSE.txt) |
+| 211 | ✓ | [`skills/zoom-chat-log-converter/README.md`](skills/zoom-chat-log-converter/README.md) |
+| 212 | ✓ | [`skills/zoom-chat-log-converter/SKILL.md`](skills/zoom-chat-log-converter/SKILL.md) |
 
 ---
 

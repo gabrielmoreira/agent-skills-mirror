@@ -1,6 +1,6 @@
 # Codex plan prompt: stop before implementing
 
-Codex implements on a guess: repo read, goal restated, assumptions and plan listed, stop for approval; 3 of 3 runs vs 0.
+Codex starts building on a guess: now it reads the repo, restates the goal, lists assumptions and a plan, and waits for your OK.
 
 ## Steps
 

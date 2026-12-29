@@ -88,7 +88,7 @@ is for the owner's browser. The kit keeps its local connection.
 | `ready()` | connects now (starting the daemon unless `autoStart: false`) |
 | `connected`, `features`, `client` | the state, the daemon's features, the raw `HarnessClient` |
 | `attach`, `status`, `detach`, `rename` | sessions |
-| `tools()`, `call(name, args, caller)` | the tools |
+| `tools()`, `call(name, args, caller)` | the tools; without a daemon, the bundled definitions, naming the built-in types of `host.types.builtins` alone |
 | `wrote(paths, caller)` | files the agent wrote with its own tools |
 | `open(url, caller)` | shows an artifact (through your `open` when you show pages) |
 | `view(url)` | the addresses to show one of this daemon's artifacts that the person opened in your app, with no session; shows nothing by itself (feature `view.open`; a remote page goes through `allowRemote`, `not_granted` when refused) |
@@ -98,13 +98,17 @@ is for the owner's browser. The kit keeps its local connection.
 | `shellCommand(view, command)` | a host message to a top-level view's Shell (feature `shell.command`) |
 | `context(url, caller)`, `contextBlock(context)` | what the person selected on the page, as prompt text (feature `view.context`) |
 | `saveThumbnail(url, jpeg)` | a thumbnail for the library |
-| `installSkill({ dir, … })`, `commands()` | the skill file and the command menu, types first, then templates with their `base` (features `skill.get`, `commands.list`; rendered by the kit without them). `opens` (`host` \| `agent-browser` \| `system` \| `link`) sets how the skill tells the agent to show a page; left out, `host` when you pass `open` (the daemon's rendering and, through `harness.installSkill`, the kit's own), else a general step; the standalone helpers take it only as given ([commands and the skill](../../docs/integrating.md#commands-and-the-skill)) |
+| `installSkill({ dir, … })`, `commands()` | the skill file and the command menu, types first, then templates with their `base` (features `skill.get`, `commands.list`; rendered by the kit without them). `form: 'entry'` is the short skill, for an agent that has the tools. `opens` (`host` \| `agent-browser` \| `system` \| `link`) sets how the skill tells the agent to show a page; left out, `host` when you pass `open` (the daemon's rendering and, through `harness.installSkill`, the kit's own), else a general step; the standalone helpers take it only as given. The kit's own rendering names the built-in types of `host.types.builtins` alone ([commands and the skill](../../docs/integrating.md#commands-and-the-skill)) |
 | `runtime.status()`, `runtime.update(version?)` | the runtimes on this computer and which starts; the person's yes to an update (feature `runtime.update`; `update` is `not_granted` when updates are off) |
 | `templates` | templates and marketplaces for your own pages: browse, preview, install, update, the start form, make an artifact from it, and answer agents that wait for one. Fields and functions are only ever added ([guide](../../docs/integrating/host-app.md#templates-in-your-own-pages)). Never a tool for an agent |
 | `daemon.restart()` | the person's restart of the daemon: stops it, waits for its process, starts another and connects to it; a second call waits for the same restart; answers the new `daemon.json` without its token. Refused (`invalid_argument`) for a daemon in this process |
 | `daemon.stop()`, `daemon.start()`, `daemon.stopped` | the person's stop: stops the daemon and waits for its process, then does not start it again by itself (no reconnecting; calls that would connect fail with `disconnected`) until `daemon.start()`, `daemon.restart()` or `ready()`; `on('state')` gets `stopped`. Answers `{ stopped, others }`: the daemon it stopped (`null`: none ran) and the other apps connected to it (`null`: unknown), which may start it again ([runtime](../../docs/integrating/runtime.md)). `start()` starts one when none runs and connects; restart, stop and start run one after another |
-| `on('artifact' \| 'shell' \| 'event' \| 'state', listener)` | artifact reports, Shell messages, every daemon event, the connection state (`connected`, `disconnected`: dropped, it reconnects; `stopped`: `daemon.stop()`) |
+| `on('artifact' \| 'shell' \| 'event' \| 'state', listener)` | artifact reports (title, type and its name, the template it was made with: `templateNameIn(template, language)` names it in your app's language, thumbnail), Shell messages (and `view_ended`, once connected again, for each view that could not be taken back: feature `view.resume`), every daemon event, the connection state (`connected`, `disconnected`: dropped, it reconnects; `stopped`: `daemon.stop()`) |
 | `close()` | closes the connection for good |
+
+`PLUGIN_SWITCH` (`OPEN_ARTIFACTS_PLUGIN`), set to `off` in the environment of an agent app you start, keeps that app's own
+Open Artifacts plugin out of the session ([guide](../../docs/integrating/host-app.md#when-you-run-another-agent-app));
+`pluginOff(env)` reads it.
 
 ### Answering pages' model calls
 
@@ -234,17 +238,20 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
 ## Entry points
 
 - `.`: `createHarness`, `HarnessClient`, `NO_REPLY`, `SAMPLE_REFUSAL_CODES`, `MCP_REFUSAL_CODES`, `MEDIA_REFUSAL_CODES`, `mediaCapsOf`, `ensureDaemon`, `readDaemon`, `daemonHealth`, `restartDaemon`, `stopDaemon`, `api`, `declareHost`, `hostDigest`, `isOlderVersion`, `openArtifactsHome`,
-  the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …) and copies (`keepRuntimeCopy`), `remoteGate`, `contextBlock`,
+  the runtime choice (`selectRuntime`, `rankRuntimes`, `runtimeCandidates`, …) and copies (`keepRuntimeCopy`), `packRuntime` (a runtime folder with only the built-in types you name, for your app's
+  package: [runtime guide](../../docs/integrating/runtime.md#only-the-types-you-offer)), `remoteGate`, `contextBlock`,
   `installSkill`, `renderSkill`, `commands`.
 - `./testing`: `startFakeDaemon` (with `sample()` and `sampleDeltas` for `sample.create`, `mcpCall()` for `mcp.callTool`, `media()` and `mediaProgress` for `media.create` (`{ files: 'url' }` hands only addresses), `installRequest()` for `install.request` (with the option `host`), `startSession()` for `session.start`, and `sessionModels()` for `session.models`).
 - `./embed`: browser code with no Node imports, for the app's renderer: `embedArtifact` (a Shell page in an iframe or a
   top-level view; `switcher` hides the Shell's artifact switcher, `home` puts a home button that calls `onClose` in
   place of its close button, `onOpenBrowser` gets the title menu's "Open in browser" in place of "Open in new tab",
-  `onSaved` and `saved` give the page's save state, `onModelUse` and `onModelNotice` what the hidden Shell bar's AI
+  `onSaved` and `saved` give the page's save state, `onViewEnded` says that a top-level view ended and could
+  not be taken back after a restart (ask for a new one with `harness.view`), `onModelUse` and `onModelNotice` what the hidden Shell bar's AI
   mark and notice would show, `sidebar`, `setSidebar` and `onSidebar` let a page hide and show the app's sidebar with
-  its own side panel) and
+  its own side panel, `language` and `setLanguage` show the page in the app's language) and
   `embedLibrary` (the home page, or with `view: 'templates'` its Templates view alone; with `onOpenArtifact` and
-  `onMessage`, a template starts in the conversation beside it). Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.
+  `onMessage`, a template starts in the conversation beside it; `language` as above). `withLanguage(url, language)` puts the language on
+  the address of a view that loads by itself. Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.
   This preserves a Motion version and watch mode or a dashboard card. To edit a dashboard at a card, load the
   base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
   view. Clear the previous place on an empty hash.

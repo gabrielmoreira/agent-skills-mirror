@@ -122,7 +122,9 @@ adapter declares `caps.sessions.start` is asked with `session.start` instead.
 {
   "start": {
     "command": ["${env:OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI}", "~/.gemini/antigravity/bin/agentapi",
-                ["/Applications/Antigravity.app/Contents/Resources/bin/language_server", "agentapi"]],
+                ["~/AppData/Local/Programs/antigravity/resources/bin/language_server.exe", "agentapi"],
+                ["/Applications/Antigravity.app/Contents/Resources/bin/language_server", "agentapi"],
+                ["C:/Program Files/antigravity/resources/bin/language_server.exe", "agentapi"]],
     "args": ["new-conversation", ["--model=${model}"], ["--title=${title}"], "--", "${text}"],
     "envFile": { "dir": "~/.gemini/antigravity/daemon", "pattern": "^hub_\\d+\\.json$", "pid": "pid" },
     "env": { "ANTIGRAVITY_LS_ADDRESS": "127.0.0.1:${file.httpPort}", "ANTIGRAVITY_CSRF_TOKEN": "${file.csrfToken}" },
@@ -155,11 +157,12 @@ Like `nudge`, `start` is read only from a shipped profile or the person's own fi
 an adapter reports in `hello` is dropped and never run.
 
 Shipped: `antigravity`, the example above (`agentapi new-conversation [--model=<id>] [--title=<title>] -- <text>`,
-pointed at the running app by its hub file). It offers the models Antigravity's own model picker lists (Gemini 4 Neon,
-Carbon and Hydrogen at their thinking levels, for example), in its order, asked of the app's language server
-(`GetAvailableModels`, its `agentModelSorts`); when that does not answer, Antigravity's own tiers, Flash Lite, Flash and
-Pro. The conversation id the command prints becomes the owner; the conversation's hooks then register it with the daemon as any
-conversation's do. Checked by hand against Antigravity 2.37.0 on macOS; not on Windows or Linux.
+pointed at the running app by its hub file). On Windows, where `agentapi` is a `.bat` and so never runs, the app's own
+`language_server.exe` runs with `agentapi` as its first argument. It offers the models Antigravity's own model picker
+lists (Gemini 4 Neon, Carbon and Hydrogen at their thinking levels, for example), in its order, asked of the app's
+language server (`GetAvailableModels`, its `agentModelSorts`); when that does not answer, Antigravity's own tiers, Flash
+Lite, Flash and Pro. The conversation id the command prints becomes the owner; the conversation's hooks then register it with the daemon as any
+conversation's do. Checked by hand against Antigravity 2.37.0 on macOS and 2.43.1 on Windows 11; not on Linux.
 
 ### `link`
 

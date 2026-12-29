@@ -10,7 +10,8 @@ The output feeds autolayout.py:
   python3 autolayout.py graph.json -o erd.drawio
 
 Understood per table: column name + type, inline ``PRIMARY KEY`` /
-``REFERENCES tab(col)``, table-level ``PRIMARY KEY (...)`` and
+``REFERENCES tab(col)``, table-level ``[CONSTRAINT x] PRIMARY KEY (...)``
+(also ``CLUSTERED`` / ``USING BTREE`` before the list) and
 ``[CONSTRAINT x] FOREIGN KEY (col) REFERENCES tab(col)``. Quoted identifiers
 ("t", `t`, [t]) and ``schema.table`` prefixes are normalized; edges land only
 on tables defined in the scanned files. Single-quoted strings are not scanned,
@@ -41,7 +42,13 @@ _CREATE = re.compile(r"\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w.\"`\[\]]
                      re.I)
 _FK = re.compile(r"FOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+([\w.\"`\[\]]+)\s*(?:\(([^)]+)\))?",
                  re.I)
-_PK = re.compile(r"PRIMARY\s+KEY\s*\(([^)]+)\)", re.I)
+# Table-level primary key, with or without a constraint name (which may be quoted).
+# Options may precede the column list (CLUSTERED, USING BTREE), and a column may
+# carry a prefix length: PRIMARY KEY (name(10), id).
+_PK = re.compile(r'\s*(?:CONSTRAINT\s*(?:"(?:[^"]|"")*"|`(?:[^`]|``)*`|\[[^\]]*\]|[^\s"`\[]+\s)?\s*)?'
+                 r"PRIMARY\s+KEY\b[^()]*\(((?:[^()]|\([^()]*\))+)\)", re.I)
+# Column name at the start of a key part; ASC / DESC or a prefix length may follow.
+_KEY_COLUMN = re.compile(r'\s*("(?:[^"]|"")*"|`(?:[^`]|``)*`|\[[^\]]*\]|[^\s"`\[(]+)')
 _INLINE_REF = re.compile(r"\bREFERENCES\s+([\w.\"`\[\]]+)", re.I)
 # Column name (a quoted name may hold spaces) and the type word after it.
 _COLUMN_HEAD = re.compile(r'("(?:[^"]|"")*"|`(?:[^`]|``)*`|\[[^\]]*\]|[^\s"`\[]\S*(?=\s))\s*(\S+)')
@@ -159,9 +166,10 @@ def parse_tables(text):
                 for col in fk.group(1).split(","):
                     fks.append((ident(col), ident(fk.group(2))))
                 continue
-            pk = _PK.search(item)
-            if pk and _SKIP.match(item) is None and item.upper().lstrip().startswith("PRIMARY"):
-                pks.update(ident(c) for c in pk.group(1).split(","))
+            pk = _PK.match(item)
+            if pk:
+                parts = map(_KEY_COLUMN.match, split_columns(pk.group(1)))
+                pks.update(ident(c.group(1)) for c in parts if c)
                 continue
             if _SKIP.match(item):
                 continue

@@ -19,20 +19,21 @@ The private bundle lives under `usr/share/netdata/java`.
 The source installer must run as root to set up privileges. It grants `java.plugin` the file capability
 `cap_net_bind_service=p`, which needs `setcap` from the `libcap` tools. The plugin receives the exports on the reserved
 port 338 of `127.0.0.1`, so that no ordinary account can open it while Netdata is stopped. Without the capability, the
-plugin starts but an enabled job fails.
+plugin starts and lists JVMs, but jobs with `load: runtime` fail.
 
 Use a root-owned installation prefix. The helper and every directory above it must be free of symlinks and group or other
 write access.
 
-Two stock configuration files install under `usr/lib/netdata/conf.d`.
+Three stock configuration files install under `usr/lib/netdata/conf.d`.
 
 - [`java.conf`](../../src/go/plugin/java/config/java.conf) enables the plugin and its module.
-- [`java/java.conf`](../../src/go/plugin/java/config/java/java.conf) holds the Java job.
+- [`java/java.conf`](../../src/go/plugin/java/config/java/java.conf) contains only commented example jobs.
+- [`java/sd/jvm.conf`](../../src/go/plugin/java/config/java/sd/jvm.conf) creates one job with `load: never` for each Java
+  application.
 
-The stock job leaves live instrumentation off, so building or installing this plugin does not instrument applications on
-a fresh install. Use the matching Agent build for saved configuration restore. Review
-[configuration and permissions](../../src/go/plugin/java/README.md) before opting in through the UI or the user
-configuration file.
+A job with `load: never` only counts JVMs, so building or installing this plugin does not instrument applications on a
+fresh install. Use the matching Agent build for saved configuration restore. Review
+[configuration and permissions](../../src/go/plugin/java/README.md) before changing a job or the rule.
 
 ## Rebuilding the private bundle
 
@@ -54,11 +55,11 @@ following.
   in `runtime/legal` and the
   [OpenTelemetry release](https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/c220c0c83d8bdf04be7d41276624dfb83b1c91fd)
   license and embedded `META-INF/licenses` report.
-- Run `python3 packaging/installer/tests/test_java_delivery.py -v` on Linux. Verify a fresh source installation leaves
-  monitoring off. Repeat live monitoring tests with isolated applications.
+- Run `python3 packaging/installer/tests/test_java_delivery.py -v` on Linux. Verify that a fresh source installation loads
+  no agent. Repeat live monitoring tests with isolated applications.
 - Replace `java.plugin` with a copy of the same version during collection. A copy loses the file capability, so grant it
-  again with `setcap cap_net_bind_service=p`. Check that restarting Netdata restores application metrics without a
-  second agent load in the running JVM.
+  again with `setcap cap_net_bind_service=p java.plugin`. Check that restarting Netdata restores application metrics
+  without a second agent load in the running JVM.
 
 ## Running the standalone Java tests
 

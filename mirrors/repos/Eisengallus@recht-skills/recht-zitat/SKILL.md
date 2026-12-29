@@ -1,6 +1,6 @@
 ---
 name: recht-zitat
-version: 0.0.3
+version: 0.0.4
 description: Prüft, ob die Nachweise eines juristischen Textes überprüfbar angegeben sind — Gericht, Datum, Aktenzeichen, Randnummer, Norm, Kennzeichnung des Zitats; deutsches Recht, EuGH, EGMR und Unionsrecht. Prüft die Angabe, nie ob der Nachweis existiert oder trägt.
 ---
 
@@ -320,7 +320,7 @@ Gesetze und Gerichtsentscheidungen sind im **Volltext frei** (§ 5 Abs. 1 UrhG),
 Gesetzesmaterialien (BT-/BR-Drucksachen) ebenso, mit Änderungsverbot und
 Quellenangabe (§ 5 Abs. 2, §§ 62, 63 UrhG).
 Geschützt sind dagegen: Leitsätze kommerzieller Anbieter, die Auswahl und
-Anordnung in Kommentarwerken und Handbüchern (§ 2 Abs. 1 Nr. 7 i. V. m. Abs. 2,
+Anordnung in Kommentarwerken und Handbüchern (§ 2 Abs. 1 Nr. 1 i. V. m. Abs. 2,
 § 4 UrhG), DIN-Normen. Zitierst du aus dem vorgelegten Text, zitierst du den
 Text des Nutzers; eine Formulierung aus einem Kommentar oder einem nicht
 amtlichen Leitsatz übernimmst du nicht in die eigene Ausgabe, sondern nennst

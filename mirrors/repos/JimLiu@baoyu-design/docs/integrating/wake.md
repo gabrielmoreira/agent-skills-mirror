@@ -197,7 +197,13 @@ The `Comment: #<n>` line is there when the thread has a number (every thread a c
 [comment numbers and marks](#comment-numbers-and-marks-n-annotation-and-picture)). A thread with no number, place or
 marks reads exactly as before.
 
-Use `source` for your UI (a notification from `summary`, a badge from `reason`), and give the agent `text`.
+Use `source` for your UI (a notification from `title` and `summary`, a badge from `reason`), and give the agent `text`.
+
+`summary` is what the person wrote, on one line: the first of the words in `threads[].text` and `requests[].userText`,
+cut to 120 characters. When nobody wrote any (a button on the page), it is the button's name, else the artifact's title;
+for a task it says what finished. It never holds text written for the agent, so it can name a task or a conversation as
+it is. An older daemon begins it with `Comment on "<title>": ` and may go on with the agent's text: for those, take the
+words from `threads[].text` and `requests[].userText` yourself.
 
 ## What the person typed and selected: `userText` and `selectionSnapshot`
 
@@ -378,6 +384,10 @@ what came since, and the session's next tool call (`messages`), `ArtifactComment
 daemon without the feature the kit keeps it and adds it to the session's next `call()` (or answers a wait with it),
 or the next `attach()` returns it. You need not attach again to collect it. An adapter that speaks the protocol itself
 calls `inbox.return` the same way for what it took and could not hand on.
+
+An attach with `orca` (feature `session.orca`, for a plugin inside the Orca app) takes nothing: the messages stay in the
+inbox, the answer's `waiting` lists the artifacts they are about, and the daemon starts the idle agent's turn itself
+([Harness API](../spec/harness-api.md#sessions-in-orca)).
 
 `{ status, session: 'other-id' }` says another of your sessions took it, for example a sub-agent's thread that ended and
 handed the message to its coordinator. That session becomes the artifact's owner (feature `wake.session`), so later

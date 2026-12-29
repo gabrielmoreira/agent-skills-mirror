@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sergeyklay/.agents` — 26 default patterns, 0 followed patterns, 192 file(s) materialized.
+Mirror of `sergeyklay/.agents` — 26 default patterns, 0 followed patterns, 193 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sergeyklay/.agents` — 26 default patterns, 0 followed patterns, 192
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 192 |
+| Files         | 193 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -222,35 +222,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 161 | ✓ | [`.agents/skills/test-go/references/error-testing-patterns.md`](.agents/skills/test-go/references/error-testing-patterns.md) |
 | 162 | ✓ | [`.agents/skills/test-go/references/integration-tests.md`](.agents/skills/test-go/references/integration-tests.md) |
 | 163 | ✓ | [`.agents/skills/test-go/references/test-doubles.md`](.agents/skills/test-go/references/test-doubles.md) |
-| 164 | ✓ | [`.agents/skills/test-go/SKILL.md`](.agents/skills/test-go/SKILL.md) |
-| 165 | ✓ | [`.agents/skills/test-ts/assets/vitest.config.ts`](.agents/skills/test-ts/assets/vitest.config.ts) |
-| 166 | ✓ | [`.agents/skills/test-ts/assets/vitest.setup.ts`](.agents/skills/test-ts/assets/vitest.setup.ts) |
-| 167 | ✓ | [`.agents/skills/test-ts/references/mocking-patterns.md`](.agents/skills/test-ts/references/mocking-patterns.md) |
-| 168 | ✓ | [`.agents/skills/test-ts/references/rsc-patterns.md`](.agents/skills/test-ts/references/rsc-patterns.md) |
-| 169 | ✓ | [`.agents/skills/test-ts/SKILL.md`](.agents/skills/test-ts/SKILL.md) |
-| 170 | ✓ | [`.agents/skills/verify-impl/assets/remediation-plan-template.md`](.agents/skills/verify-impl/assets/remediation-plan-template.md) |
-| 171 | ✓ | [`.agents/skills/verify-impl/assets/review-summary-template.md`](.agents/skills/verify-impl/assets/review-summary-template.md) |
-| 172 | ✓ | [`.agents/skills/verify-impl/references/cross-cutting-checks.md`](.agents/skills/verify-impl/references/cross-cutting-checks.md) |
-| 173 | ✓ | [`.agents/skills/verify-impl/references/requirement-taxonomy.md`](.agents/skills/verify-impl/references/requirement-taxonomy.md) |
-| 174 | ✓ | [`.agents/skills/verify-impl/references/severity-rubric.md`](.agents/skills/verify-impl/references/severity-rubric.md) |
-| 175 | ✓ | [`.agents/skills/verify-impl/SKILL.md`](.agents/skills/verify-impl/SKILL.md) |
-| 176 | ✓ | [`.agents/skills/vet-dependency/references/ecosystems.md`](.agents/skills/vet-dependency/references/ecosystems.md) |
-| 177 | ✓ | [`.agents/skills/vet-dependency/references/forges.md`](.agents/skills/vet-dependency/references/forges.md) |
-| 178 | ✓ | [`.agents/skills/vet-dependency/SKILL.md`](.agents/skills/vet-dependency/SKILL.md) |
-| 179 | ✓ | [`.agents/skills/writing-plans/assets/plan-template.md`](.agents/skills/writing-plans/assets/plan-template.md) |
-| 180 | ✓ | [`.agents/skills/writing-plans/references/output-style-rules.md`](.agents/skills/writing-plans/references/output-style-rules.md) |
-| 181 | ✓ | [`.agents/skills/writing-plans/references/phase-structure.md`](.agents/skills/writing-plans/references/phase-structure.md) |
-| 182 | ✓ | [`.agents/skills/writing-plans/references/philosophy-checklist.md`](.agents/skills/writing-plans/references/philosophy-checklist.md) |
-| 183 | ✓ | [`.agents/skills/writing-plans/scripts/validate_plan.py`](.agents/skills/writing-plans/scripts/validate_plan.py) |
-| 184 | ✓ | [`.agents/skills/writing-plans/SKILL.md`](.agents/skills/writing-plans/SKILL.md) |
-| 185 | ✓ | [`.agents/skills/writing-specs/assets/spec-template.md`](.agents/skills/writing-specs/assets/spec-template.md) |
-| 186 | ✓ | [`.agents/skills/writing-specs/references/analysis-protocol.md`](.agents/skills/writing-specs/references/analysis-protocol.md) |
-| 187 | ✓ | [`.agents/skills/writing-specs/references/authoring-procedure.md`](.agents/skills/writing-specs/references/authoring-procedure.md) |
-| 188 | ✓ | [`.agents/skills/writing-specs/references/project-context.md`](.agents/skills/writing-specs/references/project-context.md) |
-| 189 | ✓ | [`.agents/skills/writing-specs/references/quality-checklist.md`](.agents/skills/writing-specs/references/quality-checklist.md) |
-| 190 | ✓ | [`.agents/skills/writing-specs/scripts/validate_spec.py`](.agents/skills/writing-specs/scripts/validate_spec.py) |
-| 191 | ✓ | [`.agents/skills/writing-specs/SKILL.md`](.agents/skills/writing-specs/SKILL.md) |
-| 192 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 164 | ✓ | [`.agents/skills/test-go/references/waiting-for-events.md`](.agents/skills/test-go/references/waiting-for-events.md) |
+| 165 | ✓ | [`.agents/skills/test-go/SKILL.md`](.agents/skills/test-go/SKILL.md) |
+| 166 | ✓ | [`.agents/skills/test-ts/assets/vitest.config.ts`](.agents/skills/test-ts/assets/vitest.config.ts) |
+| 167 | ✓ | [`.agents/skills/test-ts/assets/vitest.setup.ts`](.agents/skills/test-ts/assets/vitest.setup.ts) |
+| 168 | ✓ | [`.agents/skills/test-ts/references/mocking-patterns.md`](.agents/skills/test-ts/references/mocking-patterns.md) |
+| 169 | ✓ | [`.agents/skills/test-ts/references/rsc-patterns.md`](.agents/skills/test-ts/references/rsc-patterns.md) |
+| 170 | ✓ | [`.agents/skills/test-ts/SKILL.md`](.agents/skills/test-ts/SKILL.md) |
+| 171 | ✓ | [`.agents/skills/verify-impl/assets/remediation-plan-template.md`](.agents/skills/verify-impl/assets/remediation-plan-template.md) |
+| 172 | ✓ | [`.agents/skills/verify-impl/assets/review-summary-template.md`](.agents/skills/verify-impl/assets/review-summary-template.md) |
+| 173 | ✓ | [`.agents/skills/verify-impl/references/cross-cutting-checks.md`](.agents/skills/verify-impl/references/cross-cutting-checks.md) |
+| 174 | ✓ | [`.agents/skills/verify-impl/references/requirement-taxonomy.md`](.agents/skills/verify-impl/references/requirement-taxonomy.md) |
+| 175 | ✓ | [`.agents/skills/verify-impl/references/severity-rubric.md`](.agents/skills/verify-impl/references/severity-rubric.md) |
+| 176 | ✓ | [`.agents/skills/verify-impl/SKILL.md`](.agents/skills/verify-impl/SKILL.md) |
+| 177 | ✓ | [`.agents/skills/vet-dependency/references/ecosystems.md`](.agents/skills/vet-dependency/references/ecosystems.md) |
+| 178 | ✓ | [`.agents/skills/vet-dependency/references/forges.md`](.agents/skills/vet-dependency/references/forges.md) |
+| 179 | ✓ | [`.agents/skills/vet-dependency/SKILL.md`](.agents/skills/vet-dependency/SKILL.md) |
+| 180 | ✓ | [`.agents/skills/writing-plans/assets/plan-template.md`](.agents/skills/writing-plans/assets/plan-template.md) |
+| 181 | ✓ | [`.agents/skills/writing-plans/references/output-style-rules.md`](.agents/skills/writing-plans/references/output-style-rules.md) |
+| 182 | ✓ | [`.agents/skills/writing-plans/references/phase-structure.md`](.agents/skills/writing-plans/references/phase-structure.md) |
+| 183 | ✓ | [`.agents/skills/writing-plans/references/philosophy-checklist.md`](.agents/skills/writing-plans/references/philosophy-checklist.md) |
+| 184 | ✓ | [`.agents/skills/writing-plans/scripts/validate_plan.py`](.agents/skills/writing-plans/scripts/validate_plan.py) |
+| 185 | ✓ | [`.agents/skills/writing-plans/SKILL.md`](.agents/skills/writing-plans/SKILL.md) |
+| 186 | ✓ | [`.agents/skills/writing-specs/assets/spec-template.md`](.agents/skills/writing-specs/assets/spec-template.md) |
+| 187 | ✓ | [`.agents/skills/writing-specs/references/analysis-protocol.md`](.agents/skills/writing-specs/references/analysis-protocol.md) |
+| 188 | ✓ | [`.agents/skills/writing-specs/references/authoring-procedure.md`](.agents/skills/writing-specs/references/authoring-procedure.md) |
+| 189 | ✓ | [`.agents/skills/writing-specs/references/project-context.md`](.agents/skills/writing-specs/references/project-context.md) |
+| 190 | ✓ | [`.agents/skills/writing-specs/references/quality-checklist.md`](.agents/skills/writing-specs/references/quality-checklist.md) |
+| 191 | ✓ | [`.agents/skills/writing-specs/scripts/validate_spec.py`](.agents/skills/writing-specs/scripts/validate_spec.py) |
+| 192 | ✓ | [`.agents/skills/writing-specs/SKILL.md`](.agents/skills/writing-specs/SKILL.md) |
+| 193 | ✓ | [`AGENTS.md`](AGENTS.md) |
 
 ---
 

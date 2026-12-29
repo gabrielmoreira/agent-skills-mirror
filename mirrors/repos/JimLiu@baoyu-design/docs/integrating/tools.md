@@ -16,6 +16,10 @@ carries when no daemon answers. Run them with `call(name, args, caller)` (`tools
 | `ArtifactData` | `get`, `list`, `query`, `set`, `update`, `delete`, `str_replace`, `batch` | the documents of types that keep a store (boards, dashboards, films) |
 | `ArtifactComments` | `read`, `reply`, `resolve`, `reopen`, `wait` | the comment threads on a page; `thread_id` takes an id, a unique prefix or a number (`"#12"`), and `read` answers each thread's number `n` and a message's `annotation` (marks, and `picture`: a PNG in the artifact folder, an absolute path on this computer; through a site's remote MCP, its path under the artifact folder). A thread the person did not send to the agent takes a reply, `resolve` or `reopen` only with `asked_in: "chat"`: the agent's word that the person asked for it in the conversation |
 
+For a local doc, `Artifact {action: "read", url}` returns `send_targets` and `send_hint` before the file list.
+Both this summary and [the full send form](../agent-guide.md#sending-a-doc-to-another-service-send) report
+`allowed: false` for every target when the session has `modify: false`. Checking targets needs no write permission.
+
 ### Version history
 
 `Artifact {action: "history", url, all?}` lists an artifact's versions, newest first, with the numbers the page's History

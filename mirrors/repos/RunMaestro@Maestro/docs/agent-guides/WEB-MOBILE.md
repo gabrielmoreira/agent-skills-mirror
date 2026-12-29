@@ -148,6 +148,20 @@ These rules keep the clients in sync:
   leaves the desktop free to save the conversation again, and closing the last
   tab in both clients would mint two different replacement ids. Failed delivery
   preserves the browser tab and draft and shows a retryable error.
+- **A name, star or unread mark made in the browser goes through the desktop
+  too.** `renameTabThroughDesktop()`, `starTabThroughDesktop()` and
+  `markTabUnreadThroughDesktop()` (`src/renderer/services/desktopTabEdit.ts`)
+  show the edit at once, send it through `web.requestRenameTab` /
+  `web.requestStarTab` / `web.requestMarkTabUnread`, and put the old value back
+  if the desktop refuses. Automatic tab names use the same path. A dot cleared
+  by looking at the tab stays local. A snooze does NOT reach the desktop, so its
+  tab comes back with the next frame.
+- **A `tabs_changed` frame is the whole inventory, not a list of changes.** It is
+  sent when any tab of the agent changes, so `reconcileTabInventory()`
+  (`src/renderer/utils/tabHelpers/inventorySync.ts`) compares it with the last
+  frame, and keeps this client's names, stars and cleared dots when the desktop
+  only repeated its old values. The desktop can always clear a dot, except while
+  an unread mark made here is on its way (`holdUnreadMarks()`).
 - **Focus the composer INSIDE the tap, never when the round trip answers.** iOS
   raises the on-screen keyboard only for a `focus()` that runs in the user
   gesture's own call stack. Deferred into a `.then()`, the caret moves and the
@@ -243,6 +257,8 @@ Phones get the desktop renderer with a **phone layout**: fewer controls, icon-on
 
 `src/renderer/hooks/ui/useViewportBreakpoint.ts`. True for the web-desktop bundle at the `xs` breakpoint (below 640px, a phone held upright). Its CSS twin is `html[data-runtime='web-desktop'][data-bp='xs']` (the "Phone layout" section of `src/renderer/index.css`), so a surface simplified in JS and one simplified in CSS agree about when a phone is a phone.
 
+In a component, reach for the CSS twin through the `phone:` Tailwind variant (`tailwind.config.mjs`): `px-6 phone:px-3`, `phone:flex-wrap`, `phone:hidden`. Use `phone:!w-full` to beat an inline style. Take the hook only when a phone renders different CONTENT or behaves differently; a hook that only swaps class names costs a re-render for nothing.
+
 It is viewport-driven on purpose, not pointer-driven: space is the constraint, and a desktop browser squeezed to phone width gets the same layout, which is also what makes it testable without touch emulation. Touch GESTURES (long-press, swipe) gate on `isCoarsePointer()` separately, because a tablet has a finger without being short on room. The native Electron app never reports phone layout, however narrow its window.
 
 ### What changes on a phone
@@ -257,7 +273,7 @@ It is viewport-driven on purpose, not pointer-driven: space is the constraint, a
 | Auto Run toolbar and editor bar, Files toolbar | Icon + label                                                                                                                                                  | Icon only; the label lives on as the tooltip / accessible name                                                                                                                                                                                                                                            |
 | Auto Run document row                          | Dropdown + new / refresh / folder buttons                                                                                                                     | Dropdown only ("Change Folder..." stays in its footer)                                                                                                                                                                                                                                                    |
 | Composer (`InputArea`)                         | Always shown                                                                                                                                                  | Folds behind `PhoneComposerHandle` (default folded, remembered in `phone.composer.collapsed`); tap or swipe reveals it                                                                                                                                                                                    |
-| Composer toolbar (`ToolbarControls`)           | Prompt composer, attach, mic, model + effort pills, History / Access / Thinking / Enter-to-send toggles, and a send + notification-bell column beside the box | Attach, mic, send (centre), and a "..." on one row. The pencil and the bell are dropped, everything else moves into `ComposerOptionsSheet` - a half-screen bottom sheet of expandable sections                                                                                                            |
+| Composer toolbar (`ToolbarControls`)           | Prompt composer, attach, mic, model + effort pills, History / Access / Thinking / Enter-to-send toggles, and a send + notification-bell column beside the box | Attach, mic, send (centre), and a "..." on one row. The pencil and the bell are dropped, everything else moves into `ComposerOptionsSheet` - a bottom sheet with Switch Agent and Next Unread buttons above expandable sections                                                                           |
 | Modals                                         | Escape / close pill                                                                                                                                           | Same, plus a swipe down from the top band closes the top layer (`useLayerSwipeDismiss`)                                                                                                                                                                                                                   |
 | Resizable modals (`data-modal-resize-key`)     | Remembered size, clamped inside a padded overlay, resize grips                                                                                                | Full screen, no grips, no overlay padding (one CSS rule in the "Phone layout" block)                                                                                                                                                                                                                      |
 | Turn setting pills (`data-turn-setting-pill`)  | Model and effort badges in the message footer and on every queued-item row                                                                                    | Hidden by one CSS rule. Readouts, not controls: the queued card's footer is a three-column grid whose Force Send button and four-icon cluster cannot yield width, so at 390px they overflowed into the centered pills and all three groups painted on top of each other                                   |
@@ -289,14 +305,16 @@ It is viewport-driven on purpose, not pointer-driven: space is the constraint, a
 - A swipe gesture reuses the shared start guards in `src/renderer/utils/touch.ts`: `SWIPE_START_IGNORED_SELECTOR` (text fields, resize grips, `data-no-swipe-dismiss`) and, for a horizontal swipe, `swipeWouldScroll()` so a tab strip or a wide table keeps its own scroll.
 - A tab chip's menu renders through `TabOverlayPortal`; do not `createPortal` a `fixed z-[100]` shell by hand. Any OTHER surface that needs a bottom sheet uses `<PhoneBottomSheet>` directly - it is the shell `TabOverlayPortal` itself draws, so the scrim, the grip swipe, the close button and the safe-area padding are written once.
 - A three-state setting that tap-cycles beside a mouse becomes a LIST on a phone. Cycling one step per tap hides the options, offers no way back, and makes the user tap through a state they did not want (see `ComposerOptionsSheet`, which lists Access, Thinking, Effort, and Model instead of stepping them). Write the "set this mode" field patch beside the existing cycle patch in `tabHelpers/focusFields.ts` and have the cycle delegate to it, rather than adding a second copy of the invariant.
-- A control that hides its label on a phone keeps its `title` (or `aria-label`), so it keeps an accessible name and a long-press tooltip.
+- A control that hides its label on a phone keeps its `title` (or `aria-label`), so it keeps an accessible name and a long-press tooltip. In a panel header that is `<HeaderActionButton iconOnlyOnPhone>`; elsewhere wrap the label in `phone:sr-only` or `phone:hidden` plus an `aria-label`.
+- A header that can be the top row of the window renders `<SidebarOpenerButton>` (`src/renderer/components/ui/SidebarOpenerButton.tsx`). Without it a phone user who lands there cannot reach the Left Bar.
+- A native `<select>` is as wide as its longest option. Beside other controls, give it `min-w-0` and let it shrink.
 - Any keyboard-only hint (a chord badge, a `<kbd>` keycap in a search box, an `↑↓ navigate` legend) carries `data-shortcut-hint`; the phone stylesheet hides them all. Do not gate one in JSX.
 - A readout that shares a crowded row with controls carries an attribute the phone stylesheet hides, the same way `data-shortcut-hint` works: `data-turn-setting-pill` retires the model and effort badges. Hide the readout, keep every control - a control is narrowed (icon-only, label into the tooltip) rather than dropped.
 - **A fixed pixel width in a layout rule is what overflows a phone**, and it fails in three shapes that all read as one bug (the tab scrolls sideways and the values are unreadable): a `minmax(440px, 1fr)` grid floor produces a 440px track in a 340px column, so floor it at `min(<width>, 100%)`; a `repeat(<n>, 1fr)` with a hard-coded `n` has no responsive rung at all, so use `auto-fit` over a floor; and a row of `w-44` + `whitespace-nowrap` + gaps can add up to more than the screen before the flexible child gets any, so wrap it below `sm`. Measure rather than eyeball: compare the scroll container's `scrollWidth` to its `clientWidth` per tab, then report the outermost element whose `right` exceeds the container's.
 - A metric tile that TRUNCATES its value needs a column rung one step earlier than one that wraps. Two Auto Run tiles in a phone's content column rendered `4h 3...` and `10m ...`, which is the whole point of the tile gone; a wrapping card merely gets taller.
 - A modal that should fill a phone needs nothing: passing a `resizeKey` (or stamping `data-modal-resize-key`) is what the phone stylesheet keys on, for the full-screen size AND for the status-bar / home-indicator padding on the overlay (`:has(> [data-modal-resize-key])`). A bespoke `fixed inset-0` shell no longer has to carry `.modal-overlay` to get the padding - nine of them did not, and each floated with a dead band above and below and its top edge under the iOS status-bar layer that swallows taps. A small dialog that should stay a dialog passes no key.
 - A control whose only pointer path is a double-click gets a single-tap path under `isCoarsePointer()`. A finger cannot double-tap (iOS reserves the gesture and the home-screen web app never dispatches `dblclick`), and a phone has no Enter key, so the surface opens and then answers every tap with nothing. Where a click was inert, the coarse branch accepts on the first click (`SlashCommandPopover`, `ParquetGrid`, `CsvTableRenderer`); where the first click has a job, it accepts on the second tap of the row already picked (`ModelEffortModal`). The mouse path is unchanged. Test it with `setCoarsePointer()` / `restorePointer()` from `src/__tests__/helpers/mockPointer.ts`.
-- There is no 44px tap-target floor. `src/web/index.css` declares one on every button under 767px, but nothing imports that file - the web-desktop bundle loads only `src/renderer/index.css` - so header icons measure 26px and a tab's close x 18px. Grow a small control's hit area with a `::before` that hangs past its edges (`[data-tab-close]`, `.resize-handle`), never with a blanket `min-height`, which would stretch every dense row the codebase sizes by hand.
+- There is no 44px tap-target floor in `src/renderer/index.css`, the only stylesheet the web-desktop bundle loads, so header icons measure 26px and a tab's close x 18px. Grow a small control's hit area with a `::before` that hangs past its edges (`[data-tab-close]`, `.resize-handle`), never with a blanket `min-height`, which would stretch every dense row the codebase sizes by hand.
 - A tab chip is capped at `60vw` and only its label (`data-tab-label`) ellipsizes. Uncapped `whitespace-nowrap` labels made a chip wider than the strip between the two sticky clusters, and the keep-active-visible scroll then left the close x painted under the "+". A new chip type marks its label and its close button (`data-tab-close`) with the attributes; the rules key on those.
 - A surface that pans on drag (a canvas, a graph) opts out of the swipe-to-dismiss safety net with `data-no-swipe-dismiss` on its root.
 - Never host a gesture in an invisible `position: fixed` strip. The drawer-opening edge swipes used to live in two such strips, and the left one sat above the tab bar and swallowed every tap on the magnifier and the first chip. Gate the gesture on WHERE the touch starts instead (`useEdgeSwipeHandlers`, spread on the app shell).
@@ -466,7 +484,7 @@ page beacon its numbers to the serving host; screenshots are not needed for them
 
 ## PWA (Progressive Web App)
 
-The install prompt, offline shell, and app icons come from a small set of static assets that are the only load-bearing part of `src/web/` at runtime.
+The install prompt, offline shell, and app icons come from a small set of static assets in `src/web/`.
 
 ### Assets - `src/web/public/`
 
@@ -477,7 +495,7 @@ src/web/public/
 └── icons/              # icon-72x72 ... icon-512x512 (8 sizes)
 ```
 
-The web-desktop Vite config sets `publicDir: src/web/public`, so a `build:web-desktop` copies these into `dist/web-desktop/` alongside the app. This is the ONLY surviving consumer of `src/web/public/`.
+The web-desktop Vite config sets `publicDir: src/web/public`, so a `build:web-desktop` copies these into `dist/web-desktop/` alongside the app. This is the only consumer of `src/web/public/`.
 
 ### Serving
 
@@ -489,7 +507,7 @@ The web-desktop Vite config sets `publicDir: src/web/public`, so a `build:web-de
 
 `registerServiceWorker()` (called from `bootstrap.ts`) reads the security token from `window.__MAESTRO_CONFIG__` and registers `/$TOKEN/sw.js` at scope `/$TOKEN/`. It swallows its own failures (unsupported browser, registration error) so it never affects boot. Its only dependency inside `src/web/` is `src/web/utils/logger.ts`.
 
-**Load-bearing subset of `src/web/`:** `public/`, `utils/serviceWorker.ts`, and its transitive dep `utils/logger.ts`. Everything else under `src/web/` (`components/`, most of `hooks/` and `utils/`, `constants/`) is orphaned dead code after the legacy mobile retirement; nothing outside `src/web/` imports it. It is a candidate for a future sweep.
+**All of `src/web/`:** `public/`, `utils/serviceWorker.ts`, and its dependency `utils/logger.ts`. Do not add browser UI here; it belongs in `src/renderer/`.
 
 ---
 
@@ -542,6 +560,8 @@ Phase 06 retired it in three steps:
 1. **Inventory (step 1):** cataloged every reference to the mobile app outside `src/web/`, with a keep/remove verdict (preserved below).
 2. **Deletion (step 2):** `git rm -r src/web/mobile`; removed the four orphaned hoisted hooks from `src/web/hooks/`; removed the mobile entry points (`src/web/{App.tsx,main.tsx,index.html,index.ts}`); removed npm scripts `dev:web`/`build:web`, dropped `&& npm run build:web` from `build`, and deleted `vite.config.web.mts`; removed the legacy `dist/web/assets/` static mount. To keep the PWA alive, the asset source was repointed: the web-desktop Vite config gained `publicDir: src/web/public`, and `resolveWebAssetsPath()` now probes `manifest.json` in the web-desktop bundle instead of the retired `dist/web` directory.
 3. **Documentation (step 3):** this rewrite.
+
+The leftovers that nothing imported (`src/web/{components,constants,hooks}`, `index.css`, and `utils/{config,cssCustomProperties,index,viewState}.ts`, with their tests) were deleted on 2026-12-28.
 
 ### Retirement inventory (references outside `src/web/`)
 

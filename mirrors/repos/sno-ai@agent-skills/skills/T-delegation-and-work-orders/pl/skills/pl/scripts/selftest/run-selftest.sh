@@ -234,6 +234,21 @@ if [[ "$status" -ne 3 ]] || ! grep -Fxq '  evil.md' "$test_dir/stdout"; then
     exit 1
 fi
 
+quote_repo="$test_dir/quote-repo"
+mkdir -p "$quote_repo/docs"
+git -C "$quote_repo" init -q
+printf 'x\n' > "$quote_repo/docs/a\"b.md"
+git -C "$quote_repo" add -A
+git -C "$quote_repo" -c user.name=t -c user.email=t@example.com commit -qm 'add quoted filename'
+status=0
+bash "$selftest_dir/../fence-check.sh" --repo "$quote_repo" --commit HEAD --fence "$test_dir/docs.fence" \
+    >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+if [[ "$status" -ne 0 ]] || ! grep -q '^PASS:' "$test_dir/stdout"; then
+    printf 'fence-check.sh --commit: a quoted filename inside the fence was rejected, got exit %s\n' "$status" >&2
+    cat -- "$test_dir/stdout" "$test_dir/stderr" >&2
+    exit 1
+fi
+
 mkdir -p "$test_dir/not a repo"
 status=0
 bash "$selftest_dir/../fence-check.sh" --repo "$test_dir/not a repo" --worktree --fence "$test_dir/docs.fence" \
@@ -273,6 +288,15 @@ for flag in --journey --grace-mins --stall-mins --max-hours --gpus --tick-secs; 
     if [[ "$status" -ne 2 || -s "$test_dir/stdout" ]] ||
         ! cmp -s - "$test_dir/stderr" <<< "gpu-watch: $flag needs a value"; then
         printf 'gpu-watch.sh %s: expected exit 2, empty stdout and only the missing-value error on stderr, got exit %s\n' "$flag" "$status" >&2
+        cat -- "$test_dir/stderr" >&2
+        exit 1
+    fi
+    status=0
+    HOME="$test_dir/home" bash "$selftest_dir/../gpu-watch.sh" "$flag" "" \
+        >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+    if [[ "$status" -ne 2 || -s "$test_dir/stdout" ]] ||
+        ! cmp -s - "$test_dir/stderr" <<< "gpu-watch: $flag needs a value"; then
+        printf 'gpu-watch.sh %s "": expected exit 2, empty stdout and only the missing-value error on stderr, got exit %s\n' "$flag" "$status" >&2
         cat -- "$test_dir/stderr" >&2
         exit 1
     fi
@@ -360,6 +384,25 @@ for flag in --journey --remaining --note --class --cycle; do
     if [[ "$status" -ne 64 || -s "$test_dir/stdout" ]] ||
         ! cmp -s - "$test_dir/stderr" <<< "convergence-watch: $flag needs a value"; then
         printf 'convergence-watch.sh verdict %s: expected exit 64, empty stdout and only the missing-value error on stderr, got exit %s\n' "$flag" "$status" >&2
+        cat -- "$test_dir/stderr" >&2
+        exit 1
+    fi
+done
+
+# A count past signed 64-bit wraps in Bash arithmetic: 2^64 recorded as
+# remaining 0 and the verdict read CLOSED. Both numeric options refuse it
+# and record nothing.
+for flag_args in '--remaining 18446744073709551616' '--remaining 5 --cycle 18446744073709551617'; do
+    flag=${flag_args%% *}
+    [[ $flag_args == *--cycle* ]] && flag=--cycle
+    status=0
+    # shellcheck disable=SC2086  # the two fixed cases above, split on purpose
+    HOME="$test_dir/home" bash "$selftest_dir/../convergence-watch.sh" record --journey too-large $flag_args \
+        >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+    if [[ "$status" -ne 64 || -s "$test_dir/stdout" ]] ||
+        ! cmp -s - "$test_dir/stderr" <<< "convergence-watch: $flag is too large" ||
+        [[ -e "$test_dir/home/.local/state/convergence/too-large.jsonl" ]]; then
+        printf 'convergence-watch.sh record %s: expected exit 64, empty stdout, only the too-large error on stderr and no recorded sample, got exit %s\n' "$flag_args" "$status" >&2
         cat -- "$test_dir/stderr" >&2
         exit 1
     fi
@@ -458,6 +501,24 @@ if [[ "$(uname -s)" == Linux ]]; then
         cat -- "$test_dir/stderr" >&2
         exit 1
     fi
+fi
+
+# A directory or FIFO as --events must be refused at arm time, not at expiry.
+if [[ "$(uname -s)" == Linux ]]; then
+    mkdir -p -- "$test_dir/events-dir"
+    mkfifo -- "$test_dir/events.fifo"
+    for bad_events in "$test_dir/events-dir" "$test_dir/events.fifo"; do
+        status=0
+        HOME="$test_dir/home" timeout 5 bash "$selftest_dir/../executor-wall.sh" --spawn-id events-check \
+            --term-after 1 --kill-after 2 --events "$bad_events" \
+            >"$test_dir/stdout" 2>"$test_dir/stderr" || status=$?
+        if [[ "$status" -ne 2 ]] ||
+            ! cmp -s - "$test_dir/stderr" <<< 'executor-wall: --events must be a writable regular file'; then
+            printf 'executor-wall.sh --events %s: expected exit 2 regular-file error, got exit %s\n' "$bad_events" "$status" >&2
+            cat -- "$test_dir/stderr" >&2
+            exit 1
+        fi
+    done
 fi
 
 for flag in --repo; do

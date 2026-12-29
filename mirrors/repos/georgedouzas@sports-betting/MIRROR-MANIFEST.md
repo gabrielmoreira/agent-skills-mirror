@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `georgedouzas/sports-betting` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `georgedouzas/sports-betting` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `georgedouzas/sports-betting` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,16 +59,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/speckit-analyze/SKILL.md`](.claude/skills/speckit-analyze/SKILL.md) |
-| 2 | ✓ | [`.claude/skills/speckit-checklist/SKILL.md`](.claude/skills/speckit-checklist/SKILL.md) |
-| 3 | ✓ | [`.claude/skills/speckit-clarify/SKILL.md`](.claude/skills/speckit-clarify/SKILL.md) |
-| 4 | ✓ | [`.claude/skills/speckit-constitution/SKILL.md`](.claude/skills/speckit-constitution/SKILL.md) |
-| 5 | ✓ | [`.claude/skills/speckit-converge/SKILL.md`](.claude/skills/speckit-converge/SKILL.md) |
-| 6 | ✓ | [`.claude/skills/speckit-implement/SKILL.md`](.claude/skills/speckit-implement/SKILL.md) |
-| 7 | ✓ | [`.claude/skills/speckit-plan/SKILL.md`](.claude/skills/speckit-plan/SKILL.md) |
-| 8 | ✓ | [`.claude/skills/speckit-specify/SKILL.md`](.claude/skills/speckit-specify/SKILL.md) |
-| 9 | ✓ | [`.claude/skills/speckit-tasks/SKILL.md`](.claude/skills/speckit-tasks/SKILL.md) |
-| 10 | ✓ | [`.claude/skills/speckit-taskstoissues/SKILL.md`](.claude/skills/speckit-taskstoissues/SKILL.md) |
+| 1 | ✓ | [`.claude/skills/openspec-apply-change/SKILL.md`](.claude/skills/openspec-apply-change/SKILL.md) |
+| 2 | ✓ | [`.claude/skills/openspec-archive-change/SKILL.md`](.claude/skills/openspec-archive-change/SKILL.md) |
+| 3 | ✓ | [`.claude/skills/openspec-bulk-archive-change/SKILL.md`](.claude/skills/openspec-bulk-archive-change/SKILL.md) |
+| 4 | ✓ | [`.claude/skills/openspec-continue-change/SKILL.md`](.claude/skills/openspec-continue-change/SKILL.md) |
+| 5 | ✓ | [`.claude/skills/openspec-explore/SKILL.md`](.claude/skills/openspec-explore/SKILL.md) |
+| 6 | ✓ | [`.claude/skills/openspec-ff-change/SKILL.md`](.claude/skills/openspec-ff-change/SKILL.md) |
+| 7 | ✓ | [`.claude/skills/openspec-new-change/SKILL.md`](.claude/skills/openspec-new-change/SKILL.md) |
+| 8 | ✓ | [`.claude/skills/openspec-onboard/SKILL.md`](.claude/skills/openspec-onboard/SKILL.md) |
+| 9 | ✓ | [`.claude/skills/openspec-propose/SKILL.md`](.claude/skills/openspec-propose/SKILL.md) |
+| 10 | ✓ | [`.claude/skills/openspec-sync-specs/SKILL.md`](.claude/skills/openspec-sync-specs/SKILL.md) |
+| 11 | ✓ | [`.claude/skills/openspec-update-change/SKILL.md`](.claude/skills/openspec-update-change/SKILL.md) |
+| 12 | ✓ | [`.claude/skills/openspec-verify-change/SKILL.md`](.claude/skills/openspec-verify-change/SKILL.md) |
 
 ---
 

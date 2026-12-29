@@ -26,7 +26,7 @@ KalarisLabs/research-agent-skills/
 ├── third_party/                   # categories, adapted-skill provenance, patches, import configuration
 ├── security/                      # network allowlist, reviewed-finding baselines
 ├── tests/                         # pytest: tooling, skill scripts, quality gates
-├── docs/                          # MkDocs site (guides, reference; per-skill pages generated)
+├── docs/                          # Mintlify site (guides, reference; per-skill pages generated)
 └── .github/                       # CI workflows, issue/PR templates, CODEOWNERS, Dependabot
 ```
 

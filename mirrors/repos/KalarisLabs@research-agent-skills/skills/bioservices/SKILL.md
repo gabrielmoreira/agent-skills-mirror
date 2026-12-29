@@ -119,15 +119,18 @@ results = k.find("compound", "Geldanamycin")  # Returns cpd:C11222
 # Get compound information with database links
 compound_info = k.get("cpd:C11222")  # Includes ChEBI links
 
-# Cross-reference KEGG → ChEMBL using UniChem
+# Cross-reference to ChEMBL using UniChem. UniChem has no match for the KEGG ID
+# itself, so use the ChEBI ID that the KEGG entry lists (CHEBI:5292 for C11222).
 u = UniChem()
-chembl_id = u.get_compound_id_from_kegg("C11222")  # Returns CHEMBL278315
+res = u.get_compounds("CHEBI:5292", "chebi")
+chembl_id = next(s["compoundId"] for s in res["compounds"][0]["sources"]
+                 if s["shortName"] == "chembl")  # CHEMBL278315
 ```
 
-**Version caveat:** the per-source `get_compound_id_from_*` helpers are gone from
-bioservices 1.16.0 — check `hasattr(u, "get_compound_id_from_kegg")` first, and
-otherwise use the current UniChem API (`u.get_compounds(compound, source_type)`
-and read `res["compounds"][0]["sources"]`). ChEMBL lookups follow the same rule:
+**Version caveat:** the per-source `get_compound_id_from_*` helpers (such as
+`get_compound_id_from_kegg`) are gone from current bioservices releases — use
+the current UniChem API (`u.get_compounds(compound, source_type)` and read
+`res["compounds"][0]["sources"]`). ChEMBL lookups follow the same rule:
 `get_molecule`, not the pre-1.6 `get_compound_by_chemblId`.
 
 **Common workflow:**
@@ -186,7 +189,10 @@ kegg_to_uniprot = u.mapping(fr="KEGG", to="UniProtKB_AC-ID", query="hsa:7535")
 # For compounds, use UniChem
 from bioservices import UniChem
 u = UniChem()
-chembl_from_kegg = u.get_compound_id_from_kegg("C11222")
+# KEGG IDs are not matched by UniChem: go through the ChEBI ID of the KEGG entry
+res = u.get_compounds("CHEBI:5292", "chebi")  # ChEBI ID of KEGG C11222
+chembl_from_chebi = next(s["compoundId"] for s in res["compounds"][0]["sources"]
+                         if s["shortName"] == "chembl")
 ```
 
 **Supported mappings (UniProt):**

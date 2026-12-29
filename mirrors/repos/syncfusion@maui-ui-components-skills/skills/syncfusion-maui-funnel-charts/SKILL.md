@@ -23,77 +23,76 @@ Use this skill when you need to:
 
 **SfFunnelChart** is a .NET MAUI control that creates beautiful funnel segments to analyze various stages in a process. Key capabilities include:
 
-- **User Interaction:** Selection, tooltips, and legend toggling
-- **Data Labels:** Display values with customizable placement and styling
-- **Legend Support:** Scrollable legends with item identification
-- **Customization:** Appearance, colors, gradients, spacing, and effects
-- **Orientation:** Vertical or horizontal funnel display
-- **Exporting:** Save charts as images
+- Use **selection, tooltips, and legend toggling** for user interaction
+- Display values as **data labels** with customizable placement and styling
+- Add **scrollable legends** with item identification
+- Customize **appearance**, colors, gradients, spacing, and effects
+- Choose vertical or horizontal funnel **orientation**
+- Save charts as images through **exporting**
 
 ## Documentation and Navigation Guide
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- NuGet package installation (`Syncfusion.Maui.Charts`)
-- Basic SfFunnelChart implementation (XAML and C#)
-- Creating view models and data models
-- Data binding with ItemsSource, XBindingPath, YBindingPath
-- Adding title, legend, tooltips, and data labels
-- Complete working example
+- Install the NuGet package (`Syncfusion.Maui.Charts`)
+- Create a basic SfFunnelChart implementation (XAML and C#)
+- Create view models and data models
+- Bind data with ItemsSource, XBindingPath, YBindingPath
+- Add title, legend, tooltips, and data labels
+- Follow the complete working example
 
 ### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
-- Enabling data labels (ShowDataLabels property)
-- Label placement options (Auto, Inner, Center, Outer)
-- Context configuration (XValue, YValue display)
-- Label style customization (font, colors, margins, borders)
-- UseSeriesPalette for segment-colored labels
+- Enable data labels (ShowDataLabels property)
+- Choose label placement options (Auto, Inner, Center, Outer)
+- Configure context (XValue, YValue display)
+- Customize label style (font, colors, margins, borders)
+- Use UseSeriesPalette for segment-colored labels
 
 ### Appearance and Customization
 📄 **Read:** [references/appearance.md](references/appearance.md)
-- Custom PaletteBrushes for segment colors
-- Applying gradients (LinearGradientBrush, RadialGradientBrush)
-- Creating custom color schemes
-- GradientStops configuration
-- Visual design best practices
+- Set custom PaletteBrushes for segment colors
+- Apply gradients (LinearGradientBrush, RadialGradientBrush)
+- Create custom color schemes
+- Configure GradientStops
+- Follow visual design best practices
 
 ### Legend
 📄 **Read:** [references/legend.md](references/legend.md)
-- Defining and initializing ChartLegend
-- Legend visibility and placement (Top, Bottom, Left, Right)
-- Label style customization
-- Legend icon types
-- Floating legend with OffsetX/OffsetY
+- Define and initialize ChartLegend
+- Set legend visibility and placement (Top, Bottom, Left, Right)
+- Customize label style
+- Choose legend icon types
+- Configure floating legend with OffsetX/OffsetY
 - Toggle series visibility
-- Items layout and ItemTemplate
-- LegendItemCreated event
+- Customize items layout and ItemTemplate
+- Handle the LegendItemCreated event
 
 ### Tooltip
 📄 **Read:** [references/tooltip.md](references/tooltip.md)
-- Enabling tooltips (EnableTooltip property)
-- Tooltip template customization
-- Binding context and data formatting
-- Custom tooltip appearance
+- Enable tooltips (EnableTooltip property)
+- Customize the tooltip template
+- Use binding context and data formatting
+- Customize tooltip appearance
 
 ### Advanced Features
 📄 **Read:** [references/advanced-features.md](references/advanced-features.md)
-- Orientation (Vertical vs Horizontal)
-- Segment spacing configuration
-- Liquid Glass Effect implementation
-- Gap ratio and size settings
-- Visual effects and polish
+- Set orientation (Vertical vs Horizontal)
+- Configure segment spacing
+- Implement Liquid Glass Effect
+- Set gap ratio and size
+- Apply visual effects and polish
 
 ### Exporting
 📄 **Read:** [references/exporting.md](references/exporting.md)
 - Export chart as image
-- Export format options
-- Sharing and saving charts
+- Choose export format options
+- Share and save charts
 
 ### Accessibility
 📄 **Read:** [references/accessibility.md](references/accessibility.md)
-- Screen reader announcements for title, funnel layers, and legend items
-- Enabling accessibility per platform (TalkBack, VoiceOver, Narrator)
-- Keyboard navigation (Windows Narrator, macOS VoiceOver)
-- Gesture navigation (Android TalkBack, iOS VoiceOver)
-- Providing meaningful labels for informative announcements
-
+- Read about screen reader announcements for title, funnel layers, and legend items
+- Enable accessibility per platform (TalkBack, VoiceOver, Narrator)
+- Use keyboard navigation (Windows Narrator, macOS VoiceOver)
+- Use gesture navigation (Android TalkBack, iOS VoiceOver)
+- Provide meaningful labels for informative announcements

@@ -59,6 +59,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `session.may` | enforces `session.attach`'s `may` and `role` |
 | `wake.drafted` | takes the answer `drafted` |
 | `wake.held` | takes the answer `held`: the message waits in the session's inbox, and the profile's nudge is not run |
+| `session.orca` | wakes the sessions attached with `orca` in the Orca app, and answers `session.wake` ([below](#sessions-in-orca)) |
 | `wake.session` | takes `{ status, session }` and moves ownership to that session |
 | `wake.from` | puts `reason` and `from` in a wake's `source` |
 | `tools.actions` | gives each tool's `actions` (action → kind) in `tools.list` |
@@ -68,6 +69,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `runtime.update` | answers `runtime.status` and `runtime.update`, and sends `runtime/update` events |
 | `types.source` | describes types with `source` (`builtin`, `local`, `installed`) and, for an installed one, `installed_from` and `third_party_notice`, wherever types are listed and when an artifact is read; puts `third_party_notice` next to `instructions` when one is created or adopted; a project type not trusted yet gets its own `third_party_notice`, and reads of an artifact of either (`Artifact`, `ArtifactData`, `ArtifactComments`) add a page-content one |
 | `view.open` | answers `view.open`: the addresses to show one of its own artifacts in your app, with no session |
+| `view.resume` | answers `view.resume`: a top-level view goes on with your new connection |
 | `inbox.return` | answers `inbox.return`: messages you took from a session's inbox and could not hand to its agent wait there again |
 | `wake.request.parts` | may put `userText` (the person's words) and `selectionSnapshot` (what was selected at Send) on a wake's `source.requests` entries |
 | `wake.comment.marks` | may put a comment's number `n`, its `target` and `space`, its newest `annotation` (marks drawn on the artifact) and `picture` (a PNG in the artifact folder) on a wake's `source.threads` entries and on `source.requests` entries that are comments; the agent's `text` has a `Comment: #n` line and the marks in words |
@@ -78,6 +80,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `session.models` | calls `session.models` on an adapter whose caps declare `sessions.models` too, and `session.start` then carries the `model` and `effort` the person picked from its answer |
 | `media.create` | calls `media.create` on an adapter whose caps declare `media` (speech, transcripts, pictures, music, sound effects and video for artifacts), takes its `media.progress` notifications, sends `media.cancel`, and serves the call's one-time file addresses |
 | `install.request` | in the home of an app that [carries Open Artifacts](../integrating/host-app.md), calls `install.request` on that app's adapter when an agent needs a template the person decides about, and takes `install.requests` and `install.answer` |
+| `embed.language` | shows its pages in the language an app says: `lang` on their address, and `language` in [`host_hello`](embed.md#host--shell) |
 
 `session.*`, `tools.list`, `tools.call`, `agent.wrote`, `artifact.open`, `inbox.take`, `inbox.wait` and `subscribe` are
 the base protocol and need no feature.
@@ -105,15 +108,18 @@ Result: `{ protocol, daemon, connection, features }`.
 | `agentName` | string | what your app calls its agent |
 | `tools` | `'cli' \| 'mcp' \| 'native'` | how your agent reaches the tools |
 | `commands` | `{ names, menu? }` | your command names; `menu`: you list one entry per type |
-| `library` | `'home' \| 'cards' \| 'own'` | where the person finds artifacts; informational only (see below) |
+| `library` | `'home' \| 'cards' \| 'own'` | where the person finds artifacts; `cards` changes what the agent is told (see below) |
 | `sample` | `{ tiers?, images?, tools?, stream?, inherit? }` | you answer `sample.create`: a page's model round on your app's own model ([below](#samplecreate)) |
 | `mcp` | boolean | you answer `mcp.listTools` and `mcp.callTool`: you lend your app's MCP servers to pages as `host:<name>` ([below](#mcpcalltool)) |
 | `media` | `{ speech?, transcript?, image?, music?, sfx?, video?, remote? }` | you answer `media.create` for those kinds with your app's own models; each says what it can do ([below](#mediacreate)) |
 | `sessions` | `{ start?: boolean, models?: boolean }` | `start`: you take `session.start`: your app can start a new session whose first turn gets a message ([below](#sessionstart)). `models`: you also answer `session.models`: the models such a session can run on, for the person to pick one ([below](#sessionmodels)); it says nothing without `start` |
 | `installs` | boolean | you take `install.request`: your app asks the person about templates agents need. Only for the app the home belongs to ([below](#installrequest)) |
 
-`library` changes nothing the daemon or the Shell does: the daemon checks the value, records it, writes it in its log
-and in `GET /api/open-artifacts.harnesses`, and `doctor --session` prints it (`library (not said)` when it is left out).
+`library: 'cards'` changes the texts the agent gets (`skill.get`, its `prompt`, `quickstart`'s steps, the results of
+`publish` and `import`): it names an artifact by its title and gives no page address, since your app's card opens it. An
+`Artifact open` that was shown nowhere answers `{ opened: false, next }` without `view_url`, and `next` says that the
+artifact is ready and opens from its card. The other values change nothing. The daemon checks the value, records it,
+writes it in its log and in `GET /api/open-artifacts.harnesses`, and `doctor --session` prints it (`library (not said)` when it is left out).
 Artifact events, the home page and `embedLibrary` work the same with any value or none. Leave it out when your app has
 no place that lists artifacts; there is no separate value for that.
 
@@ -121,10 +127,11 @@ no place that lists artifacts; there is no separate value for that.
 
 | Method | Params | Result |
 | --- | --- | --- |
-| `session.attach` | `session`, `workspace`, `title?`, `status?` (`idle` \| `running`), `pid?`, `may?`, `role?` | `{ key, inbox }` |
+| `session.attach` | `session`, `workspace`, `title?`, `status?` (`idle` \| `running`), `pid?`, `may?`, `role?`, `orca?` | `{ key, inbox, waiting? }` |
 | `session.status` | `session`, `workspace`, `status` | `{ ok }` |
 | `session.detach` | `session`, `workspace` | `{ ok }` |
 | `session.rename` | `session`, `workspace`, `title` | `{ ok }` |
+| `session.wake` | `session`, `workspace` | `{ ok, reason? }`; feature `session.orca`, [below](#sessions-in-orca) |
 | `tools.list` | — | `{ tools }` (name, description, inputSchema, `actions`, `remoteActions`) |
 | `tools.call` | `name`, `arguments`, `caller?` | the tool's result |
 | `agent.wrote` | `paths`, `caller?` or `session`/`workspace` | `{ ok, artifacts? }` |
@@ -141,6 +148,7 @@ no place that lists artifacts; there is no separate value for that.
 | `runtime.status` | — | `RuntimeStatus` |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url` (`open-artifacts://artifact/<id>`, or this daemon's `http://<host>:<port>/a/<id>`) | `{ url, view_url, title?, view?, embed_url?, remote? }`: what `host.open` carries, without `session` |
+| `view.resume` | `view`, `url` (the view's `embed_url`), `session?` | `{ ok }` |
 | `install.requests` | — | `{ requests }`: what agents wait for and the person has not answered, as `install.request` carries it; feature `install.request` |
 | `install.answer` | `id`, `answer` (`install` \| `decline`) | `{ state: 'installed', type }`, `{ state: 'declined' }` or `{ state: 'failed', code, message }`; feature `install.request`, [below](#installrequest) |
 
@@ -150,6 +158,9 @@ itself). A turn works on an artifact once it calls an artifact tool on it or mak
 (`agent.wrote`), or takes a wake for it; a wake that reaches an idle session counts for the turn it starts. The pages of
 its other artifacts stay as they are, and the turn's end forgets them all. Set it back to `idle` when the turn ends,
 also when it fails or is stopped, or those pages keep saying so.
+
+`skill.get` `form`: `full` (the default) is the whole skill; `entry` is a short one that has the agent call `quickstart`
+for the rest, for an agent that has the tools ([commands and the skill](../integrating.md#commands-and-the-skill)).
 
 `skill.get` `opens` picks the skill's "show it" step: `host` (your app shows the page by itself), `agent-browser` (the
 agent opens `view_url` in its own browser panel), `system` (the computer's browser), `link` (the agent gives the person
@@ -161,9 +172,34 @@ takes only this daemon's artifacts: another daemon's address, a published page o
 `invalid_argument`, and an unknown id `not_found`. An adapter with `caps.open.embed: 'view'` gets a `view` and a
 ticketed `embed_url`; any other gets `embed_url` without a ticket. The daemon shows nothing by itself.
 
+`view.resume` takes a top-level view back after your connection dropped or the daemon started again
+([view tickets](embed.md#view-tickets)). Give the `session` that `host.open` named, and none for a view
+of `view.open`: the daemon refuses another one, and the view's `shell.event` calls carry it again. `not_found` means that
+the view has ended: replace it with `view.open`.
+
 `session` and `workspace` name a session of the calling harness. A session with no id is keyed by its workspace.
 `may` is `{ create?, modify?, remove?, reply? }` ([tools](../integrating/tools.md#session-permissions)).
 A session with `modify: false` can list media sources. It cannot call `media` with a `kind`, including `transcript`.
+
+### Sessions in Orca
+
+For an adapter that runs in the Orca app and speaks for the agents there (feature `session.orca`). `session.attach`'s
+`orca` has the daemon wake the session's idle agent with Orca's command line:
+
+| Field | Means |
+| --- | --- |
+| `wake` | the person's switch in Orca. `true`: the daemon wakes this agent with `orca.wakeIdleAgents` `auto` too; `false`: it never does by itself |
+| `terminal?` | the agent's terminal as Orca names it (`term_…`); left out for a chat, which the agent's hooks name |
+| `line?` | the line the person set in Orca, over `orca.wakeLine` |
+| `cli?` | the absolute path of this Orca's command line, for a daemon that finds none |
+
+The messages that wait stay in the session's inbox: `inbox` is empty, and `waiting` lists the ids of the artifacts they
+are about. Answer `wake.deliver` with `failed`, report `session.status`, and attach again when a field changes.
+
+`session.wake` sends the line now because the person asked, whatever the switches say, for a session this connection
+attached with `orca`. It answers `ok: false` with a `reason` when it did not: `empty` (nothing waits), `working`,
+`blocked` or `waiting` (what Orca says the agent does), `gone` (Orca shows no such agent), `unavailable` (no command
+line, or no answer) or `refused`.
 
 ## Daemon → adapter
 

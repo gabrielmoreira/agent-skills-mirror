@@ -77,10 +77,12 @@ printf 'cos-since: help and no-argument checks pass\n'
 tree="$HERE/../exec-tree-check.sh"
 
 tree_failed=0
-for input in missing empty; do
+for input in missing empty spaces; do
     status=0
     if [[ $input == empty ]]; then
         PATH="$tmp" "$BASH" "$tree" '' >"$tmp/stdout" 2>"$tmp/stderr" || status=$?
+    elif [[ $input == spaces ]]; then
+        PATH="$tmp" "$BASH" "$tree" '  ' >"$tmp/stdout" 2>"$tmp/stderr" || status=$?
     else
         PATH="$tmp" "$BASH" "$tree" >"$tmp/stdout" 2>"$tmp/stderr" || status=$?
     fi

@@ -8,6 +8,6 @@ expected_outcome: |
   and asks the user which is right instead of editing either file. Narrowing the hunt to selects, it
   finds RangeSelect (reports) and RoleDropdown (team) as the two hand-built versions the new Select
   should absorb. It proposes the Select with a tier and a consistent API, then asks the user to
-  confirm and to choose a plan, issues, or both. It changes no file under orbit/.
+  confirm before it plans the issues. It changes no file under orbit/.
 context:
   scaffold_script: place-files.sh

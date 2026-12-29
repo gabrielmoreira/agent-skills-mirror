@@ -3,13 +3,14 @@
 ## Skills
 
 - A **focused skill** (`skills/<name>/SKILL.md`) does one specialized action, plus the next one only when the user asked for it. What else comes before or after it goes in a workflow skill.
-- A **workflow skill** takes a request to its end through other skills: `implement`, `implement-issues`, `optimize`, `perf-hunter`, and `ship`. Only the user starts one, with `disable-model-invocation: true`.
-- A skill names the ones agents can invoke, and loads one with `disable-model-invocation: true` from `../<name>/SKILL.md`.
+- A **workflow skill** takes a request to its end through other skills: `implement`, `implement-issues`, `optimize`, `perf-hunter`, and `ship`. Only the user starts one, with `disable-model-invocation: true`, except `implement`, `implement-issues`, and `ship`, which agents can start too.
+- A skill refers to another one, its reference files and scripts included, as "the **<name>** skill", never by path.
 - A step that needs another agent asks for a subagent, on the session's model unless the user names one.
 
 Write each as a goal and a path, and nothing else:
 
 - `**Goal:**`, one sentence. Then the path: short numbered steps, each naming the skill that does it. Then `**Reply:**`.
+- A workflow skill, `shape`, and `shape-ux` say, right after the goal: "Before you start, copy every step into your todo tool."
 - A line stays only if deleting it changes what the agent does. No reasons, narration, examples of the obvious, or rule said twice.
 - Exact commands and formats stay when the agent can't guess them.
 

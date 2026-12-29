@@ -59,7 +59,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.agents/skills/fix-bug/SKILLS.md`](.agents/skills/fix-bug/SKILLS.md) |
+| 1 | ✓ | [`.agents/skills/fix-bug/SKILL.md`](.agents/skills/fix-bug/SKILL.md) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`mcp/cache.go`](mcp/cache.go) |
 | 4 | ✓ | [`mcp/capabilities_test.go`](mcp/capabilities_test.go) |

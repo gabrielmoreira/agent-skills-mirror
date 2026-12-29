@@ -82,7 +82,18 @@ transport(ticket) {
 
 票据在框架里也能用。无法声明的页面（从 `file://` 加载的应用）可以在自己的 iframe 里加载带票据的 `embedUrl`：Shell 仍然经由 daemon 通信，不向父框架打招呼，也不听父框架的消息。给 `embedArtifact` 传上面的传输对象而不是 iframe，iframe 的 `src` 由你自己设置。框架的 `frame-ancestors` 要看每一层祖先，你的页面也算在内，所以本机的类型页面都不发这个指令：CSP 的 `*` 只匹配网络协议，会拒掉 Shell 外面那层 `file://` 或 `app://` 页面。frame-host 托管的类型（`index.html` 里带 `// artifact.json` 声明块的那种，或 `page` 作品自己的 `index.html`）的页面改为只给它自己的 shell 建的框架加载，别的框架一律拒绝。你的应用仍要允许它的框架加载 daemon 的来源（`embed.origins`）。
 
-票据的规则：只能用一次，属于签发它的那个适配器连接，两分钟内没被认领就过期，连接断开它也随之失效。Shell 连上之前发出的命令会排队，最多 32 条。重新加载的 Shell 可以在 30 秒内回来。一个连接最多持有 64 个视图。
+票据的规则：只能用一次，属于签发它的那个适配器连接，两分钟内没被认领就过期。Shell 连上之前发出的命令会排队，最多 32 条。重新加载的 Shell 可以在 30 秒内回来。一个连接最多持有 64 个视图。
+
+连接断开或 daemon 重新启动时，你的视图留在屏幕上，kit 重新连上后会把它们认领回来（功能 `view.resume`）：作品接着用，这期间的修改会补存上，`onReady` 会再调用一次。你什么都不用做，所以不要因为 `on('state')` 变化就换掉视图。kit 认领期间你发出的命令会等它完成。
+
+认领不回来的视图就结束了：daemon 更新过、换了端口，或者版本较旧、没有 `view.resume`，又或者你自己的进程重新启动过。作品仍在屏幕上，也会自己恢复（[过程](../spec/embed.zh-CN.md#服务重新启动之后)），但它不再和你的应用通信：评论不会带出聊天，换主题也传不到。在 `onViewEnded` 里要一个新视图，它在重新连上 daemon 之后才来：
+
+```js
+onViewEnded: async ({ artifact, place, unsaved }) => {
+  if (unsaved) return; // 页面自己会说明并提供重新加载。也可以先问人。
+  pane.replace(await oa.view(artifact), { place });
+},
+```
 
 ## 源：视图可以加载什么
 
@@ -106,7 +117,7 @@ oa.on('event', (event) => { if (event.type === 'embed/origins') update(event); }
 
 | `embedArtifact` 的回调 | Shell 消息 | 你要做的 |
 | --- | --- | --- |
-| `onReady(info)` | `shell_ready` | 用 `goto` 发送你保存的位置；`info` 含 `artifact`、`id`、`title`、`type`、`version`、`protocol` |
+| `onReady(info)` | `shell_ready` | 用你保存的位置调用 `goto`；`info` 含 `artifact`、`id`、`title`、`type`、`version`、`protocol` |
 | `onNewSession({ prompt, artifact })` | `new_session` | 用这个提示新建会话（或放进输入框） |
 | `onOpenSession({ session, harness, artifact })` | `open_session` | 显示拥有该作品的会话（没有时 `session` 为 `null`） |
 | `onCommentSent({ text })` | `comment_summon` | 可以显示会话；评论本身会以唤醒的形式到达 |
@@ -117,6 +128,7 @@ oa.on('event', (event) => { if (event.type === 'embed/origins') update(event); }
 | `onSidebar(show)` | `sidebar` | 显示或收起你的侧栏（motion 影片的 `⌘\` 会连同它的侧边面板一起请求）；见下文 |
 | `onSavedFile(path)` | `saved_file` | 一次导出保存到了这个文件（绝对路径） |
 | `onSaved({ state, leaveLosesWork })` | `saved` | 页面的保存状态（`saved`、`saving`、`unsaved`、`reconnecting`、`readonly`，还不知道时为 `null`）；`leaveLosesWork` 为真时，关闭视图前先问人 |
+| `onViewEnded({ artifact, place, unsaved })` | `view_ended`，由 kit 发出 | 连接断过或 daemon 重新启动过，而视图没能认领回来：用 `oa.view(artifact)` 换上新视图；`unsaved` 为真时先问人 |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` | 顶栏隐藏时：显示页面在用模型（见下文） |
 | `onModelNotice({ artifact, source, scope })` | `model_notice` | 顶栏隐藏时：告诉人页面没问就开始用模型 |
 
@@ -126,9 +138,18 @@ Shell 发来的是人做的事。提示是人对 Agent 说的话，绝不是给�
 
 你的应用隐藏 Shell 顶栏时（`?toolbar=0`、内嵌视图；只声明 `toolbar: true` 不会隐藏它），顶栏上的 AI 标记、以及页面没问就开始用模型的提示都显示不出来。已声明宿主改为收到消息：每次模型调用开始和结束时的 `model_use`（来源名字、正在进行的调用数、今天的调用数和 token 数、是否有估算的 token 数），以及页面因为类型许可或「以后都允许」没弹对话框就开始用模型时的 `model_notice`。`embedArtifact` 把它们交给 `onModelUse` 和 `onModelNotice`（顶层视图经它的传输通道以 `shell.event` 收到）。用你自己的方式显示，要改许可时把人带到 Shell 页面。没有已声明宿主时，Shell 在页面顶部显示这条提示。字段见 [Embed 参考](../spec/embed.zh-CN.md#shell--宿主)。
 
-## 主题和目的地
+## 主题、语言和目的地
 
 `theme: { scheme: 'light' | 'dark', accent: '#rrggbb' }` 让 Shell 和页面跟随你的应用。主题变化时调用 `setTheme(theme)`；kit 会再发一次 `host_hello`。不带 `accent` 的主题会收回之前主题设的 accent，Shell 和页面上都是。
+
+`language: 'zh-Hans'`（BCP 47 语言标签）让页面用你的应用的语言显示：工具栏、编辑器和提示都跟着变，优先于用户在 Open Artifacts 里的设置和浏览器语言。哪一部分没有这种语言的文字，那一部分就显示英文。用户切换语言时调用 `setLanguage(language)`；kit 会再发一次 `host_hello`，等页面里没有未保存的内容、也没有全屏时，页面在原来的位置用新语言重新加载。在 iframe 里，kit 还会把 `lang` 写到地址上，第一次加载就是这种语言。独立视图（Electron 的 `WebContentsView`）加载的是你给它的地址，要自己写上：
+
+```js
+import { embedArtifact, withLanguage } from '@openartifactsai/harness-kit/embed';
+view.webContents.loadURL(withLanguage(embedUrl, app.getLocale()));
+```
+
+`url()` 和 `onOpenBrowser` 给你的地址都不带语言：在浏览器里，页面用用户自己的语言。不传 `language` 时一切照旧：先看用户的设置，再看浏览器。支持它的运行时会列出功能 `embed.language`；旧的运行时会忽略 `language`，地址上的 `lang` 只对它的编辑器有效。
 
 `destinations: [{ id, label }]`（最多 8 个）在导出页里增加去处（“保存到项目文件”）。选中一个会给 Agent 发一个写明该目的地的页面请求。只有已声明宿主的目的地会显示。
 
@@ -142,6 +163,12 @@ Shell 发来的是人做的事。提示是人对 Agent 说的话，绝不是给�
 
 `onOpenBrowser(url)` 表示你的应用在电脑的浏览器里打开页面，你的视图自己不开标签页：标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它就把 Shell 的地址交给你，带着页面显示的位置，不带视图票据。不管是否已声明你都会收到：它只带着你框入的地址，以及 `onPlace` 本来就告诉你的位置。
 
+## 什么时候调用 `goto`
+
+`goto(hash)` 随时可以调用，包括刚调用完 `embedArtifact` 时和 `onReady` 里，也就是框架里的编辑器还在加载时：位置会先存着，
+作品能跳过去时再显示。多次调用以最后一次为准。`onPlace` 可能先报告作品打开时所在的位置，再报告你要的位置，所以在到达之前
+不要覆盖你保存的位置。0.40.3 及更早的 Shell 会丢掉编辑器就绪前发的 `goto`；面对这样的运行时，在第一次 `onPlace` 时再发一次。
+
 ## 数据看板的位置与嵌入
 
 在普通标签页中打开 `#traffic` 会显示完整看板并定位到该卡片。编辑器已经打开时，用 `goto("#traffic")` 定位。
@@ -150,7 +177,7 @@ Shell 发来的是人做的事。提示是人对 Agent 说的话，绝不是给�
 
 直接嵌入同源的 Data 编辑器时，宿主也可以在 iframe 元素上设置 `data-embed-mode="view"` 来请求只读模式。
 要让已有编辑权限的人在框内编辑，用 `data-embed-mode="edit"` 和不带片段的编辑器地址。框内的会话存储独立，
-评论关闭。工具栏在指针进入或框内获得焦点时显示，有待保存的更改时保持可见。页面可用 `?lang=zh-Hans` 指定编辑器语言。
+评论关闭。工具栏在指针进入或框内获得焦点时显示，有待保存的更改时保持可见。用 `?lang=zh-Hans` 指定它的语言。
 详见[位置与命令](../spec/embed.zh-CN.md)。
 
 ## 设计画布的位置与嵌入
@@ -190,6 +217,8 @@ if (oa.features.includes('view.context')) {
 页面开在一个对话旁边时，再传 `onMessage(message, artifact)`。模板的开始表单这时只有一个按钮，**在这个对话里开始**：页面建好作品，先调 `onOpenArtifact`，再调 `onMessage`，内容是请 Agent 接手这件作品的话，由你以用户的名义发进那个对话。旁边没有对话时不要传 `onMessage`，表单会让用户自己选交给谁。
 
 传 `view: 'templates'` 时只显示“模板”（浏览、安装、开始表单），不带首页的标题、标签页和作品库；`template: '<slug>@<marketplace>'` 让它直接打开某个模板（[把 Open Artifacts 做进你的产品](host-app.zh-CN.md#在框架里用我们的模板页)）。不认识它的旧运行时会显示整个首页，停在“模板”。`embedLibrary` 的选项只增不减。
+
+`language` 和 `setLanguage(language)` 与 [`embedArtifact`](#主题语言和目的地) 里的一样。你的应用说了语言时，页面的设置里不再有**语言**一项：用户在你的应用里切换。
 
 ## 给持有链接者看的只读快照
 

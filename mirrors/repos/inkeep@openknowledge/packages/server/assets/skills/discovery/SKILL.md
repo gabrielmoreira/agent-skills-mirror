@@ -31,7 +31,7 @@ openknowledge-cloud --brain <scope/name> exec '<shell command>'
 
 - Discover brains live with `brains` before choosing one, and pass the returned `qualifiedName` (`scope/name`) on every call. The brain names in this skill's description are hints, not the full list.
 - If a name matches several brains, a local and a Cloud one included, ask which one. A missing or revoked brain is never permission to use a similarly named one.
-- `brains` answers a page at a time: while `nextCursor` is not `null`, pass it back as `cursor` (`brains list --op.cursor <nextCursor>` on the command). The list is whole only when `complete` is `true`.
+- `brains` answers in pages: while `nextCursor` is not `null`, send `{"op":{"kind":"list","cursor":"<nextCursor>"}}` (command: `brains list --op.cursor <nextCursor>`). It is whole when `complete` is `true`.
 - `complete: false` with no `nextCursor` means discovery is incomplete, not that the account has no other brains. Relay `notices` whenever present (a `complete: true` list can still carry notices, for example about a brain moved to Cloud).
 - List again after an account change, an unknown target or a new task.
 

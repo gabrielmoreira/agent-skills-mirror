@@ -275,7 +275,10 @@ fi
 how="${how//$'\n'/ }"
 how="${how//$'\r'/ }"
 how="${how//|/\\|}"
-row="| $number | $result | $how | $status | $log | $at |"
+log_cell="${log//$'\n'/ }"
+log_cell="${log_cell//$'\r'/ }"
+log_cell="${log_cell//|/\\|}"
+row="| $number | $result | $how | $status | $log_cell | $at |"
 append_row "$charter" "$row"
 if [[ $1 == untested ]]; then
     printf 'check %s: could not be tested\n' "$number"

@@ -179,7 +179,7 @@ Pitfalls:
 
 ## Plan file
 
-A markdown file in the repository that plays the tracker for a project without one. Its header plays the parent: a `# <title>`, Context, the full Spec or its link, the plan's own Acceptance criteria, and the Order of the tasks. Each `## <id>: <title>` section after it is an issue, with Context, Scope, Acceptance criteria, Implementation notes, Docs, Dependencies, and Definition of done. It lives in the project's plans or specs folder, often `docs/plans/<plan-slug>.md`.
+A markdown file in the repository that plays the tracker for a project without one. Its header plays the parent: a `# <title>`, Context, the full Spec, Domain, Decisions, Docs with their exact text, Prototypes, the plan's own Acceptance criteria and Definition of done, and the Order of the tasks. Each `## <id>: <title>` section after it is a sub-issue, with What to build, Acceptance criteria, Dependencies, and Definition of done. It lives in the project's plans or specs folder, often `docs/plans/<plan-slug>.md`.
 
 Tools: git, plus the code host's CLI for pull requests when there is one.
 
@@ -188,7 +188,7 @@ The first task's pull request adds the file, and its text never changes after th
 | Need | How |
 | --- | --- |
 | Reference | The plan file's path plus a task ID, `<plan-slug>-<n>`, the slug being the file's name without `.md`. Find the file from an ID with `git ls-files -co --exclude-standard '*<plan-slug>.md'`, else where the Read row says. The path alone names the whole plan, a parent. Name the branch `<id>-<short-name>` and start every commit subject with the ID, and a pull request's title too, so the work stays findable after a squash or rebase merge. |
-| Read | The task's section, and the header for the spec: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). Until the first task merges, read it from that task's branch, else the uncommitted file in the main checkout, the first that `git worktree list` prints. |
+| Read | The task's section, and the header for the spec and doc texts: `git fetch`, then `git show origin/<default>:<path>` (with no remote, the local `<default>`). Until the first task merges, read it from that task's branch, else the uncommitted file in the main checkout, the first that `git worktree list` prints. |
 | State | **Done**: a merged PR, or commits on the default branch, carrying the ID (the commands under Pitfalls). **In flight**: a branch or open PR carrying the ID, not merged (Existing PR row). **To do**: neither. |
 | Blocked by | The task's Dependencies line, `Blocked by: <id>, …`. Each blocker must be done by the State row. |
 | Parent or children | The plan file is the parent, and its task sections are the children, in file order. The header's acceptance criteria are the parent's criteria. |

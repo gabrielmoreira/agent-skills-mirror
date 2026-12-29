@@ -1,6 +1,6 @@
 # codebase-memory MCP: an index of your repo
 
-Dozens of grep and read turns per question: the repo as one graph of functions, files and dependencies; dead code found too.
+One question takes dozens of greps and file reads: get one graph of functions, files and dependencies, and find dead functions.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 # Bug-score rule for Astra's code reviews
 
-Astra flags bugs that almost never happen and Opus fixes each one: bugs scored, low scores filed as issues, code left alone.
+Astra flags bugs that almost never happen and Opus fixes each one: score each bug, file low ones as issues, leave the code alone.
 
 ## Steps
 

@@ -11,7 +11,7 @@ Codewhale codebase: provider IDs, config keys, auth paths, base URLs, wire
 dialects, and reasoning controls. How Codewhale stores provider and model data,
 resolves model IDs (policies, stripped prefixes, aliases, wire slugs, and custom
 base URLs), derives context windows, output limits, capabilities, and prices
-from the resolved route, and verifies signed `registry.json` updates is owned in
+from the resolved route is owned in
 one place: [Models and providers](MODELS_AND_PROVIDERS.md).
 
 DeepSeek remains the default provider, but every entry in `ProviderKind::ALL`
@@ -483,8 +483,8 @@ artifact export.
 select the TelecomJS TokenHub route. Its authenticated `/models` catalog is
 key-scoped and remains isolated from every other provider's live snapshot.
 
-Fresh shared config writes to `~/.codewhale/config.toml`. Existing
-`~/.deepseek/config.toml` files are still read for compatibility.
+Fresh shared config writes to `~/.codewhale/config.toml`. The startup migration
+moves a legacy `~/.deepseek/config.toml` there once.
 
 ### Legacy Antigravity tombstone
 

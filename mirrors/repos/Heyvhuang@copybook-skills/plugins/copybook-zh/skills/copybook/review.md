@@ -1,13 +1,13 @@
-# Review · 24 tips
+# Review · 25 tips
 
-Copybook's 24 tips on review. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../review-tips/references/<name>.md`.
+Copybook's 25 tips on review. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../review-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
-| tailscale-preview-links | Agent links that say localhost: Tailscale links to previews, review pages and dashboards that open right on your phone. |
-| post-quantum-encryption-map | Code that still relies on RSA, ECC or Diffie-Hellman: one row per use with its post-quantum replacement, long-lived secrets first. |
-| bug-score-rule-for-astra | Astra flags bugs that almost never happen and Opus fixes each one: bugs scored, low scores filed as issues, code left alone. |
-| blast-radius-and-4-more-prompts | 'Fix this bug' hands you defaults: what your diff touches, an end-to-end goal, a red-teamed plan, a user walk, a thinking budget. |
+| tailscale-preview-links | Your agent's links say localhost and won't open on your phone: with this rule it sends Tailscale links that do. |
+| post-quantum-encryption-map | Your code still relies on RSA, ECC or Diffie-Hellman: get one row for each use with its replacement, long-lived secrets first. |
+| bug-score-rule-for-astra | Astra flags bugs that almost never happen and Opus fixes each one: score each bug, file low ones as issues, leave the code alone. |
+| blast-radius-and-4-more-prompts | 'Fix this bug' gets you default answers: 5 prompts to map what a change touches, attack your plan or do a real user walk. |
 | ios-simulator-ui-bug-check | UI bugs in your iOS app: main screens tapped through, Duo poses checked if its simulator exists, smallest changes suggested. |
 | perf-review-the-5-slowest-spots | Ask for faster code and you probably get a cache: timings from a profile, one matching fix each, its lines and expected speedup. |
 | agent-rules-cleanup | Rules that once helped can hold the model back: outdated, redundant and conflicting ones found, 3 leaner versions to compare. |
@@ -16,6 +16,7 @@ Copybook's 24 tips on review. The order is by saves, not by fit: read the whole 
 | skill-backtest-on-codex-sessions | A skill written from memory drifts from how you work: compared with your past sessions, a dry-run diff, a recurring review. |
 | code-and-direction-review | Code too complicated, or busy a long time with no clear direction: one finds what needn't exist, one rechecks the direction. |
 | claude-api-prompt-audit | Skills for older models misfire on Fable 5.1: duplicate rules, dead commands and old model names listed, with a diff. |
+| mcp-tasks-and-elicitation-check | MCP tools that run for minutes or act without asking: each problem named, with what happens now and the smallest change. |
 | fake-busy-check | 3/3 runs passed with the prompt, 0/3 without. Asks up to 5 blunt questions on your Git history, then picks tomorrow's first task. |
 | nightly-push-review-routine | Today's pushes to main, reviewed while you sleep: a draft PR per bug with a test that fails first, in the cloud, laptop closed. |
 | logging-plan-and-daily-fix-list | Broken features, stuck users, slow steps: ranked by users affected, with log lines; the worst one already has a test. |

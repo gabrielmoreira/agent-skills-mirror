@@ -138,6 +138,7 @@ function callee(expression) {
       .replace(/^(?:continue|return(?:@[A-Za-z_$][\w$]*)?(?:\s+(?:null|undefined|true|false))?)[ \t]*(?:;|\r?\n|(?=\}))\s*(?:\}\s*)?(?:else\b\s*\{?\s*)?(?=[!A-Za-z_$(])/, "")
       // nothing follows the early return
       .replace(/^return\s*;[\s;}]*$/, "");
+    body = afterThrow(body);
     for(let prev = ""; prev !== body; ) {
       prev = body;
       body = afterDeclaration(body.replace(/^(?:try\s*\{\s*)?(?:(?:await|return|void)\s+)?/, ""));
@@ -154,9 +155,9 @@ function callee(expression) {
   }
 
   // Navigator.of(context).pop() and ref.read(cart.notifier).clear() end in the method that does the work
-  const lookup = /^((?:[A-Za-z_$][\w$]*\.)+(?:of|read))\s*(?:<[^<>()]*>\s*)?\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*[?!]?\.\s*([A-Za-z_$][\w$]*)/.exec(body.slice(0, 500));
+  const lookup = /^((?:[A-Za-z_$][\w$]*\s*\.\s*)+(?:of|read))\s*(?:<[^<>()]*>\s*)?\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*[?!]?\.\s*([A-Za-z_$][\w$]*)/.exec(body.slice(0, 500));
   if(lookup) {
-    return `${lookup[1]}.${lookup[2]}`;
+    return `${lookup[1].replace(/\s+/g, "")}.${lookup[2]}`;
   }
 
   // #1412: a Kotlin method reference keeps its method, vm::save and ::logOut
@@ -165,9 +166,10 @@ function callee(expression) {
     return ref[1];
   }
 
-  const m = /^[!]?\s*([A-Za-z_$][\w$]*(?:\??\.#?[A-Za-z_$][\w$]*)*)/.exec(body) ??
+  // a formatter moves a long chain to new lines, api\n  .orders\n  .save(), which changes nothing
+  const m = /^[!]?\s*([A-Za-z_$][\w$]*(?:(?:[ \t\r]*\n\s*)?\??\.(?:[ \t\r]*\n\s*)?#?[A-Za-z_$][\w$]*)*)/.exec(body) ??
     /(?<![\w$.])((?:(?:React|ReactDOM|window)\.)?(?:for|while|switch|startTransition|flushSync|setTimeout|requestAnimationFrame|queueMicrotask|withAnimation|DispatchQueue\.main\.async|unawaited))\s*[({]/.exec(expression);
-  return m ? m[1].replace(/\?\./g, ".") : null;
+  return m ? m[1].replace(/\s+/g, "").replace(/\?\./g, ".") : null;
 }
 
 // Swift writes conditions without parentheses: if editing { save() } and guard ok else { return }.
@@ -261,6 +263,18 @@ function afterDeclaration(body) {
   return /^[\s;]*(?:[})]|$)/.test(rest) ? body.slice(head[0].length, end) : rest;
 }
 
+// if (!user) { throw new Error("...") } only stops the handler, so the work comes after it
+function afterThrow(body) {
+  const end = /^throw(?![\w$])/.test(body) ? statementEnd(body) : -1;
+  if(end === -1) {
+    return body;
+  }
+
+  const rest = body.slice(end).replace(/^[\s;]*(?:\}[\s;]*)?(?:else(?![\w$])\s*(?:\{\s*\}|\{)?\s*)?/, "");
+
+  return /^[!A-Za-z_$(]/.test(rest) ? rest : body;
+}
+
 function valueAfter(code, at) {
   const rest = code.slice(at);
   const quoted = /^\s*(["'`])([\s\S]*?)\1/.exec(rest);
@@ -276,6 +290,22 @@ function valueAfter(code, at) {
   }
   const bare = /^\s*((?:[A-Za-z_$][\w$.]*)?::[A-Za-z_$][\w$]*|[A-Za-z_$][\w$.]*)/.exec(rest);
   return bare ? bare[1] : null;
+}
+
+// where each call of a chain like $("#save").addClass("on").on("click", save) starts
+function chainedCalls(code, from) {
+  const starts = [];
+  const call = /\s*\.\s*\w+\s*(?=\()/y;
+  for(let at = from; at !== -1 && starts.length < 20; at = closeParen(code, call.lastIndex)) {
+    call.lastIndex = at;
+    if(!call.test(code)) {
+      break;
+    }
+
+    starts.push(at);
+  }
+
+  return starts;
 }
 
 // const onSubmit = async (values) => { ... } and useCallback((id) => { ... }, []) are named by their body
@@ -742,6 +772,61 @@ function angularRedirects(code, file, add) {
   }
 }
 
+// the arguments of a Ruby call, split at the commas outside brackets and strings
+function rubyArguments(text) {
+  const args = [""];
+  let depth = 0;
+  for(const [part] of text.matchAll(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[\s\S]/g)) {
+    depth += "([{".includes(part) ? 1 : 0;
+    depth -= ")]}".includes(part) ? 1 : 0;
+    // the parenthesis that closes the call
+    if(depth < 0) {
+      break;
+    }
+
+    if(part === "," && depth === 0) {
+      args.push("");
+      continue;
+    }
+
+    args[args.length - 1] += part;
+  }
+
+  return args.map((arg) => arg.trim());
+}
+
+// orders_path, or shop.orders_url of a mounted engine
+const RAILS_ROUTE = /^(?:[A-Za-z_]\w*\.)?[a-z_]\w*_(?:path|url)(?![\w?!])/;
+
+// where link_to "Home", root_path or form_with url: "/search" goes; a computed address is left out
+function railsTarget(method, args, hasBlock) {
+  const isOption = (arg) => /^(?:[A-Za-z_]\w*:(?!:)|["'][^"']*["']:|:\w+\s*=>)/.test(arg);
+  let target = args[0];
+  if(/^form_(?:with|for)$/.test(method)) {
+    target = args.map((arg) => /^(?:url:|:url\s*=>)\s*([\s\S]+)/.exec(arg)?.[1]).find(Boolean);
+  }
+
+  // with a block the text is inside it, so the address comes first
+  if(/_to$|_current$/.test(method) && !hasBlock) {
+    target = args[1];
+  }
+
+  if(!target || isOption(target)) {
+    return null;
+  }
+
+  const helper = RAILS_ROUTE.exec(target)?.[0];
+  if(helper) {
+    const rest = target.slice(helper.length).trim();
+    // orders_path, orders_path(id) or orders_path id
+    const isWhole = rest === "" || (rest[0] === "(" && closeParen(rest, 0) === rest.length) || /^(?!(?:and|or|if|unless|rescue)\b)[\w@:"'][^+?|]*$/.test(rest);
+
+    return isWhole ? helper : null;
+  }
+
+  return /^(["'])((?:\/|#(?![{@$])|[a-z][a-z+.-]*:)(?:(?!\1|#[{@$])[^\\\s])*)\1$/.exec(target)?.[2] ?? null;
+}
+
 // the parameters of a Kotlin lambda: { checked -> vm.set(checked) }, { view, on: Boolean -> ... }
 const KOTLIN_PARAMS = /^\s*(?:[A-Za-z_]\w*\s*(?::\s*[\w.?]+\s*)?(?:,\s*[A-Za-z_]\w*\s*(?::\s*[\w.?]+\s*)?)*)?->/;
 
@@ -780,8 +865,8 @@ function extract(text, file) {
     if (stack === "js" && m[0].startsWith("href")) jsxHrefs.set(m.index, url);
     else add("link", url, m.index);
   };
-  each(/(?<![\w:-])(?:href|to|routerLink|:href|:to|v-bind:href|v-bind:to)\s*=\s*(?:(["'`])([^"'`\s{}]+)\1|\{\s*(["'`])([^"'`\s{}]+)\3(?!\s*[+.]))/, (m) => addHref(m, m[2] ?? m[4]));
-  each(/(?<![\w:-])(?:(?:v-bind:|:)(?:href|to)|\[(?:attr\.)?href\])\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
+  each(/(?<![\w:-])(?:href|to|routerLink|:href|:to|v-bind:href|v-bind:to|x-bind:href|x-bind:to)\s*=\s*(?:(["'`])([^"'`\s{}]+)\1|\{\s*(["'`])([^"'`\s{}]+)\3(?!\s*[+.]))/, (m) => addHref(m, m[2] ?? m[4]));
+  each(/(?<![\w:-])(?:(?:v-bind:|x-bind:|:)(?:href|to)|\[(?:attr\.)?href\])\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
   // a phone number or a file name can hold a space: href="tel:+1 555 123 4567", href="/My CV.pdf"
   if (stack === "js" || stack === "web") {
     each(/(?<![\w:.-])href\s*=\s*(?:"([^"`<>{}\n]+)"|'([^'`<>{}\n]+)'|\{\s*(?:"([^"`<>{}\n]+)"|'([^'`<>{}\n]+)')\s*\})/, (m) => {
@@ -792,34 +877,119 @@ function extract(text, file) {
       }
     });
   }
+  // Django names the page with a tag, href="{% url 'home' %}", and Flask with url_for('home')
+  if(stack === "web" && !/\.blade\.php$/i.test(file)) {
+    const linkAttr = String.raw`(?<![\w:.-])(?:href|action|formaction|(?:data-)?hx-(?:get|post|put|patch|delete))\s*=\s*(?:["']\s*)?`;
+    const tail = String.raw`([^"'\s{}<>]+)?`;
+    // {% url 'home' as link %} only fills a variable, and 'home'|add:x is computed
+    each(new RegExp(String.raw`${linkAttr}\{%-?\s*url\s+(["'])([^"'\n]+)\1(?=[\s%-])(?!(?:(?!%\})[^\n]){0,300}?\sas\s+\w+\s*-?%\})(?:(?!%\})[^\n]){0,300}%\}${tail}`), (m) => add("link", `url '${m[2]}'${m[3] ?? ""}`, m.index));
+    each(new RegExp(String.raw`${linkAttr}\{\{-?\s*url_for\s*\(\s*(["'])([^"'\n]+)\1\s*[,)][^{}]{0,300}\}\}${tail}`), (m) => add("link", `url_for('${m[2]}')${m[3] ?? ""}`, m.index));
+  }
   // Laravel names the page: href="{{ route('home') }}", :href="route('home')", action="{{ url('/login') }}"
-  if(/\.blade\.php$/i.test(file)) {
-    each(/(?<![\w:-]):?(?:href|action)\s*=\s*["']\s*(?:\{\{\s*)?(route|url)\s*\(\s*(["'])([^"'\n]+)\2\s*[,)](?:\s*\}\}([^"'\s{}]+))?/, (m) => add("link", `${m[1]}('${m[3]}')${m[4] ?? ""}`, m.index));
+  // and Inertia pages write href={route("home")} and form.post(route('login'))
+  if(/\.(?:blade\.php|vue|svelte|[jt]sx?)$/i.test(file)) {
+    each(/(?<![\w$])(?:visit|get|post|put|patch|delete|submit)\s*\(\s*(?:["'](?:get|post|put|patch|delete)["']\s*,\s*)?route\s*\(\s*(["'`])([^"'`\s$]+)\1\s*[,)]/, (m) => add("link", `route('${m[2]}')`, m.index));
+    each(/(?<![\w:-])(?:v-bind:|:)?(?:href|action)\s*=\s*["'{]\s*(?:\{\{\s*)?(route|url)\s*\(\s*(["'])([^"'\n]+)\2\s*[,)](?:\s*\}\}([^"'\s{}]+))?/, (m) => add("link", `${m[1]}('${m[3]}')${m[4] ?? ""}`, m.index));
+  }
+  // Rails builds its links and forms in Ruby: <%= link_to "Home", root_path %>, <%= button_to "Delete", order_path(order) %>
+  if(/\.html\.erb$/i.test(file)) {
+    each(/<%(?!#|%)[-=]{0,2}((?:(?!<%)[\s\S])*?)-?%>/, (tag) => {
+      const hasBlock = /\bdo\s*(?:\|[^|]*\|\s*)?$/.test(tag[1]);
+      const ruby = tag[1].replace(/\bdo\s*(?:\|[^|]*\|\s*)?$/, "").replace(/\s(?:if|unless)\s[^"'\n]{0,200}$/, "");
+      const start = tag.index + tag[0].indexOf(tag[1]);
+      // a helper named in a comment or a plain string is not called
+      const calls = ruby.replace(/(["'])(?:(?!\1)[^\\]|\\[\s\S])*(\1?)|#[^\n]*/g, (part, quote, end) => ((quote && !end) || part.includes("#{") ? part : part[0].padEnd(part.length)));
+      for(const call of calls.matchAll(/(?<![\w.:"'])(link_to|link_to_unless_current|button_to|form_with|form_for|form_tag)(?:\s*\(|\s+)/g)) {
+        const target = railsTarget(call[1], rubyArguments(ruby.slice(call.index + call[0].length).slice(0, 1000)), hasBlock);
+        if(target) {
+          add("link", target, start + call.index);
+        }
+      }
+    });
+    each(/(?<![\w:.-])(?:href|action)\s*=\s*["']\s*<%=((?:(?!<%)[^\n])*?)-?%>/, (m) => add("link", railsTarget("href", [m[1].trim()], false), m.index));
   }
   // htmx declares its request endpoint as an attribute (issue #1755): hx-get, hx-post, hx-put,
   // hx-patch and hx-delete. The attribute names the URL exactly as href or action does.
   // #1767: htmx reads the data- prefixed form too (data-hx-post), which keeps the markup valid HTML;
   // a longer attribute name (x.data-hx-post, x-hx-post) is not htmx's
   each(/(?<![\w:.-])(?:data-)?hx-(?:get|post|put|patch|delete)\s*=\s*(?:(["'`])([^"'`\s{}]+)\1|\{\s*(["'`])([^"'`\s{}]+)\3(?!\s*[+.]))/, (m) => add("link", m[2] ?? m[4], m.index));
+  // <turbo-frame src="/orders"> and <%= turbo_frame_tag "orders", src: orders_path %> load a page; a link names the frame it fills
+  if(stack === "web") {
+    each(/<turbo-frame\s(?:[^<>"']|"[^"]*"|'[^']*'){0,500}?(?<![\w:.-])src\s*=\s*(["'])([^"'\s<>{}]+)\1/, (m) => add("link", m[2], m.index));
+    each(/(?<![\w:.-])data-turbo-frame\s*=\s*(["'])([\w:.-]+)\1/, (m) => add("link", `turbo-frame ${m[2]}`, m.index));
+    if(/\.erb$/i.test(file)) {
+      each(/\bturbo_frame_tag\b(?:(?!%>)[\s\S]){0,300}?\bsrc:\s*(?:([a-z]\w*_(?:path|url))\b|(["'])([^"'\s#]+)\2)/, (m) => add("link", m[1] ?? m[3], m.index));
+      each(/(?<![\w:.-])(?:turbo_frame:|["']?turbo-frame["']?\s*(?::|=>))\s*(?::([a-z_]\w*)|(["'])([\w:.-]+)\2)/, (m) => add("link", `turbo-frame ${m[1] ?? m[3]}`, m.index));
+    }
+  }
+  // htmx.ajax("GET", "/users") names the same endpoint as hx-get="/users".
+  // The URL must be the whole argument, so "/users/" + id records nothing, and
+  // another object's ajax is not htmx's.
+  each(/(?<![\w$.]|\.\s+)htmx\s*\.\s*ajax\s*\(\s*["'`](?:get|post|put|patch|delete)["'`]\s*,\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/i, (m) => add("link", m[1], m.index));
   // a bound [routerLink] value starting with `[` is Angular's array form, read below (issue #1623)
   each(/(?<![\w:-])\[routerLink\]\s*=\s*(?:(["'`])([^"'`\s{}[][^"'`\s{}]*)\1|\{\s*(["'`])([^"'`\s{}[][^"'`\s{}]*)\3(?!\s*[+.]))/, (m) => add("link", m[2] ?? m[4], m.index));
+  // Phoenix writes a checked path, navigate={~p"/orders"}, and binds an input to a form, field={@form[:email]}
+  if(/\.heex$/i.test(file)) {
+    each(/(?<![\w:.-])(?:(?:navigate|patch)\s*=\s*\{\s*(?:~p)?|(?:href|action)\s*=\s*\{\s*~p)"([^"\s#{}]+(?:#(?!\{)[^"\s#{}]*)?)"\s*\}/, (m) => add("link", m[1], m.index));
+    each(/(?<![\w:.-])(?:navigate|patch)\s*=\s*(["'])((?:(?!\1)[^\s{}])+)\1/, (m) => add("link", m[2], m.index));
+    each(/(?<![\w:.-])field\s*=\s*\{\s*@?[a-z_][\w.]*\[\s*:([a-z_]\w*[?!]?)\s*\]\s*\}/, (m) => add("field", m[1], m.index));
+  }
   // #1623: [routerLink]="['/orders', id]" links to its first quoted segment
   each(/(?<![\w:-])\[routerLink\]\s*=\s*["']\s*\[\s*["'`]([^"'`\s{}]+)["'`]/, (m) => add("link", m[1], m.index));
   // #1775: a bound string literal, [routerLink]="'/settings'", is the plain path, as [formControlName] reads it;
   // an expression like "base + '/edit'" is not
   each(/(?<![\w:-])\[routerLink\]\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
   each(/(?:\b(?:navigate|navigateByUrl|navigateTo|createUrlTree)|(?<![\w$])(?:\$?\w*[Rr]outer|navigation|history)\s*\??\.\s*(?:push|replace))\s*\(\s*\[?\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  // Inertia visits a page with router.visit, Inertia.visit and this.$inertia.visit.
+  // The string must be the whole URL, so "/users/" + id records nothing, and
+  // another object's visit (supervisor.visit) is not Inertia's.
+  each(/(?<![\w$.]|\.\s+)(?:router|Inertia|(?:this\s*\.\s*)?\$inertia)\s*\.\s*visit\s*\(\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
+  // Hotwire visits a page with Turbo.visit and window.Turbo.visit.
+  // The string must be the whole URL, so "/users/" + id records nothing, and
+  // another object's visit is not Turbo's.
+  each(/(?<![\w$.]|\.\s+)(?:window\s*\.\s*)?(?:Turbo|turbo)\s*\.\s*visit\s*\(\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
+  // Turbolinks.visit("/login") is the same page change as Turbo.visit, from the older library.
+  // The string must be the whole URL, so "/users/" + id records nothing, and
+  // another object's visit is not Turbolinks'.
+  each(/(?<![\w$.]|\.\s+)(?:window\s*\.\s*)?Turbolinks\s*\.\s*visit\s*\(\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
+  // Barba.js moves the page with barba.go("/about").
+  // The string must be the whole URL, so "/users/" + id records nothing, and
+  // another object's go is not Barba's.
+  each(/(?<![\w$.]|\.\s+)barba\s*\.\s*go\s*\(\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
+  // jQuery-pjax loads a page with $.pjax({ url: "/users" }).
+  // The string must be the whole URL, so "/users/" + id records nothing, and
+  // another object's pjax is not jQuery's.
+  each(/(?<![\w$.]|\.\s+)\$\s*\.\s*pjax\s*\(\s*\{(?:[^{}]*,)?\s*url\s*:\s*(["'`])((?:(?!\1)\S)+)\1(?!\s*[+.])/, (m) => add("link", m[2], m.index));
+  // Ionic NavController.navigateForward("/login") is a page change.
+  // The string must be the whole URL, so "/users/" + id records nothing.
+  each(/(?<![\w$])navigateForward\s*\(\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  // Electron opens a page with shell.openExternal("https://...").
+  // The string must be the whole URL, so a path built from parts records nothing.
+  each(/(?<![\w$])shell\s*\.\s*openExternal\s*\(\s*["'`]([^"'`\s]+)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
   each(/(?<![\w$.]|\.\s+)(?:navigate|redirect)\s*\(\s*\{\s*(?:to|pathname)\s*:\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  // React Navigation also takes StackActions.push("Order"), navigation.popTo("Cart") and <Link screen="Help">
+  if(stack === "js") {
+    each(/(?<![\w$.])(?:(?:Stack|Tab|Drawer)Actions\s*\.\s*(?:push|replace|popTo|jumpTo)|navigation\s*\??\.\s*(?:popTo|jumpTo|replaceParams))\s*\(\s*(["'`])([^"'`\s$]+)\1(?=\s*[,)])/, (m) => add("link", m[2], m.index));
+    each(/<(?:Link|Button)\s(?:[^<>"'{}]|"[^"\n]*"|\{[^{}]*\}){0,300}?(?<![\w:.-])screen\s*=\s*(?:\{\s*)?(["'])([^"'\n]+)\1/, (m) => add("link", m[2], m.index));
+  }
   // #1768: SvelteKit's redirect(303, "/login") passes the status first, and Next.js also has permanentRedirect.
+  // Remix's redirectDocument is the same call with a full document navigation.
   // A member call is not one even with a space after the dot (res. redirect), and the path must be the
   // whole argument, so "/account/" + id records no prefix. #1795: a typed route cast, "/login" as Route, still is one.
-  each(/(?<![\w$.]|\.\s+)(?:redirect|permanentRedirect)\s*\(\s*(?:\d{3}\s*,\s*)?["'`](\/[^"'`\s]*)["'`](?=\s*(?:(?:as|satisfies)\s+[\w$]+(?:\.[\w$]+)*(?:\s*<(?:[^<>()]|<[^<>()]*>)*>)?\s*)?[,)])/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.]|\.\s+)(?:redirect|permanentRedirect|redirectDocument)\s*\(\s*(?:\d{3}\s*,\s*)?["'`](\/[^"'`\s]*)["'`](?=\s*(?:(?:as|satisfies)\s+[\w$]+(?:\.[\w$]+)*(?:\s*<(?:[^<>()]|<[^<>()]*>)*>)?\s*)?[,)])/, (m) => add("link", m[1], m.index));
+  // Astro.redirect("/login") is a member call, so the redirect pattern above skips it on purpose
+  // (res.redirect is Express). The path must be the whole argument.
+  each(/(?<![\w$.]|\.\s+)Astro\s*\.\s*redirect\s*\(\s*["'`](\/[^"'`\s]*)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
   // #1805: Next.js middleware redirects with NextResponse.redirect(new URL("/login", request.url));
   // the path is new URL's first argument and must be the whole of it, so a variable or
   // "/account/" + id records nothing, and another object's redirect is still not read
   each(/(?<![\w$.])NextResponse\s*\.\s*(?:redirect|rewrite)\s*\(\s*new\s+URL\s*\(\s*["'`](\/[^"'`\s]*)["'`](?=\s*[,)])/, (m) => add("link", m[1], m.index));
-  each(/(?<![\w$.])(?:window\.)?location\s*\.\s*(?:assign|replace)\s*\(\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
-  each(/(?<![\w$.])(?:window\.)?location\s*=(?!=)\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.])(?:(?:window|document)\s*\.\s*)?location\s*\.\s*(?:assign|replace)\s*\(\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  each(/(?<![\w$.])(?:(?:window|document)\s*\.\s*)?location\s*=(?!=)\s*["'`]([^"'`\s]+)["'`](?!\s*[+.])/, (m) => add("link", m[1], m.index));
+  // Symfony names the page: href="{{ path('order_list') }}", action="{{ url('login') }}#form"
+  if(/\.twig$/i.test(file)) {
+    each(/(?<![\w:.-])(?:href|action|formaction|(?:data-)?hx-(?:get|post|put|patch|delete))\s*=\s*["']\s*\{\{-?\s*(path|url)\s*\(\s*(["'])([^"'\n]+)\2\s*[,)](?:(?!\}\})[\s\S]){0,300}\}\}([^"'\s{}<>)][^"'\s{}<>]*(?![^"'\s<>]))?/, (m) => add("link", `${m[1]}('${m[3]}')${m[4] ?? ""}`, m.index));
+  }
   // in markup the href pattern above already reads it; in a script that one only counts on a JSX tag
   if(stack === "js") {
     each(/(?<![\w$.]|\.\s+)(?:(?:window|document|globalThis)\s*\.\s*)?location\s*\.\s*href\s*=(?!=)\s*(["'`])([^"'`\s]+)\1(?!\s*[+.])/, (m) => add("link", m[2], m.index));
@@ -863,8 +1033,23 @@ function extract(text, file) {
       const route = args && (args[1] ?? args[2] ?? args[3] ?? args[4]);
       if (route) add("link", route, m.index);
     });
+    // MaterialPageRoute(builder: (_) => const OrderPage()); a widget that only wraps the page is not one
+    each(/\b(?:Material|Cupertino)PageRoute\s*(?:<[^()]{0,80}>\s*)?\((?:[^(){}]|\([^()]*\)){0,200}?\bbuilder\s*:\s*\([^()]*\)\s*(?:=>|\{\s*return\b)\s*(?:const\s+)?([A-Z]\w*)\s*\(/, (m) => {
+      if(!/^(?:Scaffold|SafeArea|Material|Theme|Builder|(?:Will)?PopScope|\w*Provider|ProviderScope)$/.test(m[1])) {
+        add("link", m[1], m.index);
+      }
+    });
+    // auto_route's context.pushRoute(const OrderRoute()) and go_router's OrderRoute(id: 1).go(context)
+    each(/\.\s*(?:push|pushRoute|replace|replaceRoute|navigate|navigateTo|popAndPush|pushAndPopUntil)\s*(?:<[^()]{0,80}>\s*)?\(\s*(?:const\s+)?(?!(?:(?:Material|Cupertino)Page|(?:Raw|Cupertino)?Dialog|ModalBottomSheet|CupertinoModalPopup)Route\b)([A-Z]\w*Route)\s*\(/, (m) => add("link", m[1], m.index));
+    each(/(?<![\w$.])([A-Z]\w*Route)\s*\((?:[^()]|\([^()]*\)){0,200}\)\s*\.\s*(?:go|push|replace|pushReplacement)\s*(?:<[^()]{0,80}>\s*)?\(\s*context\s*,?\s*\)/, (m) => add("link", m[1], m.index));
     // url_launcher opens a page with launchUrl(Uri.parse('https://...')) or launchUrlString('https://...')
     each(/(?<![\w$])(?:launchUrl\s*\(\s*Uri\s*\.\s*parse|launchUrlString)\s*\(\s*(?:"([^"\s$\\]+)"|'([^'\s$\\]+)')(?=\s*[,)](?!\s*\.))/, (m) => add("link", m[1] ?? m[2], m.index));
+    // showDialog(builder: (_) => const DeleteDialog()); Flutter's own widgets name no screen
+    each(/\bshow(?:Adaptive|Cupertino|General)?(?:Dialog|ModalBottomSheet|ModalPopup|BottomSheet)\s*(?:<[^()]{0,80}>\s*)?\((?:[^(){}]|\([^()]*\)){0,300}?\b(?:builder|pageBuilder)\s*:\s*\([^()]*\)\s*(?:=>|\{\s*return\b)\s*(?:const\s+)?([A-Z]\w*)\s*\(/, (m) => {
+      if(!/^(?:(?:Alert|Simple|CupertinoAlert)?Dialog|CupertinoActionSheet|Scaffold|SafeArea|Material|Theme|\w*Builder|(?:Will)?PopScope|\w*Provider|ProviderScope|Consumer|Column|Row|Stack|Center|Align|Padding|Container|SizedBox|Wrap|ListView|DraggableScrollableSheet|FractionallySizedBox|SingleChildScrollView|GestureDetector|InkWell|Card|ClipRRect|BackdropFilter|AnimatedPadding|AnimatedContainer|DecoratedBox|ConstrainedBox|Intrinsic\w+|Form|Text)$/.test(m[1])) {
+        add("link", m[1], m.index);
+      }
+    });
     // #1769: GetX navigates by route name with Get.toNamed, offNamed, offAllNamed and offAndToNamed;
     // Get.to(SettingsPage()) takes a widget and names no route. Another object's Get (x.Get, x. Get) is not
     // GetX's; the string must be the whole argument ('/a' '/b' is one concatenated path) and a `$`
@@ -872,6 +1057,12 @@ function extract(text, file) {
     each(/(?<![\w$.]|\.\s+)Get\s*\.\s*(?:toNamed|offNamed|offAllNamed|offAndToNamed)\s*(?:<(?:[^<>()]|<[^<>()]*>)*>\s*)?\(\s*["']([^"'\s$]+)["'](?=\s*[,)])/, (m) => add("link", m[1], m.index));
   }
 
+  // replace(R.id.container, CartFragment()), replace<CartFragment>(R.id.container) and CartDialog().show(fragmentManager, tag)
+  if(stack === "kotlin") {
+    const manager = String.raw`(?:\w+\s*\.\s*)?\w*[fF]ragmentManager\b`;
+    each(/(?<![\w$])(?:replace|add)\s*(?:<\s*([A-Z]\w*)\s*>\s*\(\s*(?:R\.id\.|\w+\.id\b|[a-z]\w*Id\b)|\(\s*(?:R\.id\.\w+\s*,|(?:[\w.]+\.id|[a-z]\w*Id)\s*,(?=\s*[A-Z]\w*Fragment\b))\s*([A-Z]\w*)\s*(?:\.\s*newInstance\s*)?\()/, (m) => add("link", m[1] ?? m[2], m.index));
+    each(new RegExp(String.raw`(?<![\w$.])([A-Z]\w*(?:Fragment|Dialog|Sheet))\s*(?:\.\s*\w+\s*)?\((?:[^()]|\([^()]*\)){0,300}\)\s*\.\s*show(?:Now)?\s*\(\s*${manager}`), (m) => add("link", m[1], m.index));
+  }
   // react-hook-form's Controller, shadcn's FormField, Formik's Field and Ant Design's Form.Item name the field too;
   // so do React-Bootstrap's Form.Control, Form.Select and Form.Check (issue #1771), not its Form.Label or Form.Group;
   // Mantine's named PasswordInput, NumberInput and MultiSelect are fields too (issue #1798).
@@ -894,16 +1085,47 @@ function extract(text, file) {
     const f = /(?:^|\s)(?:(?:v-bind:|:)?name|\[(?:attr\.)?name\])\s*=\s*(?:\{?\s*["'`]([^"'`]+)["'`]|"\s*'([^']+)'\s*"|'\s*"([^"]+)"\s*')/.exec(tag.top);
     if(f) add("field", f[1] ?? f[2] ?? f[3], m.index);
   });
-  each(/(?<![\w-])(?:formControlName|v-model(?::[\w-]+)?(?:\.[\w]+)*|\[\(ngModel\)\]|bind:value|bind:checked|bind:group)\s*=\s*\{?\s*["'`]?([\w$.[\]]+)/, (m) => add("field", m[1], m.index));
+  each(/(?<![\w-])(?:formControlName|v-model(?::[\w-]+)?(?:\.[\w]+)*|\[\(ngModel\)\]|bind:value|bind:checked|bind:group)\s*=\s*\{?\s*["'`]?((?:[\w$.[\]]|(?<=\[)(?:'[^'"\n]*'|"[^'"\n]*")(?=\]))+)/, (m) => add("field", m[1], m.index));
   each(/(?<![\w-])\[formControlName\]\s*=\s*(?:"\s*'([^'\s{}]+)'\s*"|'\s*"([^"\s{}]+)"\s*')/, (m) => add("field", m[1] ?? m[2], m.index));
   // Livewire's wire:model.live="email" and Alpine's x-model="open" bind a field the same way
   if(stack === "web") {
     each(/(?<![\w:.-])(?:wire:model|x-model)(?:\.[\w-]+)*\s*=\s*(?:(["'])\s*([A-Za-z_$](?:[\w$.[\]]|\['[^'"\s]*'\])*)\s*\1|([A-Za-z_$][\w$.[\]]*)(?=[\s>/]))/, (m) => add("field", m[2] ?? m[3], m.index));
   }
+  // TextField(controller: _email) keeps its text there; ReactiveTextField(formControlName: 'email') names the field
+  if(stack === "dart") {
+    let skipUntil = 0;
+    each(/\b(?:(Reactive(?!Form\b|FormBuilder|FormArray)[A-Z]\w*)|(?:_?[A-Z]\w*)?Text(?:Form)?Field|SearchBar)\s*(?:<\w+\??>\s*)?\(/, (m) => {
+      const at = m.index + m[0].length - 1;
+      if(at < skipUntil) {
+        return;
+      }
+
+      // an unclosed call skips the window closeParen already scanned
+      const end = closeParen(code, at);
+      skipUntil = end === -1 ? at + 4000 : at;
+      // only its own arguments count, not those of a widget inside it
+      let args = "";
+      let depth = 0;
+      for(const [part] of code.slice(at, Math.max(at, end)).matchAll(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^"'()]+|[^]/g)) {
+        depth -= part === ")" ? 1 : 0;
+        args += depth < 2 ? part : "";
+        depth += part === "(" ? 1 : 0;
+      }
+
+      const field = m[1]
+        ? /[(,]\s*formControlName\s*:\s*(["'])([^"'$\n]+)\1\s*[,)]/.exec(args)
+        : /[(,]\s*(controller)\s*:\s*([A-Za-z_][\w.]*)!?\s*[,)]/.exec(args);
+      if(field) {
+        add("field", field[2], m.index);
+      }
+    });
+  }
   // a standalone control has no name, so the bound expression is what must stay
   each(/(?<![\w-])\[formControl\]\s*=\s*(?:"([^"]+)"|'([^']+)')/, (m) => add("field", m[1] ?? m[2], m.index));
   // the name can be cast: register("email" as const)
   each(/\bregister\(\s*["'`]([^"'`]+)["'`](?=\s*(?:as\s+[\w$.]+(?:<[^<>()]*>)?\s*)?[,)])/, (m) => add("field", m[1], m.index));
+  // react-hook-form's hooks: useController({ name: "email", control }) and useFieldArray({ control, name: "items" })
+  each(/\b(?:useController|useFieldArray)\s*(?:<[^()]{0,200}>\s*)?\(\s*\{(?:[^{}"'`]|\{[^{}]*\}|"[^"\n]*"|'[^'\n]*'){0,400}?(?<![\w$.])name\s*:\s*(["'`])([^"'`\s$]+)\1(?=\s*(?:as\s+[^,}\n]+)?[,}])/, (m) => add("field", m[2], m.index));
   // #1778: Mantine's form.getInputProps("email") and Formik's formik.getFieldProps("password") spread a field the same way,
   // and Formik's object form names it too: getFieldProps({ name: "terms", type: "checkbox" }). The string must be the
   // whole name, so a computed path ("users." + i) records nothing.
@@ -926,9 +1148,25 @@ function extract(text, file) {
       }
     });
   }
+  // Rails names a field on its form builder, f.text_field :email, or with a helper, text_field_tag :q
+  if(/\.html\.erb$/i.test(file)) {
+    const kinds = String.raw`\w+_field|text_area|rich_text_area|check_box|checkbox|radio_button|file_field|(?:grouped_|time_zone_)?(?:collection_)?select|collection_(?:check_boxes|radio_buttons)|input|(?:date|time|datetime)_select`;
+    const field = new RegExp(String.raw`(?<![\w.:"'@])(?:@?[a-z_]\w*\.(?:${kinds})|(?:\w+_field|text_area|check_box|radio_button|select)_tag)(?:\s*\(\s*|\s+)(?::([a-z_]\w*)|(["'])([^"'#\n]+)\2)(?=\s*(?:[,)]|$|(?:do|if|unless)\b))`, "g");
+    each(/<%(?!#|%)[-=]{0,2}((?:(?!<%)[\s\S])*?)-?%>/, (tag) => {
+      // a field named in a comment is not there
+      const ruby = tag[1].replace(/(["'])(?:(?!\1)[^\\]|\\[\s\S])*\1?|#[^\n]*/g, (part) => (part[0] === "#" ? " ".repeat(part.length) : part));
+      for(const m of ruby.matchAll(field)) {
+        add("field", m[1] ?? m[3], tag.index + tag[0].indexOf(tag[1]) + m.index);
+      }
+    });
+  }
   // VeeValidate's hook form of the same field: useField("email") (issue #1803).
   each(/\buseField\s*\(\s*["'`]([^"'`]+)["'`]\s*[,)]/, (m) => add("field", m[1], m.index));
 
+  // phx-hook="Editor" runs the client code of an element
+  if(/\.heex$/i.test(file)) {
+    each(/(?<![\w:.-])phx-hook\s*=\s*(["'])([\w.]+)\1/, (m) => add("handler", `phx-hook ${m[2]}`, m.index));
+  }
   // #1628: Qwik's onClick$, Alpine's x-on:click and Livewire's wire:click, as detect's clickable-div reads them.
   // Livewire's own directives (wire:model, wire:key, wire:loading, ...) are not events.
   const wire = String.raw`wire:(?!(?:model|key|loading|target|navigate|ignore|dirty|offline|transition|stream|replace|confirm|show|text|cloak|current|ref|id)(?![\w-]))[a-z][\w.-]*`;
@@ -942,6 +1180,18 @@ function extract(text, file) {
     const name = value == null ? null : callee(value.trim().replace(FLAG, ""));
     if (name && !/^(?:undefined|null)$/.test(name)) add("handler", `${m[1]} ${name}`, m.index);
   });
+  // form.addEventListener("submit", save) wires a handler from a script
+  if(stack === "js" || stack === "web") {
+    each(/\.\s*addEventListener\s*(?:\?\.\s*)?\(\s*(["'`])([\w:.-]+)\1\s*,\s*/, (m) => {
+      const start = m.index + m[0].length;
+      const end = closeParen(code, m.index + m[0].indexOf("("));
+      const expression = code.slice(start, end === -1 ? start + 4000 : end - 1);
+      const name = callee(declaredBody(code, start) ?? expression);
+      if(name && !/^(?:undefined|null|function|async)$/.test(name)) {
+        add("handler", `${m[2]} ${name}`, m.index);
+      }
+    });
+  }
   if (stack === "swift" || stack === "kotlin" || stack === "dart") {
     const handler = (label, start, index) => {
       const flag = stack === "dart" && FLAG.exec(code.slice(start, start + 200));
@@ -952,9 +1202,39 @@ function extract(text, file) {
       const name = work == null ? null : callee(work.replace(/^\(\)\s*(?:=>|\{)?\s*/, ""));
       if (name && !/^(?:true|false|null|nil)$/.test(name)) add("handler", `${label} ${name}`, index);
     };
+    // KeyboardActions(onDone = { save() }) runs on the key of the keyboard, BackHandler { close() } on the back button
+    if(stack === "kotlin") {
+      let skipUntil = 0;
+      each(/(?<![\w$.]|\bfun\s+)(KeyboardActions|(?:Predictive)?BackHandler)\s*(?=[({])/, (m) => {
+        const at = m.index + m[0].length;
+        if(at < skipUntil) {
+          return;
+        }
+
+        const end = code[at] === "(" ? closeParen(code, at) : at;
+        skipUntil = end === -1 ? at + 4000 : at;
+        for(const action of code.slice(at, Math.max(at, end)).matchAll(/[(,]\s*(on(?:Any|Done|Go|Next|Previous|Search|Send|Back))\s*=\s*/g)) {
+          const start = at + action.index + action[0].length;
+          handler(action[1], start, start - action[0].length);
+        }
+
+        const lambda = end === -1 ? null : /^\s*(?=\{)/.exec(code.slice(end, end + 200));
+        if(lambda) {
+          handler(m[1], end + lambda[0].length, m.index);
+        }
+      });
+    }
     // uriHandler.openUri("https://...") and Intent(Intent.ACTION_VIEW, Uri.parse("https://..."))
     if(stack === "kotlin") {
       each(/(?:\bopenUri\s*\(\s*(?:uri\s*=\s*)?|\bIntent\s*\(\s*(?:Intent\s*\.\s*)?ACTION_VIEW\s*,\s*(?:(?:android\.net\.)?Uri\s*\.\s*parse\s*\(\s*)?)"([^"\s$\\]+)"(?=\s*(?:\.\s*toUri\s*\(\s*\)\s*)?[,)])/, (m) => add("link", m[1], m.index));
+    }
+    // startActivity(Intent(this, DetailActivity::class.java)) opens a screen; a service or receiver has none
+    if(stack === "kotlin") {
+      each(/\bIntent\s*\(\s*(?:[A-Za-z_][\w.]*(?:@\w+|\(\s*\))?(?:!!)?)\s*,\s*((?:[A-Za-z_]\w*\.)*[A-Z]\w*)::class\.java\b(?=\s*[,)])/, (m) => {
+        if(!/(?:Service|Receiver|Provider)$/.test(m[1])) {
+          add("link", m[1], m.index);
+        }
+      });
     }
     let parenUnclosed = -1;
     // #1433: Compose fields, switches and dialogs take onValueChange, onCheckedChange and onDismissRequest
@@ -964,6 +1244,13 @@ function extract(text, file) {
     // onDoubleTap, onEditingComplete, onSelected, onDestinationSelected and onDismissed
     each(/\b(onTapGesture|onLongPressGesture|onPressed|onTap|onDoubleTap|onLongPress|onChanged|onSubmitted|onFieldSubmitted|onEditingComplete|onSaved|onRefresh|onSelected|onDestinationSelected|onDismissed|onReorder|onStepTapped|onStepContinue|onStepCancel|onClick|onLongClick|clickable|onValueChange|onCheckedChange|onDismissRequest|action)\b\s*[:=]?\s*(?=[{A-Za-z_(]|::)/, (m) => {
       let at = m.index + m[0].length;
+      // action: String declares a parameter in Kotlin, and let action: Action a property in Swift;
+      // val action = intent.action is a plain variable
+      const declared = /\b(?:val|var|let)\s+$/.test(code.slice(Math.max(0, m.index - 40), m.index));
+      if((/:\s*$/.test(m[0]) && (stack === "kotlin" || (stack === "swift" && declared))) || (declared && m[1] === "action" && /^(?![\w.]*::)[A-Za-z_(]/.test(code.slice(at, at + 100)))) {
+        return;
+      }
+
       // a method declaration after its return type or keyword, void onDismissed(int d) { ... } or
       // fun onClick(v: View) { ... }, is not a callback passed to a widget
       if (code[at] === "(" && !/[:=]/.test(m[0]) && /[\w$>?\]]\s+$/.test(code.slice(Math.max(0, m.index - 40), m.index))) return;
@@ -991,11 +1278,26 @@ function extract(text, file) {
       }
       handler(m[1], at, m.index);
     });
+    // the rest of what GestureDetector, InkWell, MouseRegion, Listener, Focus, PageView, Slider, Chip,
+    // DragTarget and PopScope take; only a named argument, onHover: ..., counts
+    if(stack === "dart") {
+      each(/(?<![\w$.?] *)\b(on(?:(?:Secondary|Tertiary)?Tap(?:Down|Up|Cancel|Outside)|SecondaryTap|DoubleTapDown|LongPress(?:Down|Start|MoveUpdate|Up|End|Cancel)|(?:Pan|Scale|(?:Horizontal|Vertical)?Drag)(?:Down|Start|Update|End|Cancel)|DragStarted|DragCompleted|DraggableCanceled|Hover|Enter|Exit|Pointer(?:Down|Move|Up|Hover|Cancel|Signal)|FocusChange|KeyEvent|PageChanged|Change(?:Start|End)|Deleted|Accept(?:WithDetails)?|WillAccept(?:WithDetails)?|Leave|PopInvoked(?:WithResult)?|ExpansionChanged|HighlightChanged|SelectionChanged|SelectChanged|ReorderStart|ReorderEnd|Closing|Closed|Invoke))\s*:\s*(?=[A-Za-z_(!])(?!\([^()]{0,200}\)\s*\{\s*\})/, (m) => handler(m[1], m.index + m[0].length, m.index));
+    }
     // #1556: SwiftUI's .onSubmit and .refreshable are modifiers, so the dot
     // is required; a plain `let refreshable = ...` is not a handler
     if (stack === "swift") {
       // Link("Docs", destination: URL(string: "https://...")!), openURL(URL(string: ...)!) and UIApplication's open
       each(/\b(?:Link\s*\((?:[^()"]|"[^"\n]*"){0,200}?\bdestination\s*:|openURL\s*\(|UIApplication\s*\.\s*shared\s*\.\s*open\s*\()\s*URL\s*\(\s*string\s*:\s*"([^"\s\\]+)"\s*\)(?!\s*(?:[!?]\s*)?\.)/, (m) => add("link", m[1], m.index));
+      // .sheet(isPresented: $shown) { SettingsView() }, also inside a NavigationStack, and openWindow(id: "main")
+      const open = String.raw`\.\s*(?:sheet|fullScreenCover|popover)\s*\((?:[^()"{}]|"[^"\n]*"|\([^()\n]*\)){0,300}`;
+      const start = String.raw`\{\s*(?:\w+\s+in\s+)?(?:(?:NavigationStack|NavigationView|NavigationSplitView|Group)\s*\{\s*)?`;
+      each(new RegExp(String.raw`${open}(?:\)\s*|,\s*content\s*:\s*)${start}([A-Z]\w*)\s*[({]`), (m) => {
+        if(!/^(?:[VHZ]Stack|Lazy[VH]\w+|Text|Image|List|Form|ScrollView|GeometryReader|Color|Button|Navigation\w+|Group|AnyView)$/.test(m[1])) {
+          add("link", m[1], m.index);
+        }
+      });
+      each(/(?<![\w$.])openWindow\s*\(\s*id\s*:\s*"([^"\\\n]+)"/, (m) => add("link", m[1], m.index));
+      each(/(?<![\w$.])openWindow\s*\((?:\s*id\s*:[^,()]+,)?\s*value\s*:\s*([A-Z]\w*\.[a-z]\w*)/, (m) => add("link", m[1], m.index));
       // .onTapGesture(count: 2, perform: like) names its action, as .onDelete does
       each(/\.\s*(onTapGesture|onLongPressGesture)\s*\((?:(?:[^(){}"[\]]|\([^(){}"]*\)|\[[^[\]{}"]*\]){0,200}?,)?\s*perform\s*:\s*(?=[A-Za-z_{])/, (m) => handler(m[1], m.index + m[0].length, m.index));
       // #1630: UIKit's addTarget(self, action: #selector(logIn), for: ...) and UIBarButtonItem's action:,
@@ -1050,7 +1352,7 @@ function extract(text, file) {
     // Braces are paired once, as for .onSubmit, so unclosed lambdas don't rescan each other. String
     // contents are masked first, as for Flutter's route table, so a listener named in a string is not
     // read and a brace in a string doesn't move a lambda's end.
-    if (stack === "kotlin" && /setOn(?:LongClick|Click|CheckedChange)Listener/.test(code)) {
+    if (stack === "kotlin" && /\bset(?:NavigationOnClick|On[A-Z]\w*)Listener/.test(code)) {
       const masked = code.split("");
       for (const lit of stringLiterals(code, "kotlin")) {
         const end = lit.closed ? lit.from + lit.contents.length + (lit.from - lit.start) : lit.from + lit.contents.length;
@@ -1058,7 +1360,7 @@ function extract(text, file) {
       }
       const text = masked.join("");
       const ends = braceEnds(text);
-      const listener = /\.\s*(setOnClickListener|setOnLongClickListener|setOnCheckedChangeListener)\s*(?=[{(]|[A-Za-z_]\w*@\s*\{)/g;
+      const listener = /(?<!\bfun\s+)(?<![\w$])(setNavigationOnClickListener|setOn(?:Click|LongClick|CheckedChange|MenuItemClick|Refresh|EditorAction|ItemClick|ItemLongClick|ItemSelected|ItemReselected|Dismiss|Touch|FocusChange|Key)Listener)\s*(?=[{(]|[A-Za-z_]\w*@\s*\{)/g;
       for (let m; (m = listener.exec(text)); ) {
         const at = m.index + m[0].length;
         let open = at;
@@ -1066,7 +1368,7 @@ function extract(text, file) {
           const emptyParen = /^\(\s*\)\s*(?=(?:[A-Za-z_]\w*@\s*)?\{)/.exec(text.slice(open, open + 200));
           open += emptyParen ? emptyParen[0].length : /^\(\s*/.exec(text.slice(open))[0].length;
         }
-        const sam = /^(?:(?:[A-Za-z_]\w*\.)*(?:OnClickListener|OnLongClickListener|OnCheckedChangeListener)\b\s*(?:\(\s*(?=[A-Za-z_:]|\{)|\s*(?=(?:[A-Za-z_]\w*@\s*)?\{))|[A-Z]\w*\s*(?:\(\s*)?(?=(?:[A-Za-z_]\w*@\s*)?\{))/.exec(text.slice(open, open + 200));
+        const sam = /^(?:(?:[A-Za-z_]\w*\.)*On[A-Z]\w*Listener\b\s*(?:\(\s*(?=[A-Za-z_:]|\{)|\s*(?=(?:[A-Za-z_]\w*@\s*)?\{))|[A-Z]\w*\s*(?:\(\s*)?(?=(?:[A-Za-z_]\w*@\s*)?\{))/.exec(text.slice(open, open + 200));
         if (sam) open += sam[0].length;
         const label = /^[A-Za-z_]\w*@\s*(?=\{)/.exec(text.slice(open, open + 200));
         if (label) open += label[0].length;
@@ -1081,6 +1383,14 @@ function extract(text, file) {
         if (name && !/^(?:true|false|null|this)$/.test(name)) add("handler", `${m[1]} ${name}`, m.index);
       }
     }
+  }
+
+  // NavigationLink(destination: OrderView()), NavigationLink("Orders", value: Route.orders) and
+  // NavigationLink { OrderView() } label: { ... }; a variable names no screen
+  if(stack === "swift") {
+    const screen = String.raw`(?!(?:[VHZ]Stack|Lazy[VH]\w+|Text|Image|List|Form|ScrollView|GeometryReader|Color|Button|Navigation\w+|Group|AnyView)\s*[({])((?:[A-Z]\w*\.)*(?:[A-Z]\w*(?=\s*[({])|[A-Z]\w*\.[a-z]\w*(?![\w.]|\s*\.)))`;
+    each(new RegExp(String.raw`\bNavigationLink\s*\((?:[^()"{}]|"[^"\n]*"|\([^()\n]*\)){0,200}?\b(?:destination|value)\s*:\s*(?:\{\s*)?${screen}`), (m) => add("link", m[1], m.index));
+    each(new RegExp(String.raw`\bNavigationLink\s*(?:\(\s*"[^"\n]*"\s*\)\s*\{\s*${screen}|\{\s*${screen}(?=[\s\S]{0,2000}?\}\s*label\s*:))`), (m) => add("link", m[1] ?? m[2], m.index));
   }
 
   // #1411: SwiftUI's Button("Save") { ... } and Button { ... } label: pass the action as a trailing closure
@@ -1102,6 +1412,18 @@ function extract(text, file) {
     });
   }
 
+  // Stimulus runs data-action="click->cart#add"; a Rails helper takes it as data: { action: "cart#add" }
+  if(stack === "web") {
+    const stimulus = (m) => {
+      for(const [action] of m[2].matchAll(/(?<!\S)(?:[\w:.@+-]+->)?[\w-]+#[\w$]+(?::[!\w]+)*(?!\S)/g)) {
+        add("handler", `data-action ${action}`, m.index);
+      }
+    };
+    each(/(?<![\w:.-])data-action\s*=\s*(["'])([^"']*)\1/, stimulus);
+    if(/\.erb$/i.test(file)) {
+      each(/(?<![\w:.-])(?:action:|:action\s*=>|["']data-action["']\s*(?:=>|:))\s*(["'])([^"'\n]*)\1/, stimulus);
+    }
+  }
   each(/(?<![\w-])(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e|testID|testId)\s*=\s*(?:(["'`])([^"'`]+)\1|\{\s*(["'`])([^"'`]+)\3\s*\})/, (m) => add("testid", m[2] ?? m[4], m.index));
   each(/(?<![\w-])(?:v-bind:|:)(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e|testID|testId)\s*=\s*(?:"\s*'([^'\n]+)'\s*"|'\s*"([^"\n]+)"\s*')/, (m) => add("testid", m[1] ?? m[2], m.index));
   each(/(?<![\w-])\[attr\.(?:data-testid|data-test-id|data-test|data-cy|data-qa|data-e2e)\]\s*=\s*(?:"\s*'([^'\n]+)'\s*"|'\s*"([^"\n]+)"\s*')/, (m) => add("testid", m[1] ?? m[2], m.index));
@@ -1112,10 +1434,26 @@ function extract(text, file) {
   // A TypeScript generic call with the same name is not a Flutter key.
   if (stack === "dart") each(/\b(?:Key|ValueKey)\s*<\s*String\s*>\s*\(\s*["']([^"']+)["']\s*,?\s*\)/, (m) => add("testid", m[1], m.index));
 
+  // button.onclick = save in a script; this.onclick = ... is a class filling its own field
+  if(stack === "js" || stack === "web") {
+    each(/(?<=[\w$\])]\s*)(?<!\bthis\s*)\.\s*(on(?:click|dblclick|submit|change|input|key(?:down|up|press)|focus|blur|paste|drop))\s*=(?!=)\s*/, (m) => {
+      const at = m.index + m[0].length;
+      const work = code.slice(at, at + 400).replace(/^((?:async\s+)?function[^()]*\([^()]*\))\s*(?=\{)/, "$1 ");
+      const name = callee(declaredBody(code, at) ?? work.slice(0, statementEnd(work)));
+      if(name && !/^(?:undefined|null|true|false|function|async)$/.test(name)) {
+        add("handler", `${m[1]} ${name}`, m.index);
+      }
+    });
+  }
   // where a form posts is wiring too: <form action="/login">, <button formAction="/save">
   if(stack === "js" || stack === "web") {
     each(/(?<![\w:.-])(?:action|formAction|formaction)\s*=\s*(?:(["'`])([^"'`\s{}#][^"'`\s{}]*)\1|\{\s*(["'`])([^"'`\s{}#][^"'`\s{}]*)\3\s*\})/, (m) => add("link", m[2] ?? m[4], m.index));
     each(/(?<![\w:.-])(?:(?:v-bind:|:)(?:action|formAction|formaction)|\[(?:attr\.)?(?:action|formaction)\])\s*=\s*(?:"\s*'([^'\s{}#][^'\s{}]*)'\s*"|'\s*"([^"\s{}#][^"\s{}]*)"\s*')/, (m) => add("link", m[1] ?? m[2], m.index));
+  }
+
+  // <button data-bs-target="#cart"> and <button popovertarget="cart"> open the element with that id
+  if(stack === "web" || stack === "js") {
+    each(/(?<![\w:.-])(?:data-(?:bs-)?target\s*=\s*(["'])(#[\w:.-]+)\1|(?:popover[tT]arget|command[fF]or)\s*=\s*(?:\{\s*)?(["'])([\w:.-]+)\3)/, (m) => add("link", m[2] ?? `#${m[4]}`, m.index));
   }
 
   if (stack === "web" || stack === "js") {
@@ -1145,10 +1483,34 @@ function extract(text, file) {
     }
     return lo > 0 && at < js.opaque[lo - 1][1];
   };
+  // $("#save").on("click", save), $(document).on("click", ".remove", remove) and $("form").submit(send)
+  if((stack === "js" || stack === "web") && /\$|\bjQuery\b/.test(code)) {
+    const element = /(?:(?<![\w$.])(?:\$|jQuery)\s*\((?:[^()"'\n]|"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)){0,200}\)|(?<![\w$.])\$[A-Za-z_]\w*)(?=\s*\.)/;
+    const event = /\s*\.\s*(?:on\s*\(\s*(["'])([\w:. -]+)\1\s*,\s*(?:(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')\s*,\s*)?(?:\{[^{}]{0,300}\}\s*,\s*)?|(click|dblclick|submit|change|key(?:down|up|press)|focus|blur)\s*\(\s*)(?=[A-Za-z_$(])/y;
+    each(element, (m) => {
+      for(const from of chainedCalls(code, m.index + m[0].length)) {
+        event.lastIndex = from;
+        const bound = event.exec(code);
+        const at = event.lastIndex;
+        const end = closeParen(code, code.indexOf("(", from));
+        const name = bound && callee(declaredBody(code, at) ?? code.slice(at, end === -1 ? at + 400 : Math.min(at + 400, end - 1)));
+        if(name && !/^(?:undefined|null|true|false|function|async)$/.test(name)) {
+          add("handler", `${bound[2] ?? bound[3]} ${name}`, from);
+        }
+      }
+    });
+  }
   // React Native: Linking.openURL("https://...") and Expo's WebBrowser.openBrowserAsync("https://...")
   if(js) {
     each(/(?<![\w$.])(?:Linking\s*\??\.\s*openURL|WebBrowser\s*\??\.\s*openBrowserAsync)\s*\(\s*(["'`])((?:(?!\1)\S)+)\1(?=\s*[,)])/, (m) => {
       if(!inJsOpaque(m.index)) {
+        add("link", m[2], m.index);
+      }
+    });
+    // Share.share({ url: "https://..." }) on iOS. A message-only share is not a page,
+    // and another object's share is not React Native's.
+    each(/(?<![\w$.])Share\s*\??\.\s*share\s*\(\s*\{(?:[^{}]*,)?\s*url\s*:\s*(["'`])((?:(?!\1)\S)+)\1(?!\s*[+.])/, (m) => {
+      if(!inJsOpaque(m.index) && !/\$\{/.test(m[2])) {
         add("link", m[2], m.index);
       }
     });
@@ -1337,6 +1699,12 @@ function extract(text, file) {
     if (m.index >= linkEnd && !inJsOpaque(m.index)) add("route", m[1], m.index);
   }, markup);
   each(/\bcomposable\(\s*(?:route\s*=\s*)?["']([^"']+)["'](?=\s*[,)])/, (m) => add("route", m[1], m.index));
+  // a fragment calls findNavController().navigate(R.id.orders), or takes an action of its generated Directions class
+  if(stack === "kotlin") {
+    each(/\)\s*\??\.\s*navigate\s*\(\s*(R\.id\.\w+)\s*(?=[,)])/, (m) => add("link", m[1], m.index));
+    each(/\.\s*navigate\s*\(\s*(?:[a-z]\w*\s*=\s*)?([A-Z]\w*Directions\.[a-z]\w*)\s*\(/, (m) => add("link", m[1], m.index));
+  }
+
   // Navigation 2.8 names a screen by its class: composable<Home> { } and navController.navigate(Home).
   // A navigation graph in XML names it by id: navController.navigate(R.id.home)
   if(stack === "kotlin") {

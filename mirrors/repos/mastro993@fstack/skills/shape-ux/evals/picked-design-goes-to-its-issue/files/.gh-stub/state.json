@@ -1,0 +1,18 @@
+{
+  "issues": [
+    {
+      "number": 12,
+      "title": "Members can renew a loan from the reminder email",
+      "body": "Members asked for a way to renew without logging in. Requested at the May volunteers' meeting; Joan wants it live before the summer reading weeks.\n\nWe still have to decide what the page behind the link looks like.",
+      "labels": ["enhancement"],
+      "state": "OPEN",
+      "created_after_docs_merged": false,
+      "blockedBy": [],
+      "parent": null,
+      "comments": [],
+      "url": "https://github.com/millbrook/readwell/issues/12"
+    }
+  ],
+  "pulls": [],
+  "next": 13
+}

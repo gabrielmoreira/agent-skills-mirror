@@ -1,6 +1,6 @@
 # Codex setup review by OpenAI's GPT-6.2 guide
 
-Maxing out Astra when Sol would do: model, effort, subagent and AGENTS.md problems found, each with a config fix to paste.
+You max out Astra where Sol would do: check model, effort, subagent rules and AGENTS.md, with a config fix to paste for each.
 
 ## Steps
 

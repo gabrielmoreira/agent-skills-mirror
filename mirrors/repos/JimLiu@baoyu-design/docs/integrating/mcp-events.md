@@ -297,7 +297,7 @@ the whole answer.
 | `session` | daemon only: `harness`, `session`, `workspace` of the session it was sent to, the artifact's owner |
 | `reason` | `comment` (comment threads, with any requests) or `request` (page requests only) |
 | `from` | `{kind: "owner"}`, or `{kind: "collaborator", name, role}`: someone the artifact is shared with ([who sent it](wake.md#who-sent-it-sourcefrom)) |
-| `summary` | one line, at most 120 characters |
+| `summary` | one line, at most 120 characters: the words the person wrote, else the button they pressed, else the artifact's title |
 | `text` | the whole message for the agent, the same text a tool result's `messages` would carry |
 | `threads` | comment threads: `id`, `where`, `text`, and maybe `n`, `target`, `space`, `annotation`, `picture` ([comment numbers and marks](wake.md#comment-numbers-and-marks-n-annotation-and-picture)). Reply with `ArtifactComments {action: "reply", url, thread_id}` (`thread_id` may be `"#n"`) |
 | `requests` | page requests: `id`, `label`, `text`, and maybe `userText`, `selectionSnapshot` ([what the person typed](wake.md#what-the-person-typed-and-selected-usertext-and-selectionsnapshot)); a comment's also `n`, `target`, `space`, `annotation`, `picture` |
@@ -324,10 +324,10 @@ From the daemon (a comment sent from slide 3 of a deck, `text` shortened):
   "session": { "harness": "my-agent", "session": "session-a", "workspace": "/Users/me/project" },
   "reason": "request",
   "from": { "kind": "owner" },
-  "summary": "Comment: Slide 3 › Close on \"Q4 review\": …",
+  "summary": "Make this title shorter",
   "text": "[Artifact edit request sent to agent]\nArtifact: open-artifacts://artifact/art_8k2m4q\n…",
   "threads": [],
-  "requests": [{ "id": "…", "label": "Comment: Slide 3 › Close", "text": "…" }]
+  "requests": [{ "id": "…", "label": "Comment: Slide 3 › Close", "text": "Make this title shorter\n\n…", "userText": "Make this title shorter" }]
 }
 ```
 
@@ -343,7 +343,7 @@ From a site (no `session`, no `artifact.root`):
   },
   "reason": "comment",
   "from": { "kind": "owner" },
-  "summary": "Comment on \"Deck\": Make it bigger",
+  "summary": "Make it bigger",
   "text": "[Artifact comment sent to agent]\nArtifact: open-artifacts://artifact/art_8k2m4q\n…",
   "threads": [{ "id": "th_1", "where": "Slide 3, heading", "text": "Make it bigger" }],
   "requests": []

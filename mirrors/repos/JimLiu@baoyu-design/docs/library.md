@@ -19,8 +19,12 @@ and Traditional Chinese, Portuguese and nine others. Docs and Sheets include Sim
 
 To use another language than the browser's, choose it in **Settings → Language**: English, Simplified Chinese,
 Brazilian Portuguese or Korean, for the home page, the toolbar and the editors. On your computer it is also `open-artifacts config
-set language zh-CN` (`config unset language` follows the browser again); on a site, the browser remembers it. To give
-one artifact's editor any language it has, add `?lang=ja-JP` to its address. Your content stays as written.
+set language zh-CN` (`config unset language` follows the browser again); on a site, the browser remembers it. To open
+one artifact in any language its editor has, add `?lang=ja-JP` to its address: the toolbar follows it too, in English
+when it has no words in that language. Your content stays as written.
+
+In an app that shows these pages and has a language of its own, they follow the app's language, over this setting and the
+browser's. Settings then has no **Language**: switch it in the app.
 
 ## What a folder is
 
@@ -115,7 +119,7 @@ Click a template on the home page's shelf or in **Templates**, or pick it under 
 its start (as any type may), a form opens.
 
 **On the left is the template:** its picture (its pages turn as you move the pointer across it), the types it makes, its
-version and license, **Give it** (what to bring), **You get** (what it makes) and **About this template**, which opens its details in place of the form (what you filled in is not kept). Under them, **Or say it in any conversation** is one line to
+version (with **Update to <version>** when there is a newer one: [Updates](custom-types.md#updates)) and license, **Give it** (what to bring), **You get** (what it makes) and **About this template**, which opens its details in place of the form (what you filled in is not kept). Under them, **Or say it in any conversation** is one line to
 paste into any agent's chat instead of using the form, such as `/open-artifacts podcast-digest@open-artifacts <link>`. It follows the
 form as you fill it in, and leaves files behind: attach them in the chat.
 

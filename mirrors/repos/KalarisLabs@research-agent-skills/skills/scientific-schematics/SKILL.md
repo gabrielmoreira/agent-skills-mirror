@@ -274,7 +274,7 @@ in `<name>_review_log.json`.
 ### Setup
 
 **`Error: OPENROUTER_API_KEY not found`**
-- `export OPENROUTER_API_KEY='sk-or-v1-...'`, or add it to a `.env` file, or pass `--api-key`
+- `export OPENROUTER_API_KEY='sk-or-v1-...'`, or add it to a `.env` file
 
 **`Error: requests library not found`**
 - `uv pip install requests`

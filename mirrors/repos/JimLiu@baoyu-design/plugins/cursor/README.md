@@ -109,7 +109,7 @@ This entry was checked against one captured run of `cursor-agent`.
 A team admin can set the plugin's **Open Artifacts server** variable (`OPEN_ARTIFACTS_SERVER`) in the Cursor dashboard.
 Otherwise `mcp.json` forwards `OPEN_ARTIFACTS_REMOTE`, `OPEN_ARTIFACTS_REMOTE_NAME`, `OPEN_ARTIFACTS_REMOTE_TOKEN`,
 `OPEN_ARTIFACTS_PUBLISH` and `OPEN_ARTIFACTS_REMOTE_INSECURE_HTTP` from the environment Cursor starts in (Cursor passes
-no other variables to MCP servers), and `~/.agents/open-artifacts/preset.json` works however Cursor was started. See
+no other variables to MCP servers; [`OPEN_ARTIFACTS_PLUGIN`](../README.md#off-in-one-session) is forwarded too), and `~/.agents/open-artifacts/preset.json` works however Cursor was started. See
 [the plugins README](../README.md#use-a-server-instead-of-this-computer).
 
 ## Send to agent

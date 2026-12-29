@@ -70,8 +70,17 @@ if ((cleanup_now == 0)); then
         exit 2
     }
     mkdir -p -- "$(dirname -- "$events")"
-    touch -- "$events"
+    touch -- "$events" 2>/dev/null || true
+    [[ -f "$events" && -w "$events" ]] || {
+        printf 'executor-wall: --events must be a writable regular file\n' >&2
+        exit 2
+    }
     events_lock="$events.lock"
+    touch -- "$events_lock" 2>/dev/null || true
+    [[ -f "$events_lock" && -w "$events_lock" ]] || {
+        printf 'executor-wall: --events lock must be a writable regular file\n' >&2
+        exit 2
+    }
 fi
 uid="$(id -u)"
 user_prefix="/user.slice/user-$uid.slice/user@$uid.service/"

@@ -1,6 +1,6 @@
 # 8 frontend reference sites for CLAUDE.md
 
-Stuck on style, components, motion, a demo video or polish: 8 sites sorted by that, saved so Claude Code knows which to use.
+You get stuck on style, components, motion, a demo video or polish: 8 sites sorted by problem, so Claude Code knows which to open.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 # Untangle /goal for spaghetti code
 
-Months of vibe coding left the code in knots: an HTML wiring diagram, the worst numbered in red, then fixes tested one by one.
+Months of vibe coding left your code in knots: see them on a diagram, the worst numbered in red, then fix and test one at a time.
 
 ## Steps
 

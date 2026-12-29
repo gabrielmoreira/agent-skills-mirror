@@ -1,6 +1,6 @@
 # Setup review by Anthropic's model guide
 
-Explore burning big-model quota on every file read: wrong-model subagents and ill-fitting effort found, a config fix each.
+The Explore subagent burns big-model quota on reading files: find wrong models and effort levels, each with a config fix to paste.
 
 ## Steps
 

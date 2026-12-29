@@ -1,6 +1,6 @@
 # UI/UX audit as a senior designer
 
-A review with a designer's authority: taste baseline, correctness fixed, cheap-looking parts found, big changes proposed.
+Your interface works but parts of it feel cheap: a designer's review fixes what is wrong and only proposes the biggest changes.
 
 ## Steps
 

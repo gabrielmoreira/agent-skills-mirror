@@ -22,8 +22,8 @@
 
 | 消息 | 字段 | |
 | --- | --- | --- |
-| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`message?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`）、`sidebar?`（`true` 显示，`false` 收起） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化（不带 `accent` 的主题会收回之前主题设的 accent）或你的侧栏打开、收起时再发一次 |
-| `goto` | `hash` | 显示这个位置；Shell 用 `place` 回答 |
+| `host_hello` | `caps`（`sessions?`、`toolbar?`、`artifacts?`、`message?`、`switcher?`、`home?`、`browser?`）、`agentName?`、`harness?`、`protocol?`、`theme?`（`scheme`、`accent?`）、`destinations?`（`id`、`label`；最多 8 个）、`library?`（`harness?`、`workspace?`）、`sidebar?`（`true` 显示，`false` 收起）、`language?`（BCP 47 语言标签；不是语言标签的会被去掉） | 对 `shell_hello` 或 `home_hello` 的回答；主题变化（不带 `accent` 的主题会收回之前主题设的 accent）、你的侧栏打开或收起、用户切换应用语言时再发一次 |
+| `goto` | `hash` | 显示这个位置；Shell 用 `place` 回答。作品还在加载时发的会先存着，能跳过去时再执行（以最后一个为准；0.40.3 及更早的 Shell 会丢掉） |
 
 `caps.sessions`：你能新建和打开会话。`caps.toolbar`：你画自己的工具栏，所以 Shell 隐藏它的关闭按钮。`caps.message`（只对首页，和 `artifacts` 一起用）：页面开在一个对话旁边，你会把消息放进这个对话；这时开始表单只提供**在这个对话里开始**，不列别的 agent。`caps.switcher`：你的应用自己列出和切换作品，所以 Shell 的标题菜单里没有“Switch artifact”（连同“All artifacts”）。`caps.home`：你的应用有可以回去的首页（它的作品库），所以 Shell 顶栏的标题左边多一个首页按钮，右边不再有关闭按钮；首页按钮发送 `close`，和关闭按钮一样（离开会丢失工作时先问人）。有 `caps.toolbar` 时它被忽略。`caps.browser`：你在电脑的浏览器里打开页面，你的视图自己不开标签页，所以标题菜单用“在浏览器中打开”（Open in browser）代替“在新标签页打开”（Open in new tab），选它发送 `open_browser`。`caps.artifacts`（仅首页）：点击作品发送 `open_artifact`，而不是跳转。`library`（仅首页）：只列出该 harness 的作品（按所属会话的 harness），或该目录的作品：所属会话在这个目录里工作，作品的文件夹在它之下，或者作品是为包含这个目录、或位于这个目录之内的项目创建的（所以放在用户 Open Artifacts 文件夹里的作品，仍然列在它的项目下）。
 
@@ -47,6 +47,8 @@
 | `model_notice` | `artifact`、`source`、`scope`（`type` 或 `all`） | 是 |
 
 `place` 在 `shell_ready` 之后、位置每次变化时、以及作为对 `goto` 的回答发送。位置是各类型自己的片段：一页幻灯片（`#slide-…`）、文档里的一个标题、表格的一个工作表（`#page=…`）、白板上的一个元素（`#element=…`）、设计画布的一个页面、正在运行的一屏或预览（`#page=…`、`#play-…`、`#preview-…`），页面则是它当前显示的视图的 `#名字`（字母、数字和 `._~-`；不能是 `#comment-…`，也不能是 Shell 自己用的 `#sidebar`、`#settings`、`#customize`、`#upgrade`、`#downloads`）。`saved` 在 `host_hello` 之后、页面的保存状态或 `leaveLosesWork` 每次变化时发送；页面还没报告、或正在加载另一个页面时 `state` 是 `null`。`leaveLosesWork: true` 表示现在关闭会丢失工作：关闭视图前先问人。旧版 Shell 不发 `saved`。
+
+还有一条消息由 harness kit 发出，不来自 Shell：`view_ended`（没有字段）。连接断开后，适配器重新连上时，kit 为那次连接打开、又没能认领回来的每个视图在 `on('shell')` 上发一条（见[视图票据](#视图票据)）。
 
 Data 使用 `#<id>`，id 包含 1 到 128 个 ASCII 字母、数字或 `._~-` 中的字符。保留上述 Shell 片段和 `#comment-` 前缀。
 `#view-inline` 和 `#view-pieces` 专供内嵌展示。外层 iframe 用卡片片段打开 Data 时，Shell 在编辑器地址中加上
@@ -149,11 +151,26 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | 使用 | 一次，由签发它的连接使用 |
 | 未认领则过期 | 2 分钟 |
 | 重新加载的 Shell 可回来的时限 | 30 秒 |
+| `view.resume` 之后 Shell 可回来的时限 | 2 分钟 |
 | Shell 连接前排队的命令 | 32 条 |
 | 每个适配器连接的视图数 | 64 个 |
 | `shell.event` 的顺序 | 与 Shell 说出的顺序一致：一次发一条，daemon 收下上一条后才发下一条 |
 
-适配器连接结束时票据随之结束。
+适配器连接结束时票据随之结束，除非 harness 把视图认领回来。连接断开或 daemon 重新启动时，视图里的 Shell 仍在屏幕上，会一直询问，直到可以回来。适配器重新连上后，用视图、它的 `embed_url` 和当初 `host.open` 给的会话（有的话）调用 `view.resume`。daemon 从票据本身就能判断，它是不是为这个作品和会话发给这个 harness 的；是的话，视图就接到新的连接上，里面的 Shell 会重新发 `shell_hello`，然后是 `shell_ready`、位置和 `saved`。票据来自 daemon 的另一个版本或另一个端口、没有 Shell 用过它、或作品已经不在时，回答 `not_found`。这样的视图就结束了：它说的话到不了适配器，`shell.command` 回答 `not_found`。用 `view.open` 打开一个新的。
+
+harness kit 会自动认领它听到过消息的每个视图；其余的，以及 daemon 拒绝的，发 `view_ended`（`embedArtifact` 的 `onViewEnded`）。用 [stdio 桥](../integrating/non-node.zh-CN.md) 的程序在 `bridge.state` 变为 `connected` 后自己调用 `view.resume`。
+
+## 服务重新启动之后
+
+同一个版本的服务重新启动后，Shell 里页面的地址不变。一直开着的页面接着用：内置编辑器会把服务停着时做的修改补存上，什么都不用重新加载。（页面自己的脚本在这期间发出的调用已经失败，脚本当时就得到了通知。）
+
+服务更新之后、类型的文件变了之后，或主目录的 `home-key.json` 不在了，地址会变。一直开着的 Shell 会发现这件事（daemon 的事件流重新打开，或页面的服务器说没有这个页面），并重新要一次地址：
+
+- 没有未保存的内容：页面直接在新地址打开，Shell 不重新加载。全屏中的页面等退出全屏后再打开。
+- 有没保存的修改：页面保持原样，顶部用一行字说明，并提供**重新加载**（文档用自己的横幅说明，重新加载后修改还在）。
+- 服务换了版本：整个 Shell 重新加载；用票据打开的视图除外。
+
+daemon 换了端口时，框架里的旧 Shell 没法自己恢复：`on('state')` 变为 `connected` 后，重新加载 `viewUrl(url)`。
 
 ## `embedArtifact(target, options)`
 
@@ -162,7 +179,7 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | 选项 | |
 | --- | --- |
 | `url` | `viewUrl`（框架）或 `embed_url`（视图）；与 iframe 当前的 `src` 不同时设为它 |
-| `agentName`、`harness`、`toolbar`、`switcher`、`home`、`theme`、`destinations`、`sidebar` | `host_hello` 里说的内容 |
+| `agentName`、`harness`、`toolbar`、`switcher`、`home`、`theme`、`destinations`、`sidebar`、`language` | `host_hello` 里说的内容；在 iframe 里，`language` 还会写到地址上（`lang`） |
 | `onReady(info)` | `info`：`artifact`、`id`、`title`、`type`、`version`、`protocol` |
 | `onOpenSession({ session, harness, artifact })` | 设置 `caps.sessions` |
 | `onNewSession({ prompt, artifact })` | 设置 `caps.sessions` |
@@ -174,17 +191,22 @@ Shell 读取 `GET /api/open-artifacts.embed`（`hosts`：已连接适配器在 `
 | `onSidebar(show)` | `sidebar` 消息；只在设了 `sidebar` 时 |
 | `onSavedFile(path)` | |
 | `onSaved({ state, leaveLosesWork })` | `saved` 消息 |
+| `onViewEnded({ artifact, place, unsaved })` | `view_ended`；只在用传输对象时，一次：该要一个新视图了。认领回来的视图不会触发它，而是再次 `ready`（`onReady`） |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` 消息（顶栏隐藏、已声明宿主） |
 | `onModelNotice({ artifact, source, scope })` | `model_notice` 消息（顶栏隐藏、已声明宿主） |
 | `capture()`、`saveThumbnail(jpeg, artifact)` | 缩略图：就绪 2 秒后一次，之后位置变化时最多每分钟一次 |
 | `onError(error)` | 某个回调或缩略图失败 |
 | `window` | 监听的窗口 |
 
-返回 `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), url(), destroy() }`。侧栏状态变了时，`setSidebar` 再发一次 `host_hello`。`url()` 是带最后位置、不带票据的 Shell 地址。
+返回 `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), setLanguage(language), url(), destroy() }`。说的内容变了时，`setSidebar` 和 `setLanguage` 再发一次 `host_hello`。`url()` 是带最后位置、不带票据和应用语言的 Shell 地址。
 
 ## `embedLibrary(iframe, options)`
 
-选项：`url`、`view`（`templates`：只显示“模板”，地址是 `?view=templates#templates`）、`template`（配合它：直接打开 `<slug>@<marketplace>`）、`harness`、`workspace`、`agentName`、`theme`、`onOpenArtifact(artifact)`（设置 `caps.artifacts`）、`onOpenSession({ session, harness })`、`onNewSession({ prompt, artifact })`、`onReady()`、`onError`、`window`。返回 `{ setTheme(theme), destroy() }`。
+选项：`url`、`view`（`templates`：只显示“模板”，地址是 `?view=templates#templates`）、`template`（配合它：直接打开 `<slug>@<marketplace>`）、`harness`、`workspace`、`agentName`、`theme`、`language`、`onOpenArtifact(artifact)`（设置 `caps.artifacts`）、`onOpenSession({ session, harness })`、`onNewSession({ prompt, artifact })`、`onReady()`、`onError`、`window`。返回 `{ setTheme(theme), setLanguage(language), destroy() }`。
+
+## `withLanguage(url, language)`
+
+把地址上的 `lang` 设成这种语言（已有的会被换掉），用于自己加载地址的视图。地址无法解析，或给的不是语言标签时，原样返回。
 
 ## 快照视图
 

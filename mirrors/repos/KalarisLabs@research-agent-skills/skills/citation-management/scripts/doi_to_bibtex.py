@@ -4,6 +4,7 @@ DOI to BibTeX Converter
 Quick utility to convert DOIs to BibTeX format using CrossRef API.
 """
 
+import re
 import sys
 import argparse
 import time
@@ -37,14 +38,8 @@ class DOIConverter:
         Returns:
             BibTeX string or None if conversion fails
         """
-        # Clean DOI (remove URL prefix if present)
-        doi = doi.strip()
-        if doi.startswith('https://doi.org/'):
-            doi = doi.replace('https://doi.org/', '')
-        elif doi.startswith('http://doi.org/'):
-            doi = doi.replace('http://doi.org/', '')
-        elif doi.startswith('doi:'):
-            doi = doi.replace('doi:', '')
+        # Clean DOI (remove a URL or doi: prefix, with or without https://)
+        doi = re.sub(r'^(https?://)?((dx\.)?doi\.org/|doi:\s*)?', '', doi.strip(), flags=re.I)
         
         # Request BibTeX from CrossRef content negotiation
         url = f'https://doi.org/{doi}'

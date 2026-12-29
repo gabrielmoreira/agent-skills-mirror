@@ -8,11 +8,11 @@ compatibility: Needs git and a way to run the app. Uses the measure and verify s
 
 **Goal:** the cause of the problem pinned to `file:line` and proven, before any fix.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
-1. Reproduce it with one command, and keep the output line that shows it. Drive the app through the project's verification skill (`.agents/skills/verify-*/`), else in a fake world as **verify** describes.
+1. Reproduce it with one command, and keep the output line that shows it. Drive the app through the project's verification skill (`.agents/skills/verify-*/`), else in a fake world as the **verify** skill describes.
 2. Test the user's explanation, and what already failed fixes assumed, like any other claim.
-3. Follow the symptom back to the first wrong decision in the code. For a slowdown or leak, profile the process, and take numbers from **measure**.
+3. Follow the symptom back to the first wrong decision in the code. For a slowdown or leak, profile the process, and take numbers from the **measure** skill.
 4. Confirm it with something the running program does that would differ if you were wrong, such as the bug vanishing when the condition is flipped in a throwaway copy and coming back when restored.
 5. When the user asked for a fix too and no other skill called, make it in their tree, at the cause, and show the reproduction passing.
 

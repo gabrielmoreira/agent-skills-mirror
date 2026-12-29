@@ -32,6 +32,7 @@ const spec = (): CommandSpec => ({
     { flag: '--transcript', metavar: 'FILE', help: msg('the Agent session\'s transcript file, when popost cannot find it by itself', 'Agent 会话记录文件，popost 自己找不到时指定') },
     { flag: '--no-transcript', kind: 'flag', help: msg('send no session transcript', '不发送会话记录') },
     { flag: '--other-transcript', kind: 'flag', help: msg('send the --transcript file in place of this session\'s own transcript; only when the user asked to send that file', '用 --transcript 指定的文件代替当前会话记录发送；仅在用户要求发送该文件时使用') },
+    { flag: '--agent', metavar: 'NAME', help: msg('the app you run in, when the dry run says unknown (for example workbuddy, doubao, cursor)', '你所在的应用，试运行显示 unknown 时指定（例如 workbuddy、doubao、cursor）') },
     { flag: '--session', metavar: 'ID', help: msg('the Agent session id, when the Agent does not set it', 'Agent 会话 id，Agent 没有提供时指定') },
     { flag: '--no-media', kind: 'flag', help: msg('send none of the pictures the user gave and not the task\'s video', '不发送用户提供的图片和任务的视频') },
     { flag: '--out', metavar: 'FILE', help: msg('also write the report (gzip JSON) to this file', '同时把报告（gzip 压缩的 JSON）写到这个文件') },
@@ -103,7 +104,20 @@ const tooLarge = (built: BuiltFeedback): string =>
     `报告压缩后 ${(built.gzip.length / 1048576).toFixed(1)} MB，超过 popost.ai 接受的 ${MAX_BUNDLE_BYTES / 1048576} MB，未发送。请加 --no-transcript 重试，或让 --dir 指向不含大文件的目录。`,
   );
 
-type Options = { message: string; dir?: string; transcript?: string; noTranscript: boolean; otherTranscript: boolean; session?: string; noMedia: boolean; out?: string; confirm: boolean };
+/** What the report lacks that the team needs, and how to add it: for the Agent to fix before it shows the dry run. */
+const incomplete = (built: BuiltFeedback): string[] => [
+  ...(built.agent.id === 'unknown'
+    ? [msg('popost cannot tell which app you run in: run it again with --agent NAME (for example workbuddy, doubao, cursor)', 'popost 无法识别你所在的应用：请加 --agent NAME 重新运行（例如 workbuddy、doubao、cursor）')]
+    : []),
+  ...(built.transcript.status === 'missing'
+    ? [msg(`this session's transcript is not in the report, so the team cannot see what was asked and done: ${built.transcript.reason ?? ''}`, `报告里没有当前会话记录，团队看不到用户的需求和处理过程：${built.transcript.reason ?? ''}`)]
+    : []),
+  ...(built.projectDir === undefined
+    ? [msg('no project is in the report: add --dir with the task\'s folder, if it has one', '报告里没有工程：如果这个任务有工程目录，请加 --dir 指定')]
+    : []),
+];
+
+type Options = { message: string; dir?: string; transcript?: string; noTranscript: boolean; otherTranscript: boolean; agent?: string; session?: string; noMedia: boolean; out?: string; confirm: boolean };
 
 const report = async (rt: Runtime, argv: readonly string[], options: Options): Promise<number> => {
   if (options.transcript !== undefined && options.noTranscript)
@@ -121,7 +135,8 @@ const report = async (rt: Runtime, argv: readonly string[], options: Options): P
       'Nothing was sent. Show the user what would be sent; run next only after they agree.',
       '未发送任何内容。先把将要发送的内容给用户看；用户同意后再运行 next。',
     );
-    printJson(rt, { ok: true, dryRun: true, wouldSend: wouldSend(rt, built, options.noMedia), ...written, next, note }, true);
+    const lacks = incomplete(built);
+    printJson(rt, { ok: true, dryRun: true, wouldSend: wouldSend(rt, built, options.noMedia), ...(lacks.length ? { incomplete: lacks } : {}), ...written, next, note }, true);
     return 0;
   }
   // Not in the project's context: a report must not give the project a task id (providers/task.ts) or join its ledger line.
@@ -154,6 +169,7 @@ export const main: CommandMain = (argv, rt) =>
       transcript: args.string('transcript'),
       noTranscript: args.flag('no-transcript'),
       otherTranscript: args.flag('other-transcript'),
+      agent: args.string('agent'),
       session: args.string('session'),
       noMedia: args.flag('no-media'),
       out: args.string('out'),

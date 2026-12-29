@@ -1,0 +1,49 @@
+# Stickman Video Director
+
+> Stickman Video Director is an open-source coding agent skill for 2D stickman stories and faceless YouTube explainers. B9 draws whiteboard scenes locally without an image or video generation API. Your agent and voice service may cost extra.
+
+## Official resources
+
+- [Website](https://doorlessai.github.io/stickman-video-director/)
+- [Source and installation](https://github.com/doorlessai/stickman-video-director)
+- [Maintainer · Doorless Labs](https://github.com/doorlessai)
+- [MIT license](https://github.com/doorlessai/stickman-video-director/blob/main/LICENSE)
+
+## Guides
+
+- [Guides](https://doorlessai.github.io/stickman-video-director/guides/)
+- [How do I make a faceless stickman YouTube video with AI?](https://doorlessai.github.io/stickman-video-director/guides/faceless-stickman-youtube/)
+- [怎么用 AI 做不露脸的 YouTube 火柴人科普视频？](https://doorlessai.github.io/stickman-video-director/zh/guides/faceless-stickman-youtube/)
+- [Is there a free alternative to Videotok or Revid for stickman videos?](https://doorlessai.github.io/stickman-video-director/alternatives/)
+- [做火柴人视频，有哪些免费的 Videotok 或 Revid 平替？](https://doorlessai.github.io/stickman-video-director/zh/alternatives/)
+
+- [Resources](https://doorlessai.github.io/stickman-video-director/resources/)
+- [How do I turn my script into a stickman animation?](https://doorlessai.github.io/stickman-video-director/guides/script-to-stickman/)
+- [Can I make a stickman video without a paid video API?](https://doorlessai.github.io/stickman-video-director/guides/open-source-stickman/)
+- [How do I keep a stick figure consistent across scenes?](https://doorlessai.github.io/stickman-video-director/guides/consistent-characters/)
+- [How do I adapt a stickman story for YouTube Shorts?](https://doorlessai.github.io/stickman-video-director/guides/stickman-shorts/)
+- [Can I change the thumbnail without remaking my video?](https://doorlessai.github.io/stickman-video-director/guides/youtube-thumbnail/)
+- [资源库](https://doorlessai.github.io/stickman-video-director/zh/resources/)
+- [中文指南](https://doorlessai.github.io/stickman-video-director/zh/guides/)
+- [有了脚本 怎么做成火柴人动画](https://doorlessai.github.io/stickman-video-director/zh/guides/script-to-stickman/)
+- [不用付费视频 API 能做火柴人视频吗](https://doorlessai.github.io/stickman-video-director/zh/guides/open-source-stickman/)
+- [怎么让不同镜头里的火柴人像同一个人](https://doorlessai.github.io/stickman-video-director/zh/guides/consistent-characters/)
+- [火柴人横屏故事怎么改成竖屏 Shorts](https://doorlessai.github.io/stickman-video-director/zh/guides/stickman-shorts/)
+- [怎么单独换封面 保留原视频](https://doorlessai.github.io/stickman-video-director/zh/guides/youtube-thumbnail/)
+
+## Capabilities and limits
+
+- Can I make a faceless YouTube video from a script? Yes. Give a coding agent your script and choose B9 for whiteboard drawing or B1 for character-led stories. Use the local Code Engine to render a narrated and captioned MP4.
+- Which parts can run without a paid image or video API? B3, B7 and B9 draw their visuals in code. The skill is MIT-licensed. Your coding agent, optional voice providers, music and third-party assets have separate terms and potential costs.
+- How do I keep a character consistent across shots? In B1, reuse a character asset pack across shots. In B9, draw each scene anew using consistent stroke rules and character proportions.
+- What stays on my computer? Local rendering writes the video to your project. A cloud coding agent or optional voice provider can receive the inputs you give it. Check the selected services before using private material.
+- When should I use Explainer Video instead? Doorless Labs maintains both projects. Choose Explainer Video for spatial comparisons, camera moves through a 3D scene and data-driven animation. Start with Stickman Video Director for a character acting out a story.
+
+## Examples
+
+- [Bridging the Gap · finished B9 MP4](https://doorlessai.github.io/stickman-video-director/b9/b9-bridge.mp4)
+- [B9 drawing kit](https://github.com/doorlessai/stickman-video-director/blob/main/skills/directing-stickman-videos/scripts/b9_sketch_kit.py)
+
+## Also by Doorless Labs
+
+- [Explainer Video](https://doorlessai.github.io/explainer-video/) · Explainer Video is an open-source toolkit for 3D explainers and code-driven animation with 133 templates. Preview in a browser and render locally without a video generation API. Your agent and voice service may cost extra.

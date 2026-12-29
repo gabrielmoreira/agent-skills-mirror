@@ -1,6 +1,6 @@
 ---
 name: syncfusion-maui-sunburst-charts
-description: Implements Syncfusion® .NET MAUI Sunburst Chart (SfSunburstChart) for hierarchical data visualization using a radial, multi-level circular layout. Use this for sunburst charts, radial hierarchical charts, multi-level pie charts, or hierarchical data visualization with drill-down capabilities. Ideal for visualizing organizational structures, file systems, or nested categorical data.
+description: Implements Syncfusion® .NET MAUI Sunburst Chart (SfSunburstChart) for hierarchical data visualization using a radial, multi-level circular layout. Use this when working with sunburst charts, radial hierarchical charts, multi-level pie charts, or hierarchical data visualization with drill-down capabilities. Ideal for visualizing organizational structures, file systems, or nested categorical data.
 metadata:
   author: "Syncfusion Inc"
   version: "36.1.28"
@@ -33,80 +33,79 @@ The SfSunburstChart presents hierarchical data in concentric rings, where:
 - **Drill-down** allows focusing on specific branches
 
 **Key capabilities:**
-- Hierarchical level configuration with GroupMemberPath
-- Level based segment coloring with the Fill property of SunburstHierarchicalLevel
-- Customizable angles, radius, and inner radius
-- Data labels with rotation and overflow modes
-- Interactive tooltips with custom templates
-- Selection highlighting with multiple display modes
-- Drill-down with animated toolbar navigation
-- Center view for displaying summary information
-- Liquid glass effect for modern iOS/macOS styling
+- Configure hierarchical levels with GroupMemberPath
+- Set level based segment coloring with the Fill property of SunburstHierarchicalLevel
+- Customize angles, radius, and inner radius
+- Enable data labels with rotation and overflow modes
+- Show interactive tooltips with custom templates
+- Apply selection highlighting with multiple display modes
+- Use drill-down with animated toolbar navigation
+- Add a center view for displaying summary information
+- Apply liquid glass effect for modern iOS/macOS styling
 
 ## Documentation and Navigation Guide
 
 ### Getting Started
 📄 **Read:** [references/getting-started.md](references/getting-started.md)
-- NuGet package installation and setup
-- Basic sunburst chart implementation
-- Creating hierarchical data models
-- Configuring ItemsSource and ValueMemberPath
-- Adding hierarchical levels with GroupMemberPath
-- Enabling title, legend, tooltips, and labels
-- Complete working example
+- Install the NuGet package and set up the project
+- Create a basic sunburst chart implementation
+- Create hierarchical data models
+- Configure ItemsSource and ValueMemberPath
+- Add hierarchical levels with GroupMemberPath
+- Enable title, legend, tooltips, and labels
+- Follow the complete working example
 
 ### Visual Customization
 
 #### Appearance Configuration
 📄 **Read:** [references/appearance.md](references/appearance.md)
-- Adjusting start and end angles for partial circles
-- Customizing radius and inner radius
-- Configuring stroke color and width
-- Creating donut-style visualizations
+- Adjust start and end angles for partial circles
+- Customize radius and inner radius
+- Configure stroke color and width
+- Create donut-style visualizations
 
 #### Data Labels
 📄 **Read:** [references/data-labels.md](references/data-labels.md)
-- Enabling and positioning data labels
-- Overflow modes (Trim, Hide)
-- Rotation modes (Angle, Normal)
-- Font customization (family, size, color, attributes)
+- Enable and position data labels
+- Set overflow modes (Trim, Hide)
+- Set rotation modes (Angle, Normal)
+- Customize fonts (family, size, color, attributes)
 
 ### Interactivity Features
 
 #### Tooltips
 📄 **Read:** [references/tooltips.md](references/tooltips.md)
-- Enabling tooltips for segment details
-- Customizing tooltip appearance
-- Creating custom tooltip templates
-- Configuring display duration and styling
+- Enable tooltips for segment details
+- Customize tooltip appearance
+- Create custom tooltip templates
+- Configure display duration and styling
 
 #### Selection
 📄 **Read:** [references/selection.md](references/selection.md)
-- Selection types (Single, Child, Group, Parent)
-- Display modes (Brush, Opacity, Stroke)
-- Selection events (SelectionChanging, SelectionChanged)
-- Highlighting selected segments and related hierarchies
+- Choose selection types (Single, Child, Group, Parent)
+- Select display modes (Brush, Opacity, Stroke)
+- Handle selection events (SelectionChanging, SelectionChanged)
+- Highlight selected segments and related hierarchies
 
 #### Drill-Down
 📄 **Read:** [references/drill-down.md](references/drill-down.md)
-- Enabling interactive drill-down navigation
-- Toolbar alignment and positioning
-- Customizing drill-down toolbar appearance
-- Zoom-back and reset operations
+- Enable interactive drill-down navigation
+- Configure toolbar alignment and positioning
+- Customize drill-down toolbar appearance
+- Use zoom-back and reset operations
 
 ### Advanced Features
 
 #### Center View
 📄 **Read:** [references/center-view.md](references/center-view.md)
-- Adding custom views to chart center
-- Using CenterHoleSize for proper sizing
-- Creating summary displays in center
-- Complex layouts with borders and labels
+- Add custom views to chart center
+- Use CenterHoleSize for proper sizing
+- Create summary displays in center
+- Build complex layouts with borders and labels
 
 #### Liquid Glass Effect
 📄 **Read:** [references/liquid-glass-effect.md](references/liquid-glass-effect.md)
-- Modern glass design styling (.NET 10+)
-- Wrapping charts in SfGlassEffectView
-- Enabling glass effect on tooltips
-- iOS/macOS platform-specific features
-
+- Apply modern glass design styling (.NET 10+)
+- Wrap charts in SfGlassEffectView
+- Enable glass effect on tooltips
+- Use iOS/macOS platform-specific features

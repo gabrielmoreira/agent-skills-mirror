@@ -58,8 +58,10 @@ keeps running.
    `mcp.cancel {id}` (stop that round or call and answer nothing; the bridge stops waiting for it and passes on nothing
    you send for it later), and the bridge's own `bridge.state
    {state: "connected" | "disconnected"}` and `bridge.reattached {params, inbox}` (a session attached again after a
-   reconnect, with what waited for it). That `inbox` was taken out of the daemon: what you cannot hand to the session,
-   put back with `inbox.return {session, workspace, messages}` (feature `inbox.return`), so its next tool call or wait
+   reconnect, with what waited for it). Views you opened before a drop ended with it: after `connected`, take each
+   back with `view.resume {view, url, session}` (`url` is its `embed_url`, `session` the one that `host.open` named;
+   none for a view of `view.open`), and ask for a new one with `view.open` where that answers `not_found`. That `inbox`
+   was taken out of the daemon: what you cannot hand to the session, put back with `inbox.return {session, workspace, messages}` (feature `inbox.return`), so its next tool call or wait
    has it. You may send one notification yourself: `sample.delta {id, text}`, more text of a round you are writing,
    which the bridge passes on to the daemon.
 

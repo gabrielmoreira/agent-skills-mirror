@@ -42,7 +42,7 @@ removes that field. Everything below says `set`, `update` and `delete` for both 
 
 **Opening it.** After the first write of a new board, show it to the person as the create result says (its
 `view_url` in your app's built-in browser when you have one, else `Artifact {action: "open", url}`).
-Controls in another language: `?lang=zh-CN` on the view URL (their writing stays as written). For a standalone
+The page in another language: `?lang=zh-CN` on the view URL (their writing stays as written). For a standalone
 board, give them the link if there is no browser available to show it in.
 
 ## A good board

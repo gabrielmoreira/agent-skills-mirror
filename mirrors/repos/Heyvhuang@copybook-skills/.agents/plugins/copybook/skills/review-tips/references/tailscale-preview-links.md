@@ -1,6 +1,6 @@
 # Tailscale preview links on your phone: a rule
 
-Agent links that say localhost: Tailscale links to previews, review pages and dashboards that open right on your phone.
+Your agent's links say localhost and won't open on your phone: with this rule it sends Tailscale links that do.
 
 ## Steps
 

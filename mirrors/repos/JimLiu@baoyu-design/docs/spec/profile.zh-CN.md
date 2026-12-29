@@ -103,7 +103,9 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 {
   "start": {
     "command": ["${env:OPEN_ARTIFACTS_ANTIGRAVITY_AGENTAPI}", "~/.gemini/antigravity/bin/agentapi",
-                ["/Applications/Antigravity.app/Contents/Resources/bin/language_server", "agentapi"]],
+                ["~/AppData/Local/Programs/antigravity/resources/bin/language_server.exe", "agentapi"],
+                ["/Applications/Antigravity.app/Contents/Resources/bin/language_server", "agentapi"],
+                ["C:/Program Files/antigravity/resources/bin/language_server.exe", "agentapi"]],
     "args": ["new-conversation", ["--model=${model}"], ["--title=${title}"], "--", "${text}"],
     "envFile": { "dir": "~/.gemini/antigravity/daemon", "pattern": "^hub_\\d+\\.json$", "pid": "pid" },
     "env": { "ANTIGRAVITY_LS_ADDRESS": "127.0.0.1:${file.httpPort}", "ANTIGRAVITY_CSRF_TOKEN": "${file.csrfToken}" },
@@ -131,7 +133,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 
 和 `nudge` 一样，`start` 只从随附的 profile 或人自己的文件（`harness add`）读取；适配器在 `hello` 里报告的 profile 带的 `start` 会被丢弃，绝不运行。
 
-随附的：`antigravity`，就是上面的例子（`agentapi new-conversation [--model=<id>] [--title=<title>] -- <text>`，通过应用的 hub 文件指向正在运行的应用）。它提供 Antigravity 自己的模型选择器里列出的那些模型（比如 Gemini 4 Neon、Carbon、Hydrogen 的各档思考强度），顺序也一样，是向应用的语言服务问来的（`GetAvailableModels` 的 `agentModelSorts`）；问不到时，提供 Antigravity 自己的几档：Flash Lite、Flash 和 Pro。命令打印的对话 id 成为所有者，之后这个对话的 hook 像其他对话一样向 daemon 登记它。在 macOS 上对 Antigravity 2.37.0 手动验证过；Windows 和 Linux 上没有验证。
+随附的：`antigravity`，就是上面的例子（`agentapi new-conversation [--model=<id>] [--title=<title>] -- <text>`，通过应用的 hub 文件指向正在运行的应用）。在 Windows 上 `agentapi` 是一个 `.bat`，因此从不运行；运行的是应用自己的 `language_server.exe`，第一个参数是 `agentapi`。它提供 Antigravity 自己的模型选择器里列出的那些模型（比如 Gemini 4 Neon、Carbon、Hydrogen 的各档思考强度），顺序也一样，是向应用的语言服务问来的（`GetAvailableModels` 的 `agentModelSorts`）；问不到时，提供 Antigravity 自己的几档：Flash Lite、Flash 和 Pro。命令打印的对话 id 成为所有者，之后这个对话的 hook 像其他对话一样向 daemon 登记它。在 macOS 上对 Antigravity 2.37.0、在 Windows 11 上对 2.43.1 手动验证过；Linux 上没有验证。
 
 ### `link`
 

@@ -29,8 +29,8 @@ artifact as `open-artifact://artifact/<id>`.
 
 | Message | Fields | |
 | --- | --- | --- |
-| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `message?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set) or your sidebar opens or closes |
-| `goto` | `hash` | show this place; the Shell answers with `place` |
+| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `message?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden), `language?` (a BCP 47 tag; what is none is left out) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set), your sidebar opens or closes, or the person switches your app's language |
+| `goto` | `hash` | show this place; the Shell answers with `place`. One sent while the artifact is still loading is kept and followed once it can be (the last one wins; Shells up to 0.40.3 lose it) |
 
 `caps.sessions`: you can start and open sessions. `caps.toolbar`: you draw your own toolbar, so the Shell hides its
 close button. `caps.message` (the home page only, with `artifacts`): the page is shown beside a conversation, and you
@@ -72,6 +72,10 @@ the `#name` of the view it shows (letters, digits and `._~-`; not `#comment-…`
 `host_hello` and whenever the page's save state or `leaveLosesWork` changes; `state` is `null` before the page reports
 one and while another page loads. `leaveLosesWork: true` means closing now loses work: ask before you close the view.
 An older Shell sends no `saved`.
+
+One more message comes from the harness kit, not from a Shell: `view_ended` (no fields), on `on('shell')`, for each
+view of a connection that dropped and could not be taken back, once the adapter is connected again (see
+[View tickets](#view-tickets)).
 
 Data accepts `#<id>` with 1 to 128 ASCII letters, digits or characters from `._~-`. The Shell fragments above
 and the `#comment-` prefix are reserved. `#view-inline` and `#view-pieces` select embedded views. For a dashboard
@@ -235,11 +239,41 @@ later one's answer stands.
 | Use | once, by the connection it was issued to |
 | Unclaimed after | 2 minutes |
 | A Shell that reloads may come back within | 30 seconds |
+| A Shell may come back after `view.resume` within | 2 minutes |
 | Commands queued before the Shell connects | 32 |
 | Views per adapter connection | 64 |
 | `shell.event` order | as the Shell said them: it sends one at a time, the next once the daemon took the last |
 
-A ticket ends with its adapter connection.
+A ticket ends with its adapter connection, unless the harness takes the view back. When the connection drops or the
+daemon starts again, the Shell in the view stays on screen and asks until it may come back. The adapter, connected
+again, calls `view.resume` with the view, its `embed_url` and the session that `host.open` named, if any. From the
+ticket the daemon tells whether it gave it to this harness for this artifact and session; if so, the view goes on with
+the new connection, and its Shell says `shell_hello` again, then `shell_ready`, its place and `saved`. The answer is `not_found` for a ticket of another release of the daemon or
+of another port, for one that no Shell used, and when the artifact is gone. That view has ended: nothing it says reaches
+the adapter, and `shell.command` answers `not_found`. Open a new one with `view.open`.
+
+The harness kit takes back each view that it has heard from, and says `view_ended` for the others and for those the
+daemon refused (`onViewEnded` of `embedArtifact`). A program on the [stdio bridge](../integrating/non-node.md) calls
+`view.resume` itself after `bridge.state` says `connected`.
+
+## When the service starts again
+
+The address of a page inside the Shell stays the same when the same release of the service starts again. A page left
+open goes on where it was: the built-in editors save what was changed while the service was down, and nothing loads
+again. (A call that a page's own script made meanwhile has failed, as the script was told.)
+
+The address is another one after an update of the service, after a change to the type's files, or when the home's
+`home-key.json` is gone. A Shell left open notices (the daemon's event stream opens again, or the page's server does not
+have the page) and asks for the address anew:
+
+- Nothing unsaved: the page opens at its new address, without a reload of the Shell. A page in full screen waits until
+  it leaves it.
+- Changes that were not saved: the page stays as it is. A line at the top says so, with **Reload** (a doc says it in its
+  own banner and keeps the changes for the reload).
+- Another version of the service: the whole Shell loads again, except in a view opened with a ticket.
+
+A Shell framed at a port the daemon no longer uses cannot be helped from inside: load `viewUrl(url)` again when
+`on('state')` says `connected`.
 
 ## `embedArtifact(target, options)`
 
@@ -248,7 +282,7 @@ A ticket ends with its adapter connection.
 | Option | |
 | --- | --- |
 | `url` | `viewUrl` (frame) or `embed_url` (view); set as the iframe's `src` when it differs |
-| `agentName`, `harness`, `toolbar`, `switcher`, `home`, `theme`, `destinations`, `sidebar` | what `host_hello` says |
+| `agentName`, `harness`, `toolbar`, `switcher`, `home`, `theme`, `destinations`, `sidebar`, `language` | what `host_hello` says; in a frame `language` also goes on the address (`lang`) |
 | `onReady(info)` | `info`: `artifact`, `id`, `title`, `type`, `version`, `protocol` |
 | `onOpenSession({ session, harness, artifact })` | sets `caps.sessions` |
 | `onNewSession({ prompt, artifact })` | sets `caps.sessions` |
@@ -260,22 +294,28 @@ A ticket ends with its adapter connection.
 | `onSidebar(show)` | the `sidebar` message; only with `sidebar` set |
 | `onSavedFile(path)` | |
 | `onSaved({ state, leaveLosesWork })` | the `saved` message |
+| `onViewEnded({ artifact, place, unsaved })` | `view_ended`; only with a transport, once: ask for a new view. It does not come for a view that was taken back: that one is `ready` again (`onReady`) |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | the `model_use` message (bar hidden, declared host) |
 | `onModelNotice({ artifact, source, scope })` | the `model_notice` message (bar hidden, declared host) |
 | `capture()`, `saveThumbnail(jpeg, artifact)` | thumbnails: 2 s after ready, then after a place change at most once a minute |
 | `onError(error)` | a callback or a thumbnail failed |
 | `window` | the window to listen on |
 
-Returns `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), url(), destroy() }`. `setSidebar` sends `host_hello`
-again when the sidebar's state changed. `url()` is the Shell's address with
-the last place and without a ticket.
+Returns `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), setLanguage(language), url(), destroy() }`. `setSidebar`
+and `setLanguage` send `host_hello` again when what they say changed. `url()` is the Shell's address with
+the last place and without a ticket or the app's language.
 
 ## `embedLibrary(iframe, options)`
 
 Options: `url`, `view` (`templates`: the Templates view alone, at `?view=templates#templates`), `template` (with it: open
-on `<slug>@<marketplace>`), `harness`, `workspace`, `agentName`, `theme`, `onOpenArtifact(artifact)` (sets `caps.artifacts`),
+on `<slug>@<marketplace>`), `harness`, `workspace`, `agentName`, `theme`, `language`, `onOpenArtifact(artifact)` (sets `caps.artifacts`),
 `onOpenSession({ session, harness })`, `onNewSession({ prompt, artifact })`, `onReady()`, `onError`, `window`. Returns
-`{ setTheme(theme), destroy() }`.
+`{ setTheme(theme), setLanguage(language), destroy() }`.
+
+## `withLanguage(url, language)`
+
+The address with `lang` set to the language, over the one it has; for a view that loads the address you give it. An
+address that does not parse, or a language that is none, comes back as it was.
 
 ## Snapshot view
 

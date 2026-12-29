@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `runkids/skillshare` — 26 default patterns, 0 followed patterns, 58 file(s) materialized.
+Mirror of `runkids/skillshare` — 26 default patterns, 0 followed patterns, 63 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `runkids/skillshare` — 26 default patterns, 0 followed patterns, 58 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 58 |
+| Files         | 63 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -107,16 +107,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 46 | ✓ | [`website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
 | 47 | ✓ | [`website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
 | 48 | ✓ | [`website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/ko/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
-| 49 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/backup.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/backup.md) |
-| 50 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/extras.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/extras.md) |
-| 51 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
-| 52 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
-| 53 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
-| 54 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/backup.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/backup.md) |
-| 55 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/extras.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/extras.md) |
-| 56 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
-| 57 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
-| 58 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
+| 49 | ✓ | [`website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/backup.md`](website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/backup.md) |
+| 50 | ✓ | [`website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/extras.md`](website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/extras.md) |
+| 51 | ✓ | [`website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
+| 52 | ✓ | [`website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
+| 53 | ✓ | [`website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/vi/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
+| 54 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/backup.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/backup.md) |
+| 55 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/extras.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/extras.md) |
+| 56 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
+| 57 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
+| 58 | ✓ | [`website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
+| 59 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/backup.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/backup.md) |
+| 60 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/extras.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/extras.md) |
+| 61 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/mcp.md) |
+| 62 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/sync.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/sync.md) |
+| 63 | ✓ | [`website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/trash.md`](website/i18n/zh-Hant/docusaurus-plugin-content-docs/current/reference/commands/trash.md) |
 
 ---
 

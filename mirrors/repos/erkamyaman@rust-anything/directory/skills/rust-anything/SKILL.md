@@ -238,9 +238,7 @@ unit and the next agent keep it.
   A mismatch only in the text is labelled `error wording only`.
 <!-- skillunit:end cli-error-matching -->
 - **Before fixing a Rust diagnostic**, run `rust-anything explain rust` to see supported codes
-  and topics. If the named [Rust Skills](https://github.com/actionbook/rust-skills) guide is
-  already installed, use it to explore the design. Otherwise use the local check. For instance,
-  before adding `clone()`, compare reads through two handles after a write on the original.
+  and topics, then use the local check it names. For instance, before adding `clone()`, compare reads through two handles after a write on the original.
   Keep a caller test if the bridge cannot preserve identity. Rebuild and rerun diff and gate.
 - **No silent defaults.** For each type, port its conversions (to integer, float, string),
   truthiness, equality and ordering, and iteration from the original's definition, or make the
@@ -313,7 +311,7 @@ original before there is a port.
 For a trusted JS/TS N-API port with a generated batch, use a recording where only the batch
 parameter varies. Run `rust-anything bench <crate> --batch-sweep <function> --json` to find
 the smallest tested batch size with a sustained win. Choose sizes with `--batch-sizes <sizes>`
-or use the defaults. MCP `bench` accepts `batch_sweep` and `batch_sizes`. A mismatch stops the
+or use the defaults. A mismatch stops the
 sweep. This experiment does not replace the scalar benchmark or approve activation.
 <!-- skillunit:end cli-batch-sweep -->
 
@@ -468,7 +466,7 @@ decides to use them: `--accept-known-diffs`,
 (above `1e-6` also `--allow-large-tolerance`), `--ignore-key-order`, `record --no-messages`, and
 `enable --force`. Ask first, every time: name the flag, what it covers and what would go
 unnoticed, then wait for the answer. A yes covers that one flag on that one crate. Do not
-write a `[[size]]` decision or run `obligations size`, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
+write a `[[size]]` decision or a `proved_dependencies` entry, run `obligations size`, add lines to `known-diffs.jsonl` or `known-failures.txt`, raise a budget in
 `gate-settings.json`, delete `recorded-from.json`, `.rust-anything/tests.json` or a recorded case, or lower
 `go --min-cases` to get a pass. Each loosening is printed on the first line of the verdict; quote
 it in your report. A pass whose `comparison` line lists a tolerance, accepted differences or

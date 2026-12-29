@@ -18,6 +18,13 @@ Windows OpenSSH server (`sshd.exe`) tunneled over Microsoft Dev Tunnels with
 - Running `C:\Windows\System32\OpenSSH\sshd.exe` in **user mode** as the
   signed-in user avoids administrator elevation and S4U failures while preserving
   the user's normal desktop/login session context.
+- **Stop and disable the `SYSTEM` `sshd` service** (one-time elevation) if it is
+  installed and running so it does not hold port `22` or conflict with the
+  user-mode daemon:
+  ```powershell
+  Stop-Service -Name sshd -ErrorAction SilentlyContinue
+  Set-Service -Name sshd -StartupType Disabled
+  ```
 
 ## 2. Hardened Loopback-Only Per-User Configuration
 
@@ -55,7 +62,10 @@ Key hardening rules:
 - **Disable LAN exposure**: when tunneling exclusively over Dev Tunnels,
   bind only `127.0.0.1` and `::1` and disable the inbound LAN firewall rule
   `OpenSSH-Server-In-TCP` (when admin access is available) so port 22 is never
-  reachable on the local network.
+  reachable on the local network:
+  ```powershell
+  Disable-NetFirewallRule -Name 'OpenSSH-Server-In-TCP' -ErrorAction SilentlyContinue
+  ```
 - **Lowercase `AllowUsers`**: Windows OpenSSH normalizes incoming user names to
   lowercase (`<domain>\<user>`). Mixed-case entries like `CONTOSO\Alice` fail
   authentication even when the key is valid.
@@ -76,10 +86,23 @@ Key hardening rules:
   ```powershell
   & 'C:\Windows\System32\OpenSSH\sshd.exe' -t -f "$HOME\.ssh\sshd\sshd_config"
   ```
-- **Default login shell (optional, requires elevation once)**: set
-  `HKLM:\SOFTWARE\OpenSSH\DefaultShell` (`REG_SZ`) to PowerShell 7
-  (`C:\Program Files\PowerShell\7\pwsh.exe`) when PowerShell should be the
-  default SSH login shell instead of `cmd.exe`.
+
+### Default SSH Shell & Store MSIX `pwsh.exe` Caveat
+To make PowerShell 7 the default SSH login shell instead of `cmd.exe`, set
+`HKLM:\SOFTWARE\OpenSSH\DefaultShell` (`REG_SZ`, requires one-time elevation):
+```powershell
+New-Item -Path 'HKLM:\SOFTWARE\OpenSSH' -Force | Out-Null
+New-ItemProperty -Path 'HKLM:\SOFTWARE\OpenSSH' -Name DefaultShell `
+    -Value 'C:\Program Files\PowerShell\7\pwsh.exe' -PropertyType String -Force
+```
+- **Verify MSIX `WindowsApps\pwsh.exe` before relying on it**: the Microsoft
+  Store MSIX build of PowerShell exposes an App Execution Alias at
+  `%LOCALAPPDATA%\Microsoft\WindowsApps\pwsh.exe`. Depending on the host's
+  token context, `sshd.exe` may fail to spawn that reparse point (access denied
+  or `The file cannot be accessed by the system`). Test an actual SSH login and
+  `Subsystem powershell` session; if the Store alias fails, install the
+  non-MSIX `C:\Program Files\PowerShell\7\pwsh.exe` package and point both
+  `DefaultShell` and `Subsystem powershell` to it.
 
 ## 3. Headless Autostart & Environment Hygiene
 
@@ -154,15 +177,53 @@ Key client hygiene rules:
   breaks OpenSSH `known_hosts` parsing on the first entry).
 - **Non-interactive `PATH` for `devtunnel`**: `ProxyCommand` executes without
   loading interactive shell profiles; ensure `devtunnel` (and `dtssh`) are on
-  the system/user non-interactive `PATH`, or specify full executable paths in
-  `ProxyCommand`.
+  the system/user non-interactive `PATH` (for example, install or symlink
+  `devtunnel` to `/usr/local/bin/devtunnel` on Linux clients), or specify full
+  executable paths in `ProxyCommand`.
 
-## 5. Troubleshooting Checklist
+## 5. End-to-End Verification
+
+Run these checks after starting the scheduled task and `devtunnel host`:
+
+1. **Host listens on loopback only** (run on the Windows host):
+   ```powershell
+   Get-NetTCPConnection -LocalPort 22 -State Listen |
+       Select-Object LocalAddress, LocalPort, OwningProcess
+   ```
+   Confirm only `127.0.0.1` and `::1` appear (no `0.0.0.0` or `::`).
+
+2. **Key authentication & PowerShell 7 default shell** (run on the client):
+   ```bash
+   ssh -o BatchMode=yes my-windows-box '$PSVersionTable.PSVersion.ToString()'
+   ```
+   Confirm key auth succeeds without prompting and prints a `7.x` version.
+
+3. **Password authentication is rejected** (run on the client):
+   ```bash
+   ssh -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=password my-windows-box
+   ```
+   Confirm the connection is immediately rejected with `Permission denied (publickey)`.
+
+4. **SFTP subsystem works** (run on the client):
+   ```bash
+   printf 'pwd\nls\n' | sftp -b - my-windows-box
+   ```
+   Confirm `sftp-server.exe` connects and lists the user's home directory.
+
+5. **PowerShell remoting subsystem works** (optional, from a PowerShell 7 client):
+   ```powershell
+   $s = New-PSSession -HostName my-windows-box
+   Invoke-Command -Session $s -ScriptBlock { $PSVersionTable.PSVersion.ToString() }
+   Remove-PSSession -Session $s
+   ```
+
+## 6. Troubleshooting Checklist
 
 | Symptom | Likely Cause & Fix |
 |---|---|
-| Public key rejected on Entra-joined host despite valid `authorized_keys` | System `sshd` service hit S4U failure, or `AllowUsers` used uppercase characters, or `AuthorizedKeysFile` fell back to `administrators_authorized_keys`. Switch to user-mode `sshd.exe` with lowercase `AllowUsers` and explicit `AuthorizedKeysFile .ssh/authorized_keys`. |
+| Public key rejected on Entra-joined host despite valid `authorized_keys` | System `sshd` service hit S4U failure, or `AllowUsers` used uppercase characters, or `AuthorizedKeysFile` fell back to `administrators_authorized_keys`. Stop/disable the `SYSTEM` `sshd` service and switch to user-mode `sshd.exe` with lowercase `AllowUsers` and explicit `AuthorizedKeysFile .ssh/authorized_keys`. |
 | `sshd.exe -t` complains about unprotected host key | `ssh_host_ed25519_key` inherits `BUILTIN\Users` or `Everyone`. Reset ACLs with `icacls /inheritance:r` granting only `SYSTEM`, `Administrators`, and the owning user. |
-| `ProxyCommand` fails with `devtunnel: command not found` | `devtunnel` is only added in interactive shell profiles. Add it to the non-interactive user/system `PATH` or pass its absolute path in `ProxyCommand`. |
+| SSH login or `Subsystem powershell` fails to spawn `pwsh.exe` | `DefaultShell` or `Subsystem powershell` points to the Microsoft Store MSIX `WindowsApps\pwsh.exe` alias, which may fail under the host's SSH token context. Install non-MSIX PowerShell 7 at `C:\Program Files\PowerShell\7\pwsh.exe` and update both paths. |
+| `ProxyCommand` fails with `devtunnel: command not found` | `devtunnel` is only added in interactive shell profiles. Put it on the non-interactive `PATH` (e.g. `/usr/local/bin/devtunnel` on Linux) or pass its absolute path in `ProxyCommand`. |
 | Host key verification fails on first `known_hosts` entry | `~/.ssh/known_hosts` was saved with a UTF-8 BOM (common with Windows PowerShell 5.1 `Set-Content -Encoding UTF8`). Rewrite as BOM-less UTF-8. |
 | Incoming SSH session corrupts host multiplexer status bar or OSC notifications | `sshd.exe` was launched from an interactive terminal and leaked `WT_SESSION` / multiplexer variables. Restart via the headless Task Scheduler job and scrub inherited terminal vars in SSH profiles. |

@@ -33,7 +33,7 @@ Or start with no agent: on the home page, click the **Whiteboard** tile under **
 - Align a column independently in a table. Drop votes on cells and drag a row to see the votes move with it. Label colour keys explicitly, for example “Green = Done”, to make them useful to screen readers.
 - Select several items on a desktop and use **Turn into** to prepare a request for a different artifact. Review it before sending. For supported local links, use **Show in page** to view an artifact in place. Editing requires **Allow edits** and access to that artifact.
 - Pick a layer to move, hide or paint it. Short SVG labels follow the drawing style. A named `data-person` layer can carry a pose, clothing and props. Rust and WebAssembly handle pose geometry and letter contours. The saved picture keeps its editable SVG groups, including an optional foreground layer for hands.
-- The editor opens in the browser's language, or the one chosen in [Settings → Language](../settings.md#settings-on-the-home-page). To choose another, set `lang` in the board URL, for example `?lang=ja-JP`. The editor loads controls in that language when available and leaves your content unchanged.
+- The editor opens in the browser's language, the one chosen in [Settings → Language](../settings.md#settings-on-the-home-page), or that of [the app that shows it](../library.md). To choose another, set `lang` in the board URL, for example `?lang=ja-JP`. The editor loads controls in that language when available and leaves your content unchanged.
 
 ### Collaborate & export
 - **Draw & rearrange**: Drag stickies, group ideas into sections, draw arrows or ink sketches, drop stickers to vote, and start a countdown timer.

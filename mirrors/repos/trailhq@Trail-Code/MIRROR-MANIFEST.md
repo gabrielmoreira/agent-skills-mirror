@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 36 file(s) materialized.
+Mirror of `trailhq/Trail-Code` — 26 default patterns, 4 followed patterns, 37 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 36 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 3 |
-| Files         | 36 |
+| Followed pats | 4 |
+| Files         | 37 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -52,6 +52,7 @@ Mirror of `trailhq/Trail-Code` — 26 default patterns, 3 followed patterns, 36 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
 - `CONTRIBUTING.md`
+- `relay/README.md`
 - `CREDITS.md`
 - `SECURITY.md`
 
@@ -96,7 +97,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | ✓ | [`test/fixtures/skills/trail/SKILL.md`](test/fixtures/skills/trail/SKILL.md) |
 | 34 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | 35 | → | [`CREDITS.md`](CREDITS.md) |
-| 36 | → | [`SECURITY.md`](SECURITY.md) |
+| 36 | → | [`relay/README.md`](relay/README.md) |
+| 37 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

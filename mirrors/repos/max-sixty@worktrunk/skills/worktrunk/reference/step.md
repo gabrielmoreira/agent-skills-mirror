@@ -509,7 +509,7 @@ Without either, the command is a no-op (it reports that nothing was copied and w
 
 | Type | Patterns |
 |------|----------|
-| Dependencies | `node_modules/`, `.venv/`, `target/`, `vendor/`, `Pods/` |
+| Dependencies | `node_modules/`, `target/`, `vendor/`, `Pods/` |
 | Build caches | `.cache/`, `.next/`, `.parcel-cache/`, `.turbo/` |
 | Generated assets | Images, ML models, binaries too large for git |
 | Environment files | `.env` (if not generated per-worktree) |
@@ -839,7 +839,7 @@ In `wt list`, candidates show `_` (same commit) or `⊂` (content integrated). R
 
 Locked worktrees, worktrees with uncommitted changes, worktrees containing another worktree, and the main worktree are always skipped. The current worktree is removed last, triggering cd to the primary worktree. Pre-remove and post-remove hooks run for each removal; a candidate whose hooks include an unapproved project command is skipped with `(approval required)` (pre-approve with `wt config approvals add`, or pass `--yes`).
 
-Prune removes worktrees concurrently, so hooks that write shared resources must coordinate those writes.
+Prune removes worktrees concurrently, so hooks that write shared resources must coordinate those writes. If one removal fails, the others go on; prune then lists what it didn't remove and exits nonzero.
 
 As with `wt remove`, `--no-delete-branch` or `[remove] delete-branch = false` keeps branches: prune removes only worktrees, and skips integrated branches that have no worktree. `--delete-branch` overrides the config for one run.
 
@@ -976,10 +976,10 @@ refuses), unless `--commit` is passed.
 
 - **Dirty main worktree** (without `--commit`) — use `--commit` to auto-commit first
 - **Locked** — unlock with `git worktree unlock`
+- **Submodules checked out**, even if since deinitialized — `git worktree move` refuses them
 - **Target blocked** (without `--clobber`) — use `--clobber` to backup blocker
 - **Target is a worktree outside this relocation** — relocate or remove that worktree first
 - **Target contains a worktree** (even with `--clobber`) — relocate or remove that worktree first
-- **Contains another worktree** that can't move out first — relocate or remove the inner worktree first
 - **Unresolved conflicts** (with `--commit`) — resolve them first
 - **Detached HEAD** — no branch to compute expected path
 

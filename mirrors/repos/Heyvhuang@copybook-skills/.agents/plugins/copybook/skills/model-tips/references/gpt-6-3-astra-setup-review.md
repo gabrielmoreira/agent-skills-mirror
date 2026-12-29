@@ -1,6 +1,6 @@
 # Setup review by OpenAI's GPT-6.3 Astra guide
 
-Prompts, rules and API calls not updated for GPT-6.3 Astra: broad style rules and Pro or Ultrafast configs flagged, a diff each.
+Your prompts, rules and API calls predate GPT-6.3 Astra: find broad style rules and old Pro or Ultrafast configs, a diff for each.
 
 ## Steps
 

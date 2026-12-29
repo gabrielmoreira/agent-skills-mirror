@@ -43,8 +43,6 @@ die() {
     exit "$code"
 }
 
-[[ "$STALE_DAYS" =~ ^[0-9]+$ ]] || die 64 "TODO_STALE_DAYS must be a non-negative integer, got '$STALE_DAYS'"
-
 usage() {
     cat <<'USAGE'
 usage: todo.sh <command> [--repo <dir>] ...
@@ -121,6 +119,8 @@ case "$verb" in
         die 64 "unknown command '$verb'"
         ;;
 esac
+
+[[ "$STALE_DAYS" =~ ^[0-9]+$ ]] || die 64 "TODO_STALE_DAYS must be a non-negative integer, got '$STALE_DAYS'"
 
 missing=()
 for tool in python3 flock; do command -v "$tool" >/dev/null 2>&1 || missing+=("$tool"); done

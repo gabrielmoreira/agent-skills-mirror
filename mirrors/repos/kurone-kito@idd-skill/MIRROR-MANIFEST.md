@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kurone-kito/idd-skill` — 26 default patterns, 7 followed patterns, 74 file(s) materialized.
+Mirror of `kurone-kito/idd-skill` — 26 default patterns, 8 followed patterns, 75 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `kurone-kito/idd-skill` — 26 default patterns, 7 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 7 |
-| Files         | 74 |
+| Followed pats | 8 |
+| Files         | 75 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `kurone-kito/idd-skill` — 26 default patterns, 7 followed patterns, 
 - `docs/typescript-sources.md`
 - `docs/repository-policy-evidence.md`
 - `docs/local-linux-ci.md`
+- `docs/release-preparation.md`
 - `docs/repository-instruction-source.md`
 - `docs/idd-workflow.md`
 - `docs/user-global-install.md`
@@ -135,10 +136,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 68 | → | [`docs/ai-strategy.md`](docs/ai-strategy.md) |
 | 69 | → | [`docs/idd-workflow.md`](docs/idd-workflow.md) |
 | 70 | → | [`docs/local-linux-ci.md`](docs/local-linux-ci.md) |
-| 71 | → | [`docs/repository-instruction-source.md`](docs/repository-instruction-source.md) |
-| 72 | → | [`docs/repository-policy-evidence.md`](docs/repository-policy-evidence.md) |
-| 73 | → | [`docs/typescript-sources.md`](docs/typescript-sources.md) |
-| 74 | → | [`docs/user-global-install.md`](docs/user-global-install.md) |
+| 71 | → | [`docs/release-preparation.md`](docs/release-preparation.md) |
+| 72 | → | [`docs/repository-instruction-source.md`](docs/repository-instruction-source.md) |
+| 73 | → | [`docs/repository-policy-evidence.md`](docs/repository-policy-evidence.md) |
+| 74 | → | [`docs/typescript-sources.md`](docs/typescript-sources.md) |
+| 75 | → | [`docs/user-global-install.md`](docs/user-global-install.md) |
 
 ---
 

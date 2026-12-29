@@ -385,25 +385,35 @@ Your app can show the person's artifacts its own way. Three choices, said as `ca
 - `cards`: a card under the message that made or changed an artifact.
 - `own`: your own list, kept from artifact events.
 
-The value is a declaration: the daemon records it and shows it (its log, `GET /api/open-artifacts.harnesses`, `doctor
---session`), and nothing it or the Shell does depends on it. Leave `library` out when your app has no place that lists
+`cards` also changes what your agent is told: it names an artifact by its title, and gives no page address (one on this
+computer, which changes), since the card opens it. When no window could show a page, `Artifact open` answers that the
+artifact is ready and opens from its card. Otherwise the value is a declaration: the daemon records it and shows it (its
+log, `GET /api/open-artifacts.harnesses`, `doctor --session`). Leave `library` out when your app has no place that lists
 artifacts; there is no value for that, and artifact events and the home page work the same either way.
 
 From [`examples/harness-node/artifacts.mjs`](../examples/harness-node/artifacts.mjs), a card per artifact and session,
 keyed by the `open-artifacts://` link:
 
 ```js
-export function cardOf(report) {
+export function cardOf(report, language = 'en') {
   if (report.change === 'removed') return null;
   const { artifact } = report;
-  return { url: artifact.url, title: artifact.title, type: artifact.type, thumbnail: artifact.thumbnail, updatedAt: artifact.updatedAt };
+  const madeWith = artifact.template && templateNameIn(artifact.template, language);
+  return { url: artifact.url, title: artifact.title, type: artifact.type, madeWith, thumbnail: artifact.thumbnail, updatedAt: artifact.updatedAt };
 }
 ```
+
+`artifact.typeTitle` is the type's name in English, and `artifact.template` the template it was made with (`null` for
+none): `templateNameIn(template, language)` from the kit gives its name in the language your app shows, when the
+template has one, so a card can say "播客精华" and not "Doc". An older daemon sends no other languages: the name is then
+the template's own.
 
 `on('artifact')` reports each artifact that is `created`, `updated` or `removed` in the library, with who changed it and
 which files. `session` and `workspace` are set when one of your harness's sessions owns it; a `removed` report carries
 no session, so find the card by its link: `followArtifacts` in the same file drops it from every session. Keep the `open-artifacts://artifact/<id>` link as the key: the page address can
-change when the daemon restarts on another port, and `viewUrl(url)` gives the current one.
+change when the daemon restarts on another port, and `viewUrl(url)` gives the current one. A page left open recovers
+from a restart by itself, and the kit takes a top-level view back; one that it cannot take back needs a new ticket
+(`onViewEnded`, [embedding](integrating/embedding.md#top-level-view)).
 
 ## Optional: offer it as a part of your product
 
@@ -482,6 +492,13 @@ your app may use its own name, given in `commands` (`createHarness({ commands: [
 - `installSkill({ dir, agentName, tools, opens })` writes the skill rendered for your harness, as `skill install` does,
   and writes it again after a runtime update changes it. See
   [`examples/harness-node/skill.mjs`](../examples/harness-node/skill.mjs).
+- `form` says how much of it the agent reads before it starts. `full` (the default) is the whole skill, about 37,000
+  characters with all the built-in types. `entry` is about 3,000: how your agent calls the tools, and to call
+  `quickstart`, whose answer brings the steps, and then the instructions of the one type it makes. **When your agent has
+  the tools** (`tools: "mcp"` or `"native"`), take `form: "entry"` and give it `skill.prompt` as part of its system prompt:
+  that is the short text on when to make an artifact, where output goes and what to do with comments. Keep `full` for an
+  agent with only a shell. Pass `form` to `renderSkill`, `installSkill`, `localSkill`, `keepSkillInstalled` or
+  `skill.get`; on the command line it is `skill render --form entry`.
 - `opens` says how the page reaches the person, and so how the skill's "show it" step reads. Pass it to
   `installSkill`, `renderSkill`, `localSkill` and `keepSkillInstalled`:
 

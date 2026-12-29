@@ -3,13 +3,15 @@ name: land-probate-and-fan-club-archaeology
 description: >-
   Evidence-first land, probate, urban street-renumbering, and FAN-club (Friends,
   Associates, Neighbors) archaeology workflow. Queries live HTTP 200 APIs for
-  Library of Congress Sanborn Fire Insurance Maps (1867–1970), Internet Archive
-  City Directories / Probate Indexes / County Plat Atlases, OpenStreetMap
-  Nominatim geocoding & neighbor proximity, and Official UK Gazette statutory
-  estate notices; plus deterministic PLSS federal land decoding (acreage,
-  section coordinates, boustrophedon cross-section adjacency, NARA Homestead
-  Final Certificate routing), Elizabeth Shown Mills FAN-matrix kinship scoring,
-  and jurisdiction-specific probate/chancery/burned-county/street-renumbering
+  ZERO-CLOUDFLARE Library of Congress Sanborn Fire Insurance Maps via AWS Open
+  Data S3 (sanborn-s3: 50,600 maps & 440k JPEGs with instant per-state CSV
+  filtering, sheet listing & verified JPEG download), www.loc.gov Sanborn JSON
+  (w/ LOC_USER_AGENT allowlist + 1-hr 403/429 breaker), Internet Archive City
+  Directories / Probate Indexes / County Plat Atlases, US Census Address
+  Geocoder & OpenStreetMap Nominatim proximity, and Official UK Gazette
+  statutory estate notices; plus deterministic PLSS federal land decoding,
+  Elizabeth Shown Mills FAN-matrix kinship scoring, exact fractional intestate
+  heir devolution, and probate/chancery/burned-county/street-renumbering
   playbooks.
 ---
 
@@ -17,20 +19,27 @@ description: >-
 
 ## Overview
 When vital certificates are missing, destroyed, or silent on a wife's maiden name or an immigrant's European village, breakthroughs live in **property, estate packets, and social networks**:
-1. **Land & Plat Archaeology (`plss-decode` + `ia-directories` + `sanborn-maps`):** Federal Homestead Final Certificate files (NARA RG 49), county plat atlases, metes-and-bounds surveys, and Sanborn Fire Insurance Maps prove exact residence, citizenship, adjoining in-laws, and multi-family tenement blocks.
-2. **Loose Probate & Chancery Forensics (`probate-playbook` + `uk-gazette`):** Recorded will books capture only a fraction of estate clues. Loose estate packets (receipts signed by married daughters' husbands, vendue buyer lists, doctor bills), equity/chancery partition suits (listing every heir and their out-of-state town), dower releases, and annual tax-list vanishing years solve brick walls even when an ancestor died intestate — or when a county courthouse burned.
-3. **Elizabeth Shown Mills's FAN-Club & Same-Tenement Matrix (`fan-matrix` + `geocode`):** Scoring co-occurrences across independent record classes (`sponsor` + `bondsman`, `boarder` + `informant`, `neighbor` across two censuses) exposes hidden married sisters, maternal surnames, and chain-migration origin villages.
+1. **Land & Plat Archaeology (`sanborn-s3` + `plss-decode` + `ia-directories`):** Federal Homestead Final Certificate files (NARA RG 49), county plat atlases, metes-and-bounds surveys, and **ZERO-CLOUDFLARE Sanborn Fire Insurance Maps on AWS Open Data S3 (`50,600` maps, `440k` direct sheet JPEGs)** prove exact residence, citizenship, adjoining in-laws, and multi-family tenement blocks.
+2. **Loose Probate & Chancery Forensics (`probate-playbook` + `uk-gazette` + `heir-devolution`):** Recorded will books capture only a fraction of estate clues. Loose estate packets (receipts signed by married daughters' husbands, vendue buyer lists, doctor bills), equity/chancery partition suits (listing every heir and their out-of-state town), dower releases, and annual tax-list vanishing years solve brick walls even when an ancestor died intestate — or when a county courthouse burned.
+3. **Elizabeth Shown Mills's FAN-Club & Same-Tenement Matrix (`fan-matrix` + `us-census-geocode` + `geocode`):** Scoring co-occurrences across independent record classes (`sponsor` + `bondsman`, `boarder` + `informant`, `neighbor` across two censuses) exposes hidden married sisters, maternal surnames, and chain-migration origin villages.
 
 ## Dependencies
 - `uv` (to run `scripts/land_probate_cli.py`, 100% Python 3.10+ stdlib-only, zero third-party packages)
-- Pair with `genealogy-gps-research` (GPS `A/B/C/D` proof grading & living-privacy redaction), `us-vital-census-bridge` (1950 Census IIIF & emigrant siblings), `open-archives-and-books` (`ia-fulltext` / `ia-address` OCR), `ulster-scots-genealogy` (Irish Registry of Deeds 1708–1929), and `uk-england-wales-scotland-genealogy`.
+- Pair with `genealogy-gps-research` (GPS `A/B/C/D` proof grading & living-privacy redaction), `us-vital-census-bridge` (1950 Census IIIF & emigrant siblings), `open-archives-and-books` (`ia-fulltext` / `ia-address` OCR & zero-Cloudflare `loc-sru`), `ulster-scots-genealogy` (Irish Registry of Deeds 1708–1929), and `uk-england-wales-scotland-genealogy`.
 
 ---
 
 ## Quick Start
 
 ```bash
-# 1. Query Library of Congress Sanborn Fire Insurance Maps (1867–1970) — LIVE HTTP 200
+# 1a. ZERO-CLOUDFLARE Sanborn Fire Insurance Maps via AWS Open Data S3 (50,600 maps, 440k JPEGs — LIVE HTTP 200!)
+uv run scripts/land_probate_cli.py sanborn-s3 \
+  --state PA --city "Philadelphia" --year-from 1910 --year-to 1925 --digitized-only --limit 5
+# List every sheet JPEG for a volume and download Sheet 1 (Key/Index Map) with magic-byte & SHA-256 verification:
+uv run scripts/land_probate_cli.py sanborn-s3 \
+  --state PA --list-sheets sanborn07490_001 --download-dir /tmp/sanborn --max-sheets 1
+
+# 1b. Optional www.loc.gov Sanborn JSON API (honors LOC_USER_AGENT env var, <=1 req/5s & shared 1-hr 403/429 breaker)
 uv run scripts/land_probate_cli.py sanborn-maps \
   --city "Philadelphia" --state "Pennsylvania" --year 1916 \
   --limit 5 --output /tmp/sanborn_phila.json
@@ -74,9 +83,11 @@ uv run scripts/land_probate_cli.py probate-playbook \
 
 | Subcommand / Resource | Coverage | Status | Notes |
 | --- | --- | --- | --- |
-| `sanborn-maps` (`loc.gov/collections/sanborn-maps/?fo=json`) | US & Canada Sanborn Fire Insurance Maps (`1867–1970`) | `VERIFIED` | Live HTTP 200 JSON API. Locates digitized volumes, sheet counts, key maps, building types (`D`/`T`/`S`/`F`), and street-renumbering shifts. Uses 35s timeout + backoff. |
+| **`sanborn-s3` (`loc-sanborn-maps.s3.us-west-2.amazonaws.com`)** | **US, Canada, Mexico & Cuba Sanborn Fire Insurance Maps (`1867–1970`, 50,600 maps / 440k JPEGs)** | `VERIFIED` | **PREFER THIS!** Live HTTP 200 **ZERO-CLOUDFLARE AWS Open Data S3**. Downloads fast per-state `metadata.csv` (~1–4 MB, cached 24h), lists every sheet JPEG via S3 XML, and downloads magic-byte-verified JPEGs (`FF D8 FF`) with SHA-256! |
+| `sanborn-maps` (`loc.gov/collections/sanborn-maps/?fo=json`) | US & Canada Sanborn Fire Insurance Maps (`1867–1970`) | `VERIFIED` | Live HTTP 200 JSON API; honors `LOC_USER_AGENT` env var (`ask.loc.gov/dataservices`), `<= 1 req/5s` pacing, and shared 1-hr `403`/`429` circuit breaker (`/tmp/loc_gov_circuit_breaker.json`). |
 | `ia-directories` (`archive.org/advancedsearch.php`) | Digitized City Directories, Probate Indexes, County Plat Atlases | `VERIFIED` | Live HTTP 200 JSON API for volume/metadata discovery (`--kind directory`, `probate`, `atlas`, `all`). Pair with `open-archives-and-books` (`ia-fulltext` / `ia-address`) for inside-page OCR search. |
 | `geocode` (`nominatim.openstreetmap.org/search`) | Global street-address geocoding & neighbor distance | `VERIFIED` | Live HTTP 200 JSON API with custom `User-Agent` & `1 req/s` lock. `--compare` computes exact Haversine distance (meters/feet/miles), urban-block estimate, and same-street flag. |
+| `us-census-geocode` (`geocoding.geo.census.gov`) | US street-address geocoding + Census county/tract/block | `VERIFIED` | Live HTTP 200 official US Census Bureau Geocoder JSON API (zero key). |
 | `uk-gazette` (`thegazette.co.uk/all-notices/notice/data.json`) | London, Edinburgh & Belfast Gazettes (`1665–present`) | `VERIFIED` | Live HTTP 200 JSON API. Surfaces statutory deceased-estate creditor notices naming exact death dates, last addresses, and executors. |
 | **BLM General Land Office (`glorecords.blm.gov`)** | US Federal Land Patents, Survey Plats, Field Notes & Tract Books | `DOCUMENTED` | ASP.NET WebForms portal; direct CLI probe hit local TLS issuer failure (`CERTIFICATE_VERIFY_FAILED`) and JS-rendered search forms. Inspect in browser; use `plss-decode` first to extract Section/Township/Range/Meridian & tract geometry. |
 | **NARA RG 49 Land Entry Case Files** (`archives.gov`) | Homestead Final Certificates, Cash Entries, Bounty-Land Warrants | `DOCUMENTED` | Original paper packets (not all digitized online) hold sworn citizenship proof, family size, residence dates, and **affidavits of 2–4 witness neighbors**. |

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `img2threejs/img2threejs` — 26 default patterns, 10 followed patterns, 19 file(s) materialized.
+Mirror of `img2threejs/img2threejs` — 26 default patterns, 13 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `img2threejs/img2threejs` — 26 default patterns, 10 followed pattern
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 19 |
+| Followed pats | 13 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,6 +61,9 @@ Mirror of `img2threejs/img2threejs` — 26 default patterns, 10 followed pattern
 - `grimoire/build/mechanical_fits.md`
 - `grimoire/review/procedural_evidence.md`
 - `grimoire/glossary/3d_vocabulary.md`
+- `docs/action-runtime.md`
+- `docs/vfx-director.md`
+- `docs/standard-prompts/weapon-ultimate.md`
 
 ## File Index
 
@@ -77,16 +80,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`grimoire/review/self_correction.md`](grimoire/review/self_correction.md) |
 | 8 | ✓ | [`SKILL.md`](SKILL.md) |
 | 9 | ✓ | [`skills/generic-extract-skill.md`](skills/generic-extract-skill.md) |
-| 10 | → | [`docs/E2E.md`](docs/E2E.md) |
-| 11 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
-| 12 | → | [`docs/TEXTURED.md`](docs/TEXTURED.md) |
-| 13 | → | [`grimoire/build/detail_construction.md`](grimoire/build/detail_construction.md) |
-| 14 | → | [`grimoire/build/mechanical_fits.md`](grimoire/build/mechanical_fits.md) |
-| 15 | → | [`grimoire/glossary/3d_vocabulary.md`](grimoire/glossary/3d_vocabulary.md) |
-| 16 | → | [`grimoire/intake/image_analysis.md`](grimoire/intake/image_analysis.md) |
-| 17 | → | [`grimoire/intake/procedural_decisions.md`](grimoire/intake/procedural_decisions.md) |
-| 18 | → | [`grimoire/intake/routing.md`](grimoire/intake/routing.md) |
-| 19 | → | [`grimoire/review/procedural_evidence.md`](grimoire/review/procedural_evidence.md) |
+| 10 | → | [`docs/action-runtime.md`](docs/action-runtime.md) |
+| 11 | → | [`docs/E2E.md`](docs/E2E.md) |
+| 12 | → | [`docs/INSTALL.md`](docs/INSTALL.md) |
+| 13 | → | [`docs/standard-prompts/weapon-ultimate.md`](docs/standard-prompts/weapon-ultimate.md) |
+| 14 | → | [`docs/TEXTURED.md`](docs/TEXTURED.md) |
+| 15 | → | [`docs/vfx-director.md`](docs/vfx-director.md) |
+| 16 | → | [`grimoire/build/detail_construction.md`](grimoire/build/detail_construction.md) |
+| 17 | → | [`grimoire/build/mechanical_fits.md`](grimoire/build/mechanical_fits.md) |
+| 18 | → | [`grimoire/glossary/3d_vocabulary.md`](grimoire/glossary/3d_vocabulary.md) |
+| 19 | → | [`grimoire/intake/image_analysis.md`](grimoire/intake/image_analysis.md) |
+| 20 | → | [`grimoire/intake/procedural_decisions.md`](grimoire/intake/procedural_decisions.md) |
+| 21 | → | [`grimoire/intake/routing.md`](grimoire/intake/routing.md) |
+| 22 | → | [`grimoire/review/procedural_evidence.md`](grimoire/review/procedural_evidence.md) |
 
 ---
 

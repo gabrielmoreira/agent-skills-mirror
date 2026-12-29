@@ -1,6 +1,6 @@
 # /ui-research skill for UI references
 
-Agents answer UI questions from memory: 4 to 6 references checked, each finding labeled, one recommendation.
+Agents answer UI questions from memory: this makes yours check 4 to 6 references, label each finding and recommend one answer.
 
 ## Steps
 

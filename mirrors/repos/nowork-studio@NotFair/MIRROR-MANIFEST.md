@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `nowork-studio/NotFair` — 26 default patterns, 2 followed patterns, 50 file(s) materialized.
+Mirror of `nowork-studio/NotFair` — 26 default patterns, 2 followed patterns, 51 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nowork-studio/NotFair` — 26 default patterns, 2 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 50 |
+| Files         | 51 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -92,24 +92,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 30 | ✓ | [`skills/paid-ads-integrations/SKILL.md`](skills/paid-ads-integrations/SKILL.md) |
 | 31 | ✓ | [`skills/paid-ads-launch/SKILL.md`](skills/paid-ads-launch/SKILL.md) |
 | 32 | ✓ | [`skills/paid-ads-linkedin/SKILL.md`](skills/paid-ads-linkedin/SKILL.md) |
-| 33 | ✓ | [`skills/paid-ads-optimize/SKILL.md`](skills/paid-ads-optimize/SKILL.md) |
-| 34 | ✓ | [`skills/paid-ads-reddit/SKILL.md`](skills/paid-ads-reddit/SKILL.md) |
-| 35 | ✓ | [`skills/paid-ads-review/SKILL.md`](skills/paid-ads-review/SKILL.md) |
-| 36 | ✓ | [`skills/paid-ads-setup/SKILL.md`](skills/paid-ads-setup/SKILL.md) |
-| 37 | ✓ | [`skills/paid-ads-tiktok/SKILL.md`](skills/paid-ads-tiktok/SKILL.md) |
-| 38 | ✓ | [`skills/paid-ads-x/SKILL.md`](skills/paid-ads-x/SKILL.md) |
-| 39 | ✓ | [`skills/paid-ads/SKILL.md`](skills/paid-ads/SKILL.md) |
-| 40 | ✓ | [`skills/programmatic-seo/SKILL.md`](skills/programmatic-seo/SKILL.md) |
-| 41 | ✓ | [`skills/schema-markup-generator/SKILL.md`](skills/schema-markup-generator/SKILL.md) |
-| 42 | ✓ | [`skills/search-console/SKILL.md`](skills/search-console/SKILL.md) |
-| 43 | ✓ | [`skills/seo-analysis/SKILL.md`](skills/seo-analysis/SKILL.md) |
-| 44 | ✓ | [`skills/seo-drift/SKILL.md`](skills/seo-drift/SKILL.md) |
-| 45 | ✓ | [`skills/seo-page/SKILL.md`](skills/seo-page/SKILL.md) |
-| 46 | ✓ | [`skills/sitemap-audit/SKILL.md`](skills/sitemap-audit/SKILL.md) |
-| 47 | ✓ | [`skills/sxo/SKILL.md`](skills/sxo/SKILL.md) |
-| 48 | ✓ | [`skills/wordpress/SKILL.md`](skills/wordpress/SKILL.md) |
-| 49 | → | [`docs/mcp-connection.md`](docs/mcp-connection.md) |
-| 50 | → | [`docs/plugin-development.md`](docs/plugin-development.md) |
+| 33 | ✓ | [`skills/paid-ads-meridian/SKILL.md`](skills/paid-ads-meridian/SKILL.md) |
+| 34 | ✓ | [`skills/paid-ads-optimize/SKILL.md`](skills/paid-ads-optimize/SKILL.md) |
+| 35 | ✓ | [`skills/paid-ads-reddit/SKILL.md`](skills/paid-ads-reddit/SKILL.md) |
+| 36 | ✓ | [`skills/paid-ads-review/SKILL.md`](skills/paid-ads-review/SKILL.md) |
+| 37 | ✓ | [`skills/paid-ads-setup/SKILL.md`](skills/paid-ads-setup/SKILL.md) |
+| 38 | ✓ | [`skills/paid-ads-tiktok/SKILL.md`](skills/paid-ads-tiktok/SKILL.md) |
+| 39 | ✓ | [`skills/paid-ads-x/SKILL.md`](skills/paid-ads-x/SKILL.md) |
+| 40 | ✓ | [`skills/paid-ads/SKILL.md`](skills/paid-ads/SKILL.md) |
+| 41 | ✓ | [`skills/programmatic-seo/SKILL.md`](skills/programmatic-seo/SKILL.md) |
+| 42 | ✓ | [`skills/schema-markup-generator/SKILL.md`](skills/schema-markup-generator/SKILL.md) |
+| 43 | ✓ | [`skills/search-console/SKILL.md`](skills/search-console/SKILL.md) |
+| 44 | ✓ | [`skills/seo-analysis/SKILL.md`](skills/seo-analysis/SKILL.md) |
+| 45 | ✓ | [`skills/seo-drift/SKILL.md`](skills/seo-drift/SKILL.md) |
+| 46 | ✓ | [`skills/seo-page/SKILL.md`](skills/seo-page/SKILL.md) |
+| 47 | ✓ | [`skills/sitemap-audit/SKILL.md`](skills/sitemap-audit/SKILL.md) |
+| 48 | ✓ | [`skills/sxo/SKILL.md`](skills/sxo/SKILL.md) |
+| 49 | ✓ | [`skills/wordpress/SKILL.md`](skills/wordpress/SKILL.md) |
+| 50 | → | [`docs/mcp-connection.md`](docs/mcp-connection.md) |
+| 51 | → | [`docs/plugin-development.md`](docs/plugin-development.md) |
 
 ---
 

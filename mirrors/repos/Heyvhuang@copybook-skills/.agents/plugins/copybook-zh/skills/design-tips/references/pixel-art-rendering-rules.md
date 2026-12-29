@@ -1,6 +1,6 @@
 # Pixel art rendering rules for CLAUDE.md
 
-Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike.
+Your sprites are crisp in the file and blurry on screen: textures on Nearest, whole-number scaling, a camera that stops jittering.
 
 ## Steps
 

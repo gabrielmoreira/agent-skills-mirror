@@ -269,7 +269,7 @@ export function verifyWebhook(secret, headers, body, toleranceSec = 300) {
 | `session` | 只有 daemon 有：收到它的会话（也就是作品的所有者）的 `harness`、`session`、`workspace` |
 | `reason` | `comment`（评论线程，可能还带请求）或 `request`（只有页面请求） |
 | `from` | `{kind: "owner"}`，或 `{kind: "collaborator", name, role}`：作品分享给的人（[谁发的](wake.zh-CN.md#谁发的sourcefrom)） |
-| `summary` | 一行，最多 120 个字符 |
+| `summary` | 一行，最多 120 个字符：用户写的话；没写时是按下的按钮的名字，再没有就是作品标题 |
 | `text` | 给 Agent 的完整消息，和工具结果的 `messages` 里会带的文字一样 |
 | `threads` | 评论线程：`id`、`where`、`text`，可能还有 `n`、`target`、`space`、`annotation`、`picture`（[评论编号和标注](wake.zh-CN.md#评论编号和标注n、annotation-和-picture)）。用 `ArtifactComments {action: "reply", url, thread_id}` 回复（`thread_id` 可以写成 `"#n"`） |
 | `requests` | 页面请求：`id`、`label`、`text`，可能还有 `userText`、`selectionSnapshot`（[用户打的字和选中的内容](wake.zh-CN.md#用户打的字和选中的内容usertext-与-selectionsnapshot)）；评论还有 `n`、`target`、`space`、`annotation`、`picture` |
@@ -295,10 +295,10 @@ export function verifyWebhook(secret, headers, body, toleranceSec = 300) {
   "session": { "harness": "my-agent", "session": "session-a", "workspace": "/Users/me/project" },
   "reason": "request",
   "from": { "kind": "owner" },
-  "summary": "Comment: Slide 3 › Close on \"Q4 review\": …",
+  "summary": "Make this title shorter",
   "text": "[Artifact edit request sent to agent]\nArtifact: open-artifacts://artifact/art_8k2m4q\n…",
   "threads": [],
-  "requests": [{ "id": "…", "label": "Comment: Slide 3 › Close", "text": "…" }]
+  "requests": [{ "id": "…", "label": "Comment: Slide 3 › Close", "text": "Make this title shorter\n\n…", "userText": "Make this title shorter" }]
 }
 ```
 
@@ -314,7 +314,7 @@ export function verifyWebhook(secret, headers, body, toleranceSec = 300) {
   },
   "reason": "comment",
   "from": { "kind": "owner" },
-  "summary": "Comment on \"Deck\": Make it bigger",
+  "summary": "Make it bigger",
   "text": "[Artifact comment sent to agent]\nArtifact: open-artifacts://artifact/art_8k2m4q\n…",
   "threads": [{ "id": "th_1", "where": "Slide 3, heading", "text": "Make it bigger" }],
   "requests": []

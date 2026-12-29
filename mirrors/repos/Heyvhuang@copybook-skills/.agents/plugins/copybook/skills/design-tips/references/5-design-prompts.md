@@ -1,6 +1,6 @@
 # 5 design prompts, from references to polish
 
-A site that looks like every other AI site: a DESIGN.md from 10 real sites, 3 mockups to choose from and a harsh 1 to 10 score.
+Your site looks like every other AI site: get a DESIGN.md from 10 real sites, 3 mockups to pick from and a harsh score out of 10.
 
 ## Steps
 

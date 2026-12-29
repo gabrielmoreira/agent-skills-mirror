@@ -1,6 +1,6 @@
 ---
 name: recht-rhetorik
-version: 0.0.1
+version: 0.0.2
 description: >
   Die Wirkung juristischer Texte auf ihren Adressaten prüfen — Schriftsätze, Gutachten, Schreiben an
   Gericht, Behörde, Notar, Gegner oder Mandant, auch ihre Beschreibung. Gefragt wird, ob die

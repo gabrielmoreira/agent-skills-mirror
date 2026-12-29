@@ -277,19 +277,22 @@ const embed = embedArtifact(this.transport(request.view), {
 - `cards`：在创建或修改了作品的那条消息下面放一张卡片。
 - `own`：你自己的列表，根据作品事件维护。
 
-这个值只是声明：daemon 记下它并显示出来（日志、`GET /api/open-artifacts.harnesses`、`doctor --session`），daemon 和 Shell 的行为都不依赖它。你的应用没有列出作品的地方时就不写 `library`；没有表示这种情况的值，写不写作品事件和首页都一样工作。
+`cards` 还会改变 Agent 得到的说明：它只说作品的标题，不给页面地址（那是这台电脑上的地址，而且会变），因为点卡片就能打开。没有窗口能显示页面时，`Artifact open` 回答作品已经做好、从卡片打开。除此之外，这个值只是声明：daemon 记下它并显示出来（日志、`GET /api/open-artifacts.harnesses`、`doctor --session`）。你的应用没有列出作品的地方时就不写 `library`；没有表示这种情况的值，写不写作品事件和首页都一样工作。
 
 来自 [`examples/harness-node/artifacts.mjs`](../examples/harness-node/artifacts.mjs)，每个作品和会话一张卡片，以 `open-artifacts://` 链接为键：
 
 ```js
-export function cardOf(report) {
+export function cardOf(report, language = 'en') {
   if (report.change === 'removed') return null;
   const { artifact } = report;
-  return { url: artifact.url, title: artifact.title, type: artifact.type, thumbnail: artifact.thumbnail, updatedAt: artifact.updatedAt };
+  const madeWith = artifact.template && templateNameIn(artifact.template, language);
+  return { url: artifact.url, title: artifact.title, type: artifact.type, madeWith, thumbnail: artifact.thumbnail, updatedAt: artifact.updatedAt };
 }
 ```
 
-`on('artifact')` 报告作品库里每个 `created`、`updated` 或 `removed` 的作品，以及谁改的、改了哪些文件。只有当你的 harness 的某个会话拥有它时，`session` 和 `workspace` 才有值；`removed` 报告不带会话，所以要按链接找卡片：同一个文件里的 `followArtifacts` 会把它从每个会话里删掉。用 `open-artifacts://artifact/<id>` 链接作键：daemon 换端口重启后页面地址会变，`viewUrl(url)` 给出当前地址。
+`artifact.typeTitle` 是类型的英文名；`artifact.template` 是制作时用的模板，没有就是 `null`。套件里的 `templateNameIn(template, language)` 按你的应用正在用的语言给出模板名（模板提供了这种语言时），卡片就能写「播客精华」而不是「Doc」。旧版 daemon 不发其他语言的名字，这时得到的是模板自己的名字。
+
+`on('artifact')` 报告作品库里每个 `created`、`updated` 或 `removed` 的作品，以及谁改的、改了哪些文件。只有当你的 harness 的某个会话拥有它时，`session` 和 `workspace` 才有值；`removed` 报告不带会话，所以要按链接找卡片：同一个文件里的 `followArtifacts` 会把它从每个会话里删掉。用 `open-artifacts://artifact/<id>` 链接作键：daemon 换端口重启后页面地址会变，`viewUrl(url)` 给出当前地址。一直开着的页面在重启后会自己恢复，顶层视图由 kit 认领回来；认领不回来的才需要一张新票据（`onViewEnded`，见[在你的界面里显示页面](integrating/embedding.zh-CN.md#顶层视图)）。
 
 ## 可选：作为你产品的一部分来提供
 
@@ -352,6 +355,7 @@ const oa = await createHarness({
 人通过输入命令来要一个作品。默认是 `/open-artifacts <类型或模板> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
 
 - `installSkill({ dir, agentName, tools, opens })` 写出按你的 harness 渲染的 skill，和 `skill install` 一样，并在运行时更新改变它之后重写。见 [`examples/harness-node/skill.mjs`](../examples/harness-node/skill.mjs)。
+- `form` 决定 Agent 动手前要读多少。`full`（默认）是整份 skill，带全部内置类型时约 37,000 个字符。`entry` 约 3,000 个字符：只讲你的 Agent 怎样调用工具，并让它去调用 `quickstart`；步骤由 `quickstart` 的结果带来，之后只会读到它要做的那一种类型的说明。**你的 Agent 有工具时**（`tools: "mcp"` 或 `"native"`），用 `form: "entry"`，并把 `skill.prompt` 放进它的系统提示词：这段短文字讲什么时候该做作品、产出放在哪里、怎样处理评论。Agent 只有命令行时仍用 `full`。`form` 可以传给 `renderSkill`、`installSkill`、`localSkill`、`keepSkillInstalled` 或 `skill.get`；命令行上是 `skill render --form entry`。
 - `opens` 说明页面怎样到达人面前，因此决定 skill 里“展示给人”那一步怎么写。`installSkill`、`renderSkill`、`localSkill` 和 `keepSkillInstalled` 都接受它：
 
   | `opens` | skill 告诉 Agent | 适用于 |

@@ -116,14 +116,14 @@ agent 用自己的文件工具写作品的文件。多数 agent 应用只让这�
 [把作品分享到网上](sharing.zh-CN.md#设置)；它取代的旧键 `share`、`cloud` 和 `remotes` 仍然会被读取。安装预设
 （`preset.json`）是另一回事：它在安装时给电脑指定站点，不设置这一页里的任何东西。
 
-`orca` 管的是这台电脑上 Orca 终端里、没有 Orca 插件负责的 agent，比如远程 Orca 服务器上的（见
+`orca` 管的是这台电脑上 Orca 的终端和聊天里的 agent，远程 Orca 服务器上的也算（见
 [远程 Orca 服务器](../plugins/orca/README.zh-CN.md#远程-orca-服务器ssh-和-wsl)）。页面消息在等这样的 agent、而它空闲时，
-daemon 往它的终端输入固定的一行，它的这一轮就开始了：
+daemon 往它的终端输入（在聊天里就是发送）固定的一行，它的这一轮就开始了：
 
 | 键 | 默认 | 含义 |
 | --- | --- | --- |
-| `orca.wakeIdleAgents` | `auto` | `auto`：agent 所在的 Orca 是服务器（`orca serve`，从配对的桌面端使用），或这台电脑没有屏幕时开。`on`：哪里都开。`off`：不开。 |
-| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | 给有 Open Artifacts hook 的 agent 输入的那一行（hook 会把消息交给它）。一行可打印文字，最多 200 个字符，不能以 `-` 开头。 |
+| `orca.wakeIdleAgents` | `auto` | `auto`：聊天里都开；终端里，有 [Orca 插件](../plugins/orca/README.zh-CN.md)在运行、agent 所在的 Orca 是服务器（`orca serve`，从配对的桌面端使用），或这台电脑没有屏幕时开。`on`：哪里都开。`off`：不开。关掉插件自己的 **Wake idle agents** 后，不管这里怎么设，插件负责的 agent 都不会被唤醒。 |
+| `orca.wakeLine` | `Open Artifacts: new messages from an artifact page are waiting. Handle them.` | 给有 Open Artifacts hook 的 agent 的那一行（hook 会把消息交给它；在 Orca 插件里改过 **Wake line** 时用那边的）。一行可打印文字，最多 200 个字符，不能以 `-` 开头。 |
 
 首页的模板库和 `types search` 从哪些市场列出类型（[市场](custom-types.zh-CN.md#市场)）：
 
@@ -131,7 +131,7 @@ daemon 往它的终端输入固定的一行，它的这一轮就开始了：
 | --- | --- | --- |
 | `marketplaces` | 官方市场 `open-artifacts` | 添加过的市场，按名字：`{"my-kits": {"source": {"source": "github", "repo": "owner/repo", "path": "templates", "ref": "main"}, "addedAt": "…"}}`（`source` 是 `github`、带 `url` 的 `url`，或带绝对路径 `path` 的 `directory`）。由 `open-artifacts marketplace add` 和 `remove`（以及模板库里的 **添加市场** 和 **移除**）写入；一旦写入，就包含全部市场，官方市场也在里面，可以用 `marketplace remove` 移除（模板库里它没有 **移除**）。每个市场读到的内容存在 `<OPEN_ARTIFACTS_HOME>/marketplaces/<name>/`，不在这里。 |
 | `allowedMarketplaces` | 不设 | 设了之后，是唯一允许添加或读取的来源列表，写法和 `marketplace list` 显示的一样（`owner/repo/path#ref`、地址、文件夹）；GitHub 来源不带 `#ref` 时，它的任何分支或标签都允许。用于有人统一管理的电脑：之前添加、但不在列表里的市场仍然列出，带一条错误，不会被读取。`[]` 表示都不允许。 |
-| `templateAttribution` | 不设（`true`） | `false`：使用模板时不再指示 agent 在作品元信息或署名行里添加 Open Artifacts 模板与开源仓库链接。`true` 或不设：开启。和**设置 → 类型**里的开关、模板表单**更多选项**里的勾选框以及 `open-artifacts config set templateAttribution off` / `on` 同步记住。 |
+| `templateAttribution` | 不设（`true`） | `false`：使用模板时不再指示 agent 在作品元信息或署名行里添加 Open Artifacts 模板说明和链接。`true` 或不设：开启。和**设置 → 类型**里的开关、模板表单**更多选项**里的勾选框以及 `open-artifacts config set templateAttribution off` / `on` 同步记住。 |
 
 [匿名统计](statistics.zh-CN.md)：
 
@@ -223,7 +223,7 @@ open-artifacts config set agentAccess protected
 
 | `agentAccess` | 你明确要求时，Agent 可以做什么 |
 | --- | --- |
-| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板，并在 `allowedMarketplaces` 允许时按请求自动检索和安装官方市场（`open-artifacts`）的模板。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。还可以把文档存进[你连接的公众号](send.zh-CN.md#让-agent-替你发)的草稿箱，但不会发布；也可以发到你单独允许过的其他[发送目标](#发送目标)。 |
+| `protected`（保护模式，默认） | 查看分享状态，替你打开分享面板，并在 `allowedMarketplaces` 允许时按请求自动检索和安装官方市场（`open-artifacts`）的模板，并[让它们保持最新](custom-types.zh-CN.md#更新)。你仍可[按站点授权](sharing.zh-CN.md#agent-权限)，允许在指定站点发布和撤回实时作品。还可以把文档存进[你连接的公众号](send.zh-CN.md#让-agent-替你发)的草稿箱，但不会发布；也可以发到你单独允许过的其他[发送目标](#发送目标)。 |
 | `sharing`（允许分享） | 还可以分享作品和文件夹，创建局域网邀请，修改链接和自动更新设置，向已连接的站点发布，停止分享，以及把[文档发送](#发送目标)到你设置好的任何服务。拿到链接的人可能获得访问权限。 |
 | `full`（完整访问） | 还可以用管理命令修改配置、管理站点、信任项目、安装第三方类型与可执行代码，并在明确指定时发布连接器的实时数据。仅在信任所有接入的 Agent 时开启。 |
 
@@ -274,7 +274,7 @@ open-artifacts config set agentAccess protected
 | **用量** | 每个作品今天、本月和累计的文本模型调用次数、token 和媒体用量。按**次数**排序时计入文本和媒体调用。**导出 JSON** 和 **导出 CSV** 会分开记录这两类用量。 |
 | **类型** | 模板归属开关（**在元信息中注明 Open Artifacts 模板与开源链接**，对所有模板记住生效）、类型从哪些文件夹找、**安装类型**、**新建类型**、启用或停用类型、更新或卸载安装的类型、信任项目里的类型（见[自己做类型](custom-types.zh-CN.md)）。你连接的网站上的类型在**模板库**里，这一节有去那里的链接。 |
 | **匿名统计** | 这台电脑的[匿名统计](statistics.zh-CN.md)（不是**用量**，那是页面调用模型的次数）：开关，以及环境变量把它关掉时的原因；发送什么、从不发送什么；接下来会发送的内容和已经发送的内容，一字不差；**清空记录**会清空后者。 |
-| **语言** | 首页、工具栏和编辑器的语言：**跟随浏览器**、English、简体中文、Português (Brasil) 或 한국어（[哪些编辑器带哪些语言](library.zh-CN.md)）。选完页面重新加载。作品内容保持原文。 |
+| **语言** | 首页、工具栏和编辑器的语言：**跟随浏览器**、English、简体中文、Português (Brasil) 或 한국어（[哪些编辑器带哪些语言](library.zh-CN.md)）。选完页面重新加载。作品内容保持原文。显示这个页面的应用[有自己的语言](library.zh-CN.md)时，没有这一项。 |
 | **关于** | 正在运行的版本、**检查更新**、更新方式（**自动更新**、**有更新时提醒**或**关闭**）、有新版本时的更新或**立即重启切换**按钮，以及更新日志。点击首页标题旁边的 `v…` 版本号也会在更新日志顶部打开同样的检查与更新选项。 |
 
 在 daemon 的页面上，地址跟着分区走，形如 `#settings/<分区>`：`http://127.0.0.1:<port>/#settings/types` 打开类型，浏览器
@@ -608,8 +608,9 @@ open-artifacts send targets remove mp
 密钥从不写成参数，那样别的程序看得到。`--secret-stdin` 从标准输入读取并保存；`--secret-env 名字` 只保存名字，每次用时从 daemon 的
 环境变量里读。改了地址或应用 ID，保存的密钥会一起清掉，免得它自己跑到新地方去：需要重新填。
 
-**允许 Agent 发到这里**（`--agent-may-send`）每个目标默认都是关着的。打开后，不管 [Agent 权限](#agent-权限)是哪一档，你让 Agent 发到
-那里时它都可以直接发。把目标改成另一个账号或程序，它会自动关掉。公众号没有这个开关：Agent 总是可以往那里存草稿，因为不会发布
+Agent 读取本地文档时，能看到哪些目标接收这种文档、有没有权限发送。**允许 Agent 发到这里**（`--agent-may-send`）默认关闭，目标仍然可见。
+打开后，不管 [Agent 权限](#agent-权限)是哪一档，Agent 都能按你的要求发到那里。换账号或程序会自动关掉这个开关。
+公众号没有这个开关。Agent 总能把文档存进草稿箱，只有你能发布
 （见[让 Agent 替你发](send.zh-CN.md#让-agent-替你发)）。
 
 `--set` 的名字：`wechat` 有 `appId` 和 `apiBase`，`feishu` 有 `region`、`appId` 和 `folder`，`google` 有 `clientId`；你自己的程序用什么名字都行

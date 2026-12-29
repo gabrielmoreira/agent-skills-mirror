@@ -8,7 +8,7 @@ compatibility: Needs git. Uses the verify skill for claims about the running app
 
 **Goal:** paused work that anyone can pick up from the branch alone, or paused work resumed without redoing it or trusting it unchecked.
 
-fstack skills live at `../<name>/SKILL.md` from this file. A calling skill's rules win over these.
+A calling skill's rules win over these.
 
 ## Resume note
 
@@ -47,7 +47,7 @@ Don't push, open, merge, or delete anything.
 
 1. `git fetch`, then read the `wip:` note, `git log <default>..HEAD` with bodies, and the open pull request. Recorded decisions are settled.
 2. When the tip is a `wip:` commit and `git branch -r --contains <sha>` is empty, unpack it with `git reset HEAD~1`. Leave a pushed one in place and say so.
-3. Run the project's checks and everything under Verified again. Mark each claim **holds**, **contradicted** (with the output line), or **can't be checked here**. Check claims about the running app with **verify**.
-4. A contradicted claim: report it and stop. Otherwise continue from Next, with **implement** for code, up to its commit.
+3. Run the project's checks and everything under Verified again. Mark each claim **holds**, **contradicted** (with the output line), or **can't be checked here**. Check claims about the running app with the **verify** skill.
+4. A contradicted claim: report it and stop. Otherwise continue from Next, with the **implement** skill for code, up to its commit.
 
 **Reply:** for a pause, the branch and `wip:` commit, what was left out and stopped, the next step, and an offer to push. For a resume, where it picked up, each claim with its mark, and the next step or the stop.

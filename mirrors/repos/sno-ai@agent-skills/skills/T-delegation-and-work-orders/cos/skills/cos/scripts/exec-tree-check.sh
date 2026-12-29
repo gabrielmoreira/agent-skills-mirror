@@ -36,6 +36,10 @@ case "${1:-}" in
     printf '%s\n' 'usage: exec-tree-check.sh <work-or-executor-pattern>' >&2
     exit 64 ;;
 esac
+if [[ -z "${1//[ $'\t']/}" ]]; then
+  printf '%s\n' 'usage: exec-tree-check.sh <work-or-executor-pattern>' >&2
+  exit 64
+fi
 if [ ! -d /proc/$$ ] || ! command -v pgrep >/dev/null 2>&1 || ! command -v pstree >/dev/null 2>&1; then
   echo "exec-tree-check: requires Linux (/proc) with pgrep and pstree installed" >&2; exit 69
 fi

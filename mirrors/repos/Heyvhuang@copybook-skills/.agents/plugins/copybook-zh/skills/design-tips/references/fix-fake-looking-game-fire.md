@@ -1,6 +1,6 @@
 # Fix fake-looking fire in your game
 
-Orange cones for a fire: your AI studies a real campfire frame by frame, then redraws yours in your game's own style.
+Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style.
 
 ## Steps
 

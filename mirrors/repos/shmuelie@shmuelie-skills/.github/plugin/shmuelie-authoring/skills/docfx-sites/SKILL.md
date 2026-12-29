@@ -1,6 +1,6 @@
 ---
 name: docfx-sites
-description: "DocFX documentation sites for GitHub Pages with a shared style guide (STYLE.md) and starter templates: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX migration, pure modern template CSS + 32x32 logo.svg navbar icon, favicon.svg/favicon.ico/apple-touch-icon.png, 1200x630 Open Graph/Twitter Card social previews, canonical URLs, title deduplication, sitemap and robots.txt, main.js navbar iconLinks, .page-actions progressive Web Share controls, _layout: landing homepages, surfacing root CHANGELOG.md/PRIVACY.md, docs/guides/ section overviews, .NET API reference metadata, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD with post-build HTML verification. Use when creating, migrating, styling, auditing, or troubleshooting a DocFX documentation site."
+description: "DocFX documentation sites for GitHub Pages with a shared style guide (STYLE.md) and starter templates: pinned .config/dotnet-tools.json manifests, Jekyll-to-DocFX and legacy TypeDoc HTML migration, pure modern template CSS + 32x32 logo.svg navbar icon, favicon.svg/favicon.ico/apple-touch-icon.png, 1200x630 Open Graph/Twitter Card social previews, canonical URLs, title deduplication, sitemap and robots.txt, main.js navbar iconLinks, .page-actions progressive Web Share controls, _layout: landing homepages, zero-JS app screenshots staged from store/screenshots/ or assets/screenshots/, surfacing root CHANGELOG.md/PRIVACY.md, docs/guides/ section overviews, .NET API reference metadata, npm/TypeScript API docs via TypeDoc Markdown, --warningsAsErrors validation, and least-privilege GitHub Pages CI/CD with post-build HTML verification. Use when creating, migrating, styling, auditing, or troubleshooting a DocFX documentation site."
 ---
 
 When creating, migrating from Jekyll, styling, auditing, or deploying a
@@ -409,6 +409,49 @@ jobs:
   to Linux runners (`ubuntu-latest` or self-hosted Linux) — see
   `windows-self-hosted-runner`.
 
+## 8. App Screenshots (Zero-JS, Single Source of Truth)
+
+For desktop and Microsoft Store app sites, include authentic UI screenshots on
+the landing page and relevant feature guides without duplicating binaries or
+adding JavaScript lightboxes (full specification in [`STYLE.md`](STYLE.md)):
+
+1. **Stage directly from the canonical folder in `docs/docfx.json`:**
+   - Microsoft Store apps using `store-listing-automation` already keep
+     canonical `1920×1080` PNGs in `store/screenshots/` (with end-user alt
+     captions in `store/listing.json`). Non-Store GUI apps keep them in
+     `assets/screenshots/`.
+   - Add a `resource` entry to stage them into `images/screenshots`:
+     ```json
+     {
+       "src": "../store/screenshots",
+       "files": ["*.png"],
+       "dest": "images/screenshots"
+     }
+     ```
+   - Watch `'store/screenshots/**'` in `.github/workflows/pages.yml` `paths:`
+     triggers and verify emitted `docs/_site/images/screenshots/*.png` plus
+     `images/screenshots/` references in `docs/_site/index.html` in the
+     post-build check (see
+     [`templates/pages.yml.template`](templates/pages.yml.template)).
+2. **Use zero-JS `<figure class="app-screenshot">` and `.screenshot-grid` markup:**
+   - On `docs/index.md`, place one eager-loaded hero screenshot directly below
+     the lead paragraph / `<ms-store-badge>`, with intrinsic `width`/`height`
+     attributes (`width="1920" height="1080"`) to avoid CLS and an optional
+     `<a href="images/screenshots/<file>.png">` wrapper so readers can view the
+     full-resolution PNG without JS.
+   - Group 2–4 additional landing-page screenshots in
+     `<div class="screenshot-grid">` with `loading="lazy"`, and embed
+     feature-specific screenshots inline in `docs/guides/*.md` using
+     `../images/screenshots/<file>.png` so `--warningsAsErrors` validates links.
+   - Align alt text and `<figcaption>` copy with `store/listing.json`
+     (`<= 200` chars, no implementation jargon).
+3. **Theme-aware light/dark pairs (`data-bs-theme`):**
+   - When an app has matching light and dark screenshots, include both inside
+     one `<figure class="app-screenshot">` with `class="screenshot-light"` and
+     `class="screenshot-dark"`. [`templates/template/public/main.css`](templates/template/public/main.css)
+     keys visibility on `[data-bs-theme="dark"]` / `[data-bs-theme="light"]` so
+     DocFX `modern`'s manual navbar theme switcher swaps them automatically.
+
 ## 9. Microsoft Store Badges & Legacy Privacy URL Preservation
 
 - **Microsoft Store `<ms-store-badge>` web component:** For published Microsoft
@@ -423,3 +466,73 @@ jobs:
   the previously published Privacy Policy URL (e.g., `/privacy/`) working via a
   redirect stub or matching output path so live Store listings and installed
   apps never hit a 404.
+
+## 10. npm / TypeScript Package Sites (TypeDoc Markdown & Migration)
+
+DocFX's built-in `metadata` extractor only inspects `.NET` assemblies. For npm
+and TypeScript libraries, generate ephemeral Markdown API reference pages with
+**`typedoc` + `typedoc-plugin-markdown`** right before running DocFX so API
+pages share the exact same `modern` layout, search index, canonical URLs, Open
+Graph metadata, and Web Share controls as conceptual guides (full contract in
+[`STYLE.md`](STYLE.md)):
+
+1. **Generate ephemeral `docs/api/` Markdown + `docs/api/toc.yml`:**
+   - Copy [`templates/typedoc.json.template`](templates/typedoc.json.template)
+     to `typedoc.json` and
+     [`templates/generate-api-toc.mjs.template`](templates/generate-api-toc.mjs.template)
+     to `scripts/generate-api-toc.mjs`.
+   - Wire `package.json` scripts (using `pnpm` or `npm`):
+     ```json
+     {
+       "scripts": {
+         "docs:api": "typedoc && node scripts/generate-api-toc.mjs",
+         "docs:build": "pnpm run docs:api && dotnet docfx docs/docfx.json --warningsAsErrors"
+       }
+     }
+     ```
+   - **Add `docs/api/` (alongside `docs/_site/` and `_site/`) to `.gitignore`**
+     — never commit generated API Markdown or HTML to git.
+   - Reference the section in `docs/toc.yml` as `- name: API Reference` /
+     `href: api/`.
+
+2. **TypeDoc + DocFX `--warningsAsErrors` gotchas:**
+   - **`"readme": "none"`**: stops TypeDoc from copying root `README.md` into
+     `docs/api/`, which otherwise introduces broken repo-relative links
+     (`./LICENSE`, `./docs/...`) that fail `--warningsAsErrors`.
+   - **`"sanitizeComments": true` + `"useCodeBlocks": true`**: prevents raw
+     TypeScript generic syntax (`<T>`, `<K, V>`) in JSDoc/TSDoc from being
+     parsed as invalid HTML tags by DocFX's Markdig renderer.
+   - **`"hideBreadcrumbs": true` + `"hidePageHeader": true`**: avoids
+     duplicating DocFX `modern`'s built-in navbar and breadcrumb chrome.
+   - **`"entryFileName": "index.md"` + `"fileExtension": ".md"`**: matches
+     DocFX directory routing (`href: api/` → `api/index.html`).
+
+3. **Migrating from legacy committed TypeDoc HTML (`<branch>:/docs`):**
+   - Delete committed TypeDoc output (`docs/.nojekyll`, `docs/*.html`,
+     `docs/assets/`, `docs/classes/`, `docs/functions/`, `docs/interfaces/`,
+     `docs/enums/`, `docs/types/`, `docs/variables/`, etc.) and retire legacy
+     `typedoc --out docs` or `gulp-typedoc` scripts.
+   - Switch GitHub Pages from **Deploy from a branch (`<branch>:/docs`)** to
+     **GitHub Actions** via `.github/workflows/pages.yml` (match the repository's
+     actual default branch — `main` or `master` — in both `pages.yml` and
+     `_gitContribute.branch`).
+   - Move API reference cleanly under `/api/`. Legacy TypeDoc root paths
+     (`/modules.html`, `/functions/*.html`) do not require redirect stubs by
+     default; add targeted HTML redirect stubs only when a specific legacy URL
+     has high-value external backlinks.
+
+4. **npm branding, tarball hygiene & dual-toolchain CI:**
+   - Add the npm registry navbar button in `docs/template/public/main.js` using
+     `icon: 'box-seam'`, `href: 'https://www.npmjs.com/package/<pkg>'`,
+     `title: 'npm Package'`, and append `· npm` to `_appFooter` in
+     `docs/docfx.json`.
+   - Set `"homepage": "https://<owner>.github.io/<repo>/"` in `package.json` and
+     keep `"files"` explicitly allow-listed (or exclude `docs/`, `assets/`,
+     `.config/`, and `typedoc.json` in `.npmignore`). Always verify with
+     `pnpm pack --dry-run` (or `npm pack --dry-run`) that no DocFX site files
+     enter the published npm tarball.
+   - In `.github/workflows/pages.yml`, run Node + `pnpm`/`npm` (`docs:api`)
+     before `dotnet tool restore` + `dotnet docfx --warningsAsErrors`, watch
+     `src/**`, `package.json`, lockfiles, `tsconfig.json`, and `typedoc.json`,
+     and assert `docs/_site/api/index.html` exists in post-build verification
+     (see [`templates/pages.yml.template`](templates/pages.yml.template)).

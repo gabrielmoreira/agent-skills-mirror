@@ -1,24 +1,24 @@
 ---
 name: design-tips
-description: "Design · 46 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 47 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 46 tips
+# Design · 47 tips
 
-Copybook's 46 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 47 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 159 tips.
+- If none fits, say so and suggest copybook, which looks through all 161 tips.
 
 | Tip | What it does |
 | --- | --- |
 | [Two AGENTS.md lines: less text, UX/DX/AX](references/two-agents-md-lines.md) `two-agents-md-lines` | Clean up decorative page copy such as a redundant tagline or eyebrow. Keep functional labels and instructions. |
 | [huashu-art-motion: animation in 35 art styles](references/huashu-art-motion-35-art-styles.md) `huashu-art-motion-35-art-styles` | You want Van Gogh, Monet or Bauhaus moving: drawn in code, and a delivery check rejects any film where almost nothing moves. |
-| [Nano Banana 3 page redesign in Claude Code](references/nano-banana-3-page-redesign.md) `nano-banana-3-page-redesign` | Opus 5.5 hand-draws ugly SVGs: your page reimagined by Nano Banana 3, then built from real icons, logos and layered SVGs. |
-| [8 frontend reference sites for CLAUDE.md](references/8-frontend-reference-sites.md) `8-frontend-reference-sites` | Stuck on style, components, motion, a demo video or polish: 8 sites sorted by that, saved so Claude Code knows which to use. |
+| [Nano Banana 3 page redesign in Claude Code](references/nano-banana-3-page-redesign.md) `nano-banana-3-page-redesign` | Opus 5.5 draws ugly SVGs by hand: Nano Banana 3 reimagines your page, then it is built from real icons, logos and layered SVGs. |
+| [8 frontend reference sites for CLAUDE.md](references/8-frontend-reference-sites.md) `8-frontend-reference-sites` | You get stuck on style, components, motion, a demo video or polish: 8 sites sorted by problem, so Claude Code knows which to open. |
 | [Clickable library of 120 motion samples](references/120-sample-motion-library.md) `120-sample-motion-library` | Motion effects you pick by clicking: 120 labelled samples in 5 packs; tick the ones you like and Claude Code builds them in. |
 | [good-css: CSS check for a vibe-coded site](references/good-css-css-check.md) `good-css-css-check` | Hover stuck on phones, forms red before anyone types: 47 modern CSS techniques and a list of what your styles get wrong. |
 | [Video sound by measurement: beats and loudness](references/video-sound-by-measurement.md) `video-sound-by-measurement` | Opus 5.5 can't hear its own soundtrack: beats from librosa, the grid checked below 120 Hz, loudness measured on the MP4. |
@@ -32,23 +32,24 @@ Copybook's 46 tips on design, most saved first. Each tip's text, where it goes a
 | [Codex computer use as a local MCP server](references/codex-computer-use-as-mcp-server.md) `codex-computer-use-as-mcp-server` | A fast browser for Claude Code: ChatGPT's computer use as a local MCP server, clicking pages and comparing live with local. |
 | [Design prompt for Opus 5.6: up to 100 rounds](references/design-prompt-up-to-100-rounds.md) `design-prompt-up-to-100-rounds` | Opus calls a design done after one pass: a commit per round, the best version kept, even if that's your original. |
 | [Claude Code prompt for HTML diagrams](references/html-page-prompt-more-diagrams.md) `html-page-prompt-more-diagrams` | When a page reads like a wall of text, show the main ideas in diagrams and keep the details in tooltips and toggles. |
-| [UI/UX audit as a senior designer](references/ui-ux-audit-as-a-senior-designer.md) `ui-ux-audit-as-a-senior-designer` | A review with a designer's authority: taste baseline, correctness fixed, cheap-looking parts found, big changes proposed. |
+| [UI/UX audit as a senior designer](references/ui-ux-audit-as-a-senior-designer.md) `ui-ux-audit-as-a-senior-designer` | Your interface works but parts of it feel cheap: a designer's review fixes what is wrong and only proposes the biggest changes. |
 | [lemo-opuscar: narrated launch films in code](references/lemo-opuscar-launch-films.md) `lemo-opuscar-launch-films` | No video model on hand: narration by TTS, music from free sample libraries, every frame in one of 43 styles, 30 to 60 minutes. |
 | [Design decision page with clickable picks](references/clickable-design-decision-page.md) `clickable-design-decision-page` | You never know what you want until you see it: each choice your prompt left out, shown beside the rejected options to pick from. |
 | [4 starting points for a code-only animation](references/4-starts-for-code-only-animation.md) `4-starts-for-code-only-animation` | An animation you love, a one-line idea, a character image or an art style: a prompt for each, one HTML file rendered, plus sound. |
 | [awesome-design-md and the shadcn skill](references/awesome-design-md-shadcn-skill.md) `awesome-design-md-shadcn-skill` | Pages still look like default shadcn: a Stripe or Linear style DESIGN.md, every component restyled, a design system page too. |
 | [Component stress test in every state](references/component-stress-test.md) `component-stress-test` | Sample data proves little: the real component rendered in every state that matters, fixed only where a failure reproduces. |
 | [11 Google design resources in one prompt](references/11-google-design-resources.md) `11-google-design-resources` | Your agent lacks a designer's taste: Google's free design guides and skills checked, rules written into DESIGN.md and CLAUDE.md. |
-| [cinetic-studio motion film skill](references/cinetic-studio-motion-film-skill.md) `cinetic-studio-motion-film-skill` | No motion studio for a product film: one skill installed, then a brief asking for music, sound effects and editable source. |
+| [Claude 3D Builds prompt for a broken part](references/3d-builds-broken-part-prompt.md) `3d-builds-broken-part-prompt` | A part broke and nobody sells it anymore: a 3D model of a new one from a photo, its guessed sizes listed and a small test piece. |
+| [cinetic-studio motion film skill](references/cinetic-studio-motion-film-skill.md) `cinetic-studio-motion-film-skill` | You want a product film and have no motion studio: one skill, and a brief that asks for music, sound effects and editable source. |
 | [6 ChatGPT photo prompts](references/6-chatgpt-photo-prompts.md) `6-chatgpt-photo-prompts` | A finish you'd pay a photographer for: headshot, cinematic still, travel, magazine shoot, old-photo repair, golden hour. |
 | [Every UI state mocked up with Claude Design](references/every-ui-state-with-design.md) `every-ui-state-with-design` | Before any app code changes: default, loading, empty, error and success on separate artboards, from a design reference repo. |
 | [Image options in one grid: an AGENTS.md rule](references/image-options-in-one-grid.md) `image-options-in-one-grid` | Image options drawn one at a time burn your limits: a global rule puts them all in one numbered grid, then builds your pick. |
 | [/learn-taste: design corrections as rules](references/learn-taste-design-corrections.md) `learn-taste-design-corrections` | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
-| [5 design prompts, from references to polish](references/5-design-prompts.md) `5-design-prompts` | A site that looks like every other AI site: a DESIGN.md from 10 real sites, 3 mockups to choose from and a harsh 1 to 10 score. |
-| [Pixel art rendering rules for CLAUDE.md](references/pixel-art-rendering-rules.md) `pixel-art-rendering-rules` | Pixels crisp in your sprites but blurry on screen: textures on Nearest, whole-number scaling, camera and sprites rounded alike. |
-| [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Pages that scream AI at first glance: every slop sign listed, then a five-line plan and nine passes, each for your OK. |
+| [5 design prompts, from references to polish](references/5-design-prompts.md) `5-design-prompts` | Your site looks like every other AI site: get a DESIGN.md from 10 real sites, 3 mockups to pick from and a harsh score out of 10. |
+| [Pixel art rendering rules for CLAUDE.md](references/pixel-art-rendering-rules.md) `pixel-art-rendering-rules` | Your sprites are crisp in the file and blurry on screen: textures on Nearest, whole-number scaling, a camera that stops jittering. |
+| [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Your page looks AI-made at first glance: get every sign of it listed, then a five-line plan and nine passes, each for your OK. |
 | [703 Opus 5.5 video prompts, one remade for you](references/703-video-prompts-one-remade.md) `703-video-prompts-one-remade` | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
-| [/ui-research skill for UI references](references/ui-research-skill.md) `ui-research-skill` | Agents answer UI questions from memory: 4 to 6 references checked, each finding labeled, one recommendation. |
+| [/ui-research skill for UI references](references/ui-research-skill.md) `ui-research-skill` | Agents answer UI questions from memory: this makes yours check 4 to 6 references, label each finding and recommend one answer. |
 | [Hallmark: audit and redesign AI-looking pages](references/hallmark-audit-and-redesign.md) `hallmark-audit-and-redesign` | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
 | [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
@@ -56,8 +57,8 @@ Copybook's 46 tips on design, most saved first. Each tip's text, where it goes a
 | [Turn one picture into a 3D character](references/3d-character-from-one-picture.md) `3d-character-from-one-picture` | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | [Make a 3D object pass for the real one](references/3d-object-that-passes-for-real.md) `3d-object-that-passes-for-real` | Your AI's 3D objects look fake: one thing in your photo swapped for a Blender one, compared with the real ones and fixed. |
 | [AAA graphics upgrade for an AI-made game](references/aaa-graphics-for-your-ai-game.md) `aaa-graphics-for-your-ai-game` | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
-| [Prompt add-on for a better-looking 3D game](references/add-on-for-a-better-3d-game.md) `add-on-for-a-better-3d-game` | Your AI stops at its first draft of a 3D game: the game played, compared with real references and fixed before you see it. |
-| [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Orange cones for a fire: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
+| [Prompt add-on for a better-looking 3D game](references/add-on-for-a-better-3d-game.md) `add-on-for-a-better-3d-game` | Your AI hands you its first draft of a 3D game: this prompt has it play the game, compare it with references and fix it first. |
+| [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | [Play GTA on the street you grew up on](references/gta-on-your-childhood-street.md) `gta-on-your-childhood-street` | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
 | [Shot list prompt to remake a video you like](references/shot-list-from-a-video-you-like.md) `shot-list-from-a-video-you-like` | A video stays in your head and you want your own: every shot, line and sound written down, and what the original gets wrong. |
 | [Run around your own desk, one inch tall](references/your-desk-as-a-3d-game.md) `your-desk-as-a-3d-game` | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

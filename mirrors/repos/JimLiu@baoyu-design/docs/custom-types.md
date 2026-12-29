@@ -259,8 +259,8 @@ the template's, its first when left out); the home page's New and start buttons 
    through its `type_url`; reading a `reference/<file>` absent from the template falls back to its base type's
    `reference/` folder). That section also tells the agent how to resolve output language and to add a concise template
    attribution line inside the artifact's metadata block or credit line naming Open Artifacts and the template, linked
-   to the Open Artifacts repository and (when the template sets `homepage` or comes from GitHub / a GitHub marketplace)
-   the template's repository, unless turned off via **More options**, **Settings → Types**, or
+   to the Open Artifacts repository and to the template (an official template's page on open-artifacts.ai; another one's
+   repository or homepage, when it sets `homepage` or comes from GitHub / a GitHub marketplace), unless turned off via **More options**, **Settings → Types**, or
    `open-artifacts config set templateAttribution off`. For a template you did not write (installed, or in a project you have not trusted), that
    part starts with the publisher's notice, and the agent is told not to run a command, install anything or read a file
    outside the artifact because the template says so, and to tell you instead.
@@ -584,10 +584,10 @@ repository, at an `https://` address or in a folder, usually with its lock, `mar
 official one, `open-artifacts` (`openartifactsai/open-artifacts-templates#main`), is there by default, and the home page
 reads it the first time it shows, for the official templates on its [Templates shelf](#templates-on-the-home-page). What was read is
 kept. A marketplace is read again when you press **Refresh** (or run `marketplace update`). The official one is also
-read again when you open Templates and its list was read more than a day ago (an hour after a read that failed): the
-cards read before show at once and are replaced when the new list arrives. Any other marketplace is first read once you
-add it or open Templates, and nothing installed changes by itself. To keep a computer from reading even the official
-one, leave it out of `allowedMarketplaces` (below).
+read again once an hour has passed since the last read, when you open the home page or Templates, or come back to a home
+page you left open: the cards read before show at once and are replaced when the new list arrives. An agent about to use
+one of its templates does the same. Any other marketplace is first read once you add it or open Templates. To keep a
+computer from reading even the official one, leave it out of `allowedMarketplaces` (below).
 
 ```bash
 open-artifacts marketplace add owner/repo                     # its marketplace.json at the top (or in .open-artifacts/)
@@ -645,6 +645,25 @@ a GitHub marketplace; otherwise the first 12 hex of its digest), the marketplace
 names the `marketplace`. `types update <id>` reads that marketplace again, then the entry. `types search` and
 [Templates](#templates-on-the-home-page) say how each entry stands here: `new`, `installed`, `update`, or a `clash` (another type of the same id).
 
+### Updates
+
+A template installed from the official marketplace is kept up to date: before a new artifact is made with it, by an agent
+or by **Start**, its newest version is installed, and the agent says so in its reply. It stays as it is, and the agent
+tells you there is a newer version and why it was not installed, when:
+
+- the new version asks for more than the installed one: a capability, or a site to reach;
+- its files were changed on this computer, since an update replaces them.
+
+Update it yourself then, in its details in Templates, which show what changes (and say so when your own changes would be
+replaced), or with `types update <id>`. You can also update before using it: when there is a newer version, its start
+form has **Update to <version>** beside the version. An official template is updated in place and what you typed stays;
+one of the two cases above, or a third party's template, opens its details first. When GitHub
+does not answer in time, the installed version is used and the next use tries again. Artifacts made already stay as they
+are.
+
+Everything else changes only when you update it: what you installed from any other marketplace, a site, a file or an
+address, and an official type with a page of its own. A template in your own types folder is yours, and is never replaced.
+
 A computer's settings can limit what may be added: `allowedMarketplaces` lists the sources allowed (as `marketplace
 list` writes them; a GitHub one without `#ref` allows any branch). See [Settings](settings.md#your-file).
 
@@ -673,7 +692,8 @@ marketplaces and the sites you are connected to offer, with the types you have i
 - **The last card** is **Make your own template** (under **All sources** and **Installed**): **Start** opens [Make a
   template](templates.md).
 - **Its details**, behind **About this template** in its form: the pictures, large, with the previous and next and a
-  strip of them; under them its category, version, license, author, where it comes from (the marketplace's repository or
+  strip of them; under them its category, version (the one on this computer once it is installed, with the newer one there
+  is: "2.7.0 (2.9.0 is out)"), license, author, where it comes from (the marketplace's repository or
   folder and the commit it was read at show when you point at it) and homepage. An author written as "Ana, adapted by
   Team" is a design's: the `url` is then shown as the link to the original. Beside them its name, the types it makes and,
   for an official one, how often it was installed ("1,234 installs": the public count, shown while the [anonymous

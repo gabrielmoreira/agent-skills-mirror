@@ -1749,5 +1749,5 @@ public class LiveTrackingService
 - [Tile Layer](tile-layer.md) - Display markers on tile-based maps
 - [Shape Layer](shape-layer.md) - Display markers on shape-based maps
 - [Data Labels](data-labels.md) - Add labels to map elements
-- [Tooltip](tooltip.md) - Configure tooltip behavior
-- [Zoom and Pan](zoom-pan.md) - Control map navigation with markers
+- [Tooltip](interaction-features.md) - Configure tooltip behavior
+- [Zoom and Pan](interaction-features.md) - Control map navigation with markers

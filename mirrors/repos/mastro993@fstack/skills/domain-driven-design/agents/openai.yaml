@@ -2,4 +2,4 @@ interface:
   display_name: "Domain-Driven Design"
   short_description: "Agree on a shared language and shape the architecture"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

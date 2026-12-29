@@ -23,34 +23,39 @@ Use `SfSurfaceChart` when you need to:
 `SfSurfaceChart` arranges items into a grid of distinct X columns and Z rows, using Y as the height at each intersection.
 
 **Key capabilities:**
-- Four surface types: `Surface`, `WireframeSurface`, `Contour`, `WireframeContour` (with `ShowContourLine`)
-- Direct, nested-property, and indexed-collection binding paths (`XBindingPath`, `YBindingPath`, `ZBindingPath`), `ObservableCollection` updates, and `EmptyPointMode` (`None`, `Zero`, `Average`)
-- Palette brushes, `ColorMinimum`/`ColorMaximum` bounds, `ColorRanges` (`SurfaceColorRange`), and `EnableLighting`
-- Configurable color bar (`ShowColorBar`, `ColorBarSettings` with `Placement`, `ShowLabels`, `TickCount`, `Thickness`, `LabelStyle`, `TickStyle`)
-- Interactive 3D rotation and tilt (`EnableRotation`, `Rotate`, `Tilt`)
-- Three `SurfaceAxis` instances (`XAxis`, `YAxis`, `ZAxis`) with range, labels, gridlines, ticks, and titles
+- Choose from four surface types: `Surface`, `WireframeSurface`, `Contour`, `WireframeContour` (with `ShowContourLine`)
+- Bind data with direct, nested-property, and indexed-collection paths (`XBindingPath`, `YBindingPath`, `ZBindingPath`), `ObservableCollection` updates, and `EmptyPointMode` (`None`, `Zero`, `Average`)
+- Apply palette brushes, `ColorMinimum`/`ColorMaximum` bounds, `ColorRanges` (`SurfaceColorRange`), and `EnableLighting`
+- Configure the color bar (`ShowColorBar`, `ColorBarSettings` with `Placement`, `ShowLabels`, `TickCount`, `Thickness`, `LabelStyle`, `TickStyle`)
+- Enable interactive 3D rotation and tilt (`EnableRotation`, `Rotate`, `Tilt`)
+- Customize three `SurfaceAxis` instances (`XAxis`, `YAxis`, `ZAxis`) with range, labels, gridlines, ticks, and titles
 
 ## Documentation and Navigation Guide
 
 ### Getting Started
 Read: [references/getting-started.md](references/getting-started.md)
-- `Syncfusion.Maui.SurfaceChart` package, `ConfigureSyncfusionCore()`, XAML namespace, and basic example
+- Install the NuGet package (`Syncfusion.Maui.SurfaceChart`)
+- Register the handler in MauiProgram.cs
+- Initialize SfSurfaceChart and import namespaces in XAML and C#
+- Create data models and view models
+- Set up axes (XAxes, YAxes, ZAxes)
+- Follow the complete working example
 
 ### Surface Types and Appearance
 Read: [references/types-and-appearance.md](references/types-and-appearance.md)
-- `SurfaceType` (`Surface`, `WireframeSurface`, `Contour`, `WireframeContour`)
-- `WireframeStroke`, `WireframeStrokeWidth`
-- `PaletteBrushes`, `ColorMinimum`, `ColorMaximum`, and color ranges
+- Set `SurfaceType` (`Surface`, `WireframeSurface`, `Contour`, `WireframeContour`)
+- Customize `WireframeStroke`, `WireframeStrokeWidth`
+- Configure `PaletteBrushes`, `ColorMinimum`, `ColorMaximum`, and color ranges
 
 ### Data Binding
 Read: [references/data-binding.md](references/data-binding.md)
-- Grid mapping rules, supported value types, nested/indexed paths, and empty points
+- Follow grid mapping rules, supported value types, nested/indexed paths, and handle empty points
 
 ### Axes
 Read: [references/axes.md](references/axes.md)
-- `XAxis`, `YAxis`, `ZAxis` (`SurfaceAxis`), range, labels, lines, gridlines, tick lines, and titles
+- Configure `XAxis`, `YAxis`, `ZAxis` (`SurfaceAxis`), range, labels, lines, gridlines, tick lines, and titles
 
 ### Color Bar and Rotation
 Read: [references/color-bar-and-rotation.md](references/color-bar-and-rotation.md)
-- `ShowColorBar`, `ColorBarSettings`, `Placement`
-- `EnableRotation`, `Rotate`, `Tilt`
+- Enable `ShowColorBar`, and set `ColorBarSettings` and `Placement`
+- Configure `EnableRotation`, `Rotate`, `Tilt`

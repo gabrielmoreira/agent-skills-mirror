@@ -3,15 +3,15 @@ name: evidence-citation-and-gps-proof-writer
 description: >-
   Implements the Genealogical Proof Standard (GPS) and Elizabeth Shown Mills
   Evidence Analysis Process Map for evaluating sources, formatting layered
-  Evidence Explained citations, auditing GEDCOM 5.5.1/7.0 files, and drafting
-  GPS research logs and proof arguments. Classifies evidence across the 3x3
-  Source (Original/Derivative/Authored) x Information (Primary/Secondary/
-  Indeterminate) x Evidence (Direct/Indirect/Negative) matrix, enforces
-  A/B/C/D probability ceilings, distinguishes Negative Evidence from
-  UNVERIFIED_ZERO Absence of Evidence via positive controls, detects
-  biological/chronological/floating-subtree/living-privacy/citation anomalies
-  in GEDCOM files, and generates First Reference Notes, Subsequent Short Notes,
-  and Source List Entries.
+  Evidence Explained citations, auditing and diff-reviewing GEDCOM 5.5.1/7.0
+  files (with Original-Act firewall, load-bearing bottlenecks & hard privacy
+  gate), generating 15-region Global Free-First / Zero-Paywall Original-Act
+  Research Handoffs (free-research-handoff), and drafting GPS research logs and
+  proof arguments. Classifies evidence across the 3x3 Source x Information x
+  Evidence matrix, enforces A/B/C/D probability ceilings, distinguishes Negative
+  Evidence from UNVERIFIED_ZERO Absence of Evidence via positive controls, and
+  generates First Reference Notes, Subsequent Short Notes, and Source List
+  Entries.
 ---
 
 # Evidence Citation, GEDCOM Forensics & GPS Proof Writer
@@ -201,7 +201,32 @@ uv run scripts/gps_proof_cli.py verify-gedcom-privacy \
 ```
 Checks (a) explicit living names anywhere in raw file text, (b) forbidden vital/contact tags (`BIRT`, `DEAT`, `DATE`, `PLAC`, `RESI`, `EMAIL`, `PHON`, `ADDR`, `SSN`, `SEX`) lingering inside `Living /Private/` or `Vivant /Privé/` blocks, and (c) unmasked individuals born `>= current_year - 110` with no `DEAT` tag.
 
-### 3. Two Non-Negotiable Anti-Hallucination Epistemic Rules
+### 3. Continuous GEDCOM Diff Review, Original-Act Gate & Two-Tier Agent Review (`gedcom-diff-review`)
+When maintaining a living GEDCOM tree iteratively across research sessions, diff every candidate update against the previous baseline BEFORE accepting edits:
+```bash
+uv run scripts/gps_proof_cli.py gedcom-diff-review --demo
+uv run scripts/gps_proof_cli.py gedcom-diff-review --old tree_v1.ged --new tree_v2.ged --output /tmp/gedcom_review.json
+```
+Deterministically catches:
+- **Citation Regressions:** Existing `INDI` or `FAM` records that lost `SOUR` tags, or newly added records with zero citations.
+- **Original-Act (*Acte Original*) Firewall:** Newly added or edited individuals cited **solely** to secondary/crowdsourced trees (`NosOrigines`, `WikiTree`, `Ancestry Member Trees`, `MyHeritage Smart Match`, `FamilySearch Tree`, `Geneanet`, `Geni`, `RootsWeb WorldConnect`, `Filae Tree`) without an underlying primary record!
+- **New Biological/Chronological & Living-Privacy Regressions:** Newly introduced impossible dates or unmasked births within the 110-year cutoff.
+- **Two-Tier Agent Review Brief:** Splits output into (a) `tier_1_fast_hygiene_review_sonnet_or_flash` (fast regression/hygiene fixes) and (b) `tier_2_deep_directional_strategy_opus_or_pro` (highest-leverage next primary-source targets + explicit **Human-in-the-Loop Paywalled/Society Archive Handoffs** whenever an original act sits behind GénéalogieQuébec, BMS2000, PRDH-IGD, Ancestry, or state ordering!).
+
+### 4. Global Free-First / Zero-Paywall Original-Act Research Handoff (`free-research-handoff`)
+**No one should have to pay a commercial subscription just to verify an original record.** Whenever an AI agent hits an archive behind a login wall, Radware/WAF guard, or paywall anywhere in the world, run `free-research-handoff` to generate a **4-step \$0 research plan** tailored to **15 global regions** (`us`, `canada-quebec`, `canada-other`, `uk`, `ireland`, `france-belgium`, `dach`, `italy`, `benelux`, `nordics`, `central-east-europe`, `iberia-latam`, `australia-nz`, `jewish-holocaust`, `asia-africa-mena`, or `all`):
+```bash
+uv run scripts/gps_proof_cli.py free-research-handoff --region uk --ancestor "Robert Cuthbertson" --place "Ayrshire" --year-min 1780 --year-max 1840
+uv run scripts/gps_proof_cli.py free-research-handoff --region all --output /tmp/global_free_handoff.json
+```
+Every regional handoff enforces the **\$0 Free-First Ladder**:
+1. **Free Live CLIs:** Run all verified zero-key open APIs first (`us_vital_census_cli.py`, `newspaper_mining_cli.py`, `open_archives_cli.py`, `nordic_archives_cli.py`, `italian_archives_cli.py`, etc.).
+2. **Free Official & Volunteer Original-Act Portals:** FamilySearch (free account + Full-Text Search), Antenati, French *Archives départementales*, Matricula Online, Sweden Riksarkivet, Norway Digitalarkivet, Denmark `sa.dk`, IrishGenealogy.ie / NLI, UK FreeBMD / FreeREG / FreeCEN / GRO, Poland *Szukaj w Archiwach* / Geneteka, Czech ActaPublica, Portugal Tombo.pt, Spain PARES, BAnQ Numérique, LAC, NAA, Trove, Papers Past, Yad Vashem, Arolsen.
+3. **Free Public Library Cards & FamilySearch Affiliate Libraries (6,000+ worldwide):** Unlock Ancestry Library, Fold3, NewsBank, ProQuest, Findmypast/BNA, free Quebec BAnQ → PRDH-IGD, and restricted microfilms at **\$0 cost**.
+4. **Region-Specific Original-Act Verification Checklist + Free Open-Source Software Stack:** Inspect the original scan directly and pair with **Gramps** (GPL tree database), **Webtrees** (GPL web tree), **Kraken + eScriptorium** (Apache-2.0 HTR), **CHURRO / Qwen-VL** (open-weight VLM HTR), **Splink** (MIT Fellegi-Sunter linkage), **Reclaim The Records** (FOIA public domain), and **FreeUKGEN** — treating paid subscriptions or societies strictly as `optional_paid_or_society_last_resort`!
+
+### 5. Two Non-Negotiable Anti-Hallucination Epistemic Rules
 1. **`B-` Unread-Snippet Ceiling:** A search-engine result snippet, Google/archive preview blurb, or index summary whose underlying document/page was **NOT actually opened and read** is strictly capped at **`B-` (unread lead / `C · Possible`)**. NEVER promote an unread snippet to `A` or `B · Probable`, and NEVER cite an unopened URL as if it were examined.
 2. **"Copy, Never Reconstruct" Rule:** When writing names, dates, parishes, arrondissements, or act numbers into a proof argument or tree JSON, **re-read the exact primary-source line at write time** rather than reconstructing from memory or historical plausibility. Plausible context (e.g., substituting a family's known home city when a primary authority note explicitly records *"Paris 8e"*) is one of the sneakiest AI hallucination bugs in genealogy.
+
 
