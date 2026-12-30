@@ -1,10 +1,11 @@
-# Long runs · 20 tips
+# Long runs · 22 tips
 
-Copybook's 20 tips on long runs. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../long-run-tips/references/<name>.md`.
+Copybook's 22 tips on long runs. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../long-run-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
 | week-calendar-from-sessions | A week of sessions you can't recall: local logs as an HTML calendar, no-commit sessions flagged, and a 3-line weekly report. |
+| six-mac-automations | Dev servers pile up and your disk fills: six prompts, including one to stop what agents left running and one to clean up at night. |
 | grok-bot-team-of-6-roles | Which work deserves its own Bot: six roles with ownership, handoffs and limits, and what stays a Skill or a routine. |
 | later-items-from-20-sessions | What you said you'd do later and forgot: past sessions searched, items ranked, each one a card that opens its own session. |
 | herdr-app-opus-5-5-coordinates | Running more agents without leaving Claude Code: Opus 5.5 coordinates up to 10 workers through Herdr, and a Codex worker reviews. |
@@ -24,3 +25,4 @@ Copybook's 20 tips on long runs. The order is by saves, not by fit: read the who
 | one-way-door-rules-when-to-ask | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
 | agent-task-template | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | coordinator-for-claude-and-codex | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
+| mac-checkup-prompt | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |

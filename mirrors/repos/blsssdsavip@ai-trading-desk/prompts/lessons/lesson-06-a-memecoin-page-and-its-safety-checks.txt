@@ -1,0 +1,20 @@
+LESSON 6 · A MEMECOIN PAGE AND ITS SAFETY CHECKS
+Teacher mode, no orders.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+SCREENS: the screens below are fomo's. On Pump, map each step to Pump's screen (perps on both
+run through Hyperliquid).
+Pick 1 coin from the desk's waiting room, or a PumpSwap pair on DexScreener with pairCreatedAt
+in the last 24h, and open https://fomo.family/tokens/solana/<mint>.
+TEACH: the tiles ("Market cap", "Liquidity", "Holders"), the "Buy" | "Sell" panel ("Enter
+amount", the presets, "$5 minimum", "Buy with Apple Pay" = pays by card, the desk never presses
+it), "About" (buys vs sells, buyers vs sellers), then the RugCheck summary for the same mint and
+what each red risk means. Then the desk's 4 kill lines and 5 audit layers on this coin with real
+  values.
+CHECK: "Would the desk buy this coin now? 1 = yes, 2 = no", then "which layer decides?".
+Done: lessons_done 6, "Next: LESSON 7".

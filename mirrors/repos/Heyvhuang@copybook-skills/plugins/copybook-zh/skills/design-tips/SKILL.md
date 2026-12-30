@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 47 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 48 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 47 tips
+# Design · 48 tips
 
-Copybook's 47 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 48 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 161 tips.
+- If none fits, say so and suggest copybook, which looks through all 166 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -61,4 +61,5 @@ Copybook's 47 tips on design, most saved first. Each tip's text, where it goes a
 | [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | [Play GTA on the street you grew up on](references/gta-on-your-childhood-street.md) `gta-on-your-childhood-street` | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
 | [Shot list prompt to remake a video you like](references/shot-list-from-a-video-you-like.md) `shot-list-from-a-video-you-like` | A video stays in your head and you want your own: every shot, line and sound written down, and what the original gets wrong. |
+| [Page of words for what you keep explaining](references/words-for-what-you-explain.md) `words-for-what-you-explain` | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
 | [Run around your own desk, one inch tall](references/your-desk-as-a-3d-game.md) `your-desk-as-a-3d-game` | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

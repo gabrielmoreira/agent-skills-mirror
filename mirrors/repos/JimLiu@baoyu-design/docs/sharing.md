@@ -29,7 +29,8 @@ any of its pages; the arrow beside a page's title goes back.
 The gear beside the artifact's title opens **Settings**: the thumbnail, the title and whose artifact it is. **Edit**
 changes the title in place. The button on the picture opens **Edit thumbnail** (also in the title menu): **Take
 screenshot** uses the current view, **Upload image** takes a file, and an image can be pasted or dragged onto the
-picture, then moved in the frame. **Use original** goes back to the picture taken here. The gear is there for people
+picture, then moved in the frame. **Use original** goes back to the picture taken here, which was taken once and does
+not change with the artifact (see [The picture on a card](library.md#the-picture-on-a-card)). The gear is there for people
 who can edit the artifact. On a site the page has the title without the thumbnail, and for the owner also what viewers
 and editors may do.
 
@@ -685,10 +686,10 @@ open-artifacts share <id> --stop [--site <site>]               # stop it everywh
 
 Updating it, its automatic updates and copying work as for any share.
 
-The share service shows its preview picture (on its folder's page, for one): this computer's thumbnail of it. One
-shared before it had a current thumbnail (it was never opened here, or changed since) gets its preview once it has
-one: when its thumbnail is taken here (opening it does that) or chosen in [**Edit thumbnail**](#title-and-thumbnail), when its folder is sent,
-or when its share is read again from the service. The picture goes to the revision people see, with no new revision,
+The share service shows its preview picture (on its folder's page, for one): this computer's thumbnail of it, or
+a newer picture when the artifact changed since that was taken. One shared before there was a picture of what it holds
+gets its preview once there is one: when one is taken here (by the library page of Open Artifacts Desktop or the DeepSeek
+Harness app) or chosen in [**Edit thumbnail**](#title-and-thumbnail), when its folder is sent, or when its share is read again from the service. The picture goes to the revision people see, with no new revision,
 and only while that revision is what the artifact is here; a share service that takes a preview only with a new
 revision gets it with the next update.
 

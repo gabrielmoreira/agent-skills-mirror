@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo Black';font-weight:400;src:url(fonts/archivo-black-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-weight:500;src:url(fonts/Newsreader-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#b9ad98}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#b9ad98}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+</style>
+<script>/* the paper takes a moment to print: the renderer only sees "ready" once the first frame is drawn */
+let __rr = false; window.__built = false; Object.defineProperty(window, '__renderReady', { configurable: true, get: () => __rr && window.__built, set: (v) => { __rr = v; } });</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from "three";
+const SPEC = __SPEC__;
+
+/* ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+   STYLE KIT: paper, light, halftone photos, cut-outs, maps, pop-ups, thread, type. Keep all of it for a new scene.
+   World units: the desk is the x/z plane, y is up. One unit is about a hand's width of paper (on the map: 1000 km).
+   ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████ */
+const W = 1080, H = 1920, RAD = Math.PI / 180, V3 = THREE.Vector3;
+const PAPER = '#f6f0e3', INK = '#1c1a19', YELLOW = SPEC.accent || '#ffd800', RED = SPEC.line || '#e0261c';
+
+// ---------------------------------------------------------------- time and small maths
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+/** stop motion: paper moves 12 times a second, the camera moves on every frame */
+const SM = 12, stepOf = (t) => Math.floor(t * SM + 1e-4), onTwos = (t) => stepOf(t) / SM;
+/** jitter(id, t, amount): the tiny shift a hand leaves behind, new on every step. Values in -amount..amount */
+const jitter = (id, t, amt) => (hash(id * 17.3 + stepOf(t) * 3.71) * 2 - 1) * amt;
+/** poses(list, t, t0): reads one value per stop-motion step from a hand-written list (0 before t0, the last value after) */
+const poses = (list, t, t0) => { const i = stepOf(t) - stepOf(t0); return i < 0 ? 0 : list[Math.min(i, list.length - 1)]; };
+const POP = [.36, .80, 1.09, .95, 1.03, .985, 1.01, 1];           // a hinge that snaps open, overshoots and settles
+/** keys([[t, v], ...], t): smooth curve through keys without overshoot */
+function keys(K, t) {
+  const n = K.length; if (t <= K[0][0]) return K[0][1]; if (t >= K[n - 1][0]) return K[n - 1][1];
+  let i = 0; while (t > K[i + 1][0]) i++;
+  const d = (a) => (K[a + 1][1] - K[a][1]) / (K[a + 1][0] - K[a][0]);
+  const m = (a) => { if (a === 0 || a === n - 1) return 0; const p = d(a - 1), q = d(a); return p * q <= 0 ? 0 : 2 * p * q / (p + q); };
+  const h = K[i + 1][0] - K[i][0], u = (t - K[i][0]) / h, u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * K[i][1] + (u3 - 2 * u2 + u) * h * m(i) + (-2 * u3 + 3 * u2) * K[i + 1][1] + (u3 - u2) * h * m(i + 1);
+}
+const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const g = c.getContext('2d', { willReadFrequently: true }); if (draw) draw(g, c.width, c.height); return c; };
+
+// ---------------------------------------------------------------- shadows: contact-hardening (sharp where paper touches, soft where it lifts)
+const DEPTH = 24;                                                // every light uses far - near = DEPTH
+{
+  let s = THREE.ShaderChunk.shadowmap_pars_fragment;
+  s = s.replace('#ifdef USE_SHADOWMAP', `#ifdef USE_SHADOWMAP
+  float vIgn(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
+  vec2 vVog(int i,float n,float f){ float r=sqrt((float(i)+.5)/n), a=float(i)*2.39996323+f; return r*vec2(cos(a),sin(a)); }
+  float vPcss(sampler2D sm, vec4 sc, float R, vec2 G){
+    float f=vIgn(gl_FragCoord.xy)*6.2831853, sr=R*2.6, sum=0., n=0.;
+    for(int i=0;i<24;i++){ vec2 o=vVog(i,24.,f)*sr; float z=unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o); if(z<sc.z-.0004){ sum+=z; n+=1.; } }
+    if(n<1.) return 1.;
+    float pr=max(R*(sc.z-sum/n)*${DEPTH.toFixed(1)}, .00035), lit=0.;
+    for(int i=0;i<36;i++) { vec2 o=vVog(i,36.,f+1.7)*pr; lit+=step(sc.z,unpackRGBAToDepth(texture2D(sm,sc.xy+o))-dot(G,o)+.0002); }
+    return lit/36.;
+  }`);
+  s = s.replace('float shadow = 1.0;', 'float shadow = 1.0; vec3 sdx = dFdx( shadowCoord.xyz ), sdy = dFdy( shadowCoord.xyz ); float sdt = sdx.x * sdy.y - sdx.y * sdy.x; vec2 sG = abs( sdt ) < 1e-14 ? vec2( 0. ) : clamp( vec2( sdy.y * sdx.z - sdx.y * sdy.z, sdx.x * sdy.z - sdy.x * sdx.z ) / sdt, -2.5, 2.5 );');
+  s = s.replace('#if defined( SHADOWMAP_TYPE_PCF )', 'shadow = vPcss( shadowMap, shadowCoord, shadowRadius, sG );\n#elif defined( SHADOWMAP_TYPE_PCF )').replace('#elif defined( SHADOWMAP_TYPE_PCF )', '#if 1\n#elif 0');
+  THREE.ShaderChunk.shadowmap_pars_fragment = s;
+}
+/** lamp(scene, {dir, color, intensity, size, span, at}): a lamp that casts paper shadows. size = how soft (0.1 crisp, 0.8 cloudy) */
+function lamp(scene, { dir, color = 0xffffff, intensity = 2, size = .2, span = 8, at = [0, 0, 0], map = 4096, bias = -.0006 }) {
+  const l = new THREE.DirectionalLight(color, intensity), d = new V3(...dir).normalize();
+  l.target.position.set(...at); l.position.set(...at).addScaledVector(d, DEPTH / 2); l.castShadow = true; l.shadow.mapSize.set(map, map);
+  const c = l.shadow.camera; c.left = c.bottom = -span; c.right = c.top = span; c.near = 0; c.far = DEPTH; c.updateProjectionMatrix();
+  l.shadow.radius = size / (2 * span); l.shadow.bias = bias; l.shadow.normalBias = .004; l.userData.dir = d; scene.add(l, l.target); return l;
+}
+function moveLamp(l, x, z, span) { l.target.position.set(x, 0, z); l.position.set(x, 0, z).addScaledVector(l.userData.dir, DEPTH / 2); const c = l.shadow.camera, k = c.right / span; c.left = c.bottom = -span; c.right = c.top = span; c.updateProjectionMatrix(); l.shadow.radius *= k; }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const MAXA = renderer.capabilities.getMaxAnisotropy();
+const texture = (cv, srgb = true) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXA; t.needsUpdate = true; return t; };
+
+// ---------------------------------------------------------------- paper: fibres you can see in the raking light
+const FIBRE = (() => {
+  const N = 1024, r = rng(5), c = canvas(N, N, (g) => {
+    g.fillStyle = '#808080'; g.fillRect(0, 0, N, N);
+    for (let i = 0; i < 5200; i++) {
+      const x = r() * N, y = r() * N, a = r() * 6.283, l = 8 + r() * r() * 70, b = (r() - .5) * .9, w = .5 + r() * 1.3, up = r() > .42;
+      g.strokeStyle = `rgba(${up ? '255,255,255' : '0,0,0'},${(.05 + r() * .20).toFixed(3)})`; g.lineWidth = w;
+      for (const ox of [-N, 0, N]) for (const oy of [-N, 0, N]) { if (x + ox < -90 || x + ox > N + 90 || y + oy < -90 || y + oy > N + 90) continue; g.beginPath(); g.moveTo(x + ox, y + oy); g.quadraticCurveTo(x + ox + Math.cos(a) * l * .5, y + oy + Math.sin(a) * l * .5, x + ox + Math.cos(a + b) * l, y + oy + Math.sin(a + b) * l); g.stroke(); }
+    }
+  });
+  const d = c.getContext('2d').getImageData(0, 0, N, N).data, h = new Float32Array(N * N), out = new Uint8Array(N * N * 4);
+  for (let i = 0; i < N * N; i++) h[i] = d[i * 4] / 255 + (r() - .5) * .16;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const a = h[y * N + (x + 1) % N] - h[y * N + (x + N - 1) % N], b = h[((y + 1) % N) * N + x] - h[((y + N - 1) % N) * N + x], k = 1 / Math.hypot(a * 1.5, b * 1.5, 1), o = (y * N + x) * 4;
+    out[o] = (-a * 1.5 * k * .5 + .5) * 255; out[o + 1] = (-b * 1.5 * k * .5 + .5) * 255; out[o + 2] = (k * .5 + .5) * 255; out[o + 3] = 255;
+  }
+  const t = new THREE.DataTexture(out, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = MAXA; t.channel = 1; t.needsUpdate = true; return t;
+})();
+const FIBRE_UNITS = 2.1;                                          // one fibre tile covers this many world units
+/** paperMat({map, color, rough}): matte paper stock */
+const paperMat = ({ map = null, color = PAPER, rough = .55, glow = color === YELLOW || color === RED ? .22 : 0 } = {}) => new THREE.MeshStandardMaterial({ map, color: map ? '#ffffff' : color, roughness: .95, metalness: 0, normalMap: FIBRE, normalScale: new THREE.Vector2(rough, rough), emissive: glow ? (map ? '#ffffff' : color) : '#000000', emissiveMap: glow ? map : null, emissiveIntensity: glow });
+
+/** sheet(poly, {tex, box, color, back, thick, folds, fold}): a flat piece of paper with real thickness, cut along poly [[x, y], ...].
+    Lies in its own x/y plane facing +z. folds = x positions of accordion creases, fold = how deep they go. */
+let sheetId = 0;
+function sheet(poly, { tex = null, box = null, color = PAPER, back = PAPER, thick = .014, folds = [], fold = 0, rough, glow } = {}) {
+  let A = 0; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; A += a[0] * b[1] - b[0] * a[1]; } if (A < 0) poly = poly.slice().reverse();
+  const xs = poly.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), ys = poly.map((p) => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys), b = box || [x0, y0, x1, y1];
+  const cuts = [x0 - 1e-6, ...folds.filter((f) => f > x0 + .01 && f < x1 - .01), x1 + 1e-6], zc = cuts.map((_, i) => i === 0 || i === cuts.length - 1 ? 0 : (i % 2 ? fold : -fold));
+  const zAt = (x) => { if (cuts.length < 3) return 0; let i = 0; while (i < cuts.length - 2 && x > cuts[i + 1]) i++; return lerp(zc[i], zc[i + 1], clamp((x - cuts[i]) / (cuts[i + 1] - cuts[i]))); };
+  const clipX = (P, c, s) => { const o = []; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], a = (p[0] - c) * s >= 0, d = (q[0] - c) * s >= 0; if (a) o.push(p); if (a !== d) { const k = (c - p[0]) / (q[0] - p[0]); o.push([c, lerp(p[1], q[1], k)]); } } return o; };
+  const F = [], R = [], ox = hash(++sheetId) * 5, oy = hash(sheetId + 50) * 5, T = thick / 2;
+  const push = (arr, x, y, z) => arr.push(x, y, z);
+  for (let i = 0; i < cuts.length - 1; i++) {
+    let P = cuts.length > 2 ? clipX(clipX(poly, cuts[i], 1), cuts[i + 1], -1) : poly; P = P.filter((p, k) => { const q = P[(k + 1) % P.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6; }); if (P.length < 3) continue;
+    const V = P.map((p) => new THREE.Vector2(p[0], p[1]));
+    for (const [a, c, d] of THREE.ShapeUtils.triangulateShape(V, [])) { for (const k of [a, c, d]) push(F, P[k][0], P[k][1], zAt(P[k][0]) + T); for (const k of [a, d, c]) push(R, P[k][0], P[k][1], zAt(P[k][0]) - T); }
+    for (let k = 0; k < P.length; k++) { const p = P[k], q = P[(k + 1) % P.length]; if ([i, i + 1].some((n) => n > 0 && n < cuts.length - 1 && Math.abs(p[0] - cuts[n]) < 1e-5 && Math.abs(q[0] - cuts[n]) < 1e-5)) continue;
+      const zp = zAt(p[0]), zq = zAt(q[0]); push(R, p[0], p[1], zp - T); push(R, q[0], q[1], zq - T); push(R, q[0], q[1], zq + T); push(R, p[0], p[1], zp - T); push(R, q[0], q[1], zq + T); push(R, p[0], p[1], zp + T); }
+  }
+  const pos = new Float32Array([...F, ...R]), n = pos.length / 3, uv = new Float32Array(n * 2), uv1 = new Float32Array(n * 2), g = new THREE.BufferGeometry();
+  for (let i = 0; i < n; i++) { const x = pos[i * 3], y = pos[i * 3 + 1]; uv[i * 2] = (x - b[0]) / (b[2] - b[0]); uv[i * 2 + 1] = (y - b[1]) / (b[3] - b[1]); uv1[i * 2] = x / FIBRE_UNITS + ox; uv1[i * 2 + 1] = y / FIBRE_UNITS + oy; }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2)); g.computeVertexNormals();
+  g.addGroup(0, F.length / 3, 0); g.addGroup(F.length / 3, R.length / 3, 1);
+  const m = new THREE.Mesh(g, [paperMat({ map: tex, color, rough, glow }), paperMat({ color: back })]); m.castShadow = m.receiveShadow = true; m.userData.size = [x1 - x0, y1 - y0]; return m;
+}
+/** flat(mesh): lays a sheet on the desk, face up, top edge away from the camera. Returns a group you can move and turn (rotation.y) */
+function flat(mesh) { const g = new THREE.Group(); mesh.rotation.x = -Math.PI / 2; g.add(mesh); return g; }
+const simplify = (p, eps) => {                                    // Douglas-Peucker on a closed outline: turns a traced edge into scissor cuts
+  const run = (a, b, out) => { let m = 0, k = -1; const [x0, y0] = p[a], [x1, y1] = p[b % p.length], L = Math.hypot(x1 - x0, y1 - y0) || 1e-9; for (let i = a + 1; i < b; i++) { const [x, y] = p[i], d = Math.abs((x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)) / L; if (d > m) { m = d; k = i; } } if (m > eps) { run(a, k, out); run(k, b, out); } else out.push(p[a]); };
+  const o = [], h = p.length >> 1; run(0, h, o); run(h, p.length, o); return o;
+};
+/** trace(canvas, grow, res): outline of everything that isn't transparent, grown by grow px */
+function trace(cv, grow, res = 460) {
+  const k = Math.min(1, res / Math.max(cv.width, cv.height)), pad = Math.ceil(grow * k) + 3, w = Math.ceil(cv.width * k) + pad * 2, h = Math.ceil(cv.height * k) + pad * 2;
+  const m = canvas(w, h, (g) => { const r = grow * k; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.2832; g.drawImage(cv, pad + Math.cos(a) * r, pad + Math.sin(a) * r, cv.width * k, cv.height * k); } g.drawImage(cv, pad, pad, cv.width * k, cv.height * k); });
+  const d = m.getContext('2d').getImageData(0, 0, w, h).data, on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 127, E = new Map();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on(x, y)) {
+    if (!on(x, y - 1)) E.set(y * 4096 + x, [x + 1, y, E.get(y * 4096 + x)]); if (!on(x + 1, y)) E.set(y * 4096 + x + 1, [x + 1, y + 1, E.get(y * 4096 + x + 1)]);
+    if (!on(x, y + 1)) E.set((y + 1) * 4096 + x + 1, [x, y + 1, E.get((y + 1) * 4096 + x + 1)]); if (!on(x - 1, y)) E.set((y + 1) * 4096 + x, [x, y, E.get((y + 1) * 4096 + x)]);
+  }
+  let best = [];
+  while (E.size) { let id = E.keys().next().value; const loop = []; while (E.has(id)) { const e = E.get(id); if (e[2]) E.set(id, e[2]); else E.delete(id); loop.push([e[0], e[1]]); id = e[1] * 4096 + e[0]; } if (loop.length > best.length) best = loop; }
+  const n = best.length, S = best.map((_, i) => { let x = 0, y = 0; for (let j = -2; j <= 2; j++) { const q = best[(i + j + n) % n]; x += q[0]; y += q[1]; } return [x / 5, y / 5]; });
+  return simplify(S, 1.05).map(([x, y]) => [(x - pad) / k, (y - pad) / k]);
+}
+
+// ---------------------------------------------------------------- halftone
+/** halftone(grey canvas, {pitch, angle, gamma, lift, keep, spot, ink, paper}): prints a greyscale picture as dots. pitch in px, keep = how much smooth grey stays */
+function halftone(src, { pitch = 14, angle = 35, keep = .22, gamma = 1, lift = 0, ink = INK, paper = PAPER, spot = null } = {}) {
+  const w = src.width, h = src.height, g = src.getContext('2d'), im = g.getImageData(0, 0, w, h), d = im.data, ca = Math.cos(angle * RAD) * 6.2832 / pitch, sa = Math.sin(angle * RAD) * 6.2832 / pitch, wd = Math.min(.45, 2.2 / pitch);
+  const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), I = hex(ink), P = hex(paper), S = spot && hex(spot), sp = src.spot && src.spot.getContext('2d').getImageData(0, 0, w, h).data;
+  for (let y = 0, o = 0; y < h; y++) for (let x = 0; x < w; x++, o += 4) {
+    if (!d[o + 3]) continue;
+    const v = clamp(Math.pow(d[o] / 255, gamma) + lift), s = (Math.cos(x * ca + y * sa) + Math.cos(-x * sa + y * ca)) * .25 + .5, t = clamp((v * 1.12 - .06 - s) / wd + .5), k = lerp(t, v, keep), q = sp ? sp[o] / 255 : 0;
+    for (let c = 0; c < 3; c++) { let p = P[c]; if (S && q > 0) p = lerp(p, S[c], q); d[o + c] = lerp(I[c], p, k); }
+  }
+  const out = canvas(w, h); out.getContext('2d').putImageData(im, 0, 0); return out;
+}
+/** photo((scene) => camera, {w, h}): takes a black-and-white studio photo of any three.js model, transparent background.
+    Meshes whose material has userData.spot = true are printed in the spot colour. */
+function photo(setup, { w = 1200, h = 800 } = {}) {
+  const sc = new THREE.Scene(), cam = setup(sc), rt = new THREE.WebGLRenderTarget(w, h, { samples: 4 }), buf = new Uint8Array(w * h * 4);
+  const grab = () => {
+    renderer.setRenderTarget(rt); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(sc, cam); renderer.readRenderTargetPixels(rt, 0, 0, w, h, buf); renderer.setRenderTarget(null);
+    return canvas(w, h, (g) => { const im = g.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = ((h - 1 - y) * w + x) * 4, o = (y * w + x) * 4, a = buf[i + 3], l = a ? (.3 * buf[i] + .59 * buf[i + 1] + .11 * buf[i + 2]) / a : 0, v = Math.pow(clamp(l), 1 / 2.2) * 255; im.data[o] = im.data[o + 1] = im.data[o + 2] = v; im.data[o + 3] = a; } g.putImageData(im, 0, 0); });
+  };
+  const out = grab(); let any = false; const on = new THREE.MeshBasicMaterial({ color: 0xffffff }), off = new THREE.MeshBasicMaterial({ color: 0 });
+  sc.traverse((o) => { if (o.isMesh) { const s = o.material.userData.spot; any = any || s; o.material = s ? on : off; } }); if (any) out.spot = grab();
+  rt.dispose(); return out;
+}
+/** studio(scene, dir): hard key light + fill for photo() */
+function studio(sc, { dir = [-1, 1.1, .8], key = 3.6, fill = .55, span = 7 } = {}) { lamp(sc, { dir, intensity: key, size: .05, span, map: 2048 }); sc.add(new THREE.HemisphereLight(0xffffff, 0x404040, fill)); }
+/** cutout(canvas, {width, edge, folds, fold, base}): cuts a printed picture out with scissors, leaving a thin white edge.
+    Origin in the middle, or at the bottom edge with base: true. */
+function cutout(cv, { width = 2, edge = .03, thick = .014, folds = [], fold = 0, base = false, squareBase = false, glow = 0 } = {}) {
+  const s = width / cv.width, hh = cv.height * s, px = Math.ceil(edge / s) + 4, c = canvas(cv.width + px * 2, cv.height + px * 2, (g, w, h) => { g.fillStyle = PAPER; g.fillRect(0, 0, w, h); g.drawImage(cv, px, px); });
+  let P = trace(cv, edge / s).map(([x, y]) => [x * s - width / 2, (base ? hh : hh / 2) - y * s]); if (squareBase) P = P.map(([x, y]) => [x, Math.max(0, y < .06 ? 0 : y)]);
+  const y0 = base ? 0 : -hh / 2, e = px * s; return sheet(P, { tex: texture(c), box: [-width / 2 - e, y0 - e, width / 2 + e, y0 + hh + e], thick, folds, fold, glow });
+}
+
+/** print(canvas, {width, border, sky, ...halftone options}): a rectangular newspaper photo with a white border */
+function print(cv, { width = 2.4, border = .12, sky = ['#8f8f8f', '#e2e2e2'], seed = 2, ...o } = {}) {
+  const c = halftone(canvas(cv.width, cv.height, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, sky[0]); l.addColorStop(1, sky[1]); g.fillStyle = l; g.fillRect(0, 0, w, h); g.drawImage(cv, 0, 0); }), o), b = Math.round(border / width * cv.width), hh = width * (cv.height + 2 * b) / (cv.width + 2 * b);
+  return sheet(rectCut(width, hh, seed, .012), { tex: texture(canvas(cv.width + 2 * b, cv.height + 2 * b, (g, w, h) => { g.fillStyle = PAPER; g.fillRect(0, 0, w, h); g.drawImage(c, b, b); })), box: [-width / 2, -hh / 2, width / 2, hh / 2] });
+}
+
+// ---------------------------------------------------------------- type on paper
+const FONT = { black: '"Archivo Black"', serif: '"Newsreader"' };
+const rectCut = (w, h, seed, j = .018) => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y], i) => [x + (hash(seed + i) - .5) * 2 * j, y + (hash(seed + i + 9) - .5) * 2 * j]);
+/** strip(text, {size, bg, fg}): a hand-cut strip with a bold grotesque label. size = letter height in world units */
+function strip(text, { size = .2, bg = PAPER, fg = INK, pad = .42, seed = 1, track = 0 } = {}) {
+  const px = 150, f = `400 ${px}px ${FONT.black}`, g0 = canvas(8, 8).getContext('2d'); g0.font = f; g0.letterSpacing = `${track * px}px`; const tw = g0.measureText(text).width - track * px, k = size / (px * .7), w = tw + px * pad * 2, h = px * .7 + px * pad * 1.5;
+  const c = canvas(w, h, (g) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = f; g.letterSpacing = `${track * px}px`; g.textBaseline = 'alphabetic'; g.fillText(text, px * pad, h / 2 + px * .35); });
+  return sheet(rectCut(w * k, h * k, seed * 31), { tex: texture(c), box: [-w * k / 2, -h * k / 2, w * k / 2, h * k / 2], back: bg, glow: bg === YELLOW ? .22 : 0 });
+}
+/** headline(lines, {width, highlight}): a serif newspaper clipping. Call .swipe(0..1) to run the highlighter over the word.
+    .tip(p) gives the marker tip in the card's own x/y */
+function headline(lines, { width = 4.6, highlight = '', padX = .34, padY = .30, seed = 3 } = {}) {
+  const cw = 1800, k = width / cw, g0 = canvas(8, 8).getContext('2d'), inner = (width - padX * 2) / k; let px = 420;
+  const wide = (p) => { g0.font = `500 ${p}px ${FONT.serif}`; g0.letterSpacing = `${-.022 * p}px`; return Math.max(...lines.map((l) => g0.measureText(l).width)); }; px = Math.min(420, 420 * inner / wide(420));
+  wide(px); const lh = px * .98, ch = Math.round(lh * lines.length + padY * 2 / k - px * .12), height = ch * k, T = [];
+  const c = canvas(cw, ch), tx = texture(c), m = sheet(rectCut(width, height, seed * 13, .03), { tex: tx, box: [-width / 2, -height / 2, width / 2, height / 2] });
+  lines.forEach((l, i) => T.push({ l, x: (cw - g0.measureText(l).width) / 2, y: padY / k + lh * i + px * .76 }));
+  let hl = null; if (highlight) T.forEach((o) => { const i = o.l.indexOf(highlight); if (i >= 0 && !hl) { const a = g0.measureText(o.l.slice(0, i)).width; hl = { x: o.x + a - px * .05, w: g0.measureText(highlight).width + px * .10, y: o.y - px * .36 }; } });
+  let last = -1;
+  m.userData.swipe = (p) => {
+    p = Math.round(clamp(p) * 60) / 60; if (p === last) return; last = p; const g = c.getContext('2d'), r = rng(8); g.fillStyle = PAPER; g.fillRect(0, 0, cw, ch);
+    if (hl && p > 0) {                                           // marker ink: a fat chisel stroke, streaky, darker where it starts and stops
+      const hh = px * .80, N = 46; g.save();
+      for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) { const v = i / (N - 1) - .5, y = hl.y + v * hh, a = (r() - .5) * px * .05 - v * px * .10, b = (r() - .5) * px * .06 - v * px * .10, e = hl.x + a + (hl.w + b - a) * p; g.globalAlpha = pass ? .05 + .12 * r() : .94; g.fillStyle = pass ? '#c79a00' : YELLOW; if (pass && r() < .4) continue; g.fillRect(hl.x + a, y, Math.max(0, e - hl.x - a), hh / N + 1.6); }
+      g.globalAlpha = .10; g.fillStyle = '#b98a00'; g.fillRect(hl.x, hl.y - hh * .48, Math.min(px * .07, hl.w * p), hh * .96); g.restore();
+    }
+    g.font = `500 ${px}px ${FONT.serif}`; g.letterSpacing = `${-.022 * px}px`; g.fillStyle = INK; T.forEach((o) => g.fillText(o.l, o.x, o.y)); tx.needsUpdate = true;
+  };
+  m.userData.tip = (p) => hl ? [(hl.x + hl.w * p) * k - width / 2, height / 2 - hl.y * k] : [0, 0]; m.userData.height = height; m.userData.swipe(0); return m;
+}
+
+// ---------------------------------------------------------------- the paper map: any part of the world, real coastlines and relief
+/** paperMap({lat, lon, box:[x0,z0,x1,z1], creases}): a folded map centred on lat/lon. Straight lines through the centre are real great circles.
+    .at(lat, lon) -> [x, z] on the paper, .y(x, z) -> height of the paper there, .wave.dome = {x, z, rx, rz, h}, .wave.ring = {x, z, r, w, h} (or null), then .refresh() */
+async function paperMap({ lat, lon, box, creaseX = [], creaseZ = [], land = '#e0d4bb', sea = '#b3c2c0', ppu = 290, yaw = 0 }) {
+  const R = 6.371, la0 = lat * RAD, lo0 = lon * RAD, [x0, z0, x1, z1] = box, w = Math.round((x1 - x0) * ppu), h = Math.round((z1 - z0) * ppu), world = SPEC.world;
+  const at = (la, lo) => { la *= RAD; const dl = lo * RAD - lo0, k = Math.sqrt(2 / Math.max(1e-6, 1 + Math.sin(la0) * Math.sin(la) + Math.cos(la0) * Math.cos(la) * Math.cos(dl))); return [R * k * Math.cos(la) * Math.sin(dl), -R * k * (Math.cos(la0) * Math.sin(la) - Math.sin(la0) * Math.cos(la) * Math.cos(dl))]; };
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/jpeg;base64,' + world.relief; });
+  const RW = img.width, RH = img.height, rd = canvas(RW, RH, (g) => g.drawImage(img, 0, 0)).getContext('2d').getImageData(0, 0, RW, RH).data;
+  // relief, projected and screened like cheap newsprint
+  const q = 2, rw = w / q | 0, rh = h / q | 0, rel = canvas(rw, rh, (g) => {
+    const im = g.createImageData(rw, rh), d = im.data, pitch = 4.6, c1 = Math.cos(.7) * 6.2832 / pitch, s1 = Math.sin(.7) * 6.2832 / pitch;
+    for (let j = 0, o = 0; j < rh; j++) for (let i = 0; i < rw; i++, o += 4) {
+      const x = x0 + (i + .5) * q / ppu, y = -(z0 + (j + .5) * q / ppu), p = Math.hypot(x, y) + 1e-9, c = 2 * Math.asin(Math.min(1, p / (2 * R))), sc = Math.sin(c), cc = Math.cos(c), la = Math.asin(clamp(cc * Math.sin(la0) + y * sc * Math.cos(la0) / p, -1, 1)), lo = lo0 + Math.atan2(x * sc, p * Math.cos(la0) * cc - y * Math.sin(la0) * sc);
+      const u = (((lo / 6.2831853 + .5) % 1 + 1) % 1) * RW - .5, v = (.5 - la / Math.PI) * RH - .5, iu = Math.floor(u), iv = clamp(Math.floor(v), 0, RH - 2), fu = u - iu, fv = v - iv, a = (iu + RW) % RW, b = (iu + 1) % RW;
+      const s = (lerp(lerp(rd[(iv * RW + a) * 4], rd[(iv * RW + b) * 4], fu), lerp(rd[((iv + 1) * RW + a) * 4], rd[((iv + 1) * RW + b) * 4], fu), fv) - 128) / 128;
+      const dark = clamp(-s * 1.55 - .03), dot = (Math.cos(i * c1 + j * s1) + Math.cos(-i * s1 + j * c1)) * .25 + .5, ink = clamp((dark * 1.25 - (1 - dot)) * 2.6 + .5) * smooth(.02, .12, dark) * .62 + dark * .42, li = clamp(s * 1.3 - .04);
+      if (li > ink) { d[o] = 255; d[o + 1] = 253; d[o + 2] = 244; d[o + 3] = li * 235; } else { d[o] = 62; d[o + 1] = 54; d[o + 2] = 48; d[o + 3] = ink * 225; }
+    }
+    g.putImageData(im, 0, 0);
+  });
+  const path = (g, rings) => { g.beginPath(); for (const r of rings) { let far = true; const P = []; for (let i = 0; i < r.length; i += 2) { const [x, z] = at(r[i + 1] / 100, r[i] / 100); P.push((x - x0) * ppu, (z - z0) * ppu); if (x > x0 - 1 && x < x1 + 1 && z > z0 - 1 && z < z1 + 1) far = false; } if (far) continue; g.moveTo(P[0], P[1]); for (let i = 2; i < P.length; i += 2) g.lineTo(P[i], P[i + 1]); g.closePath(); } };
+  const cv = canvas(w, h, (g) => {
+    g.fillStyle = sea; g.fillRect(0, 0, w, h); g.lineJoin = 'round';
+    g.strokeStyle = 'rgba(58,70,72,.20)'; g.lineWidth = 2; for (let la = -80; la <= 80; la += 10) { g.beginPath(); for (let lo = -180; lo <= 180; lo += 3) { const [x, z] = at(la, lo); if (Math.hypot(x, z) > 11) { g.stroke(); g.beginPath(); continue; } g.lineTo((x - x0) * ppu, (z - z0) * ppu); } g.stroke(); } for (let lo = -180; lo < 180; lo += 10) { g.beginPath(); for (let la = -80; la <= 80; la += 3) { const [x, z] = at(la, lo); if (Math.hypot(x, z) > 11) { g.stroke(); g.beginPath(); continue; } g.lineTo((x - x0) * ppu, (z - z0) * ppu); } g.stroke(); }
+    path(g, world.land); for (const [lw, c] of [[74, 'rgba(70,84,86,.22)'], [70, sea], [46, 'rgba(70,84,86,.32)'], [42, sea], [22, 'rgba(70,84,86,.42)'], [18, sea]]) { g.strokeStyle = c; g.lineWidth = lw; g.stroke(); }
+    g.fillStyle = land; g.fill(); g.save(); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(rel, 0, 0, w, h); g.restore();
+    path(g, [...world.lakes, ...world.holes]); g.fillStyle = sea; g.fill(); g.strokeStyle = '#4a443d'; g.lineWidth = 2.2; g.stroke();
+    path(g, world.land); g.strokeStyle = '#39342f'; g.lineWidth = 4; g.stroke();
+    const r = rng(21);                                             // worn creases
+    for (const [list, v] of [[creaseX, 1], [creaseZ, 0]]) for (const c of list) { const p = (c - (v ? x0 : z0)) * ppu, L = v ? h : w; for (let i = 0; i < L; i += 7) { const a = r(); g.fillStyle = `rgba(250,246,236,${(.18 + .55 * a * a).toFixed(2)})`; const ww = 2 + r() * r() * 9; v ? g.fillRect(p - ww / 2, i, ww, 8) : g.fillRect(i, p - ww / 2, 8, ww); } g.fillStyle = 'rgba(60,50,40,.20)'; v ? g.fillRect(p + 3, 0, 2, h) : g.fillRect(0, p + 3, w, 2); }
+    g.strokeStyle = PAPER; g.lineWidth = .17 * ppu * 2; g.strokeRect(0, 0, w, h); g.strokeStyle = '#39342f'; g.lineWidth = 3; g.strokeRect(.17 * ppu, .17 * ppu, w - .34 * ppu, h - .34 * ppu);
+  });
+  const nx = Math.round((x1 - x0) * 20), nz = Math.round((z1 - z0) * 20), g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, nx, nz); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  const P = g.attributes.position.array, N = g.attributes.normal.array, uv1 = new Float32Array(P.length / 3 * 2), B = new Float32Array(P.length / 3); for (let i = 0; i < P.length / 3; i++) { uv1[i * 2] = P[i * 3] / FIBRE_UNITS; uv1[i * 2 + 1] = P[i * 3 + 2] / FIBRE_UNITS; } g.setAttribute('uv1', new THREE.BufferAttribute(uv1, 2));
+  const tent = (v, list, a) => { let s = 0; list.forEach((c, i) => { const d = Math.abs(v - c); s += (i % 2 ? -1 : 1) * a * Math.max(0, 1 - d / .9) ** 2; }); return s; };
+  const rest = (x, z) => { const ex = Math.max(0, 1 - Math.min(x - x0, x1 - x) / 1.1), ez = Math.max(0, 1 - Math.min(z - z0, z1 - z) / 1.1); return .13 + tent(x, creaseX, .055) + tent(z, creaseZ, .045) + .02 * Math.sin(x * 1.3 + z * .7) * Math.sin(z * 1.1 - x * .4) + .22 * ex * ex * ez * ez + .03 * (ex * ex * (1 + Math.sin(z * 2.1)) + ez * ez * (1 + Math.sin(x * 1.7))); };
+  for (let i = 0; i < B.length; i++) B[i] = rest(P[i * 3], P[i * 3 + 2]);
+  const mesh = new THREE.Mesh(g, paperMat({ map: texture(cv), rough: .5 })); mesh.castShadow = mesh.receiveShadow = true; mesh.material.side = THREE.DoubleSide; mesh.frustumCulled = false;
+  const M = { mesh, at, wave: { dome: null, ring: null } };
+  const dyn = (x, z) => { let y = 0; const { dome: a, ring: b } = M.wave; if (a && a.h) { const d = Math.hypot((x - a.x) / a.rx, (z - a.z) / a.rz); if (d < 1) { const c = 1 - d * d; y += a.h * c * c; } } if (b && b.h) { const d = (Math.hypot(x - b.x, (z - b.z) * 1.25) - b.r) / b.w; y += b.h * Math.exp(-d * d); } return y; };
+  M.y = (x, z) => rest(x, z) + dyn(x, z);
+  let was = null; M.refresh = () => { const k = JSON.stringify(M.wave); if (k === was) return; was = k; for (let i = 0; i < B.length; i++) P[i * 3 + 1] = B[i] + dyn(P[i * 3], P[i * 3 + 2]); const c = nx + 1, s = (x1 - x0) / nx, r = (z1 - z0) / nz; for (let j = 0, i = 0; j <= nz; j++) for (let q2 = 0; q2 <= nx; q2++, i++) { const a = P[(i + (q2 < nx ? 1 : 0)) * 3 + 1] - P[(i - (q2 > 0 ? 1 : 0)) * 3 + 1], b = P[(i + (j < nz ? c : 0)) * 3 + 1] - P[(i - (j > 0 ? c : 0)) * 3 + 1], u = -a / (2 * s), v = -b / (2 * r), l = 1 / Math.hypot(u, 1, v); N[i * 3] = u * l; N[i * 3 + 1] = l; N[i * 3 + 2] = v * l; } g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; };
+  M.refresh(); return M;
+}
+/** region(map, [[lat, lon], ...]): the same outline in paper coordinates [x, -z], ready for sheet() */
+const region = (map, pts) => pts.map(([la, lo]) => { const [x, z] = map.at(la, lo); return [x, -z]; });
+
+// ---------------------------------------------------------------- props
+const solid = (color, rough = .5, more = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, ...more });
+const add = (g, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+/** pin(color): a ball-head push pin, its point at the origin */
+function pin(color = RED) { const g = new THREE.Group(); add(g, new THREE.SphereGeometry(.105, 32, 24), solid(color, .28), 0, .36, 0); add(g, new THREE.CylinderGeometry(.012, .008, .34, 10), solid('#8d8a86', .3, { metalness: .6 }), 0, .15, 0); g.rotation.set(.10, 0, -.14); return g; }
+/** thread(radius, color): twisted red yarn. .lay(points, soft) with [x, y, z] points, as often as you like; soft rounds the corners over that many points */
+function thread(radius = .035, color = RED, max = 420) {
+  const K = 8, n = max, g = new THREE.BufferGeometry(), pos = new Float32Array(n * (K + 1) * 3), nor = new Float32Array(n * (K + 1) * 3), uv = new Float32Array(n * (K + 1) * 2), idx = [];
+  for (let i = 0; i < n - 1; i++) for (let k = 0; k < K; k++) { const a = i * (K + 1) + k, b = a + K + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
+  const t = texture(canvas(64, 64, (c) => { c.fillStyle = color; c.fillRect(0, 0, 64, 64); for (let i = -64; i < 128; i += 32) { c.strokeStyle = 'rgba(60,0,0,.50)'; c.lineWidth = 7; c.beginPath(); c.moveTo(i, 0); c.lineTo(i + 64, 64); c.stroke(); c.strokeStyle = 'rgba(255,190,170,.30)'; c.lineWidth = 6; c.beginPath(); c.moveTo(i + 14, 0); c.lineTo(i + 78, 64); c.stroke(); } })); t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: t, roughness: .9 })); m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+  const T = new V3(), A = new V3(), B = new V3(), UP = new V3(0, 1, 0);
+  m.lay = (p, soft = 0) => { for (let q = 0; q < (soft ? 3 : 0); q++) { const o = p; p = o.map((v, i) => { const r = Math.min(soft, i, o.length - 1 - i); if (!r) return v; let a = 0, b = 0, d = 0; for (let j = -r; j <= r; j++) { a += o[i + j][0]; b += o[i + j][1]; d += o[i + j][2]; } const n2 = 2 * r + 1; return [a / n2, b / n2, d / n2]; }); } const c = Math.min(p.length, n); let L = 0; for (let i = 0; i < c; i++) { const a = p[Math.max(0, i - 1)], b = p[Math.min(c - 1, i + 1)]; T.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(); A.crossVectors(T, UP).normalize(); B.crossVectors(A, T); if (i) L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1], p[i][2] - p[i - 1][2]);
+    for (let k = 0; k <= K; k++) { const u = k / K * 6.2832, o = i * (K + 1) + k, ca = Math.cos(u), sa = Math.sin(u), nx = A.x * ca + B.x * sa, ny = A.y * ca + B.y * sa, nz = A.z * ca + B.z * sa; pos[o * 3] = p[i][0] + nx * radius; pos[o * 3 + 1] = p[i][1] + ny * radius; pos[o * 3 + 2] = p[i][2] + nz * radius; nor[o * 3] = nx; nor[o * 3 + 1] = ny; nor[o * 3 + 2] = nz; uv[o * 2] = L / .16; uv[o * 2 + 1] = k / K; } }
+    g.setDrawRange(0, Math.max(0, c - 1) * K * 6); for (const a of ['position', 'normal', 'uv']) g.attributes[a].needsUpdate = true; };
+  return m;
+}
+/** popup(mesh, {x, y, z, lean, yaw}): hinges a standing sheet on the desk like a pop-up book. .open(k): 0 = folded flat, 1 = standing */
+function popup(mesh, { x = 0, y = 0, z = 0, lean = 0, yaw = 0 } = {}) { const g = new THREE.Group(), h = new THREE.Group(); h.add(mesh); g.add(h); g.position.set(x, y, z); g.rotation.y = yaw; g.open = (k) => { g.visible = k > .02; h.rotation.x = -Math.PI / 2 * (1 - k) - lean * k; }; g.open(0); return g; }
+/** scraps(n, {at, spread, speed, colors, seed}): bits of paper that burst out and land. .fly(age, groundY) */
+function scraps(n, { at = [0, 0, 0], spread = [1, .5], speed = 3, colors = [PAPER, YELLOW, INK], seed = 4, size = .09 } = {}) {
+  const g = new THREE.Group(), r = rng(seed), L = [];
+  for (let i = 0; i < n; i++) { const s = size * (.5 + r() * 1.1), k = 3 + (r() * 3 | 0), a0 = r() * 6, p = Array.from({ length: k }, (_, j) => { const a = a0 + j / k * 6.2832 + (r() - .5) * .6, q = s * (.6 + r() * .6); return [Math.cos(a) * q, Math.sin(a) * q]; }); const m = sheet(p, { color: colors[i % colors.length], back: colors[i % colors.length], thick: .010 }), a = r() * 6.2832, v = speed * (.35 + r() * .75); g.add(m); L.push({ m, x: at[0] + (r() - .5) * 2 * spread[0], z: at[2] + (r() - .5) * 2 * spread[1], vx: Math.cos(a) * v * .75, vz: Math.sin(a) * v * .6 + .5, vy: speed * (.8 + r() * .9), w: [(r() - .5) * 22, (r() - .5) * 18, (r() - .5) * 22], e: r() * 6 }); }
+  g.fly = (a, ground) => { g.visible = a > 0; if (a <= 0) return; for (const o of L) { const dr = 1.6, tx = (1 - Math.exp(-dr * a)) / dr, x = o.x + o.vx * tx, z = o.z + o.vz * tx, gy = ground(x, z) + .02, y = at[1] + o.vy * tx - 6.5 * a * a; let T = a, down = y < gy; if (down) { let lo = 0, hi = a; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2, q = (1 - Math.exp(-dr * m)) / dr; (at[1] + o.vy * q - 6.5 * m * m < gy && m > .1) ? hi = m : lo = m; } T = hi; } const q = (1 - Math.exp(-dr * T)) / dr; o.m.position.set(o.x + o.vx * q, down ? gy : y, o.z + o.vz * q); down ? o.m.rotation.set(-Math.PI / 2, 0, o.e) : o.m.rotation.set(o.w[0] * a, o.w[1] * a, o.w[2] * a); } };
+  return g;
+}
+
+// ---------------------------------------------------------------- models for the photo studio
+/** airliner(): a generic twin-jet, nose at +x, 10 long. The tail fin is printed in the spot colour */
+function airliner() {
+  const g = new THREE.Group(), body = solid('#e9e9e9', .45), dark = solid('#1b1b1b', .4), mid = solid('#b9b9b9', .5), tail = solid('#f4f4f4', .6); tail.userData.spot = true;
+  const prof = [[0, -5], [.10, -4.95], [.22, -4.6], [.40, -3.7], [.56, -2.6], [.62, -1.6], [.62, 3.3], [.58, 3.9], [.48, 4.4], [.32, 4.75], [.14, 4.95], [0, 5]].map(([r, y]) => new THREE.Vector2(r, y));
+  const f = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(90), 48); f.rotateZ(-Math.PI / 2); add(g, f, body);
+  const slab = (pts, th, m, rot) => { const s = new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), e = new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: true, bevelSize: .04, bevelThickness: .03, bevelSegments: 2, steps: 1 }); e.translate(0, 0, -th / 2); const o = add(g, e, m); o.rotation.set(...rot); return o; };
+  for (const s of [1, -1]) {
+    slab([[1.55, .2], [.35, 1.5], [-1.75, 4.95], [-2.35, 5.0], [-1.45, 1.7], [-1.35, .2]].map(([a, b]) => [a, b * s]), .09, mid, [Math.PI / 2 - s * .09, 0, 0]).position.y = -.22;
+    slab([[-3.45, .1], [-4.55, 1.85], [-5.0, 1.9], [-4.75, .1]].map(([a, b]) => [a, b * s]), .05, mid, [Math.PI / 2 - s * .07, 0, 0]).position.y = .16;
+    const e = new THREE.Group(); e.position.set(.62, -.52, -s * 1.72); g.add(e); const c = add(e, new THREE.CylinderGeometry(.36, .25, 1.25, 28), body); c.rotation.z = -Math.PI / 2; const i = add(e, new THREE.CylinderGeometry(.29, .29, .04, 28), dark, .63); i.rotation.z = -Math.PI / 2; add(e, new THREE.BoxGeometry(.8, .34, .07), mid, -.15, .32, 0);
+  }
+  slab([[-3.1, .42], [-4.35, 2.15], [-5.05, 2.2], [-4.75, .25]], .09, tail, [0, 0, 0]);
+  const wg = new THREE.BoxGeometry(.11, .15, .03); for (const s of [1, -1]) for (let i = 0; i < 27; i++) { if (i === 8 || i === 19) continue; const a = .30; add(g, wg, dark, 3.55 - i * .245, Math.sin(a) * .62, s * Math.cos(a) * .62).rotation.x = -s * a; }
+  for (const s of [1, -1]) { const c = add(g, new THREE.BoxGeometry(.34, .16, .36), dark, 4.28, .40, s * .17); c.rotation.set(s * .45, s * .35, -.62); }
+  return g;
+}
+/** mountains({w, h, peaks, seed}): a snowy range to photograph. peaks = [[x 0..1, height 0..1, radius], ...] */
+function mountains({ w = 10, d = 5, h = 5, peaks = [[.5, 1, .4]], seed = 1, nx = 460, nz = 200, snow = .5 } = {}) {
+  const H2 = (i, j) => { const s = Math.imul(i * 374761393 + j * 668265263 + seed * 1274126177 | 0, 1103515245); const q = Math.imul(s ^ s >>> 13, 1274126177); return ((q ^ q >>> 16) >>> 0) / 4294967296; };
+  const nd = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10), uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10), dx = 30 * fx * fx * (fx * (fx - 2) + 1), dy = 30 * fy * fy * (fy * (fy - 2) + 1), a = H2(i, j), b = H2(i + 1, j), c = H2(i, j + 1), e = H2(i + 1, j + 1), k = a - b - c + e; return [a + (b - a) * ux + (c - a) * uy + k * ux * uy, dx * ((b - a) + k * uy), dy * ((c - a) + k * ux)]; };
+  const ero = (x, y) => { let a = 0, b = 1, p = 0, q = 0; for (let i = 0; i < 8; i++) { const n = nd(x, y); p += n[1]; q += n[2]; a += b * n[0] / (1 + p * p + q * q); b *= .5; const X = 1.6 * x - 1.2 * y, Y = 1.2 * x + 1.6 * y; x = X; y = Y; } return a; };
+  const ridge = (x, y) => { let a = 0, b = .5, s = 0; for (let i = 0; i < 5; i++) { const v = 1 - Math.abs(nd(x, y)[0] * 2 - 1); a += b * v * v; s += b; b *= .5; const X = 1.6 * x - 1.2 * y, Y = 1.2 * x + 1.6 * y; x = X + 3; y = Y + 7; } return a / s; };
+  const g = new THREE.PlaneGeometry(w, d, nx, nz); g.rotateX(-Math.PI / 2); const P = g.attributes.position, C = new Float32Array(P.count * 3);
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), z = P.getZ(i), wx = (nd(x * .9 + 5, z * .9)[0] - .5) * 1.1 + (nd(x * 2.3, z * 2.3 + 9)[0] - .5) * .45, wz = (nd(x * .9, z * .9 + 31)[0] - .5) * 1.1 + (nd(x * 2.3 + 40, z * 2.3)[0] - .5) * .45; let m = 0;
+    for (const [px, ph, pr] of peaks) { const ax = (x + wx - (px - .5) * w) / (pr * w), az = (z + wz + d * .10) / (pr * w), an = Math.atan2(az, ax), r = Math.hypot(ax, az) * (1 + .16 * Math.sin(an * 5 + ph * 20 + seed)); m = Math.max(m, ph * Math.pow(Math.max(0, 1 - r), 1.22)); }
+    const e = Math.min(1, (d / 2 - Math.abs(z)) / (d * .12)) , y = h * (m * (.80 + .30 * ridge(x * .55, z * .55)) + .30 * Math.min(1, m * 3 + .12) * (ero(x * .62, z * .62) - .40) * (.45 + m)); P.setY(i, Math.max(-.3, y) * smooth(0, 1, e) ); }
+  g.computeVertexNormals(); const N = g.attributes.normal;
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i) / h, s = N.getY(i), n = nd(P.getX(i) * 3, P.getZ(i) * 3)[0], k = smooth(.44, .62, s + (y - snow) * .70 + (n - .5) * .30), v = lerp(.13 + .12 * n, 1, k); C[i * 3] = C[i * 3 + 1] = C[i * 3 + 2] = v; }
+  g.setAttribute('color', new THREE.BufferAttribute(C, 3)); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 })); m.castShadow = m.receiveShadow = true; return m;
+}
+function rangePhoto({ w = 10, h = 5, light = [-1.3, .85, .55], ...o }) { const vh = h * 1.12; return photo((s) => { s.add(mountains({ w, h, ...o })); studio(s, { dir: light, key: 5.2, fill: .50, span: w * .62 }); const c = new THREE.OrthographicCamera(-w * .47, w * .47, vh, 0, .1, 60); c.position.set(0, 2.4, 20); c.lookAt(0, 0, 0); return c; }, { w: 1500, h: Math.round(1500 * vh / (w * .94)) }); }
+/** range({width, ...mountains}): photographs a mountain range and returns it as a standing, accordion-folded cut-out */
+function range({ width = 3.4, dots = .034, folds = 4, fold = .07, tone = 1, lift = 0, edge = .03, ...o }) {
+  const p = rangePhoto(o), W2 = p.width;  const r = rng((o.seed || 1) * 7), fx = Array.from({ length: folds }, (_, i) => ((i + 1) / (folds + 1) - .5 + (r() - .5) * .06) * width);
+  return cutout(halftone(p, { pitch: dots / width * W2, gamma: tone, lift }), { width, edge, base: true, squareBase: true, folds: fx, fold, glow: .10 });
+}
+/** marker(): a fat highlighter, tip at the origin pointing to -x -y */
+function marker() { const g = new THREE.Group(), y = solid('#8a8a8a', .5), d = solid('#222', .4), b = solid('#dcdcdc', .4); y.userData.spot = true; const c = (a, e, l, m, p) => { const o = add(g, new THREE.CylinderGeometry(a, e, l, 40), m, p); o.rotation.z = -Math.PI / 2; return o; }; c(.16, .10, .5, y, .2); c(.36, .24, .55, d, .72); c(.52, .50, .5, y, 1.24); c(.56, .56, 3.7, y, 3.3); c(.565, .565, 1.5, b, 3.2); c(.50, .56, .25, d, 5.25); return g; }
+
+// ready-made cut-outs and loose papers
+const airlinerPhoto = () => photo((s) => { s.add(airliner()); studio(s, { dir: [-.9, 1.5, .9], key: 3.2, fill: .50, span: 6.5 }); const c = new THREE.OrthographicCamera(-5.7, 5.7, 5.7, -5.7, .1, 60); c.position.set(-3, 20, 11); c.lookAt(0, 0, 0); return c; }, { w: 1300, h: 1300 });
+const airlinerCut = (width = 1.75) => cutout(halftone(airlinerPhoto(), { pitch: 22, spot: RED, gamma: 1.5, keep: .30 }), { width, edge: .035 });
+const markerCut = (width = 2.5) => cutout(halftone(photo((s) => { const m = marker(); m.position.x = -2.8; s.add(m); studio(s, { dir: [-.4, 1, .9], span: 4 }); const c = new THREE.OrthographicCamera(-3, 3, .8, -.8, .1, 40); c.position.set(0, 0, 20); return c; }, { w: 1200, h: 320 }), { pitch: 13, spot: YELLOW, gamma: .8 }), { width, edge: .03 });
+const newsprint = (w, h, cols, seed, bg = '#e9e2d2') => canvas(w, h, (g) => { const r = rng(seed); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(40,36,32,.72)'; const cw = (w - 40) / cols; for (let c = 0; c < cols; c++) for (let y = 34; y < h - 20; y += 15) { if (r() < .05) { y += 12; continue; } const n = r() < .12 ? .5 : 1; let x = 24 + c * cw; const e = 24 + c * cw + (cw - 22) * n; while (x < e) { const l = Math.min(e - x, 10 + r() * 34); g.fillRect(x, y, l, 6.5); x += l + 5; } } });
+const gridPaper = (px = 900) => canvas(px, px, (g, w, h) => { g.fillStyle = '#e4ebe6'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(60,120,140,.42)'; for (let i = 0; i <= w; i += 30) { g.lineWidth = i % 150 ? 1.4 : 3.2; g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); } });
+function desk(color = '#c3b294', size = 60) { const d = new THREE.Mesh(new THREE.PlaneGeometry(size, size), paperMat({ color, rough: 1 })); d.geometry.setAttribute('uv1', d.geometry.attributes.uv.clone()); d.geometry.attributes.uv1.array.forEach((v, i, a) => { a[i] = v * size / FIBRE_UNITS; }); d.rotation.x = -Math.PI / 2; d.receiveShadow = true; return d; }
+
+// ---------------------------------------------------------------- camera and print
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, W / H, .5, 80);
+/** aim({x, y, z, dist, el, az, fov}): camera on an arm. el = degrees above the desk, az = degrees around */
+function aim({ x, y = 0, z, dist, el, az = 0, fov = 38 }) { const e = el * RAD, a = az * RAD; camera.fov = fov; camera.position.set(x + dist * Math.cos(e) * Math.sin(a), y + dist * Math.sin(e), z + dist * Math.cos(e) * Math.cos(a)); camera.up.set(0, 1, 0); camera.lookAt(x, y, z); camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
+const SS = 2, shot = new THREE.WebGLRenderTarget(W * SS, H * SS, { samples: 4, type: THREE.HalfFloatType }); shot.depthTexture = new THREE.DepthTexture(W * SS, H * SS); shot.depthTexture.type = THREE.UnsignedIntType;
+const printU = { uC: { value: shot.texture }, uD: { value: shot.depthTexture }, uN: { value: new THREE.Vector2() }, uFocus: { value: 10 }, uBlur: { value: 1 }, uS: { value: 0 }, uFl: { value: 1 } };
+const printer = new THREE.Scene(); printer.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: printU, depthTest: false, vertexShader: `varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }`,
+  fragmentShader: `varying vec2 vU; uniform sampler2D uC,uD; uniform vec2 uN; uniform float uFocus,uBlur,uS,uFl;
+    float zAt(vec2 u){ float d=texture2D(uD,u).r*2.-1.; return 2.*uN.x*uN.y/(uN.y+uN.x-d*(uN.y-uN.x)); }
+    float coc(float z){ return clamp((abs(z-uFocus)-.9)/z*uBlur*60.,0.,11.); }
+    float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
+    void main(){
+      vec2 px=1./vec2(${W}.,${H}.); float c0=coc(zAt(vU)), f=h(gl_FragCoord.xy)*6.283; vec3 s=texture2D(uC,vU).rgb; float n=1.;
+      for(int i=0;i<40;i++){ float r=sqrt((float(i)+.5)/40.)*11., a=float(i)*2.39996+f; vec2 u=vU+vec2(cos(a),sin(a))*r*px; float c=coc(zAt(u)); if(zAt(u)>zAt(vU)) c=min(c,c0*1.2); float w=smoothstep(r-1.,r+.5,c)/max(1.,c*.35); s+=texture2D(uC,u).rgb*w; n+=w; }
+      vec3 c=s/n; vec2 q=vU-vec2(.40,.60); q.x*=.75; c*=mix(1.06,.60,smoothstep(.12,.86,length(q)));            // the desk lamp, upper left
+      c*=uFl; c=c/(1.+max(c-.86,0.)*.75);
+      c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
+      float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.06); c=mix(c,c*c*(3.-2.*c),.22); c+=mix(vec3(.010,.006,.004),vec3(.0,-.002,-.006),l);
+      float g=(h(floor(gl_FragCoord.xy*.75)+uS*7.31)+h(floor(gl_FragCoord.xy*.5)+uS*3.17)-1.); c+=g*.030;
+      gl_FragColor=vec4(c,1.); }` })));
+const flatCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+/** develop(t, focus, blur): renders the set, then depth of field, lamp falloff, grain and a faint exposure flicker */
+function develop(t, focus, blur = 1) { printU.uN.value.set(camera.near, camera.far); printU.uFocus.value = camera.position.distanceTo(focus); printU.uBlur.value = blur; printU.uS.value = stepOf(t) % 97; printU.uFl.value = 1 + jitter(99, t, .008); renderer.setRenderTarget(shot); renderer.setClearColor('#b9ad98', 1); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(printer, flatCam); }
+await Promise.all([document.fonts.load(`400 80px ${FONT.black}`, 'AVGavg,0'), document.fonts.load(`500 80px ${FONT.serif}`, 'Why')]);
+
+/* ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+   SCENE: why planes avoid Tibet. This story only: replace everything below for your own.
+   ███████████████████████████████████████████████████████████████████████████████████████████████████████████████████ */
+const T_POP = 2.334, T_CARD = 2.501, T_INK = 2.834, T_LABEL = 2.918;      // the beats, in seconds
+
+// ---------------------------------------------------------------- set
+const key = lamp(scene, { dir: [-.95, 1.15, 1.15], color: 0xfff0dc, intensity: 3.0, size: .16, span: 8 });
+const sky = lamp(scene, { dir: [.25, 1.3, .35], color: 0xdfe8f2, intensity: 1.0, size: 1.0, span: 8, map: 2048, bias: -.001 });
+scene.add(new THREE.HemisphereLight(0xfff6ea, 0xb39b7c, .62));
+
+scene.add(desk());
+
+const map = await paperMap({ lat: 35.1, lon: 88.6, box: [-7.3, -5.6, 4.5, 3.35], creaseX: [-4.6, -1.85, 2.15], creaseZ: [-3.0, -.95, 2.5] });
+scene.add(map.mesh);
+const at3 = (la, lo, up = 0) => { const [x, z] = map.at(la, lo); return [x, map.y(x, z) + up, z]; };
+
+// loose paper around the map: only edges of it show
+function scrap(mesh, x, y, z, turn) { const g = flat(mesh); g.position.set(x, y, z); g.rotation.y = turn; scene.add(g); return g; }
+scrap(sheet(rectCut(5.2, 4.6, 8), { tex: texture(gridPaper()), box: [-2.6, -2.3, 2.6, 2.3] }), .9, .012, 5.2, -.13);
+scrap(sheet(rectCut(4.6, 5.8, 3), { tex: texture(newsprint(1100, 1390, 4, 9)), box: [-2.3, -2.9, 2.3, 2.9] }), -3.6, .026, 5.7, .20);
+scrap(sheet(rectCut(3.4, .75, 16), { color: YELLOW, back: YELLOW }), -1.1, .045, 4.55, -.10);
+scrap(print(rangePhoto({ h: 4.6, seed: 8, peaks: [[.30, .8, .34], [.66, 1, .36]], snow: .36 }), { width: 2.5, pitch: 14, gamma: .8, seed: 44 }), 2.45, .050, 4.75, .12);
+scrap(sheet(rectCut(5.4, 4.2, 5), { tex: texture(newsprint(1300, 1010, 5, 4, '#ded6c4')), box: [-2.7, -2.1, 2.7, 2.1] }), -1.2, .012, -6.7, -.16);
+scrap(sheet(rectCut(4.4, 1.0, 6), { color: YELLOW, back: YELLOW }), -6.4, .03, -5.6, .42);
+scrap(sheet(rectCut(5.4, 3.2, 12), { color: '#2a2725', back: '#2a2725' }), 4.6, .02, -5.8, .30);
+
+// Tibet: a yellow cut-out on the map that hides a pop-up book
+const PLATEAU = [[36.6, 74.8], [36.6, 78], [36.2, 81], [36.9, 84], [37.9, 87], [38.8, 90], [39.3, 93], [39.4, 96], [39, 99], [37.8, 101.6], [36, 103], [34, 103.6], [32, 103.1], [30, 102.5], [28.5, 101], [27.8, 99], [28.5, 96.5], [28.9, 94.5], [27.8, 92], [27.6, 89], [27.9, 86.5], [28.6, 84], [29.8, 82], [30.7, 80], [32, 78], [33.4, 76.4], [34.9, 74.6]];
+const PP = region(map, PLATEAU), CX = PP.reduce((s, p) => s + p[0], 0) / PP.length, CY = PP.reduce((s, p) => s + p[1], 0) / PP.length;
+const grow = (k) => PP.map(([x, y]) => [(x - CX) * k, (y - CY) * k]), TH = .16;
+const bb = (P) => { const x = P.map((p) => p[0]), y = P.map((p) => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
+const topPoly = grow(1), tb = bb(topPoly), tk = 420;
+const topTex = texture(canvas((tb[2] - tb[0]) * tk, (tb[3] - tb[1]) * tk, (g, w, h) => { g.fillStyle = YELLOW; g.fillRect(0, 0, w, h); g.fillStyle = INK; let p = 170; const f = () => { g.font = `400 ${p}px ${FONT.black}`; g.letterSpacing = `${p * .10}px`; return g.measureText(SPEC.region).width; }; while (f() > w * .50) p -= 4; g.textBaseline = 'middle'; g.fillText(SPEC.region, (w - f()) / 2 - p * .62, h * .69); }));
+const tiers = [sheet(grow(1.10), { thick: TH, color: '#4a443e', back: '#4a443e' }), sheet(grow(1.05), { thick: TH, color: PAPER, back: PAPER }), sheet(topPoly, { thick: TH, tex: topTex, box: tb, back: YELLOW, glow: .22 })].map((m) => { const g = flat(m); g.m = m; g.position.set(CX, 0, -CY); scene.add(g); return g; });
+
+// the mountains
+const stage = new THREE.Group(); stage.position.set(CX, 0, -CY); scene.add(stage);
+const disc = (r, y) => sheet(Array.from({ length: 44 }, (_, i) => [Math.cos(i / 44 * 6.2832) * r, y + Math.sin(i / 44 * 6.2832) * r]), { color: YELLOW, back: PAPER });
+const layers = [                                                   // back to front; d = how many stop-motion steps later it opens
+  { p: popup(disc(.96, .90), { x: .20, z: -.62, lean: .40 }), d: 1 },
+  { p: popup(range({ width: 3.6, h: 4.3, seed: 4, peaks: [[.22, .66, .30], [.55, 1, .36], [.85, .62, .27]], folds: 5, fold: .10, tone: .72, snow: .34 }), { x: .05, z: -.44, lean: .38 }), d: 0 },
+  { p: popup(range({ width: 3.4, h: 3.3, seed: 11, peaks: [[.15, .78, .27], [.42, .58, .24], [.77, .95, .31]], folds: 4, fold: .10, tone: .78, snow: .38 }), { x: -.14, z: -.14, lean: .34 }), d: 0 },
+  { p: popup(range({ width: 3.2, h: 2.4, seed: 23, peaks: [[.20, .95, .26], [.52, .66, .22], [.85, .74, .23]], folds: 4, fold: .09, tone: .9, snow: .5 }), { x: .10, z: .18, lean: .29 }), d: 1 },
+  { p: popup(range({ width: 2.8, h: 1.45, seed: 31, peaks: [[.14, .8, .20], [.38, .95, .19], [.63, .75, .18], [.87, .9, .18]], folds: 5, fold: .07, tone: 1.15, snow: .8 }), { x: 0, z: .46, lean: .22 }), d: 1 },
+];
+layers.forEach((l) => stage.add(l.p));
+const label = strip(SPEC.label, { size: .235, bg: YELLOW, seed: 5 }); stage.add(label);
+
+// the headline card stands up behind them
+const card = headline(SPEC.title, { width: 4.4, highlight: SPEC.highlight }), cardUp = popup(card, { x: .10, z: -1.05, lean: .50 }); card.position.y = 1.30 + card.userData.height / 2; stage.add(cardUp);
+const pen = markerCut(2.5);
+const penG = new THREE.Group(); pen.position.x = 1.18; penG.add(pen); card.add(penG);
+
+// the route: a pin in Europe, red yarn behind the plane, paper dashes ahead of it
+const A = map.at(37.9, 23.9), B = map.at(26.6, 106.9), LEN = Math.hypot(B[0] - A[0], B[1] - A[1]), DX = (B[0] - A[0]) / LEN, DZ = (B[1] - A[1]) / LEN;
+const onLine = (s) => [A[0] + DX * s, A[1] + DZ * s];
+const pinA = pin(), pinB = pin(); for (const [p, q] of [[pinA, A], [pinB, B]]) { p.position.set(q[0], map.y(q[0], q[1]), q[1]); scene.add(p); }
+const yarn = thread(.040); scene.add(yarn);
+const tagA = flat(strip(SPEC.from, { size: .27, seed: 2 })), tagB = new THREE.Group(); scene.add(tagA, tagB);
+SPEC.to.split(' ').forEach((w, i) => { const f = flat(strip(w, { size: .16, seed: 7 + i })); f.position.set(i * .01, i * .012, i * .30); f.rotation.y = i ? .03 : -.03; tagB.add(f); });      // two words = two strips, one under the other
+const plane = new THREE.Group(), PLANE_L = 1.75; scene.add(plane);
+const planeCut = airlinerCut(PLANE_L);
+planeCut.rotation.x = -Math.PI / 2; plane.add(planeCut);
+
+const PLANE0 = Math.hypot(-1.98 - A[0], 0) / DX, dashes = [];
+for (let s = 2.2, i = 0; s < LEN - .18; s += .27, i++) { const m = sheet(rectCut(.165, .062, 70 + i, .008), { color: RED, back: RED }), g = flat(m); scene.add(g); dashes.push({ g, m, s, i }); }
+const bits = scraps(34, { at: [CX, .35, -CY], spread: [1.1, .45], speed: 3.4, colors: [PAPER, YELLOW, PAPER, '#8f877b'] }); scene.add(bits);
+
+// ---------------------------------------------------------------- the plane's way round
+const R0 = onLine(PLANE0 - .42), WAY = new THREE.CatmullRomCurve3([R0, [-2.2, .10], [-1.78, 1.05], [-.82, 1.62], [.30, 1.70], [1.12, 1.42], [B[0] - .10, B[1] + .08]].map(([x, z]) => new V3(x, 0, z)), false, 'centripetal');
+WAY.arcLengthDivisions = 400; const WLEN = WAY.getLength(), wayAt = (u) => WAY.getPointAt(clamp(u)), dirAt = (u) => WAY.getTangentAt(clamp(u));
+const flown = (t) => keys([[0, 1.35], [.9, 1.85], [1.55, PLANE0 - 1.15], [2.25, PLANE0 - .08], [2.3, PLANE0]], t);
+const round = (t) => keys([[2.48, 0], [2.66, .13], [2.9, .37], [3.15, .49], [3.6, .61], [4.5, .76]], t);
+
+function draw(t) {
+  const s = onTwos(t), since = s - onTwos(T_POP);
+  // the paper swells, then the book snaps open and a wave runs through the map
+  const swell = poses([.03, .08, .06, .13, .10, .19], t, T_POP - .499) * (s < T_POP - .01 ? 1 : 0);
+  map.wave.dome = { x: CX, z: -CY, rx: 2.1, rz: 1.35, h: swell }; map.wave.ring = since >= 0 && since < .6 ? { x: CX, z: -CY, r: .9 + since * 6.5, w: .42, h: .17 * Math.exp(-since * 4.2) } : null; map.refresh();
+  const ground = (x, z) => map.y(x, z);
+
+  // tiers of the plateau
+  const open = poses([.75, 1.35, .90, 1.06, .98, 1], t, T_POP); let y = .006 + ground(CX, -CY);
+  tiers.forEach((g, i) => { const k = lerp(.10, 1, open), h = TH * k; g.m.scale.z = k; g.position.y = y + h / 2; y += h; g.rotation.y = since < 0 && swell ? jitter(i + 3, t, swell * .28) : 0; });
+  stage.position.y = y - .004;
+  layers.forEach((l, i) => { const k = poses(POP, t, T_POP + l.d / SM); l.p.open(s < T_POP - .01 ? 0 : k + (since > .6 ? jitter(i + 20, t, .006) : 0)); l.p.rotation.y = jitter(i + 40, t, .004); });
+
+  // headline, marker, label
+  const kc = poses([.30, .78, 1.10, .96, 1.02, 1], t, T_CARD); cardUp.open(s < T_CARD - .01 ? 0 : kc + jitter(61, t, .004)); card.rotation.z = -.018 + jitter(62, t, .003);
+  const ink = poses([.16, .52, .86, 1], t, T_INK) * (s >= T_INK - .01 ? 1 : 0), leave = Math.max(0, s - onTwos(T_INK) - .3), come = clamp((onTwos(T_INK) - s) * 4, 0, 1);
+  card.userData.swipe(ink); const [tx, ty] = card.userData.tip(ink); penG.visible = !!SPEC.highlight && s >= T_INK - .18 && leave < .5; penG.position.set(tx + come * 1.6 + leave * 7, ty - come * 1.2 - leave * 5 + jitter(63, t, .02), .10 + come * .3 + leave); penG.rotation.z = -.62 + jitter(64, t, .03);
+  const kl = s >= T_LABEL - .01 ? poses([1.0, .34, .05, 0], t, T_LABEL) : 9; label.visible = kl < 5; label.position.set(.02, .40 + kl * .25, .60 + kl * 1.5); label.rotation.set(-.28 - kl * .5, 0, .045 + kl * .22 + jitter(65, t, .006));
+
+  // the plane
+  const bob = .035 * Math.sin(s * 5.1); let x, z, hd, up = .34 + bob, pitch = 0, roll = 0;
+  if (since < 0) { const q = flown(s); [x, z] = onLine(q); hd = Math.atan2(-DZ, DX); }
+  else {
+    const back = poses([.16, .40, .46, .42], t, T_POP), u = round(s); if (u <= 0) { [x, z] = onLine(PLANE0 - back); hd = Math.atan2(-DZ, DX) + poses([.10, .24, .12, -.05], t, T_POP); }
+    else { const p = wayAt(u), d = dirAt(Math.min(1, u + .05)); x = p.x; z = p.z; hd = Math.atan2(-d.z, d.x); const d2 = dirAt(Math.min(1, u + .14)); let c = Math.atan2(-d2.z, d2.x) - hd; c = Math.atan2(Math.sin(c), Math.cos(c)); roll = clamp(c * 1.2, -.5, .5); }
+    pitch = poses([.35, .55, .30, .12, 0], t, T_POP); up += poses([.18, .42, .34, .22, .12, .06, 0], t, T_POP);
+  }
+  plane.position.set(x, ground(x, z) + up, z); plane.rotation.set(0, hd + jitter(1, t, .014), 0); planeCut.rotation.set(-Math.PI / 2 + .20 - roll, 0, 0); planeCut.rotation.order = 'XYZ'; plane.rotation.z = pitch;
+
+  // yarn: straight and taut before, slack and bent after
+  const Y = [], tail = PLANE_L * .40, lift = (d) => .04 + up * .9 * Math.exp(-d * 2.4);
+  const s1 = since < 0 ? flown(s) - tail : PLANE0 - .42 - (round(s) > 0 ? 0 : tail), n = 170, wob = since < 0 ? 0 : .20 * Math.exp(-since * 3.2), slack = since < 0 ? 0 : 1 - Math.exp(-since * 9);
+  const total = since >= 0 && round(s) > 0 ? round(s) * WLEN - tail : 0;
+  for (let i = 0; i <= n; i++) { const q = s1 * i / n, [a, b] = onLine(q), e = Math.sin(Math.PI * clamp(q / s1)), m = (wob * Math.sin(q * 4.2 - since * 26) + slack * .06 * Math.sin(q * 2.3 + 1) + slack * .035 * Math.sin(q * 5.1)) * e, taut = lerp(ground(A[0], A[1]) + .24, ground(x, z) + up, q / s1), lies = ground(a, b) + .04 + Math.exp(-q * 5) * .18 + (total > 0 ? 0 : lift(s1 - q) - .04); Y.push([a - DZ * m, lerp(taut, lies, clamp(slack * 1.3)), b + DX * m]); }
+  if (total > 0) for (let i = 1; i <= 170; i++) { const q = total * i / 170, p = wayAt(q / WLEN); Y.push([p.x, ground(p.x, p.z) + lift(total - q), p.z]); }
+  yarn.lay(Y, since < 0 ? 0 : 9);
+
+  // dashes ahead of the plane: flat until the mountains throw them off
+  const nose = flown(Math.min(s, 2.3)) + PLANE_L * .5;
+  dashes.forEach(({ g, m, s: q, i }) => {
+    const [a, b] = onLine(q), over = Math.abs(a - CX) < 1.25; g.visible = q > nose - .05 && (s < .01 || s > .08 + i * .038); if (!g.visible) return;
+    const r = (k) => hash(i * 7 + k) - .5, age = since - Math.max(0, (a - CX) * .05); if (since < 0 || age <= 0) { g.position.set(a, (over ? Math.max(stage.position.y, ground(a, b)) : ground(a, b)) + .025 + (swell ? Math.abs(jitter(i + 80, t, swell * .5)) : 0), b); g.rotation.set(0, Math.atan2(-DZ, DX) + r(1) * .05 + (swell ? jitter(i + 90, t, swell * 1.4) : 0), 0); m.rotation.set(-Math.PI / 2, 0, 0); return; }
+    const pw = over ? 1 : .55, vx = (r(2) * 3.2 + (a - CX) * .8) * pw, vz = (1.6 + r(3) * 2.6) * pw, vy = (3.2 + r(4) * 2.4) * pw, f = (k) => [a + vx * k * .8, b + vz * k * .8, .2 + vy * k - 7 * k * k]; let k = age, p = f(k); const land = p[2] < ground(p[0], p[1]) + .02; if (land) { let lo = 0, hi = k; for (let j = 0; j < 14; j++) { const mi = (lo + hi) / 2, w = f(mi); (w[2] < ground(w[0], w[1]) + .02 && mi > .05) ? hi = mi : lo = mi; } p = f(hi); p[2] = ground(p[0], p[1]) + .02; if (Math.abs(p[0] - CX) < 1.75 && p[1] < -CY + 1.0 && p[1] > -CY - 1.0) { g.visible = false; return; } }
+    g.position.set(p[0], p[2], p[1]); land ? (g.rotation.set(0, r(5) * 6, 0), m.rotation.set(-Math.PI / 2, 0, 0)) : (g.rotation.set(0, 0, 0), m.rotation.set(-1.57 + r(6) * 24 * k, r(7) * 20 * k, r(8) * 16 * k));
+  });
+  bits.fly(since < 0 ? 0 : since + .04, ground);
+
+  // labels lie next to their pins
+  tagA.position.set(A[0] + .20, ground(A[0], A[1] - .62) + .10, A[1] - .62); tagA.rotation.y = .05 + jitter(70, t, .004);
+  tagB.position.set(B[0] - .21, ground(B[0], B[1] + .50) + .04, B[1] + .50); tagB.rotation.y = -.04 + jitter(71, t, .004); pinB.visible = true;
+
+  // camera: smooth, every frame
+  const k = smooth(.15, 2.12, t), hit = t - T_POP, shake = hit > 0 ? Math.exp(-hit * 8) * .05 : 0, rise = smooth(T_POP, T_POP + .44, t), push = smooth(2.9, 4.6, t), wide = smooth(T_POP, T_POP + .30, t) * (1 - smooth(2.95, 3.75, t));      // wide: a step back so the plane stays in frame while it swings round
+  const tgt = { x: lerp(-2.95, -.88, k) + rise * 1.16 - wide * .24 + shake * Math.sin(hit * 60), y: rise * .55, z: lerp(-.30, -.05, k) - rise * .86 + shake * Math.cos(hit * 47) };
+  aim({ ...tgt, dist: lerp(17.4, 12.4, k) + rise * .75 + wide * 1.3 - push * .5, el: lerp(60, 52, k) - rise * 6, az: lerp(-9, -3, k) + rise * 3 + push * 2.5, fov: 38 });
+  moveLamp(key, tgt.x, tgt.z, lerp(8.5, 6.2, k)); moveLamp(sky, tgt.x, tgt.z, lerp(8.5, 6.2, k));
+  develop(t, new V3(lerp(x, CX, rise), .3, lerp(z, -CY + .3, rise)), lerp(.55, .8, k));
+}
+const renderAt = (t) => draw(Math.max(0, t));
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+window.__ready = true; window.__built = true;
+</script>
+</div>
+</body></html>

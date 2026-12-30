@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `pydantic/pydantic-ai` — 26 default patterns, 51 followed patterns, 373 file(s) materialized.
+Mirror of `pydantic/pydantic-ai` — 26 default patterns, 52 followed patterns, 374 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 51 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 51 |
-| Files         | 373 |
+| Followed pats | 52 |
+| Files         | 374 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -101,6 +101,7 @@ Mirror of `pydantic/pydantic-ai` — 26 default patterns, 51 followed patterns, 
 - `docs/harness/sprites-sandbox.md`
 - `docs/harness/daytona-sandbox.md`
 - `docs/harness/bedrock-agentcore-sandbox.md`
+- `docs/harness/azure-container-apps-sandbox.md`
 - `docs/harness/subagents.md`
 
 ## File Index
@@ -447,41 +448,42 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 336 | → | [`docs/durable_execution/overview.md`](docs/durable_execution/overview.md) |
 | 337 | → | [`docs/evals.md`](docs/evals.md) |
 | 338 | → | [`docs/graph.md`](docs/graph.md) |
-| 339 | → | [`docs/harness/background-tools.md`](docs/harness/background-tools.md) |
-| 340 | → | [`docs/harness/bedrock-agentcore-sandbox.md`](docs/harness/bedrock-agentcore-sandbox.md) |
-| 341 | → | [`docs/harness/bubblewrap-sandbox.md`](docs/harness/bubblewrap-sandbox.md) |
-| 342 | → | [`docs/harness/code-mode.md`](docs/harness/code-mode.md) |
-| 343 | → | [`docs/harness/daytona-sandbox.md`](docs/harness/daytona-sandbox.md) |
-| 344 | → | [`docs/harness/e2b-sandbox.md`](docs/harness/e2b-sandbox.md) |
-| 345 | → | [`docs/harness/index.md`](docs/harness/index.md) |
-| 346 | → | [`docs/harness/memory.md`](docs/harness/memory.md) |
-| 347 | → | [`docs/harness/modal-sandbox.md`](docs/harness/modal-sandbox.md) |
-| 348 | → | [`docs/harness/peers.md`](docs/harness/peers.md) |
-| 349 | → | [`docs/harness/plan-mode.md`](docs/harness/plan-mode.md) |
-| 350 | → | [`docs/harness/shell.md`](docs/harness/shell.md) |
-| 351 | → | [`docs/harness/sprites-sandbox.md`](docs/harness/sprites-sandbox.md) |
-| 352 | → | [`docs/harness/ssh-workspace.md`](docs/harness/ssh-workspace.md) |
-| 353 | → | [`docs/harness/step-persistence.md`](docs/harness/step-persistence.md) |
-| 354 | → | [`docs/harness/subagents.md`](docs/harness/subagents.md) |
-| 355 | → | [`docs/harness/tool-output-limits.md`](docs/harness/tool-output-limits.md) |
-| 356 | → | [`docs/input.md`](docs/input.md) |
-| 357 | → | [`docs/logfire.md`](docs/logfire.md) |
-| 358 | → | [`docs/mcp/client.md`](docs/mcp/client.md) |
-| 359 | → | [`docs/message-history.md`](docs/message-history.md) |
-| 360 | → | [`docs/models/overview.md`](docs/models/overview.md) |
-| 361 | → | [`docs/network-requests.md`](docs/network-requests.md) |
-| 362 | → | [`docs/output.md`](docs/output.md) |
-| 363 | → | [`docs/persistence.md`](docs/persistence.md) |
-| 364 | → | [`docs/realtime/deployment.md`](docs/realtime/deployment.md) |
-| 365 | → | [`docs/realtime/fishaudio.md`](docs/realtime/fishaudio.md) |
-| 366 | → | [`docs/timeouts.md`](docs/timeouts.md) |
-| 367 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
-| 368 | → | [`docs/tools.md`](docs/tools.md) |
-| 369 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
-| 370 | → | [`docs/version-policy.md`](docs/version-policy.md) |
-| 371 | → | [`docs/web.md`](docs/web.md) |
-| 372 | → | [`docs/workspace.md`](docs/workspace.md) |
-| 373 | → | [`THREAT_MODEL.md`](THREAT_MODEL.md) |
+| 339 | → | [`docs/harness/azure-container-apps-sandbox.md`](docs/harness/azure-container-apps-sandbox.md) |
+| 340 | → | [`docs/harness/background-tools.md`](docs/harness/background-tools.md) |
+| 341 | → | [`docs/harness/bedrock-agentcore-sandbox.md`](docs/harness/bedrock-agentcore-sandbox.md) |
+| 342 | → | [`docs/harness/bubblewrap-sandbox.md`](docs/harness/bubblewrap-sandbox.md) |
+| 343 | → | [`docs/harness/code-mode.md`](docs/harness/code-mode.md) |
+| 344 | → | [`docs/harness/daytona-sandbox.md`](docs/harness/daytona-sandbox.md) |
+| 345 | → | [`docs/harness/e2b-sandbox.md`](docs/harness/e2b-sandbox.md) |
+| 346 | → | [`docs/harness/index.md`](docs/harness/index.md) |
+| 347 | → | [`docs/harness/memory.md`](docs/harness/memory.md) |
+| 348 | → | [`docs/harness/modal-sandbox.md`](docs/harness/modal-sandbox.md) |
+| 349 | → | [`docs/harness/peers.md`](docs/harness/peers.md) |
+| 350 | → | [`docs/harness/plan-mode.md`](docs/harness/plan-mode.md) |
+| 351 | → | [`docs/harness/shell.md`](docs/harness/shell.md) |
+| 352 | → | [`docs/harness/sprites-sandbox.md`](docs/harness/sprites-sandbox.md) |
+| 353 | → | [`docs/harness/ssh-workspace.md`](docs/harness/ssh-workspace.md) |
+| 354 | → | [`docs/harness/step-persistence.md`](docs/harness/step-persistence.md) |
+| 355 | → | [`docs/harness/subagents.md`](docs/harness/subagents.md) |
+| 356 | → | [`docs/harness/tool-output-limits.md`](docs/harness/tool-output-limits.md) |
+| 357 | → | [`docs/input.md`](docs/input.md) |
+| 358 | → | [`docs/logfire.md`](docs/logfire.md) |
+| 359 | → | [`docs/mcp/client.md`](docs/mcp/client.md) |
+| 360 | → | [`docs/message-history.md`](docs/message-history.md) |
+| 361 | → | [`docs/models/overview.md`](docs/models/overview.md) |
+| 362 | → | [`docs/network-requests.md`](docs/network-requests.md) |
+| 363 | → | [`docs/output.md`](docs/output.md) |
+| 364 | → | [`docs/persistence.md`](docs/persistence.md) |
+| 365 | → | [`docs/realtime/deployment.md`](docs/realtime/deployment.md) |
+| 366 | → | [`docs/realtime/fishaudio.md`](docs/realtime/fishaudio.md) |
+| 367 | → | [`docs/timeouts.md`](docs/timeouts.md) |
+| 368 | → | [`docs/tools-advanced.md`](docs/tools-advanced.md) |
+| 369 | → | [`docs/tools.md`](docs/tools.md) |
+| 370 | → | [`docs/ui/overview.md`](docs/ui/overview.md) |
+| 371 | → | [`docs/version-policy.md`](docs/version-policy.md) |
+| 372 | → | [`docs/web.md`](docs/web.md) |
+| 373 | → | [`docs/workspace.md`](docs/workspace.md) |
+| 374 | → | [`THREAT_MODEL.md`](THREAT_MODEL.md) |
 
 ---
 

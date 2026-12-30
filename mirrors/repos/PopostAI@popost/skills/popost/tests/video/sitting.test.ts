@@ -218,19 +218,22 @@ describe('lists and clips made before sittings existed', () => {
 });
 
 describe('the input sheet says what a clip waits for', () => {
-  it('the voice of the first clip, or its sitting\'s first clip, never "a frame of the first clip" when no anchor is taken', async () => {
+  it('its sitting\'s first clip, never "a frame of the first clip" when no anchor is taken, and no clip waits for a voice', async () => {
     const rt = createTestRuntime();
     const dir = '/work/p';
     await rt.fs.writeFile(dir + '/assets/cast/host.png', tinyPng());
     await rt.fs.writeFile(dir + '/assets/looks/studio.png', tinyPng([1, 2, 3]));
     await rt.fs.writeFile(dir + '/cast.json', JSON.stringify({ version: 1, roles: [{ id: 'host', description: 'A fictional presenter', identity: 'new', image: 'assets/cast/host.png', sha256: sha256(tinyPng()), provenance: 'image_gen' }] }));
     const says = (file: string, text: string, sitting?: MaterialRequest['sitting']): MaterialRequest => ({ ...clip(file, sitting), speech: { mode: 'native', speaker: 'host', text } });
-    const voiceOnly = await gather(rt, dir, { requests: [says('assets/a1.mp4', 'Hello.', { apart: 'two days' }), says('assets/a2.mp4', 'Bye.')] });
-    const notes = voiceOnly.clips.find((c) => c.file === 'assets/a2.mp4')?.notes ?? [];
-    expect(notes).toEqual(['made after assets/a1.mp4: the voice its speaker has there goes to this clip as its reference sound']);
-    const grouped = await gather(rt, dir, { requests: [says('assets/a1.mp4', 'Hello.', { id: 'studio', shares: SHARES, picture: 'assets/looks/studio.png' }), says('assets/a2.mp4', 'Bye.', { id: 'studio' })] });
+    // A speaker of two clips owes a voice before any clip (generate/voice-clips.ts): the sheet shows no clip, and says why.
+    const owed = await gather(rt, dir, { requests: [says('assets/a1.mp4', 'Hello.', { apart: 'two days' }), says('assets/a2.mp4', 'Bye.')] });
+    expect(owed.clips).toEqual([]);
+    expect(owed.problems.map((p) => p.message).join(' ')).toContain('popost video voice design');
+    const apart = await gather(rt, dir, { requests: [says('assets/a1.mp4', 'Hello.', { apart: 'two days' }), clip('assets/a2.mp4')] });
+    expect(apart.clips.find((c) => c.file === 'assets/a2.mp4')?.notes).toEqual([]);
+    const grouped = await gather(rt, dir, { requests: [says('assets/a1.mp4', 'Hello.', { id: 'studio', shares: SHARES, picture: 'assets/looks/studio.png' }), clip('assets/a2.mp4', { id: 'studio' })] });
     const a2 = grouped.clips.find((c) => c.file === 'assets/a2.mp4');
-    expect(a2?.notes).toEqual(['made after assets/a1.mp4: the voice its speaker has there goes to this clip as its reference sound', 'made after assets/a1.mp4, the first clip of sitting "studio", once that clip came in and could be looked at']);
+    expect(a2?.notes).toEqual(['made after assets/a1.mp4, the first clip of sitting "studio", once that clip came in and could be looked at']);
     // The look picture is shown with every clip of the sitting, by its name, before the cast picture.
     expect(a2?.pictures).toEqual([{ file: 'assets/looks/studio.png', role: 'sitting', name: '@image1 studio' }, { file: 'assets/cast/host.png', role: 'cast', name: '@image2 host' }]);
     expect(grouped.sittings).toEqual([{ id: 'studio', shares: SHARES, picture: 'assets/looks/studio.png', files: ['assets/a1.mp4', 'assets/a2.mp4'] }]);

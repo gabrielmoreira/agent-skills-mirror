@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 65 file(s) materialized.
+Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ferminrp/agent-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 65 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -117,13 +117,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 56 | ✓ | [`skills/finanzas-ar/setup/setup.sh`](skills/finanzas-ar/setup/setup.sh) |
 | 57 | ✓ | [`skills/finanzas-ar/SKILL.md`](skills/finanzas-ar/SKILL.md) |
 | 58 | ✓ | [`skills/finanzas-ar/sources/registry.json`](skills/finanzas-ar/sources/registry.json) |
-| 59 | ✓ | [`skills/product-shaping/references/prototype-guide.md`](skills/product-shaping/references/prototype-guide.md) |
-| 60 | ✓ | [`skills/product-shaping/references/shaping-doc-template.md`](skills/product-shaping/references/shaping-doc-template.md) |
-| 61 | ✓ | [`skills/product-shaping/SKILL.md`](skills/product-shaping/SKILL.md) |
-| 62 | ✓ | [`skills/tvmaze-series-tracker/references/tvmaze-api.md`](skills/tvmaze-series-tracker/references/tvmaze-api.md) |
-| 63 | ✓ | [`skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py`](skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py) |
-| 64 | ✓ | [`skills/tvmaze-series-tracker/SKILL.md`](skills/tvmaze-series-tracker/SKILL.md) |
-| 65 | ✓ | [`skills/writing-well/SKILL.md`](skills/writing-well/SKILL.md) |
+| 59 | ✓ | [`skills/game-design-tricks/references/tricks.md`](skills/game-design-tricks/references/tricks.md) |
+| 60 | ✓ | [`skills/game-design-tricks/SKILL.md`](skills/game-design-tricks/SKILL.md) |
+| 61 | ✓ | [`skills/product-shaping/references/prototype-guide.md`](skills/product-shaping/references/prototype-guide.md) |
+| 62 | ✓ | [`skills/product-shaping/references/shaping-doc-template.md`](skills/product-shaping/references/shaping-doc-template.md) |
+| 63 | ✓ | [`skills/product-shaping/SKILL.md`](skills/product-shaping/SKILL.md) |
+| 64 | ✓ | [`skills/tvmaze-series-tracker/references/tvmaze-api.md`](skills/tvmaze-series-tracker/references/tvmaze-api.md) |
+| 65 | ✓ | [`skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py`](skills/tvmaze-series-tracker/scripts/tvmaze_tracker.py) |
+| 66 | ✓ | [`skills/tvmaze-series-tracker/SKILL.md`](skills/tvmaze-series-tracker/SKILL.md) |
+| 67 | ✓ | [`skills/writing-well/SKILL.md`](skills/writing-well/SKILL.md) |
 
 ---
 

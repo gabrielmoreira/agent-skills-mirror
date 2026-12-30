@@ -27,7 +27,9 @@ alone.
 `preflight` is `check --layout`, `scene check` and `sitting check` in one call and, for a strict replication, what `replication check
 --artifact` finds before there is a video (the contract, `replication.plan.json` against the compiled timeline,
 `replication.audio.json`): it prints every problem at once, so correct them all and run it once more. Run it again
-after every change and before every render.
+after every change and before every render. A video that plays no sound but placed effects, although its reference has
+lines or music, is an error here and in `render` (a warning in `check`): give it its sound; only the user's own words make it silent on
+purpose (`popost video music plan --project project --silent-end "<their words>"`).
 
 `--speak` reads the narration like a narrator reads a script and lets the picture follow the voice. With popost.ai
 the consecutive caption lines of the narration are spoken in one call (a take; a line a person says on camera is

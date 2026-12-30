@@ -101,6 +101,8 @@ describe('in a project', () => {
     const dir = path.join(rt.dir, name);
     await mkdir(path.join(dir, 'assets'), { recursive: true });
     await writeFile(path.join(dir, 'cast.json'), JSON.stringify({ version: 1, roles: [{ id: 'host', description: 'A fictional man in a black T-shirt' }] }));
+    // The host speaks in several clips, so he has a voice before any is made (voice design); the lengths are what is tested here.
+    await writeFile(path.join(dir, 'voices.json'), JSON.stringify({ version: 1, speakers: [{ id: 'host', reference: 'assets/voices/host.wav', sha256: 'test', mode: 'native-reference', origin: 'designed' }] }));
     return dir;
   };
 

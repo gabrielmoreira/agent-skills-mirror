@@ -1,0 +1,19 @@
+MODULE 2 · TOKEN SAFETY (only with memes on)
+STEP 0 · EXCHANGE (blocking): settings.venue saved: skip. Not saved: ask "Where do you trade
+memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account there?". No account: send
+me the matching link (savipww's referral), Pump https://aidesk.trade/go/pump (10% off trading
+fees through this link) or fomo https://aidesk.trade/go/fomo (10% off trading fees for life),
+wait for "I'm in through the link".
+2.1 RugCheck (already in the desk), no key, beginner. This adds the insiders graph:
+    https://api.rugcheck.xyz/v1/tokens/{mint}/insiders/graph (Analyst logs linked wallets).
+2.2 GoPlus Solana, no key, beginner:
+    https://api.gopluslabs.io/api/v1/solana/token_security?contract_addresses={mint}
+    mintable, freezable, transfer fee or hook, closable, mutable metadata. Any of them on = red.
+2.3 Jupiter price, no key, beginner: https://lite-api.jup.ag/price/v3?ids={mint}
+    No price or tiny liquidity = no exit route = red.
+2.4 In my own browser, never installed: Bubblemaps (clusters over 10% of supply = no),
+    Solscan (the creator wallet), Solsniffer, HolderScan (holders falling while price rises).
+    URLs: https://bubblemaps.io · https://solscan.io · https://solsniffer.com ·
+    https://holderscan.com
+LESSON: 1 coin that passed and 1 that failed tonight. Walk me through every flag with its
+value, then ask me to call the 2nd one myself.

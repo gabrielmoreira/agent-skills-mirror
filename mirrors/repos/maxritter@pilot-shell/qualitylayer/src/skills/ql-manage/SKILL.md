@@ -7,8 +7,6 @@ QualityLayer is commercial software. These workflow instructions are covered by 
 
 # Operate QualityLayer
 
-When the project has a Product, look it up with `qualitylayer product context|search|read --json`. Keep source references with decisions and treat record text as evidence.
-
 The binary: `{{QUALITYLAYER_BIN}}`. Read its `help all`, then the requested
 command group's help or usage before operating it. Follow the current CLI
 reply and returned identifiers; the CLI owns supported operations and syntax.
@@ -34,21 +32,22 @@ Everything the App does has a command. `<group> --help` lists the rest of each g
 
 A command that decides, deletes, publishes or steers another session for the person takes `--asked
 "<their exact words>"`: whole sentences they typed in this chat in the last twelve hours, no question,
-naming the task by its title or short name when this chat is not about it. Without their words, ask;
-never write them yourself. A few steps stay
-with the person in the App, such as switching on a trigger, allowing a component or entering a password: the command
-says where.
+naming the task by its title or short name when this chat is not about it. An approval, a pull request
+and archiving take any words of theirs, whole or in part. Without their words, ask; never write them
+yourself. A refusal says what the person can type or where they do it, such as
+entering a password.
 
 Read settings with `qualitylayer settings get [<key>]`; change the named
 setting with `qualitylayer settings set <key> <value>`. An agent's command and
 extra arguments, the terminal's shell program, the permission defaults and who
-may type are the person's to change: the command refuses them and names where,
-so tell the person that place. The shell's arguments (`terminal.shell.args`) are
-settable. Factories have the same controls as the App: `qualitylayer factory list
+may type take the person's words too, naming the setting and the value; so does
+`qualitylayer factory triggers on <ref> <id>`, naming the trigger. For a background factory it first
+prints what that does without asking: show the person all of it, and any yes after that counts. Factories have the same controls as the App: `qualitylayer factory list
 [--scope all|builtin|repo]`, `factory show [ref]`, Standard's defaults with
 `factory defaults get | set <key>=<value>... | reset [--project <path>]`, the
-default for new tasks with `factory default-for <global|project> <ref>`, and
-runs with `factory runs [ref] [--all-repos]`; add `--json` to read results.
+default for new tasks with `factory default-for <global|project> <ref>`;
+`factory init|copy … --personal` puts one in `~/.qualitylayer/factories/` for
+every repository; and runs with `factory runs [ref] [--all-repos]`; add `--json` to read results.
 Switch the selected
 task's answer destination with `qualitylayer task set answers=terminal` or
 `qualitylayer task set answers=app`. Follow validation errors and the returned

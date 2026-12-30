@@ -33,12 +33,50 @@ Repo-specific product skills should stay in the repo they describe. For example,
 an `acpx` usage skill belongs in `openclaw/acpx`; a general review helper belongs
 here.
 
+## Where skills live
+
+Install the shared skills listed above from this catalog. Use the tool's own
+instructions for a standalone build or a maintainer workflow.
+
+### Auto Review
+
+- Use the shared Python skill for repository reviews.
+  [Shared install](#shared-autoreview) ·
+  [Pinned source archives](docs/RELEASING.md#installing-a-pinned-source).
+- For native development, export and verify the skill that matches your Auto Review CLI build.
+  [Native setup](https://github.com/openclaw/autoreview#install-the-matching-development-skill).
+- For sandboxed reviews through an OpenClaw Gateway, follow the plugin's setup for
+  the Python skill or a native guest build.
+  [Gateway setup](https://docs.openclaw.ai/tools/autoreview).
+
+### Beam and Crabbox
+
+- Use this catalog's Beam skill to send a redacted local session to an OpenClaw Gateway.
+  The Beam repository publishes the standalone CLI and its own skill.
+  [Shared Beam sender](skills/beam/README.md) ·
+  [Standalone CLI](https://github.com/openclaw/beam#install) ·
+  [Standalone skill](https://github.com/openclaw/beam/blob/main/integrations/skill/SKILL.md).
+- Use this catalog's Crabbox skill for OpenClaw remote validation workflows.
+  The Crabbox repository publishes the CLI and the generic `crabbox` and `crabbox-quickstart` skills.
+  [Shared Crabbox workflow](skills/crabbox/SKILL.md) ·
+  [Crabbox CLI](https://github.com/openclaw/crabbox#install) ·
+  [Crabbox skills](https://github.com/openclaw/crabbox/blob/main/docs/integrations/agents.md#install-through-ecosystem-skill-managers).
+
+### OpenClaw maintainer campaigns
+
+The `openclaw/maintainers` catalog owns `auto-qa`, `openclaw-repair-sweep`,
+`clawdtributor`, `tag-duplicate-prs-issues`, and `clawsweeper`. These skills
+require access to the maintainer catalog.
+[QA entrypoint](https://github.com/openclaw/openclaw/blob/main/.agents/skills/openclaw-qa-testing/SKILL.md#select-the-task) ·
+[PR triage entrypoint](https://github.com/openclaw/openclaw/blob/main/.agents/skills/openclaw-pr-maintainer/references/triage.md#discovery).
+
+For local ClawSweeper reviews, use the public skill from the ClawSweeper
+repository. [Local review setup](https://github.com/openclaw/clawsweeper/blob/main/.agents/skills/local-clawsweeper-review/SKILL.md).
+
 ## Quick Start
 
 The installer uses Node.js and its standard library. Omit `--target` to use
 the default directory. Explicit paths must contain a non-whitespace character.
-On Windows, run
-`node scripts/install-skills.cjs` with the same options as the Unix examples.
 Each installed skill declares its own runtime requirements.
 
 Clone the repo:
@@ -51,43 +89,43 @@ cd agent-skills
 List available skills:
 
 ```sh
-scripts/install-skills --list
+node scripts/install-skills.cjs --list
 ```
 
 Preview an install without changing files:
 
 ```sh
-scripts/install-skills --dry-run
+node scripts/install-skills.cjs --dry-run
 ```
 
 Install all skills into the default agent skill directory:
 
 ```sh
-scripts/install-skills
+node scripts/install-skills.cjs
 ```
 
 Install only selected skills:
 
 ```sh
-scripts/install-skills autoreview crabbox
+node scripts/install-skills.cjs autoreview crabbox
 ```
 
 Install somewhere else:
 
 ```sh
-scripts/install-skills --target ~/.codex/skills autoreview
+node scripts/install-skills.cjs --target ~/.codex/skills autoreview
 ```
 
 Use copies instead of symlinks:
 
 ```sh
-scripts/install-skills --mode copy --target ~/.agents/skills
+node scripts/install-skills.cjs --mode copy --target ~/.agents/skills
 ```
 
 Replace an existing installed skill:
 
 ```sh
-scripts/install-skills --force autoreview
+node scripts/install-skills.cjs --force autoreview
 ```
 
 Install targets must not contain or sit inside the source skills. The installer
@@ -126,8 +164,8 @@ Shared agent workflows: install or symlink https://github.com/openclaw/agent-ski
 
 ## Shared Autoreview
 
-Autoreview and its test harness require Python 3.11 or later.
-Install autoreview once with `node scripts/install-skills.cjs autoreview`. The
+This repository’s Autoreview helper and test harness require Python 3.11 or later.
+Install the shared skill once with `node scripts/install-skills.cjs autoreview`. The
 default `~/.agents/skills/autoreview` symlink serves every repository. On Windows,
 add `--mode copy` if directory symlinks are unavailable.
 
@@ -150,11 +188,14 @@ see [reversible byte escapes](skills/autoreview/references/git-and-context.md#le
 For pinned source archives, upgrade/rollback steps, and copy-versus-symlink
 identity limits, see [source installation](docs/RELEASING.md#installing-a-pinned-source).
 
-To compare installed helper content, run
-`python3 ~/.agents/skills/autoreview/scripts/autoreview --version` (use your
-custom install path when applicable). The output is `autoreview source-sha256:`
+To compare installed Python helper content, run
+`python3 ~/.agents/skills/autoreview/scripts/autoreview --version` (use your custom
+install path when applicable). The output is `autoreview source-sha256:`
 followed by the helper's SHA-256. It does not identify a release or the full skill
 and does not read configuration, invoke Git or a reviewer, or write reports.
+
+For the separately built native development CLI, use the skill exported by that
+build and check its [review receipt](skills/autoreview/references/diagnostics-and-results.md#native-cli-receipts).
 
 ## Zero-Setup Repos
 
@@ -175,36 +216,9 @@ without setup.
 
 ## Repository Layout
 
-```text
-skills/
-  agent-transcript/
-    SKILL.md
-    scripts/
-  autoreview/
-    SKILL.md
-    scripts/
-  behavior-validator/
-    SKILL.md
-    references/
-  beam/
-    README.md
-    SKILL.md
-    references/
-    scripts/
-  crabbox/
-    SKILL.md
-  handoff/
-    SKILL.md
-  session-viewer/
-    SKILL.md
-    scripts/
-scripts/
-  install-skills
-  validate-skills
-```
-
-Each skill lives in `skills/<name>/` and must contain `SKILL.md`. Helper scripts
-belong inside that skill's `scripts/` directory.
+Each skill lives in `skills/<name>/` and contains `SKILL.md`. Helper scripts
+live in that skill's `scripts/` directory. The root `scripts/` directory
+contains the catalog installer and validation commands.
 
 ## Validate
 

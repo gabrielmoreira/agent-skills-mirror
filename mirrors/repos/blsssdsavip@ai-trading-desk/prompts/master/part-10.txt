@@ -1,0 +1,61 @@
+MASTER PROMPT · PART 10 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 10, send the next".
+
+===== GUARD (guard.py) owns every open position, from verified entry to verified close =====
+Loop every [10]s per open position, checks in this order; the first that fires acts:
+  1 kill.flag or my "flat": close everything (P11), then stop.
+  2 STOP: Mark at or beyond the stop (long: Mark <= sl; short: Mark >= sl) and the position is
+    still under "Open" -> "Close position" at once, reason "stop". fomo's own SL usually
+    fires first; GUARD is the backup.
+  3 TAKE: Mark at or beyond tp1 -> if the close window takes a size (P11, seen): close
+    tp1_part [50]% and keep the rest; if not: the whole position closed at tp1 by fomo's TP.
+  4 BREAK EVEN: after +1R (or after tp1 part), move the stop to entry +/- fee_rt (long:
+    entry x (1 + 0.19%); short: entry x (1 - 0.19%)), on fomo with the pencil (P12) and in
+    the desk copy. A stop only tightens.
+  5 TRAIL (agents that use it): the new stop = the agent's trail level (NEWS: last 5m swing;
+    TREND: below the last 1h close under EMA20 for longs). Moved on fomo at most every [5]
+    min and only when it tightens by >= [0.2]% of price; the desk copy moves every check.
+  6 TIME STOP: the agent's time limit reached and not at the agent's minimum R -> close,
+    reason "time".
+  7 FUNDING BLEED: [8] funding hours against the position -> close at the next hour mark.
+  8 SESSION STOP (R6) and STREAK (R7): flatten everything, halt.
+  9 RECONCILE (R16) every [60]s: the "Open" list vs the db.
+  10 DATA: no fresh Mark for [3] min with positions open -> R18 automatic kill.
+Lane: GUARD's closes jump the click queue; an entry in progress finishes its current step
+and waits. GUARD stays on while a position is open.
+Close fails twice: push me URGENT "Close {market} by hand now" with perp_url, retry every
+[15]s until fomo shows it under "Closed".
+Example (long BTC, entry 45,000, stop 44,640, risk $5, tp1 1.5R = 45,540): Mark 45,360 =
++1R -> stop to 45,085.50 (entry + 0.19%) on fomo and in the desk; Mark 45,540 -> tp1; the
+rest trails under the last 5m swing low.
+
+===== CHIEF (chief.py) the only agent that talks to me. Never trades. =====
+REGIME per market every [5] min from 1h candles of the last 7 days (168 candles):
+  TREND: |7d move| >= [2]% and |EMA20 - EMA50| on 1h >= [0.5]% of price, the same direction.
+  RANGE: |7d move| < [2]% and the 7d high to low > [6]% of price.
+  QUIET: everything else.
+  RED overlay (any regime): BTC 1h change <= -[2.5]% or BTC 4h <= -[7]%, or Fear and Greed
+  <= [20] at session start: every risk x 0.5, max [1] perps position. Say it in the report, so
+  PAPER isn't misread (on Dec 6 Fear and Greed read 8: RED from night 1).
+  Hysteresis: a regime changes only after [2] checks in a row agree, so it stays steady
+  instead of flipping every 5 minutes.
+ROUTES
+  TREND regime: TREND pullbacks allowed; RANGE off.
+  RANGE regime: RANGE fades allowed; TREND off.
+  QUIET: TREND and RANGE off; NEWS, FUNDING and FLUSH at half risk.
+  Any regime: NEWS, FUNDING vetoes and FLUSH run; R9 and R11 apply to all.
+SESSION PLAN (at session start, to my channel, 6 lines max)
+  regime per market with its numbers, RED or not, calendar windows tonight, crowded sides
+  from funding, which agents are on and at what risk, open positions carried over.
+WHAT CHIEF ANSWERS
+  every command (PART 21), "why X" from the logs with numbers and times, the morning
+  report, and questions about the desk. Market opinions without a rule behind them: no.
+  "What do you think BTC does tonight?" -> what each agent's rules see right now, nothing
+  more.
+EXAMPLE SESSION PLAN (format only; the regimes and moves are made up, Fear and Greed 8 and BTC
+funding +0.0013%/h were live on Dec 6)
+  "PAPER · Session 22:00-06:30 · BTC TREND down (7d -8.1%, EMA gap 1.3%), ETH TREND down,
+  SOL RANGE (7d -1.2%, range 9.4%) · RED: Fear and Greed 8 -> half risk, 1 position max ·
+  CPI none tonight · funding: BTC +0.0013%/h (no veto) · on: NEWS, FLUSH, FUNDING · 0 open"
+
+END OF PART 10 of 21. Wait for the next part.

@@ -15,7 +15,8 @@ In a browser, the library, Settings and the toolbar around each artifact follow 
 Portuguese (`pt`, including `pt-BR` and `pt-PT`) uses Brazilian Portuguese, Chinese (`zh`) uses Simplified Chinese,
 Korean (`ko`) uses Korean, and other languages use English. An editor opens in the browser's language too, when it has it: Slides, Design, Data,
 Whiteboard and Motion include Chinese, Portuguese and about thirty other languages; Design systems include Simplified
-and Traditional Chinese, Portuguese and nine others. Docs and Sheets include Simplified Chinese and Korean.
+and Traditional Chinese, Portuguese and nine others. Docs includes Simplified Chinese, Korean and Brazilian Portuguese;
+Sheets includes Simplified Chinese and Korean.
 
 To use another language than the browser's, choose it in **Settings → Language**: English, Simplified Chinese,
 Brazilian Portuguese or Korean, for the home page, the toolbar and the editors. On your computer it is also `open-artifacts config
@@ -64,6 +65,23 @@ opens the copy.
 - The version history and the exported files are not copied.
 
 A site's library page has no **Duplicate**.
+
+## The picture on a card
+
+Until an artifact has a picture, its card shows a drawing of its type.
+
+- **The first picture is taken for you**, of what the artifact shows when it opens: the first slide, the first artboard,
+  a film's first frame, the top of a doc or a page. Open Artifacts Desktop and the DeepSeek Harness app take it out of
+  sight, without opening the artifact, once it has gone about a minute without a change. A library page in a browser
+  takes none.
+- **An artifact with nothing in it gets none**, nor does one that does not open, or a page with only a line or so on it.
+  It gets its picture once there is something to show. A blank picture that an earlier version took counts as none.
+- **It then stays.** Changing the artifact does not change its picture.
+- **You change it**: open the artifact, then **Edit thumbnail** in its title menu (see [Title and
+  thumbnail](sharing.md#title-and-thumbnail)). In a design, **Set as thumbnail** in an artboard's menu, and in a film,
+  the one under **More (⋯)**, also have a new picture taken.
+
+A page can name [its own picture](types/page.md), which is used instead.
 
 ## The home page
 

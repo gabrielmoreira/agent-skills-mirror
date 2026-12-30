@@ -8,6 +8,74 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.41.0] - 2026-12-30
+
+Docs now speaks Brazilian Portuguese, and imported PowerPoint slides keep more of their original formatting.
+
+### Added
+
+- Docs opens in Brazilian Portuguese when you choose Portuguese in Settings or use a Portuguese browser or app. Thanks to Gustavo Sacchi (#229).
+
+### Changed
+
+- Docs finds accented entries in the slash and @ menus even when you omit accents. Try `/titulo` or `@amanha`.
+- Design improves canvas editing and exports. Prototype view hides the artboard title and controls so you can see the screen on its own.
+- Whiteboard improves drawing and editing and updates the emoji stickers.
+
+### Fixed
+
+- Slides preserves text placement, font weight, shapes and titles more accurately when importing PowerPoint files.
+- Whiteboard shows comments only on the page where you left them.
+- Design System resumes saving automatically when the server comes back online.
+- Desktop and other Electron hosts keep a local copy after publishing (#230).
+
+### Integrators
+
+- Whiteboard page links accept 12 lowercase hexadecimal digits after `#page-`, including IDs that start with a digit.
+- The Shell accepts an optional `tall` object on `embed_size` messages with a numeric height. It describes the aspect ratio (`shape`), side margins (`across`) and available vertical space (`room`). Existing height-only messages still work.
+
+## [0.40.5] - 2026-12-29
+
+Pages open faster in large libraries, thumbnails stay in place, and owners can read agent replies on the site.
+
+### Changed
+
+- Desktop and DSH wait for visible content and a minute without edits before capturing a thumbnail. It stays until you replace it. Shared links still preview the shared version.
+
+### Fixed
+
+- Opening an artifact no longer waits for the daemon to finish listing a large library.
+- The Ask pane on a site now shows owners the answers to questions they asked there, even after a reload or in another browser ([#228](https://github.com/openartifactsai/open-artifacts/issues/228)).
+
+### Integrators
+
+- Sites that advertise `features.replies` receive `reply` and `repliedAt` in `link.requests`. Catalog migration 23 stores up to 50 settled requests per artifact for seven days. Only the owner can read the conversation.
+
+## [0.40.4] - 2026-12-29
+
+Open pages resume saving after a service restart, large documents sync in smaller requests, and Docs tables can show trends and key figures.
+
+### Added
+
+- Docs table cells can display sparklines and large numbers. Hover over a drawing to see what a mark represents, select it to comment or react, and click a label to edit it in place.
+
+### Changed
+
+- Docs tables fill the text width by default. Drag an interior divider to resize the two adjacent columns.
+- Docs splits large saves across requests and cleans up unused data.
+
+### Fixed
+
+- Pages reconnect after a service restart, including Desktop tabs with unsaved edits. Apps starting together share one daemon.
+- All comments opens threads even after the item they refer to has been deleted.
+- Docs charts leave room for Chinese, Japanese and Korean legend text, use round tick values on automatic linear axes and keep labels clear of bubbles.
+- On Windows, Antigravity can wake an idle conversation or start a new one from an artifact page.
+
+### Integrators
+
+- Embedded views keep the last early `goto` request until the editor is ready. Apps can restore a saved position in `onReady`.
+- Agents with their own tools can request the short skill with `form: "entry"`. Set `OPEN_ARTIFACTS_PLUGIN=off` to disable the bundled plugin for one session in supported apps.
+
 ## [0.40.3] - 2026-12-28
 
 Orca agents are woken in chats and in every workspace, an app that carries Open Artifacts can show it in its own language and pack only the types it offers, and agents read Sheets formulas right in every locale.
@@ -2134,6 +2202,9 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.41.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.5...v0.41.0
+[0.40.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.4...v0.40.5
+[0.40.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.3...v0.40.4
 [0.40.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.2...v0.40.3
 [0.40.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.1...v0.40.2
 [0.40.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.0...v0.40.1

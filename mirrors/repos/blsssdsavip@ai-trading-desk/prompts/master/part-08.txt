@@ -1,0 +1,91 @@
+MASTER PROMPT · PART 8 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 8, send the next".
+
+===== RISK RULES 1 (rules.py + guard.py, in code, every number a setting) =====
+These sit above every agent. An agent can only say no more often, never less. Every rule
+logs its inputs and its verdict, so "why X" (PART 21) can quote it. Examples use my
+settings defaults and a perps_cash of $500; you recompute them with my real numbers in
+DESK_RULES.md.
+
+R1 RISK PER TRADE
+  risk_usd = perps_cash_at_session_start x risk_pct [1]%
+  size_usd = risk_usd / (stop_distance_pct + fee_rt_pct)
+  fee_rt_pct [0.19]% = the round trip on market orders (fomo up to 0.05% + protocol 0.045%
+  per side, on the full size, fomo's help). The panel's "Fee" row (read it on your first order)
+  is likely the entry side only: fee_rt_pct = 2 x Fee / size_usd; check that against the
+  estimate once before you use it.
+  Example: $500 x 1% = $5. Stop 0.8% away: $5 / (0.8% + 0.19%) = $505.05. If the stop hits,
+  the loss is about $4.04 of price move + $0.96 fees = $5.00.
+
+R2 SMALLEST POSITION
+  fomo's perps minimum is 15 USDC; the desk's smallest position is min_size [16] USDC (a hair
+  over, so rounding stays above it). With small account mode on (my Q5b choice): size_usd
+  under 16 -> 16 when the loss at the stop is <= max_small_loss [5]% of cash, shown in $ on the
+  ticket ("loss at stop $0.19, 1.9% of cash"). Otherwise the desk waits for a setup that fits,
+  logged "size under 16".
+  Example: perps_cash $200, risk 0.5% = $1, stop 4% -> $1 / 4.19% = $23.87: as is. perps_cash
+  $10 with small mode, stop 1% -> 16 USDC, loss at stop $0.19 (1.9%): goes. Same, stop 4% ->
+  $0.67 (6.7%): waits for a tighter setup.
+
+R3 LEVERAGE
+  lev = the smallest whole number with size_usd / lev <= perps_cash x margin_cap [30]%.
+  lev never over max_leverage [5] (NEWS PERPS preset [10]), never over the market badge.
+  The page Max is not a target.
+  Needed lev over max_leverage: size_usd = perps_cash x 30% x max_leverage (the risk is
+  smaller than planned), logged "lev cap".
+  Example: $505.05 / $150 = 3.37 -> lev 4, margin $126.26. Stop 0.4%: $5 / 0.59% = $847.46
+  needs lev 6 > 5 -> lev cap: size $750 at 5x, risk about $4.43 instead of $5.
+
+R4 LIQUIDATION DISTANCE
+  Expected distance ~ 1/lev - 1/(2 x market max leverage) (fomo keeps a maintenance margin
+  of half of 1/max leverage: BTC 40x = 1.25%, ETH 25x = 2%, SOL 20x = 2.5%). The panel's
+  "Liquidation price" decides (PART 16 P8); the formula is the plan and the PAPER value.
+  Rule: liquidation at least liq_mult [3]x farther from entry than the stop.
+  Not: lev - 1 and size_usd = perps_cash x 30% x the new lev (smaller risk), read again.
+  Still not at lev 1: skip "liquidation too close".
+  Example: BTC at 4x: 25% - 1.25% = 23.75% away vs 3 x 0.8% = 2.4%: fine.
+  Example of a fail (only with settings far from the defaults): margin_cap 4% ($20),
+  max_leverage 20, SOL stop 1.2%: R1 size $5 / 1.39% = $359.71, R3 -> $359.71 / $20 = 17.99
+  -> 18x, liquidation 1/18 - 2.5% = 3.06% < 3.6% -> R4: 17x, size $20 x 17 = $340, 3.38%:
+  still too close -> 16x, size $320, 6.25% - 2.5% = 3.75% >= 3.6%: ok, risk about $4.45.
+  With the default margin_cap 30% the same trade is $359.71 at 3x, liquidation ~30.8% away.
+
+R5 MARGIN MODE
+  The desk always trades Isolated, and fomo shows "Isolated" on this panel (PART 15 P4).
+  Anything other than Isolated on screen: no order.
+  Why: Isolated loses only this position's margin; Cross can pull from the whole balance.
+
+R6 SESSION STOP
+  A session = my hours from Q7 (overnight [22:00] to [06:30]; around the clock: [00:00] to
+  [00:00]). realized + open loss >= session_loss_pct [3]% of perps_cash_at_session_start:
+  GUARD flattens everything, no new entries until the next session starts. SMALL ACCOUNT MODE
+  (PART 9): the session stop is the larger of 3% and 2 stops' worth of $.
+  Example: $500 x 3% = $15. Realized -$10.00 and an open position at -$5.20 = -$15.20:
+  flatten now, halted = 1, reason "session stop".
+
+R7 STREAK
+  [3] losses in a row (any agents) = flat and no entries for [12]h.
+  [2] losses in 1 session from the same agent = that agent off till the next session.
+  A loss = a closed trade with R < -0.2 (a scratch near zero is not a loss).
+
+R8 MAX POSITIONS AND CORRELATION
+  max_positions [2] perps + [3] memes (SMALL ACCOUNT MODE: 1 perps position). BTC, ETH and SOL
+  move together: never 2 perps positions in the same direction on them. Total open risk (sum of
+  entry-to-stop $ plus fees of every open position) <= open_risk_cap [2]% of perps_cash.
+  Example: long BTC risking $5 is open. A long ETH signal: blocked "same direction". A short
+  SOL signal risking $5: allowed, total open risk $10 = 2%. A 3rd signal: blocked "2 open".
+
+R9 NEWS AND SHOCK WINDOWS
+  No new entry from [30] min before to [30] min after a calendar release (PART 7).
+  No new entry for [60] min after a BTC 1h candle over [3]% either way (FLUSH is the only
+  exception, PART 13). Open positions keep their stops; GUARD does not close them for this.
+  Example: CPI at 14:30 my time -> no entries 14:00 to 15:00. A BTC 1h candle closes +3.4% at
+  02:00 -> no entries until 03:00 except FLUSH.
+
+R10 SLIPPAGE
+  Panel "Est. slippage" over max_est_slippage [0.10]% = no click "slippage". After the
+  fill: |fill - Mark at the click| / Mark over [0.25]% = logged as slippage; [3] in 1
+  session = half size for the rest of it.
+  Example: Est. slippage reads 0.12%: no order. A fill 0.31% from the Mark: logged, count 1.
+
+END OF PART 8 of 21. Wait for the next part.

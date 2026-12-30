@@ -116,8 +116,9 @@ Asked to stop, the engine finishes the runs it is in the middle of, as the serve
 serving for `SHUTDOWN_KEEP_SERVING_SECONDS` (0 unless set) while a load balancer stops sending it
 new runs, then stops taking connections and lets the runs under way finish for at most
 `SHUTDOWN_DRAIN_SECONDS` (6 unless set, so it fits inside the ten seconds `docker stop` gives). A
-run still going then is cut, and the server carries it on from where it was. The Helm chart sets
-both, and a termination grace period that covers them.
+connection it has already taken that hasn't sent its run yet has up to five of those seconds to send
+it, and the run is answered. A run still going when the time is up is cut, and the server carries it
+on from where it was. The Helm chart sets both, and a termination grace period that covers them.
 
 `OPENBOT_DEFAULT_BOT_ENGINE=built-in` puts every Bot back on the server's built-in agent, for a
 deployment that does not run the engine.
@@ -245,10 +246,11 @@ and offers nobody anything for being on it. Remove it, and name the organization
 work in in `OPENBOT_TEST_ORGANIZATIONS` instead.
 
 The component catalogue has separate per-Bot grants. Its sortable data table (`showTable`),
-interactive form (`askForm`), and other compiled or playground-authored components remain governed
-by those grants. In Admin → Playground, edit a draft and its sample arguments, preview it, then
-publish it for Bots to use. Only published code renders in conversations and the administrator's
-gallery; invalid JSON blocks saving and publishing.
+interactive form (`askForm`), and other compiled components and the ones an admin writes remain
+governed by those grants. To write one, open Admin → UI components and press **New UI component**:
+edit a draft and its sample arguments, preview it, then publish it for Bots to use. Only published
+code renders in conversations and the administrator's gallery; invalid JSON blocks saving and
+publishing.
 
 Generated HTML runs without the app's session or same-origin access to its data. It can load
 libraries from a CDN; deployments that prohibit that browser traffic can disable generated UI.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `0x0funky/agent-sprite-forge` — 26 default patterns, 0 followed patterns, 239 file(s) materialized.
+Mirror of `0x0funky/agent-sprite-forge` — 26 default patterns, 0 followed patterns, 242 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `0x0funky/agent-sprite-forge` — 26 default patterns, 0 followed patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 239 |
+| Files         | 242 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -221,83 +221,86 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 160 | ✓ | [`skills/generate2dsprite/references/engine-export.md`](skills/generate2dsprite/references/engine-export.md) |
 | 161 | ✓ | [`skills/generate2dsprite/references/frames-and-clips.md`](skills/generate2dsprite/references/frames-and-clips.md) |
 | 162 | ✓ | [`skills/generate2dsprite/references/hibit.md`](skills/generate2dsprite/references/hibit.md) |
-| 163 | ✓ | [`skills/generate2dsprite/references/master-still.md`](skills/generate2dsprite/references/master-still.md) |
-| 164 | ✓ | [`skills/generate2dsprite/references/modes.md`](skills/generate2dsprite/references/modes.md) |
-| 165 | ✓ | [`skills/generate2dsprite/references/painted-motion.md`](skills/generate2dsprite/references/painted-motion.md) |
-| 166 | ✓ | [`skills/generate2dsprite/references/palette-and-pixels.md`](skills/generate2dsprite/references/palette-and-pixels.md) |
-| 167 | ✓ | [`skills/generate2dsprite/references/pixel-looks.md`](skills/generate2dsprite/references/pixel-looks.md) |
-| 168 | ✓ | [`skills/generate2dsprite/references/processing.md`](skills/generate2dsprite/references/processing.md) |
-| 169 | ✓ | [`skills/generate2dsprite/references/prompt-rules.md`](skills/generate2dsprite/references/prompt-rules.md) |
-| 170 | ✓ | [`skills/generate2dsprite/references/runtime-integration.md`](skills/generate2dsprite/references/runtime-integration.md) |
-| 171 | ✓ | [`skills/generate2dsprite/references/schemas/common.schema.json`](skills/generate2dsprite/references/schemas/common.schema.json) |
-| 172 | ✓ | [`skills/generate2dsprite/references/schemas/host.schema.json`](skills/generate2dsprite/references/schemas/host.schema.json) |
-| 173 | ✓ | [`skills/generate2dsprite/references/schemas/sprite.schema.json`](skills/generate2dsprite/references/schemas/sprite.schema.json) |
-| 174 | ✓ | [`skills/generate2dsprite/references/turning-things.md`](skills/generate2dsprite/references/turning-things.md) |
-| 175 | ✓ | [`skills/generate2dsprite/references/video-handoff.md`](skills/generate2dsprite/references/video-handoff.md) |
-| 176 | ✓ | [`skills/generate2dsprite/scripts/assemble_frames.py`](skills/generate2dsprite/scripts/assemble_frames.py) |
-| 177 | ✓ | [`skills/generate2dsprite/scripts/breakable_parts.py`](skills/generate2dsprite/scripts/breakable_parts.py) |
-| 178 | ✓ | [`skills/generate2dsprite/scripts/build_animation_clips.py`](skills/generate2dsprite/scripts/build_animation_clips.py) |
-| 179 | ✓ | [`skills/generate2dsprite/scripts/eight_ways.py`](skills/generate2dsprite/scripts/eight_ways.py) |
-| 180 | ✓ | [`skills/generate2dsprite/scripts/export_engine.py`](skills/generate2dsprite/scripts/export_engine.py) |
-| 181 | ✓ | [`skills/generate2dsprite/scripts/forge_av.py`](skills/generate2dsprite/scripts/forge_av.py) |
-| 182 | ✓ | [`skills/generate2dsprite/scripts/forge_core.py`](skills/generate2dsprite/scripts/forge_core.py) |
-| 183 | ✓ | [`skills/generate2dsprite/scripts/forge_hibit.py`](skills/generate2dsprite/scripts/forge_hibit.py) |
-| 184 | ✓ | [`skills/generate2dsprite/scripts/forge_index.py`](skills/generate2dsprite/scripts/forge_index.py) |
-| 185 | ✓ | [`skills/generate2dsprite/scripts/forge_matte.py`](skills/generate2dsprite/scripts/forge_matte.py) |
-| 186 | ✓ | [`skills/generate2dsprite/scripts/forge_palette.py`](skills/generate2dsprite/scripts/forge_palette.py) |
-| 187 | ✓ | [`skills/generate2dsprite/scripts/forge_pixelgrid.py`](skills/generate2dsprite/scripts/forge_pixelgrid.py) |
-| 188 | ✓ | [`skills/generate2dsprite/scripts/fx_pixelfx.py`](skills/generate2dsprite/scripts/fx_pixelfx.py) |
-| 189 | ✓ | [`skills/generate2dsprite/scripts/generate2dsprite.py`](skills/generate2dsprite/scripts/generate2dsprite.py) |
-| 190 | ✓ | [`skills/generate2dsprite/scripts/hibit_fx.py`](skills/generate2dsprite/scripts/hibit_fx.py) |
-| 191 | ✓ | [`skills/generate2dsprite/scripts/key_poses.py`](skills/generate2dsprite/scripts/key_poses.py) |
-| 192 | ✓ | [`skills/generate2dsprite/scripts/make_anchor_layout.py`](skills/generate2dsprite/scripts/make_anchor_layout.py) |
-| 193 | ✓ | [`skills/generate2dsprite/scripts/make_layout_guide.py`](skills/generate2dsprite/scripts/make_layout_guide.py) |
-| 194 | ✓ | [`skills/generate2dsprite/scripts/master_still.py`](skills/generate2dsprite/scripts/master_still.py) |
-| 195 | ✓ | [`skills/generate2dsprite/scripts/painted_motion.py`](skills/generate2dsprite/scripts/painted_motion.py) |
-| 196 | ✓ | [`skills/generate2dsprite/scripts/palette_tool.py`](skills/generate2dsprite/scripts/palette_tool.py) |
-| 197 | ✓ | [`skills/generate2dsprite/scripts/pixel_edit.py`](skills/generate2dsprite/scripts/pixel_edit.py) |
-| 198 | ✓ | [`skills/generate2dsprite/scripts/pixel_look.py`](skills/generate2dsprite/scripts/pixel_look.py) |
-| 199 | ✓ | [`skills/generate2dsprite/scripts/pixel_reduce.py`](skills/generate2dsprite/scripts/pixel_reduce.py) |
-| 200 | ✓ | [`skills/generate2dsprite/scripts/plan_guide.py`](skills/generate2dsprite/scripts/plan_guide.py) |
-| 201 | ✓ | [`skills/generate2dsprite/scripts/scale_frames.py`](skills/generate2dsprite/scripts/scale_frames.py) |
-| 202 | ✓ | [`skills/generate2dsprite/scripts/sheet_qc.py`](skills/generate2dsprite/scripts/sheet_qc.py) |
-| 203 | ✓ | [`skills/generate2dsprite/scripts/solid_forms.py`](skills/generate2dsprite/scripts/solid_forms.py) |
-| 204 | ✓ | [`skills/generate2dsprite/SKILL.md`](skills/generate2dsprite/SKILL.md) |
-| 205 | ✓ | [`skills/video2dsprite/agents/openai.yaml`](skills/video2dsprite/agents/openai.yaml) |
-| 206 | ✓ | [`skills/video2dsprite/references/animation-review.md`](skills/video2dsprite/references/animation-review.md) |
-| 207 | ✓ | [`skills/video2dsprite/references/finishing.md`](skills/video2dsprite/references/finishing.md) |
-| 208 | ✓ | [`skills/video2dsprite/references/matte.md`](skills/video2dsprite/references/matte.md) |
-| 209 | ✓ | [`skills/video2dsprite/references/motion-prompts.md`](skills/video2dsprite/references/motion-prompts.md) |
-| 210 | ✓ | [`skills/video2dsprite/references/packed-alpha-runtime.js`](skills/video2dsprite/references/packed-alpha-runtime.js) |
-| 211 | ✓ | [`skills/video2dsprite/references/pipeline.md`](skills/video2dsprite/references/pipeline.md) |
-| 212 | ✓ | [`skills/video2dsprite/references/prompt-rules.md`](skills/video2dsprite/references/prompt-rules.md) |
-| 213 | ✓ | [`skills/video2dsprite/references/runtime/forge-runtime.mjs`](skills/video2dsprite/references/runtime/forge-runtime.mjs) |
-| 214 | ✓ | [`skills/video2dsprite/references/runtime/packed-alpha-webgl.mjs`](skills/video2dsprite/references/runtime/packed-alpha-webgl.mjs) |
-| 215 | ✓ | [`skills/video2dsprite/references/schemas/common.schema.json`](skills/video2dsprite/references/schemas/common.schema.json) |
-| 216 | ✓ | [`skills/video2dsprite/references/schemas/host.schema.json`](skills/video2dsprite/references/schemas/host.schema.json) |
-| 217 | ✓ | [`skills/video2dsprite/references/schemas/video.schema.json`](skills/video2dsprite/references/schemas/video.schema.json) |
-| 218 | ✓ | [`skills/video2dsprite/references/sprite-set.md`](skills/video2dsprite/references/sprite-set.md) |
-| 219 | ✓ | [`skills/video2dsprite/scripts/animation_review.py`](skills/video2dsprite/scripts/animation_review.py) |
-| 220 | ✓ | [`skills/video2dsprite/scripts/colour_lock.py`](skills/video2dsprite/scripts/colour_lock.py) |
-| 221 | ✓ | [`skills/video2dsprite/scripts/engine_export.py`](skills/video2dsprite/scripts/engine_export.py) |
-| 222 | ✓ | [`skills/video2dsprite/scripts/finish_frames.py`](skills/video2dsprite/scripts/finish_frames.py) |
-| 223 | ✓ | [`skills/video2dsprite/scripts/forge_av.py`](skills/video2dsprite/scripts/forge_av.py) |
-| 224 | ✓ | [`skills/video2dsprite/scripts/forge_core.py`](skills/video2dsprite/scripts/forge_core.py) |
-| 225 | ✓ | [`skills/video2dsprite/scripts/forge_hibit.py`](skills/video2dsprite/scripts/forge_hibit.py) |
-| 226 | ✓ | [`skills/video2dsprite/scripts/forge_index.py`](skills/video2dsprite/scripts/forge_index.py) |
-| 227 | ✓ | [`skills/video2dsprite/scripts/forge_matte.py`](skills/video2dsprite/scripts/forge_matte.py) |
-| 228 | ✓ | [`skills/video2dsprite/scripts/forge_palette.py`](skills/video2dsprite/scripts/forge_palette.py) |
-| 229 | ✓ | [`skills/video2dsprite/scripts/forge_pixelgrid.py`](skills/video2dsprite/scripts/forge_pixelgrid.py) |
-| 230 | ✓ | [`skills/video2dsprite/scripts/forge_schema.py`](skills/video2dsprite/scripts/forge_schema.py) |
-| 231 | ✓ | [`skills/video2dsprite/scripts/gait_loop.py`](skills/video2dsprite/scripts/gait_loop.py) |
-| 232 | ✓ | [`skills/video2dsprite/scripts/pixel_motion.py`](skills/video2dsprite/scripts/pixel_motion.py) |
-| 233 | ✓ | [`skills/video2dsprite/scripts/prepare_i2v_input.py`](skills/video2dsprite/scripts/prepare_i2v_input.py) |
-| 234 | ✓ | [`skills/video2dsprite/scripts/register_clip.py`](skills/video2dsprite/scripts/register_clip.py) |
-| 235 | ✓ | [`skills/video2dsprite/scripts/retime.py`](skills/video2dsprite/scripts/retime.py) |
-| 236 | ✓ | [`skills/video2dsprite/scripts/sprite_set.py`](skills/video2dsprite/scripts/sprite_set.py) |
-| 237 | ✓ | [`skills/video2dsprite/scripts/validate_animation.py`](skills/video2dsprite/scripts/validate_animation.py) |
-| 238 | ✓ | [`skills/video2dsprite/scripts/video2dsprite.py`](skills/video2dsprite/scripts/video2dsprite.py) |
-| 239 | ✓ | [`skills/video2dsprite/SKILL.md`](skills/video2dsprite/SKILL.md) |
+| 163 | ✓ | [`skills/generate2dsprite/references/living-idle.md`](skills/generate2dsprite/references/living-idle.md) |
+| 164 | ✓ | [`skills/generate2dsprite/references/master-still.md`](skills/generate2dsprite/references/master-still.md) |
+| 165 | ✓ | [`skills/generate2dsprite/references/modes.md`](skills/generate2dsprite/references/modes.md) |
+| 166 | ✓ | [`skills/generate2dsprite/references/painted-motion.md`](skills/generate2dsprite/references/painted-motion.md) |
+| 167 | ✓ | [`skills/generate2dsprite/references/palette-and-pixels.md`](skills/generate2dsprite/references/palette-and-pixels.md) |
+| 168 | ✓ | [`skills/generate2dsprite/references/pixel-looks.md`](skills/generate2dsprite/references/pixel-looks.md) |
+| 169 | ✓ | [`skills/generate2dsprite/references/processing.md`](skills/generate2dsprite/references/processing.md) |
+| 170 | ✓ | [`skills/generate2dsprite/references/prompt-rules.md`](skills/generate2dsprite/references/prompt-rules.md) |
+| 171 | ✓ | [`skills/generate2dsprite/references/runtime-integration.md`](skills/generate2dsprite/references/runtime-integration.md) |
+| 172 | ✓ | [`skills/generate2dsprite/references/schemas/common.schema.json`](skills/generate2dsprite/references/schemas/common.schema.json) |
+| 173 | ✓ | [`skills/generate2dsprite/references/schemas/host.schema.json`](skills/generate2dsprite/references/schemas/host.schema.json) |
+| 174 | ✓ | [`skills/generate2dsprite/references/schemas/sprite.schema.json`](skills/generate2dsprite/references/schemas/sprite.schema.json) |
+| 175 | ✓ | [`skills/generate2dsprite/references/turning-things.md`](skills/generate2dsprite/references/turning-things.md) |
+| 176 | ✓ | [`skills/generate2dsprite/references/video-handoff.md`](skills/generate2dsprite/references/video-handoff.md) |
+| 177 | ✓ | [`skills/generate2dsprite/scripts/assemble_frames.py`](skills/generate2dsprite/scripts/assemble_frames.py) |
+| 178 | ✓ | [`skills/generate2dsprite/scripts/breakable_parts.py`](skills/generate2dsprite/scripts/breakable_parts.py) |
+| 179 | ✓ | [`skills/generate2dsprite/scripts/build_animation_clips.py`](skills/generate2dsprite/scripts/build_animation_clips.py) |
+| 180 | ✓ | [`skills/generate2dsprite/scripts/eight_ways.py`](skills/generate2dsprite/scripts/eight_ways.py) |
+| 181 | ✓ | [`skills/generate2dsprite/scripts/export_engine.py`](skills/generate2dsprite/scripts/export_engine.py) |
+| 182 | ✓ | [`skills/generate2dsprite/scripts/forge_av.py`](skills/generate2dsprite/scripts/forge_av.py) |
+| 183 | ✓ | [`skills/generate2dsprite/scripts/forge_core.py`](skills/generate2dsprite/scripts/forge_core.py) |
+| 184 | ✓ | [`skills/generate2dsprite/scripts/forge_hibit.py`](skills/generate2dsprite/scripts/forge_hibit.py) |
+| 185 | ✓ | [`skills/generate2dsprite/scripts/forge_index.py`](skills/generate2dsprite/scripts/forge_index.py) |
+| 186 | ✓ | [`skills/generate2dsprite/scripts/forge_matte.py`](skills/generate2dsprite/scripts/forge_matte.py) |
+| 187 | ✓ | [`skills/generate2dsprite/scripts/forge_palette.py`](skills/generate2dsprite/scripts/forge_palette.py) |
+| 188 | ✓ | [`skills/generate2dsprite/scripts/forge_pixelgrid.py`](skills/generate2dsprite/scripts/forge_pixelgrid.py) |
+| 189 | ✓ | [`skills/generate2dsprite/scripts/fx_pixelfx.py`](skills/generate2dsprite/scripts/fx_pixelfx.py) |
+| 190 | ✓ | [`skills/generate2dsprite/scripts/generate2dsprite.py`](skills/generate2dsprite/scripts/generate2dsprite.py) |
+| 191 | ✓ | [`skills/generate2dsprite/scripts/hibit_fx.py`](skills/generate2dsprite/scripts/hibit_fx.py) |
+| 192 | ✓ | [`skills/generate2dsprite/scripts/key_poses.py`](skills/generate2dsprite/scripts/key_poses.py) |
+| 193 | ✓ | [`skills/generate2dsprite/scripts/living_idle.py`](skills/generate2dsprite/scripts/living_idle.py) |
+| 194 | ✓ | [`skills/generate2dsprite/scripts/make_anchor_layout.py`](skills/generate2dsprite/scripts/make_anchor_layout.py) |
+| 195 | ✓ | [`skills/generate2dsprite/scripts/make_layout_guide.py`](skills/generate2dsprite/scripts/make_layout_guide.py) |
+| 196 | ✓ | [`skills/generate2dsprite/scripts/master_still.py`](skills/generate2dsprite/scripts/master_still.py) |
+| 197 | ✓ | [`skills/generate2dsprite/scripts/painted_motion.py`](skills/generate2dsprite/scripts/painted_motion.py) |
+| 198 | ✓ | [`skills/generate2dsprite/scripts/palette_tool.py`](skills/generate2dsprite/scripts/palette_tool.py) |
+| 199 | ✓ | [`skills/generate2dsprite/scripts/pixel_edit.py`](skills/generate2dsprite/scripts/pixel_edit.py) |
+| 200 | ✓ | [`skills/generate2dsprite/scripts/pixel_look.py`](skills/generate2dsprite/scripts/pixel_look.py) |
+| 201 | ✓ | [`skills/generate2dsprite/scripts/pixel_reduce.py`](skills/generate2dsprite/scripts/pixel_reduce.py) |
+| 202 | ✓ | [`skills/generate2dsprite/scripts/plan_guide.py`](skills/generate2dsprite/scripts/plan_guide.py) |
+| 203 | ✓ | [`skills/generate2dsprite/scripts/scale_frames.py`](skills/generate2dsprite/scripts/scale_frames.py) |
+| 204 | ✓ | [`skills/generate2dsprite/scripts/sheet_qc.py`](skills/generate2dsprite/scripts/sheet_qc.py) |
+| 205 | ✓ | [`skills/generate2dsprite/scripts/solid_forms.py`](skills/generate2dsprite/scripts/solid_forms.py) |
+| 206 | ✓ | [`skills/generate2dsprite/SKILL.md`](skills/generate2dsprite/SKILL.md) |
+| 207 | ✓ | [`skills/video2dsprite/agents/openai.yaml`](skills/video2dsprite/agents/openai.yaml) |
+| 208 | ✓ | [`skills/video2dsprite/references/animation-review.md`](skills/video2dsprite/references/animation-review.md) |
+| 209 | ✓ | [`skills/video2dsprite/references/finishing.md`](skills/video2dsprite/references/finishing.md) |
+| 210 | ✓ | [`skills/video2dsprite/references/matte.md`](skills/video2dsprite/references/matte.md) |
+| 211 | ✓ | [`skills/video2dsprite/references/motion-prompts.md`](skills/video2dsprite/references/motion-prompts.md) |
+| 212 | ✓ | [`skills/video2dsprite/references/packed-alpha-runtime.js`](skills/video2dsprite/references/packed-alpha-runtime.js) |
+| 213 | ✓ | [`skills/video2dsprite/references/pipeline.md`](skills/video2dsprite/references/pipeline.md) |
+| 214 | ✓ | [`skills/video2dsprite/references/prompt-rules.md`](skills/video2dsprite/references/prompt-rules.md) |
+| 215 | ✓ | [`skills/video2dsprite/references/runtime/forge-runtime.mjs`](skills/video2dsprite/references/runtime/forge-runtime.mjs) |
+| 216 | ✓ | [`skills/video2dsprite/references/runtime/packed-alpha-webgl.mjs`](skills/video2dsprite/references/runtime/packed-alpha-webgl.mjs) |
+| 217 | ✓ | [`skills/video2dsprite/references/schemas/common.schema.json`](skills/video2dsprite/references/schemas/common.schema.json) |
+| 218 | ✓ | [`skills/video2dsprite/references/schemas/host.schema.json`](skills/video2dsprite/references/schemas/host.schema.json) |
+| 219 | ✓ | [`skills/video2dsprite/references/schemas/video.schema.json`](skills/video2dsprite/references/schemas/video.schema.json) |
+| 220 | ✓ | [`skills/video2dsprite/references/sprite-set.md`](skills/video2dsprite/references/sprite-set.md) |
+| 221 | ✓ | [`skills/video2dsprite/scripts/animation_review.py`](skills/video2dsprite/scripts/animation_review.py) |
+| 222 | ✓ | [`skills/video2dsprite/scripts/colour_lock.py`](skills/video2dsprite/scripts/colour_lock.py) |
+| 223 | ✓ | [`skills/video2dsprite/scripts/engine_export.py`](skills/video2dsprite/scripts/engine_export.py) |
+| 224 | ✓ | [`skills/video2dsprite/scripts/finish_frames.py`](skills/video2dsprite/scripts/finish_frames.py) |
+| 225 | ✓ | [`skills/video2dsprite/scripts/forge_av.py`](skills/video2dsprite/scripts/forge_av.py) |
+| 226 | ✓ | [`skills/video2dsprite/scripts/forge_core.py`](skills/video2dsprite/scripts/forge_core.py) |
+| 227 | ✓ | [`skills/video2dsprite/scripts/forge_hibit.py`](skills/video2dsprite/scripts/forge_hibit.py) |
+| 228 | ✓ | [`skills/video2dsprite/scripts/forge_index.py`](skills/video2dsprite/scripts/forge_index.py) |
+| 229 | ✓ | [`skills/video2dsprite/scripts/forge_matte.py`](skills/video2dsprite/scripts/forge_matte.py) |
+| 230 | ✓ | [`skills/video2dsprite/scripts/forge_palette.py`](skills/video2dsprite/scripts/forge_palette.py) |
+| 231 | ✓ | [`skills/video2dsprite/scripts/forge_pixelgrid.py`](skills/video2dsprite/scripts/forge_pixelgrid.py) |
+| 232 | ✓ | [`skills/video2dsprite/scripts/forge_schema.py`](skills/video2dsprite/scripts/forge_schema.py) |
+| 233 | ✓ | [`skills/video2dsprite/scripts/gait_loop.py`](skills/video2dsprite/scripts/gait_loop.py) |
+| 234 | ✓ | [`skills/video2dsprite/scripts/pixel_motion.py`](skills/video2dsprite/scripts/pixel_motion.py) |
+| 235 | ✓ | [`skills/video2dsprite/scripts/prepare_i2v_input.py`](skills/video2dsprite/scripts/prepare_i2v_input.py) |
+| 236 | ✓ | [`skills/video2dsprite/scripts/preview_gif.py`](skills/video2dsprite/scripts/preview_gif.py) |
+| 237 | ✓ | [`skills/video2dsprite/scripts/register_clip.py`](skills/video2dsprite/scripts/register_clip.py) |
+| 238 | ✓ | [`skills/video2dsprite/scripts/retime.py`](skills/video2dsprite/scripts/retime.py) |
+| 239 | ✓ | [`skills/video2dsprite/scripts/sprite_set.py`](skills/video2dsprite/scripts/sprite_set.py) |
+| 240 | ✓ | [`skills/video2dsprite/scripts/validate_animation.py`](skills/video2dsprite/scripts/validate_animation.py) |
+| 241 | ✓ | [`skills/video2dsprite/scripts/video2dsprite.py`](skills/video2dsprite/scripts/video2dsprite.py) |
+| 242 | ✓ | [`skills/video2dsprite/SKILL.md`](skills/video2dsprite/SKILL.md) |
 
 ---
 

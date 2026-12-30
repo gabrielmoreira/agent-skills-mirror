@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 51 file(s) materialized.
+Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 53 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `BaaRai/ARTEX` — 26 default patterns, 0 followed patterns, 51 file(s
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 51 |
+| Files         | 53 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -89,27 +89,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 28 | ✓ | [`skills/finding-evidence/SKILL.md`](skills/finding-evidence/SKILL.md) |
 | 29 | ✓ | [`skills/ghidra/SKILL.md`](skills/ghidra/SKILL.md) |
 | 30 | ✓ | [`skills/greybox-source/scripts/extract_source_surface.py`](skills/greybox-source/scripts/extract_source_surface.py) |
-| 31 | ✓ | [`skills/greybox-source/SKILL.md`](skills/greybox-source/SKILL.md) |
-| 32 | ✓ | [`skills/gsc-sast/SKILL.md`](skills/gsc-sast/SKILL.md) |
-| 33 | ✓ | [`skills/homoglyph/scripts/homoglyph.py`](skills/homoglyph/scripts/homoglyph.py) |
-| 34 | ✓ | [`skills/homoglyph/scripts/test_homoglyph.py`](skills/homoglyph/scripts/test_homoglyph.py) |
-| 35 | ✓ | [`skills/homoglyph/SKILL.md`](skills/homoglyph/SKILL.md) |
-| 36 | ✓ | [`skills/nuclei-scan/reference.md`](skills/nuclei-scan/reference.md) |
-| 37 | ✓ | [`skills/nuclei-scan/SKILL.md`](skills/nuclei-scan/SKILL.md) |
-| 38 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
-| 39 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
-| 40 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
-| 41 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
-| 42 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
-| 43 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
-| 44 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
-| 45 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
-| 46 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
-| 47 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
-| 48 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
-| 49 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
-| 50 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
-| 51 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
+| 31 | ✓ | [`skills/greybox-source/scripts/test_laravel_match.py`](skills/greybox-source/scripts/test_laravel_match.py) |
+| 32 | ✓ | [`skills/greybox-source/scripts/test_optional_params.py`](skills/greybox-source/scripts/test_optional_params.py) |
+| 33 | ✓ | [`skills/greybox-source/SKILL.md`](skills/greybox-source/SKILL.md) |
+| 34 | ✓ | [`skills/gsc-sast/SKILL.md`](skills/gsc-sast/SKILL.md) |
+| 35 | ✓ | [`skills/homoglyph/scripts/homoglyph.py`](skills/homoglyph/scripts/homoglyph.py) |
+| 36 | ✓ | [`skills/homoglyph/scripts/test_homoglyph.py`](skills/homoglyph/scripts/test_homoglyph.py) |
+| 37 | ✓ | [`skills/homoglyph/SKILL.md`](skills/homoglyph/SKILL.md) |
+| 38 | ✓ | [`skills/nuclei-scan/reference.md`](skills/nuclei-scan/reference.md) |
+| 39 | ✓ | [`skills/nuclei-scan/SKILL.md`](skills/nuclei-scan/SKILL.md) |
+| 40 | ✓ | [`skills/patch-diff/SKILL.md`](skills/patch-diff/SKILL.md) |
+| 41 | ✓ | [`skills/playwright-cli/references/element-attributes.md`](skills/playwright-cli/references/element-attributes.md) |
+| 42 | ✓ | [`skills/playwright-cli/references/playwright-tests.md`](skills/playwright-cli/references/playwright-tests.md) |
+| 43 | ✓ | [`skills/playwright-cli/references/request-mocking.md`](skills/playwright-cli/references/request-mocking.md) |
+| 44 | ✓ | [`skills/playwright-cli/references/running-code.md`](skills/playwright-cli/references/running-code.md) |
+| 45 | ✓ | [`skills/playwright-cli/references/session-management.md`](skills/playwright-cli/references/session-management.md) |
+| 46 | ✓ | [`skills/playwright-cli/references/storage-state.md`](skills/playwright-cli/references/storage-state.md) |
+| 47 | ✓ | [`skills/playwright-cli/references/test-generation.md`](skills/playwright-cli/references/test-generation.md) |
+| 48 | ✓ | [`skills/playwright-cli/references/tracing.md`](skills/playwright-cli/references/tracing.md) |
+| 49 | ✓ | [`skills/playwright-cli/references/video-recording.md`](skills/playwright-cli/references/video-recording.md) |
+| 50 | ✓ | [`skills/playwright-cli/SKILL.md`](skills/playwright-cli/SKILL.md) |
+| 51 | ✓ | [`skills/rea/SKILL.md`](skills/rea/SKILL.md) |
+| 52 | ✓ | [`skills/scopesentry/SKILL.md`](skills/scopesentry/SKILL.md) |
+| 53 | ✓ | [`skills/third-party-code-review/SKILL.md`](skills/third-party-code-review/SKILL.md) |
 
 ---
 

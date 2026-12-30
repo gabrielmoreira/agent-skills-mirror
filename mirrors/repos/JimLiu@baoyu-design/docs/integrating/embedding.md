@@ -240,6 +240,13 @@ first report where the artifact opened, then the place you asked for, so do not 
 arrives. A Shell of 0.40.3 or earlier loses a `goto` sent before its editor is ready; for such a runtime, send it again
 on the first `onPlace`.
 
+## Live pages on a whiteboard
+
+A new live card can use the page's [`embed_size` message](../spec/embed.md) to fit its content. The local page can include
+a `tall` hint for a narrow illustration. Without it the card still fits by height. The board listens through the existing frame
+channel and stops fitting when the person changes the size or the initial 30 seconds expire. Keep the usual window and origin checks.
+A size report grants no permission to edit the linked page.
+
 ## Dashboard places and embeds
 
 Opening `#traffic` in a browser tab shows the full dashboard at that card. In a running editor, call
@@ -289,9 +296,12 @@ Give `embedArtifact` a `capture` (a JPEG of the view) and a `saveThumbnail` (sto
 `saveThumbnail(url, jpeg)`). The kit captures 2 seconds after the Shell is ready, then after a place change at most once
 a minute. A browser page should not hold the daemon token: send the bytes to your adapter and save them there.
 
+The daemon keeps the first picture that shows the artifact, and drops the later ones: a thumbnail does not change while
+the artifact does. One of an artifact with nothing in it yet, or that shows next to nothing (a page still loading), is
+dropped too, so go on sending them: the kit cannot tell which it is.
+
 A person can choose the thumbnail themselves (Edit thumbnail in the Share panel). The Library then shows that one
-(`thumbnailPicked` on the artifact) and keeps the ones you save for when they go back to the captured one, so you go
-on capturing as before.
+(`thumbnailPicked` on the artifact), and the captured one again when they go back to it.
 
 ## The library page
 

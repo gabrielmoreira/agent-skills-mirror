@@ -317,10 +317,6 @@ Git failures stop discovery rather than silently disabling ignore handling.
 Read the config rather than a restatement here: this paragraph has drifted from the real scope
 twice, because an enumeration in prose has nothing checking it.
 
-`scope.test.mjs` also pins discovery against `git ls-files`, so an in-scope file git does not
-track yet fails it by name: track it if it is source, move it outside the declared roots if it is
-scratch, or declare generated output in `.gitignore` (or in `exclude` for a non-Git adopter).
-
 A family that no unit names is declared but ungated: it gives the extractor a grammar to read
 that extension under, while contributing nothing to membership. That is how a family reaches the
 predicate before it reaches the gate.

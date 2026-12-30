@@ -78,6 +78,7 @@ Client presentation, state reconciliation, and surface-specific contracts:
 ### Desktop Workbench (GPUI)
 - [Desktop Components](surfaces/desktop-components.md) — component library rules, gpui-kit integration, reusable controls
 - [Desktop Composer & Sidebar](surfaces/desktop-composer-sidebar.md) — composer interactions, attachments, sidebar tree controls
+- [Composer Drafts](surfaces/composer-drafts.md) — desktop saved prompt drafts, atomic swap, hover preview, scoped/all popover, managed image blobs, and 6-second undo
 - [Desktop Styling & Themes](surfaces/desktop-styling-themes.md) — semantic token source, light/dark themes, density and spacing
 - [Desktop Surfaces](surfaces/desktop-surfaces.md) — workspace panels, sheets, modals, overlays
 - [Desktop Lifecycle](surfaces/desktop-lifecycle.md) — window boot, home-lock states, remote seat switching, shutdown
@@ -105,6 +106,7 @@ Client presentation, state reconciliation, and surface-specific contracts:
 - [Mobile Native](surfaces/mobile-native.md) — Native Shell (`nsh`) screens, host seams, theme generation, Android/iOS parity
 
 ### Cross-Surface Standards
+- [Post-Update What's New Surface](surfaces/whats-new.md) — proposal (4-phase): bundled offline per-release highlight catalog in `crates/vibex-ui`, surface-filtered SemVer range state machine, monotonic client-local watermarks, Desktop GPUI Dialog / subtle sidebar card, Mobile `nsh` Bottom Sheet with host-version compatibility hint, and `scripts/release-notes.mjs` CI validation
 - [Type Safety](surfaces/type-safety.md) — shared DTO usage, exhaustive matching, avoiding stringly-typed state
 - [Quality Checklist](surfaces/quality-checklist.md) — pre-commit UI/surface checks and regression verification
 

@@ -97,7 +97,7 @@ is for the owner's browser. The kit keeps its local connection.
 | `embedOrigins()` | the origins a view may load (feature `embed.origins`) |
 | `shellCommand(view, command)` | a host message to a top-level view's Shell (feature `shell.command`) |
 | `context(url, caller)`, `contextBlock(context)` | what the person selected on the page, as prompt text (feature `view.context`) |
-| `saveThumbnail(url, jpeg)` | a thumbnail for the library |
+| `saveThumbnail(url, jpeg)` | a thumbnail for the library, which keeps the first one that shows the artifact |
 | `installSkill({ dir, … })`, `commands()` | the skill file and the command menu, types first, then templates with their `base` (features `skill.get`, `commands.list`; rendered by the kit without them). `form: 'entry'` is the short skill, for an agent that has the tools. `opens` (`host` \| `agent-browser` \| `system` \| `link`) sets how the skill tells the agent to show a page; left out, `host` when you pass `open` (the daemon's rendering and, through `harness.installSkill`, the kit's own), else a general step; the standalone helpers take it only as given. The kit's own rendering names the built-in types of `host.types.builtins` alone ([commands and the skill](../../docs/integrating.md#commands-and-the-skill)) |
 | `runtime.status()`, `runtime.update(version?)` | the runtimes on this computer and which starts; the person's yes to an update (feature `runtime.update`; `update` is `not_granted` when updates are off) |
 | `templates` | templates and marketplaces for your own pages: browse, preview, install, update, the start form, make an artifact from it, and answer agents that wait for one. Fields and functions are only ever added ([guide](../../docs/integrating/host-app.md#templates-in-your-own-pages)). Never a tool for an agent |
@@ -255,6 +255,9 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   This preserves a Motion version and watch mode or a dashboard card. To edit a dashboard at a card, load the
   base URL and then call `goto("#traffic")`. An outer iframe created with the card fragment requests a read-only
   view. Clear the previous place on an empty hash.
+  Keep a whiteboard's `#page-` identifier as text even when all twelve characters are digits. A page inside a
+  live card can send the Shell a height and an optional [aspect hint](../../docs/spec/embed.md) to help the whiteboard
+  fit a tall illustration. The embedding app does not need to resize its own window.
   The Shell may send its title while the editor still [waits for capabilities](../../docs/spec/embed.md#artifact-page--shell-initial-view-and-saving).
   A [trusted portal](../../docs/hosting.md#embedding-an-artifact-in-a-portal) can use a site's `/a/<id>` in a plain
   iframe. It hears which artifact is shown and cannot answer. See [docs/spec/embed.md](../../docs/spec/embed.md).

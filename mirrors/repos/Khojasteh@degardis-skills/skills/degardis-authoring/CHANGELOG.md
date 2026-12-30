@@ -2,6 +2,30 @@
 
 This changelog summarizes significant changes to the installable skill.
 
+## [2.8.0](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-12-30/degardis-authoring.zip) - 2026-12-30
+
+Degardis Authoring 2.8 brings in fresh readers. You can ask for rounds of review and repair, in which a reader new to a skill reviews all of it and another agent checks the repairs, until a round leaves the instructions unchanged. Reviews read every page in their scope, an author must finish its own checks before a review starts, and skills keep out points that will go out of date. The skill also gives direct answers to requests for authoring advice and to questions about versions and compiler results.
+
+- Review and repair rounds are available for any Degardis source. Each round has a reviewer who hasn't seen the source and isn't told what earlier rounds found, the repair of every finding that is confirmed unless you decide to leave it, and a check of the changes by another agent. You choose whether other agents may review and can limit rounds or cost. When the agent delivers a new skill, it says that rounds are available and what they cost, and starts none until you ask.
+- A review of changes covers everything the changes reached, and the reviewer runs the test cases itself instead of accepting recorded results. If the agent made the changes, another agent reviews them where you've already allowed one. Otherwise the report says that only their author has checked them. A finding the two disagree on is reported as open.
+- Any other agent that reviews a source now works under this whole skill and returns proof that it read the review page. Without that proof, its findings are only leads to check, and what it didn't find clears nothing.
+- A review of a whole source reads every generated page, not only the entry page and the task pages. A narrower review reads every page whose content or placement is in scope. A review can also record that two parts of a skill disagree.
+- A new or revised skill is complete only when the work that wrote it has closed its own checks after the last edit. The results of a review don't replace those checks.
+- Test cases also come from requests written the way people would send them, before the source is read where possible. Each repaired finding gets four cases: the reported one, one that differs from it, one the old text decided, and one just outside the new text. A case must be reopened when the source changes, unless the change is shown not to affect it.
+- A skill that covers many kinds of work, such as any field, is divided by what those kinds need: what makes a result correct, what it rests on, and who could be harmed or must permit it. At least one kind from each part is worked through, and any part left out is recorded and not covered by a claim of completeness.
+- A point that will be revised, replaced, or ended as a matter of course, such as a price or this year's rates, no longer goes into a skill with a date or a warning. The skill gives the lasting reason or condition instead, has its agent get the current value when it runs, or leaves the point out. A fixed edition or period stays when every use of the skill falls under it.
+- A skill names a source for its agent to consult only when the skill ships it, or when there is evidence that the source and a way to open it will be available and authorized when the skill runs.
+- Wording, a placement, or an edit that you say must stand exactly as given stays that way, and the agent reports any defect it leaves. Other proposals still tell the agent which behavior you want.
+- A change now covers every place that turns on the same decision, even one you didn't name. A place that turns on a different decision waits for you.
+- A rule that would need one more exception, or that an earlier repair broke, is rewritten so that its reason decides these cases and the next.
+- A defect that a review or test finds in what the same work wrote or changed is now corrected without a separate request. A repair no longer starts with a review when the evidence at hand already shows the defect. When the app doesn't permit writing the source, for whatever reason, you get a plan.
+- A past session is judged by the version of the skill its agent had loaded, and a cause is placed in your source only where the responsible text is still there. A trial can now also test whether an agent picks the skill by itself.
+- You can ask for advice on your own case, such as whether something should be a guide or a facet, which version a source should carry, what a compiler result shows, or how review rounds work. You get an answer instead of a full review.
+- A skill ships a file as an asset only when its agent copies, fills, compares with, or searches it. Material the agent reads through, such as a checklist, belongs on a page or in a guide.
+- Guidance on principles now matches the compiler: a principle belongs to the whole skill, and only its conditions limit where it applies. Harm from waiting now counts as a reason for a skill to include guidance on helper agents.
+- Work with a page over its size budget can be complete once you accept that page.
+- The identity script gives a ZIP and the folder it was made from the same identity in more cases, including ZIP files whose names use backslashes, as some Windows tools write them. It finds a `--root` folder whichever Unicode form its name is stored in. When it fails, it now gives the right reason, such as a damaged archive, a file that changed while it was read, or a ZIP feature that Python doesn't support.
+
 ## [2.7.0](https://github.com/Khojasteh/degardis-skills/releases/download/skills-2026-12-27/degardis-authoring.zip) - 2026-12-27
 
 Degardis Authoring 2.7 revises two of the principles it follows and gives to the skills it writes. An agent now commits to a choice only once it has what the choice depends on, and the rules for helper agents say more clearly when one may be used and what helpers may share. Explanations of authoring decisions now treat wording you prescribe the same way a revision does.

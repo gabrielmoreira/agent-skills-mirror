@@ -1,0 +1,22 @@
+MODULE 1 · MEMECOIN TRACKING (only with memes on)
+STEP 0 · EXCHANGE (blocking): settings.venue saved: skip. Not saved: ask "Where do you trade
+memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account there?". No account: send
+me the matching link (savipww's referral), Pump https://aidesk.trade/go/pump (10% off trading
+fees through this link) or fomo https://aidesk.trade/go/fomo (10% off trading fees for life),
+wait for "I'm in through the link".
+1.1 GeckoTerminal API, no key, beginner: trending and new Solana pools, pool age, 5m and 1h
+    candles. https://api.geckoterminal.com/api/v2/networks/solana/trending_pools and
+    /networks/solana/new_pools. Adds to SCANNER: pools it hasn't seen from PumpPortal.
+1.2 DexScreener API, no key, beginner: https://api.dexscreener.com/token-profiles/latest/v1
+    and /latest/dex/tokens/{mints}. Already in the desk; this adds the newest token profiles.
+1.3 coingecko/skills (a new repo, read it before running), free demo key optional, beginner:
+    https://github.com/coingecko/skills
+    The agent learns the CoinGecko + GeckoTerminal API from live docs: a 2nd liquidity source.
+1.4 helius-labs/helius-sdk, free Helius key (secret card), pro:
+    https://github.com/helius-labs/helius-sdk (npm i helius-sdk). Parsed transactions of the
+    creator wallet: other mints today, sells right after the pool, where the SOL came from.
+1.5 GMGN, in my own browser only (it wants my login and its CLI can trade): smart money,
+    KOL and dev holdings per token. You tell me what to look at for a coin the desk flags:
+    https://gmgn.ai/sol/token/{mint}. You never install its CLI.
+LESSON: for 1 coin from tonight, show what each picked item says, side by side, and which
+desk layer it feeds. Then "which of these would stop a buy? 1, 2 or 3".

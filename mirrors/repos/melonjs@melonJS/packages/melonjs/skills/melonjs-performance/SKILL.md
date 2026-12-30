@@ -260,8 +260,11 @@ queries one at a time, usually not. See `melonjs-3d` for the decision table.
 
 ## Update loops
 
-- `update(dt)` should **return `true` only when something changed**. Returning
-  `true` unconditionally forces redraw work every frame.
+- **A still screen is drawn as often as a moving one**: the world is drawn
+  again after every update, a paused game included, whatever `update(dt)`
+  returns. What costs less is less to draw: fewer draws, fewer effects, and
+  `state.stop()` rather than `state.pause()` when nothing on the screen has to
+  move, which stops the loop.
 - Use `dt` for motion rather than assuming a fixed step — the engine already
   paces it, and a fixed assumption breaks on high-refresh displays.
 - Move an object in **one** write: `setPosition(x, y, z)`, not `pos.x += …`,
@@ -441,6 +444,11 @@ const app = new Application(1280, 720, {
 The price is jagged edges, and a frame stretched to the screen with hard edges:
 see "A 3D setup" in `melonjs-display-and-scaling`. `textureFilter: "linear"`
 keeps the textures of the models smooth, mipmaps included.
+
+Lowering the shaders' precision (`highPrecisionShader: false`, WebGL only) is
+rarely worth it: an iPhone draws a heavy 3D scene no faster with it. Measure on
+the phone you do it for before keeping it, and see "Precision" in
+`melonjs-effects-and-shaders` for what it rounds.
 
 Then cut the triangles: a small plant repeated fifty times rarely needs more
 than a few hundred.

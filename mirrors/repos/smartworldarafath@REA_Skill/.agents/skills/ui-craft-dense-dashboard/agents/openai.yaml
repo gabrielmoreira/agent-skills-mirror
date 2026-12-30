@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI Craft: Dense Dashboard"
+  short_description: "Dense data dashboard and admin UI rules (Bloomberg/Retool telemetry, tabular-nums, 4/8px grid)."

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
+Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `konraddzbik/architecture-diagram-skill` — 26 default patterns, 0 fo
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 15 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,10 +70,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`skills/architecture-diagram/mcp/viewer.html`](skills/architecture-diagram/mcp/viewer.html) |
 | 10 | ✓ | [`skills/architecture-diagram/references/component-library.md`](skills/architecture-diagram/references/component-library.md) |
 | 11 | ✓ | [`skills/architecture-diagram/references/flow-design-patterns.md`](skills/architecture-diagram/references/flow-design-patterns.md) |
-| 12 | ✓ | [`skills/architecture-diagram/references/screenshot.js`](skills/architecture-diagram/references/screenshot.js) |
-| 13 | ✓ | [`skills/architecture-diagram/references/spec.js`](skills/architecture-diagram/references/spec.js) |
-| 14 | ✓ | [`skills/architecture-diagram/references/validation.md`](skills/architecture-diagram/references/validation.md) |
-| 15 | ✓ | [`skills/architecture-diagram/SKILL.md`](skills/architecture-diagram/SKILL.md) |
+| 12 | ✓ | [`skills/architecture-diagram/references/record.js`](skills/architecture-diagram/references/record.js) |
+| 13 | ✓ | [`skills/architecture-diagram/references/screenshot.js`](skills/architecture-diagram/references/screenshot.js) |
+| 14 | ✓ | [`skills/architecture-diagram/references/spec.js`](skills/architecture-diagram/references/spec.js) |
+| 15 | ✓ | [`skills/architecture-diagram/references/validation.md`](skills/architecture-diagram/references/validation.md) |
+| 16 | ✓ | [`skills/architecture-diagram/SKILL.md`](skills/architecture-diagram/SKILL.md) |
 
 ---
 

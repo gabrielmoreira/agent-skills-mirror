@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 2 followed patterns, 6 file(s) materialized.
+Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 2 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `kajisho5/ffmpeg-skill` — 26 default patterns, 2 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 2 |
-| Files         | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,9 +63,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 3 | ✓ | [`docs/changes-5.0.md`](docs/changes-5.0.md) |
-| 4 | ✓ | [`skills/ffmpeg-skill/SKILL.md`](skills/ffmpeg-skill/SKILL.md) |
-| 5 | → | [`docs/plan-5.0.md`](docs/plan-5.0.md) |
-| 6 | → | [`docs/port.md`](docs/port.md) |
+| 4 | ✓ | [`docs/feature-map.md`](docs/feature-map.md) |
+| 5 | ✓ | [`skills/ffmpeg-skill/SKILL.md`](skills/ffmpeg-skill/SKILL.md) |
+| 6 | → | [`docs/plan-5.0.md`](docs/plan-5.0.md) |
+| 7 | → | [`docs/port.md`](docs/port.md) |
 
 ---
 

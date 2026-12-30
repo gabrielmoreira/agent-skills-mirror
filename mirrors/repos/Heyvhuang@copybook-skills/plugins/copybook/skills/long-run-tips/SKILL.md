@@ -1,21 +1,22 @@
 ---
 name: long-run-tips
-description: "Long runs · 20 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
+description: "Long runs · 22 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Long runs · 20 tips
+# Long runs · 22 tips
 
-Copybook's 20 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 22 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 161 tips.
+- If none fits, say so and suggest copybook, which looks through all 166 tips.
 
 | Tip | What it does |
 | --- | --- |
 | [Week calendar from Claude Code sessions](references/week-calendar-from-sessions.md) `week-calendar-from-sessions` | A week of sessions you can't recall: local logs as an HTML calendar, no-commit sessions flagged, and a 3-line weekly report. |
+| [Mac automations: stop, clean, queue, back up](references/six-mac-automations.md) `six-mac-automations` | Dev servers pile up and your disk fills: six prompts, including one to stop what agents left running and one to clean up at night. |
 | [Grok Bot team of 6 roles](references/grok-bot-team-of-6-roles.md) `grok-bot-team-of-6-roles` | Which work deserves its own Bot: six roles with ownership, handoffs and limits, and what stays a Skill or a routine. |
 | [Later items from your last 20 Claude Code sessions](references/later-items-from-20-sessions.md) `later-items-from-20-sessions` | What you said you'd do later and forgot: past sessions searched, items ranked, each one a card that opens its own session. |
 | [Herdr app: Opus 5.5 coordinating workers](references/herdr-app-opus-5-5-coordinates.md) `herdr-app-opus-5-5-coordinates` | Running more agents without leaving Claude Code: Opus 5.5 coordinates up to 10 workers through Herdr, and a Codex worker reviews. |
@@ -35,3 +36,4 @@ Copybook's 20 tips on long runs, most saved first. Each tip's text, where it goe
 | [One-way door rules for AGENTS.md: when to ask](references/one-way-door-rules-when-to-ask.md) `one-way-door-rules-when-to-ask` | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
 | [Agent task template: goal, done, limits](references/agent-task-template.md) `agent-task-template` | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | [Coordinator skill for Claude Code and Codex](references/coordinator-for-claude-and-codex.md) `coordinator-for-claude-and-codex` | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
+| [Mac checkup: keep it, fix it or buy a new one](references/mac-checkup-prompt.md) `mac-checkup-prompt` | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |

@@ -7,7 +7,7 @@ ref: bananza
 
 # Mirror Manifest
 
-Mirror of `Lucas-blip-png/dkb-pc-recomp` — 26 default patterns, 6 followed patterns, 16 file(s) materialized.
+Mirror of `Lucas-blip-png/dkb-pc-recomp` — 26 default patterns, 6 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Lucas-blip-png/dkb-pc-recomp` — 26 default patterns, 6 followed pat
 | Ref           | `bananza` |
 | Default pats  | 26 |
 | Followed pats | 6 |
-| Files         | 16 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -74,12 +74,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`docs/hdr-native-plan.md`](docs/hdr-native-plan.md) |
 | 9 | ✓ | [`docs/installer.md`](docs/installer.md) |
 | 10 | ✓ | [`docs/mods.md`](docs/mods.md) |
-| 11 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 12 | → | [`docs/bananza-plan.md`](docs/bananza-plan.md) |
-| 13 | → | [`docs/bananza-shaders.md`](docs/bananza-shaders.md) |
-| 14 | → | [`docs/building.md`](docs/building.md) |
-| 15 | → | [`docs/dkb-testing.md`](docs/dkb-testing.md) |
-| 16 | → | [`docs/maxwell.md`](docs/maxwell.md) |
+| 11 | ✓ | [`docs/stereo-3d.md`](docs/stereo-3d.md) |
+| 12 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 13 | → | [`docs/bananza-plan.md`](docs/bananza-plan.md) |
+| 14 | → | [`docs/bananza-shaders.md`](docs/bananza-shaders.md) |
+| 15 | → | [`docs/building.md`](docs/building.md) |
+| 16 | → | [`docs/dkb-testing.md`](docs/dkb-testing.md) |
+| 17 | → | [`docs/maxwell.md`](docs/maxwell.md) |
 
 ---
 

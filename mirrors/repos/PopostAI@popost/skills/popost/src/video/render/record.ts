@@ -40,7 +40,10 @@ export interface RenderEntry {
   video: string;
   picture: string;
   at: string;
-  /** A render made with --draft while these speaking clips had no measured speech (sound/speech-gate.ts): never delivered. */
+  /**
+   * A render made with --draft while these speaking clips had no measured speech (sound/speech-gate.ts), or while the
+   * video played no sound at all (SOUNDLESS, project/check-soundless.ts): never delivered.
+   */
   draft?: string[];
   /** The render's frame rate, and its shots and transitions with their states (a shot's kind is left out), and its person windows. */
   fps?: number;
@@ -265,6 +268,19 @@ export const reviewRender = async (rt: Runtime, projectDir: string, out: string,
   const delivery = await deliveryOf(rt, written, entry, { compare: false });
   return { ...(uncompared ? { warning: 'the last render (' + shown(rt, uncompared.out) + ' at ' + clock(uncompared.at) + ') was not compared with the reference: run compare before changing more' } : {}), next, ...(delivery ? { delivery } : {}) };
 };
+
+/** In RenderEntry.draft, beside or instead of clips: the render was made although the video plays no sound. */
+export const SOUNDLESS = '(no sound)';
+
+/** Why a draft is one, for a sentence: "<this> , so it is not the video to deliver". */
+export const draftWhy = (draft: readonly string[]): string => {
+  const clips = draft.filter((d) => d !== SOUNDLESS);
+  return [...(clips.length ? [clips.join(', ') + ' had no measured speech'] : []), ...(draft.includes(SOUNDLESS) ? ['the video played no sound at all'] : [])].join(' and ');
+};
+
+/** What to do about it before the render that is delivered. */
+export const draftFix = (draft: readonly string[], projectDir: string): string =>
+  [...(draft.some((d) => d !== SOUNDLESS) ? ['run popost video speech-check ' + projectDir] : []), ...(draft.includes(SOUNDLESS) ? ['give the video its sound (popost video preflight ' + projectDir + ' says how)'] : [])].join(' and ');
 
 export interface CompareReview extends RoundReview {
   /** The render compared was a draft (RenderEntry.draft): these clips had no measured speech, so it is never delivered. */

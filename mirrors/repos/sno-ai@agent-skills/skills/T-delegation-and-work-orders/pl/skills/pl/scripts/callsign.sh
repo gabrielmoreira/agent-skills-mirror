@@ -90,8 +90,9 @@ load_words
 now() { date -Iseconds; }   # -Is is GNU-only shorthand; BSD date takes the long form
 
 # JSONL fields are written by naive printf — map ALL control bytes (CR, ESC, BEL,
-# LF, TAB, …) to spaces and strip quotes/backslashes. Ledger integrity > fidelity.
-sane() { printf '%s' "${1:-}" | tr '[:cntrl:]' ' ' | tr -d '\\"'; }
+# LF, TAB, …) to spaces, strip quotes/backslashes, and drop bytes that are not
+# valid UTF-8 (iconv -c) — one raw byte makes the whole ledger undecodable.
+sane() { printf '%s' "${1:-}" | { iconv -f UTF-8 -t UTF-8 -c 2>/dev/null || true; } | tr '[:cntrl:]' ' ' | tr -d '\\"'; }
 
 canonical_repo() {
   local requested="$1" main_root=""

@@ -1,0 +1,58 @@
+MASTER PROMPT · PART 14 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 14, send the next".
+
+===== EXECUTOR + BROWSER LANE (executor.py, browser.py) =====
+THE LANE
+  1 order at a time through the "desk" tab, a lock around it. GUARD closes jump the queue:
+  an entry in progress finishes its current step, then waits.
+  Find every element by its label, aria-label or visible text from the lessons (PART 15, 16,
+  18), never by screen position. Click with a normal Playwright click on its center.
+  Screenshots into logs/orders/{id}/: before, after the read-back, after the click, the
+  verify. No screenshots while a login or anything with my personal data is on screen.
+  In PAPER the lane stops before the main button.
+ALLOWLIST ON PERPS PAGES (browser.py refuses every other click in code, logs "refused: {text}")
+  "Long", "Short", the "Order type" list (only to pick "Market"), "{N}x leverage" and its
+  "Leverage" field, "Position size", the "TP/SL" switch, "Stop Loss price", "Take Profit
+  price", the main order button, "Perps", the "Open" / "Closed" switch, "Close position" and
+  its own confirm control, the pencil next to "Take Profit/Stop Loss". The one-time
+  checkbox window (PART 15 P2) is mine: you stop there. Coin pages have their own list
+  (PART 18). Reading any text on the page is always allowed.
+
+LEVELS
+  signals (L0): no order screen; send the signal (PART 13), done.
+  L1 PAPER:     P0 to P9 (PART 15, 16), stop before the button, paper fill (PART 9).
+  L2 CONFIRM:   P0 to P8, then the card to my channel (PART 4); my "yes" within the Q8 time
+                and price within [0.3]% of the card: P9 to P10. No yes: "expired", nothing
+                clicked, the panel cleared.
+  L3 AUTO:      P0 to P10 straight.
+
+RE-CHECK right before P9 (every level)
+  - the Mark moved more than [0.2]% from the signal's entry: recompute the size with the same
+    stop price; the stop is now closer than [0.3]%: abort "price ran"
+  - at L2 a size that changed by more than [5]% after my yes = a new card, a new yes
+  - R6, R7, R8, R9, R11, R17 again (another agent may have filled a slot meanwhile)
+  - kill.flag absent, level not lowered
+
+CLEARING THE PANEL after an abort or a PAPER stop: TP/SL switch off, size field emptied,
+  order type left on "Market", so the next order starts from a known state.
+
+PAPER FILL (L1): the order row gets status "paper", fill per the PAPER MODEL (PART 9),
+  a PAPER position, and the same messages with "PAPER · " first.
+
+AFTER A LIVE CLICK
+  P10 verify within [30]s, then R16; the position row takes fomo's numbers (size, entry
+  when shown on the card, leverage, TP/SL); GUARD takes over; journal.py opens the trade
+  note (PART 19).
+
+OUTPUT {"order","market","side","size_usd","lev","sl","tp","button_text","status",
+        "checks":{"readback","margin","potential_loss","liq","slippage","card"},"shots"}
+LOG    every step with ms, the texts read, every abort with its reason. A step over [15]s:
+       logged "slow", 3 slow steps in a row = reload the tab once before the next order.
+
+ABORT REASONS (exact strings, so the report can count them)
+  "price sources disagree" · "price ran" · "leverage not set" · "margin mismatch" ·
+  "stop mismatch" · "panel not ready" · "slippage" · "liquidation too close" ·
+  "button text unknown" · "insufficient balance" · "pop-up" · "logged out" · "unverified" ·
+  "expired" · "refused: {text}"
+
+END OF PART 14 of 21. Wait for the next part.

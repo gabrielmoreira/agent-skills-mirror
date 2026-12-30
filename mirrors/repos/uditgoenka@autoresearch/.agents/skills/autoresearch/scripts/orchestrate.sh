@@ -9,7 +9,9 @@
 #   verdict    <state.json>    → CONVERGED|FORK|PLATEAU|CEILING|BLOCKED + ship-gate
 #
 # All subcommands are pure and CI-usable via exit codes.
-set -uo pipefail
+# No pipefail: grep -q stops at its first match and kills a writer that is not finished.
+# pipefail would then report the match as a miss, and screen-cmd would allow a refused command.
+set -u
 
 # Fork-and-flush rounds a plateaued loop runs before verdict gives up. The
 # fork-and-flush paper (arXiv:2610.07447) schedules two rounds per run, at 33%
@@ -28,8 +30,10 @@ classify() {
   # Keywords match at a word start, so "prefix" is not "fix" and "address" is not "add".
   # Compounds that should still match (debug, hotfix, rebuild) are listed by name.
 
-  # Security/hardening — above build because "secure" is higher stakes than "add"
-  if printf '%s' "$g" | grep -qE '(^|[^[:alnum:]_])(secure|insecure|harden|vuln)'; then
+  # Security/hardening — above build because "secure" is higher stakes than "add".
+  # Whole words only for secure/security (an underscore also ends a word), so "securities" (finance) stays out.
+  # A bare "audit" stays out too: docs audits are not security work.
+  if printf '%s' "$g" | grep -qE '(^|[^[:alnum:]_])((secur(e|ed|es|ely|ing|ity)|cves?|lock(ed|ing|s)?[ -]?down)([^[:alnum:]]|$)|insecure|harden|vuln|owasp)'; then
     echo "harden"; return 0
   fi
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `strands-agents/sdk-python` — 26 default patterns, 11 followed patterns, 72 file(s) materialized.
+Mirror of `strands-agents/sdk-python` — 26 default patterns, 12 followed patterns, 73 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `strands-agents/sdk-python` — 26 default patterns, 11 followed patte
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 11 |
-| Files         | 72 |
+| Followed pats | 12 |
+| Files         | 73 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,6 +54,7 @@ Mirror of `strands-agents/sdk-python` — 26 default patterns, 11 followed patte
 - `CONTRIBUTING.md`
 - `team/COMPLEXITY.md`
 - `team/PR.md`
+- `team/AI_USAGE_POLICY.md`
 - `team/TENETS.md`
 - `team/DECISIONS.md`
 - `team/API_BAR_RAISING.md`
@@ -134,13 +135,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 63 | → | [`site/CONTRIBUTING.md`](site/CONTRIBUTING.md) |
 | 64 | → | [`strands-py/docs/STYLE_GUIDE.md`](strands-py/docs/STYLE_GUIDE.md) |
 | 65 | → | [`strands-rs/docs/TESTING.md`](strands-rs/docs/TESTING.md) |
-| 66 | → | [`team/API_BAR_RAISING.md`](team/API_BAR_RAISING.md) |
-| 67 | → | [`team/COMPLEXITY.md`](team/COMPLEXITY.md) |
-| 68 | → | [`team/DECISIONS.md`](team/DECISIONS.md) |
-| 69 | → | [`team/designs/README.md`](team/designs/README.md) |
-| 70 | → | [`team/FEATURE_LIFECYCLE.md`](team/FEATURE_LIFECYCLE.md) |
-| 71 | → | [`team/PR.md`](team/PR.md) |
-| 72 | → | [`team/TENETS.md`](team/TENETS.md) |
+| 66 | → | [`team/AI_USAGE_POLICY.md`](team/AI_USAGE_POLICY.md) |
+| 67 | → | [`team/API_BAR_RAISING.md`](team/API_BAR_RAISING.md) |
+| 68 | → | [`team/COMPLEXITY.md`](team/COMPLEXITY.md) |
+| 69 | → | [`team/DECISIONS.md`](team/DECISIONS.md) |
+| 70 | → | [`team/designs/README.md`](team/designs/README.md) |
+| 71 | → | [`team/FEATURE_LIFECYCLE.md`](team/FEATURE_LIFECYCLE.md) |
+| 72 | → | [`team/PR.md`](team/PR.md) |
+| 73 | → | [`team/TENETS.md`](team/TENETS.md) |
 
 ---
 

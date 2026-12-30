@@ -6,23 +6,23 @@ applicability:
 - When the work depends on the conditions under which a principle applies
 ---
 
-Whether a provision is a principle is decided under [[guide:construct-ownership]]; once it is one, it holds on every path that names it: take from the effective manual which runs read a principle the manifest names and which read one a task names. Applicability confines it within those paths to the situations where its failure can occur. A canonical principle's title and body are fixed, while its placement and applicability, like everything about a local principle, are the skill's own to decide.
+Whether a provision is a principle is decided under [[guide:construct-ownership]]; once it is one, it belongs to the whole skill rather than to one task, so applicability alone confines it to the situations where its failure can occur. A canonical principle's title and body are fixed, while its applicability and the places where prose links it, like everything about a local principle, are the skill's own to decide.
 
 ## Local principle content
 
-Write a local principle to the standard of the canonical pages. A name alone decides nothing, so its page states the failure it prevents, carries the reasoning that decides an unlisted case, and keeps its whole procedure on its own page: what it weighs, and the checks, deferrals, and stops that follow. It may assume its field and use the field's vocabulary, and it opens with that failure rather than with when to consult it, which its reader has just read on the link.
+Write a local principle to the standard of the canonical pages. A name alone decides nothing, so its page states the failure it prevents, carries the reasoning that decides an unlisted case, and keeps its whole procedure on its own page: what it weighs, and the checks, deferrals, and stops that follow. It may assume its field and use the field's vocabulary, and it opens with that failure rather than with when to consult it, which its reader has settled before opening the page.
 
-## Placement and applicability
+## Links and applicability
 
-Placement and applicability are separate decisions, and confusing them puts guidance where its reader will not meet it. Take the mechanics of both from the effective manual, including that prose around an inline reference to a principle creates no condition the compiler carries, so each condition is stated once, in applicability.
+An inline link and a condition are separate decisions, and confusing them puts guidance where its reader will not meet it: the link points to the principle at the step it governs, and applicability decides whether a run reads it. Take the mechanics of both from the effective manual, including that prose around an inline reference to a principle creates no condition the compiler carries, so each condition is stated once, in applicability.
 
-Test the result against the failure the principle closes: every task whose work can meet it must reach the guidance, and no unrelated task should pay to load it. If one task needs a materially different condition, that is a second principle rather than an override.
+Test the result against the failure the principle closes: its condition must hold on every run whose work can meet that failure, and on none whose work cannot. If one task needs a materially different condition, that is a second principle rather than an override.
 
 Judge a gate by reach rather than frequency. Guidance needed by every reachable run is unconditional; guidance needed only in a recognizable situation names that situation, however common or rare it is. A rare condition does not strand material when the reader can recognize it before opening the page, and a common condition is not universal merely because it often holds.
 
 ## Condition content
 
-Write the condition from the failure the principle closes: the observable moment in the work at which that failure becomes possible, before the decision the standard governs. Because one condition decides reach on every path that names the principle, it names no task, route, or activity standing for one; a path whose runs need the principle while its condition does not hold shows a condition that names its readers rather than the failure, so rewrite it at the width of the failure instead of appending an item. A condition that also holds at moments where the failure cannot occur, as one naming an activity often does, is wider than the failure: narrow it to the moment the failure becomes possible. Make every item decidable before the principle is read, from what any naming path can observe.
+Write the condition from the failure the principle closes: the observable moment in the work at which that failure becomes possible, before the decision the standard governs. Because one condition decides reach on every path, it names no task, route, or activity standing for one; a path whose runs need the principle while its condition does not hold shows a condition that names its readers rather than the failure, so rewrite it at the width of the failure instead of appending an item. A condition that also holds at moments where the failure cannot occur, as one naming an activity often does, is wider than the failure: narrow it to the moment the failure becomes possible. Make every item decidable before the principle is read, from what any path can observe.
 
 Some canonical principles fail when gated late: let bounded delegation's applicability hold before the need and authority are decided rather than only before an instance is launched, completion evidence's hold from the start of the work toward the outcome, since its final conditions are due before any activity counts as progress, and not only before the completion claim, and sensitive material's reach the moment the material is opened and not only the moment it leaves.
 

@@ -82,9 +82,11 @@ Type `make My first note` to have the scripted agent create an artifact; it open
   the view never navigates away.
 - **Hidden, not destroyed.** Switching artifacts hides views; reopening one shows it again with its state.
 - **Places.** `onPlace` is stored (`PlaceMemory`, in the app's user data) and sent back with `goto` on reopen.
+  A whiteboard can return to a page such as `#page-0bc4f7014d95`. Keep the leading zero when storing its place.
   For a dashboard this can reveal a card such as `#traffic` in the editor. A newly embedded iframe whose starting
   URL already names the card opens a read-only view instead.
 - **Theme.** `nativeTheme` changes send `host_hello` again through `setTheme`.
-- **Thumbnails.** `capturePage().toJPEG()` is passed as `capture`, and the kit saves it with `saveThumbnail`.
+- **Thumbnails.** `capturePage().toJPEG()` is passed as `capture`, and the kit saves it with `saveThumbnail`; the daemon keeps the
+  first one that shows the artifact.
 - **Model use.** `onModelUse` and `onModelNotice` are logged: with the Shell bar hidden (`?toolbar=0` in the view's
   address, or an inline view) they carry what its AI mark and its "started without asking" notice would show.

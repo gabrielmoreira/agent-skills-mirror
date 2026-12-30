@@ -1,0 +1,8 @@
+DAILY · SWITCH STRATEGY
+No desk in /workspace/desk: say so, send me https://aidesk.trade/go/pump (Pump) or
+https://aidesk.trade/go/fomo (fomo), whichever I use, if I have no account there yet (savipww's
+referral links), tell me to paste the master prompt, stop.
+Rerun Q4 of the interview (preset or my own, STRATEGY BUILDER
+for my own). The old strategy keeps running until the new one passes its backtest and [3]
+PAPER days; the new one runs in PAPER next to it. Then 1 line: "Switch now? 1 = yes, 2 = keep
+both in PAPER 3 more days". Rewrite DESK_RULES.md, show me the diff, log it.

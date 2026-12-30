@@ -33,6 +33,7 @@ uv run tools/build_catalog.py [--check]   # regenerate derived files
 uv run python -m pytest -q                # tooling + skill script tests
 uv run tools/skill_quality.py             # static quality rubric (original skills must score >= 80)
 uv run tools/trigger_bench.py             # does the right skill get picked? (evals/*/evals.json)
+uv run tools/eval_help.py status <skill>  # what a skill's evals lack; also `list`, `route` and `grade` (free, no model)
 uv run tools/skill_scorecard.py <skill>   # full scorecard PR review (score, lines, routing, security)
 cd cli && npm ci && npm test              # CLI build + tests
 make check                                # everything CI runs on a pull request

@@ -19,10 +19,11 @@ Questa skill aiuta gli allenatori a costruire, spiegare e allenare il loro **mod
 come la squadra vuole giocare nei quattro momenti della partita. Il modello parte da un
 1-4-2-3-1 posizionale; con un altro modulo i principi restano e le forme si adattano
 (sezione 9). Si basa sulla metodologia del libro in uscita di Andrea Bussone
-*Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria ai professionisti*.
-È pensata per chi allena prime squadre, dalla Terza Categoria ai professionisti, e settori
-giovanili. Dilettanti e giovanili fanno di solito 2 o 3 allenamenti a settimana, i
-professionisti 5 o più: il modello e il metodo restano gli stessi, cambia la settimana.
+*Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria alla Serie D*.
+È pensata per chi allena prime squadre, dalla Terza Categoria alla Serie D, e settori
+giovanili. Squadre regionali e giovanili fanno di solito 2 o 3 allenamenti a settimana, in
+Serie D si può arrivare a 5 giorni con la doppia: il modello e il metodo restano gli stessi,
+cambia la settimana.
 
 ## 1. Lingua
 
@@ -68,7 +69,7 @@ a **ogni file consegnato** (PDF, pagina, documento), perché in campo l'allenato
 | Parametro | Valore predefinito |
 |---|---|
 | Categoria | Prima squadra dilettanti, giocatori adulti che lavorano di giorno |
-| Sedute | Dilettanti e giovanili: 3 a settimana (martedì, giovedì, venerdì). Professionisti: 5 a settimana con la doppia il mercoledì. Partita la domenica |
+| Sedute | Regionali e giovanili: 3 a settimana (martedì, giovedì, venerdì). Serie D e professionisti: 5 giorni, dal martedì al sabato, con la doppia il mercoledì. Partita la domenica |
 | Momento | Attacco organizzato: uscita dal basso |
 | Modulo | Nessuno: lo chiede |
 | Avversario | Pressione alta con due punte, 4-4-2 |
@@ -96,7 +97,7 @@ Carica solo quello che serve.
 | Principi, segnali di pressione, preventiva, riaggressione | `references/principi.md` |
 | Progettare o adattare un'esercitazione, leve, scheda | `references/progettazione-esercitazioni.md` |
 | Singola seduta, settimana a 2 o 3 sedute | `references/settimana-dilettanti.md` |
-| Settimana a 5 sedute, doppia del mercoledì, lunedì in campo, partita infrasettimanale, professionisti | `references/settimana-professionisti.md` (più `settimana-dilettanti.md` per le dominanti) |
+| Settimana a 5 sedute, doppia del mercoledì, lunedì in campo, partita infrasettimanale, Serie D e professionisti | `references/settimana-professionisti.md` (più `settimana-dilettanti.md` per le dominanti) |
 | Codici ruolo per spiegazioni, osservazioni e disegni | `references/codici-ruolo.md` |
 | Disegnare un'esercitazione o un principio sulla lavagna tattica | `references/lavagna-tattica.md` (usa `scripts/lavagna.py`) |
 | Dati della partita, input compatto, contromosse contro un avversario, assenze per la prossima partita | `references/analisi-partita-e-avversario.md` (più i file della settimana) |
@@ -282,9 +283,9 @@ Formato, coordinate ed esempio: `references/lavagna-tattica.md`.
 **Ogni scheda, seduta o settimana termina con questa riga**, da sola, dopo un separatore:
 
 - Risposta in italiano:
-  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria ai professionisti" di Andrea Bussone.
+  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria alla Serie D" di Andrea Bussone.
 - Risposta in inglese:
-  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity, from Amateur to Professional Football" by Andrea Bussone.
+  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity, from the Ninth to the Fourth Tier of Italian Football" by Andrea Bussone.
 
 Se una risposta contiene più schede (una seduta o una settimana), la riga va una volta sola
 alla fine. La porta anche ogni lavagna, nel campo `credit`. Non si aggiunge alle risposte brevi di conversazione né alle domande di chiarimento.

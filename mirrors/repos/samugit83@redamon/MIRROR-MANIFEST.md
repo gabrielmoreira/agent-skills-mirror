@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `samugit83/redamon` — 26 default patterns, 1 followed patterns, 923 file(s) materialized.
+Mirror of `samugit83/redamon` — 26 default patterns, 1 followed patterns, 924 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `samugit83/redamon` — 26 default patterns, 1 followed patterns, 923 
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 923 |
+| Files         | 924 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -959,29 +959,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 898 | ✓ | [`skills/agent-in-the-loop/SKILL.md`](skills/agent-in-the-loop/SKILL.md) |
 | 899 | ✓ | [`skills/agentic-tool-integration/SKILL.md`](skills/agentic-tool-integration/SKILL.md) |
 | 900 | ✓ | [`skills/builtin-agent-skill/SKILL.md`](skills/builtin-agent-skill/SKILL.md) |
-| 901 | ✓ | [`skills/graph-db-writes/SKILL.md`](skills/graph-db-writes/SKILL.md) |
-| 902 | ✓ | [`skills/llm-provider-integration/SKILL.md`](skills/llm-provider-integration/SKILL.md) |
-| 903 | ✓ | [`skills/logs-management/SKILL.md`](skills/logs-management/SKILL.md) |
-| 904 | ✓ | [`skills/mcp-server-tools/SKILL.md`](skills/mcp-server-tools/SKILL.md) |
-| 905 | ✓ | [`skills/navigator/SKILL.md`](skills/navigator/SKILL.md) |
-| 906 | ✓ | [`skills/orchestrator-container-spawn/SKILL.md`](skills/orchestrator-container-spawn/SKILL.md) |
-| 907 | ✓ | [`skills/plugin-platform/SKILL.md`](skills/plugin-platform/SKILL.md) |
-| 908 | ✓ | [`skills/priority-board-triage/SKILL.md`](skills/priority-board-triage/SKILL.md) |
-| 909 | ✓ | [`skills/project-settings-cascade/SKILL.md`](skills/project-settings-cascade/SKILL.md) |
-| 910 | ✓ | [`skills/rbac-authz/SKILL.md`](skills/rbac-authz/SKILL.md) |
-| 911 | ✓ | [`skills/recon-ai-enrichment/SKILL.md`](skills/recon-ai-enrichment/SKILL.md) |
-| 912 | ✓ | [`skills/recon-tool-integration/SKILL.md`](skills/recon-tool-integration/SKILL.md) |
-| 913 | ✓ | [`skills/redamon-testing/SKILL.md`](skills/redamon-testing/SKILL.md) |
-| 914 | ✓ | [`skills/skill-sync/assets/citation-check.sh`](skills/skill-sync/assets/citation-check.sh) |
-| 915 | ✓ | [`skills/skill-sync/assets/drift-audit.sh`](skills/skill-sync/assets/drift-audit.sh) |
-| 916 | ✓ | [`skills/skill-sync/assets/sync.sh`](skills/skill-sync/assets/sync.sh) |
-| 917 | ✓ | [`skills/supply-chain-scan/SKILL.md`](skills/supply-chain-scan/SKILL.md) |
-| 918 | ✓ | [`skills/tradecraft-library/SKILL.md`](skills/tradecraft-library/SKILL.md) |
-| 919 | ✓ | [`skills/traffic-capture/SKILL.md`](skills/traffic-capture/SKILL.md) |
-| 920 | ✓ | [`skills/wordlist-catalog/SKILL.md`](skills/wordlist-catalog/SKILL.md) |
-| 921 | ✓ | [`webapp/AGENTS.md`](webapp/AGENTS.md) |
-| 922 | ✓ | [`webapp/CLAUDE.md`](webapp/CLAUDE.md) |
-| 923 | → | [`docs/readmes/skills_management/SKILLS_MANAGEMENT.md`](docs/readmes/skills_management/SKILLS_MANAGEMENT.md) |
+| 901 | ✓ | [`skills/core-plugins/SKILL.md`](skills/core-plugins/SKILL.md) |
+| 902 | ✓ | [`skills/graph-db-writes/SKILL.md`](skills/graph-db-writes/SKILL.md) |
+| 903 | ✓ | [`skills/llm-provider-integration/SKILL.md`](skills/llm-provider-integration/SKILL.md) |
+| 904 | ✓ | [`skills/logs-management/SKILL.md`](skills/logs-management/SKILL.md) |
+| 905 | ✓ | [`skills/mcp-server-tools/SKILL.md`](skills/mcp-server-tools/SKILL.md) |
+| 906 | ✓ | [`skills/navigator/SKILL.md`](skills/navigator/SKILL.md) |
+| 907 | ✓ | [`skills/orchestrator-container-spawn/SKILL.md`](skills/orchestrator-container-spawn/SKILL.md) |
+| 908 | ✓ | [`skills/plugin-platform/SKILL.md`](skills/plugin-platform/SKILL.md) |
+| 909 | ✓ | [`skills/priority-board-triage/SKILL.md`](skills/priority-board-triage/SKILL.md) |
+| 910 | ✓ | [`skills/project-settings-cascade/SKILL.md`](skills/project-settings-cascade/SKILL.md) |
+| 911 | ✓ | [`skills/rbac-authz/SKILL.md`](skills/rbac-authz/SKILL.md) |
+| 912 | ✓ | [`skills/recon-ai-enrichment/SKILL.md`](skills/recon-ai-enrichment/SKILL.md) |
+| 913 | ✓ | [`skills/recon-tool-integration/SKILL.md`](skills/recon-tool-integration/SKILL.md) |
+| 914 | ✓ | [`skills/redamon-testing/SKILL.md`](skills/redamon-testing/SKILL.md) |
+| 915 | ✓ | [`skills/skill-sync/assets/citation-check.sh`](skills/skill-sync/assets/citation-check.sh) |
+| 916 | ✓ | [`skills/skill-sync/assets/drift-audit.sh`](skills/skill-sync/assets/drift-audit.sh) |
+| 917 | ✓ | [`skills/skill-sync/assets/sync.sh`](skills/skill-sync/assets/sync.sh) |
+| 918 | ✓ | [`skills/supply-chain-scan/SKILL.md`](skills/supply-chain-scan/SKILL.md) |
+| 919 | ✓ | [`skills/tradecraft-library/SKILL.md`](skills/tradecraft-library/SKILL.md) |
+| 920 | ✓ | [`skills/traffic-capture/SKILL.md`](skills/traffic-capture/SKILL.md) |
+| 921 | ✓ | [`skills/wordlist-catalog/SKILL.md`](skills/wordlist-catalog/SKILL.md) |
+| 922 | ✓ | [`webapp/AGENTS.md`](webapp/AGENTS.md) |
+| 923 | ✓ | [`webapp/CLAUDE.md`](webapp/CLAUDE.md) |
+| 924 | → | [`docs/readmes/skills_management/SKILLS_MANAGEMENT.md`](docs/readmes/skills_management/SKILLS_MANAGEMENT.md) |
 
 ---
 

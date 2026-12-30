@@ -28,7 +28,7 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 
 To start from a PowerPoint file or a PDF, drop it into an empty [Slides deck](types/slides.md). PowerPoint layouts can be reused. Each PDF page becomes an image. Choose **Import the rest** with the same file to finish a partially saved import. Editable PowerPoint can retain timed builds, and offline HTML plays styled transitions.
 
-On a Design page with many artboards, click a preview to load that artboard first.
+On a Design page with many artboards, click a preview to load that artboard first. To save a single element, select it in Layers and use **Properties → Export**. Choose PNG to keep transparency. To preview a saved artboard offline, download HTML by its title, unpack the ZIP and open the `.dc.html` file.
 Turn on **Canvas FPS** in the zoom menu to check canvas redraws and the longest frame gap while panning or zooming.
 
 In Design, use the floating toolbar to format text and **Properties → Tweaks** to preview effects on a selected element. You can zoom and pan while a prototype runs. In a [multi-screen prototype](types/design.md#multi-screen-prototypes), edit screens separately and play the whole flow from Main. Design also supports area comments that follow the reviewed part of a layout and tell your agent which elements were inside.
@@ -239,7 +239,7 @@ An export an agent makes (`export`, a snapshot) is not a page's: it goes where t
 - [Slides](types/slides.md) — Flexible-ratio decks, native editable charts, structured diagrams, Animate & Layers tabs, rulers/guides, rich speaker notes, PowerPoint/PDF import, presenter mode, polygon clips, PDF/PPTX/HTML export
 - [Design](types/design.md) — Group live artboards, find and replace names and text across pages, preview videos, search prototype screens and export for screen or print.
 - [Design System](types/design-system.md) — Brand book, multi-theme tokens with contrast checks, live component previews, asset groups
-- [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload.
+- [Whiteboard](types/whiteboard.md) — Shared infinite board with stickies, shapes, arrows, ink, tables, live embeds and cursors. Use **List** on the floating toolbar to add or remove bullets and numbering. Draw with a crayon, chisel marker or watercolor brush using pressure and tilt, mark up a single layer, change fills and hide or clear edits. Each tab remembers its open page and view on reload. Paste to replace an item, set a minimum row height by resizing a table, or ask for a layered illustration with posed figures.
 - [Sheets](types/sheets.md) — Multi-sheet workbook with Rust/WASM formula engine, tables, charts, interactive panels, XLSX/CSV
 - [Data](types/data.md) — Trace metrics, link to charts, ask about cells, follow collaborators and remix reports
 - [Docs](types/docs.md) — Living documents with a tab and heading outline, document themes, a floating formatting toolbar, cropped pictures, draggable rows and columns, whole-table copying as Markdown or PNG, smart chips, tracked suggestions, editable charts and captions, SVG and Mermaid diagrams, writing and review tools, Word/PDF import & export

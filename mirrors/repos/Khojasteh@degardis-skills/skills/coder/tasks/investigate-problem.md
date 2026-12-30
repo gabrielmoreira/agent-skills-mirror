@@ -32,10 +32,13 @@ guides:
 handoffs:
 - task: implement-change
   applicability:
-  - When the cause is established, the requester authorized repairing it, the repair changes anything beyond project documentation, and it is not yet carried out
+  - When the cause is established, the requester authorized repairing it, the repair is to a project at hand and changes anything beyond its documentation, and it is not yet carried out
 - task: document-software
   applicability:
-  - When the cause is established, the requester authorized repairing it, the repair changes only project documentation, and it is not yet carried out
+  - When the cause is established, the requester authorized repairing it, the repair changes only project documentation, none of it in code outside any project at hand, and it is not yet carried out
+- task: write-standalone-code
+  applicability:
+  - When the cause is established, the requester authorized repairing it, the repair is to code outside any project at hand, and it is not yet carried out
 ---
 
 Do not treat a successful workaround as proof of cause.

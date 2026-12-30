@@ -321,7 +321,7 @@ If you only need to show a published artifact in an internal portal, see
 
 A dashboard can address a chart with a fragment such as `#traffic`. Opening a card address inside an outer iframe
 requests a read-only view. To keep the full editor, open the base address first and then use `goto(hash)`.
-See [embedding a view](integrating/embedding.md) for details.
+See [embedding a view](integrating/embedding.md) for details, including how a new whiteboard card fits a live page.
 
 Pass an `open` callback and say how you embed. The daemon then calls `host.open` instead of handing the agent a link,
 and your app shows the Shell page.

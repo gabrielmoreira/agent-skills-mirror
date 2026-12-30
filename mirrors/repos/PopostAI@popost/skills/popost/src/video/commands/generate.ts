@@ -6,7 +6,8 @@
  * clip for a clip that is not among the agreed clips of its project); with --no-wait, for a clip or a picture sent and
  * still being made, `{"pending": {...}}` and exit code 4; any failure, one line on stderr and exit code 1
  * (2: the request or the setup needs fixing), and for a request that failed on the platform also
- * `{"error": {"code", "retryable"?, "reason"?, "refundedCredits"?, "sound"?}}` on stdout ("sound": true when the reference sound was refused). `--models` lists the platform's video models.
+ * `{"error": {"code", "retryable"?, "reason"?, "refundedCredits"?, "sound"?, "refused"?, "files"?}}` on stdout ("sound": true when the
+ * reference sound was refused, "refused" when it was a picture, a clip or a reference nobody named; failure.ts). `--models` lists the platform's video models.
  */
 import type { ParsedArgs } from '../../args';
 import { errorText } from '../../core/error-text';
@@ -18,11 +19,13 @@ import { CliReject, exitCodeOf, ImageProviderError } from '../../providers/error
 import { scrub, secretValues } from '../../providers/secrets';
 import { aroundPath, inProject } from '../../providers/task';
 import type { Runtime } from '../../runtime';
+import type { Problem } from '../types';
 import type { Subcommand } from '../../workflow/subcommands';
 import { cloudSettings, GenerateError, listModels, makeClip } from '../generate/cloud';
 import { makePicture } from '../generate/cloud-image';
 import { CONFIRM_EXIT, ConfirmNeeded, inputKey, PENDING_EXIT, StillMaking, type GenerateRequest } from '../generate/index';
 import { projectOf } from '../generate/approved';
+import { pictureTextProblems } from '../generate/picture-text';
 import { confirmBlock, readInputs } from '../inputs/record';
 import { CREDIT_OPTIONS, ceilingOf } from './credits';
 import { userPath, VideoCommandError, type Commands } from './shared';
@@ -77,10 +80,18 @@ const USAGE = 'Give the kind, the request and the output file: popost video gene
 const exitOf = (error: unknown): number =>
   error instanceof GenerateError ? error.exitCode : error instanceof VideoCommandError ? 2 : error instanceof CliReject ? error.code : error instanceof ImageProviderError ? exitCodeOf(error) : 1;
 
+/** What a price says of the pictures it is for, when the command is run by hand: materials checks its whole list itself. */
+const picturesSaid = async (rt: Runtime, asked: GenerateRequest | undefined): Promise<{ problems?: Problem[] }> => {
+  if (!asked || asked.priceOnly || rt.env.POPOST_GEN_INPUT?.trim()) return {};
+  const problems = await pictureTextProblems(rt, [...(asked.images ?? []), ...(asked.firstFrame ? [asked.firstFrame] : []), ...(asked.lastFrame ? [asked.lastFrame] : [])], (file) => rt.path.basename(file));
+  return problems.length ? { problems } : {};
+};
+
 const oneLine = (text: string): string => text.replace(/\s*\n\s*/g, ' ').trim();
 
 const run = async (args: ParsedArgs, rt: Runtime): Promise<number> => {
   let secrets: string[] = [];
+  let clip: GenerateRequest | undefined;
   try {
     const found = await platform(rt);
     secrets = found.secrets;
@@ -94,6 +105,7 @@ const run = async (args: ParsedArgs, rt: Runtime): Promise<number> => {
     const project = args.string('project');
     const s = cloudSettings(rt, { yes: args.flag('yes') || maxCredits !== undefined, noWait: args.flag('no-wait'), ...(maxCredits !== undefined ? { maxCredits } : {}), approve: args.list('approve-unplanned'), ...(project ? { project: userPath(rt, project) } : {}) });
     const asked = await readRequest(rt, userPath(rt, request));
+    if (kind === 'video') clip = asked;
     const target = userPath(rt, out);
     if (asked.priceOnly && kind !== 'video') throw new GenerateError('"priceOnly" is for a clip; a picture is priced when it is made.', 2);
     // The project the file is for (--project, the one materials names, else the one around the output file): what this
@@ -115,7 +127,7 @@ const run = async (args: ParsedArgs, rt: Runtime): Promise<number> => {
     return 0;
   } catch (error) {
     if (error instanceof ConfirmNeeded) {
-      printJson(rt, { confirm: error.confirm });
+      printJson(rt, { confirm: error.confirm, ...await picturesSaid(rt, clip) });
       rt.stderr(oneLine(error.message) + '\n');
       return CONFIRM_EXIT;
     }

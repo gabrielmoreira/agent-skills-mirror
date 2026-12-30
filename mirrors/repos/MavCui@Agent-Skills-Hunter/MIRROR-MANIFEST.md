@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `MavCui/Agent-Skills-Hunter` — 26 default patterns, 0 followed patterns, 61 file(s) materialized.
+Mirror of `MavCui/Agent-Skills-Hunter` — 26 default patterns, 0 followed patterns, 52 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `MavCui/Agent-Skills-Hunter` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 61 |
+| Files         | 52 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -78,48 +78,39 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`dev/web-artifacts-builder/SKILL.md`](dev/web-artifacts-builder/SKILL.md) |
 | 18 | ✓ | [`dev/webapp-testing/SKILL.md`](dev/webapp-testing/SKILL.md) |
 | 19 | ✓ | [`docs/doc-coauthoring/SKILL.md`](docs/doc-coauthoring/SKILL.md) |
-| 20 | ✓ | [`docs/docx/docx-js.md`](docs/docx/docx-js.md) |
-| 21 | ✓ | [`docs/docx/ooxml.md`](docs/docx/ooxml.md) |
-| 22 | ✓ | [`docs/docx/SKILL.md`](docs/docx/SKILL.md) |
-| 23 | ✓ | [`docs/github-release-assistant/SKILL.md`](docs/github-release-assistant/SKILL.md) |
-| 24 | ✓ | [`docs/internal-comms/SKILL.md`](docs/internal-comms/SKILL.md) |
-| 25 | ✓ | [`docs/pdf/reference.md`](docs/pdf/reference.md) |
-| 26 | ✓ | [`docs/pdf/SKILL.md`](docs/pdf/SKILL.md) |
-| 27 | ✓ | [`docs/pptx/html2pptx.md`](docs/pptx/html2pptx.md) |
-| 28 | ✓ | [`docs/pptx/ooxml.md`](docs/pptx/ooxml.md) |
-| 29 | ✓ | [`docs/pptx/SKILL.md`](docs/pptx/SKILL.md) |
-| 30 | ✓ | [`docs/xlsx/SKILL.md`](docs/xlsx/SKILL.md) |
-| 31 | ✓ | [`git-workflow/finishing-a-development-branch/SKILL.md`](git-workflow/finishing-a-development-branch/SKILL.md) |
-| 32 | ✓ | [`git-workflow/using-git-worktrees/SKILL.md`](git-workflow/using-git-worktrees/SKILL.md) |
-| 33 | ✓ | [`integration/daily-news/SKILL.md`](integration/daily-news/SKILL.md) |
-| 34 | ✓ | [`integration/doc-sync-tool/EXAMPLES.md`](integration/doc-sync-tool/EXAMPLES.md) |
-| 35 | ✓ | [`integration/doc-sync-tool/SKILL.md`](integration/doc-sync-tool/SKILL.md) |
-| 36 | ✓ | [`integration/notebooklm/SKILL.md`](integration/notebooklm/SKILL.md) |
-| 37 | ✓ | [`integration/web-access/SKILL.md`](integration/web-access/SKILL.md) |
-| 38 | ✓ | [`integration/x-article-publisher/SKILL.md`](integration/x-article-publisher/SKILL.md) |
-| 39 | ✓ | [`obsidian/json-canvas/SKILL.md`](obsidian/json-canvas/SKILL.md) |
-| 40 | ✓ | [`obsidian/obsidian-bases/SKILL.md`](obsidian/obsidian-bases/SKILL.md) |
-| 41 | ✓ | [`obsidian/obsidian-helper/SKILL.md`](obsidian/obsidian-helper/SKILL.md) |
-| 42 | ✓ | [`obsidian/obsidian-markdown/SKILL.md`](obsidian/obsidian-markdown/SKILL.md) |
-| 43 | ✓ | [`obsidian/project-to-obsidian/SKILL.md`](obsidian/project-to-obsidian/SKILL.md) |
-| 44 | ✓ | [`planning/brainstorming/SKILL.md`](planning/brainstorming/SKILL.md) |
-| 45 | ✓ | [`planning/chat-compactor/SKILL.md`](planning/chat-compactor/SKILL.md) |
-| 46 | ✓ | [`planning/executing-plans/SKILL.md`](planning/executing-plans/SKILL.md) |
-| 47 | ✓ | [`planning/planning-with-files/examples.md`](planning/planning-with-files/examples.md) |
-| 48 | ✓ | [`planning/planning-with-files/reference.md`](planning/planning-with-files/reference.md) |
-| 49 | ✓ | [`planning/planning-with-files/SKILL.md`](planning/planning-with-files/SKILL.md) |
-| 50 | ✓ | [`planning/writing-plans/SKILL.md`](planning/writing-plans/SKILL.md) |
-| 51 | ✓ | [`quality/receiving-code-review/SKILL.md`](quality/receiving-code-review/SKILL.md) |
-| 52 | ✓ | [`quality/requesting-code-review/SKILL.md`](quality/requesting-code-review/SKILL.md) |
-| 53 | ✓ | [`quality/systematic-debugging/SKILL.md`](quality/systematic-debugging/SKILL.md) |
-| 54 | ✓ | [`quality/test-driven-development/SKILL.md`](quality/test-driven-development/SKILL.md) |
-| 55 | ✓ | [`quality/verification-before-completion/SKILL.md`](quality/verification-before-completion/SKILL.md) |
-| 56 | ✓ | [`seo/google-official-seo-guide/SKILL.md`](seo/google-official-seo-guide/SKILL.md) |
-| 57 | ✓ | [`seo/web-performance-seo/SKILL.md`](seo/web-performance-seo/SKILL.md) |
-| 58 | ✓ | [`vercel/vercel-deploy/SKILL.md`](vercel/vercel-deploy/SKILL.md) |
-| 59 | ✓ | [`vercel/vercel-react-best-practices/AGENTS.md`](vercel/vercel-react-best-practices/AGENTS.md) |
-| 60 | ✓ | [`vercel/vercel-react-best-practices/SKILL.md`](vercel/vercel-react-best-practices/SKILL.md) |
-| 61 | ✓ | [`vercel/vercel-web-design-guidelines/SKILL.md`](vercel/vercel-web-design-guidelines/SKILL.md) |
+| 20 | ✓ | [`docs/github-release-assistant/SKILL.md`](docs/github-release-assistant/SKILL.md) |
+| 21 | ✓ | [`docs/internal-comms/SKILL.md`](docs/internal-comms/SKILL.md) |
+| 22 | ✓ | [`git-workflow/finishing-a-development-branch/SKILL.md`](git-workflow/finishing-a-development-branch/SKILL.md) |
+| 23 | ✓ | [`git-workflow/using-git-worktrees/SKILL.md`](git-workflow/using-git-worktrees/SKILL.md) |
+| 24 | ✓ | [`integration/daily-news/SKILL.md`](integration/daily-news/SKILL.md) |
+| 25 | ✓ | [`integration/doc-sync-tool/EXAMPLES.md`](integration/doc-sync-tool/EXAMPLES.md) |
+| 26 | ✓ | [`integration/doc-sync-tool/SKILL.md`](integration/doc-sync-tool/SKILL.md) |
+| 27 | ✓ | [`integration/notebooklm/SKILL.md`](integration/notebooklm/SKILL.md) |
+| 28 | ✓ | [`integration/web-access/SKILL.md`](integration/web-access/SKILL.md) |
+| 29 | ✓ | [`integration/x-article-publisher/SKILL.md`](integration/x-article-publisher/SKILL.md) |
+| 30 | ✓ | [`obsidian/json-canvas/SKILL.md`](obsidian/json-canvas/SKILL.md) |
+| 31 | ✓ | [`obsidian/obsidian-bases/SKILL.md`](obsidian/obsidian-bases/SKILL.md) |
+| 32 | ✓ | [`obsidian/obsidian-helper/SKILL.md`](obsidian/obsidian-helper/SKILL.md) |
+| 33 | ✓ | [`obsidian/obsidian-markdown/SKILL.md`](obsidian/obsidian-markdown/SKILL.md) |
+| 34 | ✓ | [`obsidian/project-to-obsidian/SKILL.md`](obsidian/project-to-obsidian/SKILL.md) |
+| 35 | ✓ | [`planning/brainstorming/SKILL.md`](planning/brainstorming/SKILL.md) |
+| 36 | ✓ | [`planning/chat-compactor/SKILL.md`](planning/chat-compactor/SKILL.md) |
+| 37 | ✓ | [`planning/executing-plans/SKILL.md`](planning/executing-plans/SKILL.md) |
+| 38 | ✓ | [`planning/planning-with-files/examples.md`](planning/planning-with-files/examples.md) |
+| 39 | ✓ | [`planning/planning-with-files/reference.md`](planning/planning-with-files/reference.md) |
+| 40 | ✓ | [`planning/planning-with-files/SKILL.md`](planning/planning-with-files/SKILL.md) |
+| 41 | ✓ | [`planning/writing-plans/SKILL.md`](planning/writing-plans/SKILL.md) |
+| 42 | ✓ | [`quality/receiving-code-review/SKILL.md`](quality/receiving-code-review/SKILL.md) |
+| 43 | ✓ | [`quality/requesting-code-review/SKILL.md`](quality/requesting-code-review/SKILL.md) |
+| 44 | ✓ | [`quality/systematic-debugging/SKILL.md`](quality/systematic-debugging/SKILL.md) |
+| 45 | ✓ | [`quality/test-driven-development/SKILL.md`](quality/test-driven-development/SKILL.md) |
+| 46 | ✓ | [`quality/verification-before-completion/SKILL.md`](quality/verification-before-completion/SKILL.md) |
+| 47 | ✓ | [`seo/google-official-seo-guide/SKILL.md`](seo/google-official-seo-guide/SKILL.md) |
+| 48 | ✓ | [`seo/web-performance-seo/SKILL.md`](seo/web-performance-seo/SKILL.md) |
+| 49 | ✓ | [`vercel/vercel-deploy/SKILL.md`](vercel/vercel-deploy/SKILL.md) |
+| 50 | ✓ | [`vercel/vercel-react-best-practices/AGENTS.md`](vercel/vercel-react-best-practices/AGENTS.md) |
+| 51 | ✓ | [`vercel/vercel-react-best-practices/SKILL.md`](vercel/vercel-react-best-practices/SKILL.md) |
+| 52 | ✓ | [`vercel/vercel-web-design-guidelines/SKILL.md`](vercel/vercel-web-design-guidelines/SKILL.md) |
 
 ---
 

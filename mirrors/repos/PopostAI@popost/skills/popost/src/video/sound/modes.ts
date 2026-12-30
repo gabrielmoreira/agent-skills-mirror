@@ -74,6 +74,19 @@ const speechProblems = (r: { sound?: unknown; speech?: unknown }, at: string): P
   return [];
 };
 
+/**
+ * A clip ordered without a sound that is sent with a reference sound (a voice sample): nobody would ever hear the voice
+ * it pays for, and its people move their lips to nothing. Said before anything is uploaded, priced or charged.
+ */
+export const SILENT_WITH_SOUND = {
+  message: 'This clip is ordered without a sound and has a reference sound in "audios": the voice would never be heard, and a person who speaks would move their lips in silence.',
+  fix: 'When a person speaks in the clip, order it with its sound and write their words: in a list for materials leave "sound" out and put the lines into "speech"; in a request for generate leave "audio": false out and write the words in "prompt". When nobody speaks in it, take the sound out of "audios". Do not order it silent to lay a voice over it later: a person on screen who speaks is never re-made that way (video-performers.md).',
+} as const;
+
+/** One request of a list that is silent and carries reference sounds. */
+export const silentWithSoundProblems = (r: { sound?: unknown; audios?: unknown }, at: string): Problem[] =>
+  r.sound === 'silent' && Array.isArray(r.audios) && r.audios.length > 0 ? [error(at + '.audios', SILENT_WITH_SOUND.message, SILENT_WITH_SOUND.fix)] : [];
+
 /** What is wrong with the sound fields of one request ("sound", "clipMusic"), before anything is paid. recorded: the exceptions of the project's music plan. */
 export const modeProblems = (r: { sound?: unknown; clipMusic?: unknown; speech?: unknown; file?: unknown }, at: string, recorded: readonly RecordedException[], isVideo: boolean): Problem[] => {
   const out: Problem[] = [];

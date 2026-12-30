@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `cLin-c/paper-skill` — 26 default patterns, 27 followed patterns, 30 file(s) materialized.
+Mirror of `cLin-c/paper-skill` — 26 default patterns, 28 followed patterns, 33 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 27 followed patterns, 30
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 27 |
-| Files         | 30 |
+| Followed pats | 28 |
+| Files         | 33 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,6 +66,7 @@ Mirror of `cLin-c/paper-skill` — 26 default patterns, 27 followed patterns, 30
 - `workflows/submission-package.md`
 - `references/reporting-guidelines.md`
 - `workflows/full-verification.md`
+- `references/neon-codex/review.md`
 - `references/venues/ieee-tro.md`
 - `references/prompt-bank.md`
 - `references/personal-writing-style.md`
@@ -87,34 +88,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`agents/openai.yaml`](agents/openai.yaml) |
 | 2 | ✓ | [`references/auxiliary-prompts.md`](references/auxiliary-prompts.md) |
-| 3 | ✓ | [`SKILL.md`](SKILL.md) |
-| 4 | → | [`citation-integrity.md`](citation-integrity.md) |
-| 5 | → | [`examples/section-rewrites.md`](examples/section-rewrites.md) |
-| 6 | → | [`journal-strategy.md`](journal-strategy.md) |
-| 7 | → | [`quality-gates.md`](quality-gates.md) |
-| 8 | → | [`references/figure-prompts.md`](references/figure-prompts.md) |
-| 9 | → | [`references/output-contracts.md`](references/output-contracts.md) |
-| 10 | → | [`references/page-budget.md`](references/page-budget.md) |
-| 11 | → | [`references/paper-writing-prompts.md`](references/paper-writing-prompts.md) |
-| 12 | → | [`references/personal-writing-style.md`](references/personal-writing-style.md) |
-| 13 | → | [`references/prompt-bank.md`](references/prompt-bank.md) |
-| 14 | → | [`references/reporting-guidelines.md`](references/reporting-guidelines.md) |
-| 15 | → | [`references/section-guides/abstract.md`](references/section-guides/abstract.md) |
-| 16 | → | [`references/section-guides/discussion-conclusion.md`](references/section-guides/discussion-conclusion.md) |
-| 17 | → | [`references/section-guides/experiments.md`](references/section-guides/experiments.md) |
-| 18 | → | [`references/section-guides/introduction.md`](references/section-guides/introduction.md) |
-| 19 | → | [`references/section-guides/method.md`](references/section-guides/method.md) |
-| 20 | → | [`references/section-guides/paragraph-architecture.md`](references/section-guides/paragraph-architecture.md) |
-| 21 | → | [`references/section-guides/related-work.md`](references/section-guides/related-work.md) |
-| 22 | → | [`references/venues/ieee-tro.md`](references/venues/ieee-tro.md) |
-| 23 | → | [`references/verification-policy.md`](references/verification-policy.md) |
-| 24 | → | [`workflows/figure-audit.md`](workflows/figure-audit.md) |
-| 25 | → | [`workflows/full-verification.md`](workflows/full-verification.md) |
-| 26 | → | [`workflows/literature-review.md`](workflows/literature-review.md) |
-| 27 | → | [`workflows/neon-codex-research.md`](workflows/neon-codex-research.md) |
-| 28 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
-| 29 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
-| 30 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
+| 3 | ✓ | [`references/neon-codex/browser.md`](references/neon-codex/browser.md) |
+| 4 | ✓ | [`references/neon-codex/ledger.md`](references/neon-codex/ledger.md) |
+| 5 | ✓ | [`SKILL.md`](SKILL.md) |
+| 6 | → | [`citation-integrity.md`](citation-integrity.md) |
+| 7 | → | [`examples/section-rewrites.md`](examples/section-rewrites.md) |
+| 8 | → | [`journal-strategy.md`](journal-strategy.md) |
+| 9 | → | [`quality-gates.md`](quality-gates.md) |
+| 10 | → | [`references/figure-prompts.md`](references/figure-prompts.md) |
+| 11 | → | [`references/neon-codex/review.md`](references/neon-codex/review.md) |
+| 12 | → | [`references/output-contracts.md`](references/output-contracts.md) |
+| 13 | → | [`references/page-budget.md`](references/page-budget.md) |
+| 14 | → | [`references/paper-writing-prompts.md`](references/paper-writing-prompts.md) |
+| 15 | → | [`references/personal-writing-style.md`](references/personal-writing-style.md) |
+| 16 | → | [`references/prompt-bank.md`](references/prompt-bank.md) |
+| 17 | → | [`references/reporting-guidelines.md`](references/reporting-guidelines.md) |
+| 18 | → | [`references/section-guides/abstract.md`](references/section-guides/abstract.md) |
+| 19 | → | [`references/section-guides/discussion-conclusion.md`](references/section-guides/discussion-conclusion.md) |
+| 20 | → | [`references/section-guides/experiments.md`](references/section-guides/experiments.md) |
+| 21 | → | [`references/section-guides/introduction.md`](references/section-guides/introduction.md) |
+| 22 | → | [`references/section-guides/method.md`](references/section-guides/method.md) |
+| 23 | → | [`references/section-guides/paragraph-architecture.md`](references/section-guides/paragraph-architecture.md) |
+| 24 | → | [`references/section-guides/related-work.md`](references/section-guides/related-work.md) |
+| 25 | → | [`references/venues/ieee-tro.md`](references/venues/ieee-tro.md) |
+| 26 | → | [`references/verification-policy.md`](references/verification-policy.md) |
+| 27 | → | [`workflows/figure-audit.md`](workflows/figure-audit.md) |
+| 28 | → | [`workflows/full-verification.md`](workflows/full-verification.md) |
+| 29 | → | [`workflows/literature-review.md`](workflows/literature-review.md) |
+| 30 | → | [`workflows/neon-codex-research.md`](workflows/neon-codex-research.md) |
+| 31 | → | [`workflows/paper-system-eight-steps.md`](workflows/paper-system-eight-steps.md) |
+| 32 | → | [`workflows/reference-tools.md`](workflows/reference-tools.md) |
+| 33 | → | [`workflows/submission-package.md`](workflows/submission-package.md) |
 
 ---
 

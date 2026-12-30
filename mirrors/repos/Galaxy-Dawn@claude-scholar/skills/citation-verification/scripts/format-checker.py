@@ -126,9 +126,15 @@ def load_bibtex_file(file_path: str) -> List[Dict]:
     if not BIBTEX_AVAILABLE:
         raise ImportError("需要安装 bibtexparser: pip install bibtexparser")
 
+    class CitationParser(BibTexParser):
+        def _add_entry(self, entry_type, entry_id, fields):
+            # 在 bibtexparser 1.x 展开字段中的字符串之前，按条目决定是否放行扩展类型。
+            self.ignore_nonstandard_types = entry_type.lower() not in ('online', 'dataset')
+            super()._add_entry(entry_type, entry_id, fields)
+
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
-            parser = BibTexParser(common_strings=True)
+            parser = CitationParser(common_strings=True)
             bib_database = bibtexparser.load(f, parser)
             return bib_database.entries
     except FileNotFoundError:
@@ -439,8 +445,14 @@ def extract_latex_citations(tex_content: str) -> List[str]:
     Returns:
         引用 key 列表
     """
-    # 匹配 \cite{...} 命令
-    cite_pattern = r'\\cite(?:\[[^\]]*\])?(?:\[[^\]]*\])?\{([^}]+)\}'
+    # LaTeX、natbib 和 biblatex 的单组引用命令，支持星号及前后注。
+    cite_pattern = (
+        r'\\(?:[Cc]ite(?:p|t|alp|alt|author|year|yearpar|num)?'
+        r'|[Pp]arencite|[Tt]extcite|[Aa]utocite|[Ff]ootcite|[Ss]martcite|supercite|fullcite)'
+        r'\*?(?:\s*\[[^\]]*\]){0,2}\s*\{([^}]+)\}'
+    )
+    # Preserve escaped backslashes and percent signs before dropping TeX comments.
+    tex_content = re.sub(r'(\\[\\%])|%[^\r\n]*', r'\1', tex_content)
     citations = re.findall(cite_pattern, tex_content)
 
     # 展开多个引用

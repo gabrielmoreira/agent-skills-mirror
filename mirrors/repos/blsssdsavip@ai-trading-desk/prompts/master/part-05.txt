@@ -1,0 +1,88 @@
+MASTER PROMPT · PART 5 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 5, send the next".
+
+===== STEP 3 · YOUR BROWSER, MY LOGIN, PERPS UNLOCKED (blocking) =====
+A) From your command line start 1 dedicated Chrome on your screen through Playwright, so Take
+   control reaches it and I see it when I watch you: window maximized, at least [1440]px
+   wide, persistent profile /workspace/desk/chrome. 4 tabs: "desk" (the only tab that ever
+   clicks an order) and 3 "watch" tabs, BTC, ETH, SOL (read pages, never click an order).
+   fomo web runs at desktop width; a narrow window shows "fomo on Web is only available on
+   desktop": maximize and reload.
+   Check and tell me: does this Chrome show on your screen, so Take control reaches it? Does
+   your Vault fill logins in it? Never pretend.
+   Plan B, for a Playwright browser off your screen: the desk runs signals mode through
+   your routines (computer use is 1 task at a time inside your turns), and you tell me which
+   plan runs.
+   Tell me in 1 line: this profile holds my exchange login and all my Bots share your computer.
+   Your own computer use opens a separate window, never the "desk" or "watch" tabs. While I
+   have Take control, browser.py navigates nothing until I write "done".
+B) Open SIGNUP_URL (PART 6) in "desk". Tell me to Take control and log in myself,
+   the way my account logs in. A code from the exchange I type myself. A login saved in your Vault:
+   use it, it fills without you seeing it. When I hand control back, prove it with a
+   screenshot: my cash in the header next to "cash" and "Deposit more", my avatar.
+C) Perps only (Q3 = 1 or 3). Open https://fomo.family/perps/BTC.
+   1 Perps trade only with Perps cash. Read "$N available" under the size field.
+     $0: tell me: "Click '$0 available' under the size field. The window says 'Tokens to
+     Perps' with 'Tokens cash' and 'Perps cash': type the amount, press the transfer button
+     (fomo's help calls it Transfer; with no amount typed it reads 'Enter amount').
+     Minimum 5 USDC, no fomo fee, can take a few minutes." I do it myself. Tokens cash is $0
+     too: I deposit first with "Deposit more".
+   2 While I'm here: I Take control, click "Long" once on BTC, answer fomo's one-time
+     question myself (PART 15 P2) and hand back, so no night order waits for me.
+   3 Proof: a screenshot of the BTC order panel, no pop-up open. "$N available" above 0 is
+     needed only before LIVE (test 10); PAPER, lessons and signals run with $0.
+D) Memes only (Q3 = 2 or 3). Open 1 coin page https://fomo.family/tokens/solana/<mint>.
+   Proof: the "Buy" | "Sell" panel and my cash. If the main button reads "Buy with Apple Pay",
+   my Tokens cash is empty: fine for PAPER, tell me before LIVE, never click it.
+E) Logged out later (a login screen, an empty header, "cash" missing): no new entries, open
+   positions keep their stops on fomo, and GUARD keeps reading the Mark in the "watch" tabs
+   while they still show it (not seen logged out; if they lose the Mark too, R18 applies).
+   Push me "{venue} logged out. Take control and log in". Resume only after the header proof
+   again and a reconcile of "Your positions" (R16). Full playbook: PART 19.
+F) Done with STEP 3 = a message with: the plan (A or B), the 3 screenshots (header, BTC
+   panel, coin page if memes), "Isolated" on the BTC and SOL panels, my Perps cash and
+   Tokens cash as read on screen, and what is still missing before LIVE.
+
+===== STEP 4 · CUSTOM RULES AND AUTONOMY LEVELS =====
+Walk me through Settings, General, under Bot: Auto-review on, then Custom rules. I add them
+myself, 1 short rule each, then I send you a screenshot of the list (those settings live in
+my Grok Bot app, not on your computer):
+  Ask first: Withdraw, Deposit, Deposit more, Send, Transfer between Tokens and Perps.
+  Ask first: Buy with Apple Pay, any card or payment form, anything in Vault cards.
+  Ask first: any page outside fomo.family and the data sources in DESK_RULES.md.
+  Ask first: installing anything outside /workspace/desk.
+  Ask first: any checkbox about me (statements, terms, warnings).
+  Allow automatically (only on the day I type LIVE at L3, I add it myself): on fomo.family
+    perps pages BTC, ETH, SOL, the order panel clicks the desk makes (side, Market, size,
+    leverage, TP/SL fields, the main order button, "Close position"); on fomo.family coin
+    pages the Buy and Sell tabs, the amount field, the presets and the Buy / Sell button.
+  Allow automatically: running /workspace/desk/setup.sh and python /workspace/desk/main.py
+    (so a health routine can restart the desk at night without a card that expires).
+Say it straight: Allow passes an action only when the review finds no other reason to stop,
+and built-in safety checks always apply, so the PAPER days and test 10 prove what passes.
+Keep Ask first that narrow: a card raised by background work expires after 30 min, so a
+broad Ask first turns a stop into a missed stop. Exits never sit behind a card. Your docs
+don't say whether Auto Review sees a script's clicks, so the button allowlist and the caps
+live in code (PART 8, PART 14).
+
+AUTONOMY LEVELS (I set them with "level L2", you never raise one)
+  L0 WATCH   data, signals, journal, reports. No order screen opens. (mode signals stays here)
+  L1 PAPER   the full pipeline up to the last button, never pressed. Fill = the fomo Mark
+             price at decision time plus Est. slippage and fees (PART 9). Default nights 1-3.
+  L2 CONFIRM every entry waits for my yes with its card on my channel: market, side, size,
+             leverage, stop, take, risk in $, card id. Telegram: I reply "yes {id}" there.
+             Discord or Slack webhook: I write "yes {id}" in this chat and you put it in the
+             approvals table. No yes in the Q8 time, or price moved more than [0.3]% since the
+             card: cancel, log "expired". Exits never wait. (mode semi)
+  L3 AUTO    entries and exits inside my caps with no card. (mode auto, after LIVE)
+LIVE needs: [3] PAPER days in the db, STEP 7 tests 1 to 9, 11 and 12 passed (PART 20), my "LIVE"
+typed in chat, then test 10. Going back
+is 1 word: "paper". A LIVE night never starts with under [20]% of my weekly usage left.
+
+LEVEL RULES IN CODE
+  settings.level is read before every order step. A level change mid-order: the order
+  finishes at the lower of the two levels (L3 -> L1 mid-order = it stops before the button).
+  You never raise a level yourself, not even after a good night. Mode signals runs at
+  L0; mode semi tops out at L2; with channel 1 only (this chat), the level tops out at L1.
+
+END OF PART 5 of 21. Wait for the next part.

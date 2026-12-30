@@ -33,6 +33,10 @@ Stop it before opening the same artifact from the home page, so two servers don'
 The home page and the standalone Data server both configure the local mock `sales` MCP connector for the Data fixtures.
 To test replacing a CSV, open `data/sales-and-signups` and choose Sources → Monthly signups → File → Edit the file → Replace with a file. Pick `data/signups-replacement.csv`. The preview should show seven rows, ending with 310 signups and a single `Email, referral` field.
 
+Try `tweaks=1` in a whiteboard URL to preview **Zoom → Flags → Sticker peel**. Use **Reset all** to return to the defaults.
+Make a copy before opening `whiteboard/people` if you want to keep the empty figure groups. On the first editable
+visit the board fills those groups and saves the resulting SVG.
+
 ## Start over
 
 Edits made on the page change the artifact's data (`db/` for dashboards and whiteboards, `sheet/` for spreadsheets). Close the editor
@@ -40,6 +44,8 @@ and stop its server before running the generator again. The generator replaces t
 
 ```bash
 node test-artifacts/design-system/tidepool.gen.mjs
+node test-artifacts/whiteboard/people.gen.mjs
+node test-artifacts/whiteboard/meeting.gen.mjs
 node test-artifacts/whiteboard/elements.gen.mjs     # or: node test-artifacts/open.mjs whiteboard/elements --reset
 node test-artifacts/sheets/sales.gen.mjs            # or: node test-artifacts/open.mjs sheets/sales --reset
 node test-artifacts/slides/ferry.gen.mjs
@@ -75,7 +81,9 @@ stays out of git.
 | `slides/language` | A right-to-left Arabic slide with an English paragraph, a list and a word set in its own face, a French slide with an English box, and three pictures: one described, one marked decorative, one whose alt is only a file name. Try typing in the right-to-left heading, the Alt text row and its Decorative box, replacing a picture, and the PowerPoint and HTML downloads. |
 | `whiteboard/brushes` | Compare crayon, marker and watercolor strokes. Drag the highlighted words. Move the sail to see its stripe travel with it. Hide edits to see the original sail color and the water before erasing. Try clearing edits on one layer, undoing, copying the picture and exporting. |
 | `whiteboard/elements` | One of every element kind, style and option: the twelve shapes, hollow and stroked shapes, left-aligned text, notes and a sticker, arrows (labelled, dashed, two-headed, dot end, no head, with bends, free end), text in every size with wrapping and a placeholder, pen strokes, a table with fills and heat colours, an HTML embed you can vote in, link cards, a timer, pictures (linked and cropped), an SVG drawing in each of the seven styles and two screen sketches |
+| `whiteboard/meeting` | An agenda with two recorded updates. Add `meeting=1` to the URL to see a visitor poll, a route, a decision and assignments. Reopen without the parameter to see the saved objects. The input in `db/layout` stays intact. |
 | `whiteboard/pages` | A board split into pages: Overview with a section and arrows, Details, Ideas with people's notes, Later nested under Ideas, and a deleted page that stays hidden. On Workshop, drag a table vote, set the curve of the arrow and edit the lettering on the illustrated sign. |
+| `whiteboard/people` | A museum guide greets the group, points at a sailboat and talks to a visitor. In the first scene her arms reach in front of the desk. Inspect the layers, reopen and compare. |
 | `motion/titles` | A nine-second, three-scene film (`titles.gen.mjs`) with two titles a person wrote in `hand-titles.json` (one over the whole first scene, one on a plate for part of the second) and a `base.css` naming five colors with a part and three without. Use it to try Add title, moving titles on the picture and in their timeline row, start and end times, and the Theme tab's Colors rows, More colors and the Edited palette card. |
 | `motion/bakery` | The bakery film of the motion reference's aspect-ratio page, nine seconds in two scenes, laid out in all four aspect ratios by its ratios module (`shared-2-ratios.js` sets `W.aspect` and moves the shots for the tall and portrait frames), with a second version, Night bake, in darker colours. Use it to try the strip above the stage, the side-by-side grid, duplicating, renaming and deleting versions, asking for another ratio, and `stills --version` / `--ratio`. |
 | `motion/captions` | An eleven-second, three-scene film in the current format: a talking clip with four captions (one in Chinese) split into two scenes that share them, and a photo scene with a description, all three in the form the page writes for clips and photos, with a plan of them in `shared.js` and a `shared-1-kit.js`. Needs ffmpeg to rebuild. Use it to try Edit captions in the scene menu, the caption fields in Properties, the Captions row of the timeline, editing a caption on the paused picture, SRT or VTT files, and removing or adding photos. |

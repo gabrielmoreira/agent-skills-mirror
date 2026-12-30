@@ -1,6 +1,6 @@
 ---
 name: document-to-text
-description: Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (use pdf).
+description: Convert PDFs, Word, PowerPoint, Excel, HTML and scans into text or Markdown for reading, RAG and extraction. Use when you need per-token bounding boxes, layout-preserved text or OCR (LiteParse, `lit parse`) or clean structure-preserving Markdown with provenance for a literature folder (MarkItDown, `markitdown`, markitdown-mcp). Covers the former liteparse and markitdown skills. Not for building a vector index (use paper-corpus-rag) or for editing, merging or filling PDFs (no skill here covers that).
 license: MIT
 compatibility: Python 3.10+ and uv. Pinned versions live in the per-tool references; local conversion runs offline, OCR, cloud, URL and YouTube paths use the network.
 metadata:
@@ -21,7 +21,7 @@ Router for two document converters. Pick one tool from the table, read its refer
 - Converting papers, reports, slides or spreadsheets to text or Markdown before extraction, summarising or indexing.
 - Need coordinates (bounding boxes) or page images for a multimodal step: LiteParse.
 - Need a folder of literature as Markdown with a provenance manifest: MarkItDown.
-- Not for embeddings or retrieval (`paper-corpus-rag`) and not for PDF editing (`pdf`).
+- Not for embeddings or retrieval (`paper-corpus-rag`) and not for PDF editing: no skill in this library covers it, so use a PDF library such as `pypdf`.
 
 ## Which tool
 | Need | Tool | Read |
@@ -90,4 +90,3 @@ Unverified case: a scanned 1970s PDF returns garbled text. Status `unverified`, 
 | Skill | Switch when |
 |---|---|
 | paper-corpus-rag | the text is ready and you need retrieval over it |
-| pdf | you must edit, merge, split or fill PDFs |

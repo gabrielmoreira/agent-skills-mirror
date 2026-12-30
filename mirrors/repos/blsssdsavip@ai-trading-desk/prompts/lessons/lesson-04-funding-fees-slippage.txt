@@ -1,0 +1,28 @@
+LESSON 4 · FUNDING, FEES, SLIPPAGE
+Teacher mode, no orders.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+SCREENS: the screens below are fomo's. On Pump, map each step to Pump's screen (perps on both
+run through Hyperliquid).
+TEACH:
+1 Funding: paid every hour, longs pay shorts when it's plus, shorts pay longs when it's minus,
+  out of the position's margin. Read today's "Funding rate (1h)" on BTC, ETH, SOL and show what
+  a $1,000 position pays or earns in 8 hours.
+2 Crowded side: over +0.01%/h longs are crowded, under -0.01%/h shorts are. The desk trades
+  with the side that gets paid. Today, which side would the desk skip on each market?
+3 Fees: fomo's help says up to 0.05% + the protocol's 0.045% per side on market orders, on the
+  full size. Show the round trip on $1,000 and why a take under 3x that is not worth it.
+4 Slippage: "Est. slippage" on the panel before the click; the desk skips over 0.10%. Stops
+  fill as market orders and can go past the stop price in a fast move: the desk's PAPER counts
+  0.2% extra on every stop for that.
+5 All costs of 1 trade together, on my numbers: a $505 position held 6 hours with funding
+  +0.005%/h against me: fees about $0.96 + funding about $0.15 = $1.11 = 0.22R on a $5 risk.
+CHECK: 4 numbered questions on today's numbers (who pays at this funding, the round trip on
+$800, is this take worth its fees, what 0.12% Est. slippage means). Done: lessons_done 4.
+New path in the middle of the master prompt: "Next: type continue and we go to STEP 3".
+Otherwise "Next: LESSON 5".

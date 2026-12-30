@@ -23,6 +23,7 @@
 #            REFUSED attempts=<N> slug=<slug> (exit 3 — the third attempt is forbidden;
 #                                              matched tag lines are on stderr)
 # exit 0 = allowed / counted · 3 = refused · 64 = bad usage · 65 = a scan path missing
+# or unscannable (a partial scan is refused, never counted as zero attempts)
 set -Eeuo pipefail
 
 usage() {
@@ -59,13 +60,70 @@ for p in "${scans[@]}"; do
     printf 'attempt-gate: scan path does not exist: %s — a zero from a missing path looks like a zero from no matches, so this is refused, not counted\n' "$p" >&2
     exit 65
   }
+  [[ -f "$p" || -d "$p" ]] || {
+    printf 'attempt-gate: scan path is neither a file nor a directory: %s — it cannot be scanned, so this is refused, not counted\n' "$p" >&2
+    exit 65
+  }
 done
 
-# All tag lines for this slug, from every scan path. grep -r covers files and
-# directories alike; -F on the slug would lose the "#N" pattern, so the slug is
-# escaped into the regex instead.
+# All tag lines for this slug, from every scan path. find -L picks the files
+# and grep reads only those: grep -r silently skips a symlinked inbox
+# directory, so its recorded attempts read as zero and the third attempt is
+# allowed, while grep -R follows links under GNU grep but not under macOS
+# BSD grep (which wants -S, a flag GNU grep does not have) — and a FIFO
+# sitting in a scanned folder blocks a recursive grep forever. find -L
+# follows links the same way on both, and -type f leaves FIFOs and sockets
+# out of the scan entirely. -a keeps a card carrying a NUL byte visible
+# instead of skipped as binary. -F on the slug would lose the "#N" pattern,
+# so the slug is escaped into the regex instead. A find or grep error (an
+# unreadable card, a broken link) is exit 65, never a silent zero: a partial
+# scan must not read as no attempts, the same rule as a missing path.
+scans=("${scans[@]/#-/./-}")   # find has no "--": a path starting with "-" would be read as an option
 esc=$(printf '%s' "$slug" | sed -e 's/[][\.*^$+?(){}|]/\\&/g')
-matches=$(grep -rIhoE "attempt: ${esc} #[0-9]+" -- "${scans[@]}" 2>/dev/null || true)
+file_list=$(mktemp)
+trap 'rm -f -- "$file_list"' EXIT
+# Under -L, -type l matches only links whose target is gone. GNU find does
+# not call a broken link an error, but whatever it pointed at cannot be
+# scanned, so it refuses like any other partial scan.
+find_rc=0
+find -L "${scans[@]}" -type l -print0 >"$file_list" || find_rc=$?
+if (( find_rc != 0 )); then
+  printf 'attempt-gate: the scan did not finish (find exit %s) — refusing to count a partial scan as zero attempts\n' "$find_rc" >&2
+  exit 65
+fi
+if [[ -s "$file_list" ]]; then
+  while IFS= read -r -d '' f; do
+    printf 'attempt-gate: broken symlink in the scan: %s — what it pointed at cannot be scanned, so this is refused, not counted\n' "$f" >&2
+  done <"$file_list"
+  exit 65
+fi
+find_rc=0
+find -L "${scans[@]}" -type f -print0 >"$file_list" || find_rc=$?
+if (( find_rc != 0 )); then
+  printf 'attempt-gate: the scan did not finish (find exit %s) — refusing to count a partial scan as zero attempts\n' "$find_rc" >&2
+  exit 65
+fi
+files=()
+while IFS= read -r -d '' f; do
+  files+=("$f")
+done <"$file_list"
+matches=""
+# Grep in batches so a large inbox cannot overflow the argument list; an
+# empty scan runs no grep at all, which would otherwise read stdin.
+offset=0
+while (( offset < ${#files[@]} )); do
+  grep_rc=0
+  batch=$(LC_ALL=C grep -ahoE "attempt: ${esc} #[0-9]+" -- "${files[@]:offset:500}") || grep_rc=$?
+  if (( grep_rc > 1 )); then
+    printf 'attempt-gate: the scan did not finish (grep exit %s) — refusing to count a partial scan as zero attempts\n' "$grep_rc" >&2
+    exit 65
+  fi
+  if [[ -n "$batch" ]]; then
+    [[ -z "$matches" ]] || matches+=$'\n'
+    matches+="$batch"
+  fi
+  offset=$((offset + 500))
+done
 
 highest=0
 if [[ -n "$matches" ]]; then

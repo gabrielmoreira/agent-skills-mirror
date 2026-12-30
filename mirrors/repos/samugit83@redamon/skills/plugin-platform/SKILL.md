@@ -1,7 +1,7 @@
 ---
 name: plugin-platform
 description: >
-  The plugin platform, always on: third-party plugin code runs isolated in the plugin
+  The platform of Sandboxed plugins, always on: third-party plugin code runs isolated in the plugin
   runner, reaches RedAmon only through the Gateway, and changes agent behaviour only
   through text a person approved in core UI. The base repository holds no plugin
   logic, and a host that cannot run the platform is refused, never half-started.
@@ -14,7 +14,7 @@ description: >
 license: MIT
 metadata:
   author: redamon
-  version: "1.1.0"
+  version: "1.2.0"
   scope: [root, webapp, agentic]
   auto_invoke:
     - "Editing the plugin platform: the plugins lib or routes, the plugin runner, or the Gateway"
@@ -28,7 +28,8 @@ metadata:
 - Touching how `redamon.sh` or compose start, remove or wire the plugin services.
 
 For a new built-in skill part also follow `builtin-agent-skill` (layer 10, the part registry);
-for an LLM call path, `llm-provider-integration`; for tests, `redamon-testing`.
+for an LLM call path, `llm-provider-integration`; for tests, `redamon-testing`. A Core plugin, an
+access key and the access states are `core-plugins`.
 
 ---
 
@@ -62,7 +63,8 @@ for an LLM call path, `llm-provider-integration`; for tests, `redamon-testing`.
 - **ALWAYS serve a Gateway call through `withGateway`** ([gateway.ts](../../webapp/src/lib/plugins/gateway.ts)).
   It re-authorizes every call: the call token, `action_ended`/`job_ended` (a token must not outlive
   its action or job; found by the phase 04 review), the plugin still serving (enabled, ready, not
-  revoked), the permission an admin granted, and the tenancy (`checkTenancy`): `projectAccess` for
+  revoked, and not locked: a private plugin whose access ended is refused, 403 `plugin_unavailable`
+  for a token issued after the lock), the permission an admin granted, and the tenancy (`checkTenancy`): `projectAccess` for
   the token's `sub` (as acted under `act`) meets every level `pluginProjectLevels` gives the
   plugin's permissions (`W`, `W+A` for `llm:invoke`, `O` with none), the project's owner is still
   the token's `ten`, and a session's conversation is reached only through `conversationReachable`.
@@ -108,6 +110,17 @@ for an LLM call path, `llm-provider-integration`; for tests, `redamon-testing`.
   [clock.ts](../../webapp/src/lib/plugins/clock.ts) is the only clock, so tests pin it;
   [noProductionImports.test.ts](../../webapp/src/lib/plugins/__testing__/noProductionImports.test.ts)
   fails when a production module imports `webapp/src/lib/plugins/__testing__/`.
+- **NEVER widen the sandbox for a Core plugin.** A Core plugin is a second path beside it, built
+  into the images and trusted like the core. The signing key decides the type, never a field:
+  `PLUGINS_EXTRA_TRUSTED_KEYS` gives Sandboxed trust only.
+- **A private plugin whose access has ended starts nothing new, and what it made stays.** The Gateway
+  ([gateway.ts](../../webapp/src/lib/plugins/gateway.ts)) and the action start
+  ([actions.ts](../../webapp/src/lib/plugins/actions.ts)) refuse with `plugin_unavailable`; an action
+  that was running finishes. Reading, exporting, uninstalling and approved overrides never ask.
+- **A plugin's versions come only from the source it was installed from** (`PluginInstall.source`:
+  the official catalog or its own `redamon-dist-<id>` repository), and `PRIVATE_CATALOG_KEYS`
+  ([keyring.ts](../../webapp/src/lib/plugins/keyring.ts)) signs only a dist repository's catalog. A key
+  accepted for both, or an update taken from another source, lets one catalog replace another's plugin.
 - **A new extension point, SDK call or UI primitive is a platform version bump** held equal in five
   files by `platformVersion.parity.test.ts` (the runner's contract cases included). Follow the checklist in
   [README.DEV.md §6.6](../../docs/readmes/README.DEV.md#66-adding-a-plugin-extension-point).

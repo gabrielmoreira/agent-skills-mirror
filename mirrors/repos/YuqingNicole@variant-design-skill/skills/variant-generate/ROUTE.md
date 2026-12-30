@@ -11,6 +11,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | When | Read |
 |---|---|
 | Existing project, before generating | `references/workflow/project-discovery.md` |
+| An inspiration link, pasted reference pack or open brief that would benefit from examples | `references/sources/inspiration-library.md` |
 | The user points to a direction card | `references/sources/direction-cards.md` |
 | Writing code | `skills/shared/code-output.md` |
 | Vue, Astro or Svelte output | `skills/shared/frameworks.md` |
@@ -23,6 +24,7 @@ Read files only at the step that names them, and only the section you need. Do n
 | Later turn | Example | Read |
 |---|---|---|
 | Variation action | `A vary strong`, `B remix colors`, `Mix A + B`, `Polish C`, `Refine premium B`, `Critique B`, `tokens A`, `C → mobile` | `skills/variant-generate/actions.md`, then `references/workflow/history.md` |
+| Reopen a decision, record feedback or explain a pick | Why did I pick B? | `references/workflow/design-feedback.md` |
 | Zone edit | `B vary subtle — hero`, `zones A` | `skills/variant-generate/zones.md`, then `references/workflow/history.md` |
 | Undo, recover | `undo B`, `recover` | `references/workflow/history.md` |
 | Pick | `pick B` | `references/workflow/history.md` (select), then `skills/variant-design-system/ROUTE.md` → Design system from a picked direction |
@@ -34,9 +36,13 @@ Read files only at the step that names them, and only the section you need. Do n
 
 Read `variant-output/.variant-context.json` when it exists and apply its known values as soft constraints; the current request overrides them. In an existing project, run the discovery in `references/workflow/project-discovery.md` before generating.
 
+When resuming a project with feedbackIds or selectionHistory, consult the project-local next review in `references/workflow/design-feedback.md` before proposing changes. Apply only still-relevant choices consistent with this brief.
+
 **An existing page keeps its job.** When the project already has the page (a members screen, a billing page, a dashboard), every direction is still that page inside that product: its noun title, the project's own description and copy, the app's navigation around it. Directions change how the page does its job, not what kind of page it is: no marketing hero, tagline or promotional card on a product page.
 
 Use the fast path when the brief or repository already reveals the product, audience, tone and constraints: state consequential assumptions in one line and generate. Ask at most two questions, only when the answers would materially change the result. An explicit request to build or generate needs no separate confirmation turn. If the user says "surprise me", choose three maximally different directions and proceed.
+
+For a Variant Design inspiration link or pack, follow `references/sources/inspiration-library.md`. When the brief leaves a consequential design decision open and examples would help, search the library for that decision before proposing directions. Respect offline requests. Use the existing project's constraints to choose what transfers.
 
 If the user points to a direction card (a library `/d/<slug>` page or its `.json`), follow `references/sources/direction-cards.md` and add the card to the task brief before generating.
 
@@ -101,6 +107,8 @@ Build and open the comparison page with A/B/C direct links and the recommendatio
 Use the preview reference's ownership protocol before creating native adapters; preserve the receipts returned by native or bundled helpers. Rebuild only from an unchanged ownership baseline. On explicit cleanup, stop the owned process and use receipts to preserve user-edited adapters and original files.
 
 ## 6. Check
+
+For borrowed decisions, run the scoped desktop and mobile checks in `references/sources/reference-checks.md`. Report evidence separately for each target and exclusion. Save the used references and check outcomes once via `references/workflow/design-feedback.md` unless the user declines local records. Use the same guide after a pick, feedback, export or integration. Never infer adoption.
 
 ```bash
 node <skill-root>/scripts/quality-gate.mjs variant-output --strict

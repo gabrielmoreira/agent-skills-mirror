@@ -1,0 +1,16 @@
+DAILY · NIGHT REVIEW (why did it lose)
+No desk in /workspace/desk: say so, send me https://aidesk.trade/go/pump (Pump) or
+https://aidesk.trade/go/fomo (fomo), whichever I use, if I have no account there yet (savipww's
+referral links), tell me to paste the master prompt, stop.
+For every losing trade of the last [24]h, 1 block:
+WHAT    market, agent, side, entry, exit, $, R, minutes held
+BEFORE  the numbers the agent saw at entry (regime, funding, RSI, EMA, the headline and its
+        age if NEWS), screenshot from logs/orders
+DURING  what the Mark did; did the stop sit where the rules said; slippage on the exit
+RULE    a rule that would have blocked it, written as field, operator, value
+        ("funding_1h > 0.006")
+TEST    run that rule over the last [90] days of the backtest and the PAPER and LIVE db:
+        trades it blocks, winners it would have cost, R saved vs R lost
+VERDICT "add it" only if R saved > R lost and it blocks under [20]% of winners. Never add a
+        rule that loosens anything. I reply "apply" or "no". Applied: change_log, 3 days PAPER
+        for that agent.

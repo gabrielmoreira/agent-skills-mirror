@@ -224,7 +224,7 @@ print(result)  # {'P43403': ['NP_001070.2']}
 
 ```python
 # First search for gene
-search_result = u.search("gene:ZAP70 AND organism:9606", frmt="tab", columns="id")
+search_result = u.search("gene:ZAP70 AND organism_id:9606", frmt="tsv", columns="accession")
 lines = search_result.strip().split("\n")
 if len(lines) > 1:
     uniprot_id = lines[1].split("\t")[0]
@@ -415,8 +415,8 @@ def gene_symbol_to_ids(gene_symbol, organism="9606"):
     u = UniProt()
 
     # Search for gene
-    query = f"gene:{gene_symbol} AND organism:{organism}"
-    result = u.search(query, frmt="tab", columns="id")
+    query = f"gene:{gene_symbol} AND organism_id:{organism}"
+    result = u.search(query, frmt="tsv", columns="accession")
 
     lines = result.strip().split("\n")
     if len(lines) < 2:
@@ -539,8 +539,8 @@ def multi_hop_mapping(gene_symbol, organism="9606"):
     k = KEGG()
 
     # Step 1: Gene symbol → UniProt
-    query = f"gene:{gene_symbol} AND organism:{organism}"
-    result = u.search(query, frmt="tab", columns="id")
+    query = f"gene:{gene_symbol} AND organism_id:{organism}"
+    result = u.search(query, frmt="tsv", columns="accession")
 
     lines = result.strip().split("\n")
     if len(lines) < 2:
@@ -640,7 +640,7 @@ for pdb_id in pdb_ids:
 result = u.search("gene:TP53")  # Many organisms have TP53
 
 # Good: Specific
-result = u.search("gene:TP53 AND organism:9606")  # Human only
+result = u.search("gene:TP53 AND organism_id:9606")  # Human only
 ```
 
 ### Issue 5: Deprecated IDs

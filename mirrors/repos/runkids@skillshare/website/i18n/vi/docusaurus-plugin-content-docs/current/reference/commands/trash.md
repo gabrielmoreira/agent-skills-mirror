@@ -12,6 +12,7 @@ skillshare trash list                    # TUI tương tác (trong TTY)
 skillshare trash list --no-tui           # Đầu ra văn bản thuần
 skillshare trash restore my-skill        # Restore từ trash
 skillshare trash restore my-skill -p     # Restore ở chế độ dự án
+skillshare trash restore -p -- -local    # Kết thúc các tùy chọn nếu tên bắt đầu bằng -
 skillshare trash delete my-skill         # Xóa vĩnh viễn khỏi trash
 skillshare trash empty                   # Làm trống trash
 skillshare trash agents list             # Liệt kê agent trong trash
@@ -50,6 +51,8 @@ skillshare trash agents restore tutor    # Restore một agent trong trash
 skillshare trash agents empty            # Chỉ làm trống trash agent
 skillshare trash --all empty             # Làm trống cả hai
 ```
+
+Chỉ `list` và `ls` cho phép đặt loại sau lệnh, ví dụ `skillshare trash list agents`. Chỉ định loại một lần.
 
 Với `--all`, `restore` và `delete` tìm tên trong số skill và agent. Khi một skill và một agent trong trash trùng tên, chúng không thay đổi gì và thoát với mã 1: hãy chọn một bằng `trash skills` hoặc `trash agents` thay vì `--all`, ví dụ `skillshare trash agents restore tutor`. `restore`, `delete` và `empty` cũng từ chối `--all` cùng với `skills` hoặc `agents`.
 
@@ -95,6 +98,8 @@ Next
 ```
 
 Đối với agent, gợi ý restore sẽ đề xuất `skillshare sync agents` thay vào đó.
+
+Khi bạn khôi phục từ thùng rác một kỹ năng đã bỏ chọn trong plugin đã giải nén, kỹ năng đó trở thành kỹ năng độc lập. Lần cập nhật plugin tiếp theo sẽ giữ lại kỹ năng này.
 
 Các mục dưới `plugin-copies/` là bản sao plugin cũ mà [`plugin prune`](./plugin.md#prune-copies) đã chuyển tới đây. Chúng được liệt kê cùng skill, và `restore` đặt một mục trở lại thư mục trạng thái của Skillshare thay vì source, nên không cần sync.
 
@@ -152,6 +157,7 @@ Hai cơ chế an toàn này bảo vệ những thứ khác nhau:
 
 | Flag | Mô tả |
 |------|-------------|
+| `--` | Kết thúc các tùy chọn để `restore` hoặc `delete` nhận tên bắt đầu bằng `-` |
 | `agents` | Từ khóa vị trí — hoạt động trên agent thay vì skill |
 | `--all` | Bao gồm cả skill và agent |
 | `--force, -f` | `empty`: bỏ qua xác nhận |

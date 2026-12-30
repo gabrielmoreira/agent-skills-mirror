@@ -1,7 +1,7 @@
 ---
 name: shape-ux
 description: Use when the user is unsure how a screen or flow should work or look, and wants to settle it before it is built.
-compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, recap, create-issues, implement, and implement-issues skills from the same plugin.
+compatibility: Works best with the Mobbin MCP, subagents, and a harness that renders HTML inline in the chat (T3 Code's html_render); otherwise opens the prototypes in the browser. Hands off to the domain-driven-design, recap, create-issues, and implement-issue skills from the same plugin.
 ---
 
 # Shape the UX
@@ -28,4 +28,4 @@ Write no file in the repository. `RUN` holds every file: the harness's scratchpa
 
 Ask before creating a component or icon that doesn't exist.
 
-**Reply:** the issue link, or the paths for a calling skill, a three-line summary, and whether to build it now, with the **implement** skill for one issue or the **implement-issues** skill for a parent.
+**Reply:** the issue link, or the paths for a calling skill, a three-line summary, and whether to build it now, with the **implement-issue** skill.

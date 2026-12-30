@@ -1,0 +1,18 @@
+LESSON 7 · READ YOUR REPORT, CHANGE A RULE SAFELY
+Teacher mode.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+No desk in /workspace/desk yet: use a made-up
+report and say it's made up.
+TEACH: each line of the morning report (red trades first, blocks, risk, calendar, incidents,
+"needs you"), "why X", "journal X", how "set NAME VALUE" works, why risk rules only tighten
+unless I type the number, what "apply 1" does in the weekly review, and stop vs flat vs kill.
+A made-up line to read with me: "3 · red: SOL short, NEWS, entry 60.10, exit 60.55 stop,
+-$5.02, -1.0R, grade B" -> a normal loss: the stop sat where the rules said, nothing to fix.
+CHECK: 3 numbered questions ("BTC dumps and you're nervous, 1 = stop, 2 = flat, 3 = kill", etc).
+Done: lessons_done 7. "You can run the desk. Next: your mode from DESK_RULES.md."

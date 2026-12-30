@@ -140,7 +140,9 @@ With a connected account, `popost video voice list` shows the live voice catalog
 free for a limited time while the catalog shows one, which it does to accounts with a current plan (`paid-male` / `paid-female` name the paid defaults). A paid voice
 comes with the time of every word, so a spoken fill needs no transcriber to time its captions; a free one is timed by
 a transcriber on this machine, else by popost.ai's transcription at a price shown first (`--no-word-times` goes without). `popost video voice create` makes a personal
-voice from the user's own recording (with their consent, on a paid plan; same page). `popost video voice narrator`
+voice from the user's own recording (with their consent, on a paid plan; same page). `popost video voice design`
+gives a speaker of several AI clips one voice before any clip is made, designed from a description of the character
+(priced first; [video-sound.md](video-sound.md#one-voice-per-character-the-voice-sample)). `popost video voice narrator`
 gives the narration of a mixed video the voice of its AI clips: cloned from them once they are made, or the voice the
 user gave ([video-sound.md](video-sound.md#one-voice-for-clips-and-narration)). Provider credentials and clone ids
 stay on the server.
@@ -599,7 +601,7 @@ one piece under those shots instead of being cut and re-timed with each (`video-
   clip with frames takes no `"images"`, `"videos"` or `"audios"` and no anchor: what it shows is
   in its first frame.
 
-While a clip another one needs is not there (the anchor clip, the clip it continues, its speaker's voice clip, the
+While a clip another one needs is not there (the anchor clip, the clip it continues, the
 first clip of its sitting), the one that needs it is not made. When the needed clip's price waits for the user it is only priced, so `confirm.credits` is the total of the whole
 list; when the needed clip failed it is listed with `"waiting": true` and costs nothing. Run the command again once
 the needed clip exists.
@@ -784,6 +786,11 @@ under the band). Pointer, boxes and zoom are drawn into the recording, the same 
 | An on-camera beat is said by no clip | Make the clip of that shot with `speech.lines` naming the beat ("Lines a person says"). When it costs more than is left, stop and tell the user the price. |
 | A paid command ends with exit code 3 and `confirm` | Nothing was made or charged for the blocked operation. For a new-clip quote above the account balance, follow the [Skill's video balance rule](../SKILL.md#insufficient-balance-for-new-video-clips). With sufficient balance and within the agreed budget: run it again with `--confirm --max-credits <left>` (never `music make` and `music separate`: show the user their price and wait for a yes, `--agreed`). Above it, or the scope changed: show the user `confirm` and ask. `"reason": "unplanned"`: "The built-in generator". |
 | `materials` / `generate`: a clip failed with `VIDEO_REQUEST_REJECTED` or `VIDEO_OPTION_UNSUPPORTED` | The model will not take the request as it is; nothing was charged (a paid clip was refunded). Read `failure.reason` (`error.reason` of `generate`): it names the part, for example a picture's aspect ratio or a setting. Running it again unchanged fails again: change that part (a setting the model lists in `--models`; a picture of the user's only after asking them), then run again. Do not change the model on your own. |
+| `materials` / `generate`: `This clip is ordered without a sound and has a reference sound` | Nothing was sent. A person speaks in it: leave `"sound": "silent"` (`"audio": false`) out and write the lines into `speech` (into `prompt` for `generate`). Nobody speaks: take the sound out of `"audios"`. |
+| `preflight` / `render`: `The video plays no sound at all (but its effects), and its reference has lines or music` | Placed effects do not count as its sound. The clips were made without sound or are muted in the fill: order the speaking ones with `speech`, take `"audio": false` out of the fill, or add the narrator's `"voice"` or the reference's music. Silent on purpose only in the user's words: `music plan --silent-end "<their words>"`. |
+| `materials`: `This reference picture has words on it`, or `nobody has checked these reference pictures` | Open the pictures ("A clean clip" in `video-performers.md`): take a frame without the caption or crop it away before the clip is paid for. |
+| `materials` / `generate`: `CONTENT_REJECTED` with `"refused": "picture"` or `"clip"` | Refunded. A reference picture or clip was refused, not the voice and not the words: `failure.files` lists what it was sent with. Open it, then send another frame or a closer crop of the same person or thing; ask the user before changing a picture of theirs. |
+| `materials` / `generate`: `CONTENT_REJECTED` with `"refused": "unnamed"` | Refunded. The model named no part. Do not change the voice first: find the reference that is in every refused request and in none that was made (`failure.files`), open the pictures, and change that one only. |
 | `materials` / `generate`: `CONTENT_REJECTED` with `"sound": true` (the voice sample was refused) | Stop and ask the user: another voice sample (`popost video voice sample` with another stretch or another recording) or another model they name. Never drop the voice reference or switch voices on your own: the clips would speak with different voices. Refunded. |
 | `materials` / `generate`: `CONTENT_REJECTED` (other content) | Refunded. Change the wording of the prompt (no names of brands, characters or well-known works); ask the user before changing or leaving out a picture of theirs. The same request is refused again. |
 | `materials` / `generate`: `UPSTREAM_ERROR` (`retryable: true`) | A failure of the service, refunded. The same request may pass later: run the same command again (a new attempt, priced again). `materials` does not send it again within the same call. |

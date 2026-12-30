@@ -10,6 +10,8 @@ Derive the ledger from the skill's declared outcome: what the request that creat
 
 Draw each declared outcome's obligations from its domain, not from the source, and list them before the ownership map gives any of them an owner: each element a competent practitioner's delivery of that outcome contains and must get right, and how the work proceeds in each state its inputs can arrive in, such as missing, partial, unclear, or conflicting. The source shows what it covers, not what its outcome needs: an obligation that restates a construct records only that the construct exists, and one that names a construct's content as a single item hides whatever that construct leaves out. Word each in the domain's terms, as it would still be owed with every construct deleted. Skill material supplied in another form is evidence for the ledger, not a source to transcribe: take from it what it establishes, and leave its arrangement behind, since each provision it carries is classified anew.
 
+Where a declared outcome covers more kinds of work than can each be worked through, as one offered for any field does, partition them by what changes the obligations rather than by their names: what makes a result correct, what it has to rest on, and who could be harmed by it or must permit it. A skill that edits any text, for example, owes different things to a contract, a eulogy, and a medicine label, while two kinds of news report may owe the same. Work through at least one kind from each part, and record each part not worked through, since no completion claim extends to it.
+
 For every request class and materially different initial state, record:
 
 - the requested outcome and boundary;

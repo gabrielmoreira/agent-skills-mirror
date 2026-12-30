@@ -79,7 +79,7 @@ How setup applies them:
   build time. An unchanged set keeps the build.
 - The installed ExeFS is never changed; the patched copy lives in setup's work folder.
 - A patch file that cannot apply is skipped with a warning, and the rest still apply (a file never half applies):
-  a build id that matches no module of this game version, a module setup does not compile (only `main` and `sdk`), a
+  a build id that matches no module of this game version, a module setup does not compile (only `main`, `sdk` and, with `mod_code`, the mods' `subsdk`s), a
   broken file or one over 16 MiB, a write outside the module image or in a gap or `.bss`, a write across two segments,
   or a write that changes an instruction the game's own patch table (`recomp/patches-*.txt`) patches, since the
   generator checks those words. A whole replacement `main` or `sdk` in an `exefs` folder is not supported either (the
@@ -95,6 +95,22 @@ How setup applies them:
 - `mods_order` and `mods_disabled` are read as the game reads them: the environment (`DKB_MODS_ORDER`,
   `DKB_MODS_DISABLED`) first, then `dkb.ini`, where the last line of a key wins.
 - A zip with patches is unpacked first (see below), so its patches count in the same run.
+
+## Added modules (subsdk)
+
+A mod may ship `subsdk0` to `subsdk9` NSO files in any of the `exefs` folders above. They run only with `mod_code = 1`
+in `dkb.ini` (or `DKB_MOD_CODE=1`), off by default: set it, then run setup again. Without it setup skips them with a
+warning, and a build that has them does not load them. With it, setup copies them to
+`mod-exefs/` in the install folder, compiles them into the game and loads them between `main` and `sdk`. Their
+`DT_INIT` runs before `main`'s, which makes the vtables read-only, so a mod can still hook them. Two mods with the same name: the higher priority wins. Patches apply to them by build id.
+Adding, changing or disabling one takes another setup run. A module that cannot be read, or takes more than
+16 MiB of memory, is skipped with a warning.
+
+`main`'s data also stays writable while such a module is loaded, for hooks written during play.
+
+**Code hooks do not work.** The game is compiled ahead of time, so a module that rewrites `main`'s or `sdk`'s code while
+it runs (exlaunch and Skyline style mods) has no effect on what executes, and may stop the game at start when it asks
+the kernel for something the runtime lacks.
 
 ## Zip files
 

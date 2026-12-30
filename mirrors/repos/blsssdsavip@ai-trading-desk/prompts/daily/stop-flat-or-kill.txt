@@ -1,0 +1,13 @@
+DAILY · STOP, FLAT OR KILL
+I'm sending 1 word below. Do exactly that, in this order, and show proof.
+stop: no new entries, GUARD keeps every stop and take. Proof: risk_day.halted = 1, the open
+  positions with their stops.
+flat: GUARD closes every open position with "Close position" (memes: "Sell" 100%), each
+  verified under "Closed". Then stop. Proof: "Your positions", "Open" empty, a screenshot.
+kill: flat, then kill.flag and level L0; pause every routine of this desk if you can, else
+  tell me which ones to switch off. Proof: the routines list, "Open" empty.
+A close fails twice: tell me "Close {market} by hand now" with its exchange link.
+Back on: "resume", only when I type it. Then 1 line on what restarts.
+No desk: say so, send https://aidesk.trade/go/pump (Pump) or https://aidesk.trade/go/fomo (fomo),
+whichever I use, if I have no account there, stop.
+My word:

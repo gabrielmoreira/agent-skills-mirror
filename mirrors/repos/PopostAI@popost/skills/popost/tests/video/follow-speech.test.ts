@@ -204,6 +204,34 @@ describe('a span placed by a line a clip says', () => {
   });
 });
 
+describe('what a clip says, on a host that holds its media by their hash', () => {
+  // The hosted Studio and the check of a cloud save: the clip is in a store, known by size and hash, and never read.
+  const receipt = (videoSha256: string) => JSON.stringify({
+    version: 1, mode: 'native', speaker: 'host', text: 'one two three', videoSha256,
+    lines: [{ speaker: 'host', text: 'one two', at: 0, to: 1.5, beat: 4 }, { speaker: 'host', text: 'three', at: 2, to: 3, beat: 5 }],
+    measured: { videoSha256, language: 'en', words: [{ text: 'one', start: 0.2, end: 0.7 }, { text: 'two', start: 0.8, end: 1.3 }, { text: 'three', start: 2.2, end: 3.2 }], spans: [[0.2, 1.3], [2.2, 3.2]] },
+  });
+  const host = async (name: string, known: string | undefined): Promise<{ dir: string; rt: typeof rt }> => {
+    const dir = rt.path.join(rt.dir, name), clip = rt.path.join(dir, 'assets', 'talk.mp4');
+    await rt.fs.mkdir(rt.path.join(dir, 'assets'));
+    await rt.fs.writeFile(clip + '.speech.json', receipt('a'.repeat(64)));
+    const unread = async (file: string): Promise<Uint8Array> => { if (file === clip) throw new Error('the clip is not read'); return rt.fs.readFile(file); };
+    return { dir, rt: { ...rt, fs: { ...rt.fs, readFile: unread, ...(known ? { sha256: async (file: string) => (file === clip ? known : undefined) } : {}) } } };
+  };
+  const one = project([{ id: 'x', frames: 1, base: { color: '#000' } }]);
+
+  it('takes the measured times when the hash the host knows is the receipt\'s', async () => {
+    const h = await host('known', 'a'.repeat(64));
+    expect((await readSaid(h.rt, h.dir, one)).talk).toMatchObject({ basis: 'measured', lines: [{ at: 0.2, to: 1.3, beat: 4 }, { at: 2.2, to: 3.2, beat: 5 }] });
+  });
+
+  it('falls back to the asked slots for a clip of other bytes, and for one whose hash nobody knows', async () => {
+    const other = await host('other', 'b'.repeat(64)), unknown = await host('unknown', undefined);
+    expect((await readSaid(other.rt, other.dir, one)).talk).toMatchObject({ basis: 'asked', lines: [{ at: 0, to: 1.5 }, { at: 2, to: 3 }] });
+    expect((await readSaid(unknown.rt, unknown.dir, one)).talk).toMatchObject({ basis: 'asked' });
+  });
+});
+
 describe.skipIf(!ffmpeg)('the build of a project whose lengths follow speech', () => {
   it('reads what the clip says from its measured receipt, and check, render and the rest see plain numbers', async () => {
     const dir = rt.path.join(rt.dir, 'p');

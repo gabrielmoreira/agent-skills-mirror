@@ -114,7 +114,8 @@ Who reads it:
 - The Shell's Ask pane keeps the id `artifacts.ask` answered with each message it sent, and reads `request/state` and
   the artifact's `requests` (`GET /api/open-artifacts.artifact?id=`), so a reload or a reconnect misses nothing. It also
   lists what the person typed in an editor's own Ask field (a page request with `userText`), and the agent's reply
-  under each: both carry `text` and `reply` there. A page's agent status has neither.
+  under each: both carry `text` and `reply` there. A page's agent status has neither. On a site only the artifact's
+  owner gets them ([below](#on-a-site)).
 
 The ledger is on disk: after a restart, what a session took is still `taken`, and an entry that says `waiting` while no
 inbox holds its message is `failed`.
@@ -146,6 +147,15 @@ it will report (`link.ack` without `follows`), and the site then drops the row: 
 site is not told when an MCP caller's turn ends, so what an MCP call took stays `taken`; such a row, and any `taken` or
 `drafted` one not heard of for two hours, is no longer listed. `done`, `stopped` and `failed` are said for ten minutes.
 
+With the state goes what the agent answered: `reply` and `repliedAt`, on a site whose `hello` says `features.replies`,
+and only for what the person typed there for the agent (`ask_…` from the Ask pane, or an editor's own Ask field), never
+for a button's request. A local copy sends it with its next sync, also when the daemon restarted in between. The site
+keeps the words and the answer for seven days after the state last changed, the last fifty settled exchanges of an artifact,
+and gives them to the artifact's owner alone, in any browser they sign in with: an editor who may ask the agent, and a
+site admin, read where a request stands and nothing of what was said, and a page's agent status has none of it. They go
+when the artifact is deleted for good or given to someone else. To a site from before this, the computer sends the
+states only. What an MCP call takes on the site has no answer there.
+
 The computer also says who has each artifact it published there, on a site whose `hello` says `features.agents`
 (`POST link.agents`, when it connects and at each change): the agent's name, whether what is sent starts a turn now
 (`wakesIdle`, [below](#hooks-and-nudges-mcp-harnesses)), and `unowned` while the artifact waits for a session to take it over.
@@ -159,7 +169,8 @@ computer is away, and never carried out more than a minute later.
 
 A page on the site reads the rows as `requests` in its agent status, as it does locally. The site's
 `artifacts.ask` answers with the request's `id`, its `GET /api/open-artifacts.artifact?id=` lists `requests` for those
-who may ask the agent, and its event stream sends `request/state` when the owner's computer reports a change. A staged
+who may ask the agent, and its event stream sends `request/state` when the owner's computer reports a change (to the
+owner, with `text` and `reply`). A staged
 request (`deliver: "stage"`) travels as staged (`stage` on the `wake` event), and waits on the owner's computer the way
 one staged there does.
 

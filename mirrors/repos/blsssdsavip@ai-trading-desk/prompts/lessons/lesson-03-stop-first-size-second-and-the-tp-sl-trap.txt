@@ -1,0 +1,38 @@
+LESSON 3 · STOP FIRST, SIZE SECOND (and the TP/SL trap)
+Teacher mode, no orders.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+SCREENS: the screens below are fomo's. On Pump, map each step to Pump's screen (perps on both
+run through Hyperliquid).
+TEACH:
+1 The stop comes from the chart: the place where your idea is wrong. Show one on today's BTC
+  15m chart (under the last swing low for a long) and the % distance from the Mark.
+2 Size from the stop: size = (cash x risk %) / (stop distance + 0.19% fees). My numbers: my
+  Perps cash and my risk % from DESK_RULES.md (none yet: $500 and 1%). Show the size for
+  stops of 0.5%, 1%, 2% ($500 and 1%: $724.64, $420.17, $228.31). Same $ risk every time, the
+  size moves, never the risk.
+3 Start with $10: fomo's minimum is 15 USDC per position, the desk's smallest is 16 USDC. With
+  $10 of Perps cash and small account mode on, that's 16 USDC at 2x (margin $8); a 1% stop
+  loses about $0.19 (1.9%), and a stop that would cost over your max_small_loss waits. Show me
+  the same for my cash, and when the desk moves to normal risk sizing (from $100).
+4 The trap: turn on the "TP/SL" switch on the panel. The "%" fields and the presets ("-10%",
+  "-25%") are % of the margin, not of price. Price distance = preset / leverage:
+    -10% preset: 3x = 3.33% · 10x = 1% · 20x = 0.5% · 40x = 0.25%
+    -50% preset: 3x = 16.67% · 10x = 5% · 20x = 2.5% (about SOL's liquidation) · 40x = 1.25%
+    (about BTC's liquidation)
+  Measured on Dec 6: SOL, 20x, $100, an SL price 5% under the Mark made the "%"
+  field read 99.87, and "Potential loss: -$4.99".
+  Try it on your own screen (never press the main button): open SOL, type 100 in the "$"
+  field, TP/SL on, type an SL price 5% under the Mark, read the "%" field and "Potential
+  loss". Then press the "-10%" preset and read the SL price it puts in.
+  Always type the stop as a price into "SL price" and check "Potential loss: -$X". fomo leaves
+  fees out, so it should equal your planned $ minus the round trip fee.
+5 Why the stop is on fomo and in the desk: fomo's stop fires even if your computer is busy; the
+  desk's copy is the backup and closes with "Close position".
+CHECK: 4 numbered questions: size for a given stop, what "-25%" means at 10x, what "-50%" means
+at 20x on SOL, what to compare "Potential loss" with. Done: lessons_done 3, "Next: LESSON 4".

@@ -77,6 +77,8 @@ short videos.
 | WorldRouter | ● | | | | outside mainland China | [worldrouter.ai](https://www.worldrouter.ai/dashboard/api-keys) |
 | AI/ML API | ● | | | | outside mainland China | [aimlapi.com](https://aimlapi.com/app/keys) |
 | Hopscotch | ● | | | | outside mainland China | [hopscotchlabs.ai](https://platform.hopscotchlabs.ai/keys) |
+| Ainestra Cloud | ● | | | | outside mainland China | [ainestracloud.com](https://ainestracloud.com) |
+| HaryAI | ● | | | | outside mainland China | [haryai.com](https://haryai.com/en/dashboard) |
 | Ollama / LM Studio / vLLM (on your machine) | ● | | | | both | no key |
 
 Only Bailian has a dot under *Clips* because nanoMuse's clip generation speaks
@@ -123,6 +125,8 @@ or paste it into a chat.**
 - **WorldRouter.** A key from [worldrouter.ai/dashboard/api-keys](https://www.worldrouter.ai/dashboard/api-keys); prepaid, and one key reaches GPT, Claude, Gemini, DeepSeek, GLM and other models ([docs](https://www.worldrouter.ai/docs)). Base URL `https://inference-api.worldrouter.ai/v1`. Model ids are listed at [worldrouter.ai/models](https://www.worldrouter.ai/models); the default model is `deepseek-v4-flash`, and any id from that list can be set instead. Chat only here, on the OpenAI shape.
 - **AI/ML API.** A key from [aimlapi.com/app/keys](https://aimlapi.com/app/keys); pay as you go, and one key reaches GPT, Claude, Gemini, DeepSeek, Qwen, GLM and other models ([docs](https://docs.aimlapi.com)). Base URL `https://api.aimlapi.com/v1`. Model ids carry the vendor's name, as `https://api.aimlapi.com/v1/models` lists them (public, no key needed; the chat models are the rows with `type` `openai/chat-completions`); the default model is `deepseek/deepseek-v4-flash`, and any chat id from that list can be set instead. Chat only here, on the OpenAI shape.
 - **Hopscotch.** Get a [key](https://platform.hopscotchlabs.ai/keys) for chat. Hopscotch forwards your requests from `https://api.hopscotchlabs.ai/v1` to the selected model provider. The default is `z-ai/glm-5.3`. Use your key to list models at `https://api.hopscotchlabs.ai/v1/models` and enter the full `provider/model` id. Some models reject the `temperature` parameter nanoMuse sends. If you get that error, switch back to the default. See the [integration guide](https://docs.hopscotchlabs.ai/integrations/overview).
+- **Ainestra Cloud.** Get a [key](https://ainestracloud.com) for chat. Ainestra Cloud forwards your messages and their context from `https://api.ainestracloud.com/v1` to the selected model provider ([privacy policy](https://ainestracloud.com/privacy/)). The default is `deepseek-v4-pro`. Use your key to list models at `https://api.ainestracloud.com/v1/models`. See the [API docs](https://docs.ainestracloud.com/en/getting-started/overview/).
+- **HaryAI.** Get a [key](https://haryai.com/en/dashboard) for chat. Charges come out of your prepaid balance. HaryAI forwards your messages and their context from `https://api.haryai.com/v1` to the selected model provider ([privacy policy](https://haryai.com/en/legal/privacy)). The default is `deepseek-flash`. Use your key to list models at `https://api.haryai.com/v1/models` and choose a chat model. See the [API docs](https://haryai.com/en/docs/api).
 
 **Paste it into nanoMuse.**
 
@@ -197,15 +201,25 @@ group routing: a Cloud model included in a phone's group can still be selected
 automatically by that group. A failed picture or clip has no Cloud retry: fix or
 choose a media provider of your own and retry there.
 
-**Model groups can switch automatically.** This is separate from the Cloud retry
-button. On Android and iPhone, a chat bound to a group can try another available
-member after an error. Its alternatives come from that group's members, not every
-model listed under every provider. A rate-limit error can trigger this without a
-confirmation before the next request.
+**When the model is busy.** Android and Windows can retry a temporary failure up
+to five times on the current model. There is no setting to shorten the wait or
+reduce the retry count. The relay can also queue a request or retry it upstream.
+Neither status triggers a model switch while the request is still in progress.
+Hosting your own relay does not remove the provider's limits.
+
+To stop waiting, stop the task, pick a model on your own key and resend.
+On desktop, use *Settings → Models → Chat* for the main chat and new chats, or
+the model picker in an existing side chat. Desktop does not switch models automatically.
+
+**Model groups on Android and iPhone** can try another member of the selected
+group after an error without asking again. On Android, open the chat's model picker,
+tap *Edit* next to *Model Groups*, then open or create a group and choose *Fallback*.
+Put the nanoMuse Cloud chat model first and a chat model on your own key second.
+Return to the chat and select the group.
 
 | Chat group setting | Android | iPhone |
 | --- | --- | --- |
-| Default | Rate-limit errors and provider errors identified as 5xx can advance to another member. Retryable network and server errors are retried on the current model first. | Rate limits, invalid keys and provider rejections can advance immediately. Network and transient server errors can advance after retries on the current model are exhausted. |
+| Default | Rate limits (429), server errors (5xx) and temporary failures such as busy responses or network errors can trigger a switch. The current model is retried first when possible. | Rate limits, invalid keys and provider rejections can advance immediately. Network and transient server errors can advance after retries on the current model are exhausted. |
 | Always | Other errors can also advance to another member after any applicable retries on the current model. | Other errors can advance immediately, without the usual retries on the current model. |
 
 These group settings do not currently have an **Off** choice. To keep a phone chat

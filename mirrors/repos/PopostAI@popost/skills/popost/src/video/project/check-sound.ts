@@ -364,7 +364,7 @@ export const musicUndecided = async (rt: Runtime, dir: string, r: Resolved): Pro
   if (r.music?.tracks.length || (await readMusicPlan(rt, dir))) return [];
   // reference.facts.json is what template fill writes: the project is a re-make of a reference.
   if (!(await rt.fs.stat(rt.path.join(dir, FROM_REFERENCE[0]!)).then((x) => !!x?.isFile, () => false))) return [];
-  return [warning('tracks', 'The video has no music and no music plan is on record.', 'Run popost video music plan --project <this project> --reading <what describe wrote>: where the reference has music and nobody speaks over it, its own soundtrack is kept by default (free, no agreement needed); --music none records a video that is meant to be silent.')];
+  return [warning('tracks', 'The video has no music and no music plan is on record.', 'Run popost video music plan --project <this project> --reading <what describe wrote>: where the reference has music and nobody speaks over it, its own soundtrack is kept by default (free, no agreement needed); --music none records a video without music. A video without any sound on purpose also needs --silent-end "<the user\'s words>".')];
 };
 
 /**

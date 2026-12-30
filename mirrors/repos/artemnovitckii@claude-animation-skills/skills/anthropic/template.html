@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Newsreader';font-weight:500;src:url(fonts/Newsreader-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#title{position:absolute;left:0;width:1080px;text-align:center;font:500 100px/1 'Newsreader',serif;letter-spacing:-.018em;color:#fff;white-space:nowrap;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="title"></div>
+<script>
+const SPEC = __SPEC__;
+const DUR = Number(document.getElementById('root').dataset.duration), FPS = 30;
+
+/* ████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+   STYLE KIT: keep this part. One locked horizon, photographed worlds, a tiny traveller, film, a quiet serif title.
+   ████████████████████████████████████████████████████████████████████████████████████████████████████████████████ */
+
+// ------------------------------------------------------------ the horizon: ONE circle, shared by every world
+// Nothing else in this file may draw the line between ground and sky. 960 at the centre, 1037 at both edges.
+const W = 1080, H = 1920;
+const HZ = (() => { const apex = 960, edge = 1037, s = edge - apex, R = (540 * 540 + s * s) / (2 * s); return { apex, edge, R, cx: 540, cy: apex + R }; })();
+const horizonY = (x) => HZ.cy - Math.sqrt(HZ.R * HZ.R - (x - HZ.cx) ** 2);          // y of the line at x
+const horizonTilt = (x) => Math.asin((x - HZ.cx) / HZ.R);                           // how far the ground leans there
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const hash = (n) => { let t = (n * 374761393 + 668265263) | 0; t = Math.imul(t ^ t >>> 13, 1274126177); return ((t ^ t >>> 16) >>> 0) / 4294967296; };
+
+// ------------------------------------------------------------ GLSL shared by every world
+const GLSL = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2D;
+const vec2 RES = vec2(1080., 1920.);
+const vec2 C = vec2(${HZ.cx.toFixed(1)}, ${HZ.cy.toFixed(4)}); const float R = ${HZ.R.toFixed(4)};
+const float PI = 3.14159265;
+uniform float uT;                       // seconds since this world's first frame
+uniform float uX;                       // the traveller's x in px
+uniform vec4 uJ;                        // this sample's jitter: pixel x, y, lens x, y
+uniform sampler2D uMap;                 // this world's baked relief: height, slope x, slope y, mask
+
+// --- noise
+uint pcg(uint v){ v = v * 747796405u + 2891336453u; v = ((v >> ((v >> 28u) + 4u)) ^ v) * 277803737u; return (v >> 22u) ^ v; }
+uint hs(ivec2 p, uint s){ return pcg(uint(p.x) + pcg(uint(p.y) + pcg(s))); }
+float U(uint h){ return float(h >> 8u) / 16777216.; }
+float h1(vec2 p, float s){ return U(hs(ivec2(floor(p)), uint(int(s)))); }
+vec3 h3(vec2 p, float s){ uint a = hs(ivec2(floor(p)), uint(int(s))); uint b = pcg(a + 17u); return vec3(U(a), U(b), U(pcg(b + 29u))); }
+float gn(vec2 p){                       // gradient noise, about -1..1
+  vec2 i = floor(p), f = p - i, u = f*f*f*(f*(f*6. - 15.) + 10.);
+  #define GG(o) dot(normalize(h3(i + o, 7.).xy - .5 + 1e-4), f - o)
+  return 1.5 * mix(mix(GG(vec2(0,0)), GG(vec2(1,0)), u.x), mix(GG(vec2(0,1)), GG(vec2(1,1)), u.x), u.y);
+}
+const mat2 M2 = mat2(.8, .6, -.6, .8);
+float fbm(vec2 p, int n){ float a = .5, s = 0.; for (int i = 0; i < n; i++) { s += a * gn(p); p = M2 * p * 2.03 + 17.3; a *= .5; } return s; }
+float ridge(vec2 p, int n){ float a = .5, s = 0.; for (int i = 0; i < n; i++) { float v = 1. - abs(gn(p)); s += a * v * v; p = M2 * p * 2.03 + 9.1; a *= .5; } return s; }
+vec3 voro(vec2 p, float seed){          // x: distance to the nearest cell centre, y: to the nearest edge (about), z: cell id
+  vec2 i = floor(p), f = p - i; float d1 = 9., d2 = 9., id = 0.;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(x, y); vec3 r = h3(i + o, seed); float d = length(o + r.xy - f); if (d < d1) { d2 = d1; d1 = d; id = r.z; } else if (d < d2) d2 = d; }
+  return vec3(d1, d2 - d1, id);
+}
+
+// --- film response and its inverse: write palettes as the sRGB you want to SEE, ink() turns them into scene light
+vec3 film(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+vec3 ink(int r, int g, int b){
+  vec3 y = min(pow(vec3(ivec3(r, g, b)) / 255., vec3(2.2)), .97), A = 2.51 - 2.43 * y, B = .03 - .59 * y;
+  return (-B + sqrt(B * B + 4. * A * .14 * y)) / (2. * A);
+}
+vec3 ramp(float x, vec3 a, vec3 b, vec3 c, vec3 d, vec3 pos){          // 4-stop gradient, smooth at the stops
+  vec3 k = a; k = mix(k, b, smoothstep(0., pos.x, x)); k = mix(k, c, smoothstep(pos.x * .6, pos.y, x)); return mix(k, d, smoothstep(pos.y * .7, pos.z, x));
+}
+
+// --- the curve as coordinates: x = px along the horizon from the centre, y = px above it (negative = ground)
+vec2 along(vec2 px){ vec2 p = vec2(px.x - C.x, C.y - px.y); return vec2(atan(p.x, p.y) * R, length(p) - R); }
+
+float horizonAt(float x){ return C.y - sqrt(R * R - (x - C.x) * (x - C.x)); }
+
+// --- camera above a round world: the silhouette is exactly the horizon circle
+// al = how close to the ground the camera is (70 deg: high, big relief; 82 deg: low, flat and long)
+struct Hit { vec2 G; vec3 V; float dist; float e; vec2 a; float tm; vec2 dx; vec2 dy; };
+vec2 gAt(vec2 px, float al){
+  vec2 p = vec2(px.x - C.x, C.y - px.y); float r = min(length(p), R - .02), f = R / tan(al), D = 1. / sin(al);
+  float et = atan(r / f); return normalize(p) * (asin(min(D * sin(et), 1.)) - et) / (PI * .5 - al);
+}
+Hit hit(vec2 px, float al){
+  Hit h; vec2 p = vec2(px.x - C.x, C.y - px.y); float r = min(length(p), R - .02), f = R / tan(al), D = 1. / sin(al);
+  float et = atan(r / f), inc = asin(min(D * sin(et), 1.)), th = inc - et;
+  h.a = normalize(p); h.tm = PI * .5 - al; h.G = h.a * th / h.tm; h.e = 1. - th / h.tm;
+  h.V = vec3(-h.a * sin(inc), cos(inc));                               // towards the camera, in ground axes (x right, y away, z up)
+  h.dist = sin(th) / sin(et) * tan(al);                                // 1 at the horizon
+  h.dx = gAt(px + vec2(1, 0), al) - h.G; h.dy = gAt(px + vec2(0, -1), al) - h.G;
+  return h;
+}
+
+// --- relief: the baked map covers x -.34...34, y .2..1.04 of ground space
+const vec2 MLO = vec2(-.34, .2), MSZ = vec2(.68, .84);
+vec2 muv(vec2 g){ return (g - MLO) / MSZ; }
+float depthAt(vec2 g){ float e = max(1. - length(g), 0.); return min(1., e * e * .15 / DEEP); }     // relief flattens out before the horizon, so the line stays perfect
+float hz(vec2 g, float lod){ return textureLod(uMap, muv(g), lod).r * depthAt(g); }
+struct Ter { vec2 G; float z; vec2 sl; float mask; float ao; };
+Ter relief(Hit h){          // walks the view ray down into the relief (real parallax and overlap)
+  Ter t; vec2 dir = h.a; float tg = h.V.z / length(h.V.xy), c = h.tm * .5;
+  float lmin = tg / h.tm, lend = min(lmin, DEEP / max(tg, 1e-3) * 1.3), l = 0., pl = 0.; bool got = false;
+  float lod = clamp(log2(length(h.dy) / (MSZ.y / 2560.)) - 1., 0., 5.);
+  for (int i = 1; i <= 110; i++) { l = lend * (float(i) - fract(uJ.x * 7.31 + uJ.y * 3.77)) / 110.; if (-l * tg + l * l * c < hz(h.G + dir * l, lod)) { got = true; break; } pl = l; }
+  if (got) for (int i = 0; i < 7; i++) { float m = .5 * (pl + l); if (-m * tg + m * m * c < hz(h.G + dir * m, lod)) l = m; else pl = m; }
+  else l = 0.;
+  t.G = h.G + dir * l;
+  vec4 s = textureGrad(uMap, muv(t.G), h.dx / MSZ, h.dy / MSZ);
+  t.z = s.r * depthAt(t.G); t.sl = s.gb; t.mask = s.a;
+  float wide = textureLod(uMap, muv(t.G), 4.5).r, wider = textureLod(uMap, muv(t.G), 6.5).r;
+  t.ao = clamp(1. - max(0., wide - s.r) * 70. - max(0., wider - s.r) * 18., .25, 1.);
+  return t;
+}
+float sunlight(vec2 g, float z, vec3 L, float soft){                    // cast shadows with a soft edge
+  vec2 d = normalize(L.xy); float tl = L.z / length(L.xy), l = .0012, s = 1.;
+  for (int i = 0; i < 60; i++) { float q = hz(g + d * l, 0.); s = min(s, .5 + .5 * (z + l * tl - q) / (soft * l + .00025)); if (s <= 0.) break; l = l * 1.085 + .0006; }
+  return smoothstep(0., 1., s);
+}
+vec3 nrm(vec2 sl){ return normalize(vec3(-sl, 1.)); }
+vec3 aim(float azDeg, float elDeg){ float a = azDeg * PI / 180., e = elDeg * PI / 180.; return vec3(sin(a) * cos(e), cos(a) * cos(e), sin(e)); }   // az 0 = away from us, -90 = left, 180 = behind us
+// --- a hillside of grass, blade by blade, row behind row. rgb = light, a = how far up the blade we are
+vec4 grass(vec2 px, float t, float seed){
+  vec2 s = along(px); float d = -s.y; vec4 o = vec4(0);
+  for (int k = 0; k < 58; k++) {                                        // rows from far to near, each taller
+    float fk = float(k), gap = 2.1 + .56 * fk, base = 1.5 + 2.1 * fk + .28 * fk * fk, ht = 6. + base * .15, w = .8 + base * .0052; if (d > base + gap * .6) continue; if (base - d > ht + gap) break;
+    float wind = fbm(vec2(s.x * .006 - t * .9, base * .01), 2), x = s.x * 960. / (960. + base * .25) / w, i0 = floor(x);
+    for (int j = -4; j <= 4; j++) { float id = i0 + float(j); vec3 r = h3(vec2(id, fk), seed); float v = (base + (r.z - .5) * gap * 1.2 - d) / ht, tall = .3 + .7 * r.y * r.y; if (v < 0. || v > tall) continue; float q = v / tall, bend = fract(r.x * 37.) - .42;
+      float xc = id + r.x + (bend * 6.5 + wind * 4.) * q * q; if (abs(x - xc) < .62 * (1. - q * .9)) o = vec4(fract(r.z * 17.), base, 1., q); }
+  }
+  return o;                                                             // r: blade id, g: distance from the horizon, b: hit, a: height up the blade
+}
+float lit = 1.;                         // ground() reports how much direct sun a pixel gets (so the traveller's shadow never doubles)
+`;
+
+// ------------------------------------------------------------ worlds
+// WORLDS[name] = { map: GLSL 'float relief0(vec2 g, inout float mask)' (optional), look: GLSL 'vec3 sky(vec2 px)' + 'vec3 ground(vec2 px)',
+//   over: GLSL 'vec3 over(vec3 c, vec2 px, vec2 s)' for what moves (optional), live: true when the ground itself moves,
+//   shadow: {az, len, tint}, key: {from:[x,y] towards the sun, wrap px, hard, sun:[rgb], amb:[rgb]}, air: [r,g,b,amount], grade: {exp, con, sat, vig, grain, bloom} }
+const WORLDS = {};
+
+// ---- sea at dusk: 34 travelling waves, sky reflected in every facet, a glitter path under the sun
+WORLDS.sea = {
+  traveller: 'ship', live: 8, lens: 2.4,
+  key: { from: [.86, -.5], wrap: 2.6, hard: 2.2, sun: [2.2, 1., .4], amb: [.09, .075, .08] },
+  shadow: { dir: [-.05, 1], len: .62, dark: .7, tint: [.3, .3, .34] },              // on water this reads as a reflection
+  air: [.62, .33, .2, .06],
+  grade: { exp: 1.0, con: .26, sat: 1.0, vig: .62, bloom: .07, shad: [0, .006, .016] },
+  look: `
+  const float AL = 80. * PI / 180.; const float SX = 800.;
+  vec3 skyAt(float h, float x){
+    vec3 c = ramp(h / 960., ink(236,164,108), ink(219,174,134), ink(186,168,148), ink(130,130,132), vec3(.17, .52, 1.08));
+    float d = length(vec2((x - SX) * .5, h + 10.)); return c + vec3(.95, .3, .09) * exp(-d / 110.) * .5 + vec3(.4, .16, .06) * exp(-d / 300.) * .3;
+  }
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = 960. - px.y; vec3 c = skyAt(mix(h, y, .35), px.x);
+    float cl = fbm(vec2(px.x * .0013 + uT * .006, y * .012) + vec2(3.1, fbm(vec2(px.x * .003, y * .006), 3) * .5), 5);        // long low bands of cloud
+    float m = smoothstep(.0, .42, cl) * smoothstep(20., 110., h) * smoothstep(640., 170., y);
+    return mix(c, c * vec3(.8, .75, .8), m * .6) + vec3(.2, .07, .02) * m * exp(-length(vec2((px.x - SX) * .4, y - 70.)) / 170.);
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); vec2 g = h.G, sl = vec2(0); float ht = 0., lost = 0., foot2 = length(h.dy);
+    vec2 q = g + .006 * vec2(fbm(g * 16. + uT * .12, 2), fbm(g * 16. + 9., 2)) + .0011 * vec2(gn(g * 95.), gn(g * 95. + 7.));
+    float gust = .8 + .9 * fbm(g * vec2(4., 12.) + vec2(uT * .03, 0.), 4);
+    for (int i = 0; i < 22; i++) {
+      float fi = float(i), lam = .085 * pow(.86, fi); vec3 rn = h3(vec2(fi, 3.), 5.);
+      float an = -.3 + (rn.x - .5) * (1.2 + fi * .07); vec2 d = vec2(sin(an), cos(an)); float k = 2. * PI / lam;
+      float foot = abs(dot(d, h.dx)) + abs(dot(d, h.dy)), keep = smoothstep(2.4, .6, k * foot);
+      float st = (i < 6 ? .05 : .036) * (i < 8 ? 1. : gust), ph = dot(q, d) * k - sqrt(9.8 * k / 400.) * uT + rn.y * 6.283, e = exp(1.5 * (sin(ph) - 1.));
+      sl += d * st * 2.2 * e * cos(ph) * keep; ht += e * st * keep / (1. + fi * .25); lost += st * st * (1. - keep);
+    }
+    for (int i = 0; i < 3; i++) { float f = i == 0 ? 120. : i == 1 ? 300. : 760., keep = smoothstep(1.3, .35, f * foot2); vec2 a = g * vec2(f * .62, f) + vec2(uT * 1.1, -uT * 1.7) + float(i) * 9., b = M2 * g * vec2(f * .7, f) - vec2(uT * 1.3, uT * .8);      // chop: noise, so it never looks woven
+      vec2 e = vec2(.12, 0.); float a0 = gn(a), b0 = gn(b); sl += vec2(gn(a + e) - a0 + gn(b + e) - b0, gn(a + e.yx) - a0 + gn(b + e.yx) - b0) / .12 * (i == 0 ? .034 : .026) * gust * keep; lost += .003 * (1. - keep); }
+    vec3 n = nrm(sl), V = h.V; float cv = clamp(dot(n, V), .03, 1.);
+    vec3 r = reflect(-V, n); r.z = abs(r.z) + .02 + sqrt(lost) * .3; r = normalize(r);
+    float hp = asin(clamp(r.z, 0., 1.)) * 1900.;
+    vec3 rs = ramp(hp / 960., ink(204,158,122), ink(126,142,150), ink(72,112,140), ink(34,78,112), vec3(.16, .5, 1.25));
+    vec3 S = aim(7.5, 2.); float sg = max(dot(r, S), 0.);
+    rs += vec3(1.5, .55, .18) * pow(sg, 30.) * .2 + vec3(5., 2., .7) * pow(sg, 300. / (1. + lost * 60.)) * .5;
+    float F = .02 + .66 * pow(1. - cv, 4.4);
+    vec3 body = vec3(.003, .030, .062) + vec3(.0, .035, .05) * smoothstep(.1, .34, ht) + vec3(.002, .014, .024) * gust;
+    vec3 c = mix(body, rs, clamp(F, 0., .72));
+    float dd = R - length(px - C), cap = smoothstep(.31, .4, ht + .05 * gn(g * 900.)) * smoothstep(.7, 1.2, gust) * smoothstep(0., 60., dd); c = mix(c, vec3(.32, .31, .33), cap * .3);
+    lit = .9 - cap * .5;
+    return mix(c, ink(88,104,126) + vec3(.10, .045, .015) * exp(-abs(px.x - SX) / 170.), exp(-dd / 34.) * .84);       // far water goes slate blue: the line stays dark against the sky everywhere
+  }`,
+};
+
+// ---- dunes: knife-edge crests, rippled sand, hard desert blue
+WORLDS.dune = {
+  traveller: 'caravan', deep: .052, edge: 0.42, lens: 3.4,
+  key: { from: [-.88, -.46], wrap: 5, hard: 1.5, sun: [1.5, 1.15, .8], amb: [.07, .085, .12] },
+  shadow: { dir: [.9, .085], len: 2.5, dark: .95, tint: [.3, .34, .46] },
+  air: [.3, .36, .38, .07],
+  grade: { exp: 1.0, con: .34, sat: 1.0, vig: .62, bloom: .05 },
+  map: `
+  float dn(float u, float a, float b){ return u < 0. ? 1. - pow(min(-u / a, 1.), 1.25) : 1. - min(u / b, 1.); }
+  float smax(float a, float b, float k){ float h = max(k - abs(a - b), 0.) / k; return max(a, b) + h * h * k * .25; }
+  float relief0(vec2 g, inout float m){
+    vec2 w = g + .022 * vec2(fbm(g * 4.5, 3), fbm(g * 4.5 + 31., 3)) + .0022 * vec2(gn(g * 60.), 0.);
+    float xc = .03 + .085 * sin(w.y * 7.6 - .9) - .16 * (1. - w.y), u = w.x - xc;
+    float a = dn(u, .3, .082) * (.9 + .2 * gn(vec2(g.y * 5., 1.))), b = dn(u - .255 - .05 * sin(w.y * 9.), .2, .07) * .78, c = dn(u + .36 + .04 * sin(w.y * 11.), .2, .075) * .86;
+    float h = smax(smax(a, b, .12), c, .12);
+    m = smoothstep(-.001, .004, u) * smoothstep(.085, .07, u);                                                        // the slip face: smooth, no ripples
+    h += .05 * fbm(g * vec2(9., 6.) + 4., 4) * (1. - m);
+    float rp = (g.x * 1.0 + g.y * .22 + .0075 * fbm(g * 24., 3) + .0012 * gn(g * 130.)) * 2. * PI / .0046, rr = sin(rp) * .5 + .5;
+    float z = h * .05 - .055;
+    z += (pow(rr, 1.6) - .4) * .00021 * (1. - m) * (.55 + .7 * smoothstep(-.3, .4, gn(g * 14.)));
+    z += .0009 * fbm(vec2((g.x + g.y * .35) * 26., g.y * 200.), 3) * m;                                               // little sand slides on the slip face
+    for (int i = 0; i < 40; i++) {                                                                                    // one line of footprints
+      float fy = .985 - float(i) * .0135 * (1. - float(i) * .004), fx = .155 + .05 * sin(fy * 9. + 1.) - .22 * (1. - fy); vec2 f = vec2(fx + (i % 2 == 0 ? .0022 : -.0022), fy);
+      vec2 d = (g - f) / vec2(.0019, .0034); float q = dot(d, d); z -= .0007 * exp(-q) - .00022 * exp(-pow(sqrt(q) - 1.7, 2.) * 3.); }
+    return z;
+  }`,
+  look: `
+  const float AL = 70. * PI / 180.;
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = mix(h, 960. - px.y, .4);
+    vec3 c = ramp(y / 960., ink(152,186,190), ink(98,160,192), ink(48,116,172), ink(18,60,122), vec3(.1, .5, 1.08));
+    c *= 1. + .1 * smoothstep(900., 0., px.x) - .05; c += .006 * fbm(px * .002, 3);
+    return mix(c, ink(206,190,160), .5 * exp(-h / 26.));
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); Ter t = relief(h); vec3 L = aim(-64., 17.), n = nrm(t.sl), V = h.V;
+    float nl = max(dot(n, L), 0.); lit = sunlight(t.G, t.z, L, .035) * smoothstep(0., .05, nl);
+    float gr = h1(t.G * 2600., 3.) - .5, big = fbm(t.G * 6. + 3., 4);
+    vec3 al = mix(vec3(.56, .285, .125), vec3(.64, .365, .185), .5 + big) * (1. + gr * .16);
+    float rough = mix(nl, sqrt(nl) * .62, .35);                                                                       // sand stays bright at low angles
+    vec3 c = al * (vec3(1.95, 1.4, .98) * rough * lit + vec3(.115, .135, .2) * (.45 + .55 * n.z) * t.ao + vec3(.1, .05, .02) * max(-n.x, 0.) * t.ao);
+    c += vec3(.9, .7, .45) * pow(max(dot(reflect(-L, n), V), 0.), 14.) * .07 * lit;
+    float far = exp(-(R - length(px - C)) / 60.);
+    return mix(c, ink(190,160,128), far * .22);
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){                                                                                 // sand blowing off the crest and the camels' feet
+    float f = asin((uX - C.x) / R) * R, d = f + 70. - s.x;
+    float n = fbm(vec2(s.x * .012 - uT * 1.8, s.y * .06 + s.x * .01), 4);
+    float a = smoothstep(-.1, .5, n) * exp(-abs(s.y - 2.) / 9.) * .3;
+    a += smoothstep(0., 20., d) * exp(-max(d, 0.) / 110.) * exp(-abs(s.y - 4.) / (6. + max(d, 0.) * .05)) * (.5 + n) * .55;
+    return mix(c, vec3(.5, .31, .17), clamp(a, 0., .7));
+  }`,
+};
+
+// ---- polar ice: wind-carved snow with the low sun behind it, an ice halo in the air
+WORLDS.ice = {
+  traveller: 'sled', deep: .018, lens: 3.2,
+  key: { from: [.5, -.86], wrap: 3.2, hard: 1.7, sun: [1.7, 1.45, 1.15], amb: [.16, .2, .26] },
+  shadow: { dir: [-.8, .3], len: 1.5, dark: .9, tint: [.42, .55, .7] },
+  air: [.62, .62, .62, .13],
+  grade: { exp: .94, con: .28, sat: 1.0, vig: .5, bloom: .1 },
+  map: `
+  float billow(vec2 p, int n){ float a = .5, s = 0.; for (int i = 0; i < n; i++) { s += a * abs(gn(p)); p = M2 * p * 2.03 + 5.; a *= .46; } return s; }
+  float relief0(vec2 g, inout float m){
+    vec2 wd = normalize(vec2(.95, .3)), p = vec2(dot(g, wd), dot(g, vec2(-wd.y, wd.x)));                                    // everything is stretched along the wind
+    p += .014 * vec2(fbm(g * 6., 3), fbm(g * 6. + 5., 3));
+    float a = billow(p * vec2(5., 19.), 4), b = billow(p * vec2(13., 58.) + 4., 4), big = fbm(g * 3.2 + 8., 4);
+    float lip = smoothstep(.16, .3, a) * .0034;                                                                          // wind-cut lips
+    float z = .0085 * a + lip + .0026 * b + .009 * big + .00022 * fbm(p * vec2(190., 620.), 3);
+    return z - .02;
+  }`,
+  look: `
+  const float AL = 73. * PI / 180.; const vec2 SUN = vec2(742., 560.);
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = mix(h, 960. - px.y, .4);
+    vec3 c = ramp(y / 960., ink(243,221,194), ink(221,220,210), ink(160,194,210), ink(82,132,168), vec3(.12, .5, 1.08));
+    float d = length(px - SUN);
+    c += vec3(1., .84, .6) * (exp(-d / 46.) * 2.6 + exp(-d / 190.) * .42); c = mix(c, vec3(12., 10.5, 8.), smoothstep(25., 21., d));
+    float ring = exp(-pow((d - 318.) / 13., 2.)) + .55 * smoothstep(318., 330., d) * exp(-(d - 318.) / 70.);              // 22 degree halo, sharp inside, soft outside
+    float n = .75 + .5 * fbm(px * .006, 3); n *= .45 + .75 * smoothstep(-.3, .4, gn(normalize(px - SUN) * 2.2 + 3.)); c += vec3(.36, .31, .26) * ring * n * .11;
+    float ice = fbm(vec2(px.x * .003 + px.y * .001, px.y * .012), 5); c = mix(c, c * 1.12 + .03, smoothstep(0., .5, ice) * smoothstep(60., 300., h) * .6);
+    return c;
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); Ter t = relief(h); vec3 L = aim(48., 15.), n = nrm(t.sl), V = h.V;
+    float nl = max(dot(n, L), 0.); lit = sunlight(t.G, t.z, L, .07) * smoothstep(0., .05, nl);
+    float soft = mix(nl, sqrt(nl) * .5, .55);                                                                            // light travels through snow, so slopes stay gentle
+    vec3 al = vec3(.93, .94, .95);
+    vec3 c = al * (vec3(1.95, 1.72, 1.42) * soft * (.12 + .88 * lit) + vec3(.2, .275, .37) * (.6 + .4 * n.z) * (.35 + .65 * t.ao));
+    vec3 sr = h3(t.G * 1150., 21.); float sn = smoothstep(.993, 1., sr.x) * smoothstep(.45, .1, length(fract(t.G * 1150.) - .5)); c += vec3(3., 2.8, 2.4) * sn * lit * smoothstep(40., 400., R - length(px - C));
+    c *= 1. + .28 * exp(-pow((px.x - 742.) / 420., 2.)) * exp(-(R - length(px - C)) / 420.);                                 // brighter under the sun
+    return mix(c, ink(158,180,202), exp(-(R - length(px - C)) / 30.) * .85);                                             // far snow goes blue, so the line reads against the pale sky
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){                                                                                 // spindrift racing over the snow, two ski tracks
+    float f = asin((uX - C.x) / R) * R, d = f - 62. - s.x;
+    float n = fbm(vec2(s.x * .0042 + uT * 1.5, s.y * .036 - s.x * .004), 5), n2 = fbm(vec2(s.x * .016 + uT * 4., s.y * .09), 3);
+    float a = smoothstep(.02, .55, n + n2 * .35) * (s.y < 0. ? exp(s.y / 190.) * smoothstep(0., -40., s.y) : .22 * exp(-s.y / 8.));
+    float tr = (smoothstep(1.6, .6, abs(s.y + 5.)) + smoothstep(1.6, .6, abs(s.y + 9.))) * smoothstep(0., 26., d); c *= 1. - tr * .22;
+    return mix(c, ink(242,238,232), a * .38);
+  }`,
+};
+
+// ---- Earth at night from orbit: the true view from 400 km (70.2 degrees), city lights, the sun coming up through the air
+WORLDS.orbit = {
+  traveller: 'station', edge: -.6, lens: 0,
+  key: { from: [.93, .36], wrap: 4, hard: 1.6, sun: [3.4, 2.3, 1.3], amb: [.07, .1, .17] },
+  grade: { exp: 1.0, con: .2, sat: 1.04, vig: .25, bloom: .11, grain: .07 },
+  look: `
+  const float AL = 70.2 * PI / 180.; const float SA = 285.;                                                           // the sun's place along the curve, px from the centre
+  vec3 sky(vec2 px){
+    vec2 s = along(px); float h = s.y, da = abs(s.x - SA), az = exp(-da / 330.), wide = exp(-da / 900.);
+    vec3 c = vec3(0);
+    c += vec3(2.6, .72, .10) * exp(-h / 7.) * (az * 1.5 + wide * .28);                                                // low dusty air: orange
+    c += vec3(1.5, 1.05, .62) * exp(-pow((h - 15.) / 9., 2.)) * az * 1.15;                                            // then white
+    c += vec3(.07, .56, 1.15) * exp(-pow((h - 33.) / 19., 2.)) * (az * 1.25 + wide * .34);                              // then blue
+    c += vec3(.004, .10, .30) * exp(-max(h - 30., 0.) / 46.) * (az * 1.1 + wide * .42);
+    c += vec3(.05, .085, .02) * exp(-pow((h - 112.) / 9., 2.)) * .34 + vec3(.012, .022, .008) * smoothstep(112., 20., h) * .35;   // airglow
+    vec2 g = px * .105; for (int i = 0; i < 2; i++) { vec3 r = h3(g, 40. + float(i)); vec2 q = fract(g) - .2 - .6 * r.xy; float m = pow(r.z, 60.) * 2.6 + step(.93, r.z) * .05;
+      c += mix(vec3(1., .85, .7), vec3(.75, .86, 1.), r.x) * m * exp(-dot(q, q) * 95.) * smoothstep(40., 190., h); g = M2 * px * .062 + 40.; }
+    return c;
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); vec2 g = h.G; float d = R - length(px - C), s = along(px).x; lit = 0.;
+    float land = smoothstep(-.06, .04, fbm(g * 4.2 + vec2(7.3, 1.1), 6)), pop = smoothstep(.02, .5, fbm(g * 9. + 3., 5) + .18) * land;
+    float li = 0.;
+    for (int i = 0; i < 4; i++) { float sc = i == 0 ? 34. : i == 1 ? 80. : i == 2 ? 190. : 420.; vec2 q = g * sc + float(i) * 13.; vec2 c0 = floor(q);
+      for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(x, y); vec3 r = h3(c0 + o, 60. + float(i)); vec2 e = c0 + o + r.xy - q; float sz = i == 0 ? .17 : .2;
+        li += pow(r.z, i == 0 ? 9. : 5.) * exp(-dot(e, e) / (sz * sz)) * (i == 0 ? 3.2 : i == 1 ? 1.6 : 1.05) * (i == 0 ? 1. : pop * 1.3); } }
+    float tex = .45 + .9 * smoothstep(-.2, .5, gn(g * 620.)); vec3 w1 = voro(g * 21. + .4 * gn(g * 30.), 5.), w2 = voro(g * 58. + .4 * gn(g * 70.), 6.);
+    float web = exp(-w1.y * 42.) * .5 + exp(-w2.y * 24.) * .28; li = li * tex + web * pop * (.3 + .9 * smoothstep(0., .5, gn(g * 300.)));
+    float coast = exp(-abs(fbm(g * 4.2 + vec2(7.3, 1.1), 6) + .01) * 60.) * .35 * smoothstep(.0, .4, gn(g * 190.) + .1); li = (li * land + coast) * (.25 + pop * 1.3);
+    float cl = smoothstep(.02, .6, fbm(g * vec2(6., 8.) + 21. + .5 * fbm(g * 12., 3), 6));
+    vec3 c = mix(vec3(1., .5, .16), vec3(1., .8, .5), smoothstep(.3, 1.6, li)) * li * .8 * (1. - cl * .8);
+    c += vec3(.0022, .0042, .0085) * (1. + land * .4) + vec3(.009, .014, .024) * cl;                                      // moonlit cloud tops
+    float az = exp(-abs(s - SA) / 260.), wide = exp(-abs(s - SA) / 900.);
+    c *= smoothstep(0., 130., d) * .85 + .15;
+    c += vec3(.006, .075, .16) * exp(-d / 40.) * (az + wide * .35) + vec3(1.5, .46, .08) * exp(-d / 3.2) * (az * 1.1 + wide * .16) + vec3(.40, .17, .05) * exp(-d / 46.) * az * cl * 1.5;   // dawn creeping over the clouds
+    return c;
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){                                                                                 // sunrise: the sun clears the edge while we watch
+    float up = smoothstep(-.15, .5, uT); vec2 d = vec2(s.x - 285., s.y - 5. - up * 7.); float r = length(d * vec2(1., 1.12));
+    vec3 k = vec3(1.25, .82, .46) * exp(-r / 30.) * 5. + vec3(.9, .5, .2) * exp(-r / 90.) * .42 + vec3(.12, .26, .34) * exp(-r / 300.) * .08;
+    float hide = s.y < 0. ? exp(s.y / 46.) : 1.;
+    c += k * (.35 + .85 * up) * hide; return mix(c, vec3(34., 27., 18.), smoothstep(13., 9., r) * step(0., s.y + 2.) * smoothstep(.0, .25, up));
+  }`,
+};
+
+// ---- the Moon: one hard sun, craters on craters, no air at all
+WORLDS.moon = {
+  traveller: 'astronaut', deep: .042, edge: 0.92, lens: 2.6,
+  key: { from: [-.9, -.44], wrap: 9, hard: 1.25, sun: [1.5, 1.48, 1.42], amb: [.022, .023, .026] },
+  shadow: { dir: [.96, .1], len: 1.9, dark: 1, tint: [.035, .04, .05] },
+  grade: { exp: 1.0, con: .42, sat: .85, vig: .4, bloom: .05, grain: .085 },
+  map: `
+  float cr(vec2 p, float sc, float dens, float seed, float sharp){
+    vec2 q = p * sc, i = floor(q); float z = 0.;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(x, y); vec3 r = h3(i + o, seed); if (r.z > dens) continue;
+      float k = r.z / dens, rad = mix(.1, .42, k * k), d = length((i + o + .2 + .6 * r.xy - q) * vec2(1., 1. + .12 * (r.x - .5))) / rad; if (d > 2.3) continue;
+      d += .06 * gn(p * sc * 5. + r.xy * 9.); float age = mix(.3, 1., fract(r.x * 7.3)) * sharp;
+      float bowl = d < 1. ? (d * d - 1.) * .36 : 0., rim = .085 * exp(-pow((d - 1.) / (d < 1. ? .16 : .34), 2.)) + (d > 1. ? .03 * exp(-(d - 1.) * 2.) : .03);
+      z += rad * age * (bowl + rim * smoothstep(2.3, 1.4, d)); }
+    return z / sc;
+  }
+  float relief0(vec2 g, inout float m){
+    vec2 w = g + .004 * vec2(gn(g * 30.), gn(g * 30. + 7.));
+    float z = .02 * fbm(g * 4., 5) + cr(w + .03, 5.2, .5, 3., .8) + cr(w, 12., .42, 4., .85) + cr(w, 29., .42, 5., .9) + cr(w, 66., .42, 6., .9) + cr(w, 150., .42, 7., .85) + cr(w, 340., .4, 8., .8);
+    z += .0011 * fbm(g * 120., 4) + .00022 * fbm(g * 900., 2);
+    for (int i = 0; i < 3; i++) { float sc = i == 0 ? 34. : i == 1 ? 95. : 230.; vec2 q = g * sc + 5., c0 = floor(q);                // boulders
+      vec3 r = h3(c0, 30. + float(i)); if (r.z < .86) continue; vec2 d = fract(q) - .3 - .4 * r.xy; d = mat2(cos(r.x * 6.), sin(r.x * 6.), -sin(r.x * 6.), cos(r.x * 6.)) * d;
+      float rad = mix(.07, .2, r.x * r.x), e = max(abs(d.x) * 1.0 + abs(d.y) * .55, abs(d.y) * 1.15) / rad + .25 * gn(q * 9.); float b = smoothstep(1., .55, e); z += b * rad * .75 / sc; m = max(m, b); }
+    return z - .03;
+  }`,
+  look: `
+  const float AL = 70. * PI / 180.; const vec2 EC = vec2(318., 452.); const float ER = 50.;
+  vec3 sky(vec2 px){
+    vec2 p = (px - EC) / ER; p.y = -p.y; float r = length(p); vec3 c = vec3(.0009, .001, .0013);
+    if (r < 1.12) {                                                                                                  // Earth, small and the only colour up there
+      vec3 n = vec3(p, sqrt(max(1. - r * r, 0.))), L = normalize(vec3(-.78, .42, .32)); float nl = max(dot(n, L), 0.);
+      vec2 q = vec2(atan(n.x, n.z), asin(clamp(n.y, -1., 1.))) * 1.7 + 2.; float ld = smoothstep(.0, .12, fbm(q * 1.4 + 5., 5)), cl = smoothstep(-.05, .45, fbm(q * vec2(1.9, 3.2) + .9 * fbm(q * 2.2, 3), 6));
+      vec3 e = mix(vec3(.02, .09, .3), vec3(.16, .13, .06), ld); e = mix(e, vec3(.95), cl) * pow(nl, .8) * 1.5; float fr = pow(1. - n.z, 3.); e += vec3(.15, .4, .95) * fr * smoothstep(0., .4, nl) * .9;
+      c += e * smoothstep(1.01, .985, r) + vec3(.1, .28, .8) * smoothstep(1.12, 1., r) * step(1., r) * max(dot(normalize(p), normalize(L.xy)), 0.) * .22; }
+    return c;
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); Ter t = relief(h); vec3 L = aim(-104., 15.), n = nrm(t.sl), V = h.V;
+    float nl = max(dot(n, L), 0.), nv = max(dot(n, V), .05); lit = sunlight(t.G, t.z, L, .012) * smoothstep(0., .03, nl);
+    float al = .235 * (1. + .8 * fbm(t.G * 4.5 + 2., 5) + .22 * (h1(t.G * 2400., 2.) - .5)) * mix(1., 1.35, t.mask);
+    float refl = mix(nl, 2. * nl / (nl + nv), .42);                                                                  // moon dust: flat, no falloff at the edge
+    vec3 c = al * vec3(1.02, 1., .965) * (refl * lit * 3.1 + .012 * t.ao);
+    return c;
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){                                                                                 // kicked dust flies in clean arcs, no cloud
+    float f = asin((uX - C.x) / R) * R;
+    for (int i = 0; i < 26; i++) { vec3 r = h3(vec2(float(i), 2.), 90.); float a = fract(uT * 1.5 + r.z); float x = f - 22. - 235. * .67 * a - 40. * r.x * a, y = (30. + 46. * r.y) * a * (1. - a) * 2.;
+      vec2 d = vec2(s.x - x, s.y - y); c += vec3(.5, .49, .47) * exp(-dot(d, d) / 2.6) * (1. - a) * .55; }
+    return c;
+  }`,
+};
+
+// ---- Mars: rust, rocks and a dusty butterscotch sky
+WORLDS.mars = {
+  traveller: 'rover', edge: 0.24, deep: .02, lens: 3.6,
+  key: { from: [-.6, -.8], wrap: 4.5, hard: 1.1, sun: [1.3, .98, .74], amb: [.4, .29, .215] },
+  shadow: { dir: [.95, .16], len: 1.5, dark: .92, tint: [.3, .27, .3] },
+  air: [.48, .25, .13, .05],
+  grade: { exp: .97, con: .3, sat: .93, vig: .56, bloom: .05 },
+  map: `
+  float rocks(vec2 g, float sc, float dens, float seed, inout float m){
+    vec2 q = g * sc, i = floor(q); float z = 0.;
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 o = vec2(x, y); vec3 r = h3(i + o, seed); if (r.z > dens) continue;
+      float k = r.z / dens, rad = mix(.1, .36, k * k * k), an = r.x * 6.3; vec2 d = i + o + .25 + .5 * r.xy - q; d = mat2(cos(an), sin(an), -sin(an), cos(an)) * d; d.y *= 1.25 + r.y * .5;
+      float e = max(max(abs(d.x), abs(d.y)), (abs(d.x) + abs(d.y)) * .74) / rad + .22 * gn(q * 4. + r.xy * 20.);
+      float b = smoothstep(1., .3 + .2 * r.y, e) * (.8 + .35 * dot(d / rad, vec2(.5, .6)) + .12 * gn(q * 9.)); z = max(z, b * rad * (.24 + .24 * r.y)); m = max(m, smoothstep(1., .85, e)); z -= .03 * rad * exp(-pow((e - 1.15) / .2, 2.)); }
+    return z / sc;
+  }
+  float relief0(vec2 g, inout float m){
+    float big = fbm(g * 3.6 + 2., 5), hollow = smoothstep(.12, -.22, big);
+    float z = .016 * big + .0016 * fbm(g * 60., 4) + .0003 * fbm(g * 420., 3);
+    vec2 w = g + .012 * vec2(fbm(g * 13., 3), fbm(g * 13. + 4., 3)); float rp = (w.y * .94 + w.x * .5) * 2. * PI / .021, rr = 1. - abs(sin(rp * .5)); z += hollow * .0017 * pow(rr, 1.5);      // pale ripples in the hollows
+    vec3 v = voro(g * vec2(26., 34.) + .35 * gn(g * 34.), 9.); float slab = smoothstep(.03, .13, v.y) * smoothstep(.02, .2, big + .16 * gn(g * 8.)); z += slab * (.0013 + .0016 * v.z);                         // flat broken bedrock
+    float den = smoothstep(-.3, .5, gn(g * 6. + 3.)); m = 0.;
+    z += rocks(g + .02, 20., .13, 57., m) + rocks(g + .013, 48., .1 + .2 * den, 52., m) + rocks(g, 120., .12 + .28 * den, 43., m) + rocks(g, 290., .2 + .3 * den, 44., m);
+    m = m * .7 + (1. - m) * slab * .3;
+    return z - .016;
+  }`,
+  look: `
+  const float AL = 71. * PI / 180.;
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = mix(h, 960. - px.y, .4);
+    vec3 c = ramp(y / 960., ink(212,150,106), ink(190,128,90), ink(150,98,72), ink(106,73,60), vec3(.16, .52, 1.1));
+    c *= 1. + .34 * smoothstep(760., -200., px.x) * smoothstep(900., 0., h);                                            // the sun is just out of frame on the left
+    float n = fbm(vec2(px.x * .0012, y * .005) + 2., 5); c *= 1. + .1 * n;
+    return c;
+  }
+  vec3 ground(vec2 px){
+    Hit h = hit(px, AL); Ter t = relief(h); vec3 L = aim(-96., 21.), n = nrm(t.sl), V = h.V;
+    float nl = max(dot(n, L), 0.); lit = sunlight(t.G, t.z, L, .03) * smoothstep(0., .05, nl);
+    float rock = smoothstep(.34, .66, t.mask), slab = smoothstep(.08, .28, t.mask) * (1. - rock), big = fbm(t.G * 5. + 8., 5);
+    vec3 al = mix(vec3(.50, .185, .07), vec3(.36, .135, .06), smoothstep(-.1, .4, big)); al = mix(al, vec3(.6, .29, .145), slab * .55);
+    al = mix(al, vec3(.2, .105, .07) * (1. + .8 * gn(t.G * 260.)), rock * .75); al *= 1. + .2 * (h1(t.G * 2500., 4.) - .5);
+    al = mix(al, vec3(.56, .23, .095), rock * smoothstep(.75, .98, n.z) * .55);                                        // dust settles on top of the rocks
+    vec3 c = al * (vec3(2.3, 1.75, 1.3) * mix(nl, sqrt(nl) * .6, .3) * lit + vec3(.2, .13, .095) * (.5 + .5 * n.z) * t.ao);
+    float far = exp(-(R - length(px - C)) / 85.);
+    return mix(c, ink(200,136,94), far * .5);
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){
+    float f = asin((uX - C.x) / R) * R, d = f + 34. - s.x;
+    float tr = smoothstep(2., .8, abs(s.y + 5.)) + smoothstep(2.4, 1., abs(s.y + 13.)), cleat = .72 + .28 * sin(s.x * 1.1);      // the wheel tracks it leaves all the way across
+    c *= 1. - .34 * tr * smoothstep(0., 12., d) * cleat;
+    float puff = exp(-max(uT - .14, 0.) * 1.7) * smoothstep(.12, .17, uT), n = fbm(vec2((s.x + uT * 30.) * .018, s.y * .03 - uT * .9), 5) * .5 + .5;        // dust: a big puff on landing, then a tail
+    float h = max(s.y + 6., 0.), top = 9. + max(d, 0.) * .16;
+    float a = smoothstep(-6., 26., d) * exp(-max(d, 0.) / (150. + 60. * puff)) * exp(-h / top) * smoothstep(-16., 2., s.y) * (.35 + 1.1 * n) * (.5 + .9 * puff);
+    float x0 = f - 212. * (uT - .14), age = max(uT - .12, 0.), sp = 1. - exp(-age * 4.5);                             // the landing: a ring of dust rolls out to both sides, then drifts back
+    vec2 pq = vec2(s.x - x0 + 40. + 95. * age, max(s.y + 2., 0.)), ps = vec2(46. + 190. * sp, 18. + 78. * sp), np = pq * .019 + vec2(uT * .5, -uT * 1.1);
+    float roll = fbm(np, 5), q = length(pq / ps) + 1.25 * roll, lit2 = clamp(.45 + 2.6 * (fbm(np + vec2(-.22, .30), 4) - roll) + s.y * .0035, 0., 1.);      // lit from the sun's side, so the cloud has volume
+    float burst = smoothstep(1.06, .12, q) * step(.001, age) * exp(-age * 1.05) * smoothstep(-16., 3., s.y) * (1. - .62 * smoothstep(58., 20., abs(s.x - f)) * smoothstep(.0, .12, age));
+    a = 1. - (1. - clamp(a * .75, 0., 1.)) * (1. - clamp(burst * 1.05, 0., .9));
+    for (int i = 0; i < 22; i++) { vec3 r = h3(vec2(float(i), 5.), 91.); float k = (uT - .14) / (.45 + .4 * r.z); if (k < 0. || k > 1.) continue; vec2 e = vec2(s.x - x0 - (r.x - .5) * 230. * k, s.y - (70. + 170. * r.y) * k * (1. - k)); c = mix(c, vec3(.09, .035, .014), smoothstep(1.9, .7, length(e) - r.z * .9) * .8); }     // clods thrown up by the wheels
+    c = mix(c, mix(ink(160,98,62), ink(224,170,124), lit2), clamp(a, 0., .92));
+    float gust = smoothstep(.1, .6, fbm(vec2(s.x * .004 - uT * .7, s.y * .03), 4)) * (s.y < 0. ? exp(s.y / 130.) : exp(-s.y / 22.)); c = mix(c, ink(214,150,106), gust * (.3 + .25 * smoothstep(.9, 1.5, uT)));      // thin dust in the wind
+    float dx = 168. + uT * 34., hy = s.y / 190., wob = 5. * sin(hy * 9. - uT * 5.) + 7. * sin(hy * 4. + uT * 2.), wd = 7. + 22. * hy * hy + 3. * gn(vec2(hy * 14. - uT * 5., 3.));       // a dust devil, far away
+    float dv = exp(-pow((px.x - dx - wob * hy * 2.) / wd, 2.)) * smoothstep(0., .04, hy) * smoothstep(1., .55, hy) * (.6 + .5 * gn(vec2(px.x * .09 + uT * 9., hy * 16. - uT * 4.))); c = mix(c, ink(238,186,140), clamp(dv, 0., 1.) * (.6 + .25 * smoothstep(.8, 1.5, uT)));
+    return c;
+  }`,
+};
+
+// ---- savanna at first light: a hazy sun, an acacia, backlit grass
+WORLDS.savanna = {
+  traveller: 'runners', live: 4, edge: 0.22, lens: 3,
+  key: { from: [.7, -.7], wrap: 2.4, hard: 2, sun: [2.6, 1.5, .55], amb: [.045, .03, .022] },
+  air: [.75, .42, .15, .06],
+  grade: { exp: .98, con: .3, sat: .98, vig: .66, bloom: .1 },
+  look: `
+  const vec2 SUN = vec2(806., 792.);
+  float tree(vec2 q){                                                                                                 // a flat-topped acacia, 0,0 at its foot, about 200 px tall
+    float y = -q.y; if (y < -4. || y > 215. || abs(q.x) > 170.) return 0.;
+    float a = smoothstep(3.6, 2.4, abs(q.x - y * .10 + 5. * sin(y * .03)) - 2.6 * smoothstep(40., 0., y)) * step(y, 108.);
+    for (int i = 0; i < 7; i++) { float fi = float(i), an = (fi - 3.) * .27 + .06 * sin(fi * 5.), b0 = 70. + 13. * h1(vec2(fi, 1.), 3.); float v = (y - b0) / 88.; if (v < 0. || v > 1.) continue; float x = b0 * .10 + 2. + an * 120. * pow(v, .8) + 4. * sin(v * 9. + fi); a = max(a, smoothstep(1.6, .7, abs(q.x - x) - 1.4 * (1. - v))); }
+    for (int i = 0; i < 5; i++) { float fi = float(i); vec2 c0 = vec2((fi - 2.) * 52. + 14., 158. + 15. * h1(vec2(fi, 4.), 9.) - abs(fi - 2.) * 8.), e = (vec2(q.x, y) - c0) / vec2(50., 13.); float f = length(e) + .55 * fbm(q * .06 + fi, 3) + .4 * gn(q * .23); a = max(a, smoothstep(1., .82, f) * step(.0, e.y + .55 + .3 * gn(q * .12))); }
+    return a;
+  }
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = mix(h, 960. - px.y, .4);
+    vec3 c = ramp(y / 960., ink(226,164,84), ink(222,172,102), ink(196,160,116), ink(134,122,108), vec3(.16, .52, 1.08));
+    float d = length(px - SUN); c += vec3(1., .55, .16) * (exp(-d / 130.) * .34 + exp(-d / 420.) * .16);
+    vec3 disc = mix(vec3(2.3, 1.45, .55), vec3(3.2, 2.5, 1.35), smoothstep(930., 690., px.y)); c = mix(c, disc, smoothstep(104., 101.5, d));      // long lens: a huge pale sun
+    float band = smoothstep(-.05, .4, fbm(vec2(px.x * .0014, y * .016) + 5., 4)) * smoothstep(330., 40., y); c = mix(c, c * .86, band * .6);
+    float tr = tree(px - vec2(866., horizonAt(866.))); c = mix(c, vec3(.035, .022, .012) + c * .05, tr);
+    return c;
+  }
+  vec3 ground(vec2 px){
+    vec4 g = grass(px, uT, 3.); float d = R - length(px - C), patchy = .5 + fbm(vec2(along(px).x * .004, d * .008), 4), glow = exp(-pow((px.x - SUN.x) / 460., 2.));
+    vec3 tip = mix(vec3(.50, .25, .07), vec3(1.5, .95, .40), g.r * g.r) * (.35 + .95 * glow) * (.5 + .8 * patchy), base = vec3(.020, .012, .006);
+    vec3 c = mix(base, tip, pow(g.a, 2.1) * g.b) * exp(-d * .0011); lit = 0.;
+    return mix(c, ink(214,150,74), exp(-d / 55.) * .42);
+  }`,
+};
+
+// ---- the steppe at night: the Milky Way, and one torch
+WORLDS.steppe = {
+  traveller: 'rider', edge: 0.3, live: 4, lens: 3,
+  key: { from: [.1, -1], wrap: 4, hard: 1.5, sun: [1.5, .68, .2], amb: [.02, .028, .04] },
+  grade: { exp: 1.0, con: .26, sat: .98, vig: .5, bloom: .1, grain: .07 },
+  look: `
+  vec3 sky(vec2 px){
+    float h = along(px).y, y = mix(h, 960. - px.y, .4);
+    vec3 c = ramp(y / 960., ink(58,84,92), ink(32,58,78), ink(16,34,54), ink(8,17,30), vec3(.14, .48, 1.05)) ;
+    vec2 q = mat2(.848, .53, -.53, .848) * (px - vec2(600., 420.)); float cloud = fbm(q * .0042, 6), lane = smoothstep(.0, .34, fbm(q * vec2(.0034, .0075) + 11., 6) + .16 - abs(q.x + 26. * gn(vec2(q.y * .004, 2.))) * .0021);        // the Milky Way and its dust lanes
+    float mw = exp(-pow(q.x / (150. + 60. * cloud), 2.)), core = exp(-pow(q.x / 70., 2.)); float vis = smoothstep(10., 260., h);
+    c += (vec3(.085, .10, .125) * mw * (.55 + 1.5 * max(cloud + .18, 0.)) + vec3(.12, .085, .055) * core * max(cloud + .25, 0.)) * (1. - lane * .82) * vis * 1.15;
+    vec2 g = px * .30; for (int i = 0; i < 4; i++) { vec3 r = h3(g, 70. + float(i)); vec2 e = fract(g) - .25 - .5 * r.xy; float big = i == 3 ? 1. : 0., m = pow(r.z, i == 0 ? 14. : i == 1 ? 34. : 70.) * (i == 0 ? .55 : i == 1 ? 1. : 2.2) * (i < 2 ? .3 + 1.5 * mw * (1. - lane * .7) : 1.);
+      c += mix(vec3(1., .82, .64), vec3(.72, .86, 1.), r.x) * m * exp(-dot(e, e) * (i < 2 ? 26. : 60.)) * vis; g = M2 * px * (i == 0 ? .2 : i == 1 ? .09 : .045) + 31.; }
+    return c;
+  }
+  vec3 ground(vec2 px){
+    vec4 g = grass(px, uT, 8.); float d = R - length(px - C), patchy = .5 + fbm(vec2(along(px).x * .004, d * .009) + 4., 4);
+    vec3 c = mix(vec3(.0030, .0052, .0075), mix(vec3(.034, .062, .074), vec3(.085, .125, .13), g.r * g.r) * (.35 + 1.1 * patchy), pow(g.a, 1.5) * g.b) * exp(-d * .0008);
+    lit = g.b * pow(g.a, 1.2); return mix(c, ink(44,66,74), exp(-d / 40.) * .35);
+  }`,
+  over: `
+  vec3 over(vec3 c, vec2 px, vec2 s){                                                                                 // torchlight on the grass and in the air
+    float f = asin((uX - C.x) / R) * R + 37., fl = .88 + .1 * sin(uT * 31.) + .07 * sin(uT * 47. + 1.); vec2 d = vec2(s.x - f, s.y - 139.); float r = length(d);
+    if (s.y < 0.) { float a = length(vec2((s.x - f) * .8, s.y * 2.1)); c += c * vec3(26., 8.5, 1.7) * exp(-a / 82.) * fl; }
+    c += vec3(1., .42, .11) * (exp(-r / 26.) * .9 + exp(-r / 120.) * .10) * fl;
+    vec2 q = vec2(d.x + 7. * gn(vec2(s.y * .07 - uT * 9., 1.)) * smoothstep(-4., 26., d.y) + max(d.y, 0.) * .5, d.y); float w = 6.5 * smoothstep(-9., 0., q.y) * smoothstep(30., 2., q.y); c = mix(c, mix(vec3(14., 7.5, 2.4), vec3(5., 1.5, .25), smoothstep(0., 24., q.y)), smoothstep(w, w * .4, abs(q.x)) * step(.5, w));
+    return c;
+  }`,
+};
+
+// ------------------------------------------------------------ the traveller: drawn big on a 2D canvas, then lit and filmed with the world
+// Every traveller is draw(g, t, x): film px, (0,0) is where it touches the horizon, y goes DOWN, it always heads right.
+// Legs and wheels run off the distance travelled (x), so nothing ever slides. lift(t) = px off the ground. lean 0 = stays upright on the slope.
+const cap = (g, ax, ay, bx, by, wa, wb, c) => {                                        // tapered limb
+  const a = Math.atan2(by - ay, bx - ax), px = Math.sin(a), py = -Math.cos(a); g.fillStyle = c;
+  g.beginPath(); g.arc(ax, ay, wa, a + Math.PI / 2, a - Math.PI / 2); g.lineTo(bx + px * wb, by + py * wb); g.arc(bx, by, wb, a - Math.PI / 2, a + Math.PI / 2); g.closePath(); g.fill();
+};
+const blob = (g, c, pts) => {                                                          // closed smooth shape through points
+  g.fillStyle = c; g.beginPath(); const n = pts.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let s = m(pts[n - 1], pts[0]); g.moveTo(...s);
+  for (let i = 0; i < n; i++) { const e = m(pts[i], pts[(i + 1) % n]); g.quadraticCurveTo(pts[i][0], pts[i][1], e[0], e[1]); } g.closePath(); g.fill();
+};
+const poly = (g, c, pts) => { g.fillStyle = c; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fill(); };
+const line = (g, c, w, pts) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.stroke(); };
+const shade = (g, x0, y0, x1, y1, ...stops) => { const s = g.createLinearGradient(x0, y0, x1, y1); stops.forEach((c, i) => s.addColorStop(i / (stops.length - 1), c)); return s; };
+const step2 = (ph, stride, duty, lift) => {                                            // one foot: planted while the body passes over it, then swings through
+  ph = ((ph % 1) + 1) % 1; const r = stride * duty / 2; if (ph < duty) return [r - 2 * r * ph / duty, 0];
+  const u = (ph - duty) / (1 - duty), e = u * u * (3 - 2 * u); return [-r + 2 * r * e, -lift * Math.sin(Math.PI * Math.pow(u, .85))];
+};
+const knee = (hx, hy, fx, fy, a, b, dir) => {                                          // two-bone IK
+  const dx = fx - hx, dy = fy - hy, d = Math.min(Math.hypot(dx, dy), (a + b) * .999), q = Math.atan2(dy, dx), k = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
+  return [hx + a * Math.cos(q - k * dir), hy + a * Math.sin(q - k * dir)];
+};
+const leg = (g, hip, foot, a, b, w, c, dir = 1) => { const k = knee(hip[0], hip[1], foot[0], foot[1], a, b, dir); cap(g, hip[0], hip[1], k[0], k[1], w[0], w[1], c); cap(g, k[0], k[1], foot[0], foot[1], w[1], w[2], c); return k; };
+
+const TRAVELLERS = {
+  // three masts, backlit canvas sails, a wake
+  ship: { lean: .6, sink: 3, draw(g, t) {
+    const roll = .035 * Math.sin(t * 3.1 + .6), heave = 1.6 * Math.sin(t * 3.7);
+    g.save(); g.translate(0, heave); g.rotate(roll - .02);
+    const D = '#120d0d', wood = shade(g, 0, -34, 0, 4, '#2a1b16', '#0e0a0c');
+    const masts = [[-44, -104, 25], [-6, -134, 33], [33, -116, 28]];
+    for (const [x, top] of masts) { line(g, D, 2.2, [[x, -20], [x + 1.5, top]]); }
+    line(g, D, 2, [[58, -28], [98, -50]]);                                              // bowsprit
+    for (const [a, b] of [[[96, -49], [34, -112]], [[82, -41], [34, -86]], [[34, -114], [-5, -131]], [[-5, -133], [-43, -101]], [[-43, -102], [-72, -34]], [[-5, -92], [-43, -70]], [[34, -78], [-5, -58]]]) line(g, 'rgba(18,13,13,.75)', .7, [a, b]);
+    for (const [x, top, w] of masts) for (const s of [-1, 1]) for (let k = 0; k < 3; k++) line(g, 'rgba(18,13,13,.6)', .6, [[x + s * (5 + k * 3.5), -24], [x + 1, top + 24 + k * 3]]);
+    const sail = (x, y, w0, w1, h, b) => { const c = shade(g, x - w0, 0, x + w0 + b, 0, '#a08468', '#cdb08a', '#d9c09a', '#927358');
+      g.fillStyle = c; g.beginPath(); g.moveTo(x - w0, y); g.lineTo(x + w0, y); g.quadraticCurveTo(x + w0 + b, y + h * .55, x + w1 + b * .35, y + h); g.quadraticCurveTo(x + b * .4, y + h - 4, x - w1 + b * .3, y + h); g.quadraticCurveTo(x - w0 + b * .7, y + h * .5, x - w0, y); g.fill();
+      line(g, D, 1.5, [[x - w0 - 2, y], [x + w0 + 2, y]]); g.strokeStyle = 'rgba(20,13,12,.35)'; g.lineWidth = .7; for (let i = 1; i < 4; i++) { const u = lerp(-w0, w0, i / 4); g.beginPath(); g.moveTo(x + u, y); g.quadraticCurveTo(x + u + b * .8, y + h * .55, x + u * w1 / w0 + b * .35, y + h); g.stroke(); } };
+    const b = 8 + 1.6 * Math.sin(t * 5 + 1);
+    sail(-43, -100, 9, 13, 20, b * .6); sail(-43, -78, 14, 18, 30, b * .8);
+    sail(-5, -130, 10, 14, 19, b * .6); sail(-5, -109, 15, 20, 27, b * .9); sail(-5, -80, 21, 25, 40, b);
+    sail(34, -112, 9, 13, 18, b * .6); sail(34, -92, 14, 18, 25, b * .8); sail(34, -65, 18, 21, 30, b);
+    poly(g, shade(g, 45, 0, 96, 0, '#c9ab86', '#8f7156'), [[94, -48], [42, -96], [56, -38]]); poly(g, '#a98c6c', [[80, -41], [44, -72], [52, -36]]);            // jibs
+    for (const [x, top, k] of masts) { const f = (u) => 1.6 * Math.sin(t * 13 - u * .5 + k) * u / 14; poly(g, '#7c2f22', [[x + 1.5, top], [x + 9, top + 1 + f(8)], [x + 19, top + 2.5 + f(17)], [x + 9, top + 5 + f(8)], [x + 1.5, top + 5]]); }
+    g.fillStyle = wood; g.beginPath(); g.moveTo(-74, -38); g.lineTo(-70, -8); g.quadraticCurveTo(-60, 6, -40, 8); g.lineTo(44, 8); g.quadraticCurveTo(60, 2, 68, -30); g.lineTo(60, -27); g.quadraticCurveTo(40, -17, 18, -16); g.lineTo(-26, -17); g.lineTo(-34, -26); g.lineTo(-52, -28); g.lineTo(-54, -37); g.closePath(); g.fill();
+    line(g, 'rgba(196,122,72,.55)', 1, [[-70, -20], [-30, -11], [20, -10], [62, -21]]); 
+    for (let i = 0; i < 7; i++) { g.fillStyle = '#070506'; g.fillRect(-40 + i * 13, -6.5 - Math.abs(i - 3) * .5, 3.4, 3); }
+    g.restore();
+    const fo = (x, y, r, a) => { g.fillStyle = `rgba(226,214,206,${a})`; g.beginPath(); g.ellipse(x, y, r * 2, r * .8, 0, 0, 7); g.fill(); };
+    for (let i = 0; i < 30; i++) { const u = hash(i), a = (t * 1.3 + u) % 1; fo(60 - a * 46, 1 - Math.sin(a * 3.1) * 4.5 * u * u, .7 + u * .7, .42 * (1 - a)); fo(-62 - a * 110, 3 + 2 * hash(i + 40), .8 + a, .26 * (1 - a)); }
+  } },
+
+  // a leader on foot and two loaded camels on a rope
+  caravan: { lean: .55, sink: 1.5, draw(g, t, x) {
+    const camel = (ox, ph, s, rider, C, K) => {
+      g.save(); g.translate(ox, 0); g.scale(s, s); const S = 92, u = x / S / s + ph, bob = 1.3 * Math.sin(u * 12.566), hy = -50 + bob, nd = 2 * Math.sin(u * 12.566 + .9);
+      const L = (hx, p, c) => { const f = step2(u + p, S, .6, 9), front = hx > 0, hip = [hx, hy + 5], foot = [hx + f[0] + (front ? -1 : 3), f[1] - 2]; leg(g, hip, foot, 24, 25.5, front ? [5.2, 3, 1.9] : [7, 3, 2], c, front ? 1 : -1); cap(g, foot[0] - .6, foot[1], foot[0] + 4, foot[1] + .2, 2, 2.1, c); };
+      L(-21, .14, K); L(21, .64, K);
+      blob(g, C, [[-31, hy + 2], [-34, hy - 12], [-24, hy - 22], [-12, hy - 27], [-4, hy - 41], [5, hy - 41], [13, hy - 26], [27, hy - 20], [33, hy - 8], [26, hy + 6], [8, hy + 10], [-14, hy + 7], [-24, hy + 9]]);
+      g.strokeStyle = C; g.lineWidth = 9.5; g.beginPath(); g.moveTo(27, hy - 10); g.quadraticCurveTo(42, hy + 7, 49 + nd * .4, hy - 15); g.stroke(); g.lineWidth = 6.4; g.beginPath(); g.moveTo(45.5, hy - 6); g.quadraticCurveTo(51, hy - 18, 51 + nd, hy - 34); g.stroke();
+      blob(g, C, [[47 + nd, hy - 33], [48 + nd, hy - 41], [55 + nd, hy - 42], [64 + nd, hy - 37], [71 + nd, hy - 35], [71 + nd, hy - 30.5], [62 + nd, hy - 30], [54 + nd, hy - 31]]); cap(g, 50 + nd, hy - 40, 48 + nd, hy - 44.5, 1.5, .8, C);
+      line(g, C, 1.8, [[-32, hy - 10], [-37, hy + 1 + nd], [-36, hy + 11 + nd]]); line(g, C, 3, [[-36, hy + 9 + nd], [-36, hy + 13 + nd]]);
+      L(-25, .02, C); L(24, .52, C);
+      blob(g, '#6e2c1f', [[-19, hy - 20], [-9, hy - 41], [8, hy - 42], [17, hy - 20], [15, hy + 1], [-16, hy + 1]]);
+      if (rider) { const rb = bob * .5 + nd * .3; cap(g, 2, hy - 38, 13, hy - 15, 5.5, 3, '#b9a88c'); cap(g, 13, hy - 14, 17, hy - 13, 2.4, 2, '#4a3122');
+        blob(g, '#cdbd9f', [[-11, hy - 36], [-9, hy - 54 + rb], [-4, hy - 66 + rb], [5, hy - 66 + rb], [9, hy - 54 + rb], [10, hy - 38], [0, hy - 33]]); blob(g, '#bfae90', [[-8, hy - 64 + rb], [-17, hy - 48 + rb], [-19, hy - 30 + rb], [-9, hy - 33]]);
+        cap(g, 1.5, hy - 72 + rb, 2.5, hy - 72 + rb, 4.6, 4.2, '#5a3a28'); blob(g, '#dccdb0', [[-5, hy - 69 + rb], [-5.5, hy - 78 + rb], [1, hy - 81 + rb], [7, hy - 77 + rb], [6, hy - 73.5 + rb], [-1, hy - 72 + rb]]);
+        cap(g, 3, hy - 60 + rb, 13, hy - 49 + rb, 2.8, 2, '#c6b698'); line(g, '#3a2419', .9, [[13, hy - 49 + rb], [46 + nd, hy - 33]]); }
+      else { for (const a of [-14, 13]) blob(g, a < 0 ? '#7a6046' : '#6b533c', [[a - 9, hy - 23], [a, hy - 27], [a + 9, hy - 22], [a + 9, hy - 2], [a - 8, hy - 1]]); blob(g, '#8d7151', [[-12, hy - 40], [-9, hy - 50], [1, hy - 54], [11, hy - 48], [12, hy - 39], [0, hy - 35]]); line(g, '#3a2419', .9, [[-12, hy - 24], [10, hy - 48]]); }
+      g.restore();
+    };
+    line(g, '#3a2419', .9, [[-100, -77], [-86, -62], [-66, -60]]); line(g, '#3a2419', .9, [[24, -82], [40, -60], [56, -54]]);
+    camel(-156, .37, .95, false, '#8a6241', '#4a3222');
+    camel(-34, 0, 1.03, true, '#94693f', '#4e3524');
+    const S = 84, f = (p) => step2(x / S + p, S, .56, 8), b = 1.4 * Math.sin(x / S * 12.566), a = f(0), c = f(.5);                                               // the leader
+    g.save(); g.translate(62, 0); leg(g, [0, -42 + b], [c[0], c[1] - 1], 22, 22, [4.6, 3.2, 2.2], '#4a362a'); cap(g, c[0], c[1] - 1.4, c[0] + 6, c[1] - 1.2, 2, 1.8, '#38281f'); leg(g, [0, -42 + b], [a[0], a[1] - 1], 22, 22, [5, 3.4, 2.4], '#6a5040'); cap(g, a[0], a[1] - 1.4, a[0] + 6, a[1] - 1.2, 2.1, 1.9, '#46342a');
+    blob(g, '#cfc0a4', [[-7, -30 + b], [-8, -52 + b], [-6, -69 + b], [3, -72 + b], [8, -62 + b], [8, -44 + b], [12 + a[0] * .2, -25 + b], [1, -22 + b], [-9 + c[0] * .15, -24 + b]]); cap(g, 2.5, -77 + b, 3.2, -77.5 + b, 4.5, 4.2, '#5a3a28'); blob(g, '#dccdb0', [[-4.5, -74 + b], [-5, -82 + b], [1, -85.5 + b], [7, -82 + b], [6.4, -78.6 + b], [-.5, -77 + b]]);
+    cap(g, -2, -65 + b, -9, -53 + b, 2.6, 1.8, '#b9a98c'); cap(g, 3, -65 + b, 13, -56 + b, 2.6, 1.8, '#c6b698'); line(g, '#4a3325', 1.6, [[14, -80 + b], [15 + (x % 42) * -.1, 0]]); g.restore();
+  } },
+
+  // someone on skis, hauling a sled
+  sled: { lean: .7, sink: 1.5, draw(g, t, x) {
+    const S = 128, f = (p) => step2(x / S + p, S, .56, 5), a = f(0), c = f(.5), b = 1.8 * Math.sin(x / S * 12.566);
+    const sy = .8 * Math.sin(x * .11);
+    line(g, '#39414d', 1.1, [[-60, -13 + sy], [24, -48 + b]]); line(g, '#39414d', .9, [[-60, -10 + sy], [22, -45 + b]]);
+    g.save(); g.translate(0, sy); line(g, '#3a3f48', 2.2, [[-152, -1.5], [-70, -1.5], [-60, -5], [-55, -13]]); line(g, '#3a3f48', 1.6, [[-150, -10], [-62, -10], [-56, -13]]); for (const u of [-142, -120, -98, -76]) line(g, '#3a3f48', 1.5, [[u, -1.5], [u + 2, -10]]);       // sledge with a lashed load
+    blob(g, '#a8662c', [[-148, -10], [-150, -24], [-138, -31], [-118, -33], [-98, -31], [-80, -27], [-69, -19], [-67, -10]]); blob(g, '#4b5d72', [[-134, -29], [-131, -41], [-118, -44], [-103, -41], [-98, -30]]); cap(g, -90, -31, -76, -27, 4, 3.4, '#8a8577');
+    for (const u of [-134, -113, -92]) { g.strokeStyle = 'rgba(30,22,18,.85)'; g.lineWidth = 1; g.beginPath(); g.moveTo(u - 4, -10); g.quadraticCurveTo(u - 3, -34, u + 5, -34); g.stroke(); } g.restore();
+    const hip = [28, -46 + b], R1 = '#a5301f', R2 = '#7a2318', D = '#2b3340';
+    const ski = (f) => { line(g, '#4a4038', 1.8, [[28 + f[0] - 34, f[1] - .6], [28 + f[0] + 32, f[1] - .8], [28 + f[0] + 40, f[1] - 5]]); };
+    const pole = (p, c) => { const q = f(p), h = [50 + q[0] * .42, -54 + b], e = [30 + q[0] * .9, q[1] * .7 - 1]; line(g, '#5a5f68', 1.1, [h, e]); cap(g, 36, -72 + b, (36 + h[0]) / 2 - 1, (-72 + h[1]) / 2 + 5 + b, 3.6, 3, c); cap(g, (36 + h[0]) / 2 - 1, (-72 + h[1]) / 2 + 5 + b, h[0], h[1], 3, 2.2, c); };
+    ski(c); pole(0, R2); leg(g, hip, [28 + c[0], c[1] - 4], 23, 23, [5.6, 4, 3.2], '#1f2631'); cap(g, 28 + c[0], c[1] - 3, 34 + c[0], c[1] - 2.6, 2.6, 2.2, '#1f2631');
+    ski(a); leg(g, hip, [28 + a[0], a[1] - 4], 23, 23, [6.2, 4.4, 3.4], D); cap(g, 28 + a[0], a[1] - 3, 34 + a[0], a[1] - 2.6, 2.8, 2.3, D);
+    blob(g, R1, [[20, -38 + b], [20, -54 + b], [25, -72 + b], [34, -80 + b], [43, -76 + b], [43, -62 + b], [38, -48 + b], [37, -38 + b]]); blob(g, '#3c4a3a', [[20, -52 + b], [17, -64 + b], [22, -78 + b], [31, -79 + b], [29, -60 + b], [25, -50 + b]]);          // leaning into it, small pack
+    blob(g, R1, [[34, -80 + b], [34, -92 + b], [42, -97 + b], [50, -93 + b], [50, -82 + b], [42, -77 + b]]); cap(g, 48.5, -86 + b, 49.5, -85 + b, 2.6, 2.3, '#8a6a54'); line(g, '#6a5442', 2, [[49, -92.5 + b], [51, -88 + b]]);   // fur-edged hood
+    pole(.5, R1);
+  } },
+
+  // a space station: gold wings on a truss, modules along the flight path
+  station: { lean: 1, lift: (t) => 52, draw(g, t) {
+    g.save(); g.rotate(-.10); g.scale(1.06, 1);
+    const wing = (x, s, k) => { const w = 15, h = 41, dx = 7 * s * -1; const c = shade(g, x - w, 0, x + w, 0, '#4a2c18', '#8f5a28', '#b87a3c', '#5e381c');
+      for (const o of [-1, 1]) { g.save(); g.translate(x + o * 9.5, 0); poly(g, c, [[-7.4, -s * 5], [7.4, -s * 5], [7.4 + dx * .5, -s * (5 + h)], [-7.4 + dx * .5, -s * (5 + h)]]); g.strokeStyle = 'rgba(40,18,6,.55)'; g.lineWidth = .6; for (let i = 1; i < 14; i++) { const y = -s * (5 + h * i / 14), d = dx * .5 * i / 14; g.beginPath(); g.moveTo(-7.4 + d, y); g.lineTo(7.4 + d, y); g.stroke(); } line(g, '#e8dcc8', .8, [[0, -s * 5], [dx * .5, -s * (5 + h)]]); g.restore(); } };
+    for (const x of [-88, -50, 50, 88]) { wing(x, 1); wing(x, -1); }
+    line(g, '#8d8f94', 4.4, [[-98, 0], [98, 0]]); line(g, '#d9d6cf', 1.5, [[-98, -1.4], [98, -1.4]]); for (let i = -9; i <= 9; i++) line(g, 'rgba(40,40,46,.8)', .7, [[i * 10, -2.2], [i * 10 + 5, 2.2]]);
+    for (const x of [-24, 24]) poly(g, shade(g, 0, 4, 0, 34, '#f2efe8', '#9c9a97'), [[x - 7, 4], [x + 7, 4], [x + 5, 33], [x - 9, 33]]);
+    const M = (x, y, w, h) => { g.fillStyle = shade(g, 0, y - h, 0, y + h, '#8f9399', '#f7f2e8', '#b9b2a6', '#4e4a48'); g.beginPath(); g.roundRect(x, y - h, w, h * 2, h * .5); g.fill(); };
+    M(-42, 8, 27, 5.4); M(-16, 8, 34, 6.4); M(17, 8, 24, 5.6); M(40, 8, 12, 3.8); M(-5, -9, 10, 7); M(-7, 14, 8, 8); M(22, 13, 6, 6); line(g, '#c9c4ba', 1.2, [[52, 8], [60, 8]]);
+    g.fillStyle = `rgba(255,255,255,${.5 + .5 * Math.sin(t * 30) > .6 ? .95 : .2})`; g.beginPath(); g.arc(0, -17, 1.6, 0, 7); g.fill();
+    g.restore();
+  } },
+
+  // a loping spacewalker
+  astronaut: { lean: .5, sink: 1, lift: (t) => 27 * Math.sin(clamp(t % .52 / .42, 0, 1) * Math.PI), draw(g, t) {
+    const u = smooth(.40, .52, t % .52) > 0 ? 1 - smooth(.40, .52, t % .52) : clamp(t % .52 / .40, 0, 1), s = Math.sin(u * Math.PI), A = '#efece6', B = '#b9b6b0', D = '#7d7a76';                                     // one long bound: push off, float, reach
+    g.save(); g.rotate(.13); const hip = [-1, -46], back = [lerp(-34, -20, u), lerp(-3, -17, smooth(0, .7, u))], fwd = [lerp(12, 27, smooth(0, .8, u)), lerp(-16, -6, smooth(.2, 1, u))], sw = lerp(-1, 1, smooth(0, 1, u));
+    cap(g, 5, -76, 17, -64 - 5 * sw, 5.4, 4.8, B); cap(g, 17, -64 - 5 * sw, 29, -71 - 8 * sw, 4.8, 4, B); cap(g, 30, -72 - 8 * sw, 32, -73 - 8 * sw, 3.8, 3.4, D);                     // far arm
+    leg(g, hip, back, 24, 23, [7.6, 6.2, 5.4], B, 1); cap(g, back[0] - 1, back[1] + 1, back[0] + 6, back[1] + 4, 4.8, 4, D);
+    g.fillStyle = '#d9d6cf'; g.beginPath(); g.roundRect(-27, -92, 19, 39, 4.5); g.fill(); g.fillStyle = D; g.fillRect(-26, -75, 17, 1.4); g.fillRect(-24, -60, 13, 1.2); g.fillStyle = '#c4c1ba'; g.fillRect(-23, -96, 11, 5); line(g, D, 1, [[-13, -96], [-13, -108]]);      // backpack
+    leg(g, hip, fwd, 24, 23, [8.6, 7, 6], A, 1); cap(g, fwd[0] - 1, fwd[1] + 1, fwd[0] + 8, fwd[1] - .5, 5, 4.2, '#a5a29c');
+    blob(g, A, [[-12, -46], [-14, -66], [-11, -82], [0, -87], [9, -82], [13, -68], [11, -48], [4, -39], [-7, -39]]); g.fillStyle = '#8f8c87'; g.beginPath(); g.roundRect(4, -72, 9, 11, 2); g.fill(); line(g, D, 1.2, [[-12, -50], [11, -50]]); g.fillStyle = '#b23e26'; g.fillRect(-9, -79, 5, 2);
+    g.fillStyle = '#f7f5f0'; g.beginPath(); g.arc(2, -97, 12.6, 0, 7); g.fill(); g.fillStyle = shade(g, -2, -106, 14, -88, '#8a5f22', '#d59a3a', '#4a2c0c'); g.beginPath(); g.ellipse(6.6, -96.5, 8, 8.8, 0, 0, 7); g.fill();
+    const ex = lerp(6, -15, smooth(0, 1, u)), ey = -62; cap(g, -5, -77, ex - 3, ey, 6, 5.2, A); cap(g, ex - 3, ey, ex + 9, ey + 8 - 5 * u, 5.2, 4.4, A); cap(g, ex + 10, ey + 8 - 5 * u, ex + 12, ey + 8 - 5 * u, 4, 3.6, D);                          // near arm
+    g.restore();
+  } },
+
+  // six wheels, a camera mast, a power unit at the back; it lands from the astronaut's last bound
+  rover: { lean: 1, sink: 2, lift: (t) => Math.max(0, 27 - .5 * 2800 * t * t), draw(g, t, x) {
+    g.scale(1.14, 1.14); const land = Math.sqrt(54 / 2800), a = t - land, sq = a > 0 ? 10 * Math.exp(-a * 7) * Math.sin(a * 21) : -3, bump = a > 0 ? .9 * Math.sin(x * .09) + .5 * Math.sin(x * .23) : 0, y = sq + bump;
+    const R0 = 10.6, wheel = (cx, far) => { const wy = -R0 + (a > .1 ? .8 * Math.sin(x * .12 + cx) : 0); g.save(); g.translate(cx, wy); g.rotate(x / R0 / 1.14);
+      g.fillStyle = far ? '#1d1512' : '#2b211d'; g.beginPath(); for (let i = 0; i < 36; i++) { const q = i / 36 * 6.2832, r = R0 + (i % 2 ? .9 : -.1); g.lineTo(Math.cos(q) * r, Math.sin(q) * r); } g.closePath(); g.fill();
+      if (!far) { g.strokeStyle = '#8c7a6d'; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, R0 - 2.4, 0, 7); g.stroke(); g.lineWidth = 1.2; for (let i = 0; i < 6; i++) { const q = i / 6 * 6.2832; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(Math.cos(q + .5) * 4, Math.sin(q + .5) * 4, Math.cos(q) * (R0 - 2.4), Math.sin(q) * (R0 - 2.4)); g.stroke(); } g.fillStyle = '#b5a294'; g.beginPath(); g.arc(0, 0, 2.5, 0, 7); g.fill(); }
+      g.restore(); return wy; };
+    g.save(); g.translate(5, -2); for (const c of [-40, -2, 36]) wheel(c, true); g.restore();
+    g.save(); g.translate(0, y); g.rotate(a > 0 ? .02 * Math.exp(-a * 7) * Math.sin(a * 22) : -.03);
+    g.save(); g.translate(-42, -42); g.rotate(-.52); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#6b6560' : '#3d3835'; g.fillRect(-24 + i * 4, -8.5, 3.2, 17); } g.fillStyle = shade(g, 0, -6, 0, 6, '#c9c2b8', '#57504a'); g.fillRect(-25, -5, 25, 10); g.restore();        // power unit
+    poly(g, '#8c7d6f', [[-41, -49], [40, -49], [44, -43], [44, -31], [37, -25], [-37, -25], [-42, -31]]); poly(g, '#5f5147', [[-42, -31], [44, -31], [37, -25], [-37, -25]]); poly(g, '#f4ece0', [[-43, -54], [39, -54], [42, -49.5], [-42, -49.5]]); for (const [u, h, w, c] of [[-20, 4, 14, '#b9ab9b'], [4, 3, 10, '#d8cdbf'], [-38, 5, 9, '#9b8d7e']]) poly(g, c, [[u, -54], [u, -54 - h], [u + w, -54 - h], [u + w, -54]]);
+    g.fillStyle = 'rgba(60,44,34,.55)'; for (const u of [-22, 0, 20]) g.fillRect(u, -47, .9, 20); g.fillStyle = '#a8875a'; g.fillRect(-34, -42, 9, 8); g.fillStyle = '#3a2f28'; g.fillRect(5, -44, 11, 6); g.fillStyle = '#8b4a34'; g.fillRect(24, -40, 4, 3);
+    line(g, '#cfc5b6', 1.2, [[-30, -53], [-31, -76]]); g.save(); g.translate(-8, -62); g.rotate(-.35); g.fillStyle = shade(g, -8, 0, 8, 0, '#fffaf0', '#a39888'); g.beginPath(); g.ellipse(0, 0, 9.5, 4, 0, 0, 7); g.fill(); line(g, '#8b8073', 1.4, [[0, 3], [2, 9]]); g.restore();                                         // dish
+    const look = .16 * Math.sin(Math.max(a, 0) * 2.4 - .4); cap(g, 25, -52, 26, -82, 2.7, 2.2, '#d8cdbd'); line(g, 'rgba(70,54,44,.8)', 1, [[27, -54], [28, -80]]); g.save(); g.translate(26, -87); g.rotate(look); g.fillStyle = shade(g, 0, -8, 0, 7, '#fffaf0', '#cabda9', '#7b6a5b'); g.beginPath(); g.roundRect(-9, -7, 21, 13, 2.5); g.fill(); g.fillStyle = '#17110f'; g.beginPath(); g.arc(9, -1.5, 4, 0, 7); g.fill(); g.fillStyle = '#86b7c9'; g.beginPath(); g.arc(10, -2.6, 1.3, 0, 7); g.fill(); g.restore();   // camera head
+    line(g, '#c8bba9', 3.4, [[42, -38], [56, -46], [63, -31]]); cap(g, 63, -30, 63, -25, 4.4, 3.8, '#6d5f54');                                           // arm
+    g.restore();
+    const hub = -R0 + .5; line(g, '#b9aa99', 3, [[-2 - 18, -24 + y * .7], [-42 + 2, hub]]); line(g, '#b9aa99', 3, [[-21, -23 + y * .7], [0, hub]]); line(g, '#cdbfae', 3.4, [[-21, -23 + y * .7], [8, -31 + y], [38, hub]]); g.fillStyle = '#e9dfd0'; g.beginPath(); g.arc(8, -31 + y, 3.2, 0, 7); g.fill(); g.beginPath(); g.arc(-21, -23 + y * .7, 2.6, 0, 7); g.fill();
+    for (const c of [-42, -1, 39]) wheel(c, false);
+  } },
+
+  // two hunters on a long run
+  runners: { lean: .5, sink: 1, draw(g, t, x) {
+    const man = (ox, ph, k) => { g.save(); g.translate(ox, 0); g.scale(k, k); const S = 176, u = x / S / k + ph, f = (p) => step2(u + p, S, .3, 26), a = f(0), c = f(.5), b = -3 * Math.abs(Math.sin(u * 6.283 * 1 + .5)), hip = [0, -50 + b], K = '#3b2519', N = '#54372a', sw = Math.sin(u * 6.283);
+      cap(g, 7, -80 + b, 7 - 11 * sw - 5, -66 + b, 3.2, 2.5, K); cap(g, 2 - 11 * sw, -66 + b, 13 - 14 * sw, -60 + b - 4 * sw, 2.5, 2, K);
+      leg(g, hip, [c[0], c[1] - 2], 26, 26, [5.2, 3.7, 2.2], K); cap(g, c[0], c[1] - 2, c[0] + 6, c[1] - 1.4, 2, 1.6, K); leg(g, hip, [a[0], a[1] - 2], 26, 26, [5.8, 4, 2.4], N); cap(g, a[0], a[1] - 2, a[0] + 6, a[1] - 1.4, 2.1, 1.7, N);
+      blob(g, N, [[-5, -48 + b], [-4, -60 + b], [-2, -78 + b], [5, -85 + b], [12, -82 + b], [11, -68 + b], [6, -56 + b], [6, -47 + b]]); blob(g, '#7a5a3a', [[-7, -54 + b], [6, -56 + b], [8, -44 + b], [-1, -38 + b], [-8, -42 + b]]);
+      cap(g, 7, -85 + b, 8.5, -88 + b, 3.4, 3, N); g.fillStyle = N; g.beginPath(); g.ellipse(11, -94 + b, 6, 7, .25, 0, 7); g.fill(); g.fillStyle = '#1c110c'; g.beginPath(); g.ellipse(9.6, -97 + b, 6.4, 5.4, .1, 0, 7); g.fill();
+      const ex = 2 + 13 * sw, hx = ex + 13, hy = -67 + b + 3 * sw; line(g, '#2c1c12', 1.5, [[hx - 48, hy + 9], [hx + 50, hy - 9]]); poly(g, '#2c1c12', [[hx + 48, hy - 11], [hx + 60, hy - 10.6], [hx + 48.6, hy - 6.6]]); cap(g, 6, -80 + b, ex, -67 + b, 3.4, 2.7, N); cap(g, ex, -67 + b, hx, hy, 2.7, 2.1, N); g.restore(); };
+    man(-58, .31, .96); man(34, 0, 1.02);
+  } },
+
+  // a rider carrying a torch, at a trot
+  rider: { lean: .6, sink: 1.5, draw(g, t, x) {
+    const S = 150, u = x / S, b = 2.2 * Math.sin(u * 12.566), hy = -60 + b, H1 = '#3d2c22', H2 = '#241a15', nd = 2 * Math.sin(u * 12.566 + .7);
+    const L = (hx, p, c) => { const f = step2(u + p, S, .42, 17), front = hx > 0, hip = [hx, hy + 8], foot = [hx + f[0] * .9 + (front ? 2 : 0), f[1] - 2]; leg(g, hip, foot, 29, 28, front ? [6, 3.2, 2] : [8, 3.4, 2.1], c, front ? 1 : -1); cap(g, foot[0] - .6, foot[1], foot[0] + 3.6, foot[1] + .6, 2.1, 2.2, '#15100d'); };
+    L(-27, .5, H2); L(27, 0, H2);
+    g.strokeStyle = '#17110e'; g.lineCap = 'round'; for (let i = 0; i < 7; i++) { const w = Math.sin(t * 9 - i * .4) * 3; g.lineWidth = 2.6; g.beginPath(); g.moveTo(-37, hy - 9); g.quadraticCurveTo(-52 - i, hy - 15 + i * 1.4, -62 - i * 2 + w, hy + 10 + i * 2.5); g.stroke(); }
+    blob(g, H1, [[-38, hy - 8], [-34, hy - 18], [-20, hy - 20], [-2, hy - 15], [18, hy - 20], [32, hy - 22], [39, hy - 8], [36, hy + 8], [18, hy + 13], [-6, hy + 10], [-24, hy + 13], [-37, hy + 7]]);
+    blob(g, H1, [[22, hy - 14], [34, hy - 34], [45 + nd, hy - 50], [55 + nd, hy - 49], [54 + nd, hy - 38], [47, hy - 22], [38, hy + 2], [28, hy + 4]]); blob(g, H1, [[45 + nd, hy - 46], [48 + nd, hy - 55], [56 + nd, hy - 55], [66 + nd, hy - 43], [76 + nd, hy - 34], [75 + nd, hy - 28], [67 + nd, hy - 28], [56 + nd, hy - 35]]); poly(g, H1, [[47 + nd, hy - 53], [49 + nd, hy - 62], [53 + nd, hy - 54]]);
+    for (let i = 0; i < 8; i++) { const v = i / 7; cap(g, lerp(48 + nd, 24, v), lerp(hy - 53, hy - 22, v), lerp(48 + nd, 24, v) - 8 - 3 * Math.sin(t * 11 + i), lerp(hy - 53, hy - 22, v) + 6, 2.2, 1, '#17110e'); }
+    L(-29, 0, H1); L(29, .5, H1);
+    const r = hy + b * .4; cap(g, -2, r - 22, 11, r - 4, 5.6, 4.2, '#3a3029'); cap(g, 11, r - 4, 6, r + 14, 4, 3, '#2a211b'); cap(g, 6, r + 15, 13, r + 16, 2.6, 2.2, '#1a1411');
+    const fl = 4 * Math.sin(t * 8); blob(g, '#5a2c22', [[6, r - 58], [-6, r - 60], [-16, r - 44], [-30, r - 26 + fl * .5], [-46, r - 12 + fl], [-30, r - 8 + fl * .6], [-10, r - 14], [6, r - 22]]); blob(g, '#4a3a30', [[-9, r - 18], [-9, r - 42], [-3, r - 58], [7, r - 57], [11, r - 42], [9, r - 18]]);
+    cap(g, 4, r - 66, 5, r - 67, 5.4, 5, '#8a6248'); blob(g, '#4b3524', [[-3, r - 66], [-3, r - 76], [5, r - 81], [12, r - 74], [11, r - 70], [2, r - 69]]); blob(g, '#6b5238', [[-4, r - 68], [4, r - 73], [13, r - 71], [12, r - 67], [3, r - 67]]);
+    line(g, '#2e2018', 2.2, [[26, r - 34], [37, -129]]); cap(g, 37, -127, 37.4, -132, 3.2, 3.6, '#1a100a'); cap(g, 5, r - 53, 17, r - 48, 3.6, 3, '#6a3a2a'); cap(g, 17, r - 48, 28, r - 55, 3, 2.4, '#6a3a2a'); cap(g, 2, r - 50, 13, r - 34, 3.4, 2.6, '#3d2f27'); line(g, '#17110e', 1, [[14, r - 33], [62 + nd, hy - 35]]);
+  } },
+};
+
+// ------------------------------------------------------------ the camera: WebGL2 pipeline
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('OES_texture_float_linear'); gl.getExtension('EXT_float_blend');
+const ANISO = gl.getExtension('EXT_texture_filter_anisotropic');
+const VS = `#version 300 es
+void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
+gl.bindVertexArray(gl.createVertexArray());
+
+function program(fs, name) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { const m = `shader "${name}": ${gl.getShaderInfoLog(s)}`; document.getElementById('title').textContent = m.slice(0, 200); document.getElementById('title').style.cssText += ';opacity:1;top:400px;font-size:34px;white-space:normal;color:#f66'; throw new Error(m); }
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  const u = {}; return { p, u: (n) => (n in u ? u[n] : (u[n] = gl.getUniformLocation(p, n))) };
+}
+function target(w, h, { type = gl.HALF_FLOAT, fmt = gl.RGBA16F, mips = false, nearest = false } = {}) {
+  const tex = gl.createTexture(), fb = gl.createFramebuffer(), levels = mips ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1;
+  gl.bindTexture(gl.TEXTURE_2D, tex); gl.texStorage2D(gl.TEXTURE_2D, levels, fmt, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, nearest ? gl.NEAREST : mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, nearest ? gl.NEAREST : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (mips && ANISO) gl.texParameterf(gl.TEXTURE_2D, ANISO.TEXTURE_MAX_ANISOTROPY_EXT, 16);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  return { tex, fb, w, h };
+}
+function pass(prog, to, inputs = {}, uniforms = {}) {              // one full-screen pass
+  gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.fb : null); gl.viewport(0, 0, to ? to.w : W, to ? to.h : H); gl.useProgram(prog.p);
+  Object.entries(inputs).forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t.tex || t); gl.uniform1i(prog.u(n), i); });
+  for (const [n, v] of Object.entries(uniforms)) { const l = prog.u(n); if (typeof v === 'number') gl.uniform1f(l, v); else gl[`uniform${v.length}fv`](l, v); }
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+// --- 1. relief map: heights once per world in 32-bit, then heights + slopes with mips (mips keep the far ground from shimmering)
+const MAPW = 2048, MAPH = 2560;
+let mapTmp = null;
+function bakeMap(name) {
+  const w = WORLDS[name];
+  mapTmp = mapTmp || target(MAPW, MAPH, { fmt: gl.RGBA32F, nearest: true });
+  const a = program(GLSL.replace('const vec2 RES', `#define DEEP ${(w.deep || .03).toFixed(4)}\nconst vec2 RES`) + w.map + `
+    out vec4 o; void main(){ vec2 g = MLO + gl_FragCoord.xy / vec2(${MAPW}., ${MAPH}.) * MSZ; float m = 0.; float z = relief0(g, m); o = vec4(z, 0, 0, m); }`, name + ' map');
+  pass(a, mapTmp);
+  const b = program(`#version 300 es
+    precision highp float; uniform sampler2D uH; out vec4 o; float q(ivec2 i){ return texelFetch(uH, clamp(i, ivec2(0), ivec2(${MAPW - 1}, ${MAPH - 1})), 0).r; }
+    void main(){ ivec2 i = ivec2(gl_FragCoord.xy); vec4 c = texelFetch(uH, i, 0);
+      o = vec4(c.r, (q(i + ivec2(1, 0)) - q(i - ivec2(1, 0))) / (2. * .68 / ${MAPW}.), (q(i + ivec2(0, 1)) - q(i - ivec2(0, 1))) / (2. * .84 / ${MAPH}.), c.a); }`, 'slopes');
+  const t = target(MAPW, MAPH, { mips: true });
+  pass(b, t, { uH: mapTmp });
+  gl.bindTexture(gl.TEXTURE_2D, t.tex); gl.generateMipmap(gl.TEXTURE_2D);
+  return t;
+}
+
+// --- 2. the world itself: many jittered samples per pixel, added up in linear light (edges, noise and soft focus all come from this)
+const FOOT = `
+  out vec4 o;
+  void main(){
+    vec2 px = vec2(gl_FragCoord.x, RES.y - gl_FragCoord.y) + uJ.xy; px = C + (px - C) * (R / (R - EDGE));      // EDGE: under a pixel, undoes the glow of a bright ground so the SEEN line matches too
+    float r = length(px - C);
+    if (r < R) {                          // THE horizon. Every world goes through this line.
+      float near = smoothstep(380., 980., R - r);                       // soft depth: the foreground falls out of focus
+      vec2 q = px + uJ.zw * near * LENS; if (length(q - C) > R - .05) q = px;
+      vec3 c = ground(q); o = vec4(max(c, 0.), lit);
+    } else o = vec4(max(sky(px), 0.), 0.);
+  }`;
+const built = {};
+const world = (name) => {
+  if (built[name]) return built[name];
+  const w = WORLDS[name], b = built[name] = { w };
+  const head = GLSL.replace('const vec2 RES', `#define DEEP ${(w.deep || .03).toFixed(4)}\n#define LENS ${(w.lens ?? 3.2).toFixed(2)}\n#define EDGE ${(w.edge || 0).toFixed(3)}\nconst vec2 RES`);
+  if (w.map) b.map = bakeMap(name);
+  b.look = program(head + w.look + FOOT, name);
+  b.mix = program(head + w.look + (w.over || 'vec3 over(vec3 c, vec2 px, vec2 s){ return c; }') + MIX, name + ' mix');
+  b.still = target(W, H, { fmt: gl.RGBA32F, type: gl.FLOAT });
+  b.done = -1;
+  return b;
+};
+function expose(b, t, n) {                // n samples on a low-discrepancy pattern
+  gl.bindFramebuffer(gl.FRAMEBUFFER, b.still.fb); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.CONSTANT_COLOR, gl.ONE); gl.blendColor(1 / n, 1 / n, 1 / n, 1 / n);
+  for (let i = 0; i < n; i++) {
+    const f = (k) => (0.5 + (i + 1) * k) % 1, rr = Math.sqrt(f(.5698402909980532)), a = f(.2451223337533) * 6.28318;
+    pass(b.look, b.still, b.map ? { uMap: b.map } : {}, { uT: t, uX: 0, uJ: [f(.7548776662466927) - .5, f(.5698402909980532 * 1.7) - .5, Math.cos(a) * rr, Math.sin(a) * rr] });
+    gl.flush();
+  }
+  gl.disable(gl.BLEND);
+}
+
+// --- 3. the frame: world + the traveller's shadow + the traveller + whatever moves in front
+const TRW = 480, TRH = 300, TRX = 240, TRY = 246, TRS = 3;                // traveller canvas: px in the film, where his feet are, supersampling
+const trCanvas = document.createElement('canvas'); trCanvas.width = TRW * TRS; trCanvas.height = TRH * TRS;
+const tg = trCanvas.getContext('2d');
+const trTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, trTex);
+for (const [k, v] of [['MIN_FILTER', 'LINEAR_MIPMAP_LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]);
+const MIX = `
+  uniform sampler2D uStill, uTrav; uniform vec4 uPos, uShadow, uAir; uniform vec3 uTint, uSun, uAmb; uniform vec4 uKey;
+  out vec4 o;
+  vec4 trav(vec2 l, float lod){ vec2 u = (l + vec2(${TRX}., ${TRY}.)) / vec2(${TRW}., ${TRH}.); if (u.x < 0. || u.x > 1. || u.y < 0. || u.y > 1.) return vec4(0); return textureLod(uTrav, u, lod); }
+  void main(){
+    vec2 px = vec2(gl_FragCoord.x, RES.y - gl_FragCoord.y);
+    vec4 s = texture(uStill, gl_FragCoord.xy / RES); vec3 c = s.rgb;
+    vec2 d = px - uPos.xy, l = vec2(cos(uPos.z) * d.x + sin(uPos.z) * d.y, -sin(uPos.z) * d.x + cos(uPos.z) * d.y);
+    vec2 cu = along(px);
+    if (cu.y < 1. && uShadow.w > 0.) {                                  // cast shadow: the traveller's outline laid along the ground
+      vec2 foot = along(uPos.xy); float a = 0.;
+      for (int i = 0; i < 6; i++) { float y = max(-cu.y + (float(i) - 2.5) / 6., 0.), k = y / max(uShadow.y, .01);
+        a += trav(vec2(cu.x - foot.x - uShadow.x * k, uPos.w - k / uShadow.z), 1.2 + k * .012).a * exp(-k * .0022); }
+      c *= mix(vec3(1.), uTint, a / 6. * uShadow.w * s.a * smoothstep(1., -1., cu.y));
+    }
+    vec4 t = trav(l, .55);
+    vec3 alb = pow(t.rgb / max(t.a, 1e-3), vec3(2.2));
+    vec2 to = uKey.xy; float w = uKey.z;                                // light wraps in from the side that faces the sun, the rest stays in shade
+    float form = 1. - (.5 * trav(l + to * w * .4, 1.8).a + .3 * trav(l + to * w, 3.).a + .2 * trav(l + to * w * 2.2, 4.).a);
+    vec3 tc = alb * (uAmb + uSun * pow(clamp(form * 1.25, 0., 1.), uKey.w)) + uSun * .012 * smoothstep(.55, 1., form);
+    tc = mix(tc, uAir.rgb, uAir.a);
+    c = mix(c, tc, t.a);
+    c = over(c, px, cu);
+    o = vec4(max(c, 0.), 1.);
+  }`;
+
+// --- 4. film: glow, halation, contrast, vignette, grain
+const DOWN = program(`#version 300 es
+  precision highp float; uniform sampler2D uS; uniform vec2 uPx; out vec4 o;
+  void main(){ vec2 u = gl_FragCoord.xy * uPx * 2.; vec3 s = vec3(0);
+    for (int y = -1; y <= 2; y++) for (int x = -1; x <= 2; x++) { vec2 d = vec2(x, y) - .5; float w = exp(-dot(d, d) * .42); s += w * min(texture(uS, u + d * uPx).rgb, vec3(60.)); }
+    o = vec4(s / 7.18, 1.); }`, 'down');
+const UP = program(`#version 300 es
+  precision highp float; uniform sampler2D uS, uB; uniform vec2 uPx; uniform float uK; out vec4 o;
+  void main(){ vec2 u = gl_FragCoord.xy * uPx; vec3 s = vec3(0);
+    for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) s += texture(uS, u + vec2(x, y) * uPx * 1.1).rgb * (x == 0 ? 2. : 1.) * (y == 0 ? 2. : 1.);
+    o = vec4(texture(uB, u).rgb + s / 16. * uK, 1.); }`, 'up');
+const FILM = program(GLSL.replace('const vec2 RES', '#define DEEP .03\nconst vec2 RES') + `
+  uniform sampler2D uF, uB; uniform float uExp, uCon, uSat, uVig, uGrain, uBloom, uFrame, uN; uniform vec3 uShad, uHigh; out vec4 o;
+  float gr(vec2 p, float s){ float a = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) a += (h1(p + vec2(x, y), s) - .5) * (x == 0 ? 2. : 1.) * (y == 0 ? 2. : 1.); return a / 4.2; }   // silver grain: noise, softened a little
+  void main(){
+    vec2 u = gl_FragCoord.xy / RES, p = 1. / RES; vec2 px = vec2(gl_FragCoord.x, RES.y - gl_FragCoord.y);
+    vec3 c = texture(uF, u).rgb * .52;                                    // a lens is never pixel sharp
+    c += (texture(uF, u + vec2(p.x, 0)).rgb + texture(uF, u - vec2(p.x, 0)).rgb + texture(uF, u + vec2(0, p.y)).rgb + texture(uF, u - vec2(0, p.y)).rgb) * .12;
+    vec3 b = texture(uB, u).rgb / uN; c = mix(c, b * vec3(1.12, 1., .9), uBloom);
+    vec2 v = (px - vec2(540., 900.)) / vec2(1080., 1920.); c *= mix(1., smoothstep(1.02, .12, length(v * vec2(.95, 1.05))), uVig);
+    c = film(c * uExp); c = pow(c, vec3(1. / 2.2));
+    float y = dot(c, vec3(.2627, .678, .0593));
+    c = mix(vec3(y), c, uSat); c = mix(c, c * c * (3. - 2. * c), uCon);
+    c += uShad * (1. - y) * (1. - y) + uHigh * y * y;
+    vec3 g = vec3(gr(gl_FragCoord.xy, uFrame * 3. + 1.)) + .35 * vec3(gr(gl_FragCoord.xy, uFrame * 3. + 2.), 0., gr(gl_FragCoord.xy, uFrame * 3. + 3.));
+    c += g * uGrain * (.4 + 2. * y * (1. - y));
+    o = vec4(c, 1.);
+  }`, 'film');
+const frameT = target(W, H);
+const LV = [1, 2, 3, 4, 5, 6, 7].map((i) => target(Math.max(2, W >> i), Math.max(2, H >> i)));
+const UPS = LV.slice(0, -1).map((l) => target(l.w, l.h));
+
+// shoot({world, t, x, frame, draw(g, t), lift, lean}): films one frame of one world
+function shoot({ world: name, t, x, frame, lift = 0 }) {
+  const b = world(name), w = b.w, tr = TRAVELLERS[w.traveller];
+  if (w.live) { const n = w.live === true ? 8 : w.live; expose(b, t, n); } else if (b.done < 0) { expose(b, 0, 28); b.done = 1; }
+  const up = lift + (tr.lift ? tr.lift(t) : 0);
+  tg.setTransform(1, 0, 0, 1, 0, 0); tg.clearRect(0, 0, trCanvas.width, trCanvas.height);
+  tg.setTransform(TRS, 0, 0, TRS, TRX * TRS, TRY * TRS); tg.lineJoin = tg.lineCap = 'round';
+  tr.draw(tg, t, x);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, trTex); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, trCanvas); gl.generateMipmap(gl.TEXTURE_2D);
+  const tilt = horizonTilt(x), a = tilt, sh = w.shadow, key = w.key;
+  const sx = sh ? sh.dir[0] : 1, sy = sh ? sh.dir[1] : 1, sl = Math.hypot(sx, sy);
+  pass(b.mix, frameT, { uStill: b.still, uTrav: trTex, ...(b.map ? { uMap: b.map } : {}) }, {
+    uT: t, uX: x, uPos: [x + Math.sin(a) * up, horizonY(x) - Math.cos(a) * up + (tr.sink || 0), tilt * (tr.lean ?? 1), up],
+    uShadow: [sx / sl, sy / sl, sh ? sh.len : 1, sh ? (sh.dark ?? 1) : 0], uTint: sh ? sh.tint : [1, 1, 1],
+    uKey: [...key.from, key.wrap, key.hard || 1], uSun: key.sun, uAmb: key.amb, uAir: w.air || [0, 0, 0, 0] });
+  let src = frameT;
+  LV.forEach((l) => { pass(DOWN, l, { uS: src }, { uPx: [1 / src.w, 1 / src.h] }); src = l; });
+  for (let i = UPS.length - 1; i >= 0; i--) pass(UP, UPS[i], { uS: i === UPS.length - 1 ? LV[i + 1] : UPS[i + 1], uB: LV[i] }, { uPx: [1 / UPS[i].w, 1 / UPS[i].h], uK: .82 });
+  const gr = Object.assign({ exp: 1, con: .25, sat: 1, vig: .55, grain: .046, bloom: .06, shad: [0, 0, 0], high: [0, 0, 0] }, w.grade), G = SPEC.grain ?? 1;
+  let nrmz = 1; for (let i = 0, k = 1; i < UPS.length; i++) { k *= .82; nrmz += k; }
+  pass(FILM, null, { uF: frameT, uB: UPS[0] }, { uExp: gr.exp, uCon: gr.con, uSat: gr.sat, uVig: gr.vig, uGrain: gr.grain * G, uBloom: gr.bloom, uFrame: frame, uN: nrmz, uShad: gr.shad, uHigh: gr.high });
+}
+
+// ------------------------------------------------------------ cuts and title
+// Cuts speed up toward the last world: even shots first, then each one a little shorter. Whole frames, so a cut never lands between two.
+function cutTimes(names, end) {
+  const n = names.length - 1, w = names.slice(0, n).map((_, i) => { const k = n - 1 - i; return k >= 4 ? 18 : 6 + k * .8; });
+  const sum = w.reduce((a, b) => a + b, 0) || 1; let a = 0; return names.map((name, i) => { const at = Math.round(a * end / sum); if (i < n) a += w[i]; return { name, at }; });
+}
+const titleEl = document.getElementById('title');
+function title(text, on) {                                             // white serif, sitting on the top of the curve
+  if (titleEl.textContent !== text) titleEl.textContent = text;
+  const size = Math.min(95, 1700 / Math.max(text.length, 1)); titleEl.style.fontSize = size + 'px'; titleEl.style.top = (HZ.apex - 34 - size * .79).toFixed(1) + 'px';
+  titleEl.style.opacity = on.toFixed(3); titleEl.style.filter = on < 1 ? `blur(${((1 - on) * 7).toFixed(2)}px)` : 'none';
+}
+
+/* ████████████████████████████████████████████████████████████████████████████████████████████████████████████████
+   SCENE: this story only. The list of worlds, when they cut, how the traveller moves, and the title.
+   ████████████████████████████████████████████████████████████████████████████████████████████████████████████████ */
+// The journey: one world after another. `at` = the frame it cuts in (30 fps). The last one stays and takes the title.
+const END = 82;                                                        // the last cut, frame 82 = 2.73 s
+const SHOTS = cutTimes(SPEC.worlds, END);
+// ONE path for the whole journey: same place, same speed, whatever the world. Past the title by the time it shows, out of frame on the last one.
+const travellerX = (t) => 205 + 212 * t;
+
+function renderAt(t) {
+  const f = Math.round(t * FPS); let i = SHOTS.length - 1; while (i > 0 && f < SHOTS[i].at) i--;
+  const s = SHOTS[i], local = f / FPS - s.at / FPS;
+  shoot({ world: s.name, t: local, x: travellerX(f / FPS), frame: f });
+  title(SPEC.title, smooth(END / FPS + .13, END / FPS + .43, f / FPS));
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>

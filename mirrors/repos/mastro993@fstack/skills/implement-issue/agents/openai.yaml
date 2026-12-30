@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Issue"
+  short_description: "Take one or more issues, assigned to you, to a tested pull request each"
+policy:
+  allow_implicit_invocation: true

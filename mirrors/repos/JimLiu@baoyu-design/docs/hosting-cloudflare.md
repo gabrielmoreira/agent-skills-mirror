@@ -680,9 +680,15 @@ through the hub, a poll, and a signed webhook POST from the hub's alarm). Not ru
 computer sends a doc or a workbook it joined, the object first estimates what putting it in place takes, and refuses one
 that takes more than 80 MB with `too_large` (413). Nothing is written then, and the artifact stays as it was on both
 sides. For a workbook this goes by the cells ever written in it, not by the size of its file: about 100,000 cells with
-short texts and numbers, about 50,000 formulas, or some 18,000 edits of one cell each. For a doc it goes by the text of
-the tabs that changed: about 300,000 characters. A Node host has no such limit. The numbers were measured in Node and
-under `wrangler dev`, not on Cloudflare.
+short texts and numbers, about 50,000 formulas, or some 18,000 edits of one cell each. For a doc it goes by the words of
+the tabs that changed, not by their tables and spaces. A Node host has no such limit. The numbers were measured in Node
+and under `wrangler dev`, not on Cloudflare.
+
+A doc has no limit as a whole: a computer sends one whose changes take more in several requests, and after each of them the
+site has a whole doc. The site says what it takes (`limits.storeMemoryBytes` in `hello`); a computer sends a doc in parts
+to an older site too, once that has refused the whole. What is left is a limit for one tab, about 400,000 characters, and
+for a doc's drawings together, about 8 MB. The computer names the tab that is too large, and it syncs once it is two. A
+workbook is one file and always goes whole.
 
 ## Page artifacts
 

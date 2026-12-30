@@ -306,12 +306,12 @@ frame time, so turn them on one at a time and compare.
 
 ## Integrated GPU profile
 
-`preset = lowspec` in `dkb.ini` (or `DKB_PRESET=lowspec`) sets these defaults, the values of the fork's v1.1.0 `dkb.ini`.
+`preset = lowspec` in `dkb.ini` (or `DKB_PRESET=lowspec`) sets these defaults, the values of the fork's v1.1.0 `dkb.ini`
+without its `astc = gpu`: `auto` decodes on the GPU where it must, and Intel UHD and Iris graphics read ASTC as it is.
 Like the numbered presets, they sit below the environment and `dkb.ini`, so any key you set yourself wins; it changes
 nothing about the resolution, upscaler or frame rate limit. A device profile (Steam Deck and the other handhelds) ignores it. It is not a menu row.
 
 ```ini
-astc = gpu
 astc_bc = 1
 tex_uma_host = 1
 tex_vram_pressure = 72

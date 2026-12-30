@@ -33,6 +33,7 @@ guides:
 - documentation-work
 - source-comments
 - documentation-evidence
+- component-architecture
 - version-control
 - user-interface-work
 - interface-contracts

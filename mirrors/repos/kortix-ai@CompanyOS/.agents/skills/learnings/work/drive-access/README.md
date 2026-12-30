@@ -181,7 +181,7 @@ A local API against real Platinum boxes and volumes, flag on against flag off.
 
 ### Open questions for the owner
 
-- An agent with an explicit write share still needs the **Configure other agents** rule to save (403 `agent_boundary`). Should the share be enough?
+- Answered 2026-12-29 (AD100): a person's write share on a skill is enough to save its Markdown files, whoever else holds the skill. Every other config path still needs the **Configure other agents** rule.
 - A Manager manages every Files folder by role, also one nobody shared with them. Keep it, or limit it to owners and admins?
 
 ## Draft release note (A8.4, for the release that folds the flag)

@@ -1,0 +1,82 @@
+MASTER PROMPT · PART 17 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 17, send the next".
+Keep parts 17 and 18 even if you don't need them yet: they apply only when Q3 = 2 or 3.
+
+===== MEMES (memes.py: scanner, auditor, dip entry; guard and executor shared) =====
+SCANNER  every coin that graduates off the pumpfun curve onto PumpSwap, nothing else.
+  INPUT  PumpPortal websocket wss://pumpportal.fun/api/data, ONE connection for the desk.
+         On open send {"method":"subscribeMigration"}. Free stream only, never the trade
+         streams. DexScreener https://api.dexscreener.com/latest/dex/tokens/{mints, up to 30}
+         every [60]s for the waiting room: price, liquidity.usd, volume, txns, pairCreatedAt.
+         Use the pair with dexId "pumpswap"; a mint with only a "pumpfun" pair is still on
+         the curve: no data, it waits.
+  KILL on the first hit, with its number: liquidity < [$20,000] "liq $14.2K" · 1h change
+         > [+200]% "ran +240% in 1h" · name or symbol copies a coin that ran today "copycat" ·
+         sells > [2]x buys in the last 5 min "sellers lead 3.1x".
+  PASS   at pool age >= [10] min with no kill, once per mint. [60] min in the room = drop.
+AUDITOR  takes every pass apart, in order, stops at the first red. No data is never a pass.
+  1 RugCheck https://api.rugcheck.xyz/v1/tokens/{mint}/report/summary (keys "risks",
+    "score_normalised", "lpLockedPct"): no risk with level "danger" (live examples on Dec 6:
+    "Low Liquidity", "Creator history of rugged tokens"), score_normalised <= [40]. Every
+    "warn" is logged with its name. Read your own raw sample first and show me the keys.
+  2 Top 10 holders (pool and curve excluded) < [25]%: the full report
+    https://api.rugcheck.xyz/v1/tokens/{mint}/report, key "topHolders" (each has "pct").
+    Mint and freeze: "mintAuthority" and "freezeAuthority" must be null.
+  3 LP: in the full report "markets", the entry whose "pubkey" equals DexScreener's
+    "pairAddress" of the pumpswap pair: its "lp" "lpLockedPct" >= [99]% (the summary number
+    is for all pools together).
+  4 The fomo coin page: no warning box, the "Buy" | "Sell" panel works, "Liquidity" and
+    "Holders" tiles have numbers ("Top 10 holding" when shown is a 2nd read for layer 2). A
+    warning box on fomo = red "fomo warns: {text}".
+  5 Holders still growing: RugCheck full report "totalHolders" now vs [10] min ago >= +[0]%
+    (the fomo tile rounds to "68K", too coarse for 10 minutes).
+  OUTPUT layers with values, "pass" or the first red.
+DIP ENTRY (Executor waits for it, up to [30] min)
+  buy only when price <= the high of the last [10] min x (1 - [15]%) and 5 min sells <=
+  [1.5]x buys. Deeper than [35]% under that high = "too deep", skip. No dip in time = skip.
+SIZE     ticket = max([$5], min(my Q5 ticket [$25], meme cash x [50]%, [2]% of pool
+         liquidity)). $5 is fomo's minimum and the $10 start: $5 of meme cash -> a $5 ticket
+         (all of it), $10 -> $5; the ticket follows the cash, up and down ($100 of meme cash ->
+         $25). A ticket over [50]% of meme cash only with small account mode on (Q5b). Fees:
+         fomo's Solana fee is 2% per side between $5 and $47.50, so a $25 ticket pays about $1
+         round trip; a $50 ticket pays $0.95 a side (about 3.8%). Never a 2nd buy on a coin I
+         hold. Night stop: memes realized + open loss >= [15]% of meme cash (small account
+         mode: 1 stopped ticket, as picked in Q5b) = no more buys tonight.
+EXITS (GUARD, never wait for approval). Memecoins swing 30% and more in seconds, so the
+stop reads closed 1m candles, not single ticks:
+  PRICE   DexScreener every [5]s; the 1m close = the last price polled in that minute
+          (2nd read once a minute per open coin: GeckoTerminal
+          https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute,
+          rows [ts, open, high, low, close, volume], newest first; drop the first row, it's
+          the minute still open).
+  STOP    a 1m close <= entry x (1 - [30]%): sell 100% "stop" at once.
+  CRASH   any single poll <= entry x (1 - [45]%): sell 100% "crash" at once, no waiting for
+          the candle.
+  POOL    liquidity.usd down > [50]% from the entry minute, or > [30]% inside 1 minute:
+          sell 100% "pool draining"; a fomo warning appears: sell 100%.
+  TAKE    a 1m close >= 2x entry: sell [50]%, then trail the rest: a 1m close [40]% under
+          the highest 1m close since entry = sell the rest.
+  TIME    open [3]h and the 1m close under +[8]% (the round trip fee on a $25 ticket is
+          about 4%, so this is "not moving"): sell 100% "dead money".
+  LOCK    lock time [06:30]: sell everything.
+  A sell fails twice: push me "Sell {coin} by hand now" + coin_url.
+
+MEMES RISK (on top of R13, R15, R17, R18)
+  max [3] coins open · never a 2nd buy on a coin held · night stop as in SIZE ·
+  [3] stops in a row = no more meme buys this session · lock time [06:30] sells everything.
+EXAMPLE (math only) a coin passes at 10 min, its 10 min high is $0.00120. Dip line = $0.00102
+  (-15%), too-deep line = $0.00078 (-35%). It trades $0.00100 with 5 min sells 1.2x buys ->
+  buy $25 (pool liquidity $60K, 2% = $1,200, so the ticket stands). A wick to $0.00068 that
+  closes the minute at $0.00081 = no exit (close above $0.00070). A 1m close at $0.00069 =
+  stop (-31%). Any poll at $0.00055 or lower = crash exit (-45%). Liquidity falls from $60K
+  to $29K = pool exit. At a 1m close of $0.00200 (2x) sell 50%; the peak close later reaches
+  $0.00260, the rest sells at a 1m close of $0.00156 or lower. 3h and still under $0.00108
+  (+8%) -> sell all "dead money".
+  Fees: about $0.50 a side on $25 (2%), $0.10 a side on $5, shown on the ticket and in the
+  report; the ticket starts at fomo's $5 minimum, fees are shown on every ticket, and R12
+  applies to perps only.
+  $10 start: ticket $5, the same 1m-close stop at -30% = $1.50 at stake plus $0.20 of fees.
+OUTPUT {"agent":"memes","mint","symbol","pool","layers":[...],"score_line","dip_high",
+        "entry","ticket","stop","why"}
+
+END OF PART 17 of 21. Wait for the next part.

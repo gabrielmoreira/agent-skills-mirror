@@ -22,7 +22,9 @@ packages/daemon (local open-artifacts daemon, one per machine)
 The runner uses Node 24 for the checkout and setup-node actions in CI and releases. The `node-version` input
 separately selects the Node version for project commands.
 
-The workspace type check reads source files. Ubuntu CI also builds the skill and runs `scripts/build-npm.mjs`,
+Each CI platform runs the source type check, the unit pool and three process-isolated shards concurrently.
+`scripts/run-tests.mjs` deals the slowest files first across shards. Every test runner builds its own checkout.
+The original Node 24 checks aggregate all results. The Ubuntu unit runner also builds the skill and runs `scripts/build-npm.mjs`,
 which emits JavaScript and declarations for the libraries in `dist/npm/`. Types used in inferred signatures
 across modules must be accessible to the declaration emitter, even inside a library's runtime.
 
@@ -382,8 +384,9 @@ It is a Harness API host like the examples, built on `@openartifactsai/harness-k
   checks ids, the fields of an update, and type ids) and forwards the kit's library events. A new artifact of a
   `BUILTIN_START.blank` type is created with `blank: true` (its editor opens); one of an agent type is created empty
   (the Shell's hand-over prompt). Thumbnails: the main process loads the type's preview page in a hidden offscreen
-  window with its own partition and no permissions, takes the `captureRecipe` area as a JPEG, and the page saves it
-  at its version; the page shows them through the `oa-thumbnail:` scheme, which the main process answers from the
+  window with its own partition and no permissions, waits until the artifact is drawn on it (`shownScript`; a page that
+  never gets there gives no picture), takes the `captureRecipe` area as a JPEG, and the page saves it
+  at its version (when one is taken and kept: `daemon/src/thumbnails.ts`); the page shows them through the `oa-thumbnail:` scheme, which the main process answers from the
   daemon. `<userData>/settings.json` keeps the sidebar's fold state, the look (`theme`: system/light/dark), the
   language (`locale`: system/en/zh-CN) and the folder for new artifacts (`artifactsFolder`), set over IPC
   (`desktop:setting`; a folder through the system's dialog). The look is `nativeTheme.themeSource`, so
@@ -491,10 +494,20 @@ real private-key signing probe and explicit cleanup. On Windows, `package.ts` pa
 portable ZIP and a Squirrel.Windows installer (`windows-distribution.ts`, unsigned); the app answers the installer's
 `--squirrel-*` starts (shortcuts made or removed, then quit) before anything else (`src/squirrel.ts`). Desktop and
 runtime versions agree. `ci-windows.yml` checks selected Desktop release regressions on pull requests and main.
+The two stable tag builds overlap with main CI. `scripts/release-checks.mjs` reads Actions metadata for the exact
+commit. Each publisher requires both main push workflows and the other tag's successful preparation step before
+writing externally. Native candidates stay within their original run. See [release checks](build-test-release.md#releasing).
 In `desktop-release.yml`, `plan` checks the selected commit against `origin/main` and passes its SHA to each job.
 The macOS arm64 and Windows x64 development tests run in parallel with the native package builds and their
 packaged tests. The macOS launcher test rebuilds the runtime in a separate checkout. Only the
 macOS packaging job has access to the signing environment. Publication requires every test and both native builds.
+The signing job prefers a one-job arm64 Mac offered for that exact SHA. The host starts a fresh VM, issues a
+repository JIT registration and advertises the online runner in `OA_MAC_SIGNER` for three minutes. A guest hook
+checks the workflow, ref, SHA, job and attempt before checkout. No host directory or GitHub administration token
+enters the guest. `scripts/mac-signer.mjs` selects the random label only while an independent
+`mac-signer-guard.yml` job watches the same attempt. Missing or expired offers and retries use `macos-15`.
+If the VM disappears before pickup, the guard can cancel and retry interrupted jobs within the original run.
+A claimed job remains subject to all signing and test failures. The host destroys the guest after use.
 The 0.27.0 and 0.28.0 manual retries use pinned Windows and macOS test fixes during development checks only.
 The 0.31.1 retry uses the library response type from `55c7f809` for TypeScript checks on both platforms and restores the
 tag before packaging. The development tests have their own unmodified copy of that tag. The release build
@@ -769,18 +782,33 @@ when its controller is released, another replaces it or the page reloads.
     change` means something is waiting there. Events (comments, requests to the agent) have one cursor per computer, so
     each computer with a copy gets them.
   - *Docs and Sheets* (`replica/stores.ts`): the daemon has neither the Docs model nor the Sheets engine and never writes
-    `doc/` or `sheet/`. It asks the artifact's own type server through two reserved actions (`STORE_ACTIONS`, protocol
+    `doc/` or `sheet/`. It asks the artifact's own type server through reserved actions (`STORE_ACTIONS`, protocol
     `store-sync.ts`). `open-artifacts.store.merge` joins the three versions and touches no file: a doc by the ids of its
     blocks and characters (`type-server/src/docs/merge.ts`), a workbook by its log of edits, from where the two logs part
     (`sheets/merge.ts`). `open-artifacts.store.apply` with `home: true` puts files in the folder as the store's one
     writer, only while each file has the hash the sync began with, and tells the open pages, so that nobody's next
     keystroke is refused; `refused` means that the folder moved on, and the sync starts over. It is the first write home,
     before the other files: a stop after it finds the store as the site has it (`state.coming`). A call may take 5
-    minutes, and bodies of these two up to 256 MiB. In the request to the site, store files go with the others in the one
+    minutes, and bodies of these actions up to 256 MiB. In the request to the site, store files go with the others in the one
     atomic `link.files`; there too the type server applies them. What the site cannot take (422 `invalid_store`, 423
     `locked`, 413 `too_large`) becomes the copy's error and waits for the longest retry or a change here. Files of one
     copy alone (`ownStorePath`: locks, command line sessions, a doc's versions) are never compared, sent or fetched. In
     `live` mode nothing of this runs: calls are forwarded to the site.
+  - *A large doc*: a Cloudflare object has 128 MB of memory, and refuses a doc that takes more than
+    `hello.limits.storeMemoryBytes` in one request. Both sides count with the protocol's `store-size.ts`. When the changes
+    take more, `open-artifacts.store.split` (`type-server/src/docs/split.ts`, pure) parts them into requests that go one
+    after another (`sendParts` in `replica/sync.ts`): new tabs and the contents of deleted ones, then the manifest, then
+    the tabs that changed. The site has a whole doc after each, also when the new manifest drops a drawing that a waiting
+    tab still shows: a manifest that has both goes first. Each request has the `if_match` of the one before, and
+    `state.sending` says from the start what may be there, so a stop or a change on the site between two of them is the
+    case of a request that landed in part. A site from before the limit was stated answers 413 to the whole, and gets the
+    parts by its older count (`docFileMemoryBefore`).
+  - *Clearing out*: before a doc is sent, at most once a day, `open-artifacts.store.tidy` clears it out
+    (`DocStore.tidy`, `docs/kept.ts`). A drawing that no tab and no deleted tab has shown for a week leaves the manifest,
+    which every change of a drawing sends whole. It is kept in `doc/history/.unused/` and is back as soon as a tab shows
+    it again: an undo, an earlier version, the other side's change. That needs `features.tidy` of the site. Versions name
+    their drawings by content (`doc/history/.drawings/<sha256>.json`) instead of holding a copy each; those from before are
+    written anew, a second's worth per sync, each checked to say the same. No version is taken out.
   - *Replica folder*: `<OPEN_ARTIFACTS_HOME>/replicas/<id>/` (700, files 600) keeps the contents both sides last agreed on
     (`base/<sha256>`) and the open conflicts and their answers (`state.json`). Unpublishing or deleting removes it.
     `replicas/counts.json` counts, for each site, the syncs with changes, the ones with changes on both sides and the ones
@@ -874,7 +902,7 @@ when its controller is released, another replaces it or the page reloads.
   (`serveModernPost`, `mcpEventStreamHandler`). On Cloudflare the Worker hands an `events/stream` (by its `Mcp-Method`
   header) to the site hub, which serves it from the `outbox` events it hears; the hub also runs webhook delivery from
   its alarm (`oa_webhook_users`, `oa_hub_due`, at most 10 POSTs an alarm) and the hourly cron's sweep.
-- **Request ledger** (`packages/daemon/src/requests.ts`): where each request and comment thread a page sent stands, by its id (`waiting`, `taken`, `drafted`, `done`, `stopped`, `failed`), a file per artifact under `requests/`. For what the owner typed (`isAskRequest` in `packages/protocol/src/wake.ts`: an Ask-pane message, `ask_…` with no label, or a request from an editor's own Ask field, known by its checked `userText`, since an editor labels every request), it also keeps the person's `text` and the agent's `reply` / `repliedAt` (captured from the session's `Stop` hook via `hook-reply.ts`, or recorded explicitly with `ArtifactComments {action: "reply", url, thread_id: "<request id>", text}`, which the wake's last lines ask for), so the Shell and Desktop list both kinds in the Ask pane, with the replies, and restore them across reloads. A button's request (Ask agent to fix, an export to a destination), a comment handed over as a request, a staged request and what a collaborator or an untrusted type's page sent keep no `text` and are not listed (`ArtifactView.requests` and `request/state`; stripped from untrusted `TypeApiPresence.requests`). It is the one place that state is kept: `Inbox`'s `queued`/`taken`/`returned` options, the router's live delivery and the hub's `turnEnded`/`pollTook` tell it, and nothing else works the state out. Pages read it by id (`TypeApiPresence.requests` → `AgentStatus.requests`; `request/state` on the event stream and `ArtifactView.requests` for the Shell). What waits for an artifact follows its owner (`WakeRouter.follow`: a message that comes to wait in an inbox whose session no longer owns the artifact moves on). `packages/daemon/test/request-ledger.model.test.ts` plays seeded random sequences of sends, attaches, polls, hooks, give-backs and owner changes against a real daemon and checks after every step that each request is in exactly one place and that the ledger agrees with the inboxes. On a site the catalog's `request_states` table is the same record (`Catalog.requestsOf`), written with the outbox row; the owner's daemon reports changes over `link.requests` (`LinkHub.requestState`), and both hosts give it in `typeApi.presence`. See [wake.md](../integrating/wake.md#where-each-request-stands).
+- **Request ledger** (`packages/daemon/src/requests.ts`): where each request and comment thread a page sent stands, by its id (`waiting`, `taken`, `drafted`, `done`, `stopped`, `failed`), a file per artifact under `requests/`. For what the owner typed (`isAskRequest` in `packages/protocol/src/wake.ts`: an Ask-pane message, `ask_…` with no label, or a request from an editor's own Ask field, known by its checked `userText`, since an editor labels every request), it also keeps the person's `text` and the agent's `reply` / `repliedAt` (captured from the session's `Stop` hook via `hook-reply.ts`, or recorded explicitly with `ArtifactComments {action: "reply", url, thread_id: "<request id>", text}`, which the wake's last lines ask for), so the Shell and Desktop list both kinds in the Ask pane, with the replies, and restore them across reloads. A button's request (Ask agent to fix, an export to a destination), a comment handed over as a request, a staged request and what a collaborator or an untrusted type's page sent keep no `text` and are not listed (`ArtifactView.requests` and `request/state`; stripped from untrusted `TypeApiPresence.requests`). It is the one place that state is kept: `Inbox`'s `queued`/`taken`/`returned` options, the router's live delivery and the hub's `turnEnded`/`pollTook` tell it, and nothing else works the state out. Pages read it by id (`TypeApiPresence.requests` → `AgentStatus.requests`; `request/state` on the event stream and `ArtifactView.requests` for the Shell). What waits for an artifact follows its owner (`WakeRouter.follow`: a message that comes to wait in an inbox whose session no longer owns the artifact moves on). `packages/daemon/test/request-ledger.model.test.ts` plays seeded random sequences of sends, attaches, polls, hooks, give-backs and owner changes against a real daemon and checks after every step that each request is in exactly one place and that the ledger agrees with the inboxes. On a site the catalog's `request_states` table is the same record (`Catalog.requestsOf`), written with the outbox row; the owner's daemon reports changes over `link.requests` (`LinkHub.requestState`), and both hosts give it in `typeApi.presence`. The row also has what was typed (`asked_text`, from the wake's own payload through the same `askWordsOf`) and the agent's answer (`reply`, `replied_at`, reported by a daemon to a site with `features.replies`). Only `requestsOf(id, { words: true })` and `askOf` read them, for the person the artifact belongs to: `artifact?id=` and `LibraryFeed` compare the user with `ownerUser` and not the role, which is `owner` for a site admin on every artifact. The `request-state` event carries neither, so it can cross processes and reach every viewer's stream. See [wake.md](../integrating/wake.md#where-each-request-stands).
 
 - **What the person typed and selected** (`wake.request.parts`; `normalizeUserText`, `normalizeSelectionSnapshot` and
   `withRequestParts` in `packages/protocol/src/wake.ts`): an editor's `agent.send` may add `userText` (its words) and
@@ -1299,6 +1327,13 @@ when its controller is released, another replaces it or the page reloads.
   (`#settings/<section>`; `#models` opens Models), so the browser's Back button returns to the library. A site's page
   does the same; `siteSettingsHash` (`packages/shell/src/home/site-library.ts`) turns its older `#types` and `#trash`
   into `#settings/types` and `#settings/trash`.
+- **The list of all artifacts** (`artifacts`, `R.artifacts` in `daemon.ts`; `packages/daemon/src/one-pass.ts`): the
+  daemon answers every page and editor from one thread, and opening an artifact makes each open library page ask for the
+  list again, so its views are made in turns of 12 ms (`viewsInTurns`) with other requests answered between them. What
+  the views share (the installed types, harness profiles) and what one view asks for several times (its record, its
+  thumbnail, its page's head) goes through `onceAPass`: read from disk once a list, and every time outside one. A new
+  read that `artifactView` repeats for each artifact belongs there too; its answer is shared, so nothing may change it.
+  The Shell asks for the list only when the title menu opens (Switch artifact), not as the page loads.
 - **Library folders** (`packages/protocol/src/folders.ts`, `packages/daemon/src/folders.ts`): how the person organizes
   the library, apart from where an artifact's files are (`ArtifactRecord.root`, which filing never touches; "folder"
   alone is the artifact's folder on disk, hence `folderId` and `folders.*`). `FolderStore` keeps every folder as a
@@ -1952,6 +1987,11 @@ when its controller is released, another replaces it or the page reloads.
   `HarnessClient.halt` keeps that harness from starting it again (no reconnect; a call that would connect fails with
   `disconnected`; the state is `stopped`) until `daemon.start()`, `daemon.restart()` or `ready()`; its answer lists the
   other connections (`harnesses` adapters) because their kits, with `autoStart`, start the daemon again.
+- **One daemon per home**: apps that shared a daemon each start another once it is gone. `takeLock` (`daemon-lock.ts`)
+  makes `daemon.lock` with the process id already in it (a hard link of a file of its own), and a lock left behind is
+  renamed away by the one process that still finds it as it was judged, so one of them gets it. A daemon that finds
+  the lock is not its own once it listens stops before it writes `daemon.json`. The kit's `ensureDaemon`, whose process
+  ended for that, waits while a live process holds a lock less than a minute old, instead of trying the next runtime.
 - **Ending with an app**: `ensureDaemon({ endWithApp })` puts the caller's pid in the started daemon's environment
   (`OPEN_ARTIFACTS_APP_PID`; an inherited value is dropped otherwise, and a runtime switch passes it on). The daemon
   looks for that process twice a second (`whenProcessGone`, `packages/server-sdk/src/child.ts`) and closes itself once
@@ -2229,7 +2269,8 @@ when its controller is released, another replaces it or the page reloads.
   (`SHELL_PARAMS.embed`) takes `embed_input` from its parent window only and passes the page's `embed_size` and
   `embed_emit` back to that origin (`docs/spec/embed.md`), as well as the editor's `embed_part` when the part the
   address names is not there (`editor-kit/src/part-report.ts`; the page hides the frame under a line and Open, and a
-  canvas's live card does the same); it hands its page no board port. A live card's Shell also passes up `embed_escape`,
+  canvas's live card does the same). It hands its page no board port. New whiteboard cards can use an `embed_size`
+  report to adjust their height and a local page's optional `tall` hint to fit narrow content. A live card's Shell also passes up `embed_escape`,
   an Escape its page made nothing of (`runtime/src/unused-escape.ts` in the editors, `frame/client/page.ts` in a page), and
   a whiteboard takes the keyboard back on the card (`watchCardEscape`). A page artifact's inner
   shell under `open_artifacts_card=read` adds `card=read` to every `/api/frame/*` request, and `viewerOf` serves it as
@@ -2581,6 +2622,7 @@ them (`Artifact import` only reads a share, below). Cross-origin requests are re
 | `web-share-files.ts` | What of a folder is shared (the export's files minus history, comments, `_agent/` and dot files; uploads at `_blob/<id>`), the names left out, sha256s cached by size and mtime (once that mtime is settled: `keptHashHolds`), the listing digest. |
 | `web-share-flatten.ts` | What a revision carries beyond the folder's own files. `snapshotPlan`: an artifact of a type whose page frame-host runs as it is (`isSiteKindType`, the type it was made with) sent to a service whose `meta.types` have `page` but not that type goes as a `page` (`flattensFor`); `snapshotListing` then adds the type's `index.html` and `artifact-type/` (no dot file, no link; sha256s cached apart, by type folder) over the artifact's own files at those paths. `_artifact.json` (`WEB_SHARE_ORIGIN_PATH`, an in-memory `SharedFile.data`) is the marker without its id, sent only when there is something to say: `flattenedFrom` with the declared capabilities, and the record's `template` unless the share leaves it out. A copy reads it (`copyPlan`, `copyTypeFinder`): that type's artifact again where a type of that uid is here, else a page with the safe capabilities and notes; `keptOrigin` puts `flattenedFrom` and `template` back after the folder is added. |
 | `web-share-pictures.ts` | The PNGs a revision carries beside the folder's files (`_pictures/<key>.png`): `sharePictures` asks the type's own `export` action for them (`format: "article"` with `pictures.made`; a type without it has none), in `<home>/cache/pictures`, or the artifact's `_agent/pictures` when its server may write nowhere else, kept by key and pruned after a month unused. At most a minute; a failure is logged and the revision goes without them. `listingDigest` and `copyPlan` pass them over. |
+| `thumbnails.ts` | `Thumbnails`: the card pictures in `<home>/thumbnails/`. `<id>.picked.jpg` (Edit thumbnail) wins; else `<id>.jpg`, the first captured picture that shows the artifact, which then stays: a later capture is dropped. A host that saw the artifact drawn says so (`artifacts.thumbnail` with `drawn=1`: the library page's store, whose hosts wait for `shownScript`); without it, a picture that is almost empty for its size (`almostEmptyPicture`) or of an artifact whose files are under 640 bytes is no thumbnail, also one an older version kept. The store (`library-page/src/store.ts`) takes one of an artifact that has none, unchanged for a minute, and of one with `thumbnailWanted`: another cover chosen in the editor (a design's `cover`, `db/film/cover.json`), which replaces the kept one, or a web share with no picture of the current content, kept beside it as `<id>.now.jpg` for the share's preview only |
 | `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix); a live revision's missing preview (`ArtifactWebShare.preview`, the service's `content.preview`): `previewSoon(id)` (1.5 s later, coalesced, one at a time; called after the library's `artifacts.thumbnail` and `artifacts.thumbnail.pick`, a folder send for the shares it reuses, and a `refresh` that reads `content.preview: false`) runs `sendPreview`, which PUTs the current picture to the live content only while the share is not behind, once per revision per run, asking the service first for a share kept without `preview`; a refusal (an older service's `conflict`) is logged once. A share goes on the way it started (`ArtifactWebShare.flattened`: as a page, through `typeOf`, `type_missing` once the type is gone); `facts` says so (`flattened`) and names the `template`, which `settings` turns off and on from the next update (`ArtifactWebShare.template: false`). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
 
 The record keeps `share` (`ArtifactWebShare`, with the listing digest of the last revision sent, so a restart tells

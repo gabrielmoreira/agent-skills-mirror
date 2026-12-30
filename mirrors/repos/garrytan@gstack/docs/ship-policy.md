@@ -291,6 +291,24 @@ the `ci:` line, one per replaced run, and `land` prints the same under its `CI:`
 line. It is a warning and changes no verdict; a rerun in the same suite prints
 nothing ([what to do](../crew/docs/troubleshooting.md#ci-superseded)).
 
+Green needs at least one check that passed. A skipped or `neutral` check never blocks one that passed, but
+when every check's latest run was skipped nothing shows a test passed, so the line reads `ci: skipped at <head12>` and
+counts like no checks at all: `ready`, `land`, a train and `gstack-pr-wait` refuse it. A check that passed and whose newer
+run was then skipped still counts (`passed-before-skip=<n>`), as long as none failed before its skip, in an earlier attempt too.
+
+<a id="land-docs-only"></a>
+**No test ran on the commit.** Two ways land it:
+
+- The pull request changes only documentation (the [docs-only class](pregate.md#repo-docs-paths)), and a path filter
+  skipped every check or started none: the refusal prints the command, `gstack-ship-queue land ... --docs-only`. Land
+  reads the change itself and goes on without a test, with every other check it makes. It refuses the flag when the
+  change touches anything else, when code on the base reads a changed page, when a check failed or is still running, and
+  when `changelog_fragments.required_checks` or `docs_only.tests` names one for it. A land that stamps the version waits
+  until its own stamp commit has been up for 5 minutes, since its checks may still be registering; nothing but that stamp
+  and the merged base is untested there.
+- Anything else, such as a project with no tests in CI: `/land-and-deploy`, which asks a person once per commit whether
+  to merge without them.
+
 It refuses (`QUEUE_NOT_READY`) when the working tree has tracked edits, HEAD
 is not the PR's pushed head, CI at that exact head is not green, or the pregate
 result is not a current pass, or when the pull request has a serious finding, a hold or a
@@ -1033,9 +1051,11 @@ and `NEXT:` builds a train of the PRs still unmerged.
 every check run attached to it (the push workflows: free tests, the Windows
 subset, the main backstop) and every commit status until none is still
 running, prints one `CHECK: <name> <conclusion>` per check and
-`POST_MERGE: <sha12> green|red|pending|none (passed= failed= pending= skipped=)`.
-Green needs at least one completed check and no failure; `neutral` and
-`skipped` (the backstop superseding itself) count as skipped; a pending
+`POST_MERGE: <sha12> green|red|pending|skipped|none (passed= failed= pending= skipped=)`.
+Green needs at least one check that passed and no failure; `neutral` and
+`skipped` (the backstop superseding itself) count as skipped, and when every check
+was skipped the commit is pending: a second read that says so ends the wait, unless a
+check named in `--checks` hasn't appeared; a pending
 commit status keeps the commit pending and a failed one makes it red. A
 failure is `QUEUE_POST_MERGE_RED` naming the checks; a timeout (default 2700 s) is
 `QUEUE_TRAIN_PENDING` with the same command as `NEXT:`. With `--checks` (a
@@ -1287,7 +1307,7 @@ which carry the workflow consequences the skill prose would otherwise spell out:
 merge at one exact commit. It asks three things:
 
 1. **Did the tests pass on this commit?** Every check GitHub requires has to be
-   green there. A commit nobody ran them on is a no.
+   green there. A commit nobody ran them on is a no, and so is one where every check was skipped.
 2. **Is a serious finding, a hold or a rejected approval open?** Findings and holds
    are comments on the pull request, so they stop it from any machine. A description
    that holds what looks like a key is a no as well.
@@ -1470,20 +1490,6 @@ To go on, run `gstack-base-red wait --pause <file>` in the background. On each n
 it reruns `setup` and `select` on the paused files and exits 0 (`BASE_GREEN: <sha>`) on the
 first head that passes. It exits 3 on its timeout (`BASE_RED_WAIT_TIMEOUT`) or when the
 pause runs out (`BASE_RED_PAUSE_EXPIRED`). Then merge the base and run `/gstack-ship` again.
-
-## What `/land-and-deploy` reads from it
-
-It runs `show-effective --base <base>` before the merge and prints one
-`VERSION_CHECK:` verdict for the PR head:
-
-| Policy | Stops when | Passes |
-|---|---|---|
-| `queue_mode: stamp-at-merge` | the head's VERSION is not the base's version plus one bump, or the changelog's top two headings at the head are not that version and then the base's top entry (`STOP stamp stale`: run `gstack-restamp --next` on the branch, push the stamp, rerun) | an exact stamp; other open PRs' tentative stamps are ignored |
-| `queue_mode: claim-at-open` (and no policy file) | another open PR holds the same VERSION, or the base is already at or above it (`VERSION drift detected`: rerun `/gstack-ship`) | any unique VERSION above the base, including a MICRO bump or one below a sibling's claim |
-
-An invalid policy, an unreadable claim list or a missing VERSION is `unavailable`:
-the skill reports it and CI's version gate is the backstop. A base at or above the
-branch VERSION still stops.
 
 <a id="stamp-at-merge"></a>
 ## `queue_mode: stamp-at-merge`
@@ -1787,7 +1793,8 @@ unless:
 - the PR's head is still the pin (`QUEUE_LAND_PIN_MOVED`);
 - the PR is open, targets the base branch, and comes from this repository, not
   a fork;
-- every check at the pin is green, with none pending;
+- every check at the pin passed or was skipped, at least one passed, and none is pending (documentation alone can land
+  [without one](#land-docs-only));
 - GitHub reports the PR `MERGEABLE` and `CLEAN`;
 - no serious finding, hold or rejected approval is open, and a change that can't be undone
   got its second look at the pin ([the land check](#land-check));
@@ -1861,8 +1868,8 @@ body plain: they become main's history.
   your head forked from, so it tested no less than a run of your head's own
   tree would have. And neither run tested the tree that lands: under
   `merge: direct`, [`land --pin`](#land-direct) checks that tree itself with
-  `land.merged_ci` (CI on the pin merged onto the tip) and
-  `land.merged_checks`, and its verification never takes this rule
+  `land.merged_checks` and, where the policy sets it, `land.merged_ci` (CI on the
+  pin merged onto the tip), whose verification never takes this rule
   (`lib/land-merged-ci.ts` calls `verifyRun` without it). A repo whose `land`
   is `null` lands a stale base unchecked (`STALE_BASE: warn`) either way.
   The run still doesn't carry when main also changed a line your pull request
@@ -1908,9 +1915,9 @@ release-file rows):
 | with `full_e2e: true`, a READY note from `ready` exists at the pin | `QUEUE_NOT_READY` |
 | no freeze is active (with `--repair`: one is, and its repair slot is free or already this pin; a backstop freeze left from before `release_gate` only warns; see [direct freeze](#direct-freeze)) and no land lock is held | [`QUEUE_TRAIN_FROZEN`](../crew/docs/troubleshooting.md#queue-train-frozen), `QUEUE_NOT_READY`, `QUEUE_LAND_LOCKED` |
 | VERSION, the `package.json` version, the CHANGELOG and `.gstack/version-path` are unchanged since the merge base (a repository with neither `VERSION` nor `.gstack/version-path` at both refs has no version file to stamp) | [`QUEUE_LAND_STAMPED`](../crew/docs/troubleshooting.md#queue-land-stamped) |
-| every check at the pin is green with none pending, and each `changelog_fragments.required_checks` entry passed there | [`QUEUE_LAND_CHECKS`](../crew/docs/troubleshooting.md#queue-land-checks) |
+| every check at the pin passed or was skipped, at least one passed ([`--docs-only`](#land-docs-only) aside), none is pending, and each `changelog_fragments.required_checks` entry passed there | [`QUEUE_LAND_CHECKS`](../crew/docs/troubleshooting.md#queue-land-checks) |
 | GitHub reports the PR `MERGEABLE` and `CLEAN` | [`QUEUE_LAND_NOT_CLEAN`](../crew/docs/troubleshooting.md#queue-land-not-clean) |
-| land takes the land lock (`land-pin:<pin>` journal, phase `merging`) and re-fetches `origin/main`; it takes over a lock an earlier `land --pin` run of the same PR left, and another lander's lock whose land exited or expired ([the land lock can't go stale](#land-lock)); `--break-lock` breaks a stale lock of unknown state under the usual rules, never a running land's | `QUEUE_LAND_LOCKED`, `QUEUE_NOT_READY` |
+| land takes the land lock (`land-pin:<pin>` journal, phase `merging`) and re-fetches `origin/main`; it takes over a direct land's lock once that land stopped renewing it ([the land lock can't go stale](#land-lock)); `--break-lock` never breaks a running land's | `QUEUE_LAND_LOCKED`, `QUEUE_NOT_READY` |
 | when the base moved past the pin's merge base and the base policy lists `land.merged_checks`: `--allow-repo-commands` was passed, the pin merges onto the tip without a conflict, and every command passes on that merged tree | [`REPO_COMMANDS_NOT_ALLOWED`](../crew/docs/troubleshooting.md#repo-commands-not-allowed), [`QUEUE_LAND_NOT_CLEAN`](../crew/docs/troubleshooting.md#queue-land-not-clean), [`QUEUE_LAND_MERGED_CHECKS`](../crew/docs/troubleshooting.md#queue-land-merged-checks) |
 | when the base moved past the pin's merge base and the base policy sets `land.merged_ci`: the workflow's run on the merged commit is green, and `lib/run-evidence.ts` accepts it under the named run profile with the merged tree as its tested tree | [`QUEUE_LAND_MERGED_CHECKS`](../crew/docs/troubleshooting.md#queue-land-merged-checks) (a red run), `QUEUE_NOT_READY` |
 
@@ -2007,14 +2014,20 @@ at once when it has already passed, instead of joining the queue again. For a
 flaky red run, rerun the run once (`gh run rerun <id>`) and then land, which
 waits on its new attempt; rerunning land alone finds the same red run.
 The run is on CI runners, so it needs no `--allow-repo-commands`, and
-`--dry-run` dispatches nothing. gstack's own policy dispatches `free-tests.yml`
-under `ci-reuse/free-tests`, so the whole free suite has run on a stale-base tree
-before it lands (about 5 minutes); its `merged_checks` still run first and fail
-fast. A rerun after the merge checks the landed tree with `merged_checks` only,
-and main's own push run tests it in CI. When main didn't move again before
-the merge, the landed tree is the one this run tested, so main's push run of
-`free-tests.yml` reuses it instead of running the suite a second time
+`--dry-run` dispatches nothing. A rerun after the merge checks the landed tree with
+`merged_checks` only, and main's own push run tests it in CI. When main didn't
+move again before the merge, the landed tree is the one this run tested, so main's
+push run can reuse it instead of running the suite a second time
 ([pregate.md](pregate.md#ci-reuse)).
+
+The wait has a price: every other land waits behind this one, and each merge moves
+main, so the next land starts a run of its own. gstack's own policy doesn't set the key
+any more. In 410 finished runs between 2026-11-29 and 2026-12-29 the only red one was a
+test that leaked CI's environment, not a clash with main, and each run took 9 minutes at
+the median. There the pull request's own checks have passed on its commit, its
+`merged_checks` run on the merged tree (under a minute), and main's push run tests the
+whole suite right after the merge. Set the key when a red main costs you more than the
+wait.
 
 Then land runs `gh pr merge
 --squash --match-head-commit <pin>` (`--merge` under `history: merge-only`),
@@ -2041,38 +2054,40 @@ names this command.
 <a id="land-lock"></a>
 #### The land lock can't go stale
 
-`land --pin` holds `refs/notes/gstack-land` only while it runs. When that run dies
-(its machine restarts, or the shell that started it is killed), nothing releases the
-lock, and every other land refuses with `QUEUE_LAND_LOCKED`. On 2026-11-22 that kept
-about 15 green gstack PRs waiting for hours behind #4670. So each lock a direct land
-writes records the process holding it (boot id, pid namespace, pid, process group,
-start time and a random mark) and an `expires_at` 90 minutes after its last phase,
-which is longer than any normal land (`land.merged_checks`, up to 45 minutes of
-`land.merged_ci`, then the merge). The run also keeps a mark file under
-`$GSTACK_STATE_ROOT/ship-queue/land-owners/` until it releases. The next land judges
-the lock before anything else:
+`land --pin` holds `refs/notes/gstack-land` only while it runs, and the lock is a lease.
+Each write names the run (a random id), the time (`phase_at`, its last sign of life) and
+`expires_at`, 5 minutes later. Land renews it at least every 75 seconds while it waits
+for `land.merged_ci`, before and after each of `land.merged_checks` (for 20 minutes then: a
+check may run for 15, and land runs no git command beside it), and right before the merge. Host
+name, boot id and process numbers say nothing here: machines started from one snapshot
+share all of them. The next land reads the lock:
 
-| The holder is | How land knows | What land does |
-|---|---|---|
-| running | a process in the holder's process group that started at or after it is alive on this machine (the holder, or a child it started, even one orphaned when the holder died; never the judging run itself, its ancestors or its siblings) | refuses, even with `--break-lock`, naming the process to stop if it is stuck |
-| gone | that group has no such process left, or a mark file written by this same machine (hostname and machine id) under an earlier boot id shows it wrote the lock before it last restarted | takes it over, no flag needed |
-| unknown, expired | it ran on another machine, or an older gstack wrote it without a process, and `expires_at` (or its last phase plus 90 minutes) has passed | takes it over, no flag needed |
-| unknown, not expired | as above, before the expiry | refuses with the expiry time and the fix: rerun after it, or pass `--break-lock` once you know that land stopped (the usual `--break-lock` rules apply) |
-| held on purpose | its mark file here records a hold: `land.merged_checks` were running when it stopped (they run in their own process group, so a check may still run and the git directory was never compared), or they changed the checkout's git directory | refuses on this machine even after the expiry, that PR's own rerun with `--allow-repo-commands` included; make sure nothing it started still runs and the git directory is intact, then release it with that PR's own `land --pr <n> --pin <sha>` without `--allow-repo-commands` (or `--break-lock` when no check changed the git directory) |
+| The lock | What land does |
+|---|---|
+| its lease has not ended | refuses, naming the last sign of life and the end of the lease. `--break-lock` and another run of the same PR are refused too |
+| its lease ended | takes it over, no flag needed: the land that held it died, or its machine sleeps |
+| the run that wrote it ended on this machine but could not push the release | takes it over at once, on this machine |
+| held on purpose, on this machine: `land.merged_checks` were running when the land stopped (they run in their own process group, so a check may still run and the git directory was never compared), or they changed the checkout's git directory | refuses even after the lease, that PR's own rerun with `--allow-repo-commands` included; make sure nothing it started still runs and the git directory is intact, then release it with that PR's own `land --pr <n> --pin <sha>` without `--allow-repo-commands` (or `--break-lock` when no check changed the git directory) |
+| an older gstack wrote it (no run id) | refuses until its `expires_at`, or 90 minutes after its last phase; `--break-lock` breaks it once that phase is 10 minutes old, so make sure that land has stopped |
+
+A land that lost its lock, for example because its machine slept, finds out at its next
+renewal, at the latest right before the merge: it refuses with `QUEUE_LAND_LOCKED`, merges
+nothing and leaves the new owner's lock alone. The times come from each machine's own
+clock, so a clock more than a few minutes off can cost a running land its lock, but not make
+two lands merge at once.
 
 Every takeover prints `LOCK_TAKEOVER: <lock> (holder, phase, since): <why>` and writes
 `took_over` (the PR, the holder, the lock commit it replaced, why and when) into the
 new lock, whose commit subject ends `(took over #<n>: <why>)`, so
 `git log refs/notes/gstack-land` is the takeover log. The takeover is written under an
 exact lease on the lock commit it judged: if another lander moved the lock meanwhile,
-the takeover fails instead of replacing the newer lock, and a land whose lock was taken
-over can no longer move or release it, because a retry adopts only a lock that carries
-its own mark (two machines can share a hostname and a pid). A hold lives in the
-holding machine's state root and names that machine, so another machine, whose
-checkout the checks never touched, still takes the lock over once it expires. A land
-that cannot write the hold before its checks start runs no check and merges nothing. Telling whether a holder
-runs needs Linux's `/proc`; elsewhere only the expiry applies. Locks from the
-stamp-at-merge `land` and from `train land` keep the rules in
+the takeover fails instead of replacing the newer lock.
+
+A run keeps a mark file under `$GSTACK_STATE_ROOT/ship-queue/land-owners/` until it
+releases; a hold lives there and names its machine, so another machine, whose
+checkout the checks never touched, still takes the lock over once the lease ends. A land
+that cannot write the hold before its checks start runs no check and merges nothing. Locks
+from the stamp-at-merge `land` and from `train land` keep the rules in
 [the per-PR merge step](#gstack-ship-queue-land-the-per-pr-merge-step).
 
 <a id="revert-drill"></a>

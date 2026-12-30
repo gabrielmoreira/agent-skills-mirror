@@ -37,6 +37,7 @@ import { confirmationOf, inferredHash, PRODUCT_FILE, readProductSheet } from '..
 import { builtInGenerator, referenceLimits } from './product';
 import { lengthAskedOf, recordLengthAsked } from '../project/length-asked';
 import { promptAdvice } from '../generate/prompt-advice';
+import { pictureTextAdvice } from '../generate/picture-text';
 import { takeFindings } from './takes';
 
 const errorsIn = (problems: readonly Problem[]): number => problems.filter((p) => p.level === 'error').length;
@@ -220,6 +221,10 @@ export const materials = command(
     // The product sheet of the project (production/product.json) holds every request to it; the model's reference
     // limits are read for product references or exact-frame requests.
     const sheet = await readProductSheet(rt, dir);
+    // The product's own pictures carry its label: no caption to warn about.
+    const productPictures = sheet.sheet?.products.flatMap((p) => p.pictures.map((x) => x.file)) ?? [];
+    // The caller's anchor picture goes out with every clip: read where it is now (it is copied into the project later).
+    const anchorGiven = args.string('anchor-image') ? [userPath(rt, args.string('anchor-image') as string)] : [];
     const showsProduct = Array.isArray(requests) && requests.some((r) => Array.isArray(r?.products) && r.products.length > 0);
     const internal = builtInGenerator(rt);
     const route = internal ? 'popost.ai' : commandGenerator(rt) ? 'external' : undefined;
@@ -242,7 +247,8 @@ export const materials = command(
       const stops = wrong.length + errorsIn(product) + errorsIn(apart);
       // Advice on how the list is cut into calls is a warning: the list can be made as it is.
       const budgets = await speechBudgets(rt, requests, dir, times);
-      printJson(rt, { ok: stops === 0, requests: Array.isArray(requests) ? requests.length : 0, generation, ...(budgets.length ? { speechBudget: budgets } : {}), problems: [...wrong, ...product, ...apart, ...frameAdvice, ...groupingAdvice(requests), ...await lengthAdvice(rt, requests, dir, times), ...promptAdvice(requests)] });
+      const pictureAdvice = await pictureTextAdvice(rt, requests, dir, productPictures, { also: anchorGiven });
+      printJson(rt, { ok: stops === 0, requests: Array.isArray(requests) ? requests.length : 0, generation, ...(budgets.length ? { speechBudget: budgets } : {}), problems: [...wrong, ...product, ...apart, ...frameAdvice, ...groupingAdvice(requests), ...await lengthAdvice(rt, requests, dir, times), ...promptAdvice(requests), ...pictureAdvice] });
       return stops ? 2 : 0;
     }
     // One take per run of shots in which the same person talks on: a list that orders them apart is refused before anything is sent.
@@ -279,6 +285,8 @@ export const materials = command(
         return CONFIRM_EXIT;
       }
     }
+    // Read before the clips are made: afterwards their pictures are no longer looked at. Said once, not at every poll.
+    const pictureAdvice = await pictureTextAdvice(rt, requests, dir, productPictures, { also: anchorGiven, once: true });
     const noWait = args.flag('no-wait');
     const lang = await readProjectLang(rt, dir);
     // Only a Chinese project asks how the model takes prompts: every other language gets the English sentences either way.
@@ -311,7 +319,7 @@ export const materials = command(
       // Held: the first clip of their sitting just came in, to be looked at before they are paid for (generate/sitting.ts).
       ...(held.length ? { held: held.map((m) => ({ file: m.file, sitting: m.sitting, after: m.waitsFor, ...(m.look ? { look: m.look } : {}) })), ...(agree ? {} : { next: heldNext(held) + (r.materials.some((m) => m.pending || m.queued) ? ' ' + pendingNext(internal) : '') }) } : {}),
       credits: r.credits, chargedCredits: r.chargedCredits, ...(r.refundedCredits ? { refundedCredits: r.refundedCredits } : {}), ...(r.anchor ? { anchor: r.anchor } : {}), ...(r.toConfirm ? { toConfirm: r.toConfirm } : {}), ...(agree ?? {}),
-      generation, materials: r.materials, ...(r.notes?.length ? { notes: r.notes } : {}), ...(r.clipMusic?.length ? { clipMusic: r.clipMusic } : {}), problems: [...r.problems, ...apart, ...frameAdvice, ...groupingAdvice(requests), ...await lengthAdvice(rt, requests, dir, times), ...promptAdvice(requests)],
+      generation, materials: r.materials, ...(r.notes?.length ? { notes: r.notes } : {}), ...(r.clipMusic?.length ? { clipMusic: r.clipMusic } : {}), problems: [...r.problems, ...apart, ...frameAdvice, ...groupingAdvice(requests), ...await lengthAdvice(rt, requests, dir, times), ...promptAdvice(requests), ...pictureAdvice],
     });
     return agree ? CONFIRM_EXIT : errorsIn(r.problems) ? 2 : 0;
   },

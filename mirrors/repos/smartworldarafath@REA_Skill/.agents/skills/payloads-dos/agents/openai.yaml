@@ -1,0 +1,3 @@
+interface:
+  display_name: "Payloads: Denial of Service"
+  short_description: "Application-layer DoS & resource exhaustion resilience patterns from PayloadsAllTheThings."

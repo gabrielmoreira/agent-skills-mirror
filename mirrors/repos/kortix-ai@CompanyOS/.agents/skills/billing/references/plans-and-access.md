@@ -48,6 +48,11 @@ own workspace after a person approves it; the person must still hold
 billing writes retain their existing caller requirements, and Stripe Checkout
 and customer portal links stay on person-facing routes.
 
+A subscription can still carry a Stripe subscription schedule from the retired
+"schedule downgrade" control. Stripe refuses a cancelation change on it, so
+cancel and reactivate release the schedule first (`updateCancelation`). The
+price in effect stays; the scheduled change is gone.
+
 ## Billing plan
 
 | | Free | Credits |

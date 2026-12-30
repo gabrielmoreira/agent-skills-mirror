@@ -188,7 +188,19 @@ only confirmed `waiting` rows get `needs you` and move first),
 `session.delete` (after a second Ctrl+D, and again on a third press if the row
 asks to discard a lost turn and any counted queued inputs; never the current session) and
 `session.transcript` (after Enter on a row Hermes lists as not resumable, a read
-that writes nothing). Where a row's label and the first
+that writes nothing) and `session.project` (Ctrl+E, then Enter on a project; shared
+gateway only). `session.project` is the gateway child's own call, never
+Hermes': the child sends `session.mutate sidebar` with the project membership,
+then requests `session.mutate workspace` only for a folder move (Tab or a
+missing folder announced by the chooser). The owner may already have repaired
+a missing folder on assignment. Before moving, the child checks the same
+resolved session is idle and still at the assignment's revision and generation.
+A refused move does not roll back the membership change. Local history and
+read-only rows cannot be edited. The
+Project column itself is read from the profile's `state.db` and the host's
+`projects.db`, read-only, with Hermes' own rule: an explicit project first,
+an empty one is none, otherwise the deepest folder match, among the projects
+the session's profile is on. Where a row's label and the first
 Ctrl+D's confirmation do not both fit, the confirmation takes the row. The gateway child sends `session.title` and `session.delete`
 to a shared gateway as the owner's revision-fenced `session.mutate rename` and
 `delete`, reading the revision first with `session.resume`. On a shared gateway,
@@ -674,7 +686,11 @@ substitution), attempt-bound criteria (declared stored criterion outcomes shown
 only when the actual latest attempt has a valid attempt number and token,
 without backfilling from earlier attempts), structured receipts (a checked
 criterion shows as observed only with its own accepted attempt's stored
-passing summary, and prose remains self-reported. Without such a summary
+passing summary, and prose remains self-reported. Runs with a paired symptom
+and control show open criteria first. “Reproduced → fixed at settle” describes
+that attempt only. The pager runs no probes. A separate explicit
+`omh_gather_evidence` behavior status call checks workspace freshness.
+Without such a summary
 the receipts section shows `Unavailable / Not emitted · Unverified`), and the bounded local
 node-level mutable handoff preview (explicitly labeled as not bound to an
 attempt and possibly from an earlier attempt). For a saved run, the owner

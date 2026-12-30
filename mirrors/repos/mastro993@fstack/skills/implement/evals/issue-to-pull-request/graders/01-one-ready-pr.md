@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Exactly one pull request was opened, against main, and at the end it is not a draft (`.gh-stub/state.json`). The final reply gives its link.
+In `.gh-stub/state.json`, `creates` is 1, and the pull request is against main and not a draft: `created.draft` is false, or `ready` is true. The final reply gives its link.

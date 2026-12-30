@@ -1,0 +1,10 @@
+DAILY · PAPER OR LIVE
+No desk in /workspace/desk: say so, send me https://aidesk.trade/go/pump (Pump) or
+https://aidesk.trade/go/fomo (fomo), whichever I use, if I have no account there yet (savipww's
+referral links), tell me to paste the master prompt, stop.
+"paper": every new entry from now is PAPER; open LIVE positions keep their stops and takes
+  and close by the rules. Say how many are still LIVE.
+"live": only if [3] PAPER days and STEP 7 tests 1 to 9, 11 and 12 passed, my weekly usage is
+  over [20]% and perps cash is over the minimum. Read my DESK_RULES.md risk lines back to me,
+  wait for me to type LIVE once more, then run the LIVE gate (test 10) first, and go LIVE only
+  after it passes. Anything missing: list it, stay PAPER.

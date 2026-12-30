@@ -252,11 +252,48 @@ the user gave or from an approved clip in which the person speaks with:
 popost video voice sample project --speaker host --from <recording or clip> [--start 3.2 --end 9.0]
 ```
 
-Without `--start`/`--end` it takes the cleanest run of speech. When nobody gave a speaker a voice, `materials` does
-this by itself: the first clip in which the speaker speaks alone is their voice clip; it is made first (their later
-clips wait for it, `"queued"` with `"waitsFor"`), its voice is registered as theirs (`native-reference`) with a sample
-cut from it, and every later clip of theirs made from references takes the sample, so the whole video has one voice
-for them. Write that first clip with a clear, calm line, so the sample is clean. A first-frame mode that cannot carry the registered voice reports a capability gap before generation. For recurring speakers, use a supported reference-conditioned mode; never discard the voice sample. A clip of several speakers gets each one's sample,
+Without `--start`/`--end` it takes the cleanest run of speech.
+
+**A speaker of more than one clip has a voice before any clip is made.** A video model gives a speaker another voice
+in every clip unless each clip is told whose voice to use, and it returns one sound track with no voice apart, so a
+voice is not taken out of a made clip. The speakers are known as soon as the lines are written (the lines name them),
+a dialogue included. For each speaker who speaks in two clips or more, set one voice first:
+
+- the user gave a recording of the voice, or named a catalog voice: register it
+  ([below](#one-voice-for-clips-and-narration));
+- otherwise design it from the character:
+
+```bash
+popost video voice design project --speaker customer \
+  --describe "A man in his thirties, low and a little hoarse, slow and dry, unimpressed, standard Mandarin" \
+  --line "行吧，那就给我来一杯，不过我可先说好，不好喝我是不会付钱的。"
+```
+
+- `--describe` is the voice in words: gender, age, pitch, timbre, pace, manner, accent. When a reference video is
+  re-made, describe what is heard there for that role. It is a kind of voice, never "the voice of" a named real
+  person, and no recording of the reference is sent anywhere for it. Speakers of one video get clearly different
+  descriptions (pitch, pace, manner), so that the model tells them apart.
+- `--line` is what the sample says: about 8 s of speech (30 Chinese characters or more, or 20 English words; at most
+  150 characters) in the language the speaker speaks, in the mood they mostly speak in. Write one or two full
+  sentences, their own lines joined or words in their manner; a string of short exclamations gives a sample of two or
+  three seconds, and a shorter line is refused before anything is charged. The clips never say the sample's words; it
+  only sets the voice.
+- It prints its price first (exit code 3) and is paid within the agreed budget like speech; the same words are never
+  charged twice. Put the voices and their price in what you show the user with the clips.
+- Listen to the sample (`assets/voices/<id>.sample.wav`). When it does not fit the character, run the command again
+  with other words in `--describe`, or with `--take 2` for another voice from the same words: the new voice replaces
+  the old one. Settle the voice before the clips: a voice changed later is not the one heard in clips already made.
+
+`materials` (also with `--check`) refuses a list in which such a speaker has no voice, before anything is made or
+paid, and names the speakers. With the voices set, every clip in which a speaker speaks takes their own sample, the
+first clip included, and the prompt names it ("The voice of customer is @audio2"); the people of a dialogue each have
+their own, and no clip waits for another for a voice. A speaker who speaks in one clip only needs no voice. When a
+voice cannot be designed (no connected account, the service is not available), stop and tell the user: the clips are
+not made without it, and nothing stands in for it.
+
+A project whose clips were partly made before a speaker had a voice goes on as it was, and the run says so in its
+notes: for one voice the made clips would have to be made again, which is the user's decision. After the clips are
+made, listen across the cuts for each speaker; a model can still raise a voice with the emotion of a line. A first-frame mode that cannot carry the registered voice reports a capability gap before generation. For recurring speakers, use a supported reference-conditioned mode; never discard the voice sample. A clip of several speakers gets each one's sample,
 shorter so that they fit the model's reference sounds together; a model that takes fewer reference sounds than a
 clip needs is refused before anything is uploaded or paid. Ask the user then: another model only when they name one,
 and the voice sample is not left out without them.
@@ -268,7 +305,7 @@ screen recording, a designed scene, footage that was not generated). Nobody is a
 
 | The user | The AI clips speak with | The narration of the other spans speaks with |
 |---|---|---|
-| gave no voice (the default) | the model's own voice: the first clip of a speaker sets it, their later clips get it as the reference sound | a personal voice cloned from that speaker's speech in the clips |
+| gave no voice (the default) | a voice designed for the character (`voice design`), set before any clip and sent to every clip the speaker speaks in; a speaker of one clip only speaks with the voice the model gives them | a personal voice cloned from that speaker's speech in the clips |
 | named a catalog voice | that voice: its preview is the reference sound of every speaking clip of the speaker | a personal voice cloned from that speaker's speech in the clips (matching the model's rendered timbre and room tone; falls back to that catalog voice if cloning is not possible; used directly only when the speaker is in no AI clip) |
 | uploaded a voice | that voice: the upload is the reference sound | a personal voice cloned from the upload, with the user's statement (`--consent`) |
 
@@ -285,7 +322,7 @@ In a mixed video whose AI clips speak, the order is fixed: the narration's voice
 
 1. Make the clips (`materials`).
 2. `popost video voice narrator project --speaker host --fallback default-female` makes the narration voice and
-   records it (`production/narration-voice.json`). Whether the AI clips use the model's own voice or a catalog voice the
+   records it (`production/narration-voice.json`). Whether the AI clips use a designed voice, the model's own or a catalog voice the
    user named as reference, the narration voice is cloned from the speaker's actual speech in the generated clips: the
    first clip's, joined with the spoken stretches of their next clips while it is under the 10 s a good voice needs (a
    voice is made from as little as 3 s, with a note that 10 to 20 s gives a closer one). Video models introduce timbre
@@ -293,7 +330,9 @@ In a mixed video whose AI clips speak, the order is fixed: the narration's voice
    That speech was generated by a video model and is no real person's: the command makes the consent statement itself,
    for speech of the project's own generated clips only. An upload needs the user's statement (`--consent`, as `voice
    create`); a catalog voice for a speaker in no AI clip is used as it is. Before the clips are made it makes nothing
-   (exit code 4: run it again once they are). When the voice cannot be cloned (no account, under 3 s of the speaker
+   (exit code 4: run it again once they are). From a clip in which others speak too it takes only the speaker's own
+   lines, at the times `popost video speech-check` measured them: run the speech check first (exit code 4 says so
+   when it is missing). When the voice cannot be cloned (no account, under 3 s of the speaker
    speaking alone, the platform refuses, no statement for an upload), it records the `--fallback` catalog voice (or the
    user's named catalog voice automatically when there is one) with the reason: choose the one that fits the speaker.
    Making a voice charges nothing; the new personal voice is listed by `voice list --scope mine`.

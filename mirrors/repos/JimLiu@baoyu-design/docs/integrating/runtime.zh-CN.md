@@ -85,7 +85,7 @@ kit 启动的 daemon 会比你的应用活得久：别的应用和打开着的�
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.40.3' },
+  runtime: { dir: runtimeDir, version: '0.40.5' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -146,7 +146,7 @@ app.on('before-quit', (event) => {
 });
 ```
 
-收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，`daemon.lock` 里写的进程号现在属于另一个程序时也一样：只有那个进程在 `daemon.json` 写的端口上监听，或者还没写出自己的 `daemon.json`、正在启动的一分钟之内，锁才算被占着。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
+收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，`daemon.lock` 里写的进程号现在属于另一个程序时也一样：只有那个进程在 `daemon.json` 写的端口上监听，或者还没写出自己的 `daemon.json`、正在启动的一分钟之内，锁才算被占着。几个应用同时启动 daemon 时（它们共用的那个 daemon 结束后就会这样），只有一个拿到锁；其余的进程会退出，`ensureDaemon` 会等到正在运行的那个 daemon，并返回它。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
 
 **类型服务器。** daemon 以子进程方式、用它自己的可执行文件启动内置类型的服务器。daemon 运行在 Electron 进程里时，这个可执行文件是 Electron helper 或你的应用，不能当作 Node 启动，所以 daemon 改为在自己进程的 worker thread 里运行它们。它根据自己是怎样运行的来决定，不启动任何东西：
 

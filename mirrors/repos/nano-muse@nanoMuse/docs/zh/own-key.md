@@ -52,6 +52,8 @@ Android、iPhone 和桌面版都在 设置 → 模型 配置；网页控制台�
 | WorldRouter | ● | | | | 海外 | [worldrouter.ai](https://www.worldrouter.ai/dashboard/api-keys) |
 | AI/ML API | ● | | | | 海外 | [aimlapi.com](https://aimlapi.com/app/keys) |
 | Hopscotch | ● | | | | 海外 | [hopscotchlabs.ai](https://platform.hopscotchlabs.ai/keys) |
+| Ainestra Cloud | ● | | | | 海外 | [ainestracloud.com](https://ainestracloud.com) |
+| HaryAI | ● | | | | 海外 | [haryai.com](https://haryai.com/zh/dashboard) |
 | Ollama / LM Studio / vLLM（本机） | ● | | | | 都可以 | 不需要 key |
 
 视频一栏只有百炼，是因为 nanoMuse 当前接入的是百炼视频 API（程序调用服务的接口）。其他厂商的视频模型使用各自的任务接口，本轮尚未接入。图片方面，OpenRouter 使用 Image API，例如 `openai/gpt-image-2`；Gemini 使用 `gemini-2.5-flash-image`。
@@ -89,6 +91,8 @@ Android、iPhone 和桌面版都在 设置 → 模型 配置；网页控制台�
 - **WorldRouter**。 从 [worldrouter.ai/dashboard/api-keys](https://www.worldrouter.ai/dashboard/api-keys) 获取 key，预付费，一把 key 访问 GPT、Claude、Gemini、DeepSeek、GLM 等模型（[文档](https://www.worldrouter.ai/docs)）。地址为 `https://inference-api.worldrouter.ai/v1`。模型 id 见 [worldrouter.ai/models](https://www.worldrouter.ai/models)，默认是 `deepseek-v4-flash`，也可选列表内其他 id。此处只通过 OpenAI 格式提供对话。
 - **AI/ML API**。 从 [aimlapi.com/app/keys](https://aimlapi.com/app/keys) 获取 key，按量计费，一把 key 访问 GPT、Claude、Gemini、DeepSeek、Qwen、GLM 等模型（[文档](https://docs.aimlapi.com)）。地址为 `https://api.aimlapi.com/v1`。模型 id 带厂商名，以 `https://api.aimlapi.com/v1/models` 为准（公开，不需要 key；`type` 为 `openai/chat-completions` 的是对话模型），默认是 `deepseek/deepseek-v4-flash`，也可选列表内其他对话模型 id。此处只通过 OpenAI 格式提供对话。
 - **Hopscotch**。在 [Hopscotch](https://platform.hopscotchlabs.ai/keys) 申请 key，仅用于对话。对话请求经由 `https://api.hopscotchlabs.ai/v1` 转发给所选模型的服务商。默认模型是 `z-ai/glm-5.3`。用 key 访问 `https://api.hopscotchlabs.ai/v1/models` 查看模型列表，填写时请保留「服务商/模型」的完整 id。部分模型不接受 nanoMuse 发送的 `temperature` 参数，遇到这个报错时可切回默认模型。详见[接入说明](https://docs.hopscotchlabs.ai/integrations/overview)。
+- **Ainestra Cloud**。在 [Ainestra Cloud](https://ainestracloud.com) 申请 key，仅用于对话。你的消息和上下文会经由 `https://api.ainestracloud.com/v1` 转发给所选模型的服务商（[隐私政策](https://ainestracloud.com/privacy/)）。默认模型是 `deepseek-v4-pro`。用 key 访问 `https://api.ainestracloud.com/v1/models` 查看模型列表。详见[接入文档](https://docs.ainestracloud.com/getting-started/overview/)。
+- **HaryAI**。在 [HaryAI](https://haryai.com/zh/dashboard) 申请 key，仅用于对话，费用从预付余额扣除。你的消息和上下文会经由 `https://api.haryai.com/v1` 转发给所选模型的服务商（[隐私政策](https://haryai.com/zh/legal/privacy)）。默认模型是 `deepseek-flash`。用 key 访问 `https://api.haryai.com/v1/models` 查看模型列表，选择对话模型。详见 [API 文档](https://haryai.com/zh/docs/api)。
 
 **将 key 填入 nanoMuse**。
 
@@ -120,11 +124,15 @@ Android 从设置顶部卡片进入 设置 → 模型，iPhone 从设置第一�
 
 **主动点击才会执行 Cloud 重试**。 某轮请求失败后，已登录用户的错误卡片会提供「这次改用 nanoMuse Cloud」。点击后只用账号模型重跑这一轮，不修改任何模型配置。这个按钮与模型组自动路由无关，如果手机的模型组包含 Cloud 模型，组路由仍可能自动选到它。图片、视频失败没有 Cloud 重试，需要修复或更换自己的媒体服务商后重试。
 
-**模型组可能自动切换模型**。 Android、iPhone 的聊天如果绑定模型组，出错后可尝试同组的其他可用成员，候选只来自该组，不来自全部服务商。限流可能直接触发下一次请求改用另一个成员，无需先确认。它与 Cloud 重试按钮是独立机制。
+**服务繁忙时要等多久**。遇到临时故障，Android 和 Windows 客户端会在当前模型上最多重试五次，没有缩短等待时间或减少重试次数的设置。中继服务器也可能排队或向上游重试。只要请求还在处理中，这两种状态都不会触发模型切换。自建中继服务器也受上游服务商的限制。
+
+不想继续等待，可以停止任务，换用自己的 key 对应的模型再发送。桌面版不会自动切换模型。主要聊天和新聊天在「设置 → 模型 → 对话」中更换，已有旁聊在该聊天的模型选择器里更换。
+
+**手机上的模型组**。Android 和 iPhone 可以在请求出错后自动尝试所选组内的其他模型，无需再次确认。在 Android 聊天的模型选择器中，点击「模型分组」旁的「编辑」，打开或新建一个组，选择「回退」。将 nanoMuse Cloud 的对话模型放在第一位，用自己 key 的对话模型放在第二位。返回聊天，选中这个组。
 
 | 聊天模型组设置 | Android | iPhone |
 | --- | --- | --- |
-| 默认 | 限流错误和被识别为 5xx 的服务商错误可以触发切换；可重试的网络和服务器错误会先在当前模型上重试。 | 限流、无效 key 和服务商拒绝可以立即触发切换；网络及暂时性的服务器错误在当前模型重试用尽后也可以切换。 |
+| 默认 | 限流（429）、服务器错误（5xx）、服务繁忙或网络故障等临时错误可以触发切换。能重试时先重试当前模型。 | 限流、无效 key 和服务商拒绝可以立即触发切换；网络及暂时性的服务器错误在当前模型重试用尽后也可以切换。 |
 | 始终 | 其他错误也可以触发切换；如果错误适合在当前模型重试，会先重试。 | 其他错误也可以立即触发切换，跳过通常在当前模型上的重试。 |
 
 模型组设置目前没有「关闭」选项。要固定使用一个模型，可以创建只含该模型的组；Android 也可直接选具体模型，而不选组，这会移除组内备用链。其他模型仍可保留供别的聊天使用。自动切换会改变该聊天的当前模型，重新打开后也可能继续沿用，使用时请核对聊天显示的模型和服务商。

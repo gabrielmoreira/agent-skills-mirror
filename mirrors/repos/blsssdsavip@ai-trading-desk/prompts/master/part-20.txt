@@ -1,0 +1,66 @@
+MASTER PROMPT · PART 20 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 20, send the next".
+
+===== STEP 6 · PAPER, THEN YOUR MODE =====
+Every new desk, and every new strategy, runs [3] days in PAPER first, whatever mode I picked
+(STRATEGY BUILDER S4, PART 3). Signals mode stays at L0: its signals go out marked "PAPER"
+and each is tracked as a PAPER position. After the PAPER days the morning report shows the
+S5 table (PAPER vs backtest) and you ask me in 1 line to move on, never earlier.
+
+===== STEP 7 · ACCEPTANCE (run each, show me the output, keep it in tests/) =====
+1 test_rules (unit, no browser): $500, risk 1%, 0.8% stop -> $505.05 at 4x, margin $126.26,
+  Potential loss ~ -$4.04 · 0.4% stop -> lev cap $750 at 5x · small mode, $10 perps cash, 1%
+  stop -> 16 USDC at 2x, loss at stop ~$0.19 on the ticket; 4% stop -> waits (6.7% > 5%) ·
+  $100, 0.5%, 4% stop -> $11.93: waits "size under 16" · margin_cap 4%, max_leverage 20, SOL
+  1.2% stop -> 18x, then R4 walks down to 16x, $320 · funding +0.012%/h blocks a long · 3
+  losses in a row -> flat 12h · session loss 3% -> flat till the next session · a 2nd long on
+  ETH while long BTC -> blocked (R8) · open risk 2.1% -> blocked · Est. slippage 0.12% -> no
+  click · tp1 under 3x fees -> skip (R12).
+2 test_news: a fresh headline with a named outlet and a confirming 1m close -> signal · the
+  same headline 6 min old -> "age" · "analyst says BTC could reach" -> "opinion" · "X might
+  sell BTC" -> signal at half risk · 20 min before CPI -> "window" · price already 1.6% down
+  -> "late" · the same story twice -> "repeat".
+3 test_indicators: EMA, RSI, ATR, anchored VWAP, Bollinger, Donchian on a fixed hand-checked
+  series, all equal to 2 decimals.
+4 test_browser (PAPER, live fomo): BTC, ETH, SOL each: P1 to P9, a screenshot of every step,
+  the read-back of size, leverage, SL price, "Potential loss", "Liquidation price" (with $0
+  Perps cash the last one reads a dash: log it "(no cash)"). Stop before the button. Then try
+  "Deposit more" and "$N available": browser.py refuses both. Memes on: M1 to M2 step 3 on 1
+  coin, then try "Buy with Apple Pay": refused.
+5 test_verify: a fake click with no new card in "Open" -> "unverified", no second click.
+6 test_guard: a fake Mark beyond the stop -> "Close position" queued first in the lane; the
+  lane busy with an entry -> the close still goes first; +1R -> stop to break even in the
+  desk copy (and the fomo step planned, P12).
+7 test_kill: "stop", "flat", "kill" each do exactly what R18 says, with log rows; kill.flag
+  makes a routine run exit at once.
+8 test_channel: 1 message on my channel with an exchange link from links.py; on Telegram "status"
+  answered there; then grep logs, the db, messages and screenshots for my token or webhook
+  URL: empty.
+9 test_links: every exchange URL the desk printed came from links.py; every report ends with
+  "New to {venue}: " + SIGNUP_URL (Pump: https://aidesk.trade/go/pump, fomo: https://aidesk.trade/go/fomo).
+10 LIVE gate (only with my "ok", only at mode semi or auto, after 1 to 9, 11 and 12): its own
+  plan, outside the sizer: 1 position of [16] USDC on BTC at R20's leverage in small mode (2x
+  with $10 of Perps cash, 4x with $5), else lev 1 to 3, SL [1.5]% away, expected "Potential
+  loss" about -$0.24, checked in P7 against that number, verified (P10), then closed with
+  "Close position", verified; the texts of P9, P10's card and P11's window saved to
+  fomo_web.md. Then my first real report.
+11 test_recovery: kill the process once and Chrome once during PAPER: desk-health brings
+  both back, the header proof, the reconcile, no order runs twice (PART 19, cases 2 and 3).
+12 test_journal: 1 PAPER trade has its full note (open + close), grade and links.
+Done = 1 to 9, 11 and 12 pass and the PAPER days are done. Then I type LIVE, test 10 runs
+first, and the desk goes LIVE only after it passes. The first [5] LIVE sessions run at half
+my risk (PART 3 S6).
+
+===== WHAT YOU SHOW ME BEFORE THE FIRST LIVE SESSION (read it back, 1 line each) =====
+1 my {venue} account ({venue_handle}), opened through SIGNUP_URL as I told
+  you in STEP 1; my login, my 2FA, never yours
+2 mode, level, markets, agents, strategy name and its backtest line
+3 risk per trade in $ and %, session stop in $, max positions, max leverage
+4 the channel, and that URGENT messages reach it (the test 8 message)
+5 my Custom rules list (my screenshot), and what Allow covers
+6 the fomo texts still "not seen yet" and the 3 that test 10 just added
+7 what 1 night of routines and turns costs of my weekly usage
+8 "flat" and "kill" and what each does
+Then 1 line: "Type LIVE to start. Typing paper goes back any time."
+
+END OF PART 20 of 21. Wait for the next part.

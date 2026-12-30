@@ -101,7 +101,7 @@ Motion 可接收 `#page-<id>`、`#version-<id>`、`#watch` 和 `#t2.5` 这样的
 | 消息 | 方向 | 字段 | |
 | --- | --- | --- | --- |
 | `embed_input` | 页面 → Shell | `input`（不超过 256 KB 的 JSON，`MAX_EMBED_INPUT_BYTES`；或 `null`） | 每次 `shell_hello` 之后，以及输入改变时 |
-| `embed_size` | Shell → 页面 | `height`（像素，最多 `MAX_EMBED_HEIGHT`；或 `null`：占满给它的高度） | 被嵌页面报告时 |
+| `embed_size` | Shell → 页面 | `height`（像素，最多 `MAX_EMBED_HEIGHT`，`null` 表示占满可用高度）。高度为数值时可附带 `tall`。`shape` 是内容的高宽比，须大于零。`across` 是左右留白之和，`room` 是可用高度，均以框宽为单位。三个字段都须是有限数，否则忽略整条提示。 | 被嵌页面报告时 |
 | `embed_emit` | Shell → 页面 | `data`（不超过 64 KB 的 JSON，`MAX_EMBED_EMIT_BYTES`） | 被嵌页面发出时 |
 | `embed_part` | Shell → 页面 | `found`（布尔） | 地址指的那部分不在时发 `false`，回来时发 `true` |
 
@@ -194,7 +194,7 @@ daemon 换了端口时，框架里的旧 Shell 没法自己恢复：`on('state')
 | `onViewEnded({ artifact, place, unsaved })` | `view_ended`；只在用传输对象时，一次：该要一个新视图了。认领回来的视图不会触发它，而是再次 `ready`（`onReady`） |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | `model_use` 消息（顶栏隐藏、已声明宿主） |
 | `onModelNotice({ artifact, source, scope })` | `model_notice` 消息（顶栏隐藏、已声明宿主） |
-| `capture()`、`saveThumbnail(jpeg, artifact)` | 缩略图：就绪 2 秒后一次，之后位置变化时最多每分钟一次 |
+| `capture()`、`saveThumbnail(jpeg, artifact)` | 缩略图：就绪 2 秒后一次，之后位置变化时最多每分钟一次；守护进程留下第一张拍到作品内容的 |
 | `onError(error)` | 某个回调或缩略图失败 |
 | `window` | 监听的窗口 |
 

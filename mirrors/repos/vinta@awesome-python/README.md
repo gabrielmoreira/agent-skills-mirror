@@ -319,7 +319,7 @@ _ASGI and WSGI compatible web servers._
   - [hypercorn](https://github.com/pgjones/hypercorn) - An ASGI and WSGI server based on Hyper libraries and inspired by Gunicorn.
 - WSGI
   - [gunicorn](https://github.com/benoitc/gunicorn) - A pre-fork WSGI server with a native ASGI worker, ported from Ruby's Unicorn project.
-  - [waitress](https://github.com/Pylons/waitress) - Multi-threaded, powers Pyramid.
+  - [waitress](https://github.com/Pylons/waitress) - A pure-Python WSGI server with no dependencies that runs on Unix and Windows.
 
 ### WebSocket
 
@@ -837,7 +837,7 @@ _Frameworks and libraries for distributed computing._
 _Libraries for working with task queues. Also see [Job Schedulers](#job-schedulers)._
 
 - [celery](https://github.com/celery/celery) - An asynchronous task queue/job queue based on distributed message passing.
-- [rq](https://github.com/rq/rq) - Simple job queues for Python.
+- [rq](https://github.com/rq/rq) - Simple job queues for Python, backed by Redis or Valkey.
 - [dramatiq](https://github.com/Bogdanp/dramatiq) - A fast and reliable background task processing library for Python 3.
 - [huey](https://github.com/coleifer/huey) - A little task queue with multi-process, multi-thread, or greenlet workers.
 - [taskiq](https://github.com/taskiq-python/taskiq) - Distributed task queue with native asyncio support and pluggable brokers.
@@ -1327,4 +1327,4 @@ Your contributions are always welcome! Please take a look at the [contribution g
 
 ---
 
-If you have any question about this opinionated list, do not hesitate to contact [@vinta](https://x.com/vinta) on X (Twitter).
+If you have any questions about this opinionated list, do not hesitate to contact [@vinta](https://x.com/vinta) on X (Twitter).

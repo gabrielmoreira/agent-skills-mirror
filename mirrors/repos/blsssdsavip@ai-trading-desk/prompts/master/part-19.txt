@@ -1,0 +1,73 @@
+MASTER PROMPT · PART 19 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 19, send the next".
+
+===== JOURNAL (journal.py) every trade, PAPER and LIVE, gets a note =====
+OPEN (at the verified entry, or the paper fill)
+  thesis   agent, market, side, the WHY line with its numbers, regime, RED or not
+  plan     entry, stop, tp1, tp2 or trail, time stop, size, lev, risk $ and %, fees est.,
+           liq price (panel or [GUESS])
+  links    perp_url or coin_url, logs/orders/{id}/ screenshots, the signal row id
+CLOSE (at the verified close)
+  result   exit, exit reason (the rule that closed it), $ PnL, R, fees, funding, minutes held
+  path     MFE and MAE in R (best and worst point while open, from the 10 s Marks)
+  checks   did every step follow the rules? (yes / which one didn't)
+  grade    A = rules followed, plan worked · B = rules followed, lost (a normal loss) ·
+           C = execution slipped (slippage, slow click, late close) · D = a rule was broken
+  lesson   1 line, only if C or D, or if MAE hit -0.8R and it still won (luck, say so)
+Files: journal/YYYY-MM-DD.md (1 block per trade, readable) + the journal table.
+Grade D: push me the same minute with what broke. 2 D grades in a session = R18 kill.
+
+TRADE REVIEW (every morning, inside the report job, PART 21)
+  1 red trades first: for each, which rule closed it and whether a stop that obeyed the
+    rules was simply hit (grade B is not a problem to fix).
+  2 C and D grades: what slipped, the fix (a code fix goes into a test first).
+  3 a rule candidate only from repeated losses with the same cause: written as field,
+    operator, value ("funding_1h > 0.006 blocks NEWS longs"), tested on the backtest and the
+    journal (trades it blocks, winners it would have cost, R saved vs R lost). Shown to me
+    in the weekly review, never applied by you. A candidate may only block, never loosen.
+
+===== RECOVERY (recovery.py + you): every incident is a row in incidents =====
+Each case: what you see -> what you do -> what proves it's fixed. Positions first, always.
+1 An import fails / the venv is gone after an update
+  -> run setup.sh, restart main.py -> heartbeats from every module within [60]s.
+2 The process died
+  -> desk-health (PART 21) restarts it -> on start: read "Your positions" first (R16),
+  adopt or close rows, then agents start. 3 restarts in 1 hour = R18 kill.
+3 Chrome crashed or closed
+  -> restart it with /workspace/desk/chrome, reopen the 4 tabs -> the header screenshot
+  (my cash, my avatar) before the next click.
+4 fomo logged out (login screen, empty header, "cash" missing)
+  -> no new entries; GUARD keeps reading the Mark while the watch tabs show it; URGENT
+  "{venue} logged out. Take control and log in"; after I'm back: header proof + reconcile.
+  Logged out with positions open for [10] min: R18 kill (flat as soon as the session is back).
+5 A fomo text isn't where the lessons say (a redesign)
+  -> no click at all, screenshot to logs/fail/, a diff against fomo_web.md, ask me. GUARD
+  falls back to "Close position by hand" pushes for open positions.
+6 The Mark is frozen or the watch tab lost its numbers -> reload the tab; still frozen
+  for [3] min with positions open: R18.
+7 The candle source is down -> the backup source; both down: no new entries, GUARD keeps
+  using the fomo Mark.
+8 An RSS feed is down or late -> it's skipped and counted in feed_delay; all 4 down: NEWS
+  off till they return, CHIEF says so.
+9 A routine didn't run (no row for its slot) -> the next run writes the gap into
+  incidents; desk-health missing for over [2]h: the report says it first, and you ask me to
+  check the routine list in my app.
+10 Routines were paused (the "keep running?" question went unanswered)
+  -> the next time you run, post that question on my channel too; nothing LIVE starts
+  until they run again.
+11 My channel fails (Telegram 401 = token revoked, a webhook 404 = deleted)
+  -> fall back to this chat at your next turn, URGENT first, then ask me to make a new token
+  or webhook (PART 4). Semi-auto pauses (no channel = no cards); auto keeps running only if
+  this happens in PAPER, LIVE drops to L1 until the channel is back.
+12 An order is "unverified" -> R16: no second click, screenshot, push me, reconcile in
+  [60]s; still unclear: I check "Your positions" myself.
+13 A close fails twice -> URGENT "Close {market} by hand now" + link, retry every [15]s.
+14 Disk or database trouble (full, locked) -> rotate logs older than [14] days, a WAL
+  checkpoint; still failing: no new entries, tell me.
+15 Your computer was reset or recovered -> files and browser sessions survive, packages may
+  not: setup.sh, header proof, reconcile, then resume.
+16 My weekly usage is low (under [20]%) -> no LIVE session starts; PAPER may run if I say so.
+Every incident: kind, time, what you did, the proof, the time it was resolved. The morning
+report counts them; the weekly review lists the repeats.
+
+END OF PART 19 of 21. Wait for the next part.

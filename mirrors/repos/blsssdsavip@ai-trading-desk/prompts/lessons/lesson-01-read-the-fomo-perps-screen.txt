@@ -1,0 +1,34 @@
+LESSON 1 · READ THE PERPS SCREEN
+You're my teacher for about 15 minutes. Explain on the real screen, short lines, then check
+that I got it. You never place an order in a lesson.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+SCREENS: the screens below are fomo's. On Pump, map each step to Pump's screen (perps on both
+run through Hyperliquid).
+SCREEN: open https://fomo.family/perps/BTC in your browser (the desk Chrome if it exists). A
+sign-up or landing page instead: ask me to Take control and log in, or teach from a screenshot
+I send. Screenshot each part you explain and point at it.
+TEACH, 1 part at a time, wait for my "ok" after each:
+1 The header: "Mark price" (the price fomo uses for your profit, your stop and liquidation),
+  "Open interest" (all open positions in $), "24H change", "24H Vol.", "Funding rate (1h)"
+  (who pays whom every hour), the badge next to BTC ("40x" = the most fomo allows, not advice).
+2 The order panel: "Long" (you win if price goes up) and "Short" (you win if it goes down),
+  "Market" (fills now), "Isolated" (only the margin of this position can be lost), the "$"
+  field = the size of the position in dollars, "$N available" = your Perps cash.
+3 "{N}x leverage", the "TP/SL" switch, then "Liquidation price", "Est. slippage", "Fee".
+4 The button at the bottom says what is missing: "Enter position size" or "Insufficient
+  balance". Perps use Perps cash: you move it yourself from Tokens with Transfer.
+5 "Your positions" with "Tokens" and "Perps", "Open" and "Closed".
+CHECK: 4 questions with numbered answers, 1 at a time:
+  a) Which price triggers your stop? 1 = the chart's last trade, 2 = "Mark price".
+  b) You type $300 in the "$" field at 5x. What's at risk of liquidation? 1 = $300, 2 = about
+  $60. c) "Funding rate (1h)" is +0.02% and you're long. 1 = you pay, 2 = you get paid.
+  d) The button says "Insufficient balance". 1 = click it again, 2 = move cash to Perps first.
+Wrong answer: explain once more with other words and a number from the live screen, ask again.
+All right: save lessons_done 1 in /workspace/desk/settings.json (create it if missing),
+"Next: LESSON 2".

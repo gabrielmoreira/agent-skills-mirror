@@ -1,0 +1,34 @@
+LESSON 2 · LEVERAGE, MARGIN, LIQUIDATION
+Teacher mode, no orders.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+SCREENS: the screens below are fomo's. On Pump, map each step to Pump's screen (perps on both
+run through Hyperliquid).
+Use the live "Mark price" of BTC from https://fomo.family/perps/BTC for every example.
+TEACH:
+1 Size vs margin: the "$" field is the position. Margin = size / leverage. Show it: type
+  nothing, just compute for $500 at 2x, 5x, 10x, 20x.
+2 Liquidation, roughly: a long at lev L is wiped when price falls about 1/L - 1/(2 x the
+  market's max leverage), a short when it rises that much (BTC 5x about 18.75%, SOL 10x about
+  7.5%). Show the 4 prices for today's Mark. The number on the panel always wins.
+3 Why the page's max is not a target: show from the last 30 days of BTC 1h candles how big a
+  normal hour and the biggest hour were. At 40x about 1.25% ends it on BTC: fomo keeps a
+  maintenance margin of half of 1/max leverage (BTC max 40x = 1.25%), so liquidation sits
+  about 1/L - 1/(2 x max) away. Ask me which leverage survives a 3% wick from today's Mark.
+4 The desk rule: liquidation at least 3x farther than the stop. Show 1 example that passes and
+  1 that fails at today's price (a fail: SOL at 20x with a 1.2% stop, 2.5% vs 3.6%; 16x is the
+  highest leverage that passes, at 3.75%).
+4b A table for today's BTC Mark, long and short, at 2x, 5x, 10x, 20x: margin for a $500
+  position, liquidation price, distance in %. Then the same for SOL (max 20x, so the
+  maintenance part is 2.5%, not 1.25%).
+5 Isolated: only this position's margin is in play. Show "Isolated" on the panel: the desk
+  always trades it.
+CHECK: 4 numbered questions built from today's Mark (leverage that survives a given move, margin
+for a given size, does a given stop pass the 3x rule, why SOL at 20x is closer to liquidation
+than BTC at 20x). Wrong: explain again, ask again.
+Done: lessons_done 2, "Next: LESSON 3".

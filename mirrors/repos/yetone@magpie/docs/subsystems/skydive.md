@@ -136,6 +136,20 @@ beside them, then `ended`.
     OpenAI says so. OpenAI's own word is dropped (`tell`;
     `TestChannelOpenAtOnce`). A channel whose messages may come in any order
     waits.
+- What an engine or another client sends the bridge is bounded. An offer whose
+  section doesn't say what it is ("m=audio" alone) is refused before a socket
+  is opened for it (`describe`; `TestOfferOfHalfASection`). Answers to an end
+  that takes none wait for it, and nothing more of its is read until then
+  (`answer`; `TestAnswersWaitForTheClient`). A channel is opened once
+  (`TestChannelOpensOnce`).
+- What a session starts in the gateway's process outlives the request that
+  opened it, so net/http recovers none of it. A panic in the bridge or the
+  relay ends that session, one in a task or a transcription ends that, and
+  none ends magpie ([`internal/skydive/contain`](../../internal/skydive/contain);
+  `TestASessionThatPanicsEndsAlone`, `TestARelayThatPanicsEndsAlone`,
+  `TestAModelThatPanics`, `TestATranscriberThatPanics`,
+  `TestAnEarThatPanicsEnds`). `TestSessionsStartNothingLoose` fails when one
+  of these packages starts a goroutine without it.
 - `working` lasts while commands come and for 6s after (`atWork`).
 - Commands are done one after another. What came of them is told in events of
   up to 16 (`atOnce`): the server confirms each event with a failure in it and

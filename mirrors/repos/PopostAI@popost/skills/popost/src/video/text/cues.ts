@@ -279,3 +279,11 @@ export const buildCues = (samples: TextSample[], opts: { step: number; total: nu
   const cues = assignRoles(bare, samples, opts.fps, opts.step).sort((a, b) => a.start - b.start || a.box[1] - b.box[1]);
   return { step: opts.step, sampled: samples.length, cues };
 };
+
+/** The track without the lines read only on a cover at the start (measure/cover.ts): frames the video's first shot does not show. */
+export const withoutCoverText = (track: TextTrack, cover: number | undefined): TextTrack => {
+  if (cover === undefined) return track;
+  // One sample, frame 0: a line that goes on into the shot was seen in the next sample too.
+  const onCover = (c: TextCue): boolean => c.samples === 1 && c.start === 0 && c.end <= cover + Math.ceil(track.step / 2);
+  return track.cues.some(onCover) ? { ...track, cues: track.cues.filter((c) => !onCover(c)) } : track;
+};

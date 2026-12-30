@@ -72,9 +72,9 @@ const overlap = (a: Box, b: Box): number => {
   return w <= 0 || h <= 0 ? 0 : (w * h) / Math.min(a[2] * a[3], b[2] * b[3]);
 };
 
-/** The frame of a shot that shows its plain picture: after the transition in, before anything enters. */
-const cleanFrame = (shot: ShotMeasure, into: Boundary | undefined, out: Boundary | undefined): number => {
-  const first = into ? Math.max(shot.start, into.end) : shot.start;
+/** The frame of a shot that shows its plain picture: after the transition in (or a cover at the start), before anything enters. */
+const cleanFrame = (shot: ShotMeasure, into: Boundary | undefined, out: Boundary | undefined, cover = 0): number => {
+  const first = Math.max(into ? Math.max(shot.start, into.end) : shot.start, Math.min(cover, shot.end - 1));
   const last = (out ? Math.min(shot.end - 1, out.start) : shot.end - 1);
   const firstAppear = shot.events.filter((e) => e.kind === 'appear').map((e) => e.start).sort((a, b) => a - b)[0];
   const limit = firstAppear === undefined ? last : Math.min(last, firstAppear - 1);
@@ -143,7 +143,7 @@ export const buildDraft = async (rt: Runtime, o: DraftOptions): Promise<DraftRes
     const frames = Math.max(1, toFrames(shot.end) - start);
     const file = 'assets/' + id + '.png';
     materials.push({ id: 'pic-' + id, kind: 'image', file, note: 'placeholder: a frame of the reference' });
-    jobs.push(() => grab(rt, o.video, cleanFrame(shot, into, out), rt.path.join(o.outDir, file), size));
+    jobs.push(() => grab(rt, o.video, cleanFrame(shot, into, out, k === 0 ? m.cover?.frames : undefined), rt.path.join(o.outDir, file), size));
     const cam = shot.camera;
     const moving = cam.kind === 'move' && cam.confidence >= minConfidence;
     const camera = moving ? { ...(Math.abs(cam.zoomPerS) >= 0.005 ? { zoom: Number(cam.zoomPerS.toFixed(3)) } : {}), ...(Math.hypot(...cam.panPerS) >= 0.005 ? { pan: [Number(cam.panPerS[0].toFixed(3)), Number(cam.panPerS[1].toFixed(3))] as [number, number] } : {}) } : undefined;

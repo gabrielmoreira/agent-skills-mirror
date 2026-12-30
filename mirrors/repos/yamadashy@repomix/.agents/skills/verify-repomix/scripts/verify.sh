@@ -126,6 +126,8 @@ function closePanel(): void {
 EOF
   printf '# Sample\n\nA disposable repo for verify-repomix.\n' >"$s/README.md"
   printf '# Guide\n\nverify-marker: guide\n' >"$s/docs/guide.md"
+  # #2237: a directory-only pattern must keep a file with the same name.
+  printf 'verify-marker: docs-file\n' >"$s/src/docs"
   printf 'dist/\n' >"$s/.gitignore"
   printf 'console.log("ignored by .gitignore");\n' >"$s/dist/bundle.js"
   # Boundary inputs, each taken from the repro of a past bug (PR number in the comment).
@@ -160,6 +162,13 @@ int metrics::Counter::value() const {
 EOF
   local fixtures="$REPO_ROOT/tests/core/treeSitter/fixtures"
   cp "$fixtures/rust/declarations.rs" "$fixtures/php/declarations.php" "$s/src/"
+  cp "$fixtures/java/annotations.java" "$s/src/"
+  cp "$fixtures/c_sharp/annotations.cs" "$s/src/"
+  cp "$fixtures/dart/annotations.dart" "$s/src/"
+  cp "$fixtures/rust/annotations.rs" "$s/src/"
+  cp "$fixtures/php/annotations.php" "$s/src/"
+  cp "$fixtures/javascript/annotations.js" "$s/src/"
+  cp "$fixtures/typescript/annotations.ts" "$s/src/"
   cp "$fixtures/dart/declarations.dart" "$s/src/"
   cp "$fixtures/c/members.c" "$fixtures/cpp/members.cpp" "$s/src/"
   cp "$fixtures/java/declarations.java" "$s/src/Color.java"
@@ -189,8 +198,14 @@ EOF
 #[Route('/users')]
 function users() {}
 EOF
+  cat >"$s/Dockerfile" <<'EOF'
+# Dockerfile comment
+FROM scratch
+ENV LABEL="a # literal"
+EOF
   # #1752: shell `#` that is not a comment.
   cat >"$s/src/run.sh" <<'EOF'
+#!/bin/sh
 # shell comment that --remove-comments strips
 base=${name##*/}
 count=$#
@@ -202,7 +217,14 @@ UserData: !Sub |
   echo ready
 name: example # YAML comment
 message: {{ 'say }} "hi # there' }} # YAML comment
+category: <%= "Category #{i}" %>
+<%
+  title = "Title #{i}"
+%>
+title: <%= title %> # comment after ERB
 EOF
+  printf '%s\n' 'pomExtra := <url>https://github.com/x</url> // Scala comment' >"$s/build.sbt"
+  printf '%s\n' '{#-- note --#}' 'select 1 -- SQL comment' >"$s/src/model.sql"
   cat >"$s/src/message.lua" <<'EOF'
 local message = [[ -- keep ]] -- Lua comment
 EOF
@@ -312,9 +334,9 @@ run_case() {
   printf '%-16s exit=%s %-18s %s\n' "$name" "$code" "$mark" "$( [ -f "$out" ] && wc -c <"$out" | tr -d ' ' || echo -) bytes"
 }
 
-# Content check on a case's output: expect <case> has|lacks|twice <fixed string>.
+# Content check: expect <case> has|lacks|twice <fixed string> [out|log].
 expect() {
-  local f="$EVID/$1.out" hit=0
+  local f="$EVID/$1.${4:-out}" hit=0
   # A missing or empty output must not satisfy a `lacks` check.
   if [ ! -s "$f" ]; then
     printf '  CHECK FAILED %-9s output missing or empty: %s\n' "$1" "$f"; FAILS=$((FAILS + 1)); return
@@ -354,11 +376,29 @@ cmd_cli() {
   run_case no-security      0 - --no-security-check
   run_case config           0 - -c "$VERIFY_RUN/verify.config.json"
   run_case token-budget     1 - --token-budget 10
+  # A relative config stops remote mode after the options trace and before any clone.
+  run_case remote-redact    1 - --verbose --remote 'https://example.invalid/o/r?%74oken=verify-value&ref=main' -c relative.json
+  expect remote-redact has   '%74oken=***&ref=main' log
+  expect remote-redact lacks 'verify-value' log
   run_case ignore-wildcard  0 - --ignore '**/.*'
+  run_case ignore-directory 0 - --ignore 'docs/'
   run_case ignore-negation  0 - --ignore 'gen-*,app.ts,!gen-notes.txt,!gen-out/'
   run_case nested-gitignore 0 - --ignore '**/.gitignore'
   run_case stdin-literal    0 "$VERIFY_RUN/stdin-literal.txt" --stdin
   run_case markdown-diffs   0 - --style markdown --include-diffs
+  # Keep both edits in the copy. The clone needs a fresh edit because Git only clones commits.
+  local repos
+  repos="$(mktemp -d "$TMPDIR/git.XXXXXX")"
+  cp -R "$VERIFY_RUN/sample" "$repos/filtered"
+  git -C "$repos/filtered" config uploadpack.allowFilter true
+  GIT_ALLOW_PROTOCOL='file' git -c protocol.version=2 clone -q --filter=tree:0 "file://$repos/filtered" "$repos/partial"
+  cp "$repos/filtered/src/greet.ts" "$repos/partial/src/greet.ts"
+  printf 'src/greet.ts filter=verify-repomix\n' >"$repos/filtered/.gitattributes"
+  run_case git-partial      0 - "$repos/partial" --include-logs --include-diffs
+  run_case git-filtered     0 - "$repos/filtered" --include-diffs
+  # Keep Git offline even if host validation changes.
+  GIT_ALLOW_PROTOCOL=file run_case remote-metadata 1 - --remote 'http://[64:ff9b::169.254.169.254]/owner/repo'
+  expect remote-metadata has 'cloud instance metadata endpoint' log
   if [ "${VERIFY_REMOTE:-0}" = 1 ]; then
     run_case remote 0 - --remote https://github.com/octocat/Hello-World --style markdown
     expect remote has '## File: README'
@@ -377,6 +417,22 @@ cmd_cli() {
   expect no-security     has   'MIIBOgIBAAJBAKj34'
   expect compress        has   '⋮----'
   if [ "$label" = head ]; then
+    expect compress        has   '@Entity'
+    expect compress        has   '@SplitLocal'
+    expect compress        has   '@CommentLocal'
+    expect compress        has   '#[cfg(unix)]'
+    expect compress        has   '#[cfg(windows)]'
+    expect compress        has   '[Api] [Route("cats")]'
+    expect compress        has   '@visibleForTesting'
+    expect compress        has   '#[derive(Debug)]'
+    expect compress        has   '#[Route("/cats")]'
+    expect compress        has   '@JsKey()'
+    expect compress        has   '@Key()'
+    expect compress        lacks 'export @Key()'
+    if [ "$(grep -Fxc 'export' "$EVID/compress.out" || true)" -ne 1 ]; then
+      echo '  CHECK FAILED compress expected one standalone field named export'
+      FAILS=$((FAILS + 1))
+    fi
     expect compress        has   '@F() // init'
     expect compress        has   'export const defaults = Object.freeze({'
     expect compress        has   'private count = 0'
@@ -398,6 +454,16 @@ cmd_cli() {
   expect stdin           lacks '<file path="src/greet.ts">'
   expect git-logs-diffs  has   'docs: Update README'
   expect git-logs-diffs  has   '+export const uncommitted = true;'
+  expect git-partial     has   '+export const uncommitted = true;'
+  expect git-filtered    has   'export const uncommitted = true;'
+  expect git-filtered    has   '+new'
+  if [ "$label" = head ]; then
+    expect git-partial   has   'Skipped Git logs and sorting by change count because some objects are missing locally' log
+    expect git-partial   lacks '<git_logs>'
+    expect git-partial   lacks 'Git logs ('
+    expect git-partial   lacks 'Files are sorted by Git change count'
+    expect git-filtered  lacks '+export const uncommitted = true;'
+  fi
   expect config          has   'verify-marker: config'
   expect config          has   '## File: src/app.ts'
   expect config          lacks 'verify-marker: guide'
@@ -406,9 +472,12 @@ cmd_cli() {
   expect xml             lacks 'verify-marker: nested-draft'
   expect ignore-wildcard has   '<file path="src/app.ts">'
   expect ignore-wildcard lacks 'verify-marker: env-example'
+  expect ignore-directory has   'verify-marker: docs-file'
+  expect ignore-directory lacks 'verify-marker: guide'
   expect ignore-negation has   'verify-marker: exclude-file'
   expect ignore-negation lacks 'verify-marker: exclude-folder'
   expect ignore-negation lacks '<file path="src/app.ts">'
+  expect ignore-negation has   'Custom ignore patterns (! marks exceptions): gen-*, app.ts, !gen-notes.txt, !gen-out/'
   expect nested-gitignore has  '<file path="pkg/index.ts">'
   expect nested-gitignore lacks 'verify-marker: nested-draft'
   expect stdin-literal   has   '<file path="literal/{a,b}.ts">'
@@ -485,9 +554,22 @@ cmd_cli() {
   # shellcheck disable=SC2016 # literal command substitution in the sample
   expect remove-comments has   'V="$(sed "s/ #.*//" "$f")"'
   expect remove-comments lacks 'shell comment'
+  if [ "$label" = head ]; then
+    expect remove-comments has   '#!/bin/sh'
+    expect remove-comments has   'ENV LABEL="a # literal"'
+    expect remove-comments lacks 'Dockerfile comment'
+  fi
   expect remove-comments has   '  # embedded script'
   expect remove-comments has   "message: {{ 'say }} \"hi # there' }}"
   expect remove-comments lacks 'YAML comment'
+  expect remove-comments has   'category: <%= "Category #{i}" %>'
+  expect remove-comments has   'title = "Title #{i}"'
+  expect remove-comments has   'title: <%= title %>'
+  expect remove-comments lacks 'comment after ERB'
+  expect remove-comments has   '<url>https://github.com/x</url>'
+  expect remove-comments lacks 'Scala comment'
+  expect remove-comments has   '{#-- note --#}'
+  expect remove-comments lacks 'SQL comment'
   expect remove-comments has   'local message = [[ -- keep ]]'
   expect remove-comments lacks 'Lua comment'
   expect remove-comments has   'IO.puts(~S|# keep|)'

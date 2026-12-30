@@ -10,17 +10,17 @@ metadata:
 
 OpenKnowledge holds a team's shared knowledge in brains, each on this computer or in OpenKnowledge Cloud. This skill holds no brain's rules.
 
-A Cloud brain can also be synced to a folder on this computer. Even when you are working in that folder, read, search and change the brain only through the routes below: the synced copy can lag behind, and edits made there are not attributed to you.
+A Cloud brain can be synced to a folder on this computer. Even in that folder, read, search and change the brain only through the routes below: the copy can lag behind, and edits there are not attributed to you.
 
 ## Route
 
 - Use the `openknowledge-cloud` command. Use a compatible OpenKnowledge MCP connection, under any name, only when the command is missing or cannot reach the brain, and run each operation through one route only.
-- These cover most work; check `openknowledge-cloud --help` only for anything else:
+- Open `openknowledge-cloud --help` only for what these don't cover:
 
 ```sh
+openknowledge-cloud --brain <scope/name> exec '<shell command>'
 openknowledge-cloud brains
 openknowledge-cloud --brain <scope/name> skills list
-openknowledge-cloud --brain <scope/name> exec '<shell command>'
 ```
 
 - If a route is missing, outdated or unreachable and nothing ran, use another available compatible route to the same brain, or give the user the update or sign-in step it names. Never run sign-in yourself.
@@ -29,11 +29,11 @@ openknowledge-cloud --brain <scope/name> exec '<shell command>'
 
 ## Brains
 
-- Discover brains live with `brains` before choosing one, and pass the returned `qualifiedName` (`scope/name`) on every call. The brain names in this skill's description are hints, not the full list.
-- If a name matches several brains, a local and a Cloud one included, ask which one. A missing or revoked brain is never permission to use a similarly named one.
+- If the user or the repository's instructions give the brain as `scope/name`, pass it as `--brain` at once, without listing.
+- Otherwise, and after an account change or unknown target, list with `brains`, match what was said against `qualifiedName`, `name` and `displayName`, and pass `qualifiedName` on each call. The names in this skill's description are only hints.
+- If several brains match, a local and a Cloud one included, ask which, even if one `name` is exact. A missing or revoked brain is never permission to use a similarly named one.
 - `brains` answers in pages: while `nextCursor` is not `null`, send `{"op":{"kind":"list","cursor":"<nextCursor>"}}` (command: `brains list --op.cursor <nextCursor>`). It is whole when `complete` is `true`.
 - `complete: false` with no `nextCursor` means discovery is incomplete, not that the account has no other brains. Relay `notices` whenever present (a `complete: true` list can still carry notices, for example about a brain moved to Cloud).
-- List again after an account change, an unknown target or a new task.
 
 ## Folders
 
@@ -63,7 +63,7 @@ EOF
 - On an MCP connection, put the brain command in `command` and the text in `stdin`.
 - On Windows, write `openknowledge-cloud.cmd` for these writes, or PowerShell sends no text and empties the page. Use no double quotes in the command, or Windows runs what follows an `&` in a path: write `notes/Q\&A\ log.md`.
 - The example then works in Git Bash. In PowerShell, set `$text` to a single-quoted here-string with a space before every line, so that none can end it, and run `$OutputEncoding = [Text.UTF8Encoding]::new(); $text -replace '(?m)^ ' | openknowledge-cloud.cmd --brain <scope/name> exec -i 'cat > notes/page.md'`.
-- To show the user a page, give them the `url` on its `wrote` entry, which opens it in their browser. Plain `exec` prints the written paths without their `url`, so use `exec --json`, or `exec -i --json` with page text, for any write whose page you may show. To open it in the app instead, run `openknowledge-cloud --brain <scope/name> open '<page>'`, where `<page>` is the `wrote` path without the leading `/brain/`, keeping its file extension, such as `notes/plan.md`. Do not build page links yourself. A page with no `url` has no browser link: a local brain's pages never get one, and a Cloud brain's page lacks it when the brain's address could not be looked up in time, though the write still landed. Open it with that command, or, without the command, tell the user the brain and the page's path.
+- To show the user a page, give them the `url` on its `wrote` entry, which opens it in their browser. Plain `exec` prints the written paths without their `url`, so use `exec --json`, or `exec -i --json` with page text, for any write whose page you may show. To open it in the app instead, run `openknowledge-cloud --brain <scope/name> open '<page>'`, where `<page>` is the `wrote` path without the leading `/brain/`, keeping its file extension, such as `notes/plan.md`. Do not build page links yourself. A page with no `url` has no browser link: a local brain's pages never get one, and a Cloud brain's page can lack it although the write landed. Open it with that command, or, without the command, tell the user the brain and the page's path.
 - If a write's result is lost or unclear, read the target before doing anything else. Do not repeat a write that landed; if you still cannot tell, ask.
 - Keep ordinary local files local, and do not install a skill into every knowledge brain.
 

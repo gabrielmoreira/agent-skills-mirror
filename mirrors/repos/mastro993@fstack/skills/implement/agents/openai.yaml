@@ -1,5 +1,5 @@
 interface:
   display_name: "Implement"
-  short_description: "Build a code change test-first, verify it, and get it reviewed"
+  short_description: "Build a code change test-first, verify it, open its pull request, and follow it through CI and review"
 policy:
   allow_implicit_invocation: true

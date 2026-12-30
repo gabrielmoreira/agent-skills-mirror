@@ -6,19 +6,26 @@
 """Compute the version 1 identity of an artifact held as a folder or a ZIP archive."""
 
 import argparse
+import errno
 import hashlib
 import json
 import ntpath
 import os
 import stat
+import struct
 import sys
 import unicodedata
 import zipfile
+import zlib
 
 DOMAIN = b"degardis-artifact-identity-v1\x00"
 PREFIX = "degardis-artifact-v1:sha256:"
 MAX_LENGTH = 2**64 - 1
 CHUNK = 1 << 20
+# ZIP "version made by" hosts whose file names cannot contain a backslash:
+# MS-DOS (FAT), Windows NTFS and VFAT.
+BACKSLASH_SEPARATES = (0, 10, 14)
+UNICODE_PATH = 0x7075
 
 EXIT_OK = 0
 EXIT_USAGE = 2
@@ -42,8 +49,8 @@ exit status:
   3  no identity exists under the algorithm: an invalid or duplicate canonical name,
      an entry that is a link or not stable content, or a length beyond eight bytes
   4  the artifact could not be read or held stable: missing path, unreadable file,
-     damaged or encrypted archive, a --root that is not there, or content that
-     changed while it was read
+     damaged, encrypted or unsupported archive, a --root that is not there, or
+     content that changed while it was read
 
 examples:
   artifact-identity.py ./artifact
@@ -70,8 +77,22 @@ def unreadable(reason, detail, expected, attempt):
     return Failure(EXIT_UNREADABLE, reason, detail, expected, attempt)
 
 
+def unsupported(error):
+    return unreadable(
+        "unreadable",
+        f"cannot read the archive, which uses a ZIP feature this Python does not support: {error}",
+        "an archive that uses only features this Python supports",
+        "run with a Python that supports the feature, or extract the archive with a tool "
+        "that does and pass the folder, if such a copy is authorized",
+    )
+
+
+def composed(name):
+    return unicodedata.normalize("NFC", name)
+
+
 def canonical_name(components):
-    joined = unicodedata.normalize("NFC", "/".join(components))
+    joined = composed("/".join(components))
     for part in joined.split("/"):
         if part in ("", ".", ".."):
             raise unavailable(
@@ -116,19 +137,56 @@ class ZipEntry:
         self.size = info.file_size
 
     def read(self):
+        count = 0
         try:
             with self.archive.open(self.info) as stream:
                 while chunk := stream.read(CHUNK):
+                    count += len(chunk)
                     yield chunk
-        except (OSError, NotImplementedError):
-            raise
+        except RuntimeError as error:
+            raise unsupported(error) from None
         except Exception as error:
-            raise unreadable(
-                "damaged",
-                f"{self.info.orig_filename} cannot be decompressed: {error}",
-                "entries whose stored data decompresses to their recorded content",
-                "obtain an undamaged copy of the archive",
-            ) from None
+            raise self.damaged(error) from None
+        if count != self.size:
+            raise self.damaged(f"it holds {count} bytes where {self.size} are recorded")
+
+    def damaged(self, error):
+        return unreadable(
+            "damaged",
+            f"{self.info.orig_filename} cannot be extracted: {error}",
+            "entries whose stored data decompresses to their recorded content",
+            "obtain an undamaged copy of the archive",
+        )
+
+
+class ArchiveFile:
+    """An archive's file that keeps an error the system raised, which zipfile can report as bad data."""
+
+    def __init__(self, stream):
+        self.stream = stream
+        self.error = None
+
+    def read(self, size=-1):
+        try:
+            return self.stream.read(size)
+        except OSError as error:
+            self.error = error
+            raise
+
+    def seek(self, offset, whence=os.SEEK_SET):
+        try:
+            return self.stream.seek(offset, whence)
+        except OSError as error:
+            # An impossible position is an invalid argument, and it comes from the archive's data.
+            if error.errno != errno.EINVAL:
+                self.error = error
+            raise
+
+    def tell(self):
+        return self.stream.tell()
+
+    def seekable(self):
+        return True
 
 
 def changed(name):
@@ -152,11 +210,33 @@ def is_link(entry):
     return is_link_status(entry.stat(follow_symlinks=False))
 
 
+def shared_root(root):
+    return unavailable(
+        "duplicate-name",
+        f"two directories share the canonical name {composed(root)!r}",
+        "a --root that names one directory",
+        "report the identity as unavailable; do not choose between the directories",
+    )
+
+
+def stored_component(directory, component, root):
+    """The name a directory stores for a --root component, which it can hold in another Unicode form."""
+    wanted = composed(component)
+    try:
+        with os.scandir(directory) as listing:
+            held = [item.name for item in listing if composed(item.name) == wanted and item.is_dir()]
+    except OSError:
+        return component
+    if len(held) > 1:
+        raise shared_root(root)
+    return held[0] if held else component
+
+
 def folder_root(path, root):
     top = os.path.abspath(path)
     base = top
     for component in root.split("/") if root else []:
-        base = os.path.join(base, component)
+        base = os.path.join(base, stored_component(base, component, root))
         try:
             status = os.stat(base, follow_symlinks=False)
         except (FileNotFoundError, NotADirectoryError):
@@ -219,7 +299,9 @@ def walk_folder(root):
                 visit(item.path, names)
             elif item.is_file(follow_symlinks=False):
                 try:
-                    status = item.stat(follow_symlinks=False)
+                    # On Windows a directory listing can hold a stale size and time,
+                    # as for a hard link whose content changed through another name.
+                    status = os.stat(item.path, follow_symlinks=False)
                 except OSError as error:
                     raise unreadable(
                         "unreadable",
@@ -244,17 +326,40 @@ def folder_marks(entries):
     return sorted(("/".join(e.components), e.mark) for e in entries)
 
 
+def unicode_path(info):
+    """The name in an entry's Unicode Path extra field, if its checksum matches the stored name."""
+    stored = info.orig_filename.encode("utf-8" if info.flag_bits & 0x800 else "cp437")
+    extra = info.extra
+    while len(extra) >= 4:
+        kind, size = struct.unpack("<HH", extra[:4])
+        data, extra = extra[4:4 + size], extra[4 + size:]
+        if (kind == UNICODE_PATH and len(data) > 5 and data[0] == 1
+                and int.from_bytes(data[1:5], "little") == zlib.crc32(stored)):
+            return data[5:].decode("utf-8")
+    return None
+
+
+def zip_name(info):
+    name = unicode_path(info) or info.orig_filename
+    return name.replace("\\", "/") if info.create_system in BACKSLASH_SEPARATES else name
+
+
 def zip_entries(archive, root):
     found = []
-    prefix = root + "/" if root else ""
-    matched = False
+    wanted = composed(root)
+    depth = root.count("/") + 1
+    matched = None
     for info in archive.infolist():
-        name = info.orig_filename
-        if prefix:
-            if not name.startswith(prefix):
+        name = zip_name(info)
+        if root:
+            components = name.split("/")
+            top = "/".join(components[:depth])
+            if len(components) <= depth or composed(top) != wanted:
                 continue
-            matched = True
-            name = name[len(prefix):]
+            if matched not in (None, top):
+                raise shared_root(root)
+            matched = top
+            name = "/".join(components[depth:])
             if not name:
                 continue
         if name.endswith("/") and info.file_size == 0:
@@ -274,7 +379,7 @@ def zip_entries(archive, root):
                 "obtain an unencrypted archive",
             )
         found.append(ZipEntry(name.split("/"), archive, info))
-    if prefix and not matched:
+    if root and matched is None:
         raise unreadable(
             "root-not-found",
             f"no entry lies under {root}/ in the archive",
@@ -338,32 +443,75 @@ def compute(entries, list_names):
     return result
 
 
+def while_unchanged(path, before, mark, attempt):
+    """The attempt's result or failure, unless the artifact changed, which can cause any failure."""
+    result = failure = None
+    try:
+        result = attempt()
+    except (Failure, OSError) as error:
+        failure = error
+    if getattr(failure, "reason", None) == "unstable":
+        raise failure  # It names the entry that changed.
+    if mark() != before:
+        raise changed(path)
+    if failure is not None:
+        raise failure
+    return result
+
+
 def identify_folder(path, root, list_names):
     base = folder_root(path, root)
     entries = walk_folder(base)
-    before = folder_marks(entries)
-    result = compute(entries, list_names)
-    if folder_marks(walk_folder(base)) != before:
-        raise changed(path)
+    result = while_unchanged(
+        path,
+        folder_marks(entries),
+        lambda: folder_marks(walk_folder(base)),
+        lambda: compute(entries, list_names),
+    )
     result["store"] = "folder"
     return result
 
 
-def identify_zip(path, root, list_names):
-    mark = os.stat(path)
+def file_mark(path):
+    status = os.stat(path)
+    return status.st_size, status.st_mtime_ns
+
+
+def read_zip(path, root, list_names):
+    with open(path, "rb") as stream:
+        file = ArchiveFile(stream)
+        try:
+            result = extract_zip(file, path, root, list_names)
+        except Failure:
+            if file.error is None:
+                raise
+        if file.error is not None:
+            raise file.error
+        return result
+
+
+def extract_zip(file, path, root, list_names):
     try:
-        with zipfile.ZipFile(path) as archive:
-            result = compute(zip_entries(archive, root), list_names)
-    except zipfile.BadZipFile as error:
+        with zipfile.ZipFile(file) as archive:
+            return compute(zip_entries(archive, root), list_names)
+    except NotImplementedError as error:
+        raise unsupported(error) from None
+    except (zipfile.BadZipFile, UnicodeDecodeError, OSError) as error:
         raise unreadable(
             "not-an-archive",
             f"{path} is not a readable ZIP archive: {error}",
             "a folder or a ZIP archive",
             "pass the artifact's folder, or a ZIP archive of it",
         ) from None
-    after = os.stat(path)
-    if (after.st_size, after.st_mtime_ns) != (mark.st_size, mark.st_mtime_ns):
-        raise changed(path)
+
+
+def identify_zip(path, root, list_names):
+    result = while_unchanged(
+        path,
+        file_mark(path),
+        lambda: file_mark(path),
+        lambda: read_zip(path, root, list_names),
+    )
     result["store"] = "zip"
     return result
 
@@ -419,6 +567,15 @@ def relative_root(value):
     return root
 
 
+def report(failure):
+    print(json.dumps({"identity": None, "reason": failure.reason, "detail": failure.detail}))
+    print(
+        f"artifact-identity.py: {failure.detail}. Expected {failure.expected}. Try: {failure.attempt}.",
+        file=sys.stderr,
+    )
+    return failure.status
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="backslashreplace", newline="\n")
@@ -431,22 +588,21 @@ def main(argv=None):
     try:
         result = identify(arguments.path, root, arguments.entries)
     except Failure as failure:
-        print(json.dumps({"identity": None, "reason": failure.reason, "detail": failure.detail}))
-        print(
-            f"artifact-identity.py: {failure.detail}. Expected {failure.expected}. Try: {failure.attempt}.",
-            file=sys.stderr,
-        )
-        return failure.status
+        return report(failure)
     except OSError as error:
-        detail = f"cannot read the artifact: {error.strerror or error}"
-        print(json.dumps({"identity": None, "reason": "unreadable", "detail": detail}))
-        print(f"artifact-identity.py: {detail}. Try: check the path and read permission.", file=sys.stderr)
-        return EXIT_UNREADABLE
+        return report(unreadable(
+            "unreadable",
+            f"cannot read the artifact: {error.strerror or error}",
+            "an artifact whose files can all be read",
+            "check the path and read permission",
+        ))
     except RuntimeError as error:
-        detail = f"cannot read the archive: {error}"
-        print(json.dumps({"identity": None, "reason": "unreadable", "detail": detail}))
-        print(f"artifact-identity.py: {detail}. Try: obtain an unencrypted, undamaged archive.", file=sys.stderr)
-        return EXIT_UNREADABLE
+        return report(unreadable(
+            "unreadable",
+            f"cannot read the artifact: {error}",
+            "an undamaged folder or an undamaged, unencrypted ZIP archive",
+            "obtain an undamaged, unencrypted copy of the artifact",
+        ))
     print(json.dumps(result))
     return EXIT_OK
 

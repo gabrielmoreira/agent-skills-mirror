@@ -34,7 +34,9 @@ says what, where, why and how to settle it) and `ref/timeline.md` (the beats: th
 said or shown, numbered from 0; one line per shot). A line `Frame:` in REFERENCE.md means the shots show their content
 inside one constant frame (a ground, a border): it gives the box of the content and what to build; `Black bars:` means
 a picture of other proportions with bars around it; when it says the captions or a title sit on the black, every shot
-keeps the picture in that box, or the captions end up over it.
+keeps the picture in that box, or the captions end up over it. `Cover:` means the post opens on its cover picture for a
+few frames: it is no shot, is never re-made and never gets a clip; take pictures and spans of the opening from the frame
+it names on. When the user wants a cover for their post, it is a picture of its own beside the video.
 
 Then, before you write any plan, open every picture: `ref/opening.jpg`, then for each shot NN `ref/shots/NN-frames.jpg`
 with `ref/shots/NN.md` (colours, texts and where they sit, motion events), and every `ref/transitions/NN.jpg`. The labels
@@ -118,7 +120,12 @@ what the re-make does with a voice:
 
 The program decides `none`, `unknown` and `fragments` (words heard for less than 15% of the length, in phrases of 4
 syllables or fewer on average). Whether heard words are narration, said on camera or sung it cannot hear:
-`Speech kind: unconfirmed` means you decide it from the frames.
+`Speech kind: unconfirmed` means you decide it from the frames. When the sound analysis heard people say the lines, the
+program decides nothing, however few and short they are, and says so: a sketch of a few lines over a beat is a script
+that people say (`on-camera`), not `fragments`. Music under the speech changes nothing of this, with one case to look
+for: when the analysis also heard a singer, people may only move their lips to the song, and those words are `sung`.
+Only a few short phrases in music with a singer get `sung` by default (the line says "a default from the sound
+analysis"); spoken words over a beat always wait for your look.
 
 ```bash
 popost video speech-kind show ref

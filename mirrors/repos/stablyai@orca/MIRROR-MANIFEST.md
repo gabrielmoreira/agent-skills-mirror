@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `stablyai/orca` — 26 default patterns, 6 followed patterns, 28 file(s) materialized.
+Mirror of `stablyai/orca` — 26 default patterns, 6 followed patterns, 29 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `stablyai/orca` — 26 default patterns, 6 followed patterns, 28 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 6 |
-| Files         | 28 |
+| Files         | 29 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -86,12 +86,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`src/renderer/src/store/AGENTS.md`](src/renderer/src/store/AGENTS.md) |
 | 21 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
 | 22 | ✓ | [`tests/e2e/AGENTS.md`](tests/e2e/AGENTS.md) |
-| 23 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
-| 24 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
-| 25 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
-| 26 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
-| 27 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| 28 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
+| 23 | ✓ | [`tests/tools/native-chat-lab/AGENTS.md`](tests/tools/native-chat-lab/AGENTS.md) |
+| 24 | → | [`docs/agents-md-refs/component-fixtures.md`](docs/agents-md-refs/component-fixtures.md) |
+| 25 | → | [`docs/agents-md-refs/cross-platform-support.md`](docs/agents-md-refs/cross-platform-support.md) |
+| 26 | → | [`docs/agents-md-refs/git-workflow.md`](docs/agents-md-refs/git-workflow.md) |
+| 27 | → | [`docs/agents-md-refs/test-antipatterns.md`](docs/agents-md-refs/test-antipatterns.md) |
+| 28 | → | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| 29 | → | [`docs/STYLEGUIDE.md`](docs/STYLEGUIDE.md) |
 
 ---
 

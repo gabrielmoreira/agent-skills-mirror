@@ -1,7 +1,7 @@
 ---
 title: Claim provenance
 applicability:
-- When the work depends on preserving, for later reviewers, evidence that settled a field claim and will not otherwise remain reachable
+- When the work depends on evidence for a field claim that the source records or must record
 ---
 
 An author's assertion that a claim was verified is not new evidence for that claim. Preserve what a later reviewer can independently inspect: an authorized source-controlled reference, an immutable or versioned locator, a content digest for a preserved record, or an approval/attestation whose issuer has authority over the proposition. If none can remain inspectable, the later reviewer must treat the claim as unverified rather than inherit today's confidence.

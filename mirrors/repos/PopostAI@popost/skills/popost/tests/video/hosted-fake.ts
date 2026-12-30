@@ -101,6 +101,9 @@ export interface FakeOptions {
   limitFirstRead?: number;
   /** POST /voices refuses with this code. */
   voiceRefusal?: string;
+  /** What one designed voice costs (default 2); designRefusal: the platform does not take the description or the line. */
+  designPrice?: number;
+  designRefusal?: boolean;
   /** The account's balance at the start (GET /me); unset, GET /me is not answered and the balance is unknown. */
   balance?: number;
   /** Credits one line of speech costs. Default 1. */
@@ -296,6 +299,16 @@ export const fakePlatform = (o: FakeOptions = {}) => {
       if (!spoken.has(key)) void (spoken.add(key), charge(speechPrice));
       if (o.dropSpeech?.includes(speeches)) throw droppedConnection();
       return ok({ audioUrl: AUDIO + '/speech.wav', chargedCredits: speechPrice, words: o.speechWords });
+    }
+    if (path === '/voices/design') {
+      const credits = o.designPrice ?? 2;
+      if (request.method === 'GET') return ok({ credits });
+      if (o.designRefusal) return refuse('INVALID_REQUEST', 'A voice could not be made from this description or this line. Describe the voice in other words, or shorten the line, and try again. Nothing was charged.');
+      if (credits > Number(body?.maxCredits)) return refuse('VOICE_CREDIT_LIMIT', 'The price is above maxCredits.', 402);
+      // One operation key is charged once.
+      const key = 'design:' + String(body?.operationKey);
+      if (!spoken.has(key)) void (spoken.add(key), charge(credits));
+      return ok({ audioUrl: AUDIO + '/designed.wav', seconds: 5, chargedCredits: credits });
     }
     if (path === '/voices' && request.method === 'POST') {
       if (o.voiceRefusal) return refuse(o.voiceRefusal, 'Your plan allows no more personal voices.');

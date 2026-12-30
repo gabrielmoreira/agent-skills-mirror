@@ -19,7 +19,7 @@ python3 "$SCRIPTS_ROOT/bambu_printers.py" --printer x1c
 | Bambu Lab H2D | `h2d` | `350 x 320 x 325` | none | 2 (L `0-325` Z `320`, R `25-350` Z `325`) | 24 + 2 | `@BBL H2D` | `O1D` |
 | Bambu Lab H2D Pro | `h2d_pro` (`h2dpro`) | `350 x 320 x 325` | none | 2 (L `0-325` Z `320`, R `25-350` Z `325`) | 24 + 2 | `@BBL H2DP` | `O1E` |
 | Bambu Lab H2C | `h2c` | `330 x 320 x 325` | none | 2 (L `0-325` Z `320`, R `25-330` Z `325`, 6 Vortek) | 24 + 2 | `@BBL H2C` (0.2/0.4/0.6/0.8) | `O1C2` |
-| Bambu Lab X2D | `x2d` | `256 x 256 x 260` | none | 2 (M `0-256` Z `260`, A `20.5-256` Z `256`) | 24 + 2 | `@BBL X2D` | `N6` |
+| Bambu Lab X2D | `x2d` | `256 x 256 x 260` | none | 2 (M `0-256` Z `260`, A `20.5-256` Z `256`) | 24 + 2 | `@BBL X2D` (0.2/0.4/0.6/0.8) | `N6` |
 
 A packed `.3mf` records its printer, so `audit`, `bambu_cad_preview.py inspect`, and `bambu_slice_gate.py` read it from the file. Only `pack` and `bambu_preflight.py status` need to be told (and `status` detects it when the printer announces its model on the LAN).
 
@@ -41,8 +41,13 @@ Single-nozzle open-frame bed-slingers with AMS lite (4 slots + 1 external): `256
 Dual-nozzle enclosed CoreXY (`N6`, `256 x 256 mm` plate, `300 C` hotend, `120 C` bed, `65 C` active chamber) with asymmetric nozzle reach:
 
 1. **Main vs auxiliary reach.** The main (Direct Drive) nozzle covers the full width `X 0-256 mm` up to `Z 260 mm` (capped to Bambu's published 260 mm spec rather than Studio's 261 mm); the auxiliary (Bowden) nozzle reaches `X 20.5-256 mm` and `Z 256 mm`. Any plate using the auxiliary nozzle (including auxiliary support/interface filaments and the prime tower brim) must stay within `X 20.5-256 mm` and `Z 256 mm`; a main-only plate can use `X 0-20.5 mm`.
-2. **Pinning nozzles.** Pass `--filament-nozzles "1:main,5:aux"` (or `1:M,5:A`, `M,M,A,A`) when offline. `audit` blocks pinned objects, auxiliary supports, or prime tower brims that cross `X = 20.5 mm`, and `auto-layout` / `--auto-arrange` shifts both parts and the prime tower into shared reach.
-3. **Presets and Prime Tower.** Uses `@BBL X2D` 0.4 mm presets (`0.08mm High Quality` for HueForge, `0.24mm Standard` for art/functional). Because most X2D presets use a 60 mm wide prime tower with an 8 mm rib and 3 mm auto-brim, the bundled template parks the Prime Tower at `(164.864, 183)` so it fits inside the 256 mm plate depth.
+2. **Pinning nozzles and live AMS status.** Save `bambu_preflight.py status > status.json` and pass `--ams-status status.json` to `pack` (or pass `--filament-nozzles "1:main,5:aux"` / `1:M,5:A` when offline). Live X2D hardware reports LAN model `N6`, with `device_id=1` feeding the main (left) nozzle and `device_id=0` feeding the auxiliary (right) nozzle (external spools map to `Ext-L` = main, `Ext-R` = auxiliary). `audit` blocks pinned objects, auxiliary supports, or prime tower brims that cross `X = 20.5 mm`, and `auto-layout` / `--auto-arrange` shifts both parts and the prime tower into shared reach.
+3. **Presets, nozzle sizes, and Prime Tower.** Uses `@BBL X2D` presets across `0.2`, `0.4`, `0.6`, and `0.8 mm` nozzles (`pack --nozzle 0.2|0.4|0.6|0.8`, manifest `"nozzle"`, or `$PANDA_NOZZLE`; all nozzles in a plate must match):
+   - `0.4 mm`: `0.08mm High Quality` (HueForge), `0.24mm Standard` (art/functional).
+   - `0.2 mm`: `0.08mm High Quality` (HueForge), `0.10mm Standard` (art), `0.12mm Balanced Quality` (functional); abrasive filaments blocked.
+   - `0.6 mm`: `0.18mm Balanced Quality`, `0.24mm Balanced Quality` (art), `0.30mm Standard` (functional); HueForge refused.
+   - `0.8 mm`: `0.24mm Balanced Quality`, `0.32mm Balanced Quality` (art), `0.40mm Standard` (functional); HueForge refused.
+   Because most X2D presets use a 60 mm wide prime tower with an 8 mm rib and 3 mm auto-brim, the bundled templates park the Prime Tower at `(164.864, 183)` so it fits inside the 256 mm plate depth.
 
 ## H2D rules
 

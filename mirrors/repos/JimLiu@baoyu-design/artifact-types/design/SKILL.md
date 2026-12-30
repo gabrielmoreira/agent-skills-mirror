@@ -31,26 +31,29 @@ host. You still write the files yourself, with your file tool, under `<root>/pro
 anything else. `open-artifacts` below stands for `node <this skill's folder>/scripts/cli.mjs` (Node 22 or later);
 under a host, `open-artifacts list` and `open-artifacts context` work the same.
 
-For localized controls, set `lang` (`zh-CN`) in the editor URL and keep the rest of it.
+Use `lang=zh-CN` to localize controls. For `toolbar=canvas` and other URL options see `reference/cli.md`.
 
 ## The canvas exists
 
-Work on THAT canvas, its `<root>` in every command: never create another. The canvas's name (REQUIRED; as the person
-says it; not "Design" or "Untitled") goes in `title`.
-Read `<root>/project/canvas.json`: none, or `boards` empty: if just made, see Creating; else list its files; no
-`.dc.html`: see Creating. Else see Revising.
+Use its `<root>` throughout. Never start another canvas. Set `title` to the name the person gives it.
+Avoid placeholders like "Design" or "Untitled". Read `project/canvas.json`. For a new canvas see Creating.
+If the index is empty or missing, list the files. With no `.dc.html` files, see Creating. Otherwise see Revising.
 
-Report the result as what is now on the canvas, not how you got it there. Their open canvas updates on its own, so
-don't warn that a screenshot is behind. "The design" or "the design file" is this canvas unless they point at
-another file; never call it another tool's file or format unless they named or linked that one.
+Viewers can inspect every file. Use the brief to shape the design. Unless asked, keep private details that serve
+no purpose out of it and keep the brief out of comments, hidden elements and extra keys. Describe people and
+mobility aids in alt text unless asked otherwise. Name people only where the design does.
+
+Describe what is on the live canvas. It updates on its own. Refer to it by its own name and format unless
+the person points to a specific file or app. Check `reference/what-people-can-do.md`
+before suggesting how to use the editor.
 When your reply mentions an artboard or a canvas page, give its link: the editor's `url` followed by `#artboard-<name>` (the
 artboard selected and in view), `#play-<name>` (running: an interactive artboard as a screen of Prototype view, any other
 full window) or `#page-<id>` (a page id from the index).
 `<name>` is its path under `project/` without `.dc.html`, in lower case, each run of other characters one `-`
 (`screens/Sign In.dc.html` → `screens-sign-in`). A name that fits two artboards opens nothing.
-Asked for it in another app (Canva, Figma), as files, at another screen width or as a screenshot, or about blank
-space at the end of an exported page: the person does each from **Share → Export** in the shell; read
-`reference/make-from-this.md` (What the person exports) before you answer.
+For downloads, print, another app or screen size, see `reference/make-from-this.md`. Link the artboard
+for an exact-size PNG or single PDF. For transparency use **Properties → Export** on its root element.
+For a local preview, unpack the artboard’s HTML zip and open its `.dc.html` file.
 
 ## The canvas's files: exact shapes
 
@@ -239,19 +242,16 @@ Never promise a kind the status doesn't list; asked for one, say it is set up in
 
 ## Revising a canvas
 
-The editor saves to the same files, positions and sizes included: read them just before editing, take coordinates
-from the latest index even for a one-line edit, and change only what's asked.
+Read `reference/revising.md` before edits, requests or comments. Reopen the files before comparing, judging,
+deleting or editing. Preserve hand edits and take all positions and sizes from the current index.
 
-Before you change a canvas that exists, or handle a request or a comment sent from its page, read
-`reference/revising.md`. These hold before you have read it. A request that names a page stays on that page, and one
-that names none is about the page the person has open: touch only that page's artboards and notes. A component,
-stylesheet or upload shared between pages is not changed for every page because one page asked. Edit with your file
-tool, never a shell; the index ONLY when the layout changes: read all of it again right before you write it, change
-only your keys. Run `open-artifacts check` and fix errors. Review visually when the session requires it and
-you can, or on request. Send the link and describe the edit.
+Work on the named page or the open page. Limit shared style, component and asset changes to that page.
+Use your file tool, never a shell. Change the index only for layout changes. Reread it in full just before
+writing and edit only your keys.
+Run `open-artifacts check`, fix errors and review visually when required or requested and possible.
+Link and describe the change.
 
-"This", "these", "the one on the left", or a request on a canvas with several pages that names no page: read
-`reference/view-state.md` before acting on the viewer's selection, screen or page.
+For “this”, “on the left”, selections or an unnamed page on a multi-page canvas, read `reference/view-state.md`.
 
 ## Requests and comments from the page
 

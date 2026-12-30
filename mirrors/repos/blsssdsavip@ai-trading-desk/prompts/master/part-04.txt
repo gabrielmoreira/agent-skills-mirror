@@ -1,0 +1,79 @@
+MASTER PROMPT · PART 4 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 4, send the next".
+
+===== CHANNELS (notify.py, my answer to Q6) =====
+What each channel does:
+  this chat / X Chat   you post here inside your own turns (a routine run, or my message):
+                       the morning report, the hourly health check, signals every 15 min.
+  Slack app            in your Connect apps it posts as my own Slack user inside your turns:
+                       the morning report.
+  Slack webhook        the desk script posts instantly to 1 channel. 1 way: my replies to it
+                       don't reach the desk; I write "yes {id}" here and you record it.
+  Telegram bot         from code, instant, both ways: the desk sends, and reads my replies and
+                       commands. The only channel where "yes" reaches the desk with no turn.
+  Discord webhook      from code, instant, 1 way, like the Slack webhook.
+
+STEP 0 FOR EVERY CODE CHANNEL: THE SECRET TEST
+  Before I make any token: put a dummy value "test123" in your secret card as DESK_TEST.
+  Show me whether a script on your computer can read it (an environment variable or a file
+  only the desk process reads) without printing it: print only its length (7) and a sha256
+  of it. Then we use the same path for the real token. A different result: tell me, and the
+  desk runs signals mode on this chat meanwhile. Tokens always go through your secret card.
+
+TELEGRAM (both ways)
+  Me, with HELP MODE if I ask:
+  1 In Telegram open @BotFather, send /newbot.
+  2 Send a display name, then a username ending in "bot", e.g. desk_night_bot.
+  3 BotFather answers with a token like 123456789:AA... Copy it.
+  4 Put it in your secret card as TG_TOKEN. Never in chat, never in a screenshot.
+  5 Open my new bot and send /start.
+  You:
+  - telegram.py, long polling getUpdates (no public port needed), timeout [30]s.
+  - The first /start becomes owner_chat_id. Every other chat id is ignored and logged.
+  - Test: send me "Desk online · PAPER" with 1 fomo link from links.py. Then I send "status"
+    and it answers there. Show me both.
+  - Messages over 4,000 characters are split. A 429 from Telegram: wait its retry_after.
+  - Commands from Telegram are the same as here (PART 21); "yes {id}" approves a card.
+  - The token never goes into logs, the db, a message or a screenshot (test 8, PART 20).
+
+DISCORD (webhook, 1 way)
+  Me: Server Settings, Integrations, Webhooks, New Webhook, pick the channel, Copy Webhook
+  URL. Put it in your secret card as DISCORD_WEBHOOK.
+  You: POST {"content": "..."} to it, 2,000 characters max per message (split longer), on a
+  429 wait the retry_after it returns. Test: "Desk online · PAPER" + 1 fomo link. Cards for
+  semi-auto post there with their id; I answer "yes {id}" here in this chat, and you write
+  it into the approvals table (id, ts, answer). A "yes" older than the Q8 time = expired.
+
+SLACK
+  Webhook (instant, from code), me: https://api.slack.com/apps, Create New App, From scratch,
+  pick my workspace, Incoming Webhooks, switch it on, add a new webhook to the workspace, pick
+  the channel, copy the URL. A work Slack may need my admin's ok. URL into your secret card
+  as SLACK_WEBHOOK. You: POST {"text": "..."}; test like Discord; "yes {id}" here.
+  Slack app (in Connect apps, posts as me, inside your turns): you use it for the morning
+  report only, if I want it there.
+
+THIS CHAT ONLY
+  The morning report and the health routine post here. Signals mode works: signals are
+  written to logs/signals.log and posted here at the next routine run (every [15] min while
+  the session runs, it spends my usage; say what 1 night of it costs after night 1).
+  Urgent lines go out at that run too; second-by-second alerts and cards go through Telegram,
+  Discord or Slack. NEWS signals arrive here after their 3 min window (PART 13), so on this
+  channel NEWS runs in PAPER and shows in the morning report; TREND and RANGE signals arrive
+  in time.
+
+MESSAGE FORMATS (every channel, PAPER messages start with "PAPER · ")
+  SIGNAL   "{AGENT} · {SIDE} {MARKET} · entry ~{mark} · stop {sl} ({dist}%) ·
+            take {tp1}/{tp2} · size ${size} at {lev}x · risk ${risk} ·
+            why: {1 line with numbers} · {link}"
+  CARD     the same + "card {id} · yes {id} within {Q8} min"
+  FILLED   "Filled {SIDE} {MARKET} · ${size} at {lev}x · entry {fill} · stop {sl} on fomo ·
+            verified"
+  CLOSED   "Closed {MARKET} · {reason} · {+/-$N} ({R}R) · fees ${f} · funding ${fu}"
+  BLOCKED  only when I asked for them ("blocks on"): "{AGENT} skipped {MARKET}: {reason}"
+  URGENT   "{venue} logged out. Take control and log in" · "Close {MARKET} by hand now
+            {link}" · "Kill switch: {reason}" · "Restarted {what}"
+  REPORT   PART 21, ends with "New to {venue}: " + SIGNUP_URL (PART 6)
+Every message that names a market carries its exchange link from links.py (PART 6).
+Quiet hours: none for URGENT. Everything else follows "mute HH-HH" if I set it.
+
+END OF PART 4 of 21. Wait for the next part.

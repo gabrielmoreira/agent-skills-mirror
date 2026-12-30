@@ -75,7 +75,39 @@ macOS 启动器测试会重写内置运行时，因此单独使用一台 runner�
 （`Open-Artifact-<VERSION>-darwin-arm64.zip` 和 `desktop-updates-darwin-arm64.json`，见[下文](#从-open-artifact-019x-升级)）
 到 `open-artifacts-desktop-macos-arm64` Actions artifact，保留 14 天；同时 Windows job 构建并测试 Windows 候选包，
 上传为 `open-artifacts-desktop-windows-x64`（见 [Windows](#windows)）。不创建 GitHub Release。
-使用原生 arm64 `macos-15` runner 和 `windows-latest` runner；生成的 WASM 已提交，不需要重编 Rust/WASM。
+开发版测试使用原生 arm64 `macos-15` 和 `windows-latest`。生成的 WASM 已提交，无需重编 Rust/WASM。
+
+## 隔离的签名 Mac
+
+只有 macOS 签名打包任务可使用本机。在已配置的 Apple 芯片 Mac 上，先将发布提交推到 main，
+再另开终端，使用该提交的完整 SHA 启动已安装的脚本。
+
+```bash
+caffeinate -i node "$HOME/.open-artifacts-release/runner/arm.mjs" "$(git rev-parse HEAD)"
+```
+
+保持终端开启。出现 `READY` 后，三分钟内一起推送两个发布 tag。只做演练时，用
+`gh workflow run desktop-release.yml --ref main -f mode=package` 代替推送 tag。
+只验证签名凭据时使用 `mode=validate`。每次启动只接一个任务。给启动命令附加 `--probe`
+可单独检查虚拟机启动、注册和销毁，不接签名任务。
+
+本机没有就绪、超时、提交不匹配、补发的历史代码与当前工作流提交不同，或保护任务不可用时，
+GitHub 自动使用 `macos-15`。如果选中本机后掉线，签名任务连续 90 秒无人接单，
+**Mac signing fallback** 会取消首次尝试，在同一次运行内重试中断的任务。其他尚未完成的检查也可能重跑。
+重试均使用 GitHub 托管机器。任务一旦已被接手，失败时需先排查原因再重试。
+签名、公证、安装包测试和发布前的所有检查保持不变。
+
+宿主机运行检出目录之外、经过审查的 `scripts/mac-runner/arm.mjs` 副本。
+宿主机的 `gh` 需要管理仓库 Runner 和变量的权限，这些凭据仅在宿主机使用。
+脚本从关机的 Lume 模板 `oa-sign-base` 克隆独立的 NAT 虚拟机，核对 SSH 主机密钥、图形会话、
+防火墙和命令行工具后，注册仅有一个随机标签的一次性 Runner。公开的 `OA_MAC_SIGNER`
+变量只含提交、时间和标签。虚拟机里的普通用户 `signer` 无宿主机共享目录、剪贴板、音频或 VNC。
+由 root 持有的脚本会在任务开始前核对工作流、任务名、引用、提交和运行次数。Apple 凭据仍由
+`macos-release` 环境提供。
+
+执行后确认终端打印了 `Destroyed`。如果宿主机意外断电，下次运行前检查是否有残留的 `oa-sign-*`
+注册和副本。只移除对应任务的注册和虚拟机，保留关机的 `oa-sign-base` 模板。
+下次启动会清除过期的就绪记录。及时更新模板和 Runner，重建前先看[模板配置清单](../../scripts/mac-runner/README.zh-CN.md)。
 
 ## 发布
 
@@ -84,7 +116,8 @@ Open Artifacts 每次发布都要同版本发布桌面版：`desktop-v<版本>` 
 
 1. 桌面端 `package.json` / `package-lock.json` 随 runtime 和其他包一起升级版本。写好对应的 `CHANGELOG.md`
    条目，运行 `node scripts/changelog.mjs --check <版本>`。
-2. 将已验证的源码提交并推送到 `main`，给该提交打 `desktop-v<MAJOR>.<MINOR>.<PATCH>` tag 并推送。
+2. 将已验证的提交推送到 `main`，立即推送该提交上的两个标签（`git push --atomic origin vx.y.z desktop-vx.y.z`）。
+   两端构建与 CI 并行。
    只接受不带前导零的稳定版本。tag 版本必须匹配应用、lockfile 与 runtime，提交必须在 `origin/main` 上。
 3. tag 自动触发 **Desktop release** 的 `publish` 模式。也可手动发布一个已有的桌面 tag：
 
@@ -112,7 +145,9 @@ URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启
 源码和文件摘要。它先检查已有附件，再批量上传缺少的文件，下载并验证全部草稿附件后才发布。发布后再匿名
 下载校验，最多同时下载四个文件。每个阶段都使用新目录，逐个比对 SHA-256。
 已公开的 Release 不能再加附件，所以 Windows 构建失败也会拦住 macOS 的发布：修好后重新发布这个 tag（或用新版本）。
-桌面 tag / Release 与 npm 的 `v*` 工作流独立，不改变 GitHub 既有 Latest。
+桌面版发布不改变 GitHub 既有 Latest。新的稳定版发布时，两端都要等同一提交在 main 上的两项推送检查通过、
+npm 打包完成且桌面候选包通过测试。先在原运行中重试失败的 CI，再一起重试两个标签工作流中失败的任务。
+保留原标签，代码需要修改时使用新版本。手动重试 0.40.5 及更早版本时沿用原有检查。
 
 既有附件不可变：失败后只重跑 **publish job**，复用同一次构建的 artifact。同名文件字节不一致会拒绝继续，
 部分上传的草稿也一样。需要重新构建不同内容时，使用新的版本/tag。

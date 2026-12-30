@@ -9,7 +9,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { sha256 } from '../../src/core/util';
 import { createDiskRuntime } from '../../src/testing/disk';
 import { runCli } from '../../src/testing/memory';
-import { makeMaterials, StillMaking, type Generator, type GenerateRequest } from '../../src/video/generate/index';
+import { makeMaterials, type Generator, type GenerateRequest } from '../../src/video/generate/index';
 import { completeCast } from '../../src/video/generate/cast';
 import { hasFfmpeg, runFfmpegOk } from '../../src/video/media/ffmpeg';
 import { audioSeconds } from '../../src/video/voice/index';
@@ -21,7 +21,8 @@ import { heardShifts } from '../../src/video/template/speech-rules';
 import { OBSERVED_SPEECH, readObservedSpeech } from '../../src/video/replication/speech-observed';
 import type { Measure } from '../../src/video/types';
 import { readVoices, registerVoice } from '../../src/video/voice/profile';
-import { sampleSecondsFor, sampleStart } from '../../src/video/voice/sample';
+import { sampleSecondsFor, sampleStart, VOICE_NAMED } from '../../src/video/voice/sample';
+import { VOICE_LATE, voicesOwed } from '../../src/video/generate/voice-clips';
 import { cli, err, ok, type Json } from '../image-helpers';
 import { ENV, fakePlatform, wav } from './hosted-fake';
 import { scene } from './video-api-fake';
@@ -107,45 +108,69 @@ describe('the voice sample', () => {
     expect(asked[0]?.prompt).toContain('The voice of host is @audio1');
   }, 90_000);
 
-  it.skipIf(!ffmpeg)('comes from the first clip a speaker speaks in when nobody gave them a voice, and goes to their later clips', async () => {
-    const dir = disk.path.join(disk.dir, 'first-voice');
+  it.skipIf(!ffmpeg)('is owed before any clip is made by a speaker of several clips, and a designed voice goes to every clip of theirs, the first included', async () => {
+    const dir = disk.path.join(disk.dir, 'voice-first');
     await disk.fs.mkdir(dir);
-    await disk.fs.writeFile(disk.path.join(dir, 'cast.json'), JSON.stringify({ version: 1, roles: [{ id: 'host', description: 'A fictional presenter' }] }));
+    await disk.fs.writeFile(disk.path.join(dir, 'cast.json'), JSON.stringify({ version: 1, roles: [{ id: 'host', description: 'A fictional presenter' }, { id: 'guest', description: 'A fictional guest' }] }));
     await runFfmpegOk(disk, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=gray:s=64x64', '-frames:v', '1', disk.path.join(dir, 'host.png')]);
     await completeCast(disk, dir, 'host', disk.path.join(dir, 'host.png'), 'test-image-tool');
+    await completeCast(disk, dir, 'guest', disk.path.join(dir, 'host.png'), 'test-image-tool');
     const asked = new Map<string, GenerateRequest>();
-    const waiting = new Set<string>();
     const generator: Generator = { make: async (_k, r, out, env) => {
-      const file = String(env?.POPOST_GEN_FILE);
-      if (waiting.has(file)) { waiting.delete(file); throw new StillMaking({ task: 'vt-' + file, state: 'queued' }, 'still being made'); }
-      asked.set(file, r);
+      asked.set(String(env?.POPOST_GEN_FILE), r);
       await runFfmpegOk(disk, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=gray:s=64x36:r=30:d=4', '-f', 'lavfi', '-i', 'sine=frequency=300:duration=4', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
       return {};
     } };
-    const says = (file: string, text: string) => ({ file, prompt: 'A presenter at a desk', seconds: 4, cast: ['host'], speech: { mode: 'native' as const, speaker: 'host', text } });
-    const requests = [says('assets/a.mp4', 'Hello there.'), { file: 'assets/street.mp4', prompt: 'A quiet street', seconds: 4 }, { file: 'assets/b.mp4', prompt: 'Product close-up with the same host narrating offscreen', cast: [], seconds: 4, speech: { mode: 'native' as const, language: 'en-US', lines: [{ speaker: 'host', text: 'Look at this.', offscreen: true }] } }];
-    // Sent and not back yet: the later clip of the speaker is not sent, nothing is registered.
-    waiting.add('assets/a.mp4');
-    const first = await makeMaterials(disk, { dir, generator, requests, submitOnly: true, anchor: false });
-    expect(first.problems.filter((p) => p.level === 'error')).toEqual([]);
-    expect(first.materials.find((m) => m.file === 'assets/a.mp4')).toMatchObject({ pending: true });
-    expect(first.materials.find((m) => m.file === 'assets/b.mp4')).toMatchObject({ queued: true, waitsFor: 'assets/a.mp4' });
-    expect(first.materials.find((m) => m.file === 'assets/street.mp4')).toMatchObject({ made: true });
-    expect([...asked.keys()]).toEqual(['assets/street.mp4']);
-    expect((await readVoices(disk, dir)).speakers).toEqual([]);
-    // Back: its voice becomes the speaker's, and the later clip takes its sample as the reference sound.
-    const second = await makeMaterials(disk, { dir, generator, requests, submitOnly: true, anchor: false });
-    expect(second.problems.filter((p) => p.level === 'error')).toEqual([]);
-    expect(asked.get('assets/a.mp4')?.audios).toBeUndefined();
-    expect(asked.get('assets/b.mp4')?.audios).toEqual([disk.path.join(dir, 'assets/voices/host.sample.wav')]);
-    expect(second.notes?.join(' ')).toContain('assets/a.mp4: the voice host speaks with here is now theirs');
-    expect(asked.get('assets/b.mp4')?.prompt).toContain('The voice of host is @audio1');
-    expect((await readVoices(disk, dir)).speakers).toMatchObject([{ id: 'host', mode: 'native-reference' }]);
-    expect(JSON.parse(await disk.fs.readText(disk.path.join(dir, 'assets/voices/host.sample.wav.json')))).toMatchObject({ from: 'clip', source: 'a.mp4' });
-    // A third run makes nothing again: the voice clip keeps the signature it was made with.
-    const third = await makeMaterials(disk, { dir, generator, requests, submitOnly: true, anchor: false });
-    expect(third.materials.filter((m) => m.error)).toEqual([]);
+    const APART = { apart: 'voice test: look and place are not under test' };
+    const talk = (file: string) => ({ file, prompt: 'Two people at a desk', seconds: 4, cast: ['host', 'guest'], sitting: APART, speech: { mode: 'native' as const, language: 'en-US', pace: 0.5, paceAsked: 'voice test: take your time', lines: [{ speaker: 'host', text: 'Hello there.' }, { speaker: 'guest', text: 'Glad to be here.' }] } });
+    // The guest speaks alone in the last clip only after two clips with the host: no clip gives anybody a voice.
+    const requests = [talk('assets/a.mp4'), { file: 'assets/street.mp4', prompt: 'A quiet street', seconds: 4 }, talk('assets/b.mp4'), { file: 'assets/c.mp4', prompt: 'The guest alone', seconds: 4, cast: ['guest'], sitting: APART, speech: { mode: 'native' as const, speaker: 'guest', text: 'See you soon.', pace: 0.5, paceAsked: 'voice test: take your time' } }];
+    // Nobody has a voice: the list is refused before anything is made, the clip without speech included.
+    const owed = await makeMaterials(disk, { dir, generator, requests, anchor: false });
+    expect(owed.problems.map((p) => [p.level, p.at])).toEqual([['error', 'speech']]);
+    expect(owed.problems[0]?.message).toMatch(/host speaks in 2 AI clips \(assets\/a\.mp4, assets\/b\.mp4\); guest speaks in 3 AI clips .*none of them has a voice yet.*popost video voice design .*--describe.*--line.*Nothing was made or charged/);
+    expect(asked.size).toBe(0);
+    // One of the two is not enough.
+    const sample = async (id: string, hz: number): Promise<void> => {
+      const wav = disk.path.join(disk.dir, id + '-designed.wav');
+      await runFfmpegOk(disk, ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'sine=frequency=' + hz + ':duration=6', wav]);
+      await registerVoice(disk, dir, id, wav, 'native-reference', undefined, 'designed', undefined, { description: 'A calm fictional voice', line: 'A line of about five seconds, said calmly.' });
+    };
+    await sample('host', 200);
+    expect((await makeMaterials(disk, { dir, generator, requests, anchor: false })).problems[0]?.message).toMatch(/^guest speaks in 3 AI clips .*, and has no voice yet/);
+    await sample('guest', 400);
+    // Each speaker's own sample, in the order they speak, in every clip of theirs: no clip waits for another.
+    const made = await makeMaterials(disk, { dir, generator, requests, anchor: false });
+    expect(made.problems.filter((p) => p.level === 'error')).toEqual([]);
+    expect(made.materials.filter((m) => m.queued || m.waitsFor)).toEqual([]);
+    const voice = (id: string) => disk.path.join(dir, 'assets/voices/' + id + '.sample.wav');
+    for (const file of ['assets/a.mp4', 'assets/b.mp4']) {
+      expect(asked.get(file)?.audios).toEqual([voice('host'), voice('guest')]);
+      expect(asked.get(file)?.prompt).toContain(VOICE_NAMED(['host', 'guest'], 1));
+    }
+    expect(asked.get('assets/c.mp4')?.audios).toEqual([disk.path.join(dir, 'assets/voices/guest.sample.wav')]);
+    expect(asked.get('assets/c.mp4')?.prompt).toContain('The voice of guest is @audio1');
+    expect(asked.get('assets/street.mp4')?.audios).toBeUndefined();
+    expect((await readVoices(disk, dir)).speakers).toMatchObject([{ id: 'host', origin: 'designed', designed: { line: 'A line of about five seconds, said calmly.' } }, { id: 'guest', origin: 'designed' }]);
+    // A second run makes nothing again: the clips keep the signature they were made with.
+    const again = await makeMaterials(disk, { dir, generator, requests, anchor: false });
+    expect(again.materials.filter((m) => m.error || m.made)).toEqual([]);
   }, 90_000);
+
+  it('leaves a speaker whose clips were partly made before they had a voice as they are, and says so', () => {
+    const says = (file: string, speaker: string) => ({ file, speech: { mode: 'native' as const, speaker, text: 'Hello.' } });
+    const list = [says('a.mp4', 'host'), says('b.mp4', 'host'), says('c.mp4', 'guest'), { file: 'street.mp4' }];
+    const carries = () => true;
+    expect(voicesOwed(list, new Set(), carries)).toEqual({ owed: [{ speaker: 'host', clips: ['a.mp4', 'b.mp4'] }], late: [] });
+    // A voice of their own, one speaking clip only, or clips that cannot take a reference sound: nothing is owed.
+    expect(voicesOwed(list, new Set(['host']), carries).owed).toEqual([]);
+    expect(voicesOwed(list, new Set(), () => false).owed).toEqual([]);
+    // One clip is there already: a voice set now is not the one heard in it.
+    const late = voicesOwed(list, new Set(), carries, new Set(['a.mp4']));
+    expect(late).toEqual({ owed: [], late: [{ speaker: 'host', clips: ['a.mp4'] }] });
+    expect(VOICE_LATE(late.late)[0]).toMatch(/host has no voice of their own and a\.mp4 is made already.*only on the user's word/);
+    expect(voicesOwed(list, new Set(), carries, new Set(['a.mp4', 'b.mp4']))).toEqual({ owed: [], late: [] });
+  });
 });
 
 describe('the speech check', () => {

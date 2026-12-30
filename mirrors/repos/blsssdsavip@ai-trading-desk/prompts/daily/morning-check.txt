@@ -1,0 +1,14 @@
+DAILY · MORNING CHECK
+Read my desk in /workspace/desk and tell me the night in 10 lines, numbers from the db only.
+No desk there: say so, send me https://aidesk.trade/go/pump (Pump) or
+https://aidesk.trade/go/fomo (fomo), whichever I use, if I have no account there yet, and tell
+me to paste the master prompt. Stop.
+1 mode, level, PAPER or LIVE, perps cash start -> now in $ and %
+2 red trades first (market, agent, entry, exit, $, R, the rule that closed it), then green
+3 every position still open: side, size, leverage, stop, liquidation price, its exchange link
+4 blocks: top 3 reasons with counts, and 1 blocked setup that would have won and 1 that would
+  have lost, each with its number
+5 today's US calendar and the windows the desk will sit out
+6 anything unverified, any restart, any error text from the exchange, word for word
+7 up to 3 yes/no questions for me, numbered. Nothing else needs me.
+Then: "Next:" 1 line.

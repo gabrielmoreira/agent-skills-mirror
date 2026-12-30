@@ -313,7 +313,7 @@ by email (here: a link per role on the local network).
 | `reference/writing.md` | your first write beyond filling a pending block; styling words or paragraphs; a table's widths, fills or merged cells; changing a block's kind; a table of contents; toggles (folding bullets); footnotes; a `doc_too_large` or `locked` refusal |
 | `reference/suggestions.md` | your first suggestion; reading or withdrawing one |
 | `reference/charts.md` | creating, updating or suggesting an embedded visual, uploading data or checking a screenshot |
-| `reference/chart-definition.md` | choosing axes, marks, series or data for a chart, statistic or table |
+| `reference/chart-definition.md` | choosing axes, marks, series or data for a chart, stat, table or sparkline |
 | `reference/diagram.md` | drawing a diagram with editable SVG labels and comment targets |
 | `reference/model.md` | helping someone use the page’s model tools, Review or Catch me up |
 | `reference/tabs.md` | a second tab, nesting, renaming the doc or a tab, moving tabs, dropdown lists, the lock |

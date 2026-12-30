@@ -1,6 +1,6 @@
 # Coder
 
-**Version:** `2.0.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
+**Version:** `2.1.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
 
 Help your AI agent do careful software work, and get results you can check.
 
@@ -56,7 +56,7 @@ For example, you ask the agent to fix an error in a file upload. With Coder, the
 
 - **A test has a purpose.** It must fail when a real promise is broken. It must keep passing when the code is only rearranged.
 - **Outdated tests get a real correction.** Some tests only repeat how the code was built. If a change breaks one, the agent repairs or removes it and tells you.
-- **Your code isn't changed only for a test.** If something can't be tested as it is, the agent says what would make it possible.
+- **Your code isn't changed only for a test.** If something can't be tested as it is, the agent says what would make it possible. It makes that change only if you ask for code that is easy to test, or allow it.
 
 ### Measure before claiming "faster"
 
@@ -68,6 +68,7 @@ For example, you ask the agent to fix an error in a file upload. With Coder, the
 ### Protect your software and data
 
 - **Security checks stay on.** The agent doesn't turn off a security check to make something work. If one must change, it tells you what that opens and to whom, and you decide.
+- **Unknown code doesn't run without your approval.** If a script comes from someone else, the agent asks you before it runs it. If the agent picks a package itself, it first checks that the package is the real one and not a copy with a similar name.
 - **Secrets stay secret.** Passwords and keys stay out of code, version control, and logs.
 - **Data is handled with care.** Changing code and changing stored data are separate actions. Each one needs its own permission.
 
@@ -241,7 +242,9 @@ Then open a pull request against main.
 
 You get commits and a pull request that say what each change does and why. The agent tells you what it left out and which checks it didn't run.
 
-### Build something new
+You can ask for other version-control work too, such as undoing your last commit, pushing a branch, or merging. You can also ask for a commit or a pull request in the same request as the change.
+
+### Build something new, or work on one piece of code
 
 **Start a small product**
 
@@ -259,6 +262,17 @@ Write a PostgreSQL query that returns the latest order for each customer.
 ```
 
 You don't need a project for this. You get the query, what the agent assumed about your data, and what it ran to check it. If it couldn't run the query, it says so and gives you a check you can make.
+
+**Fix code you paste**
+
+```text
+This function sometimes returns a negative total. Find out why and fix it.
+I can't share the rest of the project.
+
+[paste the function]
+```
+
+You get the cause and your own function with the fix in it, not a new one. The agent tells you what it assumed about the code it can't see, and whether the code that calls the function must change.
 
 ## Write a good request
 

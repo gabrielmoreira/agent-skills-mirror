@@ -8,7 +8,7 @@
  * program never pays for one by itself.
  */
 import { errorText } from '../../core/error-text';
-import { sha256 } from '../../core/util';
+import { sha256, sha256File } from '../../core/util';
 import { sleep } from '../../providers/time';
 import type { Runtime } from '../../runtime';
 import { probe } from '../media/ffmpeg';
@@ -138,7 +138,7 @@ const receiptOf = (rt: Runtime, clip: string): Promise<Receipt | undefined> =>
 export const keptMeasurement = async (rt: Runtime, dir: string, file: string): Promise<MeasuredSpeech | undefined> => {
   const clip = rt.path.resolve(dir, file), receipt = await receiptOf(rt, clip);
   if (!receipt?.measured || !Array.isArray(receipt.measured.words)) return undefined;
-  if (receipt.measured.videoSha256 !== sha256(await rt.fs.readFile(clip))) return undefined;
+  if (receipt.measured.videoSha256 !== await sha256File(rt, clip)) return undefined;
   // Held against the script again: the same words give the same counts, and a measurement made before repetitions and
   // substitutions were told apart gets them.
   const m = receipt.measured;

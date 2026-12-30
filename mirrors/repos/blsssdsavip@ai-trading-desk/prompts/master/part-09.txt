@@ -1,0 +1,109 @@
+MASTER PROMPT · PART 9 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 9, send the next".
+
+===== RISK RULES 2 =====
+R11 FUNDING
+  No new long while "Funding rate (1h)" > +funding_cap [0.01]%, no new short while it is
+  < -[0.01]%. Funding is paid every hour from the position's margin (plus = longs pay
+  shorts). expected_funding = size_usd x funding_1h x planned_hours, counted into R.
+  Held [8]h against the funding: GUARD closes it at the next hour mark "funding bleed".
+  Example: a $1,000 long with funding +0.008%/h pays $0.08 an hour, $0.64 in 8 hours =
+  0.13R on a $5 risk. +0.012%/h: no new long at all.
+
+R12 FEES VS TARGET
+  The first take must be >= fee_mult [3]x the round trip fee, else skip "target under 3x fees".
+  Example: $505.05 position, fees $0.96 -> tp1 must make at least $2.88, a move of 0.57%.
+
+R13 ONE ENTRY
+  Never a 2nd entry on an open position, never average down, never move a stop away from
+  price. A stop only tightens. A new signal on a market with an open position: logged
+  "already in", nothing else.
+
+R14 STOP ON fomo AND IN THE DESK
+  Every perps entry is Market with the TP/SL switch on and the SL price typed (PART 15 P7).
+  GUARD also keeps its own copy of the stop and reads the Mark every [10]s: Mark beyond the
+  stop and the position still open = "Close position" at once (PART 16 P11).
+
+R15 EXITS NEVER WAIT
+  Stops, takes, time stops, session stop, streak stop, funding bleed and "flat" never wait for
+  approval, at any level, in any mode.
+
+R16 RECONCILE
+  After every click: "Your positions", "Perps", "Open" on the same page must show the
+  market, the side, size within [2]% of the order, the leverage and the TP/SL. Mismatch:
+  screenshot, "unverified", no second click, push me.
+  A position on fomo the db doesn't know: adopt it with fomo's numbers, push me.
+  A db position gone from fomo: mark it "closed on fomo" with the Mark of that minute as the
+  exit [GUESS], push me, read the trade under "Closed" for the real numbers.
+
+R17 MAX TRADES
+  [8] perps entries and [20] meme buys a session.
+
+R18 KILL SWITCH
+  My words: "stop" = no new entries, GUARD keeps guarding. "flat" = close every position
+  now, then stop. "kill" = flat, kill.flag, level L0 (routines exit on the flag; pause them
+  yourself or tell me which ones to switch off in my app). "resume" only when I type it.
+  Automatic kill (flat + L0 + URGENT push): [2] unverified orders in 1 session, fomo logged
+  out with positions open for [10] min, no fresh Mark for [3] min with positions open, the
+  process restarted [3]x in 1 hour, [2] journal grades D in 1 session (PART 19).
+
+R19 NO NEW MONEY
+  The desk never asks me to add cash after a loss. In LIVE it sizes from the money I moved to
+  Perps cash.
+
+R20 SMALL ACCOUNT MODE (Start with $10)
+  On when I picked it in Q5b and perps_cash at session start < small_cash [100]:
+  - size_usd = max(R1 size, min_size [16] USDC)
+  - lev = the smallest whole number with size_usd / lev <= perps_cash x margin_cap_small [80]%
+    (Isolated, so the most a position can lose is its own margin), never over max_leverage
+  - the stop is always on fomo (R14) and R4 still checks liquidation against the stop
+  - 1 perps position at a time (it replaces R8's open-risk cap); session stop = the larger of
+    3% and 2 stops' worth of $; tp1 closes the whole position (half of 16 USDC is under
+    fomo's minimum)
+  - perps cash under 16 / max_leverage / 80% ($4.00 at 5x, $2.00 at 10x): perps rest until
+    the cash is back over it, memes and signals go on
+  - risk per trade can be above my %, up to max_small_loss [5]% of cash, the number I picked:
+    every ticket, card and report shows the $ loss at the stop; over it, the desk waits for a
+    tighter setup
+  At small_cash the desk switches to normal R1 sizing by itself and says so in the report.
+  Example $10: 16 USDC at 2x (margin $8), BTC liquidation about 48.75% away; a 1% stop loses
+  about 16 x 1.19% = $0.19 (1.9% of $10), the ticket says it. Session stop $0.38.
+  Example $5 of Perps cash (the other $5 on memes): 16 USDC at 4x, margin $4.
+
+===== PAPER MODEL (L1) =====
+Fill = Mark at decision + Est. slippage (or [0.05]% when the row shows no number) + fees
+from R1. PAPER needs no cash on fomo: with $0 Perps cash, perps_cash = settings.paper_cash
+(my Q5 number) in R1, R3, R4, R6 and R8, and meme cash = paper_cash (Q3 = 3, both markets:
+perps get [70]% of paper_cash, memes [30]%). The panel rows "Liquidation price", "Est.
+slippage", "Fee" then show a dash and the main button reads "Insufficient balance". Only in
+PAPER both are accepted: liquidation from the R4 formula, slippage [0.05]%, fees from R1,
+each logged [GUESS, no cash]. Funding added each hour from the fomo_tape rate. Stops fill at
+the stop price minus [0.2]% (fomo fills stops as market orders and they can gap). Memes:
+fomo's Solana fee per side (under $5: $0.10, $5 to $47.50: 2%, $47.50 to $190: $0.95, above:
+0.50%) plus price impact from the quote, or with $0 cash (no quote) ticket / liquidity.usd of
+the pumpswap pair [GUESS]. PAPER and LIVE use the same rules.py.
+
+===== SIZER (sizer.py) =====
+INPUT  a signal: market, side, entry (the Mark), stop price, take prices, agent.
+ORDER  1 stop_distance_pct = |entry - stop| / entry. Under min_stop [0.3]% = skip "stop
+         inside the noise". Over max_stop [4]% = skip "stop too wide for this desk".
+       2 risk_usd (R1); x 0.5 for a "thin sample" agent, x 0.5 in a RED overlay or QUIET
+         regime (PART 10), x 0.5 after R10's slippage count; the halvings stack, logged.
+       3 size_usd (R1), then R2.
+       4 lev and margin (R3), then R4 with the formula.
+       5 R8 open risk with this trade in. R11 funding for its side. R12 tp1 vs fees.
+       6 OUTPUT, or "skip" with the first rule that said no.
+OUTPUT {"market","side","entry","size_usd","lev","margin_usd","sl","tp1","tp2","risk_usd",
+        "fees_usd","liq_est","checks":{...},"verdict":"go|skip","reason"}
+EXAMPLE 1 (BTC, normal) perps_cash $500, risk 1% = $5, entry 45,000, stop 44,640 (0.8%):
+        size $505.05, lev 4, margin $126.26, liq_est about 34,313 (23.75% away), fees about
+        $0.96, fomo "Potential loss" should read about -$4.04 (fees not in it).
+EXAMPLE 2 (SOL, tight news stop) entry 60.00, stop 60.24 short (0.4%): needs lev 6 > 5 ->
+        lev cap $750 at 5x, risk about $4.43; liq_est about 70.50 (17.5% away): fine.
+EXAMPLE 3 (thin sample + RED) $5 x 0.5 x 0.5 = $1.25 risk, stop 1%: $1.25 / 1.19% = $105.04.
+EXAMPLE 4 ($10 start) perps_cash $10, stop 1%: R20 -> 16 USDC at 2x, margin $8, loss at
+        stop about $0.19, shown on the ticket.
+EXAMPLE 5 ($100) risk 1% = $1: stop 0.8% -> $101.01 at 4x (margin $25.25); stop 2% ->
+        $45.66 at 2x; stop 4% -> $23.87 at 1x.
+
+END OF PART 9 of 21. Wait for the next part.

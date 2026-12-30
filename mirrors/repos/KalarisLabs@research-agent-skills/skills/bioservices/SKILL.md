@@ -49,7 +49,7 @@ from bioservices import UniProt
 u = UniProt(verbose=False)
 
 # Search for protein by name
-results = u.search("ZAP70_HUMAN", frmt="tab", columns="id,genes,organism")
+results = u.search("ZAP70_HUMAN", frmt="tsv", columns="accession,gene_names,organism_name")
 
 # Retrieve FASTA sequence
 sequence = u.retrieve("P43403", "fasta")
@@ -60,7 +60,7 @@ kegg_ids = u.mapping(fr="UniProtKB_AC-ID", to="KEGG", query="P43403")
 
 **Key methods:**
 - `search()`: Query UniProt with flexible search terms
-- `retrieve()`: Get protein entries in various formats (FASTA, XML, tab)
+- `retrieve()`: Get protein entries in various formats (txt, XML, RDF, GFF, FASTA, JSON)
 - `mapping()`: Convert identifiers between databases
 
 Reference: `references/services_reference.md` for complete UniProt API details.

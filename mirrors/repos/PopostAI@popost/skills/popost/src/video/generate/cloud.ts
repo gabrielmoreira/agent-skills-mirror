@@ -36,10 +36,11 @@ import { defaultTaskDir } from '../../providers/paths';
 import { sleep, timeoutSignal } from '../../providers/time';
 import type { Runtime } from '../../runtime';
 import { readWav } from '../media/wav';
+import { SILENT_WITH_SOUND } from '../sound/modes';
 import { sendIdempotent } from '../submit-retry';
 import { clipStanding, projectOf, recordClip, shortWhat, unplannedNext, type ClipGate, type UnplannedClip } from './approved';
 import { ConfirmNeeded, StillMaking, type GenerateKind, type GenerateRequest, type PriceToConfirm } from './index';
-import { failureLine, withSound, type Failure } from './failure';
+import { failureLine, referencesSent, withPart, type Failure, type SentReferences } from './failure';
 import { DEFAULT_PICTURE_LIMITS, fitKey, fitPicture, fitPlan, fitText, pictureLimitsOf, rangeText, shownSize, type FitPlan, type FittedPicture, type PictureLimits } from './picture-fit';
 
 /**
@@ -487,17 +488,17 @@ const waitFor = async (rt: Runtime, client: PopostClient, first: Task, minutes: 
  * The error of a task that ended without a clip, with what the agent should do next (failure.ts): a request the model
  * will never take is changed first, a refused voice sample is the user's decision, only a failure of the service may
  * pass later. sent: its record, for what the task was charged when it was made: a failed task is refunded, and the
- * failure says how much came back (materials gives it back to the budget of its call). hadSound: the request had
- * reference sounds, which a content refusal that names nothing else is taken to be about.
+ * failure says how much came back (materials gives it back to the budget of its call). had: the references of the
+ * request, one of which a content refusal may be about.
  */
-const ended = (task: Task, sent: Sent, hadSound: boolean): GenerateError => {
+const ended = (task: Task, sent: Sent, had: SentReferences): GenerateError => {
   if (task.status === 'expired')
     return new GenerateError('The clip of task ' + task.id + ' was kept 7 days on popost.ai and has been deleted. Run the command again to make it again (it is priced again).');
   const code = text(task.error?.code) ?? 'GENERATION_FAILED';
   const reason = text(task.error?.reason)?.trim().slice(0, 400);
   const retryable = typeof task.error?.retryable === 'boolean' ? task.error.retryable : undefined;
   const refunded = sent.taskId === task.id ? (sent.paid ?? sent.quote?.price.credits) : undefined;
-  const failure = withSound({ code, ...(retryable !== undefined ? { retryable } : {}), ...(reason ? { reason } : {}), ...(refunded !== undefined && refunded > 0 ? { refundedCredits: refunded } : {}) }, hadSound);
+  const failure = withPart({ code, ...(retryable !== undefined ? { retryable } : {}), ...(reason ? { reason } : {}), ...(refunded !== undefined && refunded > 0 ? { refundedCredits: refunded } : {}) }, had);
   const message = text(task.error?.message);
   return new GenerateError(failureLine(failure, { other: describeError(code, message), ...(message ? { message } : {}), charged: 'refunded' }), 1, failure);
 };
@@ -606,6 +607,14 @@ const prepare = async (rt: Runtime, client: PopostClient, s: CloudSettings, requ
   return { refs, limits, silent, seconds: request.seconds ?? DEFAULT_SECONDS, fitted: fittedOf(refs, limits) };
 };
 
+/**
+ * A silent clip with a reference sound is stopped before it is priced or paid. Asked only for a clip that is not sent
+ * yet: one that was paid for is still picked up.
+ */
+const refuseSilentVoice = (request: GenerateRequest): void => {
+  if (request.audio === false && request.audios?.length) throw new GenerateError(SILENT_WITH_SOUND.message + ' ' + SILENT_WITH_SOUND.fix + ' Nothing was sent.', 2);
+};
+
 /** Makes the clip a request asks for at out, on popost.ai; resolves with the credits it cost and was charged now. */
 export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettings, request: GenerateRequest, out: string): Promise<MadeClip> => {
   const { refs, limits, silent, seconds, fitted } = await prepare(rt, client, s, request);
@@ -621,7 +630,7 @@ export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettin
   // waiting call reports it; only the call after that makes a new attempt.
   if (task && sent.taskId && sent.told !== sent.taskId && (task.status === 'failed' || task.status === 'expired')) {
     await save(rt, file, { ...sent, told: sent.taskId });
-    throw ended(task, sent, refs.some((r) => r.kind === 'audio'));
+    throw ended(task, sent, referencesSent(request));
   }
   if (sent.taskId && (!task || task.status === 'failed' || task.status === 'expired')) {
     // That attempt is over and nothing more comes of it: the next one has a key of its own.
@@ -630,6 +639,7 @@ export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettin
   }
   let charged = 0;
   if (!task) {
+    refuseSilentVoice(request);
     // A new task is paid for: within a project's agreement only when the clip is one of the agreed clips.
     const gate = request.priceOnly ? undefined : await gateOf(rt, s, out);
     const standing = gate ? await clipStanding(rt, gate, key) : undefined;
@@ -648,7 +658,7 @@ export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettin
   if (done.status !== 'succeeded') {
     const record = await readRecord(rt, file, key);
     await save(rt, file, { ...record, told: done.id });
-    throw ended(done, record, refs.some((r) => r.kind === 'audio'));
+    throw ended(done, record, referencesSent(request));
   }
   await fetchClip(rt, client, done, out);
   return { ...(typeof done.credits === 'number' ? { credits: done.credits } : {}), chargedCredits: charged, key, task: done.id, ...told };
@@ -659,6 +669,7 @@ export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettin
  * (POST /videos/quote), no task is looked up, made or waited for, and nothing is charged whatever the settings say.
  */
 export const priceClip = async (rt: Runtime, client: PopostClient, s: CloudSettings, request: GenerateRequest): Promise<PriceToConfirm> => {
+  refuseSilentVoice(request);
   const { refs: planned, limits, silent, seconds } = await prepare(rt, client, s, request);
   // A record of its own: pricing never touches the record of the clip that is made later.
   const key = 'price-' + sha256(JSON.stringify([s.videoModel ?? null, s.resolution ?? null, seconds, request.aspect ?? null, silent, planned.map((r) => [r.kind, r.frame ?? '', identity(r)])]));

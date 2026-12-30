@@ -19,7 +19,7 @@ This skill targets **MarkItDown 0.1.6**, released May 26, 2026. New code should 
 | Video, structured fields, or custom multimodal extraction | Azure Content Understanding |
 | Local agent integration | Official `markitdown-mcp` server over STDIO or localhost |
 | Bounding boxes, page coordinates, or screenshots | Use a layout-aware parser such as LiteParse instead |
-| PDF merge/split/forms/watermarks | Use the `pdf` skill instead |
+| PDF merge/split/forms/watermarks | Use a PDF library such as `pypdf` (no skill here covers this) |
 
 ## Installation
 

@@ -285,7 +285,9 @@ moves back. Controls and fields keep their keyboard behavior. The page keeps any
 
 A pin shows the first people to join the discussion. With four or more participants, you see two avatars and the
 number of other participants, such as `+2`. The thread keeps its `#12` badge. A hollow dot means the comment is queued
-for the agent. A filled dot means the agent has received it. The status clears after a reply or resolution.
+for the agent. A filled dot means the agent has received it. The status clears after a reply or resolution. A comment whose
+element was taken out of the page, or is hidden, has no pin. Click it in **All comments** and its card opens beside the
+list, saying that what it was on is not showing on the page now. You can still read it, reply and resolve it there.
 
 If your page places its own pins with `customAnchors`, it can track drafts on string anchors by id without reading
 their text. Use `open(id)` to resume one. The `posted` callback reports saved thread ids and `reveal` can ask the

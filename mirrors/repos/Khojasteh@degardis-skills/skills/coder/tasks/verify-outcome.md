@@ -23,6 +23,7 @@ guides:
 - documentation-work
 - source-comments
 - documentation-evidence
+- component-architecture
 - version-control
 - user-interface-work
 - interface-contracts
@@ -41,10 +42,13 @@ handoffs:
   - When the verdict is a failure, the requester asked why it fails, and its cause is not yet established
 - task: implement-change
   applicability:
-  - When the verdict is a failure of the subject, the requester authorized fixing it, the fix changes anything beyond project documentation, and it is not yet made
+  - When the verdict is a failure of the subject, the requester authorized fixing it, the fix is to a project at hand and changes anything beyond its documentation, and it is not yet made
 - task: document-software
   applicability:
-  - When the verdict is a failure of the subject, the requester authorized fixing it, the fix changes only project documentation, and it is not yet made
+  - When the verdict is a failure of the subject, the requester authorized fixing it, the fix changes only project documentation, none of it in code outside any project at hand, and it is not yet made
+- task: write-standalone-code
+  applicability:
+  - When the verdict is a failure of the subject, the requester authorized fixing it, the fix is to code outside any project at hand, and it is not yet made
 ---
 
 This task may run checks but does not repair their failures. Fixing the subject, weakening an expectation, regenerating an accepted baseline, or editing configuration to obtain a pass would replace the thing being verified.

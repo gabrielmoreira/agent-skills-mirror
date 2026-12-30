@@ -1,0 +1,3 @@
+interface:
+  display_name: "UI Craft: Minimal"
+  short_description: "Minimal monochrome UI rules (Linear/Notion/Vercel spacing, single accent, hairline borders)."

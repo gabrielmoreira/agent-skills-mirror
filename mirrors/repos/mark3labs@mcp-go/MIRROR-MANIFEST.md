@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mark3labs/mcp-go` — 26 default patterns, 0 followed patterns, 91 file(s) materialized.
+Mirror of `mark3labs/mcp-go` — 26 default patterns, 0 followed patterns, 92 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mark3labs/mcp-go` — 26 default patterns, 0 followed patterns, 91 fi
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 91 |
+| Files         | 92 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -121,35 +121,36 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 60 | ✓ | [`mcp/tool_schema_issue_1538_test.go`](mcp/tool_schema_issue_1538_test.go) |
 | 61 | ✓ | [`mcp/tool_schema_keywords_test.go`](mcp/tool_schema_keywords_test.go) |
 | 62 | ✓ | [`mcp/tool_schema_roundtrip_regression_test.go`](mcp/tool_schema_roundtrip_regression_test.go) |
-| 63 | ✓ | [`mcp/tools_additional_test.go`](mcp/tools_additional_test.go) |
-| 64 | ✓ | [`mcp/tools_annotations_test.go`](mcp/tools_annotations_test.go) |
-| 65 | ✓ | [`mcp/tools_argument_mutation_test.go`](mcp/tools_argument_mutation_test.go) |
-| 66 | ✓ | [`mcp/tools_defer_loading_test.go`](mcp/tools_defer_loading_test.go) |
-| 67 | ✓ | [`mcp/tools_int_range_test.go`](mcp/tools_int_range_test.go) |
-| 68 | ✓ | [`mcp/tools_int_slice_precision_test.go`](mcp/tools_int_slice_precision_test.go) |
-| 69 | ✓ | [`mcp/tools_properties_test.go`](mcp/tools_properties_test.go) |
-| 70 | ✓ | [`mcp/tools_property_order_test.go`](mcp/tools_property_order_test.go) |
-| 71 | ✓ | [`mcp/tools_raw_arguments_test.go`](mcp/tools_raw_arguments_test.go) |
-| 72 | ✓ | [`mcp/tools_schema_additional_fields_test.go`](mcp/tools_schema_additional_fields_test.go) |
-| 73 | ✓ | [`mcp/tools_schema_json_test.go`](mcp/tools_schema_json_test.go) |
-| 74 | ✓ | [`mcp/tools_test.go`](mcp/tools_test.go) |
-| 75 | ✓ | [`mcp/tools.go`](mcp/tools.go) |
-| 76 | ✓ | [`mcp/typed_tools_additional_test.go`](mcp/typed_tools_additional_test.go) |
-| 77 | ✓ | [`mcp/typed_tools_test.go`](mcp/typed_tools_test.go) |
-| 78 | ✓ | [`mcp/typed_tools.go`](mcp/typed_tools.go) |
-| 79 | ✓ | [`mcp/types_test.go`](mcp/types_test.go) |
-| 80 | ✓ | [`mcp/types.go`](mcp/types.go) |
-| 81 | ✓ | [`mcp/unique_required_test.go`](mcp/unique_required_test.go) |
-| 82 | ✓ | [`mcp/uri_template_json_test.go`](mcp/uri_template_json_test.go) |
-| 83 | ✓ | [`mcp/utils_additional_test.go`](mcp/utils_additional_test.go) |
-| 84 | ✓ | [`mcp/utils_envelope_test.go`](mcp/utils_envelope_test.go) |
-| 85 | ✓ | [`mcp/utils_helpers_test.go`](mcp/utils_helpers_test.go) |
-| 86 | ✓ | [`mcp/utils_integer_test.go`](mcp/utils_integer_test.go) |
-| 87 | ✓ | [`mcp/utils_task_result_test.go`](mcp/utils_task_result_test.go) |
-| 88 | ✓ | [`mcp/utils_test.go`](mcp/utils_test.go) |
-| 89 | ✓ | [`mcp/utils.go`](mcp/utils.go) |
-| 90 | ✓ | [`mcp/version_test.go`](mcp/version_test.go) |
-| 91 | ✓ | [`mcp/version.go`](mcp/version.go) |
+| 63 | ✓ | [`mcp/tool_use_input_precision_test.go`](mcp/tool_use_input_precision_test.go) |
+| 64 | ✓ | [`mcp/tools_additional_test.go`](mcp/tools_additional_test.go) |
+| 65 | ✓ | [`mcp/tools_annotations_test.go`](mcp/tools_annotations_test.go) |
+| 66 | ✓ | [`mcp/tools_argument_mutation_test.go`](mcp/tools_argument_mutation_test.go) |
+| 67 | ✓ | [`mcp/tools_defer_loading_test.go`](mcp/tools_defer_loading_test.go) |
+| 68 | ✓ | [`mcp/tools_int_range_test.go`](mcp/tools_int_range_test.go) |
+| 69 | ✓ | [`mcp/tools_int_slice_precision_test.go`](mcp/tools_int_slice_precision_test.go) |
+| 70 | ✓ | [`mcp/tools_properties_test.go`](mcp/tools_properties_test.go) |
+| 71 | ✓ | [`mcp/tools_property_order_test.go`](mcp/tools_property_order_test.go) |
+| 72 | ✓ | [`mcp/tools_raw_arguments_test.go`](mcp/tools_raw_arguments_test.go) |
+| 73 | ✓ | [`mcp/tools_schema_additional_fields_test.go`](mcp/tools_schema_additional_fields_test.go) |
+| 74 | ✓ | [`mcp/tools_schema_json_test.go`](mcp/tools_schema_json_test.go) |
+| 75 | ✓ | [`mcp/tools_test.go`](mcp/tools_test.go) |
+| 76 | ✓ | [`mcp/tools.go`](mcp/tools.go) |
+| 77 | ✓ | [`mcp/typed_tools_additional_test.go`](mcp/typed_tools_additional_test.go) |
+| 78 | ✓ | [`mcp/typed_tools_test.go`](mcp/typed_tools_test.go) |
+| 79 | ✓ | [`mcp/typed_tools.go`](mcp/typed_tools.go) |
+| 80 | ✓ | [`mcp/types_test.go`](mcp/types_test.go) |
+| 81 | ✓ | [`mcp/types.go`](mcp/types.go) |
+| 82 | ✓ | [`mcp/unique_required_test.go`](mcp/unique_required_test.go) |
+| 83 | ✓ | [`mcp/uri_template_json_test.go`](mcp/uri_template_json_test.go) |
+| 84 | ✓ | [`mcp/utils_additional_test.go`](mcp/utils_additional_test.go) |
+| 85 | ✓ | [`mcp/utils_envelope_test.go`](mcp/utils_envelope_test.go) |
+| 86 | ✓ | [`mcp/utils_helpers_test.go`](mcp/utils_helpers_test.go) |
+| 87 | ✓ | [`mcp/utils_integer_test.go`](mcp/utils_integer_test.go) |
+| 88 | ✓ | [`mcp/utils_task_result_test.go`](mcp/utils_task_result_test.go) |
+| 89 | ✓ | [`mcp/utils_test.go`](mcp/utils_test.go) |
+| 90 | ✓ | [`mcp/utils.go`](mcp/utils.go) |
+| 91 | ✓ | [`mcp/version_test.go`](mcp/version_test.go) |
+| 92 | ✓ | [`mcp/version.go`](mcp/version.go) |
 
 ---
 

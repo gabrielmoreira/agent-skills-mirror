@@ -30,12 +30,12 @@ Read the rule names before `--` and check [scope.mjs](scope.mjs) for production 
 
 ### Exceptions counted by tests
 
-For document names, UUIDs, executable bits and the two [API catalog rules](#no-hand-kept-operation-list), a new exception needs review.
+For document names, executable bits and the two [API catalog rules](#no-hand-kept-operation-list), a new exception needs review.
 
 1. Check the rule's section below to see whether the exception applies.
 2. Use the next-line form with a reason longer than 20 characters.
    The formatter may put a conditional's `?` or `:` before the comment.
-3. Update the file and count in `EXEMPT_SITES`, for document names and UUIDs in `tests/<rule-name>.reads.mjs` and for the API rules in the table they share in `tests/`.
+3. Update the file and count in `EXEMPT_SITES`, for document names in `tests/<rule-name>.reads.mjs` and for the API rules in the table they share in `tests/`.
    The public repository doesn't have that shared table: there, name the rule, the file and the new count in your pull request.
    For executable bits, see [the writer review](#no-unchecked-executable-bit-write).
 4. When the exception goes away, remove the directive and lower the count in the same change.
@@ -188,7 +188,7 @@ Checking credentials, rechecking under a transaction lock and mapping a service 
 Treat resource IDs as opaque, including in route normalization.
 Use `isResourceId(kind, value)` when you need to check the prefix and shape.
 For a token compared as a UUID without looking up a resource, use the named schema in [resource-ids.ts](../../packages/core/src/resource-ids.ts).
-Only when there's no such schema, explain why the token stays a UUID in a [counted exception](#exceptions-counted-by-tests).
+Only when there's no such schema, use `oxlint-disable-next-line ok/no-raw-uuid-validator` with a reason longer than 20 characters explaining why the token stays a UUID.
 
 ### `no-hand-kept-operation-list`
 
@@ -284,19 +284,11 @@ Check single-word JSX labels like “Save” by hand because they look like bran
 Translate toast copy in `src/editor` too, since the app displays those notices outside the editor.
 Desktop main's native menus use `main-i18n.ts` because the app's Lingui extraction doesn't read main.
 
-### `microcopy-ellipsis`
-
-Reserve `…` for actual truncation and native macOS menu items that open another surface.
-A progress label like “Loading” takes no ellipsis, even in CLI output.
-
 ### `microcopy-length`
 
 Leave out help text when the label, options and value already tell the reader what to do.
 A section description doesn't have the field's word budget.
-For copy passed through props, run `pnpm run report:long-strings` from the OpenKnowledge root.
-It reports length only, so look for a closing period yourself.
-To limit the report to settings, add `--path src/settings` relative to `packages/app`.
-Check each result where it's rendered because the English catalog can't distinguish a tooltip from body text.
+Check copy passed through props at its call site, including the closing period and the length limits.
 
 ### `no-raw-error-toast`
 
@@ -456,7 +448,7 @@ Include the closest valid example to a violation.
 
 ### 5. Author the fixture-file test
 
-Use [the microcopy test](tests/microcopy-ellipsis.test.mjs) as the template for `tests/<rule-name>.test.mjs`.
+Use [the empty JSX expression test](tests/no-empty-jsx-expression.test.ts) as the template for `tests/<rule-name>.test.mjs`.
 For a TypeScript rule, name the test `tests/<rule-name>.test.ts`.
 Lint the fixture through [lintOkRulesFixture](../../test-support/read-ok-rules-config.test-helper.ts), with every rule on.
 If several rules lose diagnostics on one fixture, check for a thrown rule or a parse failure before changing expectations.
@@ -464,7 +456,7 @@ If several rules lose diagnostics on one fixture, check for a thrown rule or a p
 1. Filter the fixture diagnostics by `ok(<rule-name>)` and assert the exact `line:column` list with the message branch at each position when messages differ.
    A missed violation and a new false alarm can leave the count unchanged.
 2. Check each message for the fix phrase, an HTTP or HTTPS URL and `lint-plugins/ok-rules/README.md#<rule-name>`.
-3. Assert registration and enablement with `readRegisteredRuleNames` and `readEnabledRuleIds`.
+3. Run [the shared scope test](tests/ok-rules-scope-partition.test.mjs) to check registration and error severity in both configs.
 4. Where losing a folder could let a fault reach a user without failing another check, assert `isInScope` for a file there.
    Don't copy the scope table into the test.
    If one more exemption is the risk, the test can hold the exemption list.

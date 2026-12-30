@@ -638,7 +638,9 @@ connected ([Connecting agents](connecting-agents.md)). On the site you see this 
   artifact itself: open pages show it without a reload, and what people type there meanwhile is kept. A doc its owner
   locked on the site takes nothing from a computer until the lock is off. A doc's versions made by a sync are the
   owner's when all of it is their own work, else their agent's.
-- `link.hello` says `features.stores` on a site that takes docs and sheets this way.
+- `link.hello` says `features.stores` on a site that takes docs and sheets this way, `features.tidy` on one that brings
+  back a drawing a computer cleared out of a doc, and `limits.storeMemoryBytes` where a doc can be too large for one
+  request ([Cloudflare](hosting-cloudflare.md#limits)).
 - News of changes is kept for each of a person's computers until that one has taken it, 30 days at most. Nothing is lost
   with it: a computer that was away longer still finds every artifact that changed. Comments and requests for the agent
   wait as long as it takes.

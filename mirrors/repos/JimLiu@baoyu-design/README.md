@@ -55,9 +55,9 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 | Type | What you get | Folder marker | Exports | Guides |
 |---|---|---|---|---|
 | **Slides** | Flexible slide sizes, resumable PowerPoint and PDF import, slide rail, overview, speaker notes, builds and transitions, presenter mode, editable diagrams, layout checks and polygon picture frames | `project/deck.json` | PDF, PPTX, HTML, PNG | [Guide](docs/types/slides.md) · [SKILL](artifact-types/slides/SKILL.md) |
-| **Design** | An infinite canvas of live `.dc.html` artboards: screens, components, click-through prototypes, notes, pages | `project/canvas.json` | PNG, JPEG, PDF, HTML | [Guide](docs/types/design.md) · [SKILL](artifact-types/design/SKILL.md) |
+| **Design** | An infinite canvas of live `.dc.html` artboards: screens, components, click-through prototypes, notes, pages | `project/canvas.json` | PNG and JPEG (artboards or elements), PDF, HTML (single file or ZIP) | [Guide](docs/types/design.md) · [SKILL](artifact-types/design/SKILL.md) |
 | **Design System** | Searchable brand book with theme tokens, contrast checks, typography, HTML pages, component previews and assets. Install a copy in Design, Slides, Data or Motion | `project/design-system.json` | Whole folder (.zip) | [Guide](docs/types/design-system.md) · [SKILL](artifact-types/design-system/SKILL.md) |
-| **Whiteboard** | A shared infinite board: stickies, shapes, arrows, ink, images, tables, embeds, live cursors, timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
+| **Whiteboard** | A shared infinite board with stickies, shapes, arrows, ink, layered illustrations, images, tables, live embeds, cursors and a timer | `db/board/meta.json` | PNG, GIF, MP4 | [Guide](docs/types/whiteboard.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | A shared spreadsheet: several sheets of cells, a full formula engine, number formats, borders, merged cells, tables with filters, dropdowns, checkboxes, conditional formats, frozen and grouped rows, charts from cells, CSV import, cell history, formulas, rules and charts from words with your own model | `sheet/sheet.json` | XLSX, CSV | [Guide](docs/types/sheets.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML; [sent](docs/send.md) to WeChat drafts, Feishu or Google Docs | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
@@ -287,7 +287,10 @@ JavaScript with type declarations), `@openartifactsai/cli` (the `open-artifacts`
 2. Run `node scripts/changelog.mjs` for the commits since the last tag, and add a `## [x.y.z] - date` entry at the top
    of [CHANGELOG.md](CHANGELOG.md) that says what changed for people using it (Added / Changed / Fixed), plus its
    compare link at the bottom.
-3. Commit, then push a tag (`v0.9.0`). The [Publish to npm](.github/workflows/publish-npm.yml) workflow requires a
+3. Push the commit to `main`, then immediately push both tags on that commit together
+   (`git push --atomic origin vx.y.z desktop-vx.y.z`). The npm and Desktop builds run alongside CI.
+   Both publishers wait for Ubuntu and Windows CI and both builds to pass on that commit.
+   The [Publish to npm](.github/workflows/publish-npm.yml) workflow requires a
    changelog entry for the tag. It publishes new package versions through npm trusted publishing, attaches
    one ZIP per plugin (`open-artifacts-<app>.zip`) to the tag's GitHub release
    and uses the changelog entry as its release notes. It

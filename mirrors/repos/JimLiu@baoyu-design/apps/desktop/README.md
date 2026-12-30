@@ -72,12 +72,15 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   ⌘W, File ▸ Close Tab, the Shell's own `close`) with work not saved waits up to 3 s for the save, the tab saying
   "saving…"; saved, it closes; not saved, the window's page asks "<title> has changes that are not saved" with Close
   anyway and Cancel (Return and Escape cancel). Quitting (⌘Q, the window's close) waits the same way for every such
-  tab, then names them and asks with Quit anyway and Cancel. Reload of a tab kept as it was (`stale`) with unsaved
-  work asks first; the service panel's Restart and Stop questions name the tabs with unsaved work. A tab whose Shell
-  never said anything of its saving (`saved` null) is never asked about. The question is drawn by the window's page
-  (the service panel's look, `Confirm`), with the artifact's view hidden while it shows (the overlay). While the
-  overlay is up the window's page has the keyboard focus (the tab in front gets it back after), and Close Tab, Reload
-  and Move Files To… are off: they would act on a tab the person cannot see.
+  tab, then names them and asks with Quit anyway and Cancel. When the service starts again, a tab with unsaved work is
+  not loaded again: its page is connected to the new daemon by itself, the tab saying "reconnecting" until then, and
+  saves (also what was written while the service was away). Only a page that cannot be connected again (the daemon is
+  another release now) is kept as it was (`stale`) with Reload in its tab, which asks first while work is unsaved; the
+  service panel's Restart and Stop questions name the tabs with unsaved work. A tab whose Shell never said anything of
+  its saving (`saved` null) is never asked about. The question is drawn by the window's page (the service panel's
+  look, `Confirm`), with the artifact's view hidden while it shows (the overlay). While the overlay is up the window's
+  page has the keyboard focus (the tab in front gets it back after), and Close Tab, Reload and Move Files To… are off:
+  they would act on a tab the person cannot see.
 - **A folder that is gone**: the library still lists an artifact whose folder was moved, renamed or deleted outside
   the app (the Library API's `folderMissing`). Its tab loads no Shell; it shows "The folder of this artifact cannot be
   found", the folder the library had, Relocate… (the system's folder dialog, then `artifacts.relocate`; the tab opens
@@ -89,8 +92,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   filter and layout buttons on the Your artifacts heading, and its type tiles in two groups: types that start blank and open in their editor
   (`BUILTIN_START.blank`), and types an agent builds (`BUILTIN_START.agent`, made empty, the Shell shows the hand-over
   prompt). Thumbnails are taken by the main process in a hidden offscreen window of their own partition and shown
-  through the `oa-thumbnail:` scheme; they are taken only while the window is on screen (or with `--thumbnails` in
-  test mode). Each artifact says the project it was made for under its title (the daemon's `ArtifactView.project`, see
+  through the `oa-thumbnail:` scheme: one for each artifact that has none, once its page shows something of it, also
+  while a tab is in front (see [the picture on a card](../../docs/library.md#the-picture-on-a-card)); they are taken only
+  while the window is on screen (or with `--thumbnails` in test mode). Each artifact says the project it was made for under its title (the daemon's `ArtifactView.project`, see
   [where artifacts go](../../docs/settings.md)); the filter menu's Project submenu narrows the list to one or more
   projects, and the search finds a project by its path.
   **Library folders** (the daemon's `folders*` routes, `PageApi.folders`): the top level shows the top-level folders
@@ -687,8 +691,9 @@ npm run test:electron # builds, then runs Electron tests sequentially
   its own New filing what it makes in that folder, a pinned folder in the sidebar (Pin to sidebar, opening the library
   there from an artifact's tab, following a rename, leaving when unpinned or deleted), back and forward over the
   folders opened, and the main process refusing what is not a folder call while the daemon's codes reach the page.
-- `look.test.ts`: Chinese words and the dark look (`--locale zh --theme dark`), a new artifact's thumbnail taken,
-  saved at its version and shown through `oa-thumbnail:` (`--thumbnails`), and the scheme refusing what is not an id.
+- `look.test.ts`: Chinese words and the dark look (`--locale zh --theme dark`), the thumbnail of an
+  artifact that has none taken, saved at its version and shown through `oa-thumbnail:` (`--thumbnails`), the same one
+  after a change, none for a blank doc, and the scheme refusing what is not an id.
 - `service.test.ts`: the service panel against the real daemon (version, address, pid, the apps, the editors),
   an editor's restart, `doctor` with no `node` on PATH, Restart (the pid changes, the tab comes back), Stop (it stays
   stopped) and Start, a stop while a second kit harness is connected (it starts the daemon again; the panel says so
@@ -738,9 +743,10 @@ npm run test:electron # builds, then runs Electron tests sequentially
   the dialog (a bad one refused; the choice kept), a failed action with its step under its row, a folder's Install
   clicked while Antigravity installs (both done, each result under its row); then a new version's notice, once, in
   Chinese, whose button opens the section.
-- `stale-tab.test.ts`: a tab with unsaved work (its folder read-only) is kept as it was across a service restart
-  (whose question names it) and shows Reload; Reload asks first: Cancel keeps the tab, Reload lets the work go and
-  brings it back.
+- `stale-tab.test.ts`: a tab with unsaved work (its folder read-only) keeps its page across a service restart (whose
+  question names it), is connected again by itself with no Reload, and saves once the folder can be written; the same for
+  words written while the service was stopped. A page the new daemon does not know (the test takes the home's key away)
+  is kept as it was and shows Reload; Reload asks first: Cancel keeps the tab, Reload lets the work go and brings it back.
 - `unsaved.test.ts`: a tab's close waits for the save (saved in time: it closes, no question), else asks: Cancel and
   Escape keep it, Close anyway closes it, through the ×, Close Tab and `desktop.close`; a tab with no saved state
   closes at once; a real unsaved edit (a read-only folder) is asked about; the quit and the window's close wait, name
@@ -809,14 +815,15 @@ npm run test:electron # builds, then runs Electron tests sequentially
 - `install-app-ui.test.ts`: a development run: the four ways in open the dialog, which says only the packaged app
   installs; nothing written to the install folder.
 - `packaged/installed-apps.test.ts` (`npm run test:packaged`): installed through the bridge (signature, bundle id,
-  name, manifest, record, distinct inodes and shared APFS content IDs for over 75% of the bytes in the template);
-  two artifacts of one title; a cold start with no `node` and no
-  daemon (the daemon runs the desktop app's executable, an edit is saved and the desktop app shows it); one instance,
-  and side by side with the desktop app; an agent's open never shown in it; a broken manifest, a removed record, an
-  artifact removed from the library. Its apps are started only through `launchArtifactApp` (their executable,
-  `--test-mode`, a port other than 4800), and the preferences macOS keeps for them are forgotten after the run
-  (`defaults delete` of their exact bundle ids clears the keys; macOS still leaves an empty `<bundle id>.plist` in the
-  account's `~/Library/Preferences`, which a test never removes).
+  name, manifest, record, distinct inodes and shared APFS content IDs for over 75% of the bytes in the template); two
+  artifacts of one title; a cold start with no `node` and no daemon (the daemon runs the desktop app's executable, an
+  edit is saved and the desktop app shows it); the daemon ending while something is not saved, or is written meanwhile
+  (the same page, connected again, no Reload); the daemon killed while the desktop app is open too (one starts, for
+  both); one instance, and side by side with the desktop app; an agent's open never shown in it; a broken manifest, a
+  removed record, an artifact removed from the library. Its apps are started
+  only through `launchArtifactApp` (their executable, `--test-mode`, a port other than 4800), and the preferences
+  macOS keeps for them are forgotten after the run (`defaults delete` of their exact bundle ids clears the keys; macOS
+  still leaves an empty `<bundle id>.plist` in the account's `~/Library/Preferences`, which a test never removes).
 - `packaged/installed-apps-names.test.ts`: a title with Chinese, `#`, `?` and `%`: installed, a cold start, the
   unsaved question's Yes, the "needs repair" page's button.
 - `packaged/installed-apps-manage.test.ts`: the dialog state by state (installing held at a step, busy, Update,

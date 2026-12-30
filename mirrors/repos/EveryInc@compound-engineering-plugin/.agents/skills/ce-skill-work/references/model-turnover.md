@@ -1,6 +1,6 @@
 # When a model ships or the supported models change
 
-Skills are written for the models in `tests/skill-eval-cell/models.ts`. That table has one entry per model family, as its host CLI names it, with two models: the **frontier**, which skills are tuned on, and the **floor**, the weakest model a skill must still work on. A model release matters to skill prose only when it changes an entry. This procedure works out which entry a release would change, and says what to run once the maintainer has decided it changes.
+Skills are written for the models in `tests/skill-eval-cell/models.ts`. That table has one entry per model family, as its host CLI names it, with two models: the **frontier**, which skills are tuned on, and the **floor**, the least capable model people are expected to run a session on, which every skill must still work on. A cheaper model that a skill only delegates to or falls back on is not a floor, however often it is used. A model release matters to skill prose only when it changes an entry. This procedure works out which entry a release would change, and says what to run once the maintainer has decided it changes.
 
 **Outcome:** the table names the models people actually run the plugin on; every skill still holds on each floor; prose that worked against a new frontier is removed or restated wherever the floors allow it; lines that only compensated for a model no longer supported are gone; and every model id pinned in a script or config is one its CLI still offers.
 
@@ -15,8 +15,8 @@ The maintainer decides whether an entry changes. The evidence is what people run
 | The release | Table change | Then |
 |---|---|---|
 | A stronger model becomes the one a family's users commonly run | That family's `frontier` | "Frontier changed" |
-| The family's weakest common model is replaced, or its generation falls out of common use | That family's `floor` | "Floor changed" |
-| A model people do not commonly run yet, a model between the two, a variant, or a price change | None | Nothing more |
+| The least capable model people run the family's sessions on is replaced, or its generation falls out of common use | That family's `floor` | "Floor changed" |
+| A model people do not commonly run yet, a model between the two, a cheaper model used only for delegated or fallback work, a variant, or a price change | None | Nothing more |
 | A new family or harness joins the supported set | A new entry | The "Frontier changed" batch on both of its models |
 
 Every release also gets "Pinned ids", whichever case it matches.
@@ -52,7 +52,7 @@ Then, when the floor moved to a stronger model, look for lines it no longer need
 
 ## Pinned ids
 
-Some scripts and configuration name model ids: the cross-model peer scripts under `skills/*/scripts/`, the review subagent default in `skills/ce-code-review/references/subagent-model.md`, and the config template's examples in `skills/ce-setup/references/`. The supported-models table is not in this list; only the maintainer's decision above changes it. For any release in a family, search those places for that family's ids and confirm the CLI still offers each one. `bash skills/ce-work/scripts/cross-model-work.sh --check-model antigravity <id>` answers for an Antigravity id. For the others, a one-line prompt run with the CLI's `--model <id>` answers it.
+Some scripts and configuration name model ids: the cross-model peer scripts under `skills/*/scripts/`, the review subagent default in `skills/ce-code-review/references/subagent-model.md`, and the config template's examples in `skills/ce-setup/references/`. The supported-models table is not in this list; only the maintainer's decision above changes it. For any release in a family, search those places for that family's ids and confirm the CLI still offers each one. A one-line prompt run with the CLI's `--model <id>` answers it.
 
 Replace an id that is no longer offered, or that the vendor has announced it will retire, with the vendor's direct replacement for that model, so the script keeps working, and say in the report that the replacement was not benchmarked. When the vendor names no direct replacement, report the pin and leave the choice to the maintainer. Moving a reviewing role to a different class of model or a different family is a different change: make it only from a benchmark (`docs/solutions/skill-design/benchmark-review-peer-model-and-reasoning-tier.md`), never from release notes.
 

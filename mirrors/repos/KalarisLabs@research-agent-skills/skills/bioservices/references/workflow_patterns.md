@@ -29,7 +29,7 @@ u = UniProt(verbose=False)
 
 # Search for protein by name
 query = "ZAP70_HUMAN"
-results = u.search(query, frmt="tab", columns="id,genes,organism,length")
+results = u.search(query, frmt="tsv", columns="accession,gene_names,organism_name,length")
 
 # Parse results
 lines = results.strip().split("\n")
@@ -555,9 +555,9 @@ gene_symbol = "TP53"
 
 # 1. Find UniProt entry
 u = UniProt()
-search_results = u.search(f"gene:{gene_symbol} AND organism:9606",
-                          frmt="tab",
-                          columns="id,genes,protein names")
+search_results = u.search(f"gene:{gene_symbol} AND organism_id:9606",
+                          frmt="tsv",
+                          columns="accession,gene_names,protein_name")
 
 # Extract UniProt ID
 lines = search_results.strip().split("\n")
@@ -802,7 +802,7 @@ import pandas as pd
 from io import StringIO
 
 u = UniProt()
-results = u.search("zap70", frmt="tab", columns="id,genes,length,organism")
+results = u.search("zap70", frmt="tsv", columns="accession,gene_names,length,organism_name")
 
 # Load into DataFrame
 df = pd.read_csv(StringIO(results), sep="\t")

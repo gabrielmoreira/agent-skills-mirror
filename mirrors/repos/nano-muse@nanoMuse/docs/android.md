@@ -58,6 +58,8 @@ During screen tasks, the app keeps the four newest screenshots in the request.
 Older screenshots drop out silently. If the 25 MB limit leaves out one of your attachments,
 the app tells you once for that picture while the chat is open.
 
+Chat checks the image format after resizing and when syncing pictures. A PNG named `photo.jpg` is sent as PNG unless the app converts it to another format.
+
 On a background screen, Hands checks keyboard isolation before launching an app.
 When typing in an ordinary field, Hands checks the value on the same field.
 If Android cannot confirm it, check the screen before trying again or submitting.
@@ -534,6 +536,15 @@ unavailable, restart nanoMuse and check again.
 
 You can choose voice input and voice output separately from the chat model, including
 models from different providers, using the voice groups and the voice picker.
+
+For ElevenLabs, save a voice in **My Voices**, refresh the provider's models in nanoMuse
+and select it for **Voice Output**. If you used an old preset, select a new voice.
+Listing requires **Voices (read)** and skips default voices and voices with custom rates.
+You can also enter a voice ID under **Add Custom Model**. Refresh keeps these IDs.
+Both options require **Text to Speech** permission to read aloud.
+With provider sync enabled, manually added voice IDs can follow you to another phone.
+Each phone refreshes the account list separately. Changing the key clears the old list.
+
 For Alibaba Model Studio, `paraformer-realtime-v2` transcribes recorded speech through
 the native DashScope WebSocket API. Read-aloud supports `cosyvoice-v2` through that API
 and `qwen3-tts-flash` through the native HTTP API. The provider's selected region and
@@ -847,6 +858,12 @@ device creates an independent conversation bound to its device ID; the destinati
 the device-chat section in the drawer scroll when their lists are long. Offline destinations
 keep the conversation and its draft, but sending waits for a compatible online device. Drafts
 are saved per conversation, including text edited while an earlier request is still running.
+
+Device chats open full screen. Sending clears the composer immediately. Once the device accepts
+the task, you can follow progress and stop it while it runs. If the device has not responded
+after 15 seconds, the chat checks the same task without sending it again. Loading a draft keeps
+any new edits, and closing the chat saves the last edit. Replies saved on this phone stay
+visible if the other device goes offline.
 
 Start a message with `@Device name` to send its text directly to that device over the Hub. The local model does not spend a turn deciding how to delegate. The remote device uses its own model, tools and configuration. This is one task, not a persistent execution destination for subsequent messages.
 

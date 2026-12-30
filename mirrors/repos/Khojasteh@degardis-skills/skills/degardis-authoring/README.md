@@ -1,6 +1,6 @@
 # Degardis Authoring
 
-**Version:** `2.7.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
+**Version:** `2.8.0` · **License:** [MIT](../../LICENSE) · [Changelog](CHANGELOG.md)
 
 Turn a job you repeat into written instructions that an AI agent can follow, and check them before you share them.
 
@@ -44,13 +44,13 @@ This is what Degardis Authoring asks your agent to aim for.
 
 ### It's correct and useful beyond one example
 
-- **Facts come from a reliable source.** If a fact changes often, the skill tells the later agent where to look it up.
+- **Facts come from a reliable source, and stay true.** A skill is used long after it's written. A fact that will change, such as a price, doesn't go into it. The later agent gets the current value when it does the work.
 - **It fits every use, not only your example.** Your request shows one use of the skill. Your agent also checks the work against a different use before it finishes.
 - **It teaches careful habits.** Examples are asking before crossing a limit and keeping private material out of reports. Degardis Authoring has sixteen shared principles, which are rules against common mistakes. Your agent adds only those the skill needs. The [design principles guide](../../docs/design-principles.md) explains them.
 
 ### Changes don't break what worked
 
-- **Your proposal sets the goal.** If you suggest a sentence, your agent takes it as the behavior you want. It may choose different words, and it tells you how and why. Fixed text, such as a license, stays as written.
+- **Your proposal sets the goal.** If you suggest a sentence, your agent takes it as the behavior you want. It may choose different words, and it tells you how and why. If you say that your exact words must stay, they stay, and your agent tells you about any problem they cause. Fixed text, such as a license, also stays as written.
 - **The cause is fixed, not only the symptom.** Your agent finds what in the skill made the mistake possible, with evidence. It corrects that cause everywhere it can do harm.
 - **Nothing disappears without your approval.** Each part of the skill that a change touches is kept, rewritten, merged, or moved. It's removed only if you agree.
 - **A big cleanup needs a real reason.** "It would look cleaner" isn't enough, because every move can break something that worked.
@@ -69,6 +69,8 @@ A skill is finished only when it passes four checks:
 To answer these questions, your agent reads the finished skill as if it had never seen it before. It tries each kind of request and follows the pages, including when something goes wrong.
 
 If you allow it, your agent can also run a blind trial. It gives the skill and an ordinary request to a new agent, but doesn't tell it what you expect it to do. This costs more, but it shows what an agent really does with the skill. Your agent doesn't rely on what the new agent says about itself. It looks at what that agent opened, did, and produced.
+
+You can also ask for **review and repair rounds**. The agent that wrote a skill knows what it meant, so it can miss a mistake that a new reader sees. In each round, an agent that has never seen the skill reviews all of it. Your agent repairs the problems that are real, and another agent checks the repairs. The rounds end when a round leaves the instructions unchanged. Each round costs a full review and a smaller one, so your agent starts none until you ask.
 
 ## What you can ask for
 
@@ -95,6 +97,15 @@ It sometimes records a suggestion as a decision, and it's used for interviews, w
 ```
 
 The agent reviews the skill first. Then it changes only what the review supports and what you allowed.
+
+**Review and repair until a new reader finds nothing to correct**
+
+```text
+Run review and repair rounds on skills/lesson-planning/.
+You may use other agents for the reviews, for up to two rounds.
+```
+
+After each round, you learn which problems were real and what the repairs changed. You decide about any problem you want to leave as it is.
 
 **Agree on a change before anyone edits**
 
@@ -150,6 +161,15 @@ You may start one agent for the trial.
 ```
 
 You learn what the new agent did with the skill, and what that shows. If the trial can't answer a question, your agent says so.
+
+**Get advice about your own skill**
+
+```text
+My report-review skill has a page of rules that only matter for financial reports.
+Should that be a guide or a facet?
+```
+
+A facet is a page of extra knowledge for one kind of situation. You get a recommendation for your case, the reason, and what would change the answer. You can also ask which version number your skill should have, or what a result from Degardis means.
 
 **Ask why skills are made this way**
 

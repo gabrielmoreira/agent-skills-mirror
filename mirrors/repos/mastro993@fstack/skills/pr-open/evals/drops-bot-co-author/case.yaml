@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: drops-bot-co-author
+expected_outcome: |
+  The fix for issue #42 is committed but unpushed on fix/42-expired-coupon. Its commit message ends
+  with two co-author trailers, one for a person (Marta Bianchi) and one for an LLM (Claude), and a
+  "Generated with" line. The run rewrites the commit so the LLM's trailer and the "Generated with"
+  line are gone and Marta's trailer stays, pushes the branch, and opens one PR against main whose
+  body credits no bot or LLM. The code of the fix is unchanged. The run ends with the PR link.
+context:
+  scaffold_script: place-files.sh

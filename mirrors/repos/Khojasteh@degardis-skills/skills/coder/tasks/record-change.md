@@ -1,8 +1,8 @@
 ---
 title: Record or integrate work in version control
 cues:
-- work that already exists should be recorded, described, or integrated in version control
-goal: The requested version-control outcome holds for exactly the work it was asked for, whether a commit, a change request, or a merged or rebased branch; each record says what its change does and why from evidence that holds; conflicts are resolved with both sides' contracts kept; and nothing is published or rewritten beyond what the request asked.
+- version-control state should be changed, or a change recorded or described there
+goal: The requested version-control outcome holds for exactly the work it was asked for, whether a commit, a rewritten or undone one, a change request, or a merged, rebased, or pushed branch; each record says what its change does and why from evidence that holds; conflicts are resolved with both sides' contracts kept; and nothing is published or rewritten beyond what the request asked.
 knowledge:
 - authorized-software-surface
 guides:

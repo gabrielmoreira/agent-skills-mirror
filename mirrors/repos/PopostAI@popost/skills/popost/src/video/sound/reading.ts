@@ -94,7 +94,7 @@ export const planOf = (f: Omit<SoundFacts, 'plan'>, status: AnalysisStatus): Sou
     : f.sfx === 'no' ? 'Effects: none heard in the reference: none are added unless the user asks.'
       : 'Effects: not known (nobody listened). The re-make sounds its own events all the same: after the fill, run popost video sfx place <project> (free): it puts effects on the cues the scenes declare and on the transitions. Do not leave it out because the reference\'s effects are unknown; only the caption reveals stay silent.');
   says.push(f.ambience === 'yes' ? 'Ambience: the reference has the sound of its places' + (f.ambienceWhat ? ' (' + f.ambienceWhat + ')' : '') + ': clips that show a place keep theirs ("sound": "ambience").'
-    : f.ambience === 'no' ? 'Ambience: none in the reference: clips under narration are made silent ("sound": "silent") unless their sound is wanted.'
+    : f.ambience === 'no' ? 'Ambience: none in the reference: a clip that plays under a narrator\'s voice is made silent ("sound": "silent") unless its sound is wanted. A clip in which a person speaks is never silent: its lines go into "speech".'
       : 'Ambience: not known.');
   return { music, sfx: f.sfx, ambience: f.ambience, says };
 };

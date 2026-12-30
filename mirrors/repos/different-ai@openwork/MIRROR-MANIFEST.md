@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
+Mirror of `different-ai/openwork` — 26 default patterns, 1 followed patterns, 24 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 23 |
+| Followed pats | 1 |
+| Files         | 24 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `different-ai/openwork` — 26 default patterns, 0 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/quality/ui-composition.md`
 
 ## File Index
 
@@ -82,6 +82,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 21 | ✓ | [`examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md`](examples/agent-plugins/openwork-connect/skills/openwork-connect/SKILL.md) |
 | 22 | ✓ | [`infra/terraform/AGENTS.md`](infra/terraform/AGENTS.md) |
 | 23 | ✓ | [`infra/terraform/MODULE_CONTRACT.md`](infra/terraform/MODULE_CONTRACT.md) |
+| 24 | → | [`docs/quality/ui-composition.md`](docs/quality/ui-composition.md) |
 
 ---
 

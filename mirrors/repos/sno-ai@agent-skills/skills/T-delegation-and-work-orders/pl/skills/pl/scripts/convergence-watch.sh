@@ -91,7 +91,7 @@ _stored_class() { # class from the FIRST VALID json line (never text-grep:
   [ -f "$file" ] || { printf ''; return; }
   python3 - "$file" <<'EOF'
 import json, sys
-for line in open(sys.argv[1]):
+for line in open(sys.argv[1], errors="replace"):
     line = line.strip()
     if not line: continue
     try: o = json.loads(line)
@@ -138,7 +138,9 @@ case "$cmd" in
       fi
       class="$stored"
     fi
-    note="$(printf '%s' "$note" | tr '[:cntrl:]' ' ' | tr -d '\\"')"
+    # iconv -c drops bytes that are not valid UTF-8: one raw byte in the note
+    # would make every later record/verdict crash decoding this file.
+    note="$(printf '%s' "$note" | { iconv -f UTF-8 -t UTF-8 -c 2>/dev/null || true; } | tr '[:cntrl:]' ' ' | tr -d '\\"')"
     printf '{"ts":"%s","remaining":%d,"class":"%s","cycle":%s,"note":"%s"}\n' \
       "$(date -Iseconds)" "$remaining" "$class" "${cycle:-null}" "$note" >> "$file"
     echo "recorded $journey remaining=$remaining class=$class${cycle:+ cycle=$cycle}"
@@ -155,7 +157,7 @@ case "$cmd" in
 import json, sys
 path, klass = sys.argv[1], sys.argv[2]
 rows = []
-for line in open(path):
+for line in open(path, errors="replace"):
     line = line.strip()
     if not line: continue
     try: o = json.loads(line)

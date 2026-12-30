@@ -12,13 +12,13 @@ x-claim-provenance:
   scope: "Agent Skills format guidance, read 2026-09-29"
 ---
 
-A script or asset is shipped to be run, opened, copied, or followed, not compiled into a construct. Compiler structure and composition therefore establish neither what the file does nor whether it works.
+A script or asset is shipped to be run or used as a file, not compiled into a construct. Compiler structure and composition therefore establish neither what the file does nor whether it works.
 
 ## File or prose
 
 Ship a script where the child agent would otherwise write the same logic on each run and a wrong version is costly: an operation that is fragile or must follow an exact sequence, a format parsed or validated exactly, or a check whose result must not vary. A tested script is more reliable than code the child agent generates anew. Count context savings only when the host keeps the script body out of the child agent's context. Where an existing tool already does the work with a few arguments, a command with a pinned version serves instead; where the step turns on context or judgment, keep it in prose, since a script fixes what the child agent should still weigh.
 
-Ship an asset when the child agent uses the content as a file, copying, filling, or checking against it; how many runs need it does not matter. Reference material the child agent only reads, such as a table or a short template, belongs on the page when most runs read it, since an asset every run opens adds a load and saves none; move it to an asset when only some runs need it or its size would crowd the page.
+Ship an asset when the child agent uses the content as a file: copying or filling it, comparing another file with it, or searching it for an entry without reading the rest. How many runs need it does not matter. Material the child agent reads through, such as a table it takes rules from, a checklist it works through, or a short template it follows in its own answer, is not an asset, however few runs need it and however large it is: it belongs on the page when every run needs it, and in a guide, whose applicability tells the child agent when to open it, when only some do.
 
 ## Script design
 
@@ -36,7 +36,7 @@ Static screening does not prove a helper works. During creation or revision, eve
 
 Running a script, its tests, or other code the source supplies executes the requester's code, an effect a request for work on the source does not grant by itself, so run it only with that permission from the requester or standing instructions, confined so that nothing outside temporary locations changes, including caches a runtime writes beside the code. A review or packaging task does not execute code from outside the supplied source merely to inspect it. If runtime behavior matters and no permitted run can observe it, return that behavior as unverified, with no claim resting on it, such as a passing test, or hand the question to behavioral evaluation under its own contract.
 
-Authoring also establishes that the child agent can tell when and how to run, open, or follow each shipped file from the final bundle.
+Authoring also establishes that the child agent can tell when and how to run or use each shipped file from the final bundle.
 
 ## Script tests
 

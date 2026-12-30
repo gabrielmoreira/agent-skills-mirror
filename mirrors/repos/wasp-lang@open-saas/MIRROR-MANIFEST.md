@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `wasp-lang/open-saas` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
+Mirror of `wasp-lang/open-saas` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `wasp-lang/open-saas` — 26 default patterns, 0 followed patterns, 6 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,12 +59,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`template/app/.agents/skills/add-wasp-skills/SKILL.md`](template/app/.agents/skills/add-wasp-skills/SKILL.md) |
-| 2 | ✓ | [`template/app/.agents/skills/getting-started/SKILL.md`](template/app/.agents/skills/getting-started/SKILL.md) |
-| 3 | ✓ | [`template/app/.agents/skills/guided-tour/SKILL.md`](template/app/.agents/skills/guided-tour/SKILL.md) |
-| 4 | ✓ | [`template/app/AGENTS.md`](template/app/AGENTS.md) |
-| 5 | ✓ | [`template/app/CLAUDE.md`](template/app/CLAUDE.md) |
-| 6 | ✓ | [`template/app/public/llms.txt`](template/app/public/llms.txt) |
+| 1 | ✓ | [`.agents/skills/wasp-review/SKILL.md`](.agents/skills/wasp-review/SKILL.md) |
+| 2 | ✓ | [`template/app/.agents/skills/add-wasp-skills/SKILL.md`](template/app/.agents/skills/add-wasp-skills/SKILL.md) |
+| 3 | ✓ | [`template/app/.agents/skills/getting-started/SKILL.md`](template/app/.agents/skills/getting-started/SKILL.md) |
+| 4 | ✓ | [`template/app/.agents/skills/guided-tour/SKILL.md`](template/app/.agents/skills/guided-tour/SKILL.md) |
+| 5 | ✓ | [`template/app/AGENTS.md`](template/app/AGENTS.md) |
+| 6 | ✓ | [`template/app/CLAUDE.md`](template/app/CLAUDE.md) |
+| 7 | ✓ | [`template/app/public/llms.txt`](template/app/public/llms.txt) |
 
 ---
 

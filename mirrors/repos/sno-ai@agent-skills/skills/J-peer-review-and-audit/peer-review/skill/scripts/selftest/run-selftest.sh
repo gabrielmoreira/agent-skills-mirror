@@ -796,6 +796,28 @@ case_receipt_runless_line() {
 }
 check "receipt skips start lines without a run field" case_receipt_runless_line
 
+case_receipt_orphan_end() {
+    local ledger="$ROOT/ledger-receipt-orphan.jsonl" out="$ROOT/receipt-orphan.out" rc=0
+    printf '%s\n' \
+        '{"event":"start","run":"r1","ts":"2026-12-26T23:59:00","round":1,"cap":3,"kind":"code","targets":["/x/a.sh"]}' \
+        '{"event":"end","run":"r1","ts":"2026-12-27T00:01:00","outcome":"failed","failure":"reviewer died","kind":"code","targets":["/x/a.sh"]}' > "$ledger"
+    STATS_FILE="$ledger" bash "$RECEIPT" --since 2026-12-27 --check >"$out" 2>&1 || rc=$?
+    [[ "$rc" -eq 1 ]] || return 1
+    grep -q 'FAILED' "$out" && grep -q 'NOT ACTUALLY COVERED (1)' "$out"
+}
+check "receipt counts a failed end whose start is outside the window" case_receipt_orphan_end
+
+case_receipt_orphan_end_no_probe() {
+    local ledger="$ROOT/ledger-receipt-orphan-noprobe.jsonl" out="$ROOT/receipt-orphan-noprobe.out" rc=0
+    printf '%s\n' \
+        '{"event":"start","run":"r1","ts":"2026-12-26T23:59:00","round":1,"cap":3,"kind":"plan","targets":["/x/plan.md"]}' \
+        '{"event":"end","run":"r1","ts":"2026-12-27T00:01:00","round":1,"cap":3,"outcome":"success","verdict":"ok","high":0,"kind":"plan","probe":false,"targets":["/x/plan.md"]}' > "$ledger"
+    STATS_FILE="$ledger" bash "$RECEIPT" --since 2026-12-27 --check >"$out" 2>&1 || rc=$?
+    [[ "$rc" -eq 0 ]] || return 1
+    grep -q 'done' "$out" && grep -q 'no evidence file — claims unverified, not refuted' "$out"
+}
+check "receipt notes a no-probe plan end whose start is outside the window" case_receipt_orphan_end_no_probe
+
 case_receipt_non_object_line() {
     local ledger="$ROOT/ledger-receipt-non-object.jsonl" out="$ROOT/receipt-non-object.out" err="$ROOT/receipt-non-object.err"
     printf '%s\n' '[1, 2]' '5' \
@@ -840,6 +862,22 @@ case_receipt_bad_since() {
     done
 }
 check "receipt rejects invalid --since values even without a ledger" case_receipt_bad_since
+
+# A future date would leave an empty window, so --check would pass without looking at any review.
+case_receipt_future_since() {
+    local since rc today tomorrow out="$ROOT/receipt.out" err="$ROOT/receipt.err"
+    local ledger="$ROOT/ledger-receipt-future.jsonl"
+    printf '{"event":"start","run":"a","ts":"2026-12-01T01:00:00"}\n' > "$ledger"
+    read -r today tomorrow < <(python3 -c 'from datetime import date, timedelta; t = date.today(); print(t, t + timedelta(days=1))')
+    for since in "$tomorrow" 9999-12-31; do
+        rc=0
+        STATS_FILE="$ledger" bash "$RECEIPT" --since "$since" --check >"$out" 2>"$err" || rc=$?
+        [[ "$rc" -eq 2 && ! -s "$out" ]] || return 1
+        cmp -s "$err" - <<<"review-receipt: --since $since is in the future; today is $today" || return 1
+    done
+    STATS_FILE="$ledger" bash "$RECEIPT" --since "$today" --check >/dev/null
+}
+check "receipt refuses a --since after today and accepts today" case_receipt_future_since
 
 case_backfill_bad_since() {
     local since rc out="$ROOT/backfill.out" err="$ROOT/backfill.err"

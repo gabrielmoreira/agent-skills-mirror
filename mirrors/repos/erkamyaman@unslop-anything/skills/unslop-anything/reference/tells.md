@@ -68,7 +68,7 @@ The app says something that is not so.
 The 2023 look. Easy to spot, and most models have learned to avoid it unless told otherwise.
 
 - Purple, indigo, or blue-to-pink gradients on heroes, buttons, or backgrounds [`slop-gradient`]
-- The project template's color left as the theme: Flutter's `Colors.deepPurple` seed, Android Studio's `Purple40` [`template-theme`]
+- The project template left in place: its color as the theme (Flutter's `Colors.deepPurple` seed, Android Studio's `Purple40`), its start screen or logo, or its page title ("Create Next App", "Vite + React") [`template-theme`]
 - Tailwind's indigo or violet (`#4f46e5`, `#7c3aed`, `bg-indigo-600`), or a color a few steps from it, as the accent: the `--primary` token, the buttons, the browser's theme color [`default-accent`]. If it really is the brand, record it under Brand in the chart.
 - Gradient text [`gradient-text`], glow shadows [`glow-shadow`], decorative blobs [`decorative-blob`], glass on everything [`glass-everywhere`]
 - Sparkle icons [`sparkle-icon`], or emoji standing in for icons [`emoji-icon`]

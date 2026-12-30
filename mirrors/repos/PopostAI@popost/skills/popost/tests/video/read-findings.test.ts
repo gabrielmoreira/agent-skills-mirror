@@ -1,8 +1,8 @@
 /**
  * Boundaries on clips made after what real videos showed (development case notes, no real media): a dissolve from a
  * light shot to a dark one, a hard cut with one partly updated frame, a cut followed by a push-in on the new shot,
- * cuts between still pages of one layout, cuts on the second and the last frame (a cover frame before the first shot
- * is a shot of its own: the draft needs to know it), and cuts a tenth of a second from either end. Each clip is drawn
+ * cuts between still pages of one layout, cuts on the second and the last frame (the cut after a cover frame is found
+ * and kept as the cover's length, which is no shot of its own: measure/cover.ts), and cuts a tenth of a second from either end. Each clip is drawn
  * here from lavfi pictures or from flat shapes, encoded with ffmpeg and measured.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -145,6 +145,9 @@ const CASES: Case[] = [
 const pairs = (truth: Boundary[], got: Boundary[]): Array<[Boundary, Boundary | undefined]> =>
   truth.map((t) => [t, got.find((g) => Math.abs(g.frame - t.frame) <= 2)]);
 
+/** Every cut the measurement found: the one after a cover (measure/cover.ts) is kept as the cover's length, not as a boundary. */
+const foundIn = (m: Measure): Boundary[] => [...(m.cover ? [{ kind: 'cut', frame: m.cover.frames, start: m.cover.frames - 1, end: m.cover.frames, confidence: 1 } as Boundary] : []), ...m.boundaries];
+
 describe.skipIf(!ok)('read: boundaries the real videos asked for', () => {
   let dir = '';
   let results: Array<{ c: Case; m: Measure }> = [];
@@ -166,12 +169,12 @@ describe.skipIf(!ok)('read: boundaries the real videos asked for', () => {
   afterAll(() => rt.cleanup());
 
   it('finds every boundary and nothing else', () => {
-    const lines = results.map(({ c, m }) => c.name + ': ' + m.boundaries.length + ' found, ' + pairs(c.truth, m.boundaries).filter(([, g]) => g).length + ' of ' + c.truth.length + ' true');
+    const lines = results.map(({ c, m }) => c.name + ': ' + foundIn(m).length + ' found, ' + pairs(c.truth, foundIn(m)).filter(([, g]) => g).length + ' of ' + c.truth.length + ' true');
     expect(lines).toEqual(results.map(({ c }) => c.name + ': ' + c.truth.length + ' found, ' + c.truth.length + ' of ' + c.truth.length + ' true'));
   });
 
   it('names each kind (a dissolve is not a fade through black, a cut is not a one-frame wipe or a long fade)', () => {
-    const got = results.flatMap(({ c, m }) => pairs(c.truth, m.boundaries).map(([t, g]) => c.name + ' @' + t.frame + ': ' + (g ? g.kind : 'missed')));
+    const got = results.flatMap(({ c, m }) => pairs(c.truth, foundIn(m)).map(([t, g]) => c.name + ' @' + t.frame + ': ' + (g ? g.kind : 'missed')));
     expect(got).toEqual(results.flatMap(({ c }) => c.truth.map((t) => c.name + ' @' + t.frame + ': ' + t.kind)));
   });
 

@@ -12,6 +12,7 @@ import { PopostApiError } from '../../providers/errors';
 import { command, PROJECT_OPTION, userPath, VideoCommandError, type Commands } from './shared';
 import { voiceSampleCommand } from './voice-sample';
 import { ClipsFirst, makeNarrator } from '../voice/narrator';
+import { designPrice, designProblem, designVoice } from '../voice/design';
 import { forgetNarration, narrationNote } from '../voice/narration';
 import { PENDING_EXIT } from '../generate/index';
 
@@ -84,6 +85,27 @@ const use=command('select a platform voice for a project speaker and download it
  positionals:[{name:'project',help:'project directory'}],options:[{flag:'--speaker',required:true,help:'stable project speaker id'},{flag:'--voice',required:true,help:'platform voice id, default-male or default-female'},
   {flag:'--asked',metavar:'WORDS',help:'the user\'s own words that named this voice; without them a catalog voice never speaks in AI clips (they keep the model\'s own voice)'}],
 },async(args,rt)=>{const voice=await selectHostedVoice(rt,args.req('voice'));const asked=args.string('asked')?.trim();await withTempDir(rt,'popost-selected-voice-',async dir=>{const sample=rt.path.join(dir,'sample.wav');await downloadVoiceAudio(rt,voice.sampleUrl,sample);const profile=await registerVoice(rt,userPath(rt,args.req('project')),args.req('speaker'),sample,'audio-first','popost:'+voice.id,'preset',asked);await forgetNarration(rt,userPath(rt,args.req('project')),args.req('speaker'));printJson(rt,{ok:true,voice:voice.id,name:voice.name,profile,...(asked?{note:'The user named this voice: every speaking AI clip of '+args.req('speaker')+' gets its preview as the reference sound. If this video also has non-AI narration by '+args.req('speaker')+', run popost video voice narrator <project> --speaker '+args.req('speaker')+' after the AI clips are made so the narration matches their rendered voice ("voice": "speaker:'+args.req('speaker')+'").'}:{})});});},(args)=>args.string('project'));
+const design=command('design the one voice of a speaker of AI clips from a description, when the user gave no recording of it: popost.ai makes a short sample (one person, nothing else) that says --line in the described voice, registers it as the speaker\'s voice, and every clip in which they speak takes it as its reference sound, the first included. Run it for each speaker who speaks in more than one clip, before any clip is made. A described voice, never a copy of a person: describe the character, do not name a real person. Paid like speech: the price first',{
+ positionals:[{name:'project',help:'project directory'}],options:[
+  {flag:'--speaker',required:true,metavar:'ID',help:'the speaker id the lines of the clips use'},
+  {flag:'--describe',required:true,metavar:'WORDS',help:'the voice in words: gender, age, pitch, timbre, pace, manner, accent (what is heard in the reference when a video is re-made), at most 1000 characters'},
+  {flag:'--line',required:true,metavar:'TEXT',help:'the line the sample says: about 8 s of speech in the language the speaker speaks (30 Chinese characters or more, or 20 English words), one or two full sentences of theirs, at most 150 characters'},
+  {flag:'--language',metavar:'TAG',help:'the language of the line, such as zh or en (default: the service tells by the line)'},
+  {flag:'--take',kind:'int',metavar:'N',help:'another voice from the same words: 2, 3, … (default 1); each take is a new design and is charged'},
+  ...CREDIT_OPTIONS,
+ ]},async(args,rt)=>{
+ const project=userPath(rt,args.req('project')),language=args.string('language')?.trim(),take=args.number('take');
+ const o={speaker:args.req('speaker'),description:args.req('describe'),line:args.req('line'),...(language?{language}:{}),...(take!==undefined?{take}:{})};
+ try{
+  const problem=designProblem(o);
+  if(problem)throw new VideoCommandError(problem);
+  const items=await designPrice(rt,o);
+  const wallet=await walletFor(rt,args,items);
+  const made=await designVoice(rt,project,o,wallet,items[0]?.credits??0);
+  printJson(rt,{ok:true,speaker:o.speaker,profile:made.profile,sample:made.sample,seconds:made.seconds,chargedCredits:made.chargedCredits,
+   next:'Listen to '+made.sample+': it is the voice '+o.speaker+' speaks with in every clip. When it does not fit the character, run this again with other words in --describe (or --take 2); the new voice replaces this one. Then make the clips: popost video materials takes the sample by itself.'});
+ }catch(e){if(e instanceof PriceNotAgreed||e instanceof VideoCommandError||e instanceof PopostApiError)throw e;throw new VideoCommandError(e instanceof Error?e.message:String(e));}
+},(args)=>args.string('project'));
 const narrator=command('the narration voice of a speaker whose AI clips speak, for the spans of the video that are not AI clips: the same voice. Whether the AI clips keep the model\'s own voice or use a catalog voice the user named as reference, the narration voice is cloned from the speaker\'s actual speech in their generated clips (make those clips first) so it matches their rendered timbre and acoustics; an upload is cloned (--consent); a catalog voice for a speaker in no AI clip is used as it is. Recorded in production/narration-voice.json; the fill then says "voice": "speaker:<id>". Making a voice charges nothing',{
  positionals:[{name:'project',help:'project directory'}],options:[
   {flag:'--speaker',required:true,metavar:'ID',help:'the speaker of the AI clips whose voice the narration takes'},
@@ -105,4 +127,4 @@ const narrator=command('the narration voice of a speaker whose AI clips speak, f
   throw new VideoCommandError(e instanceof Error?e.message:String(e));
  }
 },(args)=>args.string('project'));
-export const voiceProfileCommands:Commands={list,create,use,quote,add,speak,complete,narrator,sample:voiceSampleCommand};
+export const voiceProfileCommands:Commands={list,create,use,quote,add,design,speak,complete,narrator,sample:voiceSampleCommand};

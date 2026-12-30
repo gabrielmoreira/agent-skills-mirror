@@ -31,7 +31,14 @@ export const measureAmount = (gray: readonly Uint8Array[], fps: number): MotionC
  * The mean amount on frames from .. to (to excluded) of a measurement, over the values that lie wholly inside and do
  * not touch a change of shot; undefined when the measurement has no curve or the span holds no such value.
  */
-export const amountIn = (m: Pick<Measure, 'motion' | 'boundaries'>, from: number, to: number): number | undefined => {
+/**
+ * A pair of frames that touches a change of shot, or the cover at the start (cover.ts): its frames are counted with
+ * the first shot and no boundary marks the jump from the cover to the video, which is no motion of that shot.
+ */
+export const atChange = (m: Pick<Measure, 'boundaries' | 'cover'>, a: number, b: number): boolean =>
+  a < (m.cover?.frames ?? 0) || m.boundaries.some((x) => a < x.end && b > x.start);
+
+export const amountIn = (m: Pick<Measure, 'motion' | 'boundaries' | 'cover'>, from: number, to: number): number | undefined => {
   const c = m.motion;
   if (!c) return undefined;
   let sum = 0, n = 0;
@@ -39,7 +46,7 @@ export const amountIn = (m: Pick<Measure, 'motion' | 'boundaries'>, from: number
     const a = k * c.step, b = a + c.step;
     if (a < from || b > to - 1) return;
     // A cut lies between frame - 1 and frame; a transition mixes on start + 1 .. end - 1.
-    if (m.boundaries.some((x) => a < x.end && b > x.start)) return;
+    if (atChange(m, a, b)) return;
     sum += v;
     n++;
   });
@@ -47,13 +54,13 @@ export const amountIn = (m: Pick<Measure, 'motion' | 'boundaries'>, from: number
 };
 
 /** The amount of shot i (from 0): its frames clear of the changes into and out of it. */
-export const shotAmount = (m: Pick<Measure, 'motion' | 'boundaries' | 'shots'>, i: number): number | undefined => {
+export const shotAmount = (m: Pick<Measure, 'motion' | 'boundaries' | 'shots' | 'cover'>, i: number): number | undefined => {
   const s = m.shots[i];
   return s ? amountIn(m, s.start, s.end) : undefined;
 };
 
 /** The amount of the whole video, the changes of shot left out. */
-export const videoAmount = (m: Pick<Measure, 'motion' | 'boundaries' | 'source'>): number | undefined => amountIn(m, 0, m.source.frames);
+export const videoAmount = (m: Pick<Measure, 'motion' | 'boundaries' | 'source' | 'cover'>): number | undefined => amountIn(m, 0, m.source.frames);
 
 /**
  * A pair of frames whose amount is at or above this moves; below it the picture reads as still (an encoder alone
@@ -77,13 +84,13 @@ export type ActivityKind = 'moves throughout' | 'enters then holds' | 'moves in 
  */
 export interface Activity { kind: ActivityKind; moving: number; pairs: number; stillFrom?: number }
 
-export const activityIn = (m: Pick<Measure, 'motion' | 'boundaries' | 'source'>, from: number, to: number): Activity | undefined => {
+export const activityIn = (m: Pick<Measure, 'motion' | 'boundaries' | 'source' | 'cover'>, from: number, to: number): Activity | undefined => {
   const c = m.motion;
   if (!c) return undefined;
   const values: { at: number; v: number }[] = [];
   c.amount.forEach((v, k) => {
     const a = k * c.step, b = a + c.step;
-    if (a < from || b > to - 1 || m.boundaries.some((x) => a < x.end && b > x.start)) return;
+    if (a < from || b > to - 1 || atChange(m, a, b)) return;
     values.push({ at: a, v });
   });
   if (values.length < 3) return undefined;
@@ -97,7 +104,7 @@ export const activityIn = (m: Pick<Measure, 'motion' | 'boundaries' | 'source'>,
 };
 
 /** The activity of shot i (from 0), clear of the changes into and out of it. */
-export const shotActivity = (m: Pick<Measure, 'motion' | 'boundaries' | 'shots' | 'source'>, i: number): Activity | undefined => {
+export const shotActivity = (m: Pick<Measure, 'motion' | 'boundaries' | 'shots' | 'source' | 'cover'>, i: number): Activity | undefined => {
   const s = m.shots[i];
   return s ? activityIn(m, s.start, s.end) : undefined;
 };

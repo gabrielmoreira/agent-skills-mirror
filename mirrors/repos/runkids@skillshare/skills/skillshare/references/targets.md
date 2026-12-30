@@ -202,6 +202,7 @@ skillshare project show shop-web --json
 skillshare project add ~/work/shop-web --target claude,codex --skills-mode copy --agents --dry-run
 skillshare project add ~/work/shop-web --target claude,codex --skills-mode copy --agents --sync
 skillshare project edit shop-web --skills-include 'frontend-*' --skills-exclude=
+skillshare project edit shop-web --add-exclude legacy-review   # keeps the other patterns
 skillshare project edit shop-web --name= --skills-mode= --skills-naming=
 skillshare project sync shop-web --json
 skillshare project remove shop-web --dry-run --json
@@ -212,6 +213,8 @@ skillshare project share scratch --dry-run --json
 skillshare project add ~/work/suite --scan . --scan .worktrees --target codex --dry-run --json
 ```
 
+If a rename would change which skills or agents reach the project, the CLI and API list the changes and stop before saving. To keep a skill limited to `app@claude` when renaming `app` to `shop`, add `shop@claude` to its `targets` first. Remove the old name after the rename.
+
 Always global (explicit `-g` accepted, `-p` rejected), even inside a project. Add requires
 an existing root and `--target` (repeat or comma list); skills default on, agents off.
 Show/edit/sync/remove accept an effective name or root; use `./path` to select a relative
@@ -219,7 +222,11 @@ root explicitly. Ambiguous name/root matches fail instead of choosing one.
 
 Edit changes only supplied settings. `--target`, `--skills-include`, `--skills-exclude`,
 `--agents-include`, and `--agents-exclude` replace their lists; repeat filter flags for
-multiple patterns, use an empty value to clear. `--skills` / `--no-skills` and
+multiple patterns, use an empty value to clear. To change single patterns and keep the rest, use
+`--add-include` / `--add-exclude` / `--remove-include` / `--remove-exclude` (skills) or
+`--add-agent-include` and so on (agents), as with `target`: edit only, never together with the
+replacing flag for the same list, and only while that resource is on and not in symlink mode
+(they never turn it on). Removing the last include pattern syncs every skill again. `--skills` / `--no-skills` and
 `--agents` / `--no-agents` toggle resources. Any resource setting turns on that resource
 when it is omitted from the project. Enabling an existing resource keeps its settings.
 `--skills-mode` / `--agents-mode` accept merge, symlink or copy; an empty value inherits.
@@ -368,6 +375,6 @@ lock and reload after acquisition; other config writers remain outside it.
 
 ## Where projects are saved
 
-A project is saved in `config.yaml` (`origin: shared`, default) or in this machine's registry (`origin: local`). `project add --machine-local` saves on this machine only; `projects_storage: machine-local` in `config.yaml` makes that the default, and `add --shared` overrides it. Edits and removals stay where the project is saved; removing a `config.yaml` project removes it for every machine using that file. A local entry replaces the whole `config.yaml` entry at a normalized root (`sharedCopy: true` in JSON); removing it deletes only the local copy, the `config.yaml` version applies again (`remaining` in JSON), and `remove --shared` deletes both. Removal keeps the folder's `mcp.projects` and `hooks.projects` entries and warns for each; delete them on the dashboard's Projects page or in `config.yaml`. `localize` copies a `config.yaml` project to this machine without detach, sync, or `config.yaml` changes. `share` moves a local project into `config.yaml` and deletes the local copy; when `config.yaml` has different settings it asks, and needs `--yes` with `--json`. Both repeat as noops. Exclusions saved by v0.29.0 stay until the project is added again. JSON adds `origin` and `originPath`. All project commands skip startup maintenance. Storage: `$XDG_STATE_HOME/skillshare/projects/<identity>.yaml`, otherwise `~/.local/state/skillshare/projects` on Unix or `%LOCALAPPDATA%\skillshare\state\projects` on Windows. Identity follows the resolved config destination, so config symlink aliases share state. Moving the destination starts fresh. Reads create nothing; invalid state fails closed. Duplicate names at distinct roots and duplicate normalized roots in one layer fail.
+A project is saved in `config.yaml` (`origin: shared`, default) or in this machine's registry (`origin: local`). `project add --machine-local` saves on this machine only; `projects_storage: machine-local` in `config.yaml` makes that the default, and `add --shared` overrides it. A project change that writes `config.yaml` is refused when that file fails without this machine's registry, such as a duplicate name a local rename hides; change the project being saved, or the other one in `config.yaml` (`edit` changes only the local copy of a local project). Edits and removals stay where the project is saved; removing a `config.yaml` project removes it for every machine using that file. A local entry replaces the whole `config.yaml` entry at a normalized root (`sharedCopy: true` in JSON); removing it deletes only the local copy, the `config.yaml` version applies again (`remaining` in JSON), and `remove --shared` deletes both. Removal keeps the folder's `mcp.projects` and `hooks.projects` entries and warns for each; delete them on the dashboard's Projects page or in `config.yaml`. `localize` copies a `config.yaml` project to this machine without detach, sync, or `config.yaml` changes. `share` moves a local project into `config.yaml` and deletes the local copy; when `config.yaml` has different settings it asks, and needs `--yes` with `--json`. Both repeat as noops. Exclusions saved by v0.29.0 stay until the project is added again. JSON adds `origin` and `originPath`. All project commands skip startup maintenance. Storage: `$XDG_STATE_HOME/skillshare/projects/<identity>.yaml`, otherwise `~/.local/state/skillshare/projects` on Unix or `%LOCALAPPDATA%\skillshare\state\projects` on Windows. Identity follows the resolved config destination, so config symlink aliases share state. Moving the destination starts fresh. Reads create nothing; invalid state fails closed. Duplicate names at distinct roots and duplicate normalized roots in one layer fail.
 
 The dashboard Convert action writes `config.yaml` and refuses locally hidden or overridden roots. Raw editor submissions are validated with the local overlay. Project mutations lock and reload; candidates reject changed shared/local snapshots before detach or write. General shared writers do not use this concurrency guard.

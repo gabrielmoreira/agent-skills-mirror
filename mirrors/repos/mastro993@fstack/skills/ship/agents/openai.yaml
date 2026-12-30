@@ -1,5 +1,5 @@
 interface:
   display_name: "Ship"
-  short_description: "Review finished work, show it working, open its pull request, and watch it until you merge"
+  short_description: "Take an open pull request through CI and review, and merge it"
 policy:
   allow_implicit_invocation: true

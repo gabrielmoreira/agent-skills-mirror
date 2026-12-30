@@ -21,10 +21,13 @@ handoffs:
   - When the run fails, the requester asked why it fails, and its cause is not yet established
 - task: implement-change
   applicability:
-  - When the run shows a failure of the subject, the requester authorized fixing it, the fix changes anything beyond project documentation, and it is not yet made
+  - When the run shows a failure of the subject, the requester authorized fixing it, the fix is to a project at hand and changes anything beyond its documentation, and it is not yet made
 - task: document-software
   applicability:
-  - When the run shows a failure of the subject, the requester authorized fixing it, the fix changes only project documentation, and it is not yet made
+  - When the run shows a failure of the subject, the requester authorized fixing it, the fix changes only project documentation, none of it in code outside any project at hand, and it is not yet made
+- task: write-standalone-code
+  applicability:
+  - When the run shows a failure of the subject, the requester authorized fixing it, the fix is to code outside any project at hand, and it is not yet made
 ---
 
 This task may run the software but does not repair or alter it. Fixing the subject or editing its configuration to obtain a different result would report on software other than the software asked about.

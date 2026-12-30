@@ -38,6 +38,12 @@ export interface FileSystem {
   rm(path: string): Promise<void>;
   /** Replaces the target when it exists. */
   rename(from: string, to: string): Promise<void>;
+  /**
+   * The SHA-256 of a file's bytes (hex), from a host that keeps it and would have to fetch the whole file to compute it:
+   * a store that holds a project's media by their hash. undefined when it is not known for this path; the file is then
+   * read. A disk has no use for it. Asked through sha256File (core/util.ts).
+   */
+  sha256?(path: string): Promise<string | undefined>;
 }
 
 /** Desktop-only abilities: start the local editor server and open it. Hosts that run the CLI in-process omit them. */

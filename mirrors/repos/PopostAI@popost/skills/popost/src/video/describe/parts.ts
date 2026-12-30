@@ -114,7 +114,7 @@ export const readReference = async (rt: Runtime, video: string, o: ReadReference
       progress?.end(name);
     }
   };
-  const measureIt = (): Promise<Measure> => part('measure', (onStage) => measureCached(rt, video, onStage ? { onStage } : {}));
+  const measureIt = (): Promise<Measure> => part('measure', (onStage) => measureCached(rt, video, { cover: true, ...(onStage ? { onStage } : {}) }));
   const reused = { frames: 0, of: 0 };
   const readIt = (): Promise<TextTrack | undefined> => reader ? part('text', async (onStage) => {
     const kept = await withKeptLines(rt, video, reader, (frames, of) => {

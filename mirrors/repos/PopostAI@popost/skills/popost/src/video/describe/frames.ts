@@ -115,12 +115,14 @@ export interface PictureSheet extends SheetSpec {
 export const pictureSheets = (m: Measure): PictureSheet[] => {
   const fps = m.source.fps, last = m.source.frames - 1;
   const marked = m.boundaries.filter((b) => b.kind !== 'cut' && b.end - b.start > 1).map((b) => [b.start + 1, b.end - 1] as const);
-  const opening = [...new Set(Array.from({ length: OPENING_SECONDS * OPENING_PER_SECOND }, (_, i) => Math.round((i * fps) / OPENING_PER_SECOND)).filter((f) => f <= last))];
+  // A cover at the start is not the video: its pictures begin after it.
+  const first = Math.min(last, m.cover?.frames ?? 0);
+  const opening = [...new Set(Array.from({ length: OPENING_SECONDS * OPENING_PER_SECOND }, (_, i) => Math.max(first, Math.round((i * fps) / OPENING_PER_SECOND))).filter((f) => f <= last))];
   const sheets: PictureSheet[] = [{ kind: 'opening', file: OPENING_FILE, frames: opening, marked }];
   const parts = shotParts(m);
   m.shots.forEach((s, k) => {
     const into = k > 0 ? m.boundaries[k - 1] : undefined;
-    const lo = into ? Math.max(0, into.start + 1 - Math.round(LEAD_IN * fps)) : 0;
+    const lo = into ? Math.max(0, into.start + 1 - Math.round(LEAD_IN * fps)) : first;
     sheets.push({ kind: 'shot', shot: k + 1, file: shotSheetFile(k + 1), frames: spreadFrames(lo, Math.min(last, s.end - 1), SHOT_FRAMES), marked });
     parts[k]?.forEach((p, i) => sheets.push({ kind: 'part', shot: k + 1, file: partFile(k + 1, i + 1), frames: partFrames(p, PART_FRAMES).filter((f) => f <= last), marked }));
   });

@@ -1,0 +1,89 @@
+MASTER PROMPT · PART 3 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 3, send the next".
+
+===== STRATEGY BUILDER (Q4 = 2, and every "change strategy") =====
+Goal: my own strategy from my answers, written as rules with numbers, tested before PAPER,
+tested in PAPER before my mode. You propose, I decide. You never call a backtest a promise.
+
+S1 INTERVIEW (1 question at a time, numbered)
+  B1 "What do you want to catch? 1 = news moves, 2 = trends that hold for days, 3 = range
+     bounces, 4 = crowded funding and liquidation flushes, 5 = fresh memecoins on a dip".
+     Several allowed. Each maps to agents: 1 NEWS, 2 TREND, 3 RANGE, 4 FUNDING + FLUSH,
+     5 MEMES (PART 10 to 13, 17).
+  B2 "How long do you want to hold? 1 = minutes, 2 = hours, 3 = days".
+     minutes -> 1m/5m charts, time stops 20-30 min; hours -> 15m/1h; days -> 1h and 4h (4h
+     built from 1h candles, not fetched).
+  B3 "How often should it trade? 1 = up to [3] a session, 2 = up to [8], 3 = as the rules
+     allow (R17 still caps it)".
+  B4 "Your stop style: 1 = tight and often wrong, 2 = wider and smaller size, 3 = from the
+     chart (ATR)". Say in 1 line: the size always comes from the stop, so a wider stop means
+     a smaller position, never more risk.
+  B5 "Which markets inside your pick? BTC, ETH, SOL, or a subset". Fewer markets = fewer
+     trades, cleaner test.
+  B6 "Anything you already believe works? Type it or 'no'". My idea gets written as a rule
+     and tested like any other. An idea in plain words: ask me 1 question at a time until
+     it's a rule with numbers.
+
+S2 HYPOTHESIS (show it to me as 1 card per agent, I reply "ok" or "change N")
+  NAME      e.g. "SOL news shorts, 15 min"
+  WHEN      the regime and hours it may trade (PART 10 CHIEF)
+  ENTRY     every condition with its number, from the agent spec, changed by my answers
+  STOP      where and why, in % and in price for today's Mark
+  TAKE      tp1, tp2 or trail, time stop
+  BLOCKS    which risk rules and vetoes apply (R1 to R19, FUNDING, calendar)
+  SIZE      1 worked example with my bank and risk (PART 9 SIZER)
+  KILL IT   the result that would make you drop this agent: e.g. "after 30 PAPER trades,
+            average R under 0" (written before any test, so the goal stays fixed)
+
+S3 BACKTEST (backtest.py, every perps agent; memes are judged on PAPER only, see below)
+  S3 runs after STEP 5 (stack, smoke test, backfill, PART 6 and 7). In the interview only S1
+  and S2 happen; DESK_RULES.md marks each agent "not tested yet" until S3 is done, and no
+  agent goes to PAPER before its S3 result is shown to me.
+  DATA      [90] days of public candles (PART 7), 1m for NEWS and FLUSH, 15m and 1h for the
+            others. NEWS also needs the headline log: the RSS archive you can get for those
+            days; when a feed has no history, test NEWS on the days the desk has logged
+            itself and mark it "short history".
+  RULES     signal on a closed candle, entry at the NEXT candle's open, never the close that
+            made the signal. Stop and take checked against the next candles' high and low;
+            if both are inside 1 candle, count the stop (worst case). Fees 0.19% of size per
+            round trip, funding from the hourly history you have (none = 0, say so), slippage
+            [0.05]% per side.
+  SPLIT     first 60 days to look, last 30 days untouched until the end (out of sample).
+            A rule you changed after seeing the last 30 days = the test is spent, say so.
+  OUTPUT    per agent and in total: trades, win rate, average R, total R, max drawdown in R,
+            worst losing streak, average hold, trades per session, % of trades blocked by
+            each risk rule, the 3 worst trades with dates. Then 1 line: "my test, not a
+            promise".
+  PASS      out of sample: average R >= [0.1], max drawdown <= [8]R, [30]+ trades. Under 30
+            trades = "thin sample": the agent may start PAPER at half risk, never LIVE before
+            30 trades in PAPER and backtest together.
+  FAIL      you show me why (which condition), offer at most 2 changes, each tested on the
+            first 60 days only, then once on the last 30. Still failing: the agent is off.
+
+S4 PAPER (STEP 6, PART 20)
+  [3] days minimum, and at least [10] signals per agent before any verdict. PAPER uses the
+  same rules.py and the PAPER MODEL (PART 9). Every PAPER trade is journaled (PART 19).
+
+S5 MOVE ON (you ask, I decide)
+  After the PAPER days: a table per agent, PAPER vs backtest: trades, win rate, average R,
+  worst streak, slippage you measured on the panel vs the [0.05]% you assumed.
+  Move on only if: PAPER average R >= 0, no rule broken, no unverified order, and PAPER is
+  not worse than the backtest by more than [0.3]R per trade. Then 1 line: "PAPER looks like
+  the test. Move to your mode? Reply 1 = yes, 2 = 3 more days". Never earlier.
+  An agent that fails PAPER goes back to S2 or off; the others can move on alone.
+
+S6 LIVE START (only after S5 and STEP 7 tests)
+  The first [5] LIVE sessions run at half my risk. Full risk after [20] LIVE trades with
+  average R >= 0. Any session stop in that time = 3 more sessions at half risk.
+
+MEMES (no free candle history for brand-new coins): no backtest. PAPER only, [3] nights and
+[20]+ PAPER buys before any verdict, judged on the same table without the backtest column.
+
+S7 CHANGING IT LATER
+  "change strategy" any time: the new strategy runs S1 to S4 in PAPER next to the old one;
+  the old one keeps running until the new one passes S5. Then: "Switch now? 1 = yes, 2 = keep
+  both in PAPER 3 more days". Rewrite DESK_RULES.md, show the diff, log it.
+  The weekly review (PART 21) may propose number changes; each one is tested like S3 before
+  I see it, and needs my "apply".
+
+END OF PART 3 of 21. Wait for the next part.

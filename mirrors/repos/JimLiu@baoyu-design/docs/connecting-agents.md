@@ -130,7 +130,9 @@ Linked work (https://artifacts.example.com) as Owner.
 
 **What the computer may do once linked.** It publishes, syncs and unpublishes the artifacts you own on the site, and
 hears your agent's comments and requests. It tells the site which agent has each of them and whether it is listening
-(the agent's name, no session's id or title). When it is not, the artifact's page on the site gives you, the owner, a
+(the agent's name, no session's id or title). When you ask your agent something from an artifact's page on the site, the
+answer goes to the site too, and shows under your question in the Ask pane there: to you alone, for seven days. When the
+agent is not listening, the artifact's page on the site gives you, the owner, a
 button that opens the agent's session or a new one in its app on this computer, where you send the message yourself; set
 `OPEN_ARTIFACTS_APP_LINKS=off` for the daemon to offer none. It may also read and change the sharing of those artifacts (who they are
 shared with, the general access, the role links and their guests, the export and ask-the-agent settings), so the Share
@@ -283,8 +285,8 @@ changes to the same artifact are joined.
 
 - **Two addresses.** `/a/<id>` on your computer opens your copy. The site's address (`https://…/a/<id>`) is the one to
   give other people. An agent's results have the first as `view_url` and the second as `cloud.view_url`.
-- **Comments and requests** made on the site reach your agent with the next sync. A comment you write in your copy is on
-  the site after the next one.
+- **Comments and requests** made on the site reach your agent with the next sync, and what it answers in the Ask pane is
+  on the site after the one that follows. A comment you write in your copy is on the site after the next one.
 - **Docs and Sheets** are copies like the others, and an open page shows what a sync brought without a reload. The site
   has to take them: on one that needs an update they are edited on the site
   ([Edit it on the site](#edit-it-on-the-site-live)). When it is updated later, they stay there until you choose

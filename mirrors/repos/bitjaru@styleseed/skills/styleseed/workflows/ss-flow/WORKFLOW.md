@@ -26,10 +26,10 @@ Description: $ARGUMENTS
 ## Instructions
 
 1. Read the design system reference:
-   - `CLAUDE.md` for component inventory
+   - the project's own components, from its source: StyleSeed ships none
    - https://github.com/bitjaru/styleseed/blob/main/engine/DESIGN-LANGUAGE.md
      for layout patterns (sections 13-14, 19-20). When it cannot be opened, go on with this workflow's own rules.
-   - `components/patterns/` for available building blocks
+   - the project's own building blocks; write a missing one, reading the sizes the bundle lists under "Sizes this project draws"
 
 2. Apply these UX principles:
 
@@ -49,6 +49,9 @@ Description: $ARGUMENTS
 - Key features should be reachable with an appropriate number of steps for the product and platform;
   do not impose a universal tap count.
 - Back navigation must always be available (except root screens)
+- Back from a detail returns the list as it was: same filter, sort, and scroll position. On the web,
+  filter and sort live in the URL, so reload, back, and a shared link give the same list
+- Leaving an edit with unsaved changes keeps them (a draft) or asks first; it never drops them quietly
 - Error states must provide **recovery paths** (retry, go back, contact support)
 - Loading states must use skeleton screens (never spinners in cards)
 

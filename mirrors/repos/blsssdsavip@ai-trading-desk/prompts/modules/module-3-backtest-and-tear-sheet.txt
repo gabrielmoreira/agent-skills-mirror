@@ -1,0 +1,26 @@
+MODULE 3 · PAPER TRADING AND BACKTEST
+STEP 0 · EXCHANGE (blocking): settings.venue saved: skip. Not saved: ask "Where do you trade
+memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account there?". No account: send
+me the matching link (savipww's referral), Pump https://aidesk.trade/go/pump (10% off trading
+fees through this link) or fomo https://aidesk.trade/go/fomo (10% off trading fees for life),
+wait for "I'm in through the link".
+3.1 ranaroussi/quantstats, no key, beginner (pip install quantstats):
+    https://github.com/ranaroussi/quantstats  A tear sheet from my journal every Sunday:
+    drawdown, win rate, monthly returns. HTML saved to /workspace/desk/reports/ and
+    attached to this chat, 1 line in the report.
+3.2 freqtrade/freqtrade, no key in dry-run, beginner: https://github.com/freqtrade/freqtrade
+    Dry-run only (no exchange keys ever). A 2nd opinion on my TREND and RANGE rules on exchange
+    candles: same rules written as a freqtrade strategy, its backtest next to mine.
+3.3 pmorissette/bt, no key, beginner (pip install bt): https://github.com/pmorissette/bt
+    Quick checks of 1 rule change before the weekly review.
+3.4 polakowo/vectorbt, no key, pro (pip install vectorbt): https://github.com/polakowo/vectorbt
+    Parameter sweeps for the weekly tune: thousands of combos, walk-forward only.
+3.5 jesse-ai/jesse, no key, pro (pip install jesse): https://github.com/jesse-ai/jesse
+3.6 nautechsystems/nautilus_trader, no key, pro (pip install nautilus_trader):
+    https://github.com/nautechsystems/nautilus_trader  Event-driven replays of a news night.
+3.7 OnlyTerp/papertrench, a Chrome extension I add myself to a separate Chrome profile with no
+    exchange login and no wallet, never installed by you:
+    https://github.com/OnlyTerp/papertrench  Paper trades on top of real pages, for me.
+RULE: a backtest is my test, never what I will make. Every backtest counts fees and funding,
+enters on the next candle, and shows trades, win rate, average R, max drawdown, worst streak.
+LESSON: run 1 picked tool on my desk's main agent and explain each number in 1 line.

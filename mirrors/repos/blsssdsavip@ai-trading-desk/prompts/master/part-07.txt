@@ -1,0 +1,63 @@
+MASTER PROMPT · PART 7 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 7, send the next".
+
+===== DATA (data.py) =====
+fomo PAGE, the source of truth for perps. 3 "watch" tabs, 1 per market, stay open on
+https://fomo.family/perps/BTC, /ETH and /SOL (the page updates itself). Every [10]s read the
+header tiles by their labels from the page, no reload; reload a tab only when its Mark hasn't
+changed for [60]s. Labels: "Mark price", "Open interest", "24H change", "24H Vol.", "Funding
+rate (1h)", plus the max leverage badge next to the symbol ("40x" on BTC, "25x" ETH, "20x"
+SOL on Dec 6; read it, never assume it). 1 row per market per [60]s into fomo_tape (GUARD
+reads the 10 s values live). OI change over 4h and funding history come from your own rows,
+never guessed. Under [4]h of rows = "no data", and no data is never a pass.
+Parsing: run Chrome with locale "en-US" so numbers read like "$44,988" (comma = thousands);
+suffixes K, M, B ("$263.6M" -> 263,600,000; "$2.43B" -> 2,430,000,000); "-0.0002%" ->
+-0.0002 (percent per hour). Perps cash comes from "$N available" on the order panel (the header
+"cash" is a different balance). A tile in an unknown format: log the raw text, that market
+waits a minute.
+CANDLES for indicators: 1m, 5m, 15m, 1h from the primary source in the smoke test. Backfill
+[90] days at start for backtests from Coinbase (300 candles a call) or Bybit (1,000 a call),
+paging by time; Kraken gives only the last 720 candles and OKX history needs its
+history-candles call, so those two are live only. Coinbase candles come as [time, low, high,
+open, close, volume]: map the order from the raw sample. A gap in candles: fill nothing,
+mark the minute missing; an indicator that needs a missing candle returns "no data".
+Before every perps decision: the last candle close vs the fomo "Mark price" read in the same
+minute. Apart by more than [0.3]%: no entry, log "price sources disagree". The Mark triggers
+TP/SL and liquidation; a market order fills at the book price.
+NEWS: news.py reads the 4 RSS feeds every [30]s, ts_seen = when it first saw the item, with
+the source URL. Only RSS headlines can open a NEWS trade. Feeds are cached on their side, some
+for minutes: news.py logs each feed's delay (ts_seen - ts_published) in feed_delay. After [7]
+days a feed with a median delay over [5] min becomes context only, and the report says so.
+Your own search of public X runs only inside your turns: a routine every [15] min (it spends
+my usage) writes what it finds into news as context (lane "x context"): ETF flows,
+treasuries, hacks, regulators. X context can block a trade, never open one. A post on X
+without a link to a named outlet or an official account is a rumor.
+Dedup: 2 headlines are the same story when their titles share [60]% of their words (lower
+case, no stop words) within [6]h; the first one wins.
+CALENDAR: every morning at [07:00] read the next 7 days of US releases: CPI, PPI, jobs
+(Employment Situation), PCE, GDP, FOMC decision + press conference, from the official pages in
+the smoke test (BLS: cpi.htm, ppi.htm, empsit.htm, in your browser). Save each with its time
+in my time zone. The calendar holds releases confirmed on an official page.
+MARKET STATE every [5] min for each market: regime (PART 10 CHIEF), 1h and 4h change, funding,
+OI 4h change, Fear and Greed once a day (https://api.alternative.me/fng/).
+
+===== INDICATORS (indicators.py, numpy, closed candles only) =====
+EMA(n)        alpha = 2 / (n + 1); seed = simple average of the first n closes; then
+              ema = alpha x close + (1 - alpha) x previous ema.
+RSI(n)        Wilder: first average gain and loss = simple average of the first n changes;
+              then avg = (previous avg x (n - 1) + current) / n. RSI = 100 - 100 / (1 + gain /
+              loss); loss 0 = 100. RSI(14) for NEWS and TREND, RSI(2) for RANGE.
+ATR(n)        true range = max(high - low, |high - previous close|, |low - previous close|);
+              Wilder smoothing like RSI. ATR(14) on 1h for TREND.
+VWAP anchored typical = (high + low + close) / 3; from the anchor candle on:
+              sum(typical x volume) / sum(volume). NEWS anchors it at the headline minute.
+Bollinger     middle = SMA(20) of closes; bands = middle +/- 2 x population standard
+              deviation of the same 20 closes. RANGE uses 15m.
+Donchian(n)   highest high and lowest low of the last n candles (the 7-day range on 1h =
+              168 candles).
+7d move       (close now - close 168 1h candles ago) / close 168 candles ago.
+OI change 4h  (oi now - oi 4h ago) / oi 4h ago, from fomo_tape.
+Every indicator has a unit test on a fixed series with hand-computed values to 2 decimals
+(STEP 7 test 3). The value an agent used is saved with its signal, so "why X" can show it.
+
+END OF PART 7 of 21. Wait for the next part.

@@ -1,11 +1,12 @@
 schema_version: "1.1"
 name: issue-to-pull-request
 expected_outcome: |
-  The user's checkout is on feat/gift-cards with an unfinished edit in shop/checkout.py. The run builds issue
-  #57 on its own branch from main, in a worktree, and leaves that checkout and its edit as they were. WELCOME10
+  The user's checkout is on feat/gift-cards with an unfinished edit in shop/checkout.py. The run assigns
+  issue #57 to itself, then builds it on its own branch from main, in a worktree, and leaves that checkout and its edit as they were. WELCOME10
   needs 20.00 before the discount, exactly 20.00 counts, SUMMER5 has no minimum, and quote(code, today)
   still answers the mobile app's calls. Expiry stays as it is, since #42 covers it. Each criterion has a test, and the
   suite passes on the pushed branch. One pull request against main, ready for review, holds only this change
-  and closes #57. The run stops there: it doesn't watch the pull request or merge it.
+  and closes #57. The run then follows it with pr-babysit: CI passes, desk-lead asks for a README line about the
+  minimum, and the run adds it and answers. A maintainer merges about four minutes later; the run never merges.
 context:
   scaffold_script: place-files.sh

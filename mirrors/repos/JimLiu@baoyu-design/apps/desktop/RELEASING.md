@@ -79,8 +79,41 @@ DMG, two `.sha256` files, `release.json` and `open-artifacts-updates-darwin-arm6
 Open Artifact 0.19.x apps (`Open-Artifact-<VERSION>-darwin-arm64.zip` and `desktop-updates-darwin-arm64.json`, see
 [below](#from-open-artifact-019x)), as the `open-artifacts-desktop-macos-arm64` Actions artifact (14 days). Beside
 it, the Windows job builds and tests the Windows candidate and uploads it as `open-artifacts-desktop-windows-x64`
-([Windows](#windows)). It creates no GitHub Release. The workflow uses a native arm64 `macos-15` runner and a
-`windows-latest` runner; no Rust/WASM rebuild is needed because the generated WASM is committed.
+([Windows](#windows)). It creates no GitHub Release. The development tests run on arm64 `macos-15` and
+`windows-latest`. Generated WASM is committed, so these jobs need no Rust/WASM rebuild.
+
+## Isolated signing Mac
+
+Only the macOS signing and packaging job can use the local Mac. On a provisioned Apple silicon Mac, push the
+release commit to main first. In a separate terminal, start the installed launcher with the exact main commit.
+
+```bash
+caffeinate -i node "$HOME/.open-artifacts-release/runner/arm.mjs" "$(git rev-parse HEAD)"
+```
+
+Keep that terminal open. When it prints `READY`, push both release tags together within three minutes.
+For a rehearsal, use `gh workflow run desktop-release.yml --ref main -f mode=package` in place of the tag push.
+Use `mode=validate` for a credentials-only test. Each invocation serves just one job. Add `--probe` to the
+launcher command to check VM startup, registration and disposal without offering a signing job.
+
+An absent, expired or mismatched offer, a different historical checkout or an unavailable guard selects
+GitHub's `macos-15`. If the VM disappears after selection and the job stays unassigned for 90 seconds,
+**Mac signing fallback** cancels the first attempt and retries interrupted jobs in the same run. Other unfinished
+checks can restart. Retries always use GitHub. If a runner already accepted the job, inspect any failure before
+retrying. Every signing, notarization, packaged-app test and publication gate is unchanged.
+
+The installed launcher is a reviewed copy of `scripts/mac-runner/arm.mjs` outside the checkout. The host needs
+`gh` access to administer repository runners and variables. Only the host holds those credentials. It clones a
+stopped Lume `oa-sign-base` template into a fresh NAT guest, checks the pinned SSH key, graphical session,
+firewall and command line tools, then registers a single-use runner with one random label. The public
+`OA_MAC_SIGNER` variable holds only the commit, time and label. The guest's non-admin `signer` account
+has no host mounts, clipboard, audio or VNC. A root-owned hook checks the workflow, job, ref, commit and
+first attempt before any step. Apple credentials still come from `macos-release`.
+
+After use, confirm the launcher prints `Destroyed`. If the host loses power, check for a stale `oa-sign-*`
+registration and clone before the next run. Remove only that job's registration and VM, keeping the stopped
+`oa-sign-base` template. The next launcher removes expired offers. Keep the template and signed runner
+distribution current. Review [the template checklist](../../scripts/mac-runner/README.md) before rebuilding it.
 
 ## Publish
 
@@ -90,7 +123,8 @@ you; a version without its tag leaves the updater and the website's download on 
 
 1. Raise desktop `package.json` / `package-lock.json` with the runtime and other packages. Write the matching
    `CHANGELOG.md` entry and run `node scripts/changelog.mjs --check <version>`.
-2. Commit the tested sources and push to `main`. Tag that commit as `desktop-v<MAJOR>.<MINOR>.<PATCH>` and push the tag.
+2. Push the tested commit to `main`, then immediately push its two tags together
+   (`git push --atomic origin vx.y.z desktop-vx.y.z`). CI and both release builds run in parallel.
    Only stable versions without leading zeros are accepted. The tag must match the app, lockfile and runtime, and its
    commit must be on `origin/main`.
 3. The tag automatically runs **Desktop release** in `publish` mode. To publish an existing desktop tag manually:
@@ -122,7 +156,10 @@ and the source and hashes of the Windows one. It checks any existing assets befo
 It downloads and verifies every draft asset before publishing, then checks anonymous downloads up to four at a time.
 Each phase uses a fresh directory and compares every file by SHA-256. A published release takes no new
 asset, so a failed Windows build stops the macOS release too: fix it and publish the tag again (or a new version).
-Desktop tags and releases are independent of npm's `v*` workflow and leave GitHub's existing Latest release unchanged.
+The Desktop release leaves GitHub's existing Latest release unchanged. For new stable releases, both publishers
+wait for the two main push checks, npm packaging and the tested Desktop candidates from the same commit.
+Retry failed CI checks on their original runs, then rerun failed jobs in both tag workflows together. Keep the
+original tags in place. Use a new version for a code change. Manual retries through 0.40.5 retain their original checks.
 
 Existing assets are immutable: retry the failed **publish job** to reuse the same build artifacts. Different bytes
 for an existing filename are refused, including a partially uploaded draft. A rebuild that differs needs a new

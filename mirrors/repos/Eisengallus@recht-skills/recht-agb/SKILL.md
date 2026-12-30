@@ -1,6 +1,6 @@
 ---
 name: recht-agb
-version: 0.0.8
+version: 0.0.9
 description: Gleicht vorgelegte AGB-Klauseln gegen ein Register entschiedener Klauseln ab (überwiegend für unwirksam erklärt, dazu gebilligte Gegenbeispiele) und benennt die Fundstelle. Vergleicht — wertet nicht.
 ---
 
@@ -306,7 +306,7 @@ die enge Kompetenzgrenze oben.
 
 Gesetze und Gerichtsentscheidungen sind im **Volltext frei** (§ 5 Abs. 1 UrhG).
 Geschützt sind dagegen: Leitsätze kommerzieller Anbieter, die Auswahl und
-Anordnung in Kommentarwerken und Handbüchern (§ 2 Abs. 1 Nr. 7 i. V. m. Abs. 2,
+Anordnung in Kommentarwerken und Handbüchern (§ 2 Abs. 1 Nr. 1 i. V. m. Abs. 2,
 § 4 UrhG), DIN-Normen. Die VOB/B (DIN 1961) ist kein amtliches Werk; ihr Wortlaut steht
 im Register nur als Zitat aus einem Urteil, nie aus dem Normtext selbst. **Das Register wird ausschließlich aus den
 Originalentscheidungen gebaut** — ein Handbuch darf als Fundstellenverzeichnis

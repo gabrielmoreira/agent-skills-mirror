@@ -295,16 +295,18 @@ change it.
 
 When a Bot starts working on your message, it reads what it usually has: your instructions, your
 memory, its skills, its connectors, its computer, what it knows about you, and its other tools. If one of
-them can't be read, or takes too long, the Bot answers without it. It doesn't stop and leave you
+them can't be read, or takes too long, the Bot goes on without it. It doesn't stop and leave you
 with no answer, the same way Claude Code goes on without a tool server that failed to connect.
 
-A note above the answer then says which part it went without, and whether it failed or took too
-long: "The Bot answered without its connectors and its skills, because they didn't load." The answer may
-know less than usual. For example, it may not follow your instructions or use a connector it normally
-would.
+A note above what the Bot says next then names the part it went without, and whether it failed or
+took too long: "The Bot went on without its skills, because they didn't load. It tries again with your
+next message, so there's nothing you need to do." The answer may know less than usual. For example,
+it may not follow your instructions or use a connector it normally would.
 
 - Nothing is lost. Your next message reads every part again, so the part usually comes back by
   itself. To get this answer with it, send your message again.
+- A part you never set up is not a problem. A Bot with no skills, or a person with no memory yet,
+  gets no note.
 - The note's buttons open the screen that sets each part up: **Connectors** in the sidebar, **Skills**,
   **Memory**, **Computer** in Settings, or **Settings** for your instructions and what the Bot
   knows about you. If the same part keeps not loading, check it's set up there, or ask an admin.
@@ -313,9 +315,10 @@ would.
 
 A connector can also stop answering while the Bot is working. A Bot only reaches a connector when it uses
 it, so a connector that is down shows up then: "The Bot couldn't reach Notion, so it went on without
-it." The note sits above what the Bot says next and names each connector once. Usually the connector is down
-for a while, or its sign-in needs renewing. Open **Connectors** in the sidebar to check its connection
-and reconnect it, then ask again.
+it. It tries again with your next message. If this keeps happening, check the connection in
+Connectors." The note sits above what the Bot says next and names each connector once. Usually the connector is down
+for a while, or its sign-in needs renewing. If it keeps happening, open **Connectors** in the sidebar
+to check its connection and reconnect it, then ask again.
 
 You can also ask any Bot what the note means.
 
@@ -542,9 +545,9 @@ OpenBot Mobile does the same in a Bot's answer: a picture from another website s
 **Show image**, and a picture inside a sentence as a small **Show image from** link. Press it and
 that one picture loads.
 
-An interface a Bot builds as a page of its own (a custom component, or one published in the
-Playground) loads no picture or video from another website at all, and has no **Show image**
-button: a button inside that page would be the Bot's, not yours. It shows the picture's
+An interface a Bot builds as a page of its own (a custom component, or one an admin published under
+Admin, **UI components**) loads no picture or video from another website at all, and has no
+**Show image** button: a button inside that page would be the Bot's, not yours. It shows the picture's
 description in its place. Pictures from OpenBot itself, and pictures written into the page, show
 as usual. See [What a page a Bot builds can load](#what-a-page-a-bot-builds-can-load). Every Bot is
 told this before it draws, so for a photo from the web it draws the picture box with **Show image**
@@ -776,6 +779,29 @@ An admin turns **People make their own Windows computer** on or off under **Admi
 
 Where your OpenBot doesn't create Windows computers (nobody can create one there, admins included),
 connect your own with **Make a code**.
+
+## Delete the Windows VMs OpenBot left behind
+
+In the team edition, where OpenBot makes Windows computers on your Azure, or used to, an admin sees
+each VM OpenBot couldn't delete under **Admin**, **Computers**, **Left behind in Azure**, so it
+doesn't keep costing money unnoticed. Each row names the VM (press **Copy** to copy its name), who it
+was for (or **No person on record**), when it was made, when OpenBot last tried to delete it and why
+that failed. **Show more** reads the next part of the list. A part can be empty, so you may need to
+press it more than once before more rows appear. Where OpenBot can't delete a Windows computer anymore, its row under **Windows
+computers** offers **Forget**, which takes it off OpenBot's list and leaves the VM in Azure: a VM
+forgotten that way isn't listed here, so delete it in Azure yourself.
+
+Delete the VM in the Azure portal: OpenBot keeps checking and takes each one off this list once it's
+gone. Where OpenBot isn't set up to manage Windows computers on Azure anymore, nothing checks them
+again, so after you delete them in the Azure portal they stay on this list.
+
+The section shows when OpenBot has VMs it couldn't delete, or to say the list couldn't load, with
+**Try again**. When it couldn't check the list again, it keeps the rows it last read and says the
+list may be out of date, with **Try again**; **Show more** waits until a check works. If nothing was
+listed, a failed check keeps the section hidden. When **Show more** can't load, it says so under the
+rows: press **Show more** again. When OpenBot is briefly holding off, the section says so calmly and
+asks again by itself. If OpenBot's server sends the list in a loop, the section says so, with no
+**Show more** and no **Try again**, since trying again doesn't help: tell whoever runs your OpenBot.
 
 ## When your Windows computer is asleep
 

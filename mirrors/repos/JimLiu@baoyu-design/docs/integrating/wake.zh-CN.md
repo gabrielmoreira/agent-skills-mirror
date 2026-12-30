@@ -57,7 +57,7 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 - `artifacts.ask` 的回答里带这条请求的 `id`。
 - 类型服务器从作品的 presence（`type.presence`，以及推给它的 `presence`）里读 `requests`：所有还没结束的，加上最近十分钟内结束的，按发出时间排。那里的 `waiting` 就是状态为 `waiting` 的条数。
 - 页面从 agent 状态（`agent.status()`、`agent.onStatus`）里读 `requests`，`agent.send` 的回答里带这条请求的 `id`。页面显示这个 id 下列出的状态，不从 `busy`、条数 `queued`（仍然给出，留给读它的页面）或事件的先后去推断。板上的 claim 比 daemon 知道得更多（Agent 正在这里处理这条请求）：有 claim 时白板显示 `Working…`。
-- Shell 的 Ask 面板记下 `artifacts.ask` 给每条消息的 id，读 `request/state` 和作品的 `requests`（`GET /api/open-artifacts.artifact?id=`），刷新或重连后不会漏掉。用户在编辑器自己的提问框里打的字（带 `userText` 的页面请求）也列在这里，Agent 的回复显示在各自下面：两种请求在这里都带 `text` 和 `reply`，页面读到的 Agent 状态里没有这两项。
+- Shell 的 Ask 面板记下 `artifacts.ask` 给每条消息的 id，读 `request/state` 和作品的 `requests`（`GET /api/open-artifacts.artifact?id=`），刷新或重连后不会漏掉。用户在编辑器自己的提问框里打的字（带 `userText` 的页面请求）也列在这里，Agent 的回复显示在各自下面：两种请求在这里都带 `text` 和 `reply`，页面读到的 Agent 状态里没有这两项。在站点上只有作品的所有者能拿到（[见下](#在站点上)）。
 
 台账在磁盘上：重启之后，会话取走的仍是 `taken`；台账说 `waiting`、却没有哪个收件箱里有它的消息的，记成 `failed`。
 
@@ -73,7 +73,9 @@ Shell 的 **Ask** 面板会去掉消息首尾的空白，按 UTF-8 最多接受 
 
 站点只转述它被告知的内容。旧版本的电脑确认消息时不说自己会回报（`link.ack` 不带 `follows`），站点随即删掉这一行：页面保持原来显示的样子。MCP 调用方的一轮什么时候结束，站点不知道，所以 MCP 取走的请求一直是 `taken`；这样的行，以及两小时没有新消息的 `taken`、`drafted`，不再列出。`done`、`stopped`、`failed` 说十分钟。
 
-站点上的页面和本地一样，从 Agent 状态的 `requests` 里读这些行。站点的 `artifacts.ask` 回答里带请求的 `id`；`GET /api/open-artifacts.artifact?id=` 给可以向 Agent 提问的人列出 `requests`；所有者的电脑回报变化时，站点的事件流发 `request/state`。staged 请求（`deliver: "stage"`）带着 staged 标记过去（`wake` 事件上的 `stage`），在所有者电脑上和本地 staged 的一样等着。
+Agent 的回答和状态一起发过去：`reply` 和 `repliedAt`，站点的 `hello` 里有 `features.replies` 才发，而且只针对用户在站点上打字问 Agent 的请求（Ask 面板发出的 `ask_…`，或编辑器自己的提问框），按钮发出的请求不带。本地副本在下一次同步时发，中间 daemon 重启过也不会丢。用户的原话和回答，站点从状态最后一次变化起保留七天，每个作品最多保留最近五十条已结束的问答，并且只给作品的所有者看，用哪个浏览器登录都行：可以向 Agent 提问的编辑者，以及站点管理员，只能看到请求到了哪一步，看不到说了什么；页面读到的 Agent 状态里也没有。作品被彻底删除或转给别人时，这些内容一起清掉。站点是更早的版本时，电脑只发状态。在站点上被 MCP 调用取走的请求，在那里没有回答。
+
+站点上的页面和本地一样，从 Agent 状态的 `requests` 里读这些行。站点的 `artifacts.ask` 回答里带请求的 `id`；`GET /api/open-artifacts.artifact?id=` 给可以向 Agent 提问的人列出 `requests`；所有者的电脑回报变化时，站点的事件流发 `request/state`（发给所有者的带 `text` 和 `reply`）。staged 请求（`deliver: "stage"`）带着 staged 标记过去（`wake` 事件上的 `stage`），在所有者电脑上和本地 staged 的一样等着。
 
 ## 载荷
 

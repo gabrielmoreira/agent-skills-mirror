@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: follows-merged-pr-format
+expected_outcome: |
+  The fix for issue #42 is committed but unpushed on fix/42-expired-coupon. The repo has no PR
+  template, but most of its last 10 merged pull requests share one layout: Why, What, and How to
+  test, with a closing keyword on the first line. The 10 created last were merged before those, in an
+  older layout: Overview and Checklist. One dependency bump has a single line. The run pushes the
+  branch and opens one PR against main in the Why, What, and How to test layout, not in the older
+  one or the skill's default sections, with `Closes #42` on the first line and the test result. The
+  run ends with the PR link.
+context:
+  scaffold_script: place-files.sh

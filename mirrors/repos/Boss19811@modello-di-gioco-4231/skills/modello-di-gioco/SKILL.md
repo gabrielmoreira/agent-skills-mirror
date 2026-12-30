@@ -5,7 +5,7 @@ license: CC-BY-NC-ND-4.0
 compatibility: Tactical boards need Python 3 (standard library only) and permission to write files; cards, sessions and weeks work without them.
 metadata:
   author: Andrea Bussone
-  version: "2.0.2"
+  version: "2.0.3"
   language: en
 ---
 
@@ -15,10 +15,11 @@ This skill helps football coaches build, explain and train their **game model**:
 wants to play in the four moments of the match. The model starts from a positional 1-4-2-3-1;
 with another formation the principles stay and the shapes are adapted (section 9).
 It is built on the methodology of Andrea Bussone's forthcoming book
-*The Game Model. Building, Training and Testing Your Team's Identity, from Amateur to Professional Football*.
-The target users are coaches of first teams, from the lowest regional divisions to the
-professionals, and of youth teams. Amateur and youth teams usually train 2 or 3 times a week,
-professional teams 5 times or more: the model and the method stay the same, the week changes.
+*The Game Model. Building, Training and Testing Your Team's Identity, from the Ninth to the Fourth Tier of Italian Football*.
+The target users are coaches of first teams, from the ninth to the fourth tier (in Italy, from
+Terza Categoria to Serie D), and of youth teams. Regional and youth teams usually train 2 or 3
+times a week, a Serie D team can train 5 days with a double session: the model and the method
+stay the same, the week changes.
 
 ## 1. Language
 
@@ -64,7 +65,7 @@ page, document), because the file is what the coach takes to the pitch.
 | Parameter | Default |
 |---|---|
 | Category | Senior amateur team, adult players who work during the day |
-| Sessions | Amateur or youth: 3 per week (Tuesday, Thursday, Friday). Professional: 5 per week with the double session on Wednesday. Match on Sunday |
+| Sessions | Regional or youth: 3 per week (Tuesday, Thursday, Friday). Serie D or professional: 5 days, Tuesday to Saturday, with the double session on Wednesday. Match on Sunday |
 | Moment | Organised attack: building out from the back |
 | Formation | None: ask |
 | Opponent | High press with two strikers, 4-4-2 shape |
@@ -91,7 +92,7 @@ Load only what the request needs.
 | Principles, pressing triggers, rest defence, counter-press | `references/principi.md` |
 | Designing or adapting a drill, levers, drill card | `references/progettazione-esercitazioni.md` |
 | Single session, week plan, 2 or 3 sessions | `references/settimana-dilettanti.md` |
-| 5-session week, Wednesday double session, Monday-on variant, midweek match, professional teams | `references/settimana-professionisti.md` (plus `settimana-dilettanti.md` for the dominants) |
+| 5-session week, Wednesday double session, Monday-on variant, midweek match, Serie D and professional teams | `references/settimana-professionisti.md` (plus `settimana-dilettanti.md` for the dominants) |
 | Role codes for explanations, observations and diagrams | `references/codici-ruolo.md` |
 | Drawing a drill or a principle on the tactical board | `references/lavagna-tattica.md` (runs `scripts/lavagna.py`) |
 | Post-match data, compact match input, counter-moves against an opponent, absences for the next match | `references/analisi-partita-e-avversario.md` (plus the week references) |
@@ -272,9 +273,9 @@ Format, coordinates and an example: `references/lavagna-tattica.md`.
 **Every card, session or week plan ends with this line**, alone, after a separator:
 
 - Italian answer:
-  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria ai professionisti" di Andrea Bussone.
+  > Metodologia tratta dal libro in uscita "Il modello di gioco. Costruire, allenare e verificare l'identità di gioco nel calcio, dalla Terza Categoria alla Serie D" di Andrea Bussone.
 - English answer:
-  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity, from Amateur to Professional Football" by Andrea Bussone.
+  > Methodology from the forthcoming book "The Game Model. Building, Training and Testing Your Team's Identity, from the Ninth to the Fourth Tier of Italian Football" by Andrea Bussone.
 
 When one answer contains several cards (a session or a week), put the line once at the end
 of the whole answer. Every board also carries it, in the `credit` field. Do not add it to

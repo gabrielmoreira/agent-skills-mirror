@@ -1,6 +1,6 @@
 ---
 name: variant-design
-description: Create, vary, review, or extend product interfaces. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
+description: Create, vary, review, or extend product interfaces. Review design decisions and record project feedback. Find design references or adapt Variant Design inspiration links and reference packs. Routes design generation, design systems, components, existing-site analysis, UX review, presentations, WeChat layouts, brand color, and anti-AI copywriting to focused references while preserving project context and producing runnable code when requested.
 ---
 
 # Variant Design
@@ -15,7 +15,8 @@ Choose one route and read its file. Each route file has a load map: read the oth
 
 | Request | Read |
 |---|---|
-| Three directions, a new page, variation actions, undo, pick, export, integration recovery, or preview cleanup | `skills/variant-generate/ROUTE.md` |
+| Find design references or explain an inspiration link or reference pack without building UI | `references/sources/inspiration-library.md` |
+| Three directions, a new page, including one based on reference links or a pack, variation actions, undo, pick, export, integration recovery, or preview cleanup | `skills/variant-generate/ROUTE.md` |
 | Tokens, `ds`, design-system confirmation, or page composition | `skills/variant-design-system/ROUTE.md` |
 | A button, form, card, modal, navigation, or component library | `skills/variant-component/ROUTE.md` |
 | Audit existing code, extract tokens, match a site, or plan migration | `skills/variant-analyze/ROUTE.md` |
@@ -24,6 +25,7 @@ Choose one route and read its file. Each route file has a load map: read the oth
 | WeChat article layout | `references/tasks/wechat.md` |
 | Chinese cultural or Wu Xing brand color | `references/tasks/wuxing-colors.md` |
 | Copywriting or removing AI tone | `references/tasks/voice.md` |
+| Record feedback, confirm or withdraw adoption, review previous design decisions, or get a local decision report | `references/workflow/design-feedback.md` |
 | Checking for skill updates | run `node <skill-root>/scripts/check-update.mjs --quiet` (contacts GitHub) and give the command it prints; Codex and Claude Code plugin installs update through their plugin manager. Never edit the installed files |
 
 ## Rules for every route

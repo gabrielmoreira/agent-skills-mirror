@@ -30,7 +30,7 @@ Codex 或 Claude 使用自身能力检查项目；AAS 不会扫描项目。代�
 
 ## 为什么开发者为这个仓库加星
 
-- **可安装，而不仅是启发式**：使用 `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run` 预览所选技能的安装位置。
+- **可安装，而不仅是启发式**：使用 `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run` 预览所选技能的安装位置。
 - **为主要代理工作流构建**：Claude Code、Cursor、Codex CLI、Gemini CLI、Antigravity、Kiro、OpenCode、Copilot 等。
 - **广泛的覆盖范围和实用价值**：当前目录覆盖开发、测试、安全、基础设施、产品和营销。
 - **更快的入门**：捆绑包和工作流减少了从"发现这个仓库"到"使用第一个技能"的时间。
@@ -81,7 +81,7 @@ AI 代理很聪明，但仍需要**特定于任务的操作指令**。技能是�
 
    ```bash
    # 默认：~/.agents/skills（Antigravity 2.0 全局）。使用 --path 指定其他位置。
-   node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run
+   node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run
    ```
 2. **安装后验证**
 
@@ -144,7 +144,7 @@ AI 代理很聪明，但仍需要**特定于任务的操作指令**。技能是�
 
 ### 如何安装它？
 
-使用 `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run`，或工具特定标志，如 `--codex`、`--cursor`、`--gemini`、`--claude`、`--antigravity` 或 `--agy`，当你希望安装器定位到特定技能目录时。对于上下文敏感的宿主，还可以用 `--risk`、`--category` 和 `--tags` 安装较小子集。
+使用 `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run`，或工具特定标志，如 `--codex`、`--cursor`、`--gemini`、`--claude`、`--antigravity` 或 `--agy`，当你希望安装器定位到特定技能目录时。对于上下文敏感的宿主，还可以用 `--risk`、`--category` 和 `--tags` 安装较小子集。
 
 ### 技能和 MCP 工具有什么区别？
 
@@ -190,7 +190,7 @@ AI 代理很聪明，但仍需要**特定于任务的操作指令**。技能是�
 ### 选项 A：从 GitHub 安装
 
 ```bash
-node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run
+node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run
 ```
 
 按[安装指南](users/getting-started.md)校验并安装后，再检查目标目录。
@@ -231,18 +231,18 @@ Codex 插件通过仓库本地插件入口指向相同的精选 `skills/` 树，
 
 | 工具           | 安装预览                                                                  | 首次使用                                              |
 | -------------- | ------------------------------------------------------------------------ | ------------------------------------------------------ |
-| Claude Code    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --claude --skills brainstorming --dry-run` 或 Claude 插件市场 | `>> /brainstorming help me plan a feature`           |
-| Cursor         | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --cursor --skills brainstorming --dry-run`                              | `@brainstorming help me plan a feature`              |
-| Gemini CLI     | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --gemini --skills brainstorming --dry-run`                              | `Use brainstorming to plan a feature`                |
-| Codex CLI      | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --codex --skills brainstorming --dry-run`                               | `Use brainstorming to plan a feature`                |
-| Antigravity    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --antigravity --skills brainstorming --dry-run`                         | `Use @brainstorming to plan a feature`               |
-| Antigravity CLI (`agy`) | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --agy --skills brainstorming --dry-run`                         | `/brainstorming help me plan a feature`              |
-| Kiro CLI       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --kiro --skills brainstorming --dry-run`                                | `Use brainstorming to plan a feature`                |
-| Kiro IDE       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --path ~/.kiro/skills --skills brainstorming --dry-run`                 | `Use @brainstorming to plan a feature`               |
-| GitHub Copilot | `gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent github-copilot --scope user --pin v23.7.0`（预览） | `Ask Copilot to use brainstorming to plan a feature` |
-| OpenCode       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --path .agents/skills --category development,backend --risk safe,none --dry-run` | `opencode run @brainstorming help me plan a feature` |
-| AdaL CLI       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --path .adal/skills --skills brainstorming --dry-run`                   | `Use brainstorming to plan a feature`                |
-| 自定义路径    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --path ./my-skills --skills brainstorming --dry-run`                    | 取决于你的工具                                   |
+| Claude Code    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --claude --skills brainstorming --dry-run` 或 Claude 插件市场 | `>> /brainstorming help me plan a feature`           |
+| Cursor         | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --cursor --skills brainstorming --dry-run`                              | `@brainstorming help me plan a feature`              |
+| Gemini CLI     | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --gemini --skills brainstorming --dry-run`                              | `Use brainstorming to plan a feature`                |
+| Codex CLI      | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --codex --skills brainstorming --dry-run`                               | `Use brainstorming to plan a feature`                |
+| Antigravity    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --antigravity --skills brainstorming --dry-run`                         | `Use @brainstorming to plan a feature`               |
+| Antigravity CLI (`agy`) | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --agy --skills brainstorming --dry-run`                         | `/brainstorming help me plan a feature`              |
+| Kiro CLI       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --kiro --skills brainstorming --dry-run`                                | `Use brainstorming to plan a feature`                |
+| Kiro IDE       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --path ~/.kiro/skills --skills brainstorming --dry-run`                 | `Use @brainstorming to plan a feature`               |
+| GitHub Copilot | `gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent github-copilot --scope user --pin v23.8.0`（预览） | `Ask Copilot to use brainstorming to plan a feature` |
+| OpenCode       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --path .agents/skills --category development,backend --risk safe,none --dry-run` | `opencode run @brainstorming help me plan a feature` |
+| AdaL CLI       | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --path .adal/skills --skills brainstorming --dry-run`                   | `Use brainstorming to plan a feature`                |
+| 自定义路径    | `node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --path ./my-skills --skills brainstorming --dry-run`                    | 取决于你的工具                                   |
 
 > **GitHub Copilot（预览）**：GitHub CLI 的 `gh skill` 目前处于 preview 阶段。由于本仓库规模较大且同时包含 canonical 与 plugin 镜像，请使用精确路径，避免歧义；除非你确实要安装所有发现的副本，否则不要使用 `--all`。
 
@@ -263,7 +263,7 @@ Codex 插件通过仓库本地插件入口指向相同的精选 `skills/` 树，
 - 运行时加固现在在任何仓库变更之前保护 `/api/refresh-skills` 变更流程（方法/主机检查和可选令牌门）。
 - Web 应用中的 markdown 渲染避免原始 HTML 传递（`rehype-raw`），并为技能内容显示遵循更安全的默认值。
 - 仓库范围的 `SKILL.md` 安全扫描检查高风险命令模式（例如 `curl|bash`、`wget|sh`、`irm|iex`、命令行令牌示例），并对故意异常进行明确白名单。
-- 触及 `SKILL.md` 文件的拉取请求现在还会运行自动化的 `skill-review` GitHub Actions 检查，因此贡献者和维护者会获得专注于技能结构和审查质量的第二遍检查。
+- 维护者须审核整个技能目录，并确认审核的是当前完整的提交 SHA。
 - 面向维护者的工具具有额外的路径/符号链接检查和解析器健壮性保护，以实现更安全的同步、索引和安装操作。
 - 端点授权、渲染安全和文档风险模式的安全测试覆盖是正常 CI/发布验证流程的一部分。
 
@@ -511,7 +511,7 @@ npm run app:dev
 - 使用 [`contributors/skill-template.md`](contributors/skill-template.md) 中的模板。
 - 在打开 PR 之前使用 `npm run validate` 进行验证。
 - 保持社区 PR 仅包含源代码：不要提交生成的注册表工件，如 `../CATALOG.md`、`skills_index.json` 或 `data/*.json`。
-- 如果你的 PR 更改了 `SKILL.md`，请预期 GitHub 上的自动 `skill-review` 检查，以及通常的验证和安全扫描。
+- 维护者须审核整个技能目录，并确认审核的是当前完整的提交 SHA。
 
 ## 社区
 

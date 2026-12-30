@@ -4,6 +4,6 @@ Whatever the user picked, file the spec first with the create-issues skill, and 
 
 Once filed, follow their pick:
 
-- **Build here:** follow the implement skill for a single issue, or the implement-issues skill for a parent.
+- **Build here:** follow the implement-issue skill.
 - **New session:** start one with the harness's own means; without one, give the user a prompt to paste. The prompt names the issue, or the plan file, and the same skill.
-- **Stop at the issues:** say in the reply which of the two skills builds them.
+- **Stop at the issues:** say in the reply that the implement-issue skill builds them.

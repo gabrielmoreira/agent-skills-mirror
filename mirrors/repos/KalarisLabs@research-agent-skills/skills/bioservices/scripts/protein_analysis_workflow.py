@@ -59,8 +59,8 @@ def search_protein(query):
     # Try direct retrieval first (if query looks like accession)
     if len(query) == 6 and query[0] in "OPQ":
         try:
-            entry = u.retrieve(query, frmt="tab")
-            if entry:
+            entry = u.retrieve(query, frmt="txt")
+            if isinstance(entry, str) and entry.strip():
                 uniprot_id = query
                 print(f"✓ Found UniProt entry: {uniprot_id}")
                 return u, uniprot_id
@@ -68,9 +68,14 @@ def search_protein(query):
             pass
 
     # Otherwise search
-    results = u.search(query, frmt="tab", columns="id,genes,organism,length,protein names", limit=5)
+    results = u.search(
+        query,
+        frmt="tsv",
+        columns="accession,gene_names,organism_name,length,protein_name",
+        limit=5,
+    )
 
-    if not results:
+    if not isinstance(results, str) or not results.strip():
         print("✗ No results found")
         return u, None
 
@@ -83,7 +88,10 @@ def search_protein(query):
     print(f"\n✓ Found {len(lines)-1} result(s):")
     for i, line in enumerate(lines[1:], 1):
         fields = line.split("\t")
-        print(f"  {i}. {fields[0]} - {fields[1]} ({fields[2]})")
+        print(
+            f"  {i}. {fields[0]} - {fields[1] if len(fields) > 1 else 'N/A'} "
+            f"({fields[2] if len(fields) > 2 else 'N/A'})"
+        )
 
     # Use first result
     first_entry = lines[1].split("\t")

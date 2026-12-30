@@ -125,6 +125,79 @@ expect_out 'slug suffix prints attempts=0' 'attempts=0'
 # Missing scan path is exit 65, never a silent zero (a missing path must not read as zero attempts).
 run 65 'missing scan path exits 65' -- count --slug fix-x --scan "$tmp/does-not-exist"
 
+# A symlinked inbox directory inside the scan tree still holds the recorded
+# attempts: grep -r silently skips it, so the count read as zero and the
+# third attempt was allowed. The scan must follow the link.
+mkdir -p "$tmp/linked-real" "$tmp/linked-parent"
+printf 'attempt: linked-slug #1 — success check: true\nattempt: linked-slug #2 — success check: true\n' \
+    >"$tmp/linked-real/card"
+ln -s "$tmp/linked-real" "$tmp/linked-parent/inbox"
+run 0 'symlinked inbox count succeeds' -- count --slug linked-slug --scan "$tmp/linked-parent"
+expect_out 'symlinked inbox prints attempts=2' 'attempts=2'
+run 3 'symlinked inbox refuses the third attempt' -- check --slug linked-slug --scan "$tmp/linked-parent"
+expect_out 'symlinked inbox prints refusal' 'REFUSED attempts=2 slug=linked-slug'
+
+# A card carrying a NUL byte (an attachment, a stray binary paste) is still a
+# card: skipping it as "binary" hides its tag the same way.
+mkdir -p "$tmp/binary-card"
+printf 'attempt: binary-slug #1 — success check: true\n\000attempt: binary-slug #2 — success check: true\n' \
+    >"$tmp/binary-card/card"
+run 3 'binary card refuses the third attempt' -- check --slug binary-slug --scan "$tmp/binary-card"
+expect_out 'binary card prints refusal' 'REFUSED attempts=2 slug=binary-slug'
+
+# A byte that is not UTF-8 on the tag's own line (a card cut inside the dash) must not
+# hide the tag: macOS grep finds nothing on such a line under a UTF-8 locale.
+mkdir -p "$tmp/cut-card"
+printf 'attempt: cut-slug #2 \342\200\n' >"$tmp/cut-card/card"
+run 3 'a tag line cut inside a character still counts' -- check --slug cut-slug --scan "$tmp/cut-card"
+
+# The symlinked inbox also counts when it is the scan path itself, not only
+# nested inside one (macOS BSD grep -R does not follow it without -S).
+run 0 'direct symlinked inbox count succeeds' -- count --slug linked-slug --scan "$tmp/linked-parent/inbox"
+expect_out 'direct symlinked inbox prints attempts=2' 'attempts=2'
+
+# A FIFO inside a scanned folder, next to the cards, must not hang the scan:
+# only regular files are read, so the cards beside it still count.
+mkdir -p "$tmp/fifo-folder"
+printf 'attempt: fifo-slug #1 — success check: true\nattempt: fifo-slug #2 — success check: true\n' \
+    >"$tmp/fifo-folder/card"
+mkfifo "$tmp/fifo-folder/pipe"
+run 0 'FIFO inside scanned folder count succeeds' -- count --slug fifo-slug --scan "$tmp/fifo-folder"
+expect_out 'FIFO inside scanned folder prints attempts=2' 'attempts=2'
+run 3 'FIFO inside scanned folder refuses the third attempt' -- check --slug fifo-slug --scan "$tmp/fifo-folder"
+expect_out 'FIFO inside scanned folder prints refusal' 'REFUSED attempts=2 slug=fifo-slug'
+
+# A broken symlink inside a scanned folder hides whatever it pointed at:
+# the partial scan is refused (exit 65), never counted as the cards beside it.
+mkdir -p "$tmp/broken-link"
+printf 'attempt: broken-slug #1 — success check: true\n' >"$tmp/broken-link/card"
+ln -s "$tmp/broken-link/gone" "$tmp/broken-link/inbox"
+run 65 'broken symlink inside scanned folder exits 65' -- count --slug broken-slug --scan "$tmp/broken-link"
+
+# A scan path that is neither a file nor a directory (a FIFO) cannot be
+# scanned; reading it would block forever, so it is refused like a missing path.
+mkfifo "$tmp/scan-fifo"
+run 65 'FIFO scan path exits 65' -- count --slug fix-x --scan "$tmp/scan-fifo"
+
+# An unreadable card must not read as zero attempts either: the partial scan
+# is refused (exit 65), never counted. Root reads through chmod 000, so this
+# case only runs unprivileged.
+if [[ "$(id -u)" -ne 0 ]]; then
+    mkdir -p "$tmp/unreadable"
+    printf 'attempt: locked-slug #2 — success check: true\n' >"$tmp/unreadable/card"
+    chmod 000 "$tmp/unreadable/card"
+    run 65 'unreadable card exits 65, never a silent zero' -- check --slug locked-slug --scan "$tmp/unreadable"
+    chmod 644 "$tmp/unreadable/card"
+fi
+
+# A relative scan path that starts with "-" is a path, not a find option:
+# read as one, it drops out of the scan and the count silently reads zero.
+mkdir -p "$tmp/dash/empty" "$tmp/dash/-d"
+printf 'attempt: dash-slug #2 — success check: true\n' >"$tmp/dash/-d/card"
+cd "$tmp/dash"
+run 3 'scan path starting with a dash refuses the third attempt' -- check --slug dash-slug --scan empty --scan -d
+cd "$OLDPWD"
+
 # Usage errors are loud.
 run 64 'missing --slug exits 64' -- check --scan "$maildir"
 run 64 'missing --scan exits 64' -- check --slug fix-x

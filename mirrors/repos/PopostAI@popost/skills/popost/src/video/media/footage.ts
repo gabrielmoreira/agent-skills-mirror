@@ -2,7 +2,7 @@
  * Video footage on disk: what a video file is (probe() plus its colour tags), and its frames extracted as lossless PNG
  * pictures, colour-true, into a cache directory. The page shows footage as these pictures, one per source frame.
  */
-import { sha256 } from '../../core/util';
+import { sha256File } from '../../core/util';
 import type { Runtime } from '../../runtime';
 import type { FootageFacts, SpeechBasis } from '../types';
 import { FRAME_DIGITS, framePath } from '../timeline/footage';
@@ -52,7 +52,7 @@ export const readFootage = async (rt: Runtime, file: string, options: { strictSp
   return { native: /Video: (?:h264|vp8|vp9|av1)\b/.test(header.stderr) && /\byuv420p(?:[,( ]|$)/.test(header.stderr), facts: { width: p.width, height: p.height, fps: p.fps, frames: p.frames, hasAudio: p.hasAudio, ...(speech ? { speech } : {}), ...(speech && basis ? { speechBasis: basis } : {}), ...(speechObserved ? { speechObserved } : {}), ...(mode ? { sound: mode.sound } : {}), ...(mode?.clipMusic ? { clipMusic: mode.clipMusic } : {}) }, colour: colourOf(header.stderr, p.width, p.height) };
 };
 
-type SpeechReceipt = { lines?: { at?: unknown; to?: unknown }[]; videoSha256?: unknown; measured?: { spans?: unknown; videoSha256?: unknown } } | null;
+type SpeechReceipt = { lines?: { at?: unknown; to?: unknown; speaker?: unknown }[]; videoSha256?: unknown; measured?: { spans?: unknown; videoSha256?: unknown; lines?: unknown } } | null;
 
 /**
  * When a person speaks in a clip made with speech, from its receipt beside it (<file>.speech.json, generate/speech.ts),
@@ -77,7 +77,23 @@ export const speechReading = async (rt: Runtime, file: string, seconds: number):
 const measuredHere = async (rt: Runtime, file: string, receipt: NonNullable<SpeechReceipt>): Promise<boolean> => {
   const hash = receipt.measured?.videoSha256;
   if (typeof hash !== 'string') return false;
-  return hash === receipt.videoSha256 || hash === sha256(await rt.fs.readFile(file));
+  return hash === receipt.videoSha256 || hash === await sha256File(rt, file);
+};
+
+/**
+ * When each speaker's lines were really said in a clip of timed lines: the measured time of every line of the receipt
+ * (sound/speech-check.ts), with who says it. undefined when the clip as it is now was not measured or its lines name
+ * no speakers; a line nobody heard is left out. This is what tells the voices of a dialogue apart in one sound track.
+ */
+export const measuredLines = async (rt: Runtime, file: string): Promise<{ speaker: string; at: number; to: number }[] | undefined> => {
+  const receipt = await rt.fs.readText(file + '.speech.json').then((t) => JSON.parse(t) as SpeechReceipt, () => undefined);
+  if (!receipt || typeof receipt !== 'object' || !Array.isArray(receipt.lines) || !Array.isArray(receipt.measured?.lines)) return undefined;
+  if (receipt.measured.lines.length !== receipt.lines.length || !(await measuredHere(rt, file, receipt))) return undefined;
+  const times = receipt.measured.lines as ({ at?: unknown; to?: unknown } | null)[];
+  return receipt.lines.flatMap((l, k) => {
+    const t = times[k];
+    return typeof l?.speaker === 'string' && l.speaker && typeof t?.at === 'number' && typeof t.to === 'number' && t.to > t.at ? [{ speaker: l.speaker, at: t.at, to: t.to }] : [];
+  });
 };
 
 /** The spans of speechReading: what the mix and the narration read. */

@@ -104,6 +104,10 @@ No wire fields, protocol versions, SDK signatures, or persisted layouts change. 
 
 Generation 12 adds `core.fs.read_file` and `core.fs.write_file` with `FLAG_SESSION_START`. Both reply with `core.fs.response` carrying `FsResponseData::Data` or `FsResponseData::TooLarge`, and generation-2 `FsOp` does not change. `agentd` advertises its 256 KiB byte cap in the optional `Ready.fs_inline_max_bytes` field. Clients send inline requests only when the negotiated generation is at least 12 and `fs_inline_max_bytes` is nonzero. Older guests and relays cause newer SDKs to fall back to handle-based streaming. Older SDKs ignore the optional `Ready` field and keep using handle-based streaming against newer guests. `core.fs.write_file` charges workload bulk credit instead of control credit so queued writes cannot block control-lane commands. While a sandbox is paused, the relay rejects `core.fs.read_file` and `core.fs.write_file` with `CoreError` without forwarding them to the guest. Oversized inline writes return an error without touching the target file. Disk and catalog formats do not change. Full-memory restores keep the captured `Ready` payload verbatim so restored older guests stay on handle-based streaming.
 
+### Negotiated filesystem bulk read window
+
+Generation 14 adds the optional `Ready.fs_stream_buffer_bytes` field so `agentd` can advertise its per-flow receive buffer (`16 MiB`) for filesystem bulk streams. Newer SDKs offer up to `min(Ready.fs_stream_buffer_bytes, DEFAULT_FILESYSTEM_BULK_WINDOW)` on filesystem bulk reads and fall back to `DEFAULT_BULK_WINDOW` (`8 MiB`) when talking to older guests or restored older full-memory snapshots where `fs_stream_buffer_bytes` is absent. Older SDKs ignore the optional `Ready` field and continue requesting `8 MiB` reads while accepting `16 MiB` write grants within generation-8 `MAX_BULK_WINDOW` (`32 MiB`).
+
 ## 2. Bootstrap, Init, and Guest Runtime Contract
 
 The first current-protocol host frame is `core.bootstrap` with message ID zero and no flags. The guest then reports resolved init state, the relay installs identity mappings, the host acknowledges init, and only then may the guest become ready.
@@ -355,6 +359,14 @@ When a custom Windows home cannot protect a new managed TLS credential, the loca
 Unix FUSE initialization preserves the runtime process umask. Guest creation modes still use the guest request and mask; new host-managed files and directories request `0600` and `0700` and clear inherited ACLs. Explicit repair of stopped, protected sandboxes tightens recognized host state and clears its ACLs, including intentional sharing on that state; guest-state and directory-volume contents, external mounts, shared caches, and unknown paths remain excluded. Repair leaves already-private snapshot hardlinks unchanged and refuses non-private links outside the recognized set or objects replaced since inspection. No catalog, journal, launch, or guest-protocol format changes; Windows ready-storage repair remains a no-op.
 
 The optional SDK setting `snapshots.copy_files` (also enabled automatically when `deployment_profile` is `"multi-tenant"`) changes host materialization only: files that new capture, restore, and local-branch results keep receive independent inodes, with copies requested by this setting made owner-only on Unix. Transient local-branch handoff closures stay hardlinked because runtime disk receipts bind exact inodes, and files already private to a restoring child are not copied again. The default keeps hardlinks. Reflinks may still share copy-on-write extents. Descriptors, payload bytes, launch requests, and runtime/guest protocols are unchanged; existing stored artifacts are not rewritten. Downgrade aliases within one artifact retain their existing behavior.
+
+### Registry token origins
+
+In configuration schema version 1, `config.json` and `managed.json` accept an optional `registries.hosts.<host>.trusted_token_origins` list for local OCI pulls. A user list replaces the Microsandbox default for its registry, and a managed list takes precedence over both. An explicit empty list clears the Microsandbox approval. The official HTTPS GitLab registry has a built-in approval for `https://gitlab.com`. Docker Hub uses the approval supplied by `oci-client`.
+
+Older CLIs and SDKs ignore this field and can discard it when they rewrite `config.json`. That can remove a custom approval or restore the GitLab default on the next pull with a newer client. Rules in administrator-managed `managed.json` survive user-config rewrites and are applied by newer clients.
+
+Exhaustive Rust struct literals for `RegistryEntry` and `RegistryConfig` must supply the new field. Exhaustive matches on `ImageError` must account for `InvalidTokenOrigin`.
 
 ## 8. Disk and Filesystem Image Formats
 

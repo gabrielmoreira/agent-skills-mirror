@@ -206,18 +206,17 @@ ones left out here: read it before you use one of those.
   // a table, for what is compared point by point: never a grid of blocks. Row 1 is its header, drawn bold. Cells are
   // short text. The table takes no w or h: give each column a `w`, at least 10 for each letter of its longest word,
   // plus 26, and the table is as wide as they add up to. Its section holds it with 24 clear on every side.
+  // Optional "rowH" is a minimum row height (0 < rowH <= 800).
   // Colouring cells ("fills") and shading numbers by value ("heat"): elements.md
 { "type": "image", "x": 0, "y": 0, "w": 320, "h": 200, "alt": "…", "src": "/_blob/<id>" }
   // a picture: an upload's url as returned, or a data:image/(webp|jpeg|png);base64 URI up to 100 KB. "alt": one
   // plain sentence a screen reader can say, in the person's language, on every image you add
 ```
 
-Four more are a file each, read before you write one:
+Read each guide before using its item.
 
-- A drawing of yours, an `image` with `"by": "agent"`, a `style` and an SVG `src`: `reference/drawing.md`. Never
-  draw a person or any part of one, a stick figure included, even when asked: draw what they would hold, use or
-  work on instead. If the request specifically asked for a person, mention that choice and the substitute
-  in a single line. Keep existing figure layers intact when changing the rest of a drawing.
+- For drawings read `reference/drawing.md`. Use an `image` with `"by": "agent"`, `style` and SVG `src`.
+  Give each person a named `data-person` group (up to three). Keep these groups and their foreground layers.
 - A screen sketch, an `image` whose `sketch` is HTML: `reference/screens.md`.
 - Something that works ("add a poll", "count the votes"): a small `page` artifact on a link card: `reference/live.md`.
 - An embed, `{"type": "html", …}`, the same kept in the board, standalone or for guests: `reference/embeds.md`.
@@ -283,9 +282,9 @@ local network from the command line, or to keep it in git: `reference/cli.md`.
 | Read | Before |
 |---|---|
 | `reference/existing-board.md` | changing or tidying a board people have worked on; answering a request sent from the board; leaving a question on the board |
-| `reference/elements.md` | a pen line or brush recording, an arrow's `heads` or `bends`, a table's `fills` or `heat`, a picture's `crop` or `href`, a text's `placeholder` |
+| `reference/elements.md` | a pen line or brush recording, an arrow's `heads` or `bends`, a table's `rowH`, `fills` or `heat`, a picture's `crop` or `href`, a text's `placeholder` |
 | `reference/forms.md` | drawing a scene, building something that has to work, laying out time, a board for a group to fill |
-| `reference/drawing.md` | drawing or redrawing a picture |
+| `reference/drawing.md` | drawing or redrawing a picture, including people and their poses |
 | `reference/screens.md` | sketching a screen or changing one |
 | `reference/storyboard.md` | planning a story, screen sequence, deck, talk or film on a board |
 | `reference/storyboard-rows.md` | filling the rows after saving the outline |

@@ -201,7 +201,7 @@ route_available() {
 # Every route reaches its agent through acpx, which speaks the Agent Client
 # Protocol and prints the JSON-RPC stream, so one parser covers every CLI.
 # The calling worker supplies route_available, route_model, and log.
-ACPX_VERSION="0.27.1"
+ACPX_VERSION="0.27.4"
 # 0.18.0 fixes approve-reads allowing ambiguous destructive permission requests.
 ACPX_MIN_VERSION="0.18.0"
 ACPX_UNAVAILABLE=""   # pre-egress reason; ACPX_SCOPE says whether every route shares it
@@ -519,8 +519,13 @@ acpx_reply_evidence() {   # <stream-log>
     | if length > 300 then .[0:147] + " ... " + .[-147:] else . end' "$1" 2>/dev/null
 }
 
+# The ids --model accepts. acpx reads the model config option first and the older
+# availableModels list only without it; Antigravity suffixes the latter with an effort.
 acpx_advertised_models() {   # <stream-log>
-  jq -nrR '[inputs | fromjson? | .result.models.availableModels[]?.modelId | sub("\\[.*$"; "")]
+  jq -nrR '[inputs | fromjson? | .result] as $r
+    | [$r[] | .configOptions[]? | select(.id == "model") | .options[]? | .value? // empty] as $accepted
+    | (if ($accepted | length) > 0 then $accepted else [$r[] | .models.availableModels[]?.modelId] end)
+    | map(sub("\\[.*$"; ""))
     | reduce .[] as $m ([]; if any(.[]; . == $m) then . else . + [$m] end)
     | join(", ") | if length > 300 then .[0:296] + " ..." else . end' "$1" 2>/dev/null
 }

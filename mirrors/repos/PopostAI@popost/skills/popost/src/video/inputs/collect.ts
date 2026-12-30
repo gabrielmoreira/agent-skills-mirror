@@ -129,7 +129,6 @@ const recorder = (rt: Runtime, seen: Map<string, Recorded>): Generator => ({
 /** What a clip that waits for another file will get from it, in words (the program says only what it does). */
 const awaitNote = (w: ClipWait): string | undefined => {
   if (w.why === 'anchor') return 'a frame of ' + w.file + ' (the anchor clip) is added as its last reference picture once that clip is made, with a sentence that points at it';
-  if (w.why === 'voice') return 'made after ' + w.file + ': the voice its speaker has there goes to this clip as its reference sound';
   if (w.why === 'sitting-frame') return 'a frame of ' + w.file + ' (' + (w.at === undefined ? 'its middle' : 'at ' + w.at + ' s') + ') is added as the picture of sitting "' + w.sitting + '" once that clip is made, with a sentence built from what the sitting shares';
   if (w.why === 'sitting-first') return 'made after ' + w.file + ', the first clip of sitting "' + w.sitting + '", once that clip came in and could be looked at';
   return undefined;

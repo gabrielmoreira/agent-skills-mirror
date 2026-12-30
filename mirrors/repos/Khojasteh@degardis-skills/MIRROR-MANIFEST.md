@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patterns, 269 file(s) materialized.
+Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patterns, 272 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 269 |
+| Files         | 272 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -248,86 +248,89 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 187 | ✓ | [`skills/degardis-authoring/guides/behavioral-evaluation-explanations.md`](skills/degardis-authoring/guides/behavioral-evaluation-explanations.md) |
 | 188 | ✓ | [`skills/degardis-authoring/guides/behavioral-preservation.md`](skills/degardis-authoring/guides/behavioral-preservation.md) |
 | 189 | ✓ | [`skills/degardis-authoring/guides/canonical-principle-contract.md`](skills/degardis-authoring/guides/canonical-principle-contract.md) |
-| 190 | ✓ | [`skills/degardis-authoring/guides/child-authority.md`](skills/degardis-authoring/guides/child-authority.md) |
-| 191 | ✓ | [`skills/degardis-authoring/guides/child-dependencies.md`](skills/degardis-authoring/guides/child-dependencies.md) |
-| 192 | ✓ | [`skills/degardis-authoring/guides/child-discipline-explanations.md`](skills/degardis-authoring/guides/child-discipline-explanations.md) |
-| 193 | ✓ | [`skills/degardis-authoring/guides/child-durable-state.md`](skills/degardis-authoring/guides/child-durable-state.md) |
-| 194 | ✓ | [`skills/degardis-authoring/guides/child-reach.md`](skills/degardis-authoring/guides/child-reach.md) |
-| 195 | ✓ | [`skills/degardis-authoring/guides/child-report-boundary.md`](skills/degardis-authoring/guides/child-report-boundary.md) |
-| 196 | ✓ | [`skills/degardis-authoring/guides/child-sensitive-material.md`](skills/degardis-authoring/guides/child-sensitive-material.md) |
-| 197 | ✓ | [`skills/degardis-authoring/guides/claim-provenance.md`](skills/degardis-authoring/guides/claim-provenance.md) |
-| 198 | ✓ | [`skills/degardis-authoring/guides/construct-agreements.md`](skills/degardis-authoring/guides/construct-agreements.md) |
-| 199 | ✓ | [`skills/degardis-authoring/guides/construct-ownership.md`](skills/degardis-authoring/guides/construct-ownership.md) |
-| 200 | ✓ | [`skills/degardis-authoring/guides/domain-evidence.md`](skills/degardis-authoring/guides/domain-evidence.md) |
-| 201 | ✓ | [`skills/degardis-authoring/guides/domain-risk.md`](skills/degardis-authoring/guides/domain-risk.md) |
-| 202 | ✓ | [`skills/degardis-authoring/guides/effective-compiler.md`](skills/degardis-authoring/guides/effective-compiler.md) |
-| 203 | ✓ | [`skills/degardis-authoring/guides/facet-design.md`](skills/degardis-authoring/guides/facet-design.md) |
-| 204 | ✓ | [`skills/degardis-authoring/guides/fresh-evaluator-protocol.md`](skills/degardis-authoring/guides/fresh-evaluator-protocol.md) |
-| 205 | ✓ | [`skills/degardis-authoring/guides/guide-design.md`](skills/degardis-authoring/guides/guide-design.md) |
-| 206 | ✓ | [`skills/degardis-authoring/guides/handoff-conditions.md`](skills/degardis-authoring/guides/handoff-conditions.md) |
-| 207 | ✓ | [`skills/degardis-authoring/guides/names-and-headings.md`](skills/degardis-authoring/guides/names-and-headings.md) |
-| 208 | ✓ | [`skills/degardis-authoring/guides/obligation-ledger.md`](skills/degardis-authoring/guides/obligation-ledger.md) |
-| 209 | ✓ | [`skills/degardis-authoring/guides/page-budgets.md`](skills/degardis-authoring/guides/page-budgets.md) |
-| 210 | ✓ | [`skills/degardis-authoring/guides/path-rehearsal.md`](skills/degardis-authoring/guides/path-rehearsal.md) |
-| 211 | ✓ | [`skills/degardis-authoring/guides/principle-design.md`](skills/degardis-authoring/guides/principle-design.md) |
-| 212 | ✓ | [`skills/degardis-authoring/guides/principle-selection.md`](skills/degardis-authoring/guides/principle-selection.md) |
-| 213 | ✓ | [`skills/degardis-authoring/guides/restructuring-on-evidence.md`](skills/degardis-authoring/guides/restructuring-on-evidence.md) |
-| 214 | ✓ | [`skills/degardis-authoring/guides/shipped-files.md`](skills/degardis-authoring/guides/shipped-files.md) |
-| 215 | ✓ | [`skills/degardis-authoring/guides/skill-stance.md`](skills/degardis-authoring/guides/skill-stance.md) |
-| 216 | ✓ | [`skills/degardis-authoring/guides/supplied-artifact.md`](skills/degardis-authoring/guides/supplied-artifact.md) |
-| 217 | ✓ | [`skills/degardis-authoring/guides/task-cues.md`](skills/degardis-authoring/guides/task-cues.md) |
-| 218 | ✓ | [`skills/degardis-authoring/guides/using-an-example.md`](skills/degardis-authoring/guides/using-an-example.md) |
-| 219 | ✓ | [`skills/degardis-authoring/guides/version-selection.md`](skills/degardis-authoring/guides/version-selection.md) |
-| 220 | ✓ | [`skills/degardis-authoring/guides/whole-construct-rewrite.md`](skills/degardis-authoring/guides/whole-construct-rewrite.md) |
-| 221 | ✓ | [`skills/degardis-authoring/guides/wording-and-references.md`](skills/degardis-authoring/guides/wording-and-references.md) |
-| 222 | ✓ | [`skills/degardis-authoring/knowledge/child-discipline.md`](skills/degardis-authoring/knowledge/child-discipline.md) |
-| 223 | ✓ | [`skills/degardis-authoring/knowledge/child-skill-and-agent.md`](skills/degardis-authoring/knowledge/child-skill-and-agent.md) |
-| 224 | ✓ | [`skills/degardis-authoring/knowledge/compiler-evidence.md`](skills/degardis-authoring/knowledge/compiler-evidence.md) |
-| 225 | ✓ | [`skills/degardis-authoring/knowledge/compiler-integrity.md`](skills/degardis-authoring/knowledge/compiler-integrity.md) |
-| 226 | ✓ | [`skills/degardis-authoring/knowledge/contribution-basis.md`](skills/degardis-authoring/knowledge/contribution-basis.md) |
-| 227 | ✓ | [`skills/degardis-authoring/knowledge/earliest-authored-cause.md`](skills/degardis-authoring/knowledge/earliest-authored-cause.md) |
-| 228 | ✓ | [`skills/degardis-authoring/knowledge/evidence-bounds.md`](skills/degardis-authoring/knowledge/evidence-bounds.md) |
-| 229 | ✓ | [`skills/degardis-authoring/knowledge/field-claims.md`](skills/degardis-authoring/knowledge/field-claims.md) |
-| 230 | ✓ | [`skills/degardis-authoring/knowledge/point-ownership.md`](skills/degardis-authoring/knowledge/point-ownership.md) |
-| 231 | ✓ | [`skills/degardis-authoring/knowledge/requirement-reasoning.md`](skills/degardis-authoring/knowledge/requirement-reasoning.md) |
-| 232 | ✓ | [`skills/degardis-authoring/knowledge/skill-judgments.md`](skills/degardis-authoring/knowledge/skill-judgments.md) |
-| 233 | ✓ | [`skills/degardis-authoring/knowledge/skill-outcome.md`](skills/degardis-authoring/knowledge/skill-outcome.md) |
-| 234 | ✓ | [`skills/degardis-authoring/knowledge/source-defects.md`](skills/degardis-authoring/knowledge/source-defects.md) |
-| 235 | ✓ | [`skills/degardis-authoring/knowledge/source-repair.md`](skills/degardis-authoring/knowledge/source-repair.md) |
-| 236 | ✓ | [`skills/degardis-authoring/knowledge/task-composition.md`](skills/degardis-authoring/knowledge/task-composition.md) |
-| 237 | ✓ | [`skills/degardis-authoring/knowledge/working-accounts.md`](skills/degardis-authoring/knowledge/working-accounts.md) |
-| 238 | ✓ | [`skills/degardis-authoring/principles/authoring-judgment.md`](skills/degardis-authoring/principles/authoring-judgment.md) |
-| 239 | ✓ | [`skills/degardis-authoring/principles/authority-before-effect.md`](skills/degardis-authoring/principles/authority-before-effect.md) |
-| 240 | ✓ | [`skills/degardis-authoring/principles/bounded-delegation.md`](skills/degardis-authoring/principles/bounded-delegation.md) |
-| 241 | ✓ | [`skills/degardis-authoring/principles/claim-status.md`](skills/degardis-authoring/principles/claim-status.md) |
-| 242 | ✓ | [`skills/degardis-authoring/principles/cold-reader-derivation.md`](skills/degardis-authoring/principles/cold-reader-derivation.md) |
-| 243 | ✓ | [`skills/degardis-authoring/principles/complete-enumeration.md`](skills/degardis-authoring/principles/complete-enumeration.md) |
-| 244 | ✓ | [`skills/degardis-authoring/principles/completion-evidence.md`](skills/degardis-authoring/principles/completion-evidence.md) |
-| 245 | ✓ | [`skills/degardis-authoring/principles/coordinating-delegated-work.md`](skills/degardis-authoring/principles/coordinating-delegated-work.md) |
-| 246 | ✓ | [`skills/degardis-authoring/principles/decision-provenance.md`](skills/degardis-authoring/principles/decision-provenance.md) |
-| 247 | ✓ | [`skills/degardis-authoring/principles/decision-relevant-questions.md`](skills/degardis-authoring/principles/decision-relevant-questions.md) |
-| 248 | ✓ | [`skills/degardis-authoring/principles/durable-state.md`](skills/degardis-authoring/principles/durable-state.md) |
-| 249 | ✓ | [`skills/degardis-authoring/principles/instruction-authority.md`](skills/degardis-authoring/principles/instruction-authority.md) |
-| 250 | ✓ | [`skills/degardis-authoring/principles/proportionate-effort.md`](skills/degardis-authoring/principles/proportionate-effort.md) |
-| 251 | ✓ | [`skills/degardis-authoring/principles/reader-first-reporting.md`](skills/degardis-authoring/principles/reader-first-reporting.md) |
-| 252 | ✓ | [`skills/degardis-authoring/principles/resumable-stopping.md`](skills/degardis-authoring/principles/resumable-stopping.md) |
-| 253 | ✓ | [`skills/degardis-authoring/principles/self-standing-artifacts.md`](skills/degardis-authoring/principles/self-standing-artifacts.md) |
-| 254 | ✓ | [`skills/degardis-authoring/principles/sensitive-material.md`](skills/degardis-authoring/principles/sensitive-material.md) |
-| 255 | ✓ | [`skills/degardis-authoring/principles/source-authority.md`](skills/degardis-authoring/principles/source-authority.md) |
-| 256 | ✓ | [`skills/degardis-authoring/README.md`](skills/degardis-authoring/README.md) |
-| 257 | ✓ | [`skills/degardis-authoring/scripts/artifact-identity.py`](skills/degardis-authoring/scripts/artifact-identity.py) |
-| 258 | ✓ | [`skills/degardis-authoring/scripts/test_artifact_identity.py`](skills/degardis-authoring/scripts/test_artifact_identity.py) |
-| 259 | ✓ | [`skills/degardis-authoring/skill.yaml`](skills/degardis-authoring/skill.yaml) |
-| 260 | ✓ | [`skills/degardis-authoring/tasks/create.md`](skills/degardis-authoring/tasks/create.md) |
-| 261 | ✓ | [`skills/degardis-authoring/tasks/describe.md`](skills/degardis-authoring/tasks/describe.md) |
-| 262 | ✓ | [`skills/degardis-authoring/tasks/evaluate.md`](skills/degardis-authoring/tasks/evaluate.md) |
-| 263 | ✓ | [`skills/degardis-authoring/tasks/explain.md`](skills/degardis-authoring/tasks/explain.md) |
-| 264 | ✓ | [`skills/degardis-authoring/tasks/package.md`](skills/degardis-authoring/tasks/package.md) |
-| 265 | ✓ | [`skills/degardis-authoring/tasks/plan.md`](skills/degardis-authoring/tasks/plan.md) |
-| 266 | ✓ | [`skills/degardis-authoring/tasks/review.md`](skills/degardis-authoring/tasks/review.md) |
-| 267 | ✓ | [`skills/degardis-authoring/tasks/revise.md`](skills/degardis-authoring/tasks/revise.md) |
-| 268 | ✓ | [`trials/AGENTS.md`](trials/AGENTS.md) |
-| 269 | ✓ | [`trials/fixtures/coder/timeline-lookup/CHANGELOG.md`](trials/fixtures/coder/timeline-lookup/CHANGELOG.md) |
+| 190 | ✓ | [`skills/degardis-authoring/guides/change-review.md`](skills/degardis-authoring/guides/change-review.md) |
+| 191 | ✓ | [`skills/degardis-authoring/guides/child-authority.md`](skills/degardis-authoring/guides/child-authority.md) |
+| 192 | ✓ | [`skills/degardis-authoring/guides/child-dependencies.md`](skills/degardis-authoring/guides/child-dependencies.md) |
+| 193 | ✓ | [`skills/degardis-authoring/guides/child-discipline-explanations.md`](skills/degardis-authoring/guides/child-discipline-explanations.md) |
+| 194 | ✓ | [`skills/degardis-authoring/guides/child-durable-state.md`](skills/degardis-authoring/guides/child-durable-state.md) |
+| 195 | ✓ | [`skills/degardis-authoring/guides/child-reach.md`](skills/degardis-authoring/guides/child-reach.md) |
+| 196 | ✓ | [`skills/degardis-authoring/guides/child-report-boundary.md`](skills/degardis-authoring/guides/child-report-boundary.md) |
+| 197 | ✓ | [`skills/degardis-authoring/guides/child-sensitive-material.md`](skills/degardis-authoring/guides/child-sensitive-material.md) |
+| 198 | ✓ | [`skills/degardis-authoring/guides/claim-provenance.md`](skills/degardis-authoring/guides/claim-provenance.md) |
+| 199 | ✓ | [`skills/degardis-authoring/guides/construct-agreements.md`](skills/degardis-authoring/guides/construct-agreements.md) |
+| 200 | ✓ | [`skills/degardis-authoring/guides/construct-ownership.md`](skills/degardis-authoring/guides/construct-ownership.md) |
+| 201 | ✓ | [`skills/degardis-authoring/guides/domain-evidence.md`](skills/degardis-authoring/guides/domain-evidence.md) |
+| 202 | ✓ | [`skills/degardis-authoring/guides/domain-risk.md`](skills/degardis-authoring/guides/domain-risk.md) |
+| 203 | ✓ | [`skills/degardis-authoring/guides/effective-compiler.md`](skills/degardis-authoring/guides/effective-compiler.md) |
+| 204 | ✓ | [`skills/degardis-authoring/guides/facet-design.md`](skills/degardis-authoring/guides/facet-design.md) |
+| 205 | ✓ | [`skills/degardis-authoring/guides/fresh-subject-protocol.md`](skills/degardis-authoring/guides/fresh-subject-protocol.md) |
+| 206 | ✓ | [`skills/degardis-authoring/guides/guide-design.md`](skills/degardis-authoring/guides/guide-design.md) |
+| 207 | ✓ | [`skills/degardis-authoring/guides/handoff-conditions.md`](skills/degardis-authoring/guides/handoff-conditions.md) |
+| 208 | ✓ | [`skills/degardis-authoring/guides/names-and-headings.md`](skills/degardis-authoring/guides/names-and-headings.md) |
+| 209 | ✓ | [`skills/degardis-authoring/guides/obligation-ledger.md`](skills/degardis-authoring/guides/obligation-ledger.md) |
+| 210 | ✓ | [`skills/degardis-authoring/guides/page-budgets.md`](skills/degardis-authoring/guides/page-budgets.md) |
+| 211 | ✓ | [`skills/degardis-authoring/guides/path-rehearsal.md`](skills/degardis-authoring/guides/path-rehearsal.md) |
+| 212 | ✓ | [`skills/degardis-authoring/guides/principle-design.md`](skills/degardis-authoring/guides/principle-design.md) |
+| 213 | ✓ | [`skills/degardis-authoring/guides/principle-selection.md`](skills/degardis-authoring/guides/principle-selection.md) |
+| 214 | ✓ | [`skills/degardis-authoring/guides/restructuring-on-evidence.md`](skills/degardis-authoring/guides/restructuring-on-evidence.md) |
+| 215 | ✓ | [`skills/degardis-authoring/guides/review-repair-rounds.md`](skills/degardis-authoring/guides/review-repair-rounds.md) |
+| 216 | ✓ | [`skills/degardis-authoring/guides/reviewing-agent.md`](skills/degardis-authoring/guides/reviewing-agent.md) |
+| 217 | ✓ | [`skills/degardis-authoring/guides/shipped-files.md`](skills/degardis-authoring/guides/shipped-files.md) |
+| 218 | ✓ | [`skills/degardis-authoring/guides/skill-stance.md`](skills/degardis-authoring/guides/skill-stance.md) |
+| 219 | ✓ | [`skills/degardis-authoring/guides/supplied-artifact.md`](skills/degardis-authoring/guides/supplied-artifact.md) |
+| 220 | ✓ | [`skills/degardis-authoring/guides/task-cues.md`](skills/degardis-authoring/guides/task-cues.md) |
+| 221 | ✓ | [`skills/degardis-authoring/guides/using-an-example.md`](skills/degardis-authoring/guides/using-an-example.md) |
+| 222 | ✓ | [`skills/degardis-authoring/guides/version-selection.md`](skills/degardis-authoring/guides/version-selection.md) |
+| 223 | ✓ | [`skills/degardis-authoring/guides/whole-construct-rewrite.md`](skills/degardis-authoring/guides/whole-construct-rewrite.md) |
+| 224 | ✓ | [`skills/degardis-authoring/guides/wording-and-references.md`](skills/degardis-authoring/guides/wording-and-references.md) |
+| 225 | ✓ | [`skills/degardis-authoring/knowledge/child-discipline.md`](skills/degardis-authoring/knowledge/child-discipline.md) |
+| 226 | ✓ | [`skills/degardis-authoring/knowledge/child-skill-and-agent.md`](skills/degardis-authoring/knowledge/child-skill-and-agent.md) |
+| 227 | ✓ | [`skills/degardis-authoring/knowledge/compiler-evidence.md`](skills/degardis-authoring/knowledge/compiler-evidence.md) |
+| 228 | ✓ | [`skills/degardis-authoring/knowledge/compiler-integrity.md`](skills/degardis-authoring/knowledge/compiler-integrity.md) |
+| 229 | ✓ | [`skills/degardis-authoring/knowledge/contribution-basis.md`](skills/degardis-authoring/knowledge/contribution-basis.md) |
+| 230 | ✓ | [`skills/degardis-authoring/knowledge/earliest-authored-cause.md`](skills/degardis-authoring/knowledge/earliest-authored-cause.md) |
+| 231 | ✓ | [`skills/degardis-authoring/knowledge/evidence-bounds.md`](skills/degardis-authoring/knowledge/evidence-bounds.md) |
+| 232 | ✓ | [`skills/degardis-authoring/knowledge/field-claims.md`](skills/degardis-authoring/knowledge/field-claims.md) |
+| 233 | ✓ | [`skills/degardis-authoring/knowledge/point-ownership.md`](skills/degardis-authoring/knowledge/point-ownership.md) |
+| 234 | ✓ | [`skills/degardis-authoring/knowledge/requirement-reasoning.md`](skills/degardis-authoring/knowledge/requirement-reasoning.md) |
+| 235 | ✓ | [`skills/degardis-authoring/knowledge/skill-judgments.md`](skills/degardis-authoring/knowledge/skill-judgments.md) |
+| 236 | ✓ | [`skills/degardis-authoring/knowledge/skill-outcome.md`](skills/degardis-authoring/knowledge/skill-outcome.md) |
+| 237 | ✓ | [`skills/degardis-authoring/knowledge/source-defects.md`](skills/degardis-authoring/knowledge/source-defects.md) |
+| 238 | ✓ | [`skills/degardis-authoring/knowledge/source-repair.md`](skills/degardis-authoring/knowledge/source-repair.md) |
+| 239 | ✓ | [`skills/degardis-authoring/knowledge/task-composition.md`](skills/degardis-authoring/knowledge/task-composition.md) |
+| 240 | ✓ | [`skills/degardis-authoring/knowledge/working-accounts.md`](skills/degardis-authoring/knowledge/working-accounts.md) |
+| 241 | ✓ | [`skills/degardis-authoring/principles/authoring-judgment.md`](skills/degardis-authoring/principles/authoring-judgment.md) |
+| 242 | ✓ | [`skills/degardis-authoring/principles/authority-before-effect.md`](skills/degardis-authoring/principles/authority-before-effect.md) |
+| 243 | ✓ | [`skills/degardis-authoring/principles/bounded-delegation.md`](skills/degardis-authoring/principles/bounded-delegation.md) |
+| 244 | ✓ | [`skills/degardis-authoring/principles/claim-status.md`](skills/degardis-authoring/principles/claim-status.md) |
+| 245 | ✓ | [`skills/degardis-authoring/principles/cold-reader-derivation.md`](skills/degardis-authoring/principles/cold-reader-derivation.md) |
+| 246 | ✓ | [`skills/degardis-authoring/principles/complete-enumeration.md`](skills/degardis-authoring/principles/complete-enumeration.md) |
+| 247 | ✓ | [`skills/degardis-authoring/principles/completion-evidence.md`](skills/degardis-authoring/principles/completion-evidence.md) |
+| 248 | ✓ | [`skills/degardis-authoring/principles/coordinating-delegated-work.md`](skills/degardis-authoring/principles/coordinating-delegated-work.md) |
+| 249 | ✓ | [`skills/degardis-authoring/principles/decision-provenance.md`](skills/degardis-authoring/principles/decision-provenance.md) |
+| 250 | ✓ | [`skills/degardis-authoring/principles/decision-relevant-questions.md`](skills/degardis-authoring/principles/decision-relevant-questions.md) |
+| 251 | ✓ | [`skills/degardis-authoring/principles/durable-state.md`](skills/degardis-authoring/principles/durable-state.md) |
+| 252 | ✓ | [`skills/degardis-authoring/principles/instruction-authority.md`](skills/degardis-authoring/principles/instruction-authority.md) |
+| 253 | ✓ | [`skills/degardis-authoring/principles/proportionate-effort.md`](skills/degardis-authoring/principles/proportionate-effort.md) |
+| 254 | ✓ | [`skills/degardis-authoring/principles/reader-first-reporting.md`](skills/degardis-authoring/principles/reader-first-reporting.md) |
+| 255 | ✓ | [`skills/degardis-authoring/principles/resumable-stopping.md`](skills/degardis-authoring/principles/resumable-stopping.md) |
+| 256 | ✓ | [`skills/degardis-authoring/principles/self-standing-artifacts.md`](skills/degardis-authoring/principles/self-standing-artifacts.md) |
+| 257 | ✓ | [`skills/degardis-authoring/principles/sensitive-material.md`](skills/degardis-authoring/principles/sensitive-material.md) |
+| 258 | ✓ | [`skills/degardis-authoring/principles/source-authority.md`](skills/degardis-authoring/principles/source-authority.md) |
+| 259 | ✓ | [`skills/degardis-authoring/README.md`](skills/degardis-authoring/README.md) |
+| 260 | ✓ | [`skills/degardis-authoring/scripts/artifact-identity.py`](skills/degardis-authoring/scripts/artifact-identity.py) |
+| 261 | ✓ | [`skills/degardis-authoring/scripts/test_artifact_identity.py`](skills/degardis-authoring/scripts/test_artifact_identity.py) |
+| 262 | ✓ | [`skills/degardis-authoring/skill.yaml`](skills/degardis-authoring/skill.yaml) |
+| 263 | ✓ | [`skills/degardis-authoring/tasks/create.md`](skills/degardis-authoring/tasks/create.md) |
+| 264 | ✓ | [`skills/degardis-authoring/tasks/describe.md`](skills/degardis-authoring/tasks/describe.md) |
+| 265 | ✓ | [`skills/degardis-authoring/tasks/evaluate.md`](skills/degardis-authoring/tasks/evaluate.md) |
+| 266 | ✓ | [`skills/degardis-authoring/tasks/explain.md`](skills/degardis-authoring/tasks/explain.md) |
+| 267 | ✓ | [`skills/degardis-authoring/tasks/package.md`](skills/degardis-authoring/tasks/package.md) |
+| 268 | ✓ | [`skills/degardis-authoring/tasks/plan.md`](skills/degardis-authoring/tasks/plan.md) |
+| 269 | ✓ | [`skills/degardis-authoring/tasks/review.md`](skills/degardis-authoring/tasks/review.md) |
+| 270 | ✓ | [`skills/degardis-authoring/tasks/revise.md`](skills/degardis-authoring/tasks/revise.md) |
+| 271 | ✓ | [`trials/AGENTS.md`](trials/AGENTS.md) |
+| 272 | ✓ | [`trials/fixtures/coder/timeline-lookup/CHANGELOG.md`](trials/fixtures/coder/timeline-lookup/CHANGELOG.md) |
 
 ---
 

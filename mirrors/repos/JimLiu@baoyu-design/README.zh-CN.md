@@ -48,9 +48,9 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 | 类型 | 你得到什么 | 标识文件 | 导出格式 | 指南 |
 |---|---|---|---|---|
 | **Slides** | 演示文稿支持自定义画幅，导入 PowerPoint 和 PDF 时可中断后继续，还提供幻灯片栏、总览、演讲者备注、逐项动画、转场、演示模式、可编辑图表、布局检查和多边形相框 | `project/deck.json` | PDF、PPTX、HTML、PNG | [指南](docs/types/slides.zh-CN.md) · [SKILL](artifact-types/slides/SKILL.md) |
-| **Design** | 由实时 `.dc.html` 画板组成的无限画布：界面、组件、可点击原型、便签、多页面 | `project/canvas.json` | PNG、JPEG、PDF、HTML | [指南](docs/types/design.zh-CN.md) · [SKILL](artifact-types/design/SKILL.md) |
+| **Design** | 由实时 `.dc.html` 画板组成的无限画布：界面、组件、可点击原型、便签、多页面 | `project/canvas.json` | PNG、JPEG（画板或单个元素）、PDF、HTML（单文件或 ZIP） | [指南](docs/types/design.zh-CN.md) · [SKILL](artifact-types/design/SKILL.md) |
 | **Design System** | 可搜索的品牌手册，含主题令牌、对比度检查、字体、独立 HTML 页面、组件预览和素材。Design、Slides、Data 和 Motion 均可安装副本 | `project/design-system.json` | 整个文件夹（.zip） | [指南](docs/types/design-system.zh-CN.md) · [SKILL](artifact-types/design-system/SKILL.md) |
-| **Whiteboard** | 多人共享的无限白板：便利贴、形状、箭头、手绘、图片、表格、嵌入网页、实时光标、计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
+| **Whiteboard** | 多人共享的无限白板，支持便利贴、形状、箭头、手绘、分层插画、图片、表格、实时嵌入的网页、协作光标和计时器 | `db/board/meta.json` | PNG、GIF、MP4 | [指南](docs/types/whiteboard.zh-CN.md) · [SKILL](artifact-types/whiteboard/SKILL.md) |
 | **Sheets** | 多人共享的电子表格：多工作表单元格、完整公式引擎、数字格式、边框、合并单元格、带筛选的数据表、下拉菜单、复选框、条件格式、冻结与分组行列、基于单元格的图表、CSV 导入、单元格历史、用你自己的模型按一句话写公式、规则和图表 | `sheet/sheet.json` | XLSX、CSV | [指南](docs/types/sheets.zh-CN.md) · [SKILL](artifact-types/sheets/SKILL.md) |
 | **Data** | 用上传文件、MCP 实时查询和计算结果制作看板与报告。可追溯来源、查找文字、分享单张图表、跟随协作者和编辑草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML；可[发到](docs/send.zh-CN.md)公众号草稿箱、飞书或 Google Docs | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
@@ -244,7 +244,9 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 1. 改高版本号（所有包和插件清单共用一个版本号）。
 2. 运行 `node scripts/changelog.mjs` 列出上一个 tag 以来的提交，据此在 [CHANGELOG.md](CHANGELOG.md) 顶部加一节
    `## [x.y.z] - 日期`，按 Added / Changed / Fixed 写清用户能感知的变化，并在文末补上对比链接。
-3. 提交后推送 tag（如 `v0.9.0`）。CHANGELOG.md 里没有这个版本的条目时，[Publish to npm](.github/workflows/publish-npm.yml)
+3. 将提交推送到 `main` 后，立即把同一提交的两个标签一起推送（`git push --atomic origin vx.y.z desktop-vx.y.z`）。
+   npm 和桌面端构建与 CI 并行。两个发布任务都会等该提交的 Ubuntu、Windows 检查和两端构建全部通过。
+   CHANGELOG.md 里没有这个版本的条目时，[Publish to npm](.github/workflows/publish-npm.yml)
    工作流会直接停下。有对应条目时，工作流通过 trusted publishing 发布 npm 上还没有的版本，并在该 tag 的 GitHub Release
    为每个插件分别上传 `open-artifacts-<app>.zip`，用该条目作为发布说明。随后把每个插件的构建产物提交到各应用安装它的仓库
    （`open-artifacts-claude-code`、`-codex`、`-copilot`、`-cursor`、`-devin`、`-zcode`、`-hermes`、`-agy`、`-grok`、`-workbuddy`、`-orca`），

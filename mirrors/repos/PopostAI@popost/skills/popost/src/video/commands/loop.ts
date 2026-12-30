@@ -33,8 +33,9 @@ import { writtenProject } from '../retarget/speech-lengths';
 import { transcriptionPrice } from '../speech/hosted';
 import { commandTranscriber, hearsFree, NO_TRANSCRIBER, transcriberKind } from '../speech/index';
 import { keptFor } from '../eval/readback-run';
-import { deliveryFor, draftOf, recordLook, unseenOf, type Delivery } from '../render/record';
+import { deliveryFor, draftFix, draftOf, draftWhy, recordLook, unseenOf, type Delivery } from '../render/record';
 import { speechGate, type SpeechGate } from '../sound/speech-gate';
+import { soundlessFilmProblems } from '../project/check-soundless';
 import { runSoundtrackCheck, scriptOfBuilt } from '../sound/soundtrack-run';
 import type { Transcript } from '../speech/types';
 import { jsonText, loadTemplate } from '../template/save';
@@ -306,7 +307,7 @@ const retargetCommand = command(
  */
 const clipSpeechOf = (gate: SpeechGate, draft: string[] | undefined, shown: string): { record?: Record<string, unknown>; problems: Problem[] } => {
   if (!gate.playing.length && !draft) return { problems: [] };
-  const drafted: Problem[] = draft ? [{ level: 'error', at: 'render', message: 'This render was made with --draft while ' + draft.join(', ') + ' had no measured speech: it is a draft, not the video to deliver.', fix: 'Run popost video speech-check ' + shown + ' if it is not done, fill or check again, render again without --draft and read that render back.' }] : [];
+  const drafted: Problem[] = draft ? [{ level: 'error', at: 'render', message: 'This render was made with --draft while ' + draftWhy(draft) + ': it is a draft, not the video to deliver.', fix: 'First ' + draftFix(draft, shown) + ', then render again without --draft and read that render back.' }] : [];
   const problems = [...drafted, ...(gate.problem ? [gate.problem] : [])];
   const deliverable = !problems.some((p) => p.level === 'error');
   const record = {
@@ -355,7 +356,7 @@ const readbackCommand = command(
     const clipSpeech = clipSpeechOf(gate, await draftOf(rt, video).catch(() => undefined), args.req('project-dir'));
     // The finished sound track against the script: words said twice, lines missing or cut off, words no line has.
     const soundtrack = transcript && script?.lines.length ? await runSoundtrackCheck(rt, { dir, video, resolved: page.resolved, script, transcript }) : undefined;
-    const r = { ...read, problems: [...read.problems, ...clipSpeech.problems, ...(soundtrack?.problems ?? [])], ...(clipSpeech.record ? { clipSpeech: clipSpeech.record } : {}), ...(soundtrack ? { soundtrack: { lines: soundtrack.script.lines.length, findings: soundtrack.findings } } : {}) };
+    const r = { ...read, problems: [...read.problems, ...clipSpeech.problems, ...(soundtrack?.problems ?? []), ...await soundlessFilmProblems(rt, dir, page.resolved, { shown: args.req('project-dir'), final: true, ...(page.project ? { project: page.project } : {}) })], ...(clipSpeech.record ? { clipSpeech: clipSpeech.record } : {}), ...(soundtrack ? { soundtrack: { lines: soundtrack.script.lines.length, findings: soundtrack.findings } } : {}) };
     const file = rt.path.join(dir, 'readback.json');
     await rt.fs.writeFile(file, JSON.stringify(r, null, 2) + '\n');
     const errors = errorsIn(r.problems);

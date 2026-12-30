@@ -7,6 +7,8 @@ merged PR titles, and the PRs this run opens. Scenario keys in .gh-stub/scenario
   default_branch  the base branch
   issues          {"<n>": {title, body, labels, comments}}
   merged_titles   recent merged PR titles, newest first
+  merged_prs      [{number, title, body, mergedAt}], instead of merged_titles when their bodies or
+                  merge order matter
 
 `gh pr create` and `gh pr edit` record the PR in .gh-stub/state.json (title, body, base, head,
 draft, attachments) and copy each --attach file to .gh-stub/attachments/. Every call is appended
@@ -239,7 +241,13 @@ def pr_cmd(args):
     if sub == "list":
         state = flag(rest, "--state", "-s") or "open"
         if state == "merged":
-            items = [{"number": 90 - i, "title": t, "state": "MERGED"} for i, t in enumerate(SCN.get("merged_titles", []))]
+            merged = SCN.get("merged_prs") or [
+                {"number": 90 - i, "title": t, "body": "", "mergedAt": f"2026-01-{28 - i:02}T09:00:00Z"}
+                for i, t in enumerate(SCN.get("merged_titles", []))]
+            # Like GitHub: newest created first, or last updated first, which here is last merged.
+            by_update = "sort:updated" in (flag(rest, "--search", "-S") or "")
+            items = sorted(({**pr, "state": "MERGED"} for pr in merged),
+                           key=lambda pr: pr["mergedAt"] if by_update else pr["number"], reverse=True)
         else:
             items = [pr_json(p) for p in STATE["prs"]] if state in ("open", "all") else []
         limit = flag(rest, "--limit", "-L")

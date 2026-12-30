@@ -4,6 +4,84 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 ## Unreleased
 
+- Inkling 2: Recognize Semi-AR DFlash2 checkpoints before loading the target (#12350). Thanks to @plotarmordev.
+
+- Allow slow HTTP request bodies within a capped total deadline (#12562). Thanks to @volfco.
+
+- qwen27 Metal: a mixed stack's decoded rows share lane products (#12555). Thanks to @Li-Lee.
+
+- Metal (FITQ 2.0): add lossless Apex GEMV, 4-SG lookahead split-K reduction, and FQ5 256x512 parity coverage (#12499, @EugeneClaw).
+
+- Metal (FITQ 2.0): add lossless MSL 3.2 grouped MoE GEMV, epilogues, bounds guards, and Metal GPU contracts (#12500, @EugeneClaw).
+
+- Server (grammar): add native `:opensource>` tool-call grammar with case-collision fallback guard.
+
+- perf(dfloat11): 4-way gap-interleaved multi-symbol LUT and SIMD BF16 decode (#12066). Thanks to @joshuaswarren.
+
+- feat(server): expose metadata-only prompt-cache touch (`/v1/cache/touch`) (#11274). Thanks to @anagnorisis2peripeteia.
+
+- CUDA (Qwen4): bound pinned PLE upload staging with a per-engine ring buffer (`TF_QWEN4_PLE_STAGING_BYTES`, default 8 MiB) while preserving exact row uploads (fixes #12276).
+
+- perf(qwen4): support opt-in pruned BF16 draft head in DFlash2 (#12418). Thanks to @0xWhiteMage.
+
+- glm cuda: recheck malformed DFlash candidate IDs before selection (#12404). Thanks to @volfco.
+
+- Widen core lane concurrent slot ceiling to 64 across lanes, FlashNext CUDA, and DeepSeek-V4.1 Metal/draft paths (#11856)
+
+- Qwen4 CUDA: stage mapped PLE rows alongside wide prompt embedding (#8406). Thanks to @jschmied.
+
+- **Qwen4 UTQ per-expert rates (CUDA & Metal):** Serve per-expert mixed `K=2..5` UTQ rates, sync encoder tags, and allow passthrough formats (#12483).
+
+- Release CUDA checkpoint sizing scratch before loading weights (#12403). Thanks to @volfco.
+
+- Server (Ollama): normalize multi-turn assistant tool calls and tool_name results in `/api/chat` so TensorFold's own tool-call responses round-trip cleanly (fixes #12527).
+
+- Qwen4 CUDA: split final-only GDN prompt into preparation, warp recurrence, and gated norm (#8394). Thanks to @jschmied.
+
+- **Qwen3.5 CPU RoPE:** Reuse per-row FP64 RoPE phases across query/KV heads and attention layers (#12078).
+
+- Qwen4 Metal (UTQ): overlap independent routed and shared-expert dispatches between barriers, default staged attention prep on for UTQ checkpoints, and decode NF4 per-layer embeddings on threads with read-ahead (#12037). Thanks to @swbiggart.
+
+- Ling Metal: the DSpark drafter draws a sampled stream's drafts as the target does (#12474). Thanks to @spavlenko.
+
+- hip: prefer versioned Windows runtime libraries (#12501). Thanks to @kirakkk.
+
+- gguf cpu: cover strided grouped attention lanes against the serial loop (#12487). Thanks to @jishnuvenugopal.
+
+- perf(tokenizer): stack-allocate TikToken BPE, index specials, and add ASCII fast paths (#12018). Thanks to @joshuaswarren.
+
+- core: add openModelLazyPrefixes, expectSpan, and offset-sorted parallel pread (#12444). Thanks to @jayleaton.
+
+- kimi metal: catch compact log stores in the KDA replay order test (#12475). Thanks to @jishnuvenugopal.
+
+- Desktop app: type `engineShaped` as `ParsedBenchmarkReceipt` in `receipt.test.ts` so `npm run typecheck` passes (#12504).
+
+## 1.5.1
+
+- **Native CUDA draft tests:** initialized `wide_rounds`, DFlash2 block size, and `prices` in `draft_sources_cuda_test.zig` before `facts()` and lane pricing inspect them (#12496).
+
+- build: fix three Metal contract host compiles broken by #7853 (#12479). Thanks to @ajensenwaud.
+
+- **Server:** bind the HTTP listener early during startup so `/health` reports structured load progress while checkpoints load (#10058).
+
+- core: wait for the KV spill disk-worker lock in spill tests (#12463).
+
+- inkling2(cuda): reuse non-overlapping forward scratch buffers in a single arena (#12419).
+
+- **Qwen4 CUDA:** Add 0-ULP wide GDN recurrence, 4-CTA HC writeback-norm, fused conv save, and 128-wide prompt kernels (#11595).
+
+- ERNIE 5.5 CUDA: run HCA attention and its sink merge in one launch for lists up to 512 keys, stopping at each row's last tile with byte-identical output (#12318). Thanks to @Bizuayeu.
+
+- Hunyuan-4 Flash (Metal): a saved chat whose anchor lies past the pack's own prompt chunk (512 rows on MLX packs) is refused, a failed lookup read-ahead no longer ends the reply (the next pass reads its own rows), a model with more than eight lookup layers is refused at load, and `--context` names the checkpoint's `max_position_embeddings` when it is the lower limit (#12205). Thanks to @ajensenwaud.
+
+- DeepSeek-V4.1 Metal EXL3: keep `walkWave` enabled for 1 to 15 rows when TensorOps prefill is loaded, sharing `exl3_tensorops.min_rows` across dispatch checks (#12049). Thanks to @amir-ag.
+
+- vulkan: load indexed safetensors tensors from their weight_map shard (#12310).
+
+- **Muse Glimmer (CUDA)**: enabled 15-node DFlash-2 draft trees for lone NVFP4 streams (#12431).
+
+- metal: extract shared `lane_backend` `FlightRing`, `Room`, and `setResident` helpers across Metal families (#12291).
+
 - hip: support building the native server with the Windows HIP SDK (#12357). Thanks to @kirakkk.
 
 - Vulkan: Q4 projections whose grid exceeds the device's workgroup X limit now run in whole-row batches instead of failing with BadGroupCount; the reduction per output is unchanged (#12287). Thanks to @joshuaswarren.
@@ -14,7 +92,7 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 - DeepSeek-V4.1: raise a slot's row window (`rowtab.seg_max`) from 16 to 32 so `TF_DSV41_HYBRID_SPARK` 32-row copy tails are accepted while keeping batch-invariant shared forwards capped at 16 rows (#12242). Thanks to @micachi.
 
-- Ling-3.3 on Metal with a TFQ6 pack: decode windows of one to eight rows and prompt experts run faster with byte-identical results for finite attention scores (#12217). Thanks to @spavlenko.
+- Ling-3.3 on Metal with a TFQ pack: decode windows of one to eight rows and prompt experts run faster with byte-identical results for finite attention scores (#12217). Thanks to @spavlenko.
 
 - ling(cuda): add Ling-3.3-flash CSA sparse attention, FP8 block-128, 1M context, and TP=2 (#11920).
 
@@ -103,7 +181,7 @@ Each release's page on GitHub has its notes and measurements. See [the 1.0.0 rel
 
 - Metal flash EXL3 prefill: process 1,024-token prompt chunks and stage the next chunk's lookup rows while the GPU runs, preserving exact windows and cache identity (#12192). Thanks to @ajensenwaud.
 
-- Ling Metal: run TFQ6 packs (6-bit dense matrices, 2.5-bit routed experts with FP32 block sums), mapped without a copy; BF16 and FP8 checkpoints take their existing paths, and `--speed-up` with a pack is refused (#12153). Thanks to @spavlenko.
+- Ling Metal: run TFQ packs (6-bit dense matrices, 2.5-bit routed experts with FP32 block sums), mapped without a copy; BF16 and FP8 checkpoints take their existing paths, and `--speed-up` with a pack is refused (#12153). Thanks to @spavlenko.
 
 - fix(ling/metal): unwind partially constructed Metal pipelines in `Bf16NaxPipes.load` and `initKernels` on init error and add host leak tests (`test-ling-metal-init-host`) (#12266). Thanks to @cantkow.
 
@@ -141,7 +219,7 @@ dsv41(pack): ignore zeroed compressor.ape and alias markov_head.markov_w1/w2
 
 - Ling-3.3 Metal: add the official lossless BF16 DSpark drafter (`--drafter`, `LingV3ForCausalLMDSparkMLA`), verified through the lane core, with `--mtp-confidence` and `--mtp-drafts` refused where they would be ignored (#11922). Thanks to @cantkow.
 
-cuda(tfq6): dispatch short A8 narrow-expert windows (2..8 rows, inter <= 1024) one slot per block
+- cuda(tfq): dispatch short A8 narrow-expert windows (2..8 rows, inter <= 1024) one slot per block
 
 - `#11831` **HIP weight loading:** Stage host-to-device weight uploads across all six HIP loaders through a reusable 64 MiB pinned `HostBuffer` with automatic unstaged fallback (thanks `@ruuts`).
 

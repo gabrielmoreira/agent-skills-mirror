@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `siteboon/claudecodeui` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
+Mirror of `siteboon/claudecodeui` — 26 default patterns, 1 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `siteboon/claudecodeui` — 26 default patterns, 0 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 5 |
+| Followed pats | 1 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `siteboon/claudecodeui` — 26 default patterns, 0 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `e2e/README.md`
 
 ## File Index
 
@@ -64,6 +64,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`.agents/skills/frontend-module-standards/agents/openai.yaml`](.agents/skills/frontend-module-standards/agents/openai.yaml) |
 | 4 | ✓ | [`.agents/skills/frontend-module-standards/SKILL.md`](.agents/skills/frontend-module-standards/SKILL.md) |
 | 5 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 6 | → | [`e2e/README.md`](e2e/README.md) |
 
 ---
 

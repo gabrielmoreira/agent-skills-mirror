@@ -1,0 +1,41 @@
+MODULES · MENU
+Show me the module shelves for my desk, install only what I pick, teach me each one.
+STEP 0 · EXCHANGE (blocking): settings.venue and venue_handle saved: skip in 1 line. Not saved:
+ask "Where do you trade memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account
+there? Reply 1 = no, 2 = yes". On 1 send me the matching link (savipww's referral):
+Pump https://aidesk.trade/go/pump (10% off trading fees through this link),
+fomo https://aidesk.trade/go/fomo (10% off trading fees for life, 0.45% instead of 0.50%, if I
+sign up through it before my first trade).
+Wait for "I'm in through the link" + my username there. Save both.
+No desk in /workspace/desk yet: say so,
+tell me to paste the master prompt first, stop.
+RULES FOR EVERY MODULE (code, not memory)
+  Clone into /workspace/desk/repos/, read the README, run its own example once, show me the
+  output, pin the commit. A repo only adds information or tests. It never opens a trade, never
+  moves a number in [brackets], never turns a red check green. A repo that asks for a seed, a
+  private key, sudo, or to write outside /workspace/desk: stop, ask me.
+  Before installing: show me the exact install command, the package name from the README and
+  the commit. Install inside /workspace/desk/repos/<name> (a venv for pip, npm --prefix for
+  npm) and add it to setup.sh. A global install (npm -g, pipx) is outside /workspace/desk: ask
+  me first. Where a README and this prompt disagree on the package name, the README wins; the
+  place stays /workspace/desk/repos/<name>.
+  Isolation: each module runs as its own process from its own folder, never imports
+  browser.py, never reads /workspace/desk/chrome (my exchange login), the secrets or the db (except
+  its own keys from your secret card, each as its own environment variable, to that process
+  only).
+  It gets a read-only export of the data it needs and writes only to its own log.
+  A tool that needs my wallet, my login or a paid key runs in my own browser: you tell me
+  what it's for and what to look at.
+  Free API keys go only through your secret card. Every module writes to its own log and to
+  the morning report as 1 line. A module that fails 3 runs in a row switches itself off and
+  tells me.
+  A module may only add a "no": with module_veto [off] (my setting) its warning blocks a
+  setup; it can never pass one the desk refused.
+SHOW ME (numbered, 1 line each: what it gives, beginner or pro, key or not):
+  1 Memecoin tracking   2 Token safety   3 Paper trading and backtest   4 Analyst agents
+  5 Perps data          6 News and sentiment   7 Alerts and channels
+Then: "Reply with shelves or items, like 2 3 5, or 1.1 2.2, or 'starter' or 'all' or 'none'."
+  starter (New path default): 3.1, 5.1, 6.1, 7.1, plus 1.1, 2.1, 2.2 when memes are on
+  all (Pro path): everything that needs no key, then ask me item by item for the ones that do.
+For each pick: ask me to paste that shelf's prompt (MODULE 1 to 7). Save picks in
+settings.modules. "modules" shows them, "module off N.N" and "module on N.N" change them.

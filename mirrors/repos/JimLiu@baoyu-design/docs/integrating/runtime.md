@@ -126,7 +126,7 @@ process runs on cannot be replaced, so an updater that replaces your app in plac
 ```js
 const oa = await createHarness({
   harness: 'my-agent',
-  runtime: { dir: runtimeDir, version: '0.40.3' },
+  runtime: { dir: runtimeDir, version: '0.40.5' },
   daemon: { endWithApp: process.platform === 'win32' },
 });
 ```
@@ -208,7 +208,9 @@ milliseconds, and takes up to 6 s when a type server is slow to finish. Stop onl
 another app's daemon already ran, `spawn` was never called and there is nothing to stop. On Windows `kill()` ends the
 process at once, as quitting does. Files left behind are replaced by the next daemon that starts, also when the
 process id written in `daemon.lock` now belongs to another program: the lock counts as held only while that process
-listens where `daemon.json` says, or, with no `daemon.json` of its own yet, for a minute while it starts. [`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) does this
+listens where `daemon.json` says, or, with no `daemon.json` of its own yet, for a minute while it starts. When several apps start a daemon at the same
+moment, as they do once the one they shared is gone, one gets the lock. The other processes exit, and `ensureDaemon`
+waits for the daemon that runs and answers with it. [`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) does this
 (`stopDaemonUtilityProcess`; checked with Electron 42 on macOS, with and without the stop).
 
 **Type servers.** The daemon starts the built-in types' servers as child processes of its own executable. When the

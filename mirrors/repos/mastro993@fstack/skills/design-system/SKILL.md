@@ -2,7 +2,7 @@
 name: design-system
 description: Create, audit, or consolidate a design system and its spec, and plan how to build it.
 disable-model-invocation: true
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues. Hands off to the create-issues, implement, and implement-issues skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Mobbin MCP for inspiration, subagents for the codebase sweep, Node for the DESIGN.md linter, and gh or a tracker MCP for issues. Hands off to the create-issues and implement-issue skills from the same plugin.
 ---
 
 # Design system

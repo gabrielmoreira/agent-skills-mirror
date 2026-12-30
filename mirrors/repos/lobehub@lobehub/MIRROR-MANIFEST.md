@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 526 file(s) materialized.
+Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 527 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 526 fi
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 526 |
+| Files         | 527 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -547,9 +547,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 483 | ✓ | [`e2e/README.md`](e2e/README.md) |
 | 484 | ✓ | [`e2e/src/features/page/README.md`](e2e/src/features/page/README.md) |
 | 485 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 486 | ✓ | [`go/gateway/README.md`](go/gateway/README.md) |
-| 487 | ✓ | [`go/loop/offline/README.md`](go/loop/offline/README.md) |
-| 488 | ✓ | [`go/loop/README.md`](go/loop/README.md) |
+| 486 | ✓ | [`go/internal/agentgateway/README.md`](go/internal/agentgateway/README.md) |
+| 487 | ✓ | [`go/internal/agentruntime/README.md`](go/internal/agentruntime/README.md) |
+| 488 | ✓ | [`go/internal/parity/README.md`](go/internal/parity/README.md) |
 | 489 | ✓ | [`go/README.md`](go/README.md) |
 | 490 | ✓ | [`packages/achaos/README.md`](packages/achaos/README.md) |
 | 491 | ✓ | [`packages/agent-mock/README.md`](packages/agent-mock/README.md) |
@@ -582,12 +582,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 518 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
 | 519 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
 | 520 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
-| 521 | ✓ | [`scripts/a2ui-inline-eval/README.md`](scripts/a2ui-inline-eval/README.md) |
-| 522 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
-| 523 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
-| 524 | → | [`DESIGN.md`](DESIGN.md) |
-| 525 | → | [`README.md`](README.md) |
-| 526 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 521 | ✓ | [`python/lobehub/README.md`](python/lobehub/README.md) |
+| 522 | ✓ | [`scripts/a2ui-inline-eval/README.md`](scripts/a2ui-inline-eval/README.md) |
+| 523 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
+| 524 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
+| 525 | → | [`DESIGN.md`](DESIGN.md) |
+| 526 | → | [`README.md`](README.md) |
+| 527 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

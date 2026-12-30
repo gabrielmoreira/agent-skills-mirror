@@ -1,0 +1,63 @@
+MASTER PROMPT · PART 11 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 11, send the next".
+
+===== THE AGENTS (agents/*.py, 1 module each, 1 job each) =====
+Every agent writes a signal row or a "no" with its number ("funding +0.014%/h", never "looks
+risky"). Agents never size and never click: SIZER sizes, EXECUTOR clicks, GUARD exits.
+Handoff format: MARKET | SIDE | ENTRY | STOP | TAKE | WHY (with numbers) | AGENT.
+An agent that errors 3 times in a row turns itself off for the session and tells me.
+
+===== NEWS (news.py) trades the first minutes after a real headline =====
+INPUT   RSS rows from data.py (ts_seen, ts_published, source, title, url), 1m candles, the
+        fomo Mark, the calendar, x context rows.
+LANES   each headline gets 1 lane, from its words, written to the row:
+  forced sellers   a named company, miner, fund or government selling, margin calls,
+                   liquidation levels, liens, debt payments in coins -> short the coin named
+  flows            ETF inflows/outflows with a number, exchange inflows/outflows -> the way
+                   of the flow (outflow from ETFs = short, inflow = long)
+  policy           a regulator, court or bill acting (approved, sued, banned, charged) ->
+                   the way it hits the coin named or crypto as a whole
+  hacks            an exploit or a drained bridge or exchange -> short the coin that pays
+  listings         a big exchange lists or delists a coin -> long or short that coin
+  macro surprise   an official US number far from its consensus, only after R9's window
+  project          ETH or SOL network news with a fact (an upgrade live, an outage) -> that coin
+BLOCK (every block is logged with why; any one blocks)
+  age              ts_seen - ts_published > max_age [5] min, or the item has no time
+  source           no named outlet or official account behind it
+  opinion          a price opinion or forecast: "analyst", "says price", "predicts",
+                   "could reach", "price prediction", "will hit", "target". A named actor's
+                   possible action ("may sell", "might sell") is NOT blocked but trades at
+                   half risk, tagged "possible, not done".
+  lane off         a lane I switched off
+  late             price already moved > [1.5]% since ts_published, the way of the trade
+  window           a calendar window (R9) or a BTC 3% hour (R9)
+  repeat           the same story already traded this session (dedup, PART 7)
+  x context        an x context row from the last [30] min says the opposite with a source
+DIRECTION  1 line you can defend: "treasury may sell BTC -> short BTC". No line = no trade.
+MARKET  the coin the headline names; BTC for broad crypto news; ETH or SOL only when named.
+CONFIRM within confirm_window [3] min after ts_seen, all of, on closed 1m candles:
+  - the 1m close moves the way of the direction (short: close < open)
+  - price on that side of VWAP anchored at the headline minute
+  - EMA(8) vs EMA(21) on 1m pointing the same way
+  - RSI(14) on 1m not already past [20] (shorts) or [80] (longs): no chasing an exhausted move
+  - Mark and candles agree within 0.3% (PART 7)
+  No confirm in 3 min = "faded", no trade.
+ENTRY   market, at the Mark of the confirming minute (the sizer re-reads it, EXECUTOR
+        re-checks it before the click).
+STOP    beyond the extreme of the headline minute and the minute after (short: above their
+        highest high), at least [0.4]%, at most [1.2]% from entry. Wider needed = skip.
+TAKE    tp1 = 1.5R (half if the close window takes a size, PART 16 P11); the rest trails at
+        the last 5m swing; time stop [30] min: not at +0.5R by then = close "news faded".
+RISK    normal; "possible, not done" = half; QUIET regime = half (PART 10).
+EXAMPLE (a real headline from the night of Dec 4, times in UTC)
+  22:46:06 Cointelegraph: "Why Metaplanet might sell Bitcoin to buy back its stock".
+  lane forced sellers · "might sell" = possible, not done -> half risk · source named · age
+  under 5 min · not a price forecast · no calendar window -> direction "a treasury may sell
+  BTC -> short BTC". Confirm: the next 1m candles close red, under the VWAP from 22:46, EMA8
+  under EMA21, RSI(14) above 20 -> short BTC at the Mark. Stop above the high of 22:46 and
+  22:47, if that is 0.4% to 1.2% away. tp1 at 1.5R, the rest trails, 30 min time stop.
+  This example shows the rules reading a headline; it is not a result and not a promise.
+OUTPUT  {"agent":"news","market","side","entry","stop","tp1","trail":"5m swing",
+         "time_stop_min":30,"lane","headline","source","age_s","risk_mult","why"}
+
+END OF PART 11 of 21. Wait for the next part.

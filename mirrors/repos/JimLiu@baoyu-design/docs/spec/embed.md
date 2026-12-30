@@ -157,7 +157,7 @@ root of the element. That Shell talks with the page that frames it over four mes
 | Message | Direction | Fields | |
 | --- | --- | --- | --- |
 | `embed_input` | page → Shell | `input` (JSON of at most 256 KB, `MAX_EMBED_INPUT_BYTES`, or `null`) | after each `shell_hello`, and when the input changes |
-| `embed_size` | Shell → page | `height` (px, at most `MAX_EMBED_HEIGHT`, or `null`: it fills the height it is given) | as the embedded page reports it |
+| `embed_size` | Shell → page | `height` (px up to `MAX_EMBED_HEIGHT`, or `null` to fill the space), optional `tall` for a numeric height. `tall.shape` is the positive height-to-width ratio of the content. `tall.across` and `tall.room` give the combined side margins and available height in units of frame width. All three must be finite. Invalid hints are discarded. | as the embedded page reports it |
 | `embed_emit` | Shell → page | `data` (JSON of at most 64 KB, `MAX_EMBED_EMIT_BYTES`) | as the embedded page sends it |
 | `embed_part` | Shell → page | `found` (boolean) | `false` when the part the address names is not there, `true` when it is back |
 
@@ -297,7 +297,7 @@ A Shell framed at a port the daemon no longer uses cannot be helped from inside:
 | `onViewEnded({ artifact, place, unsaved })` | `view_ended`; only with a transport, once: ask for a new view. It does not come for a view that was taken back: that one is `ready` again (`onReady`) |
 | `onModelUse({ artifact, source, running, calls, tokens, approx })` | the `model_use` message (bar hidden, declared host) |
 | `onModelNotice({ artifact, source, scope })` | the `model_notice` message (bar hidden, declared host) |
-| `capture()`, `saveThumbnail(jpeg, artifact)` | thumbnails: 2 s after ready, then after a place change at most once a minute |
+| `capture()`, `saveThumbnail(jpeg, artifact)` | thumbnails: 2 s after ready, then after a place change at most once a minute; the daemon keeps the first one that shows the artifact |
 | `onError(error)` | a callback or a thumbnail failed |
 | `window` | the window to listen on |
 

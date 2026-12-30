@@ -22,7 +22,7 @@ Group affected pages by the knowledge they share. A shared unit is leverage only
 
 These dispositions are examples, not a closed set; the ownership and reach tests decide an unlisted case.
 
-After each coherent tranche, ask the compiler again about the affected pages rather than spending preservation effort against an obsolete state. Completion requires every compiler-measured output to fit the effective compiler's budget, every needed provision still to reach its task, no knowledge to become orphaned, and the closing compiler check to pass. Preserve useful headroom when further additions are part of the work; it is not a reason to delete needed guidance.
+After each coherent tranche, ask the compiler again about the affected pages rather than spending preservation effort against an obsolete state. Completion requires every compiler-measured output to fit the effective compiler's budget, or the requester or standing instructions to accept the one that does not; every needed provision still to reach its task; no knowledge to become orphaned; and the closing compiler check to pass, accepted warnings aside. Preserve useful headroom when further additions are part of the work; it is not a reason to delete needed guidance.
 
 A skill exists so that its agent does the work well, and size constrains arrangement rather than how much needed understanding ships. A budget can expose duplication, an over-broad reading path, or a boundary worth reconsidering; it is a constraint on the selected arrangement, not the selector. Where what a task needs will not fit, report the oversize page: one made to fit by teaching its agent less reads as finished and is not.
 

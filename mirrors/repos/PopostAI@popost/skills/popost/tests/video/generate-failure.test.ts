@@ -8,10 +8,10 @@ import { describe, expect, it } from 'vitest';
 import { run } from '../../src/main';
 import type { LocalPrograms, Runtime } from '../../src/runtime';
 import type { TestRuntime } from '../../src/testing/memory';
-import { failureKind, nextAfter, refusedSound, withSound } from '../../src/video/generate/failure';
+import { failureKind, nextAfter, referencesSent, refusedPart, withPart } from '../../src/video/generate/failure';
 import { cli, err, type Json } from '../image-helpers';
 import { wav } from './hosted-fake';
-import { scene } from './video-api-fake';
+import { PRODUCT, scene } from './video-api-fake';
 
 const request = async (rt: TestRuntime, body: Json): Promise<string> => {
   await rt.fs.writeFile('/work/req.json', JSON.stringify(body));
@@ -23,28 +23,56 @@ const generate = (rt: TestRuntime, ...args: string[]) => cli(rt, 'video', 'gener
 const LATER = /later|try again|run again|retry/i;
 
 describe('the rules', () => {
-  it('a refusal is of the voice sample when its reason names a sound, or the request had one and the reason names nothing else', () => {
-    const refused = (reason: string | undefined, hadSound: boolean) => refusedSound({ code: 'CONTENT_REJECTED', ...(reason ? { reason } : {}) }, hadSound);
-    expect(refused('audit block audio', true)).toBe(true);
-    expect(refused('audit block audio', false)).toBe(true);
-    expect(refused(undefined, true)).toBe(true);
-    expect(refused('the request was flagged', true)).toBe(true);
-    expect(refused('content[2].image_url: audit block', true)).toBe(false);
-    expect(refused('the prompt names a brand', true)).toBe(false);
-    expect(refused(undefined, false)).toBe(false);
-    expect(refusedSound({ code: 'UPSTREAM_ERROR', reason: 'audio decoder busy' }, true)).toBe(false);
+  const VOICE = referencesSent({ audios: ['/p/voice.wav'] }), BOTH = referencesSent({ images: ['/p/owner.jpg', '/p/shop.jpg'], audios: ['/p/voice.wav'] }), NONE = referencesSent({});
+
+  it('a refusal is of the voice sample when its reason names a sound, or the sound was the only reference and the reason names nothing else', () => {
+    const refused = (reason: string | undefined, had = VOICE) => refusedPart({ code: 'CONTENT_REJECTED', ...(reason ? { reason } : {}) }, had);
+    expect(refused('audit block audio')).toBe('sound');
+    expect(refused('audit block audio', NONE)).toBe('sound');
+    expect(refused('audit block audio', BOTH)).toBe('sound');
+    expect(refused(undefined)).toBe('sound');
+    expect(refused('the request was flagged')).toBe('sound');
+    expect(refused('the prompt names a brand')).toBeUndefined();
+    expect(refused(undefined, NONE)).toBeUndefined();
+    expect(refusedPart({ code: 'UPSTREAM_ERROR', reason: 'audio decoder busy' }, VOICE)).toBeUndefined();
+  });
+
+  it('a refusal that names a picture is of the picture, and one that names nothing is of nobody knows which', () => {
+    const refused = (reason: string | undefined, had = BOTH) => refusedPart({ code: 'CONTENT_REJECTED', ...(reason ? { reason } : {}) }, had);
+    expect(refused('content[2].image_url: audit block')).toBe('picture');
+    expect(refused('素材处理失败: 审核未通过 (picture)')).toBe('picture');
+    expect(refused('审核未通过 (reference video)', referencesSent({ videos: ['/p/walk.mp4'], audios: ['/p/voice.wav'] }))).toBe('clip');
+    // The case that sent an agent to change a voice six times: the reason names no part, and there were pictures too.
+    expect(refused('素材处理失败: 审核未通过')).toBe('unnamed');
+    expect(refused(undefined)).toBe('unnamed');
+    // A reason that lists several parts of the request names none of them as the refused one.
+    expect(refused('audit block: sound, picture 2')).toBe('unnamed');
+    // A reason that names a picture of a request without any is no refusal of a reference.
+    expect(refused('image audit failed', VOICE)).toBeUndefined();
+  });
+
+  it('names the files the refusal can be of, and sends nobody to change the voice for a picture', () => {
+    const unnamed = withPart({ code: 'CONTENT_REJECTED' }, BOTH);
+    expect(unnamed).toEqual({ code: 'CONTENT_REJECTED', refused: 'unnamed', files: ['/p/owner.jpg', '/p/shop.jpg', '/p/voice.wav'] });
+    expect(nextAfter(unnamed)).toMatch(/did not say which\. Do not take it for the voice.*The references of this request: owner\.jpg, shop\.jpg, voice\.wav\./);
+    const picture = withPart({ code: 'CONTENT_REJECTED', reason: 'image_url: audit block' }, BOTH);
+    expect(nextAfter(picture)).toMatch(/refused a reference picture or clip, not the voice.*It was sent with: owner\.jpg, shop\.jpg\./);
+    // What a generator said already is not decided again by a caller that knows less.
+    expect(withPart(picture, VOICE)).toBe(picture);
   });
 
   it('only a failure of the service is told it may pass later', () => {
     const kinds = [
       { code: 'VIDEO_REQUEST_REJECTED', retryable: false },
       { code: 'VIDEO_OPTION_UNSUPPORTED' },
-      withSound({ code: 'CONTENT_REJECTED' }, true),
-      withSound({ code: 'CONTENT_REJECTED', reason: 'the prompt names a brand' }, true),
+      withPart({ code: 'CONTENT_REJECTED' }, VOICE),
+      withPart({ code: 'CONTENT_REJECTED', reason: 'the prompt names a brand' }, VOICE),
+      withPart({ code: 'CONTENT_REJECTED', reason: 'image_url: audit block' }, BOTH),
+      withPart({ code: 'CONTENT_REJECTED' }, BOTH),
       { code: 'UPSTREAM_ERROR', retryable: true },
       { code: 'SOMETHING_NEW', retryable: false },
     ];
-    expect(kinds.map(failureKind)).toEqual(['request', 'request', 'sound', 'content', 'later', 'request']);
+    expect(kinds.map(failureKind)).toEqual(['request', 'request', 'sound', 'content', 'picture', 'unnamed', 'later', 'request']);
     for (const f of kinds.filter((k) => failureKind(k) !== 'later')) expect(nextAfter(f)).not.toMatch(/may pass when it is run again later/);
     expect(nextAfter({ code: 'UPSTREAM_ERROR', retryable: true })).toMatch(/may pass when it is run again later/);
   });
@@ -73,6 +101,18 @@ describe('popost video generate video, for a clip that failed', () => {
     expect(r.code).toBe(1);
     expect(r.stderr).toMatch(/refused the reference sound.*stop and ask the user.*another voice sample.*another model \(one they name\).*Do not leave the voice reference out/);
     expect(JSON.parse(r.stdout).error).toMatchObject({ code: 'CONTENT_REJECTED', sound: true, reason: 'audit block audio' });
+  });
+
+  it('a refused reference nobody named: the pictures come before the voice, and the user is not asked for another voice', async () => {
+    const { rt, api } = await scene({ POPOST_GEN_MAX_CREDITS: '100' });
+    await rt.fs.writeFile('/work/voice.wav', wav({ seconds: 3 }));
+    await rt.fs.writeFile('/work/owner.png', PRODUCT);
+    api.failWith = { code: 'CONTENT_REJECTED', message: 'The content was refused.', retryable: false, reason: '素材处理失败: 审核未通过' };
+    const r = await generate(rt, 'video', await request(rt, { prompt: 'the owner says hello', seconds: 5, images: ['/work/owner.png'], audios: ['/work/voice.wav'] }), '/work/out.mp4');
+    expect(r.code).toBe(1);
+    expect(r.stderr).toMatch(/did not say which.*Open the pictures.*owner\.png, voice\.wav/);
+    expect(r.stderr).not.toMatch(/another voice sample/);
+    expect(JSON.parse(r.stdout).error).toMatchObject({ code: 'CONTENT_REJECTED', refused: 'unnamed', files: ['/work/owner.png', '/work/voice.wav'] });
   });
 
   it('other refused content: change the prompt\'s words, and ask before changing the user\'s pictures', async () => {
@@ -141,7 +181,7 @@ describe('popost video materials, for a clip that failed', () => {
     const r = await cli(rt, 'video', 'materials', '/work/p/requests.json', '--out', '/work/p', '--no-anchor', '--confirm', '--max-credits', '50', '--unattended', 'a test of failures');
     expect(r.code).toBe(2);
     expect(r.data.materials.map((m: Json) => m.failure)).toEqual([
-      { code: 'CONTENT_REJECTED', retryable: false, reason: 'audit block audio', refundedCredits: 25, sound: true },
+      { code: 'CONTENT_REJECTED', retryable: false, reason: 'audit block audio', refundedCredits: 25, sound: true, files: ['assets/voice.wav'] },
       { code: 'VIDEO_REQUEST_REJECTED', retryable: false, reason: 'invalid param: seconds', refundedCredits: 25 },
     ]);
     const [a, b] = r.data.problems as Json[];

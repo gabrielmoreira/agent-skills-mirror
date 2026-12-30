@@ -110,7 +110,7 @@ _始终检查风险标签并审查代码。_
 
 这取决于你如何安装：
 
-- **使用安装程序 CLI (`node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run`)**：
+- **使用安装程序 CLI (`node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run`)**：
   默认安装目标是 Antigravity 全局库的 `~/.agents/skills/`。
 - **使用特定于工具的标志**：
   使用 `--claude`、`--cursor`、`--gemini`、`--codex`、`--kiro` 或 `--antigravity` 自动定位匹配的工具路径。
@@ -137,7 +137,7 @@ _始终检查风险标签并审查代码。_
 **可以。**使用与其他平台相同的标准安装流程：
 
 ```bash
-node "$AAS_SOURCE/tools/bin/install.js" --tag v23.7.0 --skills brainstorming --dry-run
+node "$AAS_SOURCE/tools/bin/install.js" --tag v23.8.0 --skills brainstorming --dry-run
 ```
 
 已有旧克隆时，请先保留原目录，用 `--path` 预览新目录中的安装计划。
@@ -295,13 +295,13 @@ npm run security:docs
 <!-- security-allowlist: reason and scope -->
 ```
 
-### 我的 PR 触发了 `skill-review` 自动检查。它是什么？
+### 技能变更如何审核？
 
-从 v8.0.0 开始，GitHub 会自动在任何添加或修改 `SKILL.md` 文件的 PR 上运行 `skill-review` 工作流。它根据质量标准审查你的技能，并标记常见问题 — 缺少部分、触发器弱或有风险的命令模式。
+维护者须审核整个技能目录，并确认审核的是当前完整的提交 SHA。
 
 **如果它报告发现：**
 
-1. 在你的 PR 上打开**检查**选项卡并阅读 `skill-review` 作业输出。
+1. 在 PR 的检查选项卡中查看 CI 结果。
 2. 解决任何**可操作的**发现（缺少"何时使用"、触发器不清晰、被阻止的安全模式）。
 3. 将新提交推送到同一分支 — 检查会自动重新运行。
 

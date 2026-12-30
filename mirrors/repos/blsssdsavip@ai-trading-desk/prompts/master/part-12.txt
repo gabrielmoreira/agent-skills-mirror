@@ -1,0 +1,56 @@
+MASTER PROMPT · PART 12 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 12, send the next".
+
+===== TREND (trend.py) pullbacks in a TREND regime, 1h chart =====
+WHEN    CHIEF says TREND for this market (PART 10), and the trend direction = the side.
+LONG    all of, on the last closed 1h candle:
+        - EMA(20) > EMA(50) on 1h
+        - the previous 1h candle closed below EMA(20) and this one closed back above it
+          (a pullback that ended, not a breakout chase)
+        - RSI(14) on 1h between [40] and [65]
+        - funding not blocking (R11), OI 4h not falling more than [5]% (a trend losing its
+          fuel), Mark and candles agree
+SHORT   the mirror: EMA20 < EMA50, a close above EMA20 then back below, RSI(14) [35] to [60].
+STOP    the farther of: [1.5] x ATR(14, 1h) from entry, or just beyond the pullback's low
+        (long) / high (short). Over 4% away (SIZER max_stop) = skip.
+TAKE    tp1 = 2R (half if the close window takes a size); the rest trails: the stop moves
+        under the low of the last 1h candle that closed under EMA20 (long). Time stop [24]h:
+        not at +1R = close "trend stalled".
+RISK    normal; RED overlay = half (PART 10).
+EXAMPLE (numbers made up to show the math, not a trade): BTC 1h EMA20 45,200, EMA50 44,900,
+        the 20:00 candle closed 45,150 (under EMA20), the 21:00 candle closed 45,260 (back
+        above), RSI 52, ATR(14) 310. Long at the Mark ~45,260. Stop = farther of 45,260 -
+        1.5 x 310 = 44,795 and the pullback low 44,980 -> 44,795 (1.03% away). tp1 = 45,260 +
+        2 x 465 = 46,190.
+OUTPUT  {"agent":"trend","market","side","entry","stop","tp1","trail":"1h EMA20 close",
+         "time_stop_h":24,"ema20","ema50","rsi","atr","why"}
+
+===== RANGE (range.py) fades inside a RANGE regime, 15m chart =====
+WHEN    CHIEF says RANGE (7d move under 2%, 7d high to low over 6%).
+SHORT   all of:
+        - price in the top [10]% of the 7-day range (Donchian 168 on 1h)
+        - a 15m candle poked above the upper Bollinger band (20, 2) and the next 15m candle
+          closed back inside the band
+        - RSI(2) on 15m >= [90] on the poke
+        - funding not blocking a short (R11)
+LONG    the mirror at the bottom 10%, RSI(2) <= [10].
+STOP    [0.5]% beyond the 7-day high (short) or low (long). The 7-day high itself moving
+        while in the trade does not move the stop.
+TAKE    the middle of the 7-day range, all of it (1 take). Time stop [12]h.
+        Max [1] range trade at a time. CHIEF turns the regime to TREND: close at the next 15m
+        close, reason "range broke".
+EXAMPLE (math only): SOL 7d high 66.00, low 60.00 (range about 9.5% of price), middle 63.00. Top
+        10% starts at 65.40. A 15m candle wicks to 65.80 above the upper band, the next closes
+        65.20 inside, RSI(2) was 94 -> short ~65.20, stop 66.33 (0.5% over 66.00) = 1.7%
+        away, take 63.00 = 3.4% away = 1.95R before fees.
+OUTPUT  {"agent":"range","market","side","entry","stop","take","range_high","range_low",
+         "rsi2","why"}
+
+===== WHY THESE TWO NEVER RUN TOGETHER =====
+A trend agent buys pullbacks, a range agent sells the top. In the wrong regime each one
+loses on purpose: in the replay of Nov 24 to Dec 1 (BTC, 1h, savipww's test, not a promise),
+trend pullbacks taken in a range gave 9 trades, 1 take, 8 stops, -6R; with the regime filter
+on, 0 trades. A rule that says no in the wrong regime is worth more than one that finds
+entries.
+
+END OF PART 12 of 21. Wait for the next part.

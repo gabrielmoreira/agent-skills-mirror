@@ -8,7 +8,7 @@
  * dozen frames already show are left alone. Pure.
  */
 import type { Measure } from '../types';
-import { MOVING_FLOOR, shotActivity } from './amount';
+import { atChange, MOVING_FLOOR, shotActivity } from './amount';
 
 /** A shot shorter than this (seconds) is shown well enough by its own sheet: a dozen frames are then under a second apart. */
 export const LONG_SHOT = 10;
@@ -42,7 +42,7 @@ const samplesOf = (m: Measure, k: number): Sample[] => {
   if (!c || !s) return [];
   return c.amount.flatMap((v, i) => {
     const at = i * c.step;
-    return at < s.start || at + c.step > s.end - 1 || m.boundaries.some((b) => at < b.end && at + c.step > b.start) ? [] : [{ at, v }];
+    return at < s.start || at + c.step > s.end - 1 || atChange(m, at, at + c.step) ? [] : [{ at, v }];
   });
 };
 

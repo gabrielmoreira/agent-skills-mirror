@@ -1,0 +1,22 @@
+MODULE 5 · PERPS DATA
+STEP 0 · EXCHANGE (blocking): settings.venue saved: skip. Not saved: ask "Where do you trade
+memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account there?". No account: send
+me the matching link (savipww's referral), Pump https://aidesk.trade/go/pump (10% off trading
+fees through this link) or fomo https://aidesk.trade/go/fomo (10% off trading fees for life),
+wait for "I'm in through the link".
+The exchange's own page (Pump or fomo) stays the source of truth for Mark and funding; these add the wider market.
+5.1 ccxt/ccxt, no key, beginner (pip install ccxt): https://github.com/ccxt/ccxt
+    Candles, funding history, open interest from big venues. The first venue that
+    answers wins; the module switches to OKX by itself and logs it.
+5.2 Public endpoints, no key, beginner: OKX funding and open interest
+    https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP ·
+    https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP ·
+    Bybit https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT
+5.3 bmoscon/cryptofeed, no key, pro (pip install cryptofeed):
+  https://github.com/bmoscon/cryptofeed
+    Live liquidation, funding and OI streams. Feeds FLUSH and the 60 min freeze (R9).
+5.4 bybit-exchange/pybit, no key for public data, beginner:
+  https://github.com/bybit-exchange/pybit
+5.5 In my own browser: CoinGlass and Coinalyze (they want an account for their API):
+    liquidation heatmaps, aggregated funding. https://www.coinglass.com · https://coinalyze.net
+LESSON: funding and OI on my exchange vs the big venues right now, and what a gap between them means.

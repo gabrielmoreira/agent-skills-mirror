@@ -4,7 +4,9 @@
  * model's own voice or are conditioned on a catalog voice the user named, the narration voice is cloned from the
  * speaker's actual speech in the generated clips (the first clip's, and while that is under the platform's recommended
  * length SAMPLE.goodSeconds, the speech of their next clips joined to it), so it matches the model's rendered timbre
- * and room sound rather than drifting against raw studio TTS. A catalog voice for a speaker in no AI clip is used as
+ * and room sound rather than drifting against raw studio TTS. In a clip where others speak too (a dialogue) only the
+ * speaker's own lines are taken, at the times the clip's speech check measured them: without that measurement nothing
+ * tells the voices of one sound track apart, and the command asks for it. A catalog voice for a speaker in no AI clip is used as
  * it is; an upload is cloned with the user's statement (--consent). When the clips are not made yet the command says
  * so and makes nothing (the clone comes after the clips). When cloning is not possible it records the fallback catalog
  * voice (--fallback, or the user's named catalog voice when there is one) with the reason, which every fill that
@@ -13,7 +15,7 @@
 import type { Runtime } from '../../runtime';
 import { PopostApiError } from '../../providers/errors';
 import { withTempDir } from '../host';
-import { speechSpans } from '../media/footage';
+import { measuredLines, speechSpans } from '../media/footage';
 import { runFfmpegOk } from '../media/ffmpeg';
 import { generatedClip, generatedClipFiles, nativeOnly } from '../native-audio';
 import { createHostedVoice, SAMPLE } from './create';
@@ -28,19 +30,31 @@ export interface NarratorResult { narration: NarrationVoice; made: boolean; note
 
 /** Cloning is not possible, for the reason in the message: the fallback applies. */
 export class NoClone extends Error { override name = 'NoClone'; }
-/** The speaker's clips are not all made yet: nothing was made; run again once they are (no fallback). */
+/** The speaker's clips are not all made yet, or not measured where others speak too: nothing was made; run again once they are (no fallback). */
 export class ClipsFirst extends Error { override name = 'ClipsFirst'; }
 
 /** A little over the recommended length: speech is gathered up to here; a voice is still made from as little as SAMPLE.minSeconds. */
 const TARGET = SAMPLE.goodSeconds + 0.5;
 const PAD = 0.1;
 
-interface Spoken { file: string; seconds: number; spans: [number, number][]; language?: string }
+interface Spoken { file: string; seconds: number; spans: [number, number][]; language?: string; /** Nobody else speaks in the clip. */ alone: boolean }
 interface Piece { file: string; from: number; to: number }
 
-/** The made clips in which `speaker` speaks alone with sound (the voice clip first), whether they speak in any, and the planned clips not made yet. */
-const soloClips = async (rt: Runtime, dir: string, speaker: string): Promise<{ made: Spoken[]; heard: boolean; missing: string[] }> => {
-  const made: Spoken[] = [], missing: string[] = [];
+/**
+ * The speaker's own lines in a clip where others speak too, at their measured times, drawn in by the margin the
+ * gathering adds, so that the next speaker's first sound stays out. None when the clip was not measured.
+ */
+const ownLines = async (rt: Runtime, full: string, speaker: string): Promise<[number, number][] | undefined> =>
+  (await measuredLines(rt, full))?.filter((l) => l.speaker === speaker).map((l): [number, number] => [l.at + PAD, l.to - PAD]);
+
+/**
+ * The made clips in which `speaker` is heard with sound, each with the stretches that are theirs alone (the voice clip
+ * first): the spoken stretches of a clip only they speak in, their own measured lines in a clip of several speakers.
+ * Also whether they speak in any clip, the planned clips not made yet, and the clips of several speakers whose lines
+ * were not measured yet.
+ */
+const ownSpeech = async (rt: Runtime, dir: string, speaker: string): Promise<{ made: Spoken[]; heard: boolean; missing: string[]; unmeasured: string[] }> => {
+  const made: Spoken[] = [], missing: string[] = [], unmeasured: string[] = [];
   let heard = false;
   for (const file of await generatedClipFiles(rt, dir)) {
     const full = rt.path.resolve(dir, file);
@@ -48,12 +62,15 @@ const soloClips = async (rt: Runtime, dir: string, speaker: string): Promise<{ m
     const said = await clipSpeakers(rt, full);
     if (!said?.speakers.includes(speaker)) continue;
     heard = true;
-    const seconds = said.speakers.length === 1 ? await audioSeconds(rt, full).catch(() => 0) : 0;
-    if (seconds > 0) made.push({ file, seconds, spans: (await speechSpans(rt, full, seconds)) ?? [[0, seconds]], ...(said.language ? { language: said.language } : {}) });
+    const seconds = await audioSeconds(rt, full).catch(() => 0);
+    if (!(seconds > 0)) continue;
+    const spans = said.speakers.length === 1 ? (await speechSpans(rt, full, seconds)) ?? [[0, seconds] as [number, number]] : await ownLines(rt, full, speaker);
+    if (!spans) { unmeasured.push(file); continue; }
+    made.push({ file, seconds, spans, alone: said.speakers.length === 1, ...(said.language ? { language: said.language } : {}) });
   }
   const sample = await rt.fs.readText(rt.path.join(dir, sampleFile(speaker) + '.json')).then((t) => JSON.parse(t) as VoiceSample, () => undefined);
   const first = sample?.from === 'clip' ? sample.source : undefined;
-  return { made: [...made.filter((m) => rt.path.basename(m.file) === first), ...made.filter((m) => rt.path.basename(m.file) !== first)], heard, missing };
+  return { made: [...made.filter((m) => rt.path.basename(m.file) === first), ...made.filter((m) => rt.path.basename(m.file) !== first)], heard, missing, unmeasured };
 };
 
 /** The speech of whole clips, in order, until there is enough of it (TARGET): the stretches each clip's receipt times, padded a little. */
@@ -101,7 +118,7 @@ const nameOf = (rt: Runtime, dir: string, o: NarratorOptions): string => (o.name
 
 /** The voice the model gave the speaker, cloned from their speech in the generated clips of the project. */
 const cloneNative = async (rt: Runtime, dir: string, profile: VoiceProfile | undefined, o: NarratorOptions, notes: string[]): Promise<NarrationVoice> => {
-  const { made, heard, missing } = await soloClips(rt, dir, o.speaker);
+  const { made, heard, missing, unmeasured } = await ownSpeech(rt, dir, o.speaker);
   const { pieces, seconds } = gather(made);
   const waiting = missing.length > 0 && !o.ignoreMissing;
   if (seconds < SAMPLE.goodSeconds && waiting) throw new ClipsFirst(o.speaker + '\'s narration voice is made from their speech in the AI clips, and ' + (made.length ? 'the clips made so far hold ' + seconds.toFixed(1) + ' s of it (' + SAMPLE.goodSeconds + ' s make a good voice)' : 'none of their clips is made yet') + '. Make the planned clips first (not made yet: ' + missing.slice(0, 3).join(', ') + (missing.length > 3 ? ', …' : '') + '), then run this again; if those clips will not be made, add --ignore-missing.');
@@ -110,10 +127,13 @@ const cloneNative = async (rt: Runtime, dir: string, profile: VoiceProfile | und
       return { speaker: o.speaker, voice: profile.providerVoice, from: 'chosen' };
     throw new Error(o.speaker + ' speaks in no AI clip of this project, so there is no voice of theirs to keep. A narrator who is in no clip gets a catalog voice as usual: popost video voice use <project> --speaker ' + o.speaker + ' --voice <voice>.');
   }
-  if (!made.length) throw new NoClone(o.speaker + ' speaks in the AI clips only together with others, and a voice is made from one person speaking alone');
-  if (seconds < SAMPLE.minSeconds) throw new NoClone(o.speaker + ' speaks ' + seconds.toFixed(1) + ' s alone in the AI clips, and a voice needs ' + SAMPLE.minSeconds + ' s');
   if (!hasHostedVoice(rt)) throw new NoClone('cloning a voice needs a connected popost.ai account (popost auth login)');
-  if (!profile) await adoptFirstClip(rt, dir, o.speaker, made[0]!.file, notes);
+  // Their lines in a dialogue clip are theirs to take once the clip's speech check has timed them: that comes first.
+  if (seconds < SAMPLE.goodSeconds && unmeasured.length) throw new ClipsFirst(o.speaker + ' speaks together with others in ' + unmeasured.slice(0, 3).join(', ') + (unmeasured.length > 3 ? ', …' : '') + ', and only the measured time of each line tells whose voice is heard when. Run popost video speech-check on the project first (it times every line of the clips), then run this again: the narration voice is then made from ' + o.speaker + '\'s own lines.');
+  if (!made.length) throw new NoClone('none of ' + o.speaker + '\'s lines in the AI clips can be taken by itself (the clips have no sound, or the lines were not heard in them), and a voice is made from one person\'s speech');
+  if (seconds < SAMPLE.minSeconds) throw new NoClone(o.speaker + ' speaks ' + seconds.toFixed(1) + ' s alone in the AI clips, and a voice needs ' + SAMPLE.minSeconds + ' s');
+  const solo = made.find((m) => m.alone);
+  if (!profile && solo) await adoptFirstClip(rt, dir, o.speaker, solo.file, notes);
   const language = languageOf(o, made), name = nameOf(rt, dir, o);
   const got = await withTempDir(rt, 'popost-narrator-', async (temp) => {
     const joined = rt.path.join(temp, 'speech.wav');
@@ -125,8 +145,8 @@ const cloneNative = async (rt: Runtime, dir: string, profile: VoiceProfile | und
 };
 
 /**
- * A speaker with one speaking clip had no voice clip planned (generate/voice-clips.ts): that clip's voice becomes their
- * registered voice now, so a clip of theirs made later keeps it too.
+ * A speaker with one speaking clip needed no voice before it was made (generate/voice-clips.ts): that clip's voice
+ * becomes their registered voice now, so a clip of theirs made later keeps it too.
  */
 const adoptFirstClip = async (rt: Runtime, dir: string, speaker: string, file: string, notes: string[]): Promise<void> => {
   if (!(await generatedClip(rt, dir, file))) return;

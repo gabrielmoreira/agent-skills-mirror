@@ -81,7 +81,7 @@ This document lists all authoritative sources used to build this skill, organize
 
 ### Systems Conferences (OSDI, NSDI, ASPLOS, SOSP)
 
-Systems conference sources have moved to the [systems-paper-writing](../../systems-paper-writing/) skill. See [systems-conferences.md](../../systems-paper-writing/references/systems-conferences.md) for CFP links and templates.
+Systems conference sources are maintained in the systems-paper-writing skill. Consult its systems-conferences.md reference for conference-specific CFP links and templates.
 
 ---
 

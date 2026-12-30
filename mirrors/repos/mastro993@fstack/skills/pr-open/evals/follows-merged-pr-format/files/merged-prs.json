@@ -1,0 +1,110 @@
+[
+ {
+  "number": 61,
+  "title": "feat(coupons): add WELCOME10 for first orders",
+  "body": "Closes #38\n\n## Why\n\nNew shoppers had no reason to finish a first order.\n\n## What\n\n- `shop/coupons.py`: WELCOME10 takes 10% off.\n\n## How to test\n\n`python3 -m unittest discover -s tests` passes.",
+  "mergedAt": "2026-01-20T09:00:00Z"
+ },
+ {
+  "number": 62,
+  "title": "fix(checkout): round line totals half up",
+  "body": "Closes #35\n\n## Why\n\nA line total of 2.675 became 2.67, one cent under the receipt.\n\n## What\n\n- Line totals round half up.\n\n## How to test\n\nAdd three items at 0.8917. The total reads 2.68.",
+  "mergedAt": "2026-01-21T09:00:00Z"
+ },
+ {
+  "number": 63,
+  "title": "refactor(coupons): keep expiry dates in one table",
+  "body": "## Why\n\nExpiry dates sat in three places.\n\n## What\n\n- One table in `shop/coupons.py` holds them.\n\n## How to test\n\nThe tests pass unchanged.",
+  "mergedAt": "2026-01-22T09:00:00Z"
+ },
+ {
+  "number": 64,
+  "title": "fix(checkout): reject a negative quantity",
+  "body": "Closes #33\n\n## Why\n\nA quantity of -1 lowered the total.\n\n## What\n\n- Checkout refuses quantities below 1.\n\n## How to test\n\n`python3 -m unittest discover -s tests` passes.",
+  "mergedAt": "2026-01-23T09:00:00Z"
+ },
+ {
+  "number": 65,
+  "title": "feat(checkout): show the discount as its own line",
+  "body": "Closes #31\n\n## Why\n\nShoppers couldn't see what a coupon saved.\n\n## What\n\n- The summary has a Discount line.\n\n## How to test\n\n`python3 -m unittest discover -s tests` passes.",
+  "mergedAt": "2026-01-24T09:00:00Z"
+ },
+ {
+  "number": 66,
+  "title": "fix(coupons): ignore case in coupon codes",
+  "body": "Closes #30\n\n## Why\n\n`welcome10` was refused.\n\n## What\n\n- Codes are compared in upper case.\n\n## How to test\n\n`python3 -m unittest discover -s tests` passes.",
+  "mergedAt": "2026-01-25T09:00:00Z"
+ },
+ {
+  "number": 67,
+  "title": "docs: explain how to add a coupon",
+  "body": "## Why\n\nSupport asked how each time.\n\n## What\n\n- The README has the steps.\n\n## How to test\n\nRead the README section.",
+  "mergedAt": "2026-01-26T09:00:00Z"
+ },
+ {
+  "number": 68,
+  "title": "build: bump coverage from 7.5 to 7.6",
+  "body": "Bumps coverage from 7.5 to 7.6.",
+  "mergedAt": "2026-01-27T09:00:00Z"
+ },
+ {
+  "number": 71,
+  "title": "feat(cart): save the cart between visits",
+  "body": "### Overview\n\nThe cart survives a restart.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-05T09:00:00Z"
+ },
+ {
+  "number": 72,
+  "title": "fix(cart): drop sold-out items",
+  "body": "### Overview\n\nSold-out items leave the cart.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-06T09:00:00Z"
+ },
+ {
+  "number": 73,
+  "title": "feat(cart): cap quantity at 99",
+  "body": "### Overview\n\nLarge quantities are refused.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-07T09:00:00Z"
+ },
+ {
+  "number": 74,
+  "title": "fix(cart): keep item order",
+  "body": "### Overview\n\nItems stay in the order they were added.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-08T09:00:00Z"
+ },
+ {
+  "number": 75,
+  "title": "refactor(cart): split pricing out",
+  "body": "### Overview\n\nPricing has its own module.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-09T09:00:00Z"
+ },
+ {
+  "number": 76,
+  "title": "feat(checkout): add a shipping estimate",
+  "body": "### Overview\n\nCheckout shows a shipping estimate.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-10T09:00:00Z"
+ },
+ {
+  "number": 77,
+  "title": "fix(checkout): show the currency",
+  "body": "### Overview\n\nTotals carry the currency.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-11T09:00:00Z"
+ },
+ {
+  "number": 78,
+  "title": "test(cart): cover an empty cart",
+  "body": "### Overview\n\nAn empty cart totals 0.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-12T09:00:00Z"
+ },
+ {
+  "number": 79,
+  "title": "feat(cart): add a gift note",
+  "body": "### Overview\n\nAn order can carry a note.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-13T09:00:00Z"
+ },
+ {
+  "number": 80,
+  "title": "fix(cart): trim the gift note",
+  "body": "### Overview\n\nSpaces around the note are removed.\n\n### Checklist\n\n- [x] Tests pass",
+  "mergedAt": "2026-01-14T09:00:00Z"
+ }
+]

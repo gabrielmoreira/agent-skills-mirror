@@ -172,7 +172,7 @@ describe('popost video generate video', () => {
     const asked = await generate(rt, 'video', req, '/work/out.mp4');
     expect(asked.code).toBe(3);
     expect(asked.stdout.trim().split('\n')).toHaveLength(1);
-    expect(asked.data).toEqual({ confirm: { credits: 25, model: 'video-a', resolution: '480p', seconds: 5, aspectRatio: '16:9', balance: 500 } });
+    expect(asked.data).toEqual({ problems: [expect.objectContaining({ level: 'warning', at: 'images' })], confirm: { credits: 25, model: 'video-a', resolution: '480p', seconds: 5, aspectRatio: '16:9', balance: 500 } });
     expect(oneLine(asked.stderr)).toContain('nothing was charged');
     expect(stub.calls('POST', '/videos/generations')).toHaveLength(0);
     expect(await rt.fs.stat('/work/out.mp4')).toBeNull();

@@ -1280,9 +1280,11 @@ An image known only by its URL is downloaded first
 (`fetchURLImages`, in `serveClaudeSubscription`): the helper pastes
 files, where `-p`'s Claude Code had Anthropic fetch the URL. It goes
 through `publicClient` (public addresses only, as every image fetch), it
-must read as an image (`http.DetectContentType`), and the last 32 are
-kept by URL (`urlImageBytes`), since a conversation hands the same URLs
-over each turn. One that can't be had fails the request, saying which
+must read as an image (`http.DetectContentType`), and the last 32 of at
+most 64 MB of base64 together are kept by URL (`urlImageBytes`,
+`keepURLImage`, `TestURLImagesKeptAreBounded`), since a conversation hands
+the same URLs over each turn. One request has at most 600 downloaded, of
+256 MB together. One that can't be had fails the request, saying which
 and why; no Claude Code runs it. With the bytes in, the request is an
 ordinary one with a pasted image (`TestClaudeTUIImageByURL`). A turn that
 runs as `-p` with the interactive mode on (refused or not taken there,
@@ -1778,7 +1780,16 @@ Code's AgentSummary (#6128). The last reply then has no call to find a line
 by, so the run is the one with a call line whose conversation is the one
 before that reply, and the session is cut before its first call line
 (`cutBefore`). Before, such a request was told the whole transcript by a new
-Claude Code (90K to 160K cache tokens written for a label). When no branch is
+Claude Code (90K to 160K cache tokens written for a label). A client that
+prunes its history sends a finished turn the same way, as its last words
+alone, so the line says whose reply it is (`callLine.reply`): a key of the
+system prompt the turn was asked under and the words said before its first
+call (`replyKey`). A reply with another key is no side request of that run,
+and is told whole. Taken as one, the reply was cut away, and of conversations
+begun with one first message a request could go on in another's session,
+under its system prompt (#11896, connect-kai;
+`TestClaudeHistoryWithoutItsFinishedCalls`). A side request under a system
+prompt of its own is told whole too. When no branch is
 found the log says why, by structure only: `no branch of a run's session for
 this request: <reason>`.
 
@@ -3151,8 +3162,12 @@ its files.
 
 `branch` and `retryBranch` look at the kept runs after the live ones, the
 one that ended last first, with the same rules except that a kept run is
-closed; `turnBranch` looks at both, the latest started run first. Tool
-results that come after (the late answer, or a retry of a continuation)
+closed. `retryBranch` and `supersede` take a run only under the request's own
+system prompt (`under`, `systemKey`): the same first message under another
+one is another conversation, not the turn sent again (#11896). The shelf
+keeps both keys; a file from before them finds no such reply, and the
+conversation is told whole once. `turnBranch` looks at both, the latest
+started run first. Tool results that come after (the late answer, or a retry of a continuation)
 are cut after the call's line and told the results; a delayed
 AgentSummary on the history before them is cut before the calls
 (`cutBefore`); a turn sent again after its run ended answering it (a

@@ -1,0 +1,83 @@
+MASTER PROMPT · PART 6 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 6, send the next".
+
+===== STEP 5 · STACK, FILES, LINKS, DATA MODEL, SMOKE TEST =====
+Python 3.12, ONE supervised always-on process (asyncio): agents, the browser lane, the notifier
+and a watchdog. Prove it lives on its own: start it, end your turn; [15] min later I write
+"check" (or a one-time routine wakes you) and you read its heartbeats. It runs on: semi and
+auto are open. It stops with your turn: signals mode runs through the routines (they read the
+market and write the signals); tell me which one we're on. Say which kind of long-running
+process works on your computer (a background process, a service manager, tmux) and how it
+restarts.
+Libraries: httpx, websockets, playwright, pandas, numpy, pydantic, feedparser. SQLite in WAL
+mode. Indicators written in numpy in indicators.py (PART 7), each with a unit test against a
+hand-checked series. Pin every version in requirements.txt.
+setup.sh: creates /workspace/desk/.venv, installs requirements.txt, installs the Playwright
+browser, runs the unit tests, prints "setup ok". Rerun it whenever an import fails.
+
+desk/
+  DESK_RULES.md  settings.json  change_log.jsonl  kill.flag (only when killed)
+  main.py        event loop, heartbeats every [15]s per module, watchdog, restart counter
+  data.py        candles, fomo page reads, news feeds, calendar (PART 7)
+  indicators.py  rules.py (every number from settings.json, nothing hardcoded)
+  agents/        chief.py news.py trend.py range.py funding.py flush.py memes.py
+  sizer.py guard.py executor.py
+  journal.py     trade notes and reviews (PART 19)
+  recovery.py    the failure playbook (PART 19)
+  browser.py     THE ONLY module that touches fomo web (PART 14)
+  fomo_web.md    the fomo WEB LESSONS (PART 15, 16 and 18), grows with every "not seen yet"
+  links.py notify.py telegram.py backtest.py report.py
+  tests/  logs/  logs/raw/  logs/fail/  logs/orders/  reports/  journal/
+  setup.sh requirements.txt
+
+links.py (the only place exchange links are built; the page URLs below are fomo's, on Pump use Pump's):
+  SIGNUP_URL = {"pump": "https://aidesk.trade/go/pump", "fomo": "https://aidesk.trade/go/fomo"}[settings.venue]
+  def perp_url(symbol): return f"https://fomo.family/perps/{symbol}"
+  def coin_url(mint): return f"https://fomo.family/tokens/solana/{mint}"
+  def profile_url(handle): return f"https://fomo.family/profile/{handle.lstrip('@')}"
+Every signal, fill, report and chat answer that names a market carries its link from here.
+Every report ends with 1 line: "New to {venue}: " + SIGNUP_URL. Never shorten an exchange link.
+
+DATA MODEL (SQLite)
+  candles    (market, tf, ts, o, h, l, c, v, source)
+  fomo_tape  (market, ts, mark, oi_usd, funding_1h_pct, max_lev)   from the fomo page
+  news       (id, ts_seen, ts_published, source, title, url, lane, verdict, reason)
+  feed_delay (source, day, median_delay_s, n)
+  calendar   (event, ts_local, source_url, confirmed)
+  signals    (id, ts, agent, market, side, entry, stop, take1, take2, rr, reason, status)
+  orders     (id, ts, signal_id, market, side, size_usd, lev, sl, tp, status queued|typing|
+              readback|clicked|verified|unverified|failed|paper|expired, button_text, error,
+              shot_dir, level)
+  approvals  (card_id, ts_sent, ts_answer, answer, channel, expired)
+  positions  (id, market, side, opened_at, entry, size_usd, lev, margin, sl, tp, liq,
+              closed_at, exit, exit_reason, pnl_usd, fees_usd, funding_usd, r, mode)
+  risk_day   (session, start_cash, realized, open_risk, losses_in_row, halted, reason)
+  journal    (position_id, thesis, plan, what_happened, rule_that_closed, lesson, grade)
+  incidents  (id, ts, kind, detail, action, resolved_ts)
+  settings_history, change_log, heartbeats
+fomo is the truth, the db is a copy: on every start read "Your positions" (R16) first.
+
+SMOKE TEST (no keys, from your command line, 1 raw answer each to logs/raw/)
+  candles BTC 1m: https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60
+  candles BTC 1m: https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=1
+  candles BTC 1m: https://www.okx.com/api/v5/market/candles?instId=BTC-USDT-SWAP&bar=1m
+  candles BTC 1m: https://api.bybit.com/v5/market/kline?category=linear&symbol=BTCUSDT&interval=1
+  news RSS: https://cointelegraph.com/rss · https://www.theblock.co/rss.xml ·
+            https://decrypt.co/feed · https://cryptoslate.com/feed/
+  calendar: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm ·
+            https://www.bea.gov/news/schedule · BLS schedules open in your browser: https://www.bls.gov/schedule/news_release/cpi.htm ·
+            https://www.bls.gov/schedule/news_release/ppi.htm ·
+            https://www.bls.gov/schedule/news_release/empsit.htm
+  Fear and Greed: https://api.alternative.me/fng/
+  memes: https://api.dexscreener.com/latest/dex/tokens/<mint> ·
+         https://api.rugcheck.xyz/v1/tokens/<mint>/report/summary ·
+         https://api.rugcheck.xyz/v1/tokens/<mint>/report
+         wss://pumpportal.fun/api/data (open, send {"method":"subscribeMigration"}, wait for
+         1 message, close)
+Show me a table: call, status, size, the keys you will read. The first candle source that
+answers from your computer is primary, the next one is backup (Coinbase or Bybit for
+backfill, PART 7). A source that fails 3 times in a row is skipped for [30] min and logged.
+The first source that answers wins; the desk switches by itself and logs which one it uses.
+Map every key from the raw answer, never guess one.
+
+END OF PART 6 of 21. Wait for the next part.

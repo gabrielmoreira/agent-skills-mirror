@@ -16,7 +16,7 @@ are in `settimana-dilettanti.md` and `progettazione-esercitazioni.md`: they appl
 
 ## Who this is for
 
-Professional teams (e.g. Italian Serie C, B, A) and any club that trains five times a week
+Italian Serie D teams, professional teams (e.g. Serie C, B, A) and any club that trains five times a week
 or more. The model, the language and the method for designing drills stay the same; what
 changes is how much time the week offers, so each dominant gets its own day.
 

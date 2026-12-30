@@ -1,7 +1,7 @@
 ---
 name: shape
 description: Use when the user brings up a rough idea for a product or feature, even as a question or a request to build it, and what it should do is still open. Not for a change whose behavior is already clear.
-compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the technical-design, domain-driven-design, shape-ux, recap, spec-review, create-issues, implement, and implement-issues skills from the same plugin.
+compatibility: Works best with a question tool (AskUserQuestion or the harness's equivalent), the Exa MCP for research, a harness that renders HTML or diagrams inline, and an issue tracker CLI or MCP for the handoff. Hands off to the technical-design, domain-driven-design, shape-ux, recap, spec-review, create-issues, and implement-issue skills from the same plugin.
 ---
 
 # Shape

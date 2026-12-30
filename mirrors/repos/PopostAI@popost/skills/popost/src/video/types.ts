@@ -1080,6 +1080,11 @@ export interface Measure {
   boundaries: Boundary[];
   shots: ShotMeasure[];
   /**
+   * The video opens on a still cover picture for its first 'frames' frames, then cuts to its first shot (measure/cover.ts).
+   * They are counted with that shot, which starts at frame 0; there is no boundary for them. Absent without a cover.
+   */
+  cover?: { frames: number };
+  /**
    * How each value is known, by its path in this document ("boundaries[1].kind", "shots[2].camera", "tracks[0]"):
    * written by describe (describe/known.ts). Absent in a measurement of a render and in one written before it existed:
    * its values are then unlabelled.

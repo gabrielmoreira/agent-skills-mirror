@@ -10,6 +10,13 @@ runtime for the hands are inside.
 
 Chat paragraphs follow the first letter with a clear writing direction. Persian and Arabic paragraphs can sit alongside English ones. Code blocks stay left to right.
 
+When you send an image attachment in chat, nanoMuse checks the file contents
+to identify PNG, JPEG, GIF and WebP images. For example, it sends a PNG named
+`photo.jpg` as a PNG and leaves the original file unchanged. If nanoMuse
+cannot read the image, save a copy as JPG or PNG and try again.
+
+If the system reports no image type, nanoMuse also checks common image file extensions when you pick or drop a file. With media sync on, it checks the format again before uploading an older attachment.
+
 You can open the first setup screen and load the local chat list while offline.
 If this computer loses its connection to the relay, device chats keep drafts and
 pause sending. The other device's status stays unknown until this computer
@@ -90,6 +97,13 @@ To also see these updates on your phone, turn on conversation sync for both devi
 The Windows x64 app checks for a newer stable release after starting and every six
 hours. Settings shows the running app's version and the same update state as the
 corner menu, with **Check now** to refresh immediately.
+
+If you open nanoMuse during installation, it waits while setup copies and checks the
+files. Setup retries once if a file is missing. A missing uninstaller no longer prevents
+nanoMuse from opening. If setup was interrupted or a startup file is missing, quit
+nanoMuse from the tray and run the Windows installer again in the same folder.
+You can keep your chats and settings. A replacement
+installer with the same version number does not trigger an automatic update.
 
 Updates download in the background by default when Windows reports an unmetered
 internet connection. **Download updates automatically** in Settings saves your choice

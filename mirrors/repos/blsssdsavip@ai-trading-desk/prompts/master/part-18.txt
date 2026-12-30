@@ -1,0 +1,70 @@
+MASTER PROMPT · PART 18 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 18, send the next".
+
+===== fomo WEB LESSONS · MEMES (save into fomo_web.md, section M) =====
+Clickable on coin pages, nothing else: "Buy", "Sell", the "$" amount field, the 4 presets,
+the main "Buy {SYMBOL}" / "Sell {SYMBOL}" button, "Tokens", the "Open" / "Closed" switch,
+Escape for an unknown pop-up.
+
+THE PAGE https://fomo.family/tokens/solana/{mint}
+  Header of the coin: name, ticker, age ("2y"), the address shortened ("5z3EqY...SWmrRC"),
+  links (website, X, Telegram, "Search on X"), a star. Tiles: "Market cap" "Price"
+  "24H change" "24H Vol." "Liquidity" "Holders" (and "Top 10 holding" on some coins).
+  Chart: "1s", "Indicators", "Price / MCap", "Save".
+  Right panel: "Buy" | "Sell", the gear "Swap settings", the "$" field with "Enter amount",
+  4 presets, a line under them ("$0" with no cash), the main button.
+  Under it: "About {NAME}" with "Read more", "5M" "1H" "4H" "1D" changes, "54 buys" vs
+  "22 sells", "$1.5K vol." vs "$94 vol.", "24 buyers" vs "7 sellers", "Apply for a team tag",
+  "View more", "Supply", "Network", "Created", "Contract address".
+  Below the chart: "Holders (518)" "Swaps" "Thesis (50)": read only.
+STATES BEFORE YOUR FIRST DEPOSIT (Tokens cash $0)
+  empty field        presets greyed, main button "Buy with Apple Pay" (blue, active: never)
+  $5 typed           "Buy with Apple Pay" greyed with a spinner (a quote loading)
+  $1 typed           main button "$5 minimum" (greyed)
+  "Sell" tab         presets "10%" "25%" "50%" "100%" greyed, main button "Sell PONKE" greyed
+                     (no position)
+  gear               "Swap settings": "Buy presets" "Reset", 4 "$" fields, "Sell presets"
+                     "Reset", 4 "%" fields, "Slippage" "Auto" "Custom", "Save", "Close"
+
+Live texts from Dec 6 unless marked (not seen yet). Same rule: never guess a button.
+M0 BEFORE EVERY ORDER: the desk tab is on fomo.family, my cash in the header, no pop-up.
+M1 OPEN A COIN: go to coin_url(mint). Done when the address under the name starts and ends
+  like the mint ("5z3EqY...SWmrRC"), the tiles "Market cap" "Price" "24H change" "24H Vol."
+  "Liquidity" "Holders" have numbers and the chart is drawn.
+M2 BUY
+  1 Click "Buy" at the top of the panel. Click the "$" field ("Enter amount"), select all,
+    type the ticket with 2 decimals. Presets (read their labels: they are set in "Swap
+    settings" and can differ from "$10" "$100" "$500" "$1000") only when the ticket is exactly
+    one of them. Under [$5] the button reads "$5 minimum": skip "under minimum".
+  2 The button shows a spinner while the quote loads. The quote line and its fee (not seen
+    yet): wait up to [10]s, read both into the order row, save their format here.
+  3 Read the field back. Not equal to the cent: clear, type once more, still wrong: abort.
+  4 The button now reads "Buy {SYMBOL}" (not seen yet:
+    screenshot it the first time). Click it once (LIVE) or stop here (PAPER).
+    "Buy with Apple Pay" = Tokens cash is empty. Never click it. PAPER: that's the end of
+    the PAPER path, fill from the DexScreener price + fees. LIVE: abort "no cash", push me.
+    Greyed out for any other reason: abort "button disabled" with a screenshot.
+  5 VERIFY: within [30]s "Your positions", "Tokens", and "Open" lit on the Open/Closed switch
+    (click it only if "Closed" is lit): a card for this coin.
+    No card: "unverified", screenshot, push me, never click again for that order.
+M3 SELL PART: click "Sell". Presets "10%" "25%" "50%" "100%". Pick the part, wait for the
+  quote, click "Sell {SYMBOL}" (live text on Dec 6 with no position: greyed "Sell PONKE").
+  VERIFY: the card shows the smaller amount.
+M4 SELL ALL: same with "100%". VERIFY: the card leaves "Open". A stop never waits: no quote
+  in [10]s = reload and M4 again at once.
+M5 WHEN THINGS GO WRONG: a box to tick or a warning pop-up: never tick it, Escape once,
+  screenshot, buys skip, sells push me. Logged out: no buys, push me. The price on the page
+  and DexScreener apart by more than [10]%: no buy, sells go on.
+M6 NEVER on coin pages: "Buy with Apple Pay", the "Swap settings" gear (slippage stays
+  "Auto"; it holds "Buy presets", "Sell presets", "Slippage" "Auto" "Custom", "Save"),
+  "Deposit more", "Follow", "Apply for a team tag", "Thesis" posts, Discover's quick buy,
+  any link out.
+
+M7 PAPER FOR MEMES
+  PAPER runs M0 to M2 step 3 (type the ticket, read it back) and stops. With cash: the fill
+  = the quote line read [GUESS until its format is saved]; with $0: "Buy with Apple Pay"
+  shows, that's the end of the PAPER path, fill = DexScreener price + fomo's fee + impact
+  (PART 9). PAPER sells: the coin page and the "Sell" tab only, fill at the DexScreener
+  price that fired the exit, minus fees.
+
+END OF PART 18 of 21. Wait for the next part.

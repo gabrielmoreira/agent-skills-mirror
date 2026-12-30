@@ -68,8 +68,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 2 | ✓ | [`.claude/CLAUDE.md`](.claude/CLAUDE.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 4 | ✓ | [`commands/import-mermaid.md`](commands/import-mermaid.md) |
 | 5 | ✓ | [`prompts/doctor.md`](prompts/doctor.md) |
 | 6 | ✓ | [`prompts/export-diagram.md`](prompts/export-diagram.md) |

@@ -27,7 +27,8 @@ export const fail = (rt: Runtime, error: string, code = 2, extra: Record<string,
 
 export const sha256 = (data: Uint8Array | string): string => createHash('sha256').update(data).digest('hex');
 
-export const sha256File = async (rt: Runtime, path: string): Promise<string> => sha256(await rt.fs.readFile(path));
+/** The SHA-256 of a file: what the host knows of it without reading it (FileSystem.sha256), else of its bytes. */
+export const sha256File = async (rt: Runtime, path: string): Promise<string> => (await rt.fs.sha256?.(path)) ?? sha256(await rt.fs.readFile(path));
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

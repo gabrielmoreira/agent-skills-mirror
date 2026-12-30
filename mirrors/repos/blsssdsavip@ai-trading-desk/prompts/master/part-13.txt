@@ -1,0 +1,64 @@
+MASTER PROMPT · PART 13 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 13, send the next".
+
+===== FUNDING (funding.py) crowd watcher: vetoes for everybody (R11) and 1 play =====
+VETOES (always on, for every agent)
+  funding > +[0.01]%/h = no new long anywhere on that market; < -[0.01]%/h = no new short.
+  OI up >= [3]% in 4h while price falls = no new long (new shorts are pressing).
+  OI down >= [5]% in 4h while price moves = the move is ending, no new entry that way.
+  Under 4h of fomo_tape rows = OI "no data": the OI vetoes stay closed until 4h of rows exist.
+FLIP LONG (half risk)
+  after a >= [5]% 4h drop, funding on the fomo page drops from >= +[0.001]%/h to
+  <= -[0.003]%/h within [2]h (shorts now pay longs), and a 15m candle closes above EMA(20)
+  on 15m. Stop under the 4h low. Take 2R. Time stop [4]h.
+FLIP SHORT the mirror after a >= [5]% 4h rise with funding going from <= -[0.001]%/h to
+  >= +[0.003]%/h.
+NOTE   +0.0013%/h on BTC is a normal resting level on Dec 6 (read on the page), so the flip
+       needs the move from at least +0.001% to a real negative, not just "below zero".
+OUTPUT {"agent":"funding","market","side","entry","stop","tp1","time_stop_h":4,
+        "funding_then","funding_now","move_4h","why"}
+
+===== FLUSH (flush.py) liquidation flush reversals =====
+The only agent allowed inside R9's 60 min after a 3% BTC hour (that's the window it's built
+for).
+LONG   the market fell >= [6]% in 30 min, then a 5m candle closes above the high of the
+       previous 5m candle with volume >= [2]x the 30 min average volume. Half risk.
+SHORT  the mirror after a >= [6]% spike in 30 min.
+STOP   beyond the flush extreme (long: under the flush low), at most [2]% away; wider = skip.
+TAKE   50% retrace of the flush (all of it). Time stop [20] min.
+LIMIT  max [1] flush trade a session; never while the calendar window (R9 first rule) is on.
+EXAMPLE (math only) SOL drops from 60.00 to 56.10 in 25 min (-6.5%). A 5m candle closes
+       56.70 above the previous high 56.55 on 2.4x volume -> long ~56.70, stop 55.90 (under
+       the low 56.10, 1.41% away), take the 50% retrace = 58.05.
+OUTPUT {"agent":"flush","market","side","entry","stop","take","flush_from","flush_to",
+        "volume_mult","why"}
+
+===== MEMES (memes.py, PART 17 and 18) only when Q3 = 2 or 3. =====
+
+===== PRESETS (show these in Q4 as numbered options; every number stays a setting) =====
+  1 NEWS PERPS   NEWS + FLUSH + FUNDING on BTC, ETH, SOL. risk 1%, max_leverage [10],
+                 session stop 3%, hours overnight. Trades minutes after real headlines.
+  2 SWING PERPS  TREND + RANGE + FUNDING on BTC, ETH, SOL. risk 1%, max_leverage [5], 1h and
+                 15m charts, fewer trades, longer holds.
+  3 NIGHT MEMES  MEMES only (PART 17): Solana graduates, 4 kill lines + 5 audit layers,
+                 dip entry, ticket [$25], night stop [15]%.
+  4 MIXED        NEWS + TREND + MEMES, perps risk 0.5%, memes ticket [$15].
+  5 STARTER      SIGNALS mode only, TREND + NEWS read-only: setups with numbers and fomo links,
+                 no order screen at all. Best first week for the New path.
+A preset is a starting point. The STRATEGY BUILDER (PART 3) still backtests it on my numbers
+before PAPER, and S5 still decides when it moves on.
+
+===== SIGNALS MODE (settings.mode = signals, level L0) =====
+Every "go" from SIZER becomes a message instead of an order, to my channel (PART 4):
+  "{AGENT} · {SIDE} {MARKET} · entry ~{mark} · stop {sl} ({dist}%) · take {tp1} / {tp2}
+   size ${size} at {lev}x · risk ${risk} · why: {1 line with numbers} · {perp_url}"
+then the steps to place it on fomo myself:
+  "Market, Isolated, {lev}x leverage, size ${size}, TP/SL on, SL price {sl}, TP price {tp},
+   check Potential loss about -${risk - fees} (fomo leaves fees out of it) and Liquidation
+   price farther than {liq_floor}."
+Same rules, same blocks, same logs. Each signal gets a PAPER position, so the report shows
+what the signals did. I can answer "took it" or "skipped: reason"; both go to the journal.
+A signal older than [3] min (NEWS) or [30] min (TREND, RANGE) is marked "stale" in the next
+message: don't chase it.
+
+END OF PART 13 of 21. Wait for the next part.

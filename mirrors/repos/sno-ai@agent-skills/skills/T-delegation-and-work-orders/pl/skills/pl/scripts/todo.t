@@ -529,6 +529,22 @@ check "an id spent by a foreign-format ledger neighbour is still not reused" bas
     'out="$("'"$TODO"'" add --repo "'"$repo"'" --name "Next block" --prd "ai-doc/PRD/b.md" \
         --state queued --decision low --command "ls" 2>/dev/null)"; [ "$out" = "b-0002" ]'
 
+check "a non-object JSON line in the routing ledger is skipped" bash -c '
+    r="$(mktemp -d)"; git -C "$r" init -q
+    printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    mkdir -p "$r/ai-doc/JOURNAL"
+    printf "[\"board_closed\"]\n" > "$r/ai-doc/JOURNAL/routing-ledger.jsonl"
+    out="$("'"$TODO"'" add --repo "$r" --name "demo" --prd none --state queued --decision low 2>/dev/null)"
+    [ "$out" = "b-0001" ]'
+
+check "a bad UTF-8 byte in a routing ledger line still preserves its id" bash -c '
+    r="$(mktemp -d)"; git -C "$r" init -q
+    printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    mkdir -p "$r/ai-doc/JOURNAL"
+    printf "{\"event\":\"board_closed\",\"id\":\"b-0009\",\"note\":\"caf\xe9\"}\n" > "$r/ai-doc/JOURNAL/routing-ledger.jsonl"
+    out="$("'"$TODO"'" add --repo "$r" --name "demo" --prd none --state queued --decision low 2>/dev/null)"
+    [ "$out" = "b-0010" ]'
+
 # ------------------------------------------------------------------------------ init
 
 check "init writes a board the script can immediately use" bash -c '
@@ -645,6 +661,12 @@ check "invalid TODO_STALE_DAYS exits 64 with a clear error and leaves TODO.md un
     out="$(TODO_STALE_DAYS=abc "'"$TODO"'" check --repo "$r" 2>&1)"; rc=$?
     [ "$rc" -eq 64 ] && printf "%s\n" "$out" | grep -q "TODO_STALE_DAYS" &&
         [ "$(cat "$r/TODO.md")" = "$before" ]'
+
+check "out-of-range TODO_STALE_DAYS exits 64 without a traceback" bash -c '
+    r="$(mktemp -d)"; git -C "$r" init -q; printf "# TODO\n\n## OPEN\n" > "$r/TODO.md"
+    out="$(TODO_STALE_DAYS=999999 "'"$TODO"'" check --repo "$r" 2>&1)"; rc=$?
+    [ "$rc" -eq 64 ] && printf "%s\n" "$out" | grep -q "TODO_STALE_DAYS" &&
+        ! printf "%s\n" "$out" | grep -q "Traceback"'
 
 printf '1..%d\n' "$tests"
 if ((failures)); then

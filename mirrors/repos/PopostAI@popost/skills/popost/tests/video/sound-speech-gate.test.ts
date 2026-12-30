@@ -12,7 +12,7 @@ import { PopostApiError } from '../../src/providers/errors';
 import { createDiskRuntime } from '../../src/testing/disk';
 import { createTestRuntime, runCli } from '../../src/testing/memory';
 import { hasFfmpeg, runFfmpegOk } from '../../src/video/media/ffmpeg';
-import { draftOf, reviewCompare, reviewRender } from '../../src/video/render/record';
+import { draftFix, draftOf, draftWhy, reviewCompare, reviewRender, SOUNDLESS } from '../../src/video/render/record';
 import { CLIP_PAUSES_MS, CLIP_TRIES, retryPassing } from '../../src/video/sound/speech-check';
 import { speechGate } from '../../src/video/sound/speech-gate';
 import { passesBy, TranscriptionOutcomeUnknown } from '../../src/video/speech/hosted';
@@ -148,6 +148,14 @@ describe('the final video waits for measured speech', () => {
     await reviewRender(rt, '/work/p', '/work/draft.mp4', { draft: ['assets/talk.mp4'] });
     expect(await draftOf(rt, '/work/draft.mp4')).toEqual(['assets/talk.mp4']);
     expect(await reviewCompare(rt, { file: '/work/draft.mp4', reference: '/work/draft.mp4', worst: [], mean: 1 })).toMatchObject({ round: 1, draft: ['assets/talk.mp4'] });
+    // A render made although the video played no sound is a draft too, and says so in its own words.
+    await rt.fs.writeFile('/work/mute.mp4', new Uint8Array([9, 9]));
+    await reviewRender(rt, '/work/p', '/work/mute.mp4', { draft: [SOUNDLESS] });
+    expect(await draftOf(rt, '/work/mute.mp4')).toEqual([SOUNDLESS]);
+    expect(draftWhy([SOUNDLESS])).toBe('the video played no sound at all');
+    expect(draftWhy(['assets/talk.mp4', SOUNDLESS])).toBe('assets/talk.mp4 had no measured speech and the video played no sound at all');
+    expect(draftFix([SOUNDLESS], 'p')).toContain('popost video preflight p');
+    expect(draftFix(['assets/talk.mp4'], 'p')).toBe('run popost video speech-check p');
     // The final render of the same project, made once the clip was measured, is no draft.
     await rt.fs.writeFile('/work/final.mp4', new Uint8Array([8, 8, 8]));
     await reviewRender(rt, '/work/p', '/work/final.mp4');

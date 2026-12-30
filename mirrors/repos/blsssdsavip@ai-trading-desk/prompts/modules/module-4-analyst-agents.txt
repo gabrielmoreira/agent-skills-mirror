@@ -1,0 +1,28 @@
+MODULE 4 · ANALYST AGENTS (need an LLM key of mine and any data key its README names, each
+through your secret card)
+STEP 0 · EXCHANGE (blocking): settings.venue saved: skip. Not saved: ask "Where do you trade
+memecoins and perps? 1 = Pump, 2 = fomo", then "Do you have an account there?". No account: send
+me the matching link (savipww's referral), Pump https://aidesk.trade/go/pump (10% off trading
+fees through this link) or fomo https://aidesk.trade/go/fomo (10% off trading fees for life),
+wait for "I'm in through the link".
+Each one reads public data and writes a verdict with reasons. A verdict is information: it
+shows in signals and the report, and only blocks when module_veto is on.
+4.1 TauricResearch/TradingAgents, beginner: https://github.com/TauricResearch/TradingAgents
+    npm i --prefix /workspace/desk/repos/tradingagents @tauric/tradingagents (the package
+    name its README gives today). Bull vs bear
+    debate, then a risk manager. Run it once a day on BTC, ETH, SOL, never per trade.
+4.2 virattt/ai-hedge-fund, beginner: https://github.com/virattt/ai-hedge-fund (pip install
+    aihf into a venv in /workspace/desk/repos/aihf, which its README allows). Investor-style
+    analysts vote on a ticker, 1 line each. Needs my LLM key + a Financial Datasets key, never
+    its wallet-key option. Check its README for crypto tickers first; no BTC, ETH, SOL: say so
+    and skip it.
+4.3 HKUDS/Vibe-Trading, beginner: https://github.com/HKUDS/Vibe-Trading
+4.4 atilaahmettaner/tradingmcp, beginner: https://github.com/atilaahmettaner/tradingmcp
+    An MCP server you add on your computer: screeners and multi-timeframe reads.
+4.5 AI4Finance-Foundation/FinRobot, pro: https://github.com/AI4Finance-Foundation/FinRobot
+4.6 google-research/timesfm and amazon-science/chronos-forecasting, no LLM key, pro:
+    https://github.com/google-research/timesfm ·
+    https://github.com/amazon-science/chronos-forecasting
+    Next-hour forecasts from 2 models. They disagree = no signal. Information only.
+COST: each run spends my LLM credits and your usage. Show me the cost of 1 run first.
+LESSON: today's verdicts on BTC next to what the desk did, and when I should ignore them.

@@ -46,7 +46,7 @@ export const shotCurves = async (rt: Runtime, video: string, m: Measure): Promis
     if (!s) continue;
     // Clear of the changes into and out of the shot.
     const into = m.boundaries[k - 1], after = m.boundaries[k];
-    const from = Math.max(s.start, (into?.end ?? s.start)) + 1, to = Math.min(s.end, after?.start ?? s.end) - 1;
+    const from = Math.max(s.start, into?.end ?? s.start, m.cover?.frames ?? 0) + 1, to = Math.min(s.end, after?.start ?? s.end) - 1;
     const count = Math.min(to - from, Math.round(MAX_SECONDS * m.source.fps));
     if (count < 8) continue;
     try {

@@ -187,11 +187,15 @@ m_evid="${m_evid:-unspecified}"; m_owner="${m_owner:-unspecified}"
 case "$budget_h" in ''|*[!0-9.]*|.|*.*.*) echo "spawn-exec: --budget-h must be a positive number" >&2; exit 2 ;; esac
 
 # JSON-ledger fields are written by naive printf — strip anything that could
-# break a JSON string or forge records (quotes, backslashes, control bytes).
-sane() { printf '%s' "${1:-}" | tr '[:cntrl:]' ' ' | tr -d '\\"'; }
+# break a JSON string or forge records (quotes, backslashes, control bytes,
+# invalid UTF-8 — iconv -c drops it; one raw byte makes the ledger undecodable).
+# repo and log name real folders and files, so they keep bytes that are not
+# UTF-8; those are dropped only where the spawn record is written to the ledger.
+sane() { printf '%s' "${1:-}" | { iconv -f UTF-8 -t UTF-8 -c 2>/dev/null || true; } | tr '[:cntrl:]' ' ' | tr -d '\\"'; }
 journey="$(sane "$journey")"; kind="$(sane "$kind")"; resume="$(sane "$resume")"
 runtime="$(sane "$runtime")"; addr="$(sane "$addr")"
-callsign="$(sane "$callsign")"; repo="$(sane "$repo")"; log="$(sane "$log")"
+callsign="$(sane "$callsign")"
+repo="$(printf '%s' "$repo" | tr '[:cntrl:]' ' ' | tr -d '\\"')"; log="$(printf '%s' "$log" | tr '[:cntrl:]' ' ' | tr -d '\\"')"
 
 # budget arithmetic (awk — no bc dependency); grace = 1.5 * budget.
 # One external controller sends TERM at T and KILL exactly at the 1.5T wall.
@@ -781,9 +785,9 @@ pane_scope=""
 [ -z "$exec_pane" ] || pane_scope=$(sed 's|^0::||' "/proc/$pid/cgroup" 2>/dev/null | head -1 || true)
 
 printf '{"ts":"%s","pid":%d,"callsign":"%s","journey":"%s","repo":"%s","budget_h":%s,"class":"%s","t_budget":"%s","t_grace":"%s","ack_due":"%s","conv_due":"%s","fence":"%s","log":"%s","resume":"%s","runtime":"%s","addr":"%s","pane":"%s","state_file":"%s","spawn_id":"%s","pane_scope":"%s","runtime_scope":"%s","runtime_unit":"%s","wall_unit":"%s","wall_events":"%s"}\n' \
-  "$(date -Is)" "$pid" "$callsign" "$journey" "$repo" "$budget_h" "$jclass" \
-  "$t_budget" "$t_grace" "$t_ack" "$t_conv" "$(sane "$fence")" "$log" "$resume" \
-  "$runtime" "$addr" "$(sane "$exec_pane")" "$log.state" "$mission_spawn_id" \
+  "$(date -Is)" "$pid" "$callsign" "$journey" "$(sane "$repo")" "$budget_h" "$(sane "$jclass")" \
+  "$t_budget" "$t_grace" "$t_ack" "$t_conv" "$(sane "$fence")" "$(sane "$log")" "$resume" \
+  "$runtime" "$addr" "$(sane "$exec_pane")" "$(sane "$log.state")" "$mission_spawn_id" \
   "$(sane "$pane_scope")" "$(sane "$runtime_scope")" "$runtime_unit" "$wall_unit" \
   "$(sane "$wall_events")" >> "$SPAWNS"
 

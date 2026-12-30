@@ -14,4 +14,4 @@ Before dependent behavior or its completion closes, each required field claim is
 - removed with the dependent behavior by authorized narrowing or withdrawal; or
 - left blocking that behavior, with the settling check or authority reported.
 
-An unestablished label is useful inventory, never clearance. When they apply, read [[guide:domain-evidence]] before accepting a claim's basis or deciding how the child skill will keep it current, and [[guide:claim-provenance]] before deciding what provenance survives for later reviewers.
+An unestablished label is useful inventory, never clearance. When they apply, read [[guide:domain-evidence]] before accepting a claim's basis or deciding how the child skill will keep it current, and [[guide:claim-provenance]] before relying on recorded evidence or deciding what to record.

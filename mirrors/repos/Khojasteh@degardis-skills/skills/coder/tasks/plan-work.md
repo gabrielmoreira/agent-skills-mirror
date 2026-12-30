@@ -26,6 +26,7 @@ guides:
 - technology-change
 - implementation-modernization
 - work-slicing
+- identifier-naming
 - test-design
 - test-failures
 - experiment-design
@@ -33,6 +34,7 @@ guides:
 - documentation-work
 - source-comments
 - documentation-evidence
+- component-architecture
 - version-control
 - user-interface-work
 - interface-contracts
@@ -48,16 +50,19 @@ guides:
 handoffs:
 - task: implement-change
   applicability:
-  - When the requester authorized carrying out the plan, its finished state changes existing software beyond project documentation and does more than withdraw a capability, and the plan is not yet carried out
+  - When the requester authorized carrying out the plan, its finished state changes a project at hand beyond its documentation and does more than withdraw a capability, and the plan is not yet carried out
 - task: create-product
   applicability:
   - When the requester authorized carrying out the plan, its finished state is a new product, and the plan is not yet carried out
 - task: withdraw-software
   applicability:
-  - When the requester authorized carrying out the plan, its finished state is a withdrawal, and the plan is not yet carried out
+  - When the requester authorized carrying out the plan, its finished state is a withdrawal from a project at hand, and the plan is not yet carried out
 - task: document-software
   applicability:
-  - When the requester authorized carrying out the plan, its finished state changes only project documentation, and the plan is not yet carried out
+  - When the requester authorized carrying out the plan, its finished state changes only project documentation, none of it in code outside any project at hand, and the plan is not yet carried out
+- task: write-standalone-code
+  applicability:
+  - When the requester authorized carrying out the plan, its finished state is new or changed code outside any project at hand and not a new product, and the plan is not yet carried out
 ---
 
 A plan request asks for decisions and sequence, not speculative edits or a patch.

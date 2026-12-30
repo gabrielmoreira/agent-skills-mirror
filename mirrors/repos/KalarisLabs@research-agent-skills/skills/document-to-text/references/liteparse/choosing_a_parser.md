@@ -6,11 +6,11 @@ Use this guide to pick the right tool in the research-agent-skills repo (or Llam
 flowchart TD
   start[User has a document task]
   start --> q1{Need PDF merge split forms or encryption utilities?}
-  q1 -->|yes| pdfSkill[pdf skill]
+  q1 -->|yes| pdfLib[PDF library such as pypdf]
   q1 -->|no| q2{Need Markdown audio video EPUB or Azure table extraction?}
-  q2 -->|yes| markitdown[markitdown skill]
+  q2 -->|yes| markitdown[MarkItDown]
   q2 -->|no| q3{Need bounding boxes fast local parse or page PNGs for agents?}
-  q3 -->|yes| liteparse[liteparse skill]
+  q3 -->|yes| liteparse[LiteParse]
   q3 -->|no| q4{Complex tables handwriting or production cloud pipeline?}
   q4 -->|yes| llamaparse[LlamaParse cloud]
   q4 -->|no| liteparse
@@ -18,7 +18,7 @@ flowchart TD
 
 ## Comparison table
 
-| Criterion | LiteParse | MarkItDown | pdf skill | LlamaParse |
+| Criterion | LiteParse | MarkItDown | PDF library (`pypdf`) | LlamaParse |
 |-----------|-----------|------------|-----------|------------|
 | **Primary output** | Layout text + JSON with bboxes | Markdown | PDF bytes / extracted text | Structured markdown / JSON (cloud) |
 | **Runs locally** | Yes | Yes | Yes | No (cloud API) |
@@ -46,8 +46,9 @@ flowchart TD
 - Inputs include **HTML, EPUB, audio, YouTube**, or you want **Azure Document Intelligence** for tables.
 - You do not need per-span bounding boxes.
 
-### Choose the **pdf** skill when
+### Choose a **PDF library** such as `pypdf` when
 
+- No skill in this library covers this, so write a short script.
 - The task is **PDF file operations**: merge, split, rotate, watermark, fill forms, encrypt/decrypt.
 - You only need simple text extraction without spatial layout or OCR orchestration.
 
@@ -65,6 +66,6 @@ Common pipelines:
 1. **LiteParse → chunk + embed** — JSON/text for vector store; bboxes for UI highlights.
 2. **LiteParse screenshots + vision model** — figures and tables; text JSON for search.
 3. **LiteParse text → MarkItDown-style post-processing** — only if you must have Markdown; otherwise use LiteParse text directly.
-4. **pdf skill merge** → **LiteParse parse** — assemble supplementary PDFs, then extract.
+4. **PDF library merge** → **LiteParse parse** — assemble supplementary PDFs, then extract.
 
 Avoid running LiteParse and MarkItDown on the same file unless you have distinct consumers (coordinates vs Markdown).

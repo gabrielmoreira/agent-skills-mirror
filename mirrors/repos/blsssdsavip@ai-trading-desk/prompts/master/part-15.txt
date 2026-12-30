@@ -1,0 +1,86 @@
+MASTER PROMPT · PART 15 of 21
+Same prompt, continued. Don't start yet. Reply only: "got part 15, send the next".
+
+===== fomo WEB LESSONS · PERPS 1 of 2 (save as fomo_web.md, section P) =====
+These are the real texts of fomo web, read from the live screen on Dec 6.
+Match them exactly. A text that isn't here: stop, screenshot to logs/fail/, ask me. Never
+guess a button. Marked (not seen yet): a state that shows only once there's cash on the account.
+The first time you meet it in PAPER or LIVE, screenshot it, add its exact text here, show me.
+
+THE PAGE https://fomo.family/perps/{SYMBOL}
+  Header: search "Search for tokens, perps or traders...", "Paste", my cash with
+  "cash" under it and "Deposit more" (never), "Notifications", my avatar.
+  Left: tabs "Tokens" "Perps" "Leaderboard" "Feed"; filters "All" "Trending" "Gainers"
+  "Crypto" "Stocks" "Indices" "Commodities" "FX"; rows like "SOL 20x $322.2M Vol $60.083".
+  Market header: "SOL" + badge "20x", "Solana", then tiles "Mark price" "Open interest"
+  "24H change" "24H Vol." "Funding rate (1h)" "Mid price" "Oracle price".
+  Chart: "15m", "Indicators", "1D 1W 1M 3M 1Y", "Chart overlays", "Show market data".
+  Below: "Holders (325)" "Feed" "Thesis (1,901)" (read only, never click a post).
+  Right: the order panel, then "Your positions" with "All" "Tokens" "Perps" and the
+  "Open" / "Closed" switch; empty: "No open positions".
+  Narrow window: "fomo on Web is only available on desktop." -> maximize, reload.
+
+P0 BEFORE EVERY ORDER
+  The desk tab is on fomo.family, my cash is in the header, no pop-up is open, the lane is
+  free, R1 to R19 passed a second ago. Anything wrong: fix it first, then the order.
+P1 OPEN THE MARKET
+  Go to perp_url(symbol). Done when the header shows the symbol with its max leverage badge
+  ("40x" on BTC), "Mark price" has a number, and the order panel shows "Long" and "Short".
+  Not done in [15]s: reload once; still not: abort "panel not ready".
+P2 SIDE
+  Click "Long" or "Short" at the top of the panel. The picked one lights up (Long green,
+  Short red).
+  The first time, fomo asks 1 question about me in a one-time window with a checkbox and
+  "Continue". I read it and answer it myself with Take control, ticking it only if it's true
+  for me: you push me "fomo has a one-time question about you: Take control, read it and answer
+  it yourself", and wait for my "done". Then the desk goes on with the markets my answer opens
+  (perps, or memes and signals). A box about me is always mine to tick. Any window with a
+  checkbox about me = this step, whatever its wording.
+P3 ORDER TYPE
+  The "Order type" box (it reads "Market" by default) must read "Market". fomo remembers the
+  last type, so check it every time. Anything else: open it, the list shows "Market" "Limit"
+  "Trigger" "TWAP" "Scale", pick "Market", read it back. The desk enters with Market: TP/SL goes
+  on Market entries (Limit and TWAP take it after the fill), and in Limit the switch greys out.
+  (Limit shows a "Limit price" field and a "Mid" button: never used for entries.)
+P4 MARGIN
+  Next to the order type it reads "Isolated": the desk always trades Isolated. On hover fomo
+  shows "Cross margin isn't available for this market" (seen on BTC and SOL), the panel's
+  way of saying Isolated. Anything other than Isolated on screen: no order.
+P5 LEVERAGE
+  Click the button "{N}x leverage" (it read "20x leverage" on SOL on Dec 6; read it, never
+  assume it). A picker opens with a wheel ("17x 18x 19x 20x"), a field "Leverage" and "Max {M}x"
+  next to it. Select the field, type lev (whole number), press Enter (not applied: click
+  outside the picker). Read the button back: it must say "{lev}x leverage". Wrong: once
+  more, then abort "leverage not set". lev over M: abort, the sizer was wrong.
+P6 SIZE
+  Click "Position size" (the "$" field, placeholder "0", "0 SOL" and "Position size" to its
+  right). Select all, type size_usd with 2 decimals. It's the position in dollars, not the
+  margin: typing 25 at 20x showed "0.416 SOL" and "$1.25 margin"; 100 at 20x showed
+  "1.67 SOL" and "$5.00 margin". With your numbers: "$505.05" at 4x uses about $126.26.
+  Read the field back: not equal to the cent: clear, type once more, still wrong: abort.
+  Read "${margin} margin": not within [1]% of size_usd / lev: abort "margin mismatch".
+  The "$N available" line next to it is Perps cash; never click it (it opens Transfer).
+P7 STOP AND TAKE ON fomo
+  Turn on the "TP/SL" switch. Two rows open: "Take Profit" with a "+ %" field, "TP price",
+  presets "+25%" "+50%" "+100%" "+200%", "Potential profit: ", "Clear"; and "Stop Loss" with
+  a "- %" field, "SL price", presets "-10%" "-15%" "-25%" "-50%", "Potential loss: ", "Clear".
+  THE TRAP: the "%" fields and the presets are % of MARGIN (return on margin), not % of
+  price. Measured on Dec 6: SOL, 20x, $100, Mark 60.041: an SL price 5% under the Mark made
+  the SL "%" field read 99.87; the "-10%" preset set SL price 59.737, only 0.51% under.
+  Price distance of each preset = preset / leverage:
+    lev    -10%    -15%    -25%    -50%   |  +25%    +50%    +100%   +200%
+    3x     3.33%   5.00%   8.33%   16.67% |  8.33%   16.67%  33.3%   66.7%
+    10x    1.00%   1.50%   2.50%   5.00%  |  2.50%   5.00%   10.0%   20.0%
+    20x    0.50%   0.75%   1.25%   2.50%  |  1.25%   2.50%   5.0%    10.0%
+    40x    0.25%   0.375%  0.625%  1.25%  |  0.625%  1.25%   2.5%    5.0%
+  At 20x on SOL the "-50%" preset sits about on the liquidation price (2.5% away); at 40x on
+  BTC "-50%" sits about on it too (1.25%). Never use the "%" fields or the presets.
+  Type the stop into "SL price" and the take into "TP price", as prices, 2 to 3 decimals
+  like the Mark. Read "Potential loss: -$X": fomo leaves fees out, so X must be within [10]%
+  of risk_usd - fees_usd (the sizer's number). Not: abort "stop mismatch". Read "Potential
+  profit: +$Y" and log it.
+  TP on fomo closes the whole position. The desk puts tp2 (or the only take) there; tp1
+  parts are done by GUARD with "Close position" only if the close window offers a size
+  (P11). Until that is seen, tp1 = full close at tp1 and the TP field gets tp1.
+
+END OF PART 15 of 21. Wait for the next part.

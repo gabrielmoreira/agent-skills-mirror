@@ -1,0 +1,3 @@
+interface:
+  display_name: "Anti-Slop Pixel"
+  short_description: "Reproduce UI 1:1 or extract measured design.md tokens with calibrated pixel and zoom gates."

@@ -60,7 +60,7 @@ export const cutSample = async (rt: Runtime, dir: string, profile: VoiceProfile,
   const pcm = await decodeMono(rt, o.file, RATE);
   if (!pcm.length) throw new Error(rt.path.basename(o.file) + ' has no sound (a clip made without sound has no audio stream): cut the sample from a recording or a clip in which the speaker speaks.');
   const total = pcm.length / RATE;
-  const cut = o.at !== undefined ? { at: o.at, seconds: Math.min(o.seconds ?? SAMPLE_SECONDS.most, total - o.at) } : sampleStart(silencesOf(pcm, RATE, -45, 0.5), total, o.seconds ?? SAMPLE_SECONDS.most);
+  const cut = o.at !== undefined ? { at: o.at, seconds: Math.round(Math.min(o.seconds ?? SAMPLE_SECONDS.most, total - o.at) * 100) / 100 } : sampleStart(silencesOf(pcm, RATE, -45, 0.5), total, o.seconds ?? SAMPLE_SECONDS.most);
   if (!(cut.seconds >= SAMPLE_FLOOR)) throw new Error('A voice sample needs at least ' + SAMPLE_FLOOR + ' s of speech; ' + rt.path.basename(o.file) + ' has ' + Math.max(0, cut.seconds).toFixed(1) + ' s from ' + cut.at.toFixed(1) + ' s. Give a longer recording of the one speaker (' + SAMPLE_SECONDS.least + ' to ' + SAMPLE_SECONDS.most + ' s is best).');
   await rt.fs.mkdir(rt.path.dirname(out));
   await runFfmpegOk(rt, ['-y', '-loglevel', 'error', '-ss', cut.at.toFixed(3), '-i', o.file, '-t', cut.seconds.toFixed(3), '-vn', '-ac', '1', '-ar', String(RATE), '-c:a', 'pcm_s16le', '-map_metadata', '-1', out]);
@@ -71,13 +71,15 @@ export const cutSample = async (rt: Runtime, dir: string, profile: VoiceProfile,
 
 /**
  * The sample of a speaker's registered voice, as a path in the project: the one that is there when it belongs to the
- * registered voice and is no longer than `most`; else a new one cut from the registered reference.
+ * registered voice and is no longer than `most`; else a new one cut from the registered reference. A designed voice is
+ * one person and nothing else from its first sound to its last, so its sample is the recording from the start, pauses
+ * between its sentences included: cutting it to the longest run between two pauses would leave half of a short line.
  */
 export const voiceSample = async (rt: Runtime, dir: string, profile: VoiceProfile, most: number = SAMPLE_SECONDS.most): Promise<string> => {
   const rel = sampleFile(profile.id), file = rt.path.join(dir, rel);
   const kept = await readRecord(rt, file);
   const same = kept?.referenceSha256 === profile.sha256 && (await rt.fs.readFile(file).then((b) => sha256(b) === kept.audioSha256, () => false));
-  const record = same && kept ? kept : await cutSample(rt, dir, profile, { file: rt.path.resolve(dir, profile.reference), from: 'reference' });
+  const record = same && kept ? kept : await cutSample(rt, dir, profile, { file: rt.path.resolve(dir, profile.reference), from: 'reference', ...(profile.origin === 'designed' ? { at: 0 } : {}) });
   if (record.seconds <= most + 0.05) return rel;
   // A clip of several speakers has less room for each: the same sample, cut shorter, beside it.
   const shorter = rel.replace(/\.wav$/, '.' + most + 's.wav');

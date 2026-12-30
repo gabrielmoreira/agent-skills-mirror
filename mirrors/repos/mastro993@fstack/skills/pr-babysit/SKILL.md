@@ -10,7 +10,7 @@ compatibility: Needs the gh CLI (authenticated), git, jq, python3, a checkout of
 
 A calling skill's rules win over these.
 
-**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered.
+**Ready** means open and not a draft, checks green, approved or no review required, no review requested or changes requested, mergeable and up to date, and every thread answered. In a repository with no CI, the project's own checks passing on the head count as green.
 
 The watch ends at the stopping point the user names, such as "until it's green" or "when CI finishes". With none named, it goes on past ready until the PR is merged or the user says stop. When the PR is closed without merging, say so, change nothing on it, and keep watching in case it is reopened. When the user only asked to be told, report and change nothing.
 
