@@ -37,6 +37,8 @@ HarmonyOS 可选 App 内 Linux 客体运行时：基于嵌入 `libdsh_linux.so` 
 
 ## 六件不可变资产构建与运行时打包
 
+Linux 是可选组件。提供本机 Linux 的 HAP 必须同时包含下列六件资产和原生库 `libdsh_linux.so`。`build-hap.sh --distribution` 只选择分发配置，不会补入 Linux 资产。控制器创建时只检查安装清单和原生库是否存在。缺件时首次查询便返回 `unavailable` 和 `ERR_OHOS_LINUX_ASSETS_UNAVAILABLE`，拒绝删除已有数据，仍允许关闭自动恢复。完整清单校验留到开启时进行，校验不通过也会在下载前报告该错误。
+
 构建机通过 `tooling/ohos/build-linux-assets.py` 生成 6 个普通文件（严禁子目录/链接），由 `compose-runtime.py --linux-assets <dir>` 校验并纳入 `runtime/ohos/linux/assets/`（单文件压缩/展开均限 512 MiB，清单 ≤ 64 KiB）：
 
 | 文件 | 角色 |

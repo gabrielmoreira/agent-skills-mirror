@@ -22,11 +22,12 @@ The owner reads what you write. A setting name, a setting value or an internal s
 | fallback reviewer | the backup judge, who steps in when the judge cannot start |
 | quick | quick jobs, a fast demo of an idea or a deadline wrap up |
 | overnight | working through the night, one child per idea |
-| UNREVIEWED | no judge looked at it |
+| UNREVIEWED | UNREVIEWED (no completed final review recorded) |
+| mockup review | UNREVIEWED (skipped by design) |
 | fill clock | working for the whole time you asked for, not stopping early |
 | judge round | the judge looks, you fix, a fresh judge looks again. A normal run has one look at everything, and a second when the first was not clean. A longer review looks at the code, then the UI and UX, and last asks if it is ready to ship |
-| grind | the judge looks, you fix, and a fresh judge looks again, for as long as it takes until one says it is ready to ship |
-| cook | one sentence in, a finished product out: it works out what the product needs, builds it, and goes on until a judge says it is ready to ship |
+| grind | the judge looks, you fix, and a fresh judge looks again, until ready, three ship tests without improvement, 15 rounds or too little time |
+| cook | one sentence in, a finished product out: it works out what the product needs, builds it, and stops when a judge says it is ready, three ship tests in a row bring no improvement, 15 review rounds finish or too little time remains |
 | receipt, proof | the short proof at the end of a fix or a feature: what was tried, before and after, and what was not checked |
 | adhd | a short back and forth, a few lines and one question at a time |
 | solo | the whole run done by the model in this chat alone, with no helpers and no second model. It checks its own work in writing at every step, and says nobody else looked |
@@ -57,10 +58,10 @@ Say "max effort" or "high effort". Never say `reasoning_effort` or `effort=max`.
 | `polish.passes` N | N rounds of polish on the look and feel |
 | `polish.judge` true | another model checks each round of polish |
 | preset lite | the usual setup, written down so a grind or an overnight run stays light too |
-| preset medium | the middle setup: 2 rounds of polish with a judge in each, up to 3 rounds of judging, 3 features built ahead. At most 5 judge looks a run |
-| preset full | the long setup, which a grind and an overnight run use: 3 rounds of polish with a judge in each, up to 5 rounds of judging, 5 features built ahead. At most 8 judge looks a run |
+| preset medium | the middle setup: 2 rounds of polish with a judge in each, up to 3 rounds of judging, 3 features built ahead. Up to 5 calls before extra grind rounds |
+| preset full | the long setup, which a grind and an overnight run use: 3 rounds of polish with a judge in each, up to 5 rounds of judging, 5 features built ahead. Up to 8 calls before extra grind rounds |
 | plan Pro, Max, Ultra | the standard setup for that Claude plan, from `references/plans.md` |
-| preset standard | the usual setup: 1 round of polish, up to 2 rounds of judging, nothing built ahead. At most 2 judge looks a run |
+| preset standard | the usual setup: 1 round of polish, up to 2 rounds of judging, nothing built ahead. Up to 2 calls before extra grind rounds |
 | `polish.dudPasses` N | N extra rounds when the first try felt flat |
 | `depth.predictedFollowups` with `depth.max` N | builds the N features you will probably ask for next, each easy to remove |
 | `variants.parallel` false | versions of one idea are built one after another |
@@ -75,7 +76,7 @@ Say "max effort" or "high effort". Never say `reasoning_effort` or `effort=max`.
 | `watchdog.mode` `off` | no nudges |
 | `review.enabled` false | no judge, every project says so |
 | `verify.enabled` false | no property checks, every project says nothing was verified |
-| `review.grind` true | judging goes on after the usual rounds until a judge says it is ready to ship |
+| `review.grind` true | judging can extend to 15 rounds and stops after three ship tests with no improvement |
 | `review.timeoutMinutes` N | the judge gets N minutes |
 
 ## Stages
@@ -98,7 +99,9 @@ Say "max effort" or "high effort". Never say `reasoning_effort` or `effort=max`.
 |---|---|
 | must not break | the one thing that must not break |
 | core | a quick first try of the riskiest part |
-| polish pass | a round of polish |
+| polish pass | a round of work on look and feel |
+| ledger | list of checks and evidence |
+| stale | the code changed after this check ran |
 | matrix | the screen size check |
 | triage | going through the judge's findings one by one |
 | depth | the extra features you will probably ask for next |

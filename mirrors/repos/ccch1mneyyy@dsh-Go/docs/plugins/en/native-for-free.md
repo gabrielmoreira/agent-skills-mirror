@@ -27,7 +27,7 @@ Every field shows on a host whose dsh-go bridge serves `/dsh-go/v1/plugin-config
 
 ## dsh-ui blocks
 
-When the model writes a ` ```dsh-ui ` block, the app draws it natively; the web UI shows code. It understands the first 10 [components](components.md) (not the six plugin-only ones); keep it ≤ 4 KiB and 40 nodes (long output is slow). Good for "draw a chart when it helps", e.g. in your plugin's skill:
+When the model writes a ` ```dsh-ui ` block, the app draws it natively. The web UI shows code. Static cards support ten basic components. Live cards also support tables, inputs and plots. See [Plugin panels and chat cards](components.md) for the differences. Aim for 4 KiB and 40 nodes or fewer in a static card to keep generation fast. For example, a plugin skill can ask for a chart like this.
 
 ~~~markdown
 To compare numbers, output a chart in a ```dsh-ui block: {"type":"chart","kind":"bar","categories":[…],"series":[{"values":[…]}]}

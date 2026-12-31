@@ -33,7 +33,6 @@ Check whether the MemPalace capability is enabled in the project settings (print
 1. Run the command below. Start every shell that uses `GSD_WS` with its `GSD_WS="…"` assignment: `--ws <name>` when this run's arguments or your prompt name a workstream and the whole name matches `^[A-Za-z0-9][A-Za-z0-9._-]*$`, empty only when neither names one; otherwise stop.
 
    ```bash
-   _GSD_SHIM_NAME="gsd-tools.cjs"; _GSD_RUNTIME_ROOT="${RUNTIME_DIR:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"; GSD_TOOLS="${_GSD_RUNTIME_ROOT}/gsd-core/bin/${_GSD_SHIM_NAME}"; _gsd_at() { for _p; do if [ -f "$_p" ]; then GSD_TOOLS="$_p"; return 0; fi; done; return 1; }; _gsd_main() { _G="$(git -C "$_GSD_RUNTIME_ROOT" worktree list --porcelain 2>/dev/null | LC_ALL=C sed -n '1s/^worktree //p')"; [ -n "$_G" ] || return 1; for _h in "" /.claude /.codex; do _gsd_at "$_G$_h/gsd-core/bin/$_GSD_SHIM_NAME" && return 0; done; return 1; }; _gsd_id_ok() { case "$("$1" runtime-identity --raw 2>/dev/null || true)" in '{"packageName":"@opengsd/gsd-core"'*'}') return 0;; *) return 1;; esac; }; _gsd_homes() { set -- "${CLAUDE_CONFIG_DIR:-$HOME/.claude}" "${ANTIGRAVITY_CONFIG_DIR:-$HOME/.gemini/antigravity}" "$HOME/.gemini/antigravity-ide" "$HOME/.gemini/antigravity-cli" "${AUGMENT_CONFIG_DIR:-$HOME/.augment}" "${CLINE_CONFIG_DIR:-$HOME/.cline}" "${CODEBUDDY_CONFIG_DIR:-$HOME/.codebuddy}" "${CODEX_HOME:-$HOME/.codex}" "${COPILOT_CONFIG_DIR:-${COPILOT_HOME:-$HOME/.copilot}}" "${CURSOR_CONFIG_DIR:-$HOME/.cursor}" "${HERMES_HOME:-$HOME/.hermes}" "${KILO_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/kilo}" "${KIMI_CONFIG_DIR:-$HOME/.config/agents}" "$HOME/.agents" "${KIMI_CODE_HOME:-$HOME/.kimi-code}" "${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}" "${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}" "${QWEN_CONFIG_DIR:-$HOME/.qwen}" "${TRAE_CONFIG_DIR:-$HOME/.trae}" "${WINDSURF_CONFIG_DIR:-$HOME/.codeium/windsurf}" "${ZCODE_CONFIG_DIR:-$HOME/.zcode}" "${GROK_AGENTS_HOME:-$HOME/.agents}"; for _h; do _gsd_at "$_h/gsd-core/bin/${_GSD_SHIM_NAME}" && return 0; done; return 1; }; if _gsd_at "${_GSD_RUNTIME_ROOT}/gsd-core/bin/${_GSD_SHIM_NAME}" "${_GSD_RUNTIME_ROOT}/.claude/gsd-core/bin/${_GSD_SHIM_NAME}" "${_GSD_RUNTIME_ROOT}/.codex/gsd-core/bin/${_GSD_SHIM_NAME}" || _gsd_main; then gsd_run() { node "$GSD_TOOLS" "$@"; }; elif _gsd_homes; then gsd_run() { node "$GSD_TOOLS" "$@"; }; elif unset -f gsd_run; _G="$(command -v gsd_run)"; [ -n "$_G" ] && _gsd_id_ok "$_G"; then GSD_TOOLS="$_G"; gsd_run() { "$GSD_TOOLS" "$@"; }; else echo "ERROR: gsd-tools.cjs not found at $GSD_TOOLS and no identity-proving gsd_run is on PATH. Run: npx -y @opengsd/gsd-core@latest --claude --local" >&2; exit 1; fi; GSD_IDENTITY_STATUS=unverified; _gsd_id_ok gsd_run && GSD_IDENTITY_STATUS=ok; export GSD_IDENTITY_STATUS; [ "$GSD_IDENTITY_STATUS" = ok ] || echo "WARNING: \"$GSD_TOOLS\" did not prove it is @opengsd/gsd-core - it is either a different package or an @opengsd/gsd-core older than the runtime-identity verb. See docs/how-to/diagnose-a-foreign-gsd-tools.md" >&2; if [ -n "${CLAUDE_ENV_FILE:-}" ] && [ -n "${GSD_TOOLS:-}" ]; then printf "export PATH='%s':\"\$PATH\"\n" "${GSD_TOOLS%/*}" >> "$CLAUDE_ENV_FILE" 2>/dev/null || true; fi
    : "${GSD_WS?}"
    gsd_run query config-get --all ${GSD_WS:+--ws=${GSD_WS##* }}
    ```
@@ -57,9 +56,9 @@ This step uses `onError: skip` at `plan:pre` so recall never blocks planning.
 
 ## Step 2 -- Resolve wing, mode, and transport
 
-1. **Wing.** Use `config.mempalace.wing` if non-empty; otherwise derive it from `config.project_code`; otherwise fall back to the repository directory name.
-2. **Mode.** Read `config.mempalace.memory_mode` (`augment`, `kg_backend`, or `replace`; default `augment`). This setting determines how authoritative the palace is during recall:
-   - `augment`: the palace is an *additional* layer; read native memory (`.planning/graphs/`, `STATE.md`) as well and treat the palace as supplementary.
+1. **Wing.** Use `config.mempalace.wing` if non-empty. Otherwise derive it from `config.project_code`. Otherwise fall back to the repository directory name.
+2. **Mode.** Read `config.mempalace.memory_mode` (`augment`, `kg_backend`, or `replace`, default `augment`). This setting determines how authoritative the palace is during recall:
+   - `augment`: the palace is an *additional* layer. Read native memory (`.planning/graphs/`, `STATE.md`) as well and treat the palace as supplementary.
    - `kg_backend`: for knowledge-graph facts, query the palace's temporal KG *first as the primary source*, and fall back to `.planning/graphs/` when the palace is unreachable. Non-KG drawer recall remains additive.
    - `replace`: resolve recall *through the palace as the source of truth*, and consult native artifacts only as a fallback when the palace is unreachable.
    In every mode, an unreachable palace degrades to native memory so recall never blocks (`onError: skip`).
@@ -68,7 +67,7 @@ This step uses `onError: skip` at `plan:pre` so recall never blocks planning.
 
 ## Step 3 -- Retrieve (read-only)
 
-All calls in this step are side-effect-free. On any error or timeout, stop retrieving and write whatever was gathered (or the stub); never raise an error. This skill reads only the palace, whereas GSD's planner reads native memory (`.planning/graphs/`, `STATE.md`) regardless. Under `kg_backend` or `replace`, an unreachable palace falls back to native memory automatically. Reflect that fallback in the stub (Step 4) rather than implying memory is unavailable.
+All calls in this step are side-effect-free. On any error or timeout, stop retrieving and write whatever was gathered (or the stub). Never raise an error. This skill reads only the palace, whereas GSD's planner reads native memory (`.planning/graphs/`, `STATE.md`) regardless. Under `kg_backend` or `replace`, an unreachable palace falls back to native memory automatically. Reflect that fallback in the stub (Step 4) rather than implying memory is unavailable.
 
 1. **Wake up** (low token cost, approximately 600–900 tokens):
    - Interactive: read the wing identity or summary, then call `mempalace_search`.
@@ -76,7 +75,7 @@ All calls in this step are side-effect-free. On any error or timeout, stop retri
 2. **Targeted search:**
    - Interactive: call `mempalace_search(query=<topic>, wing=<wing>)`.
    - Headless: run `mempalace search "<topic>" --wing <wing>`.
-3. **Knowledge-graph facts** (when `config.mempalace.mirror_kg !== false`; the registry default is true, so an absent key means enabled): call `mempalace_kg_query` or `mempalace_kg_timeline` for relevant decisions and validity windows. Under `augment`, the palace KG *supplements* GSD's native `.planning/graphs/`; combine both rather than treating the palace as the sole source. Under `kg_backend` or `replace`, the palace KG is the *primary* graph source. Query it first and use `.planning/graphs/` only as a fallback when the palace is unreachable.
+3. **Knowledge-graph facts** (when `config.mempalace.mirror_kg !== false`): The registry default is true, so an absent key means enabled. Call `mempalace_kg_query` or `mempalace_kg_timeline` for relevant decisions and validity windows. Under `augment`, the palace KG *supplements* GSD's native `.planning/graphs/`. Combine both rather than treating the palace as the sole source. Under `kg_backend` or `replace`, the palace KG is the *primary* graph source. Query it first and use `.planning/graphs/` only as a fallback when the palace is unreachable.
 4. **Deduplicate** the returned drawers and facts, and keep the top results.
 
 ## Step 4 -- Write MEMORY-RECALL.md
@@ -110,7 +109,7 @@ _MemPalace unavailable at recall time — falling back to GSD native memory (`.p
 
 ## Anti-Patterns
 
-1. DO NOT let any MemPalace error fail the step; recall uses `onError: skip`.
-2. DO NOT write to the palace from this skill; recall is read-only and capture is handled by a separate skill.
-3. DO NOT paste raw search output into the file; distill it into decisions, patterns, and surprises with provenance.
+1. DO NOT let any MemPalace error fail the step. Recall uses `onError: skip`.
+2. DO NOT write to the palace from this skill. Recall is read-only and capture is handled by a separate skill.
+3. DO NOT paste raw search output into the file. Distill it into decisions, patterns, and surprises with provenance.
 4. DO NOT skip the config gate.

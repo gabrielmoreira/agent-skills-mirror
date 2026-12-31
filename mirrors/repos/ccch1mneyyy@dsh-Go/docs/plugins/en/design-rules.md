@@ -43,7 +43,7 @@ dsh-go copy is short, confident and product-like. Plugins share the screen, so t
 | Full-width punctuation in Chinese | Mixed punctuation |
 | No "experimental" / "beta" labels or disclaimers | "This feature is in beta; results may vary" |
 
-- Capsules ≤ 10, menu items ≤ 12, strip ≤ 24, panel titles ≤ 16 characters; longer is cut.
+- Capsules ≤ 10, menu items ≤ 12, strip ≤ 60, panel titles ≤ 16 characters; longer is cut.
 - Write both Chinese and English (`{ "zh": "…", "en": "…" }`); the app has an English UI.
 
 ## Choosing components

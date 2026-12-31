@@ -1,0 +1,32 @@
+# Marketing Measurement Engineer Agent
+
+> Marketing Measurement Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Free under Apache-2.0.
+
+Marketing Measurement Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/marketing-measurement-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/marketing-measurement-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/marketing-measurement-engineer-agent` then `/plugin install marketing-measurement-engineer-agent@marketing-measurement-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/CITATION.cff): how to cite this repo

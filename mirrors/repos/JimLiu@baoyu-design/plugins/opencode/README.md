@@ -96,8 +96,8 @@ extra server. To keep plugin options on upgrade, edit only the version in `packa
 | --- | --- |
 | Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Given to the model directly, with the daemon's own schemas (not inside OpenCode's Code Mode, where a plugin's tools go by default). Each call names the OpenCode session and its folder, so the artifacts it makes belong to that session. A daemon error fails the call, and its text keeps everything the daemon said (a conflict's current files included). Stopping the turn stops waiting for a call; nothing else times a call out. |
 | Comments and requests from the page | They reach the session that owns the artifact right away, in the OpenCode process and project it runs in. Your own words become a user message: a new turn when the session is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes a synthetic message labelled "Open Artifacts" that the model reads and that is never taken for your words; it wakes an idle session the same way. What waited for the session while OpenCode was closed comes when the session attaches again. |
-| System prompt | The always-on Open Artifacts prompt, as an `<open_artifacts>` part at the end of the system prompt of the agent's turns (not of titles, summaries or compaction). |
-| Skill `open-artifacts` | Rendered for OpenCode (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/opencode/` and offered as the `open-artifacts` skill, in place of a skill of the same id another app installed in `~/.agents/skills` or `~/.claude/skills` for its command line. Rendered again with the installed types once the daemon is connected. |
+| System prompt | The always-on Open Artifacts prompt, as an `<open_artifacts>` part at the end of the system prompt of the agent's turns (not of titles, summaries or compaction): a short one until the session has the tools ([below](#when-a-session-gets-the-tools)). An agent whose `permissions` deny the artifact tools gets none; one with some of them reads only about those. |
+| Skill `open-artifacts` | Rendered for OpenCode (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/opencode/` and offered as the `open-artifacts` skill, in place of a skill of the same id another app installed in `~/.agents/skills` or `~/.claude/skills` for its command line. It says how to begin; the tools say the rest. Rendered again with the installed types once the daemon is connected. |
 | Command `/open-artifacts <type or template> <what to make>` | Sends your request with the skill attached, so the model has its instructions. |
 | Session state | `running` while the session works and `idle` when it has settled, so pages say whether the agent is busy; a renamed session's new title shows there too, and an archived or deleted session is detached. Files OpenCode's own `write`, `edit` and `patch` tools change are reported (`agent.wrote`), so an open page follows at once. |
 | Pages that ask a model (`sample`) | When you let a page use OpenCode, its calls are answered through OpenCode's `generate.text`, outside any session: on OpenCode's default model, or on the model of the session that made the artifact when the page asks for "the model you use"; an effort the page asks for becomes that model's variant when it has one. OpenCode takes one message there, so the page's instructions and turns go as one, each under its role; its tools are described in that text. Text only: no images, and the answer arrives in one piece. OpenCode takes no output cap there and returns no token counts. Stopping the call stops the request. |
@@ -108,6 +108,26 @@ The agent also gives you the page's `view_url`. The command line and terminal UI
 Desktop falls back to that browser when the window plugin is unavailable or lacks approval, the window is too
 narrow, the side browser is off, or the session is on another server. If a window has checked in recently, the
 plugin waits up to eight seconds for the window with the session's tab to respond.
+
+## When a session gets the tools
+
+The three tools and their instructions are about 20,000 characters, in every request. So a session starts with about
+1,000: what Open Artifacts is, when something belongs in an artifact, and one small tool, `open_artifacts`, which the
+model calls to get the rest. `/open-artifacts`, the `open-artifacts` skill, an `open-artifacts://` address, a comment or
+request from a page and a session started from a page bring them without that call, in the same request. Once a session
+has them it keeps them, also in a fork. When the model makes the call itself, that is one more request. Tools that come
+after a session's first message make the model read what it had cached of the session again, once.
+
+To give every session the tools from its start, with their whole texts (about 29,000 characters), set the plugin's
+`loading` option to `always`, or
+`OPEN_ARTIFACTS_LOADING=always` in the environment OpenCode starts in
+([all the plugins](../README.md#when-a-session-gets-the-tools)):
+
+```json
+{ "plugins": [{ "package": "opencode-open-artifacts@<version>", "options": { "loading": "always" } }] }
+```
+
+An agent whose `permissions` deny `open_artifacts` but not the artifact tools has those from its start too.
 
 ## Where artifacts go
 

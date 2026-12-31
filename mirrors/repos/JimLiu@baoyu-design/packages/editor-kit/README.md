@@ -37,6 +37,7 @@ Pure entry (`src/`):
 | `collab/collab.ts` | `createCollab`: the glue between comments, history and the Shell (chrome report, commands, the right-hand panel, Esc and comment-mode keys). |
 | `collab/pins.ts` | Camera math for comment pins and cards. |
 | `collab/pin-face.ts` | Numbered pins: `authorColors(name, agent, present?)`, `pinColors(thread, present?)`, `pinBadgeText(n)`, `pinBadgeWidth(n)`, `pinBadgeColors(resolved)`, `pinWidth(n)`, `pinTooltip`, `threadNumber`, `pinBox(point, viewport, width?)`. |
+| `collab/card-width.ts` | How wide the comment cards are: the width the person gave them (`useCardWidth`, kept in the browser) and where a moved edge goes. |
 | `annotate/` | The annotation tools (see [Annotation tools](#annotation-tools)): `AnnotateSurface`, `createAnnotate` (made by `createComments`), the marks' model and history, geometry and hit-testing, drawing (`drawMarks`), what marks touch (`touchTargets`, `readFreehand`), the picture (`pictureBox`, `composePicture`) and their words (`ANNOTATE_WORDS`). |
 | `merge.ts` | `mergeLines(base, ours, theirs, { adjacent })`: three-way line merge. `adjacent: 'conflict'` (slides) refuses changes on touching lines; the default `'merge'` (design system) takes both. |
 | `find.ts` | `occurrences`, `excerpt`, `stepIndex`, `createFind(adapter)`, `highlightText`, `clearFindHighlights` (CSS Custom Highlight API). |
@@ -94,7 +95,8 @@ Token helpers for installed design systems (`styleDeclarations`, `styleTag`,
   (stored for the agent), `state` (`ok`/`moved`/`detached`/`orphaned`),
   `stateNote`, `reveal`, `notify`, `agentName`, `onModeChange`, `noun`,
   `maxThreads`, `place` (the thing a thread is on and the units of its numbers, merged into `location` as `target` and
-  `space`), and `annotate` (an `AnnotateSurface<A>`: comment mode gets the annotation tools).
+  `space`), `annotate` (an `AnnotateSurface<A>`: comment mode gets the annotation tools), and `sendChoiceOf` (the
+  artifact that keeps its own "Send to agent" choice for new comments; without it they share one).
 - **`HistoryAdapter<P>`** (`P`: a loaded preview). `loadPreview(history, n)`
   reads version `n`; optional `notify` and `noun`.
 - **`PresenceAdapter<S>`** (`S`: what the editor publishes besides the

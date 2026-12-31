@@ -85,9 +85,14 @@ refuses the write). See [Settings](../../docs/settings.md).
 
 ## What it adds
 
-- `mcp.json`: the `Artifact`, `ArtifactData` and `ArtifactComments` tools (stdio, through the local daemon);
-- `skills/open-artifacts/`: the skill, carrying the daemon;
-- `hooks/hooks.json`: SessionStart, UserPromptSubmit and Stop.
+- `mcp.json`: the `Artifact`, `ArtifactData` and `ArtifactComments` tools (stdio, through the local daemon). What the
+  tools say about themselves is short ([as in every plugin](../README.md#when-a-session-gets-the-tools)): Codex cuts a
+  longer description and leaves out what a longer list of arguments says about each one, so `OPEN_ARTIFACTS_LOADING=always`
+  changes nothing here. Codex cuts a plugin's instructions too, so they begin with a still shorter text: the main rules, the current permission and the installed types;
+- `skills/open-artifacts/`: the skill, carrying the daemon. It says how to begin; the tools say the rest as it is needed
+  ([in steps](../README.md#when-a-session-gets-the-tools)). Its description, which is in every request, is short;
+- `hooks/hooks.json`: SessionStart, UserPromptSubmit and Stop. Codex gives its model `/open-artifacts …` as you typed it;
+  UserPromptSubmit adds that it asks for an artifact, and with which call to begin.
 
 On Windows, all three hooks use `commandWindows`. Node reads `PLUGIN_ROOT` directly from the environment, so the
 same command works in PowerShell and `cmd.exe`, even when the plugin path contains spaces. Codex sets this variable

@@ -31,6 +31,10 @@ A video in which a clip speaks is then heard as a whole: `popost video speech-ch
 (priced first; `readback` with a transcriber does the same) reports words said twice, lines missing or cut off and
 words no line has, each with its second, segments and fix (video-sound.md, "Does the finished video say the script
 once"). Its errors are fixed in the project and the video rendered again before anything else is reviewed.
+Note that `speech-check` verifies spoken words (ASR) only, never speaker timbre or accent: whenever the project uses a
+user-supplied voice reference (`voices.json`), listen to the rendered speech side by side with the user's reference
+voice sample before marking `audio` as `passed`, and verify each speaker actually kept their timbre and accent rather
+than reverting to a generic default voice.
 
 **A re-make is as long as its reference.** `check`, `preflight` and `render` hold a project made from a reference
 to the reference's length (without the end card or platform mark the template left out): more than 10% longer or

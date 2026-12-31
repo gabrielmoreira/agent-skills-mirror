@@ -1,6 +1,6 @@
 import {motionReview} from './b6-camera.mjs';
-import os from 'node:os';
 import fs from 'node:fs';
+import {pythonFor} from './b-environment.mjs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {ROOT,FFMPEG,FFPROBE,probe,run,json,sha,hashFile,save} from './autopilot-core.mjs';
@@ -112,8 +112,7 @@ export function studioRange(command,args,duration){
 }
 
 export async function studio(command,args,option){
-  const local=path.join(os.homedir(),'.local','share','directing-stickman-videos','b6','venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
-  const python=option('--python',process.env.B6_PYTHON||(fs.existsSync(local)?local:'python3'));
+  const python=option('--python',pythonFor('B6'));
   const invoke=(argv,font)=>{
     const exporting=argv[0]==='preview'||argv[0]==='render';
     const runner=exporting?path.join(ROOT,'scripts/b6_studio_export.py'):path.join(base,'studio.py');

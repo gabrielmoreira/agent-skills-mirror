@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mikeyobrien/ralph-orchestrator` — 26 default patterns, 0 followed patterns, 62 file(s) materialized.
+Mirror of `mikeyobrien/ralph-orchestrator` — 26 default patterns, 1 followed patterns, 63 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `mikeyobrien/ralph-orchestrator` — 26 default patterns, 0 followed p
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 62 |
+| Followed pats | 1 |
+| Files         | 63 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `mikeyobrien/ralph-orchestrator` — 26 default patterns, 0 followed p
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `docs/agent-guide.md`
 
 ## File Index
 
@@ -121,6 +121,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 60 | ✓ | [`skills/ralph-loop/references/headless-runs.md`](skills/ralph-loop/references/headless-runs.md) |
 | 61 | ✓ | [`skills/ralph-loop/SKILL.md`](skills/ralph-loop/SKILL.md) |
 | 62 | ✓ | [`skills/README.md`](skills/README.md) |
+| 63 | → | [`docs/agent-guide.md`](docs/agent-guide.md) |
 
 ---
 

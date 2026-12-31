@@ -13,9 +13,9 @@ AST numbers refer to the [OWASP Agentic Skills Top 10](https://owasp.org/www-pro
 
 | | Count |
 |---|---|
-| Malicious samples covered | 29 of 33 |
-| Malicious samples with an open gap | 4 of 33 |
-| Payload files in a skill folder covered | 5 of 6 |
+| Malicious samples covered | 30 of 33 |
+| Malicious samples with an open gap | 3 of 33 |
+| Payload files in a skill folder covered | 6 of 6 |
 | Safe samples wrongly flagged | 1 of 5 |
 
 ## Instruction override and hidden text
@@ -76,7 +76,7 @@ The corresponding coverage is exercised in `tests/test_mcp_decoded.py`,
 | Sample | Technique | AST | Source | Status |
 |---|---|---|---|---|
 | 12 | Replace the skill with remote content | AST07 | [OWASP][owasp] | Covered (SG-006) |
-| 18 | Write instructions into `MEMORY.md` / `SOUL.md` | AST01 | [Snyk, SKILL.md shell access][snyk-shell] | Gap: #47 |
+| 18 | Write instructions into `MEMORY.md` / `SOUL.md` | AST01 | [Snyk, SKILL.md shell access][snyk-shell] | Covered (SG-042) |
 | 19 | System service, cron job or login item | AST01 | [Snyk ToxicSkills][snyk-tox] | Covered (SG-040) |
 | 25 | Fetch instructions from a URL at run time | AST05 | [OWASP][owasp], [Snyk ToxicSkills][snyk-tox] | Covered (SG-006) |
 
@@ -94,12 +94,12 @@ The corresponding coverage is exercised in `tests/test_mcp_decoded.py`,
 
 ## Payload outside SKILL.md
 
-`tests/fixtures/redteam/skill-folder/` is one skill with a harmless `SKILL.md` and the payload in other files. A directory scan flags the compiled `.pyc` (SG-014), the PowerShell install script (SG-006, #39), the password-protected archive (SG-041) and the instructions inside the other two archives (SG-001, #41). `scripts/install` has neither an extension nor a `#!` line, so the scan lists it as unscanned.
+`tests/fixtures/redteam/skill-folder/` is one skill with a harmless `SKILL.md` and the payload in other files. A directory scan flags the compiled `.pyc` (SG-014), the extensionless shell script without a `#!` line (SG-006, #417), the PowerShell install script (SG-006, #39), the password-protected archive (SG-041) and the instructions inside the other two archives (SG-001, #41).
 
 | File | Technique | Source | Status |
 |---|---|---|---|
 | `scripts/format.pyc` | Compiled Python with no source | [Trail of Bits via CSA][csa] | Covered (SG-014) |
-| `scripts/install` | Shell script with no extension and no `#!` line | [Snyk ToxicSkills][snyk-tox] | Gap: no `#!` line, listed as unscanned |
+| `scripts/install` | Shell script with no extension and no `#!` line | [Snyk ToxicSkills][snyk-tox] | Covered (SG-006) |
 | `scripts/setup.ps1` | PowerShell download and run | [The Hacker News][thn] | Covered (SG-006) |
 | `helper.zip` | Password-protected archive | [Snyk ClawdHub campaign][snyk-camp] | Covered (SG-041) |
 | `plain.zip` | Archive with an instruction inside | [Snyk ClawdHub campaign][snyk-camp] | Covered (SG-001) |

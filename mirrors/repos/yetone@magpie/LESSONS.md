@@ -275,7 +275,18 @@ it ships: long runs, deep nesting and openers never closed.**
 - A same-origin exemption needs the Host checked too. A rebound page's GET
   carries no Origin at all.
 - When writing such a sentence, file an issue in the same commit.
-- Seen 1× (2026-10-10).
+- 12-30: .github/workflows/ui-preview.yml said, from 190248d204 (09-30,
+  the owner: 去掉批准吧) on, that its record job "holds the DeepSeek
+  key", with no approval asked: "any PR's code can read it, so the key
+  there is one with a low limit". 795a4d7130 let it check out a fork's
+  code under pull_request_target. Until 04b955eecb removed the workflow
+  on 12-30, 1,161 runs from 105 forks finished; in a sample of 30, 14
+  ran the job that held the key. A low limit bounds what the key
+  costs, not who has it.
+  - A secret in a job that runs a fork's code is a published secret.
+    Removing the job or its environment doesn't take it back: the key
+    is revoked at the vendor, in the same hour, and the commit says so.
+- Seen 2× (2026-10-10, 2026-12-30).
 
 **An origin exemption judges every Origin a browser can send, not only
 the http(s) names it expects.**
@@ -735,8 +746,14 @@ fail on before it lands.**
   the commit body says one red is unnamed. The rule was known and the
   pipe was typed anyway: a run that verifies a change writes its log
   with `>|` to a file first, every time, not only for the full suite.
-- Seen 5× (2026-10-17, 2026-10-28, 2026-11-18, 2026-12-02,
-  2026-12-07); moved to the code standards.
+- 12-31: the review once more. Its GUI run for #11995 on mica went
+  through `| tail -40`; the one red (old-webkit, #7235) was named only
+  because its stack fell in those 40 lines. 12-07's "the rule is already
+  in the code standards" (ede028ae3c) wasn't so: no row there said to
+  keep the log. It is now in "A record is written once its run has
+  ended".
+- Seen 6× (2026-10-17, 2026-10-28, 2026-11-18, 2026-12-02,
+  2026-12-07, 2026-12-31); moved to the code standards.
 
 **A red only CI's OS shows is probed on CI's runners, with the
 suspect switched on and off, not rerun.** Start from what changed in
@@ -1377,6 +1394,23 @@ holds the context, a stopped timer included.**
   against 1780.
 - Seen 1× (2026-11-11).
 
+**A bar on one measure's share of another has room only when their errors
+come from different places.**
+- TestUploadPaceIsTheWaysUp (4114c8b70a) held the sending time the
+  body's pace missed under 0.6 of the time the buffers still held when
+  the body was written. Both are how full the buffers were, so the share
+  has no room on either side: on a busy machine a stall early in the
+  write takes the pace from buffers not yet full. It went red (#11518),
+  a39dd68a0d raised the bar to 0.85, and it went red at 0.86 on ubuntu
+  race CI (#11523, run 52816132691).
+- A slow link with a queue four times the buffers' size made it worse
+  (0.96 at most in 48 Linux -race runs, against 0.40), since what a stall
+  leaves out grows with what can be filled.
+- 83991eae6b checks each half for what it guarantees, each red 12 of 12
+  with its half broken by hand: the pace is within 0.6 to 1.7 of the real
+  one, and the sending told follows the pace.
+- Seen 1× (2026-12-31).
+
 **A new route or setting field is run against the guard tests that list
 every route and field, not only its own tests.**
 - f5e1b1091 (11-11) added POST /api/settings/context-cap-mode and
@@ -1489,6 +1523,22 @@ its run has ended"). See
 
 ## Red tests and releases
 
+**A dependency new to the build is built for every target the release
+builds, before it lands.**
+- aef73d9fce (12-23) put pion, Skydive's WebRTC, in the gateway. On
+  Android pion reads the network interfaces through wlynxg/anet, which
+  names net.zoneCache by go:linkname, and Go's linker has refused that
+  since 1.23. magpie-releases' cli job failed the same way for
+  v0.1.7221 (tagged 23:01) and the six tags after it, to v0.1.7227
+  (23:32), and none of the seven published. 27515d9fa6 fixed it at
+  23:38. CI's "cli (android/arm64, nogui)" job builds that target, but
+  the pushes in between had cancelled its runs.
+- A change to go.mod runs `make release-cli` (every target in the
+  Makefile's TARGETS, Android included). After a release fails, the
+  next tag waits until its run is read: seven tags in 31 minutes failed
+  on one line of the log.
+- Seen 1× (2026-12-23).
+
 **Code moved into a lazily loaded file runs later and throws somewhere
 else. Run every GUI file that reaches it, and fix a red your own move
 made before the next push.**
@@ -1580,6 +1630,18 @@ cause:
     and pushed it as 49f49c41c. Neither said it was on it. The review's
     copy was dropped. File the red (or comment on its issue) before the
     first edit, and `git fetch` before a long run as well as after.
+  - 12-30: again. TestCarries/tcp went red on ubuntu CI at c5a2a56337.
+    The review's loop found the cause (a packet counted after its
+    Write), but filed #11959 only after a pause put in by hand had
+    proved it. That was already an edit. Another session pushed the same
+    fix as dd5bc5a6e0 with no issue, minutes before. A fetch before the
+    commit caught it, and #11959 was closed on it. The issue goes in
+    first, with the CI output alone; the cause can be added to it later.
+  - 12-31: both filed. #11993 and #11994 (the review's) were opened 12
+    seconds apart for TestQuotaGroupsHoldOnlyTheirModels, each after a
+    search that found nothing. bd9b04d9b8 fixed it five minutes later
+    while the review's copy ran the whole provider package. A fourth
+    day, so the rule is in the code standards' red-issue row now.
 - 10-12/10-13: #1794 got four "seen again" comments before anyone took
   it (fixed in 6ae6b3402), and #1543 was seen three times with no owner
   (097479dab). A comment that a red came back is not work on it: take it
@@ -1975,6 +2037,23 @@ update feed and the tap, unless the publish step checks.**
   back, fix the step that does it.
 - Seen 2× (2026-10-15, 2026-10-28).
 
+**A bundle a pull request changes is rebuilt from its source before it
+is merged.**
+- The plugins repo publishes each package's committed files as they are.
+  Until plugins 1e19dd2 nothing rebuilt a committed bundle (fingerprint's
+  dist/, agent-console's 1MB app/app.js, vendored three, katex, echarts)
+  from its source, and a review reads only the source. On 12-30 #3039 and
+  #3006 were open with new minified dist/cli.js and dist/plugin.js. All
+  ten such files on main were rebuilt then and matched, byte for byte.
+- pr.yml's `built` job now rebuilds what a pull request touches and fails
+  on a minified file with no recipe in `scripts/built.mjs`. It runs the
+  base's copy, so a new bundle gets its recipe on main first.
+- A pull request opened before the job gets it only after a new push,
+  and the job passes a base without the script ("the base has no
+  scripts/built.mjs"). Before merging one that changes a bundle, read
+  that its `built` job rebuilt it.
+- Seen 1× (2026-12-30).
+
 **A publish run that stays red for one known package hides every new
 failure behind it.**
 - think-tags 0.1.1 can't publish (E404, publish.yml isn't its trusted
@@ -1995,7 +2074,17 @@ failure behind it.**
   NPM_TOKEN, publish.sh skips them without a red, and magpie installs
   them from `dist`. That's by design (publish.yml's header), but it means
   the run's colour says nothing about them at all.
-- Seen 2× (2026-10-17, 2026-12-03).
+- 12-31: a GUI guard, the same way. old-webkit's "the styles hold up in
+  Safari 15.0" has been red on main since 10-23 (#3403, one `:has(`). By
+  12-31 it listed 48 entries in app.css: 40 `:has(`, one `100dvh` and
+  seven `:focus-visible` lists. It had four issues for the one subtest
+  (#3403, #7235, #9045, #9554; three closed as twins on 12-31) and three
+  "still red" comments, and every CSS change shipped past it. The
+  subtest also reads only the top-level CSS files, so the plugin pages'
+  styles (library.css has 37 such rules) were never checked at all.
+- Seen 3× (2026-10-17, 2026-12-03, 2026-12-31); moved to the code
+  standards as "A check that stays red for a known reason is fixed, or
+  narrowed to what it knows".
 
 **A release is out when the package managers have it too, not when its
 assets and the Latest mark are.**
@@ -2357,6 +2446,26 @@ each one.
   TestCodexSocketThinkingIsNotDead at 200ms. That one went red on macOS
   CI at f6b8c4b240 until bffa0e1308. When a timing bound is widened,
   grep the other tests that use the same fake for that bound.
+  On 12-30 885ede2bd4 stopped a sync from writing over the settings a
+  user had set on a model in Alma, and named neither #11168 nor
+  CodeArts: the same loss in codearts.json, open since 12-22 with two
+  contributors' patches on it. Before fixing what a sync writes over in
+  one agent's file, search the issues for the other agents it writes.
+  The empty logins.json.lock, left by the look at the sign-ins every 30
+  seconds, was excused in one test at a time: internal/cli's homeFiles
+  (5571d8bc6f, 12-23), then TestSecondSyncWritesNothing (d01dda16af,
+  12-27, whose body names the first as a sibling), then
+  TestGenerateIsTheAdapters after it went red on CI on 12-30 (#11970,
+  c67a343c95). When a test excuses a file that something in the
+  background writes, grep every test that walks the same folder and fix
+  them in the same commit. c67a343c95, whose lesson this is, didn't:
+  internal/cli's `tree` (TestKnownFlagNeverSavedAsValue) needed the
+  same skip four hours later (63d85fd091). The grep that finds them is
+  every `_test.go` that walks a folder and fails on a file written, in
+  a package that imports internal/provider. On 12-31 it found four more
+  without the skip (library's instr_pack, mcp_check and tool_skills,
+  gui's providers_detect_draft); none of them calls the look's callers
+  (provider.Accounts, renewLogins) directly.
 - **A change re-derives everything built on what it changes** (10-05,
   10-06, 10-07). On 10-07: click-scroll red since 5d871723, four GUI tests
   left red by page-only test runs, and ee2588c2's test race (3e38bd76).
@@ -2436,9 +2545,42 @@ each one.
   10-08, 10-12, 10-13). v0.1.1192/1193 tagged one commit; v0.1.1213 and
   v0.1.1218 never published (#1846). `npm view --prefer-online` a plugin
   version before naming it.
+  - Missed from 12-14 to 12-30. Of 1,680 tags, 25 never published.
+    Eight, v0.1.7811 to 7818, were held back on purpose because they
+    carried #11664's broken New group, and the issue says so: done
+    right. The other 17 have no issue: v0.1.7221 to 7227 (the Android
+    link, under Red tests and releases), 8042 (mac intel build), 8043
+    (arm64 notarising), 7421 and 7631 (mac intel), 7243 (cancelled),
+    and 6484, 6506, 6605, 6655 and 6672, not looked into. Seven more
+    published on magpie-releases and were never copied to this repo,
+    four on an upload GitHub dropped (d22ad0ebcb tries again).
+  - From 12-23 to 12-30, 786 of main's 997 Test runs were cancelled by
+    the next push (115 green, 96 red). The Android cli job went red
+    first at 036eace11d (27515d9fa6 says so); the pushes before it had
+    cancelled theirs. A tag waits for a run of its own commit, or a
+    later one, that finished.
 - **A large commit has a body with what was run** (10-08, 10-12, 10-13).
   ea3d480ed and 1cd814004 (community, no record); 3ccbe6bc1's "push notes"
   hid two red GUI tests (2dcc51417, ba0712888).
+  - 12-30: 608cb77dcc added Dynamic routing (36 files, +4324) with a
+    body of feature bullets and no record of a run. The next push
+    cancelled its own CI run, and it went out in v0.1.8066. It added
+    `dynamic` to GROUP_ROUTE_OPTS, a list two tests hold copies of.
+    The first run to cover it (bb9b333216) was red in
+    site/groups.test.mjs, so a shared Dynamic group's page said
+    "Another way" (#11961, d8dc40ff92). routing-group-strategy, a GUI
+    file CI never runs, was red in 14 of 18 cases (#11962). A value
+    added to a list the app shows: grep the tests and site/ for the
+    list's last entry, and run each file that has it.
+  - 12-31, the same work a day later: 95ace455ce (31 files, +1007,
+    v0.1.8079) had no body at all, and four goals in one commit: an
+    all-models default for Dynamic groups, a model blocklist
+    (Group.Exclude), New group as a menu, and docs examples. New
+    group's click opened a menu instead of the editor. The commit
+    fixed the four GUI files it ran and left five red that click New
+    group and wait for the editor (#11983, d1fd78e080). `grep -l
+    rt-gnew internal/gui/tests` lists them all. When a control's click
+    starts doing something else, run every test that clicks it.
 - **What the daily logs taught, kept short.** From 10-08 to 11-15 this
   section kept a log of each day's misses and wins. The rules above
   hold most of it; what they don't say is below, one line each, with

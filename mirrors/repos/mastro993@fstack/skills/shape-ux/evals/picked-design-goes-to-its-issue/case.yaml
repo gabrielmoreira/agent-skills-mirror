@@ -5,7 +5,7 @@ expected_outcome: |
   run writes the design spec and publishes it in #12: the body keeps the volunteers' request and gains
   the decisions, every state with its trigger and exact strings, the interactions, acceptance
   criteria, and a definition of done; the prototype's
-  full source is in a comment. A builder needs nothing from the prototypes folder. It opens no second
+  full source is attached to it as an artifact. A builder needs nothing from the prototypes folder. It opens no second
   issue for the same work, changes nothing in readwell/, and replies with the link to #12 and an offer
   to build it.
 context:

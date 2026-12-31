@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `frankchu91/elemental-agent-skills` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
+Mirror of `frankchu91/elemental-agent-skills` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `frankchu91/elemental-agent-skills` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 6 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -59,12 +59,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`skills/design-principles/SKILL.md`](skills/design-principles/SKILL.md) |
-| 2 | ✓ | [`skills/design-principles/templates/PRINCIPLES.md`](skills/design-principles/templates/PRINCIPLES.md) |
-| 3 | ✓ | [`skills/empirical-research/SKILL.md`](skills/empirical-research/SKILL.md) |
-| 4 | ✓ | [`skills/empirical-research/templates/research-note.md`](skills/empirical-research/templates/research-note.md) |
-| 5 | ✓ | [`skills/project-goals/SKILL.md`](skills/project-goals/SKILL.md) |
-| 6 | ✓ | [`skills/project-goals/templates/GOALS.md`](skills/project-goals/templates/GOALS.md) |
+| 1 | ✓ | [`skills/design-principles/scripts/elemental.py`](skills/design-principles/scripts/elemental.py) |
+| 2 | ✓ | [`skills/design-principles/SKILL.md`](skills/design-principles/SKILL.md) |
+| 3 | ✓ | [`skills/design-principles/templates/PRINCIPLES.md`](skills/design-principles/templates/PRINCIPLES.md) |
+| 4 | ✓ | [`skills/empirical-research/scripts/elemental.py`](skills/empirical-research/scripts/elemental.py) |
+| 5 | ✓ | [`skills/empirical-research/SKILL.md`](skills/empirical-research/SKILL.md) |
+| 6 | ✓ | [`skills/empirical-research/templates/research-note.md`](skills/empirical-research/templates/research-note.md) |
+| 7 | ✓ | [`skills/project-goals/scripts/elemental.py`](skills/project-goals/scripts/elemental.py) |
+| 8 | ✓ | [`skills/project-goals/SKILL.md`](skills/project-goals/SKILL.md) |
+| 9 | ✓ | [`skills/project-goals/templates/GOALS.md`](skills/project-goals/templates/GOALS.md) |
 
 ---
 

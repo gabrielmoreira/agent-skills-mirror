@@ -1,4 +1,4 @@
-# Sending a doc to WeChat, Feishu or Google Docs
+# Sending a doc to WeChat, Feishu, Google Docs or your blog
 
 [中文](send.zh-CN.md)
 
@@ -7,6 +7,8 @@ A [doc](types/docs.md) can go from Open Artifacts into
 - the **drafts of a WeChat Official Account**, text, pictures and cover included, for you to look over and publish there;
 - **Feishu** or **Lark**, as a new doc in your own space or a folder you choose;
 - **Google Docs**, as a doc in your Drive, which a later send can update;
+- **your own blog or website**, as a draft or a public post, which a later send can update. The site has to speak Micropub, as
+  WordPress does with a plugin; a site of your own can [add it](integrating/blog-endpoint.md);
 - **a program of your own**, which gets the doc as a file ([how to write one](integrating/send-program.md)).
 
 Each place is a **send target**. You set one up once, then send to it from the doc's page. It is one way: what someone
@@ -18,7 +20,7 @@ changes on the other side does not come back.
    apps** lists the services you have not set up yet: **Connect** opens Settings with that service chosen, and **Add a
    target…** opens it for a program of your own.
 2. Choose the target. Pick the tab, check the title, and fill in what the target asks for (for WeChat: author, summary,
-   cover, original link, whether comments are open and for whom).
+   cover, original link, whether comments are open and for whom; for a blog: summary, tags, cover and whether to publish).
 3. When this doc was sent there before, choose between updating that one and making a new one. Feishu always makes a new
    one.
 4. Send. The panel shows each step, and at the end the link and what did not come along. You can close it meanwhile, or
@@ -32,6 +34,7 @@ From a terminal:
 open-artifacts send <artifact> --to <target>
 open-artifacts send <artifact> --to <target> --tab "Part 2" --title "A shorter title" --new
 open-artifacts send <artifact> --to <target> --field author=Lin --field cover=cover.png --field fansOnly=true
+open-artifacts send <artifact> --to my-blog --field tags="notes, writing" --field publish=true
 ```
 
 ### Ask your agent to send it
@@ -46,7 +49,7 @@ nothing is published, and you check and publish it there. It can set all that th
 (a picture of the doc, or one it made or has as a file), original link, comments. When the doc was sent there before, it
 updates that draft, or makes a new one if you say so.
 
-To Feishu, Google Docs or a program of your own, an agent sends only once you let it. Turn on **Let agents send here** for
+To Feishu, Google Docs, a blog or a program of your own, an agent sends only once you let it. Turn on **Let agents send here** for
 that target, in **Settings → Send targets** or at the end of its form on the Export page. From then on the agent sends there
 itself when you ask it to. It is off for every target until you turn it on, and you can turn it off again. Changing the
 target to another account or program turns it off too. In a terminal of your own:
@@ -87,7 +90,7 @@ WeChat takes no links to other sites and only some formatting, so a few things c
 | A link to another site | Its words with a number, and the address in a list at the end. Links to other WeChat articles and albums stay; when WeChat refuses one (the article was deleted, say), the address is written after the words instead. |
 | A chart, a diagram, an SVG, a cropped picture | A PNG on white. Charts and drawings are drawn large (usually 2160 pixels wide), as WeChat itself shows pictures at 1080 at most. This needs Chrome on your computer; without it they are left out. |
 | Other pictures | Uploaded to WeChat, made smaller when they are over 1 MB or wider than 2160 pixels. |
-| A video | Its still picture and its address. |
+| A video | A YouTube video: its still picture and its address. A video you uploaded: its name. WeChat takes videos on its own site only. |
 | A code block in Mermaid or LaTeX | A picture of the diagram or formula, drawn as large as a chart. This needs Chrome on your computer too; without it, or when the source has a mistake, the source is sent. |
 | A formula in a sentence | A picture in the same place in the line, as large as the words around it and in their colour. It needs Chrome too; without it, the LaTeX is sent. |
 | A code block in CSV or Markdown | A table, or formatted text. |
@@ -156,15 +159,96 @@ The sign-in is only for files that Open Artifacts made. It cannot see the rest o
 Google turns a Word file of up to 50 MB into a doc. **An update** replaces the text of the same doc, so its link stays the
 same. If someone edited it since your last send, you are asked first. If it is in the trash or deleted, send a new one.
 
+## A blog or website
+
+A doc can become a post on a site that speaks [Micropub](https://www.w3.org/TR/micropub/), an open standard for posting to
+your own site. WordPress does with two plugins, and Indiekit and Micro.blog do
+([what is known of them](integrating/blog-endpoint.md#sites-that-speak-micropub-already)). For a site you made yourself, hand
+[Adding an endpoint to your site](integrating/blog-endpoint.md) to your coding agent. A site that is only built from files, with
+no server, can use [a program of your own](integrating/send-program.md) instead.
+
+### Connect your site
+
+1. Get two things from the site: the address of its Micropub **endpoint**, and a **token** that may add and change posts and
+   upload files.
+2. In Open Artifacts, open **Settings → Send targets → Add a target**, choose **Blog or website**, and paste both. The address
+   has to be `https`; `http` works for this computer only.
+3. Press **Test**. It says the site's name, where pictures and files go, and whether the site keeps drafts. It leaves nothing
+   there. Whether the token may post shows only when you send.
+
+Some sites take files at another host, which then gets the token too. The test shows that host. When it changes later, the send
+stops until you have looked and tested again.
+
+### What the form asks
+
+| Field | |
+| --- | --- |
+| Title | The doc's title, unless you change it |
+| Summary | The first words of the text, unless you write one |
+| Tags | Separated by commas |
+| Cover | A picture of the doc or a file. It can be left out |
+| Address name | The end of the post's address. The site picks one when it is empty |
+| Blog | Which blog it goes to, when the token has several |
+| Publish at once | Off until you turn it on, for each new post again |
+
+A site can say which of these it uses, and ask for more of its own, such as a series. The form then shows just those.
+
+### Drafts and publishing
+
+A new post goes there **as a draft**, unless you turn on **Publish at once**. What that means depends on the site:
+
+- **It says that it keeps drafts**: the post waits there, and the link opens it where the site can show it to you.
+- **It says that it keeps none**: nothing is sent until you turn on **Publish at once**.
+- **It says nothing**, as WordPress does although it keeps drafts: the form warns you that the post may be public at once. Open
+  it after the first send and look.
+
+An update never publishes a post or takes it back. Do that on the site.
+
+### Update a post
+
+Sending the doc again updates the same post, and its address stays. Pictures and videos that did not change are not uploaded
+again. If the post was **changed there since** your last send, you are asked before it is replaced. That may be no more than
+that you published it, or changed a tag: many sites count this as a change. If the post is gone, send a new one.
+
+### What arrives
+
+The text goes there without colours, fonts and sizes, so that it looks like the rest of your site. The site gets it as HTML and
+as Markdown and uses the one it wants.
+
+| In the doc | In the post |
+| --- | --- |
+| Headings | Headings. If the text has some of the first level, all go one level down: the first is the post's title. |
+| Bold, italic, strikethrough, code, links | The same |
+| Colours, fonts, sizes, alignment | Not sent |
+| A highlight | A highlight in HTML, plain words in Markdown |
+| A picture | Uploaded to the site, with its description and caption, made smaller when the site asks for that: 2 MB and 2160 pixels wide unless it says otherwise |
+| A chart, a diagram, a formula, an SVG, a cropped picture | A picture. This needs Chrome on your computer |
+| A video you uploaded (MP4, WebM) | The file goes along and plays in the post (in Markdown it is a link). It is sent as it is, not made smaller. When the site refuses it, its name stays in the text, and the result says so |
+| A YouTube video | Its still picture and a link |
+| A code block | A code block with its language |
+| Checkboxes | Checkboxes |
+| A table | A table. Markdown has no merged cells: the text is in the first of them, the others are empty |
+| Footnotes | Footnotes |
+| A date, a mention, a dropdown | Its words |
+| Links within the doc | The words, without the link |
+| A table of contents, comments, open suggestions, unfinished sections | Not sent |
+
+Your site may clean the HTML and take out more. If a picture cannot be uploaded, the send stops before the post is made.
+Pictures that were uploaded by then stay on the site.
+
 ## What stays on this computer
 
-- **Keys** are in `send.json` in the Open Artifacts home folder (`~/.agents/open-artifacts`), and **sign-ins** in
-  `send-tokens.json`. Only your user account may read them. Settings shows at most the last four characters of a key.
-- You can write `${NAME}` in place of a key: it is then read from that environment variable and not kept in the file.
+- **Keys** are in this computer's own key store when it has one (the keychain on a Mac), and `send.json` in the Open
+  Artifacts home folder (`~/.agents/open-artifacts`) names them; else they are in that file
+  ([where your keys are kept](settings.md#where-your-keys-are-kept)). **Sign-ins** are in `send-tokens.json`. Only your
+  user account may read these files. Settings shows at most the last four characters of a key.
+- You can write `${NAME}` in place of a key: it is then read from that environment variable and not kept here.
 - **What was sent**, for the next update, is in `send/`: the title, what you filled in and the doc's id at the service. It
   is not in the artifact's folder, so it does not go along when you share or pack that.
 - The doc goes straight from this computer to the service (or through your own proxy). No server of ours is in between,
   and nothing about it is counted in the [statistics](statistics.md).
+- **A blog's token** goes to two addresses only: the endpoint you gave, and the one the site says it takes files at. A redirect
+  is never followed.
 - Removing a target deletes its keys, its sign-in and its records. What was sent stays at the service. For Google and
   Feishu you can also take the app's access away in your account there.
 
@@ -174,14 +258,16 @@ same. If someone edited it since your last send, you are asked first. If it is i
 | --- | --- |
 | **The address is not on the allow-list** (WeChat) | Add the address it shows to API IP 白名单, then try again. |
 | **The keys were not accepted** | Copy them again. An AppSecret that was reset or frozen no longer works. |
+| **The token was not accepted** (a blog) | Copy it again. If it is right, it may lack a permission: adding posts, changing them, or uploading files. |
+| **The address is not a Micropub endpoint**, or it points somewhere else (a blog) | Check the endpoint's address in Settings. The home page of the site is not it. A slash too many at the end can be enough; the message shows where the address points. |
 | **The account may not use this** (WeChat 48001) | Look under the account's API permissions on the developer platform. Drafts and pictures have to be allowed, which depends on the kind of account and whether it is verified. |
 | **The app lacks a permission** (Feishu) | Add the three permissions, publish a version of the app, then sign in again. |
 | **The Google Drive API is not turned on** | Turn it on in the project of your client, wait a minute, and try again. |
 | **You are not signed in**, or the sign-in has ended | Sign in again in Settings. With Google, every 7 days means that the app is still in testing. |
 | **A cover is needed** (WeChat) | Choose a picture. |
-| **Too long**, or too large | Shorten it, or send one tab at a time. |
+| **Too long**, or too large | Shorten it, or send one tab at a time. For a file a blog does not take, raise the site's limit for uploads: PHP's is 2 MB until someone changes it. |
 | **The one from last time is gone** | It was published or deleted. Send a new one. |
-| **It was changed there since** (Google) | Look at it first. Then replace it all the same, or send a new one. |
+| **It was changed there since** (Google, a blog) | Look at it first. Then replace it all the same, or send a new one. |
 | **The folder is not there** (Feishu) | Check the folder in Settings, and that you may add files to it. |
 | **The connection broke, and it may have arrived all the same** | Look at the service before you send again, or you may have it twice. Open Artifacts does not repeat it by itself. |
 | **Too many calls** | Wait a minute. When the day's calls are used up, wait until tomorrow. |

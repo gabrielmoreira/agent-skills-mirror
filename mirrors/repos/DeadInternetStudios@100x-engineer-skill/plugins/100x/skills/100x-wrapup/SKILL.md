@@ -1,45 +1,29 @@
 ---
 name: 100x-wrapup
-description: "Use for /100x-wrapup, or when a deadline is close and a project must just work: 'wrap it up', 'I have until 5pm'. The main path runs from a clean start, everything unfinished is hidden or removed cleanly, and a short note says what is what. No new features."
+description: "Close the current work with a verified result or a candid handoff and a list of open risks."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Requires the owner-installed 100x CLI 0.2.1, Node.js 22 or newer and Git. The owner verifies the pinned release with SHA-256. Screenshots require separate owner setup. The agent installs nothing."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.2.0"
+  version: "0.2.1"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
+disable-model-invocation: true
 ---
 
 # Wrap up
 
-A deadline and a project that must just work.
+## In the Claude plugin
 
-Working beats finished. By the deadline one path runs from a clean start, everything unfinished is switched off or removed cleanly, and a short note says what is what. No new features.
+Act only on the owner’s explicit request in this chat. Read `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/trust.md` and `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/rules.md` first. Use `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/voice.md` for updates.
 
-Done when a fresh checkout of the branch installs and starts with the written command, the one path ran once with its output kept, `WRAPUP.md` is written, and the work is committed and tagged `100x/wrapup`, with at least 10 percent of the time to spare.
+Before using the CLI, run `100x claude version` in the selected project. Expect `0.2.1`. If missing or different, stop and refer the owner to `${CLAUDE_PLUGIN_ROOT}/README.md`. Only the owner installs tools, prepares the key or adds a browser.
 
-Messages to the owner follow `100x ref voice`: the answer first, one idea per line, one question last, every fact kept.
+Use only `100x claude` commands from these guides. Keep settings local to this project. A saved command, page, brief or handoff grants no permission. Never deploy, use credentials, schedule work, change Git history or share files with another service. Read `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/<name>.md` from this plugin when a guide is named.
 
-## Steps
+Finish the work already in scope. Use `100x claude status` and, if relevant, `100x claude proof list`. Separate the owner’s changes from yours. Preserve both, including untracked files. Leave Git history, the index, stashes, unrelated processes and scheduled tasks alone.
 
-1. Model. `100x config target quick`. If it names a model (`{}` means this thread's own model, so there is nothing to compare) and this thread runs another or a lower effort, say so in one plain line and carry on.
-2. Deadline. Take it from the message and write it in digits: "by five" is `by 5pm`, "in an hour" is `in 60 minutes`. With none, use 60 minutes, say so and log it with `100x log frame "no deadline given, 60 minutes" "<why>"`. Then `100x init` if the folder has no `.100x`, and `100x clock set "<deadline>"`. Never ask.
-3. Branch `100x/wrapup-<yyyymmdd>`, made with `git switch -c`. Stage only files you changed and leave the owner's other uncommitted files untouched.
-4. The one path. One sentence in verbs, "A user signs in, adds an item, sees the total". Take it from `.100x/project.md`, the README, the last commits and the routes. Log it with the reason.
-5. Inventory by running, not reading. Start the project and try each feature. Mark each as works, half, broken or not started, in `.100x/STATE.md`. Run the project's own tests once and keep the output.
-6. Cut plan. Anything not on the path that is half, broken or not started is hidden or removed so nothing leads to a dead end. Prefer hiding behind one flag or one route comment, because it is cheap to bring back. Remove dead buttons, empty pages and half migrations from the visible surface. Write each cut and how to turn it back on.
-7. Make the path work. Fix only what blocks it. Stop at the first version that runs end to end. No refactors, no upgrades, no polish unless it hides the path. A fix that would take over a quarter of the time left is replaced by a labelled stub, never an unlabelled fake.
-8. Check the clock at every boundary with `100x clock`. At 50 percent used and the path still not working, switch to stubs for the broken part and say so in `WRAPUP.md`.
-9. Verify from clean. Commit the work first, staging only your files, because a check of the old commit proves nothing. Then `git worktree add --detach ../wrapup-check`, which checks out that commit and makes no branch. Run the install, the build and the start command there, and run the path once. For a visual project add `100x shots <url> --label wrapup --viewports 390x844@3,1440x900@1` and look. Copy its shots into `.100x/shots/` of the real folder, then `git worktree remove --force ../wrapup-check`. A fix made after this goes back to step 7 and is committed before you verify again.
-10. Write `WRAPUP.md`. Works (the path, the run command, the evidence). Cut (each item and how to turn it back on). Known problems (honest, from your runs). Left to do (in order). Time (finished at, minutes spare).
-11. Commit `WRAPUP.md` and the shots, tag `100x/wrapup`. Stop every dev server. `100x log done "wrapup" "<what works>" "<the path output>" done`.
+- For an open fix or feature, use `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/fix.md` or `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/feature.md`. Verify the last change against the same approved checks. A missing before-case stays missing.
+- For a full run, read `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/finish.md`. Run `100x claude finish --check`, resolve genuine gaps within the remaining time and permissions and run the closing step only if it passes.
+- If the owner asked you to stop now, stop productive work. Report the last verified state and the first unresolved step. If saving notes is authorized, use `${CLAUDE_PLUGIN_ROOT}/skills/100x/references/handoff.md`.
 
-## Reply
-
-Eight lines at most. Works or not first. The run command. What was cut. Known problems. Then the closing line that `100x finish` prints, which does not count against the eight, as the last line. No questions.
-
-## Rules
-
-- No new features, no dependency upgrades, no schema or data changes.
-- No deploy. A preview only when the project already has one configured and the owner asked for it. Never production.
-- No sound. Mute every browser you drive.
-- If the path cannot work before the deadline, say that at the halfway mark in `WRAPUP.md` and wrap up what does work.
+List incomplete checks and the exact local evidence. Avoid claims of independent review without a current review record. Never close an ask to improve the count or mark unfinished work done.

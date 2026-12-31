@@ -61,8 +61,8 @@ OpenCode 用自带的 Bun 直接运行服务端插件的 TypeScript。Desktop �
 | --- | --- |
 | 工具 `Artifact`、`ArtifactData`、`ArtifactComments` | 以 daemon 自己的参数 schema 直接交给模型（不放进 OpenCode 的 Code Mode；插件的工具默认放在那里）。每次调用都带上 OpenCode 的会话和它的文件夹，做出的作品归这个会话。daemon 返回错误时调用失败，错误文本保留 daemon 说的全部内容（冲突时包括文件的当前内容）。停止这一轮就停止等待；除此之外调用不设超时。 |
 | 页面上的评论和请求 | 立刻送到拥有该作品的会话，经由它所在的 OpenCode 进程和项目。你本人的话作为用户消息：会话空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为标着 "Open Artifacts" 的合成消息交给模型，不会被当作你说的话；会话空闲时同样会被唤醒。OpenCode 关着时发给会话的消息，在会话再次 attach 时送达。 |
-| 系统提示词 | 常驻的 Open Artifacts 提示词，作为 `<open_artifacts>` 一段，放在 agent 每一轮系统提示词的末尾（不加到标题、摘要和压缩里）。 |
-| Skill `open-artifacts` | 按 OpenCode 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/opencode/`，作为 `open-artifacts` skill 提供；别的应用为命令行装在 `~/.agents/skills` 或 `~/.claude/skills` 里的同名 skill 会被它取代。连上 daemon 后按已安装的类型重新渲染。 |
+| 系统提示词 | 常驻的 Open Artifacts 提示词，作为 `<open_artifacts>` 一段，放在 agent 每一轮系统提示词的末尾（不加到标题、摘要和压缩里）；会话拿到工具之前是一段短的（[见下](#会话什么时候拿到工具)）。`permissions` 不让用作品工具的 agent 不带这一段；只能用其中几个时，只讲能用的那几个。 |
+| Skill `open-artifacts` | 按 OpenCode 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/opencode/`，作为 `open-artifacts` skill 提供；别的应用为命令行装在 `~/.agents/skills` 或 `~/.claude/skills` 里的同名 skill 会被它取代。它只写怎样开始，其余由工具给出。连上 daemon 后按已安装的类型重新渲染。 |
 | 命令 `/open-artifacts <类型或模板> <要做什么>` | 把你的要求连同这个 skill 一起发出，模型拿到它的说明。 |
 | 会话状态 | 会话工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙；会话改名后页面上也是新标题，会话归档或删除后就 detach。OpenCode 自己的 `write`、`edit` 和 `patch` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 | 向模型提问的页面（`sample`） | 你允许页面使用 OpenCode 后，它的调用由 OpenCode 的 `generate.text` 回答，不进任何会话：用 OpenCode 的默认模型；页面要"你在用的模型"时，用做出这个作品的会话所用的模型；页面要的思考强度，在该模型有同名 variant 时作为它的 variant。OpenCode 在这里只收一条消息，所以页面的说明和各轮对话合成一条，每段标明角色；页面的工具也在这段文字里描述。只有文字：不收图片，回答一次整段到达。OpenCode 在这里不收输出上限，也不返回 token 用量。停止调用就停止这次请求。 |
@@ -70,6 +70,18 @@ OpenCode 用自带的 Bun 直接运行服务端插件的 TypeScript。Desktop �
 | 从页面开新会话 | 作品页面上的 "New session in OpenCode" 在存放该作品的项目里开一个会话，用你选的模型：OpenCode 里能调用工具的聊天模型，模型的 variant 作为思考强度，起初选中 OpenCode 的默认模型。 |
 
 agent 也会把作品的 `view_url` 给你。命令行和终端界面使用系统浏览器。窗口插件不可用或未获授权、窗口太窄、侧边浏览器已关闭或会话在其他服务器上时，Desktop 也会用系统浏览器打开作品。如果最近有窗口连接，插件最多等 8 秒，让显示该会话标签页的窗口应答。
+
+## 会话什么时候拿到工具
+
+三个工具和它们的说明约 20,000 个字符，每次请求都要带。所以会话开始时只带约 1,000 个字符：Open Artifacts 是什么、什么时候该做成作品，以及一个小工具 `open_artifacts`，模型调用它就能拿到其余的。`/open-artifacts`、`open-artifacts` skill、`open-artifacts://` 地址、页面发来的评论和请求，以及从页面开的新会话，不用这次调用，在同一次请求里就带上它们。会话拿到以后一直保留，fork 出来的会话也有。模型自己调用时多一次请求。会话中途才拿到工具时，模型会把已经缓存的内容重读一次。
+
+要让每个会话一开始就有这些工具，并带上完整的说明（约 29,000 个字符），把插件的 `loading` 选项设为 `always`，或在启动 OpenCode 的环境里设置 `OPEN_ARTIFACTS_LOADING=always`（[全部插件](../README.md#when-a-session-gets-the-tools)）：
+
+```json
+{ "plugins": [{ "package": "opencode-open-artifacts@<version>", "options": { "loading": "always" } }] }
+```
+
+`permissions` 不让用 `open_artifacts`、但允许作品工具的 agent，也是一开始就有。
 
 ## 作品放在哪里
 

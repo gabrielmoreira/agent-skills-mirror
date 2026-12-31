@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 4 followed patterns, 8 file(s) materialized.
+Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 8 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 4 follo
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 4 |
-| Files         | 8 |
+| Followed pats | 8 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,9 +51,13 @@ Mirror of `LearningCircuit/local-deep-research` — 26 default patterns, 4 follo
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `docs/decisions/0024-record-design-intent.md`
 - `docs/developing/experiments.md`
 - `tests/performance/README.md`
 - `docs/performance/scifact.md`
+- `docs/decisions/0022-maintaining-and-retiring-legacy-components.md`
+- `docs/retirements.md`
+- `docs/decisions/0023-removing-unused-code.md`
 - `src/local_deep_research/security/egress/README.md`
 
 ## File Index
@@ -62,14 +66,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`.claude/skills/upgrade-test/SKILL.md`](.claude/skills/upgrade-test/SKILL.md) |
-| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 4 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 5 | → | [`docs/developing/experiments.md`](docs/developing/experiments.md) |
-| 6 | → | [`docs/performance/scifact.md`](docs/performance/scifact.md) |
-| 7 | → | [`src/local_deep_research/security/egress/README.md`](src/local_deep_research/security/egress/README.md) |
-| 8 | → | [`tests/performance/README.md`](tests/performance/README.md) |
+| 1 | ✓ | [`.claude/skills/ldr-unused-code/SKILL.md`](.claude/skills/ldr-unused-code/SKILL.md) |
+| 2 | ✓ | [`.claude/skills/upgrade-test/SKILL.md`](.claude/skills/upgrade-test/SKILL.md) |
+| 3 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 5 | ✓ | [`docs/decisions/0002-pre-commit-hook-reviews.md`](docs/decisions/0002-pre-commit-hook-reviews.md) |
+| 6 | ✓ | [`docs/decisions/0015-rekey-lock-architecture.md`](docs/decisions/0015-rekey-lock-architecture.md) |
+| 7 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 8 | → | [`docs/decisions/0022-maintaining-and-retiring-legacy-components.md`](docs/decisions/0022-maintaining-and-retiring-legacy-components.md) |
+| 9 | → | [`docs/decisions/0023-removing-unused-code.md`](docs/decisions/0023-removing-unused-code.md) |
+| 10 | → | [`docs/decisions/0024-record-design-intent.md`](docs/decisions/0024-record-design-intent.md) |
+| 11 | → | [`docs/developing/experiments.md`](docs/developing/experiments.md) |
+| 12 | → | [`docs/performance/scifact.md`](docs/performance/scifact.md) |
+| 13 | → | [`docs/retirements.md`](docs/retirements.md) |
+| 14 | → | [`src/local_deep_research/security/egress/README.md`](src/local_deep_research/security/egress/README.md) |
+| 15 | → | [`tests/performance/README.md`](tests/performance/README.md) |
 
 ---
 

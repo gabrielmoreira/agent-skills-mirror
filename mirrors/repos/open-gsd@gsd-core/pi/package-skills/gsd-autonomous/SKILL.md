@@ -38,12 +38,12 @@ Optional flags:
 - `--to N`: Stop after phase N completes (halt instead of advancing to the next phase).
 - `--only N`: Execute only phase N (single-phase mode).
 - `--interactive`: Run `discuss` inline with interactive questions rather than auto-answering them, then dispatch planning and execution as background agents. This keeps the main context concise while preserving user input on decisions.
-- `--converge`: Run each phase's planning step through `gsd-plan-review-convergence` instead of `gsd-plan-phase`. This explicit flag overrides the configuration gate even when `workflow.plan_review_convergence` is `false`; the gate (`workflow.plan_review_convergence=true`) governs the standalone `gsd-plan-review-convergence` command. Without this flag, planning runs `gsd-plan-phase`.
+- `--converge`: Run each phase's planning step through `gsd-plan-review-convergence` instead of `gsd-plan-phase`. This explicit flag overrides the configuration gate even when `workflow.plan_review_convergence` is `false`. The gate (`workflow.plan_review_convergence=true`) governs the standalone `gsd-plan-review-convergence` command. Without this flag, planning runs `gsd-plan-phase`.
 - `--cross-ai`: Compatibility alias for `--converge`.
 
 When `--converge` or `--cross-ai` is set, reviewer selector flags supported by `gsd-plan-review-convergence` may be passed through: `--codex`, `--claude`, `--opencode`, `--ollama`, `--lm-studio`, `--llama-cpp`, `--all`, and `--max-cycles N`.
 
-Project context, the phase list, and state are resolved inside the workflow using init commands (`gsd-tools query init.milestone-op`, `gsd-tools query roadmap.analyze`). Upfront context loading is not required.
+Project context, the phase list, and state are resolved inside the workflow using init commands (`"__GSD_PI_ENGINE_ROOT__/gsd-core/bin/gsd_run" query init.milestone-op`, `"__GSD_PI_ENGINE_ROOT__/gsd-core/bin/gsd_run" query roadmap.analyze`). Upfront context loading is not required.
 </context>
 
 <process>

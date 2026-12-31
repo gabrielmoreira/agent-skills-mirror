@@ -110,6 +110,10 @@ export OA_APP_ORIGIN=http://nas.lan:4900 OA_CONTENT_ORIGIN='http://{id}.nas.lan:
 The DNS server must answer `nas.lan` and every `*.nas.lan` with the computer's address (dnsmasq:
 `address=/nas.lan/192.168.1.20` does both).
 
+[Page artifacts](hosting.md#page-artifacts) are off in this layout. `OA_SAME_SITE_PAGES=true` turns them on. On plain
+http that is the riskiest choice of all, and the site prints a warning at start-up: read
+[Page artifacts on one domain](hosting.md#page-artifacts-on-one-domain) first.
+
 **Expect** at [step 4](#4-start-the-site), the content line says so:
 
 ```
@@ -629,7 +633,11 @@ once in `docker compose logs host`.) The signing key is made in the volume's `ke
   Tailscale's own traffic is encrypted by WireGuard, but the rule is about the name, not the tunnel. A whole Tailscale
   set-up (MagicDNS has no wildcard names, so the artifacts would need `{id}.100-101-102-103.nip.io` with
   `OA_ALLOW_HTTP`) was not run here. `tailscale serve` with an https `*.ts.net` name gives only one host name, which is
-  not enough for the artifacts' wildcard.
+  not enough for the artifacts' wildcard. If your tailnet does give a machine wildcard names under its own, with a
+  certificate for them (`https://box.<tailnet>.ts.net` and `https://{id}.box.<tailnet>.ts.net`), that is
+  [one domain for both](hosting.md#one-domain-for-both) on https: set `OA_CONTENT_SAME_SITE=true`, and
+  `OA_SAME_SITE_PAGES=true` for [Page artifacts](hosting.md#page-artifacts-on-one-domain). The other machines of the
+  tailnet are on the same domain. This was not run on a real tailnet.
 
 ## If the site refuses to start
 

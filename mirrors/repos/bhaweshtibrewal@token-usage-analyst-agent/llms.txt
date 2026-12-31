@@ -1,0 +1,37 @@
+# Token Usage Analyst Agent
+
+> Token Usage Analyst Agent: AI token usage tracker, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools. Free under Apache-2.0.
+
+Token Usage Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/token-usage-analyst-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/token-usage-analyst-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [meter-spec.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/meter-spec.md): reference the skill loads on demand
+- [transcript-fields.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/transcript-fields.md): reference the skill loads on demand
+- [weekly-report.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/weekly-report.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/worked-example.md): reference the skill loads on demand
+- [usage_meter.py](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/scripts/usage_meter.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/token-usage-analyst-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/token-usage-analyst-agent` then `/plugin install token-usage-analyst-agent@token-usage-analyst-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/CITATION.cff): how to cite this repo

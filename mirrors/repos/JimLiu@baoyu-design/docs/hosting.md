@@ -17,7 +17,9 @@ This page explains how a site works and helps you pick where to run one. The ste
 >   public; whether a dashboard's data may be published.
 > - **One domain for both** (`OA_CONTENT_SAME_SITE=true`) is the person's decision, never yours. Offer a second name
 >   first (a second domain, `nip.io` on a LAN, `workers.dev` on Cloudflare). If there is none, show them
->   [what it weakens](#one-domain-for-both) and turn it on only after they say yes to that.
+>   [what it weakens](#one-domain-for-both) and turn it on only after they say yes to that. Running Page artifacts there
+>   (`OA_SAME_SITE_PAGES=true`) is a second decision of theirs: show them
+>   [what they accept](#page-artifacts-on-one-domain) first.
 > - Only the person can: add DNS records, sign in with the owner key, approve a computer, pay or accept a plan.
 > - Never print a secret (signing keys, the owner key, Link tokens, OAuth secrets). Say where it is stored instead.
 > - Ask before you create or delete a cloud resource, or anything that costs money.
@@ -75,7 +77,8 @@ The product and the code use different words for the same things. The guides use
   on the page; nothing is saved. A card's menu (**More actions**) has **Pin**, **Rename** (editors and owners),
   **Copy address**, **Share…**, **Move to** and **Move to trash** (owners): moving to the trash asks first and can be
   undone from the notice or from **Settings → Trash**. **New** has **New folder**: the page sorts artifacts into folders
-  ([Folders on a site](library.md#folders-on-a-site)), and **Move to** files one in a folder.
+  ([Folders on a site](library.md#folders-on-a-site)), and **Move to** files one in a folder. **Select** moves, pins or
+  trashes [several of your own](library.md#select-several-artifacts) at once.
 - A [rename](library.md#rename-an-artifact) from a card follows the same editing rules as a rename in the editor.
   For example, even the owner needs to unlock a locked document first.
 - An agent that cannot run Open Artifacts locally can use the site directly over **remote MCP** (`/mcp` on the site).
@@ -155,14 +158,16 @@ The guides show how to set it up: [LAN](hosting-lan.md#one-domain-for-both),
 **Settings → Types** shows site admins a read-only list of the built-in editors on this site. It includes each
 type's name and ID, even on an empty site. Other members have no Types section in this mode.
 
-[Page artifacts](#page-artifacts) and [published types](#published-types) are disabled for everyone, including
-admins. Setting `OA_TYPES_PUBLISH=admins` or allowing a [trusted portal](#embedding-an-artifact-in-a-portal)
-in `OA_FRAME_ANCESTORS` leaves that restriction in place.
+[Page artifacts](#page-artifacts) are off by default. The person who runs the site can turn them on with
+`OA_SAME_SITE_PAGES=true`, after reading [Page artifacts on one domain](#page-artifacts-on-one-domain).
+
+[Published types](#published-types) are disabled for everyone, including admins. Setting `OA_TYPES_PUBLISH=admins` or
+allowing a [trusted portal](#embedding-an-artifact-in-a-portal) in `OA_FRAME_ANCESTORS` changes neither.
 
 To see which built-in types an agent can use, ask it to call `Artifact {action: "list", scope: "types"}` on
-the [site's MCP server](connecting-agents.md#remote-mcp). To run Page artifacts or published types, use a different
-registrable domain for the content origin and leave `OA_CONTENT_SAME_SITE` unset. Keep the portal and the app on the
-same site for signed-in access.
+the [site's MCP server](connecting-agents.md#remote-mcp). To run published types, or Page artifacts without the risks
+of one domain, use a different registrable domain for the content origin and leave `OA_CONTENT_SAME_SITE` unset. Keep
+the portal and the app on the same site for signed-in access.
 
 ### What it weakens, and what the site does about it
 
@@ -241,6 +246,51 @@ noticing. On a LAN, prefer two names: `nip.io` for the artifacts needs nothing b
 **Signing keys.** A Node site whose app origin is on this computer or a private network makes its own signing key
 (`keys.json`), in either mode. Same-site mode changes nothing there: the key signs page addresses and share links,
 which no neighbour host can read.
+
+### Page artifacts on one domain
+
+In this mode [Page artifacts](#page-artifacts) are off. Whoever runs the site can turn them on, and then carries the
+risk:
+
+```dotenv
+OA_CONTENT_SAME_SITE=true
+OA_SAME_SITE_PAGES=true
+```
+
+Restart the site afterwards (on Cloudflare, put both in the Worker's `vars` and redeploy). `OA_SAME_SITE_PAGES` is
+`false` by default. It does nothing without `OA_CONTENT_SAME_SITE`: a site whose artifacts have a domain of their own
+always runs pages.
+
+**What you accept.** A page is HTML and JavaScript that a person or an agent wrote. Here it runs on the app's own
+domain, in the browser of everyone who opens it, and the site does not check what its code does. A page written to do
+harm can do everything the table above lists as remaining. Before you turn this on:
+
+- **Trust everyone who can write a page.** That is every member of the site, since anyone with an account can make or
+  upload one, and every editor of a page, including people who joined by an editor link. No setting keeps writing pages
+  to admins. Leave `OA_SIGNUP` at `invite` (the default), and set `OA_LINK_MAX_ROLE` to `viewer` or `commenter` if
+  links should never make someone an editor.
+- **Use https.** On plain http, a hostile page can sign a visitor in to the attacker's account, and what the visitor
+  writes there goes to the attacker. The site still starts, with a warning.
+- **Check what else uses the domain.** A page can read the cookies that other apps set for the whole domain without
+  `HttpOnly`, and can set cookies that those apps then receive.
+- **Leave `OA_PAGE_NETWORK` at `self`** (the default) unless your pages need other sites. The browser then also blocks
+  a page's fetches, images, frames and forms to the app, before the app has to refuse them.
+
+People can use a page without being able to write it. When a page declares that viewers may write some of its data
+(a `db` rule with `write: "view"`), a viewer can vote or tick off a list, and cannot change the page's code. Share such
+pages with the viewer role.
+
+**What still protects the app.** Each person's page runs on a host name of its own. The app refuses the writes it
+sends, gives it no answers to read and cannot be framed by it. On https the app also ignores any session cookie it
+sets.
+
+[Published types](#published-types) stay off in this mode, whatever `OA_TYPES_PUBLISH` says.
+
+**Check:** the start-up lines say `pages:   on`, and below it a `note:` (on https) or a `warning:` (on plain http) that
+names `OA_SAME_SITE_PAGES`. On https, pages need a [wildcard certificate](#page-artifacts) here too.
+
+**To turn it off,** remove the setting and restart. Pages already on the site stay in the library and on disk, and do
+not open until it is on again.
 
 ## Embedding an artifact in a portal
 
@@ -346,8 +396,11 @@ Cloudflare) on one more host name per person, under the same wildcard as the con
   `fetch`, frame or post a form to them, and `network.origins()` does not list them. Origins only: no path, no
   wildcard, no plain http. Unset (the default), nothing more loads. It applies to the built-in page type; a published
   type keeps its manifest's list. The start-up line `pages:` lists them.
-- **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. Publishing one is refused, and the
-  start-up lines say `pages: off`. The Cloudflare host runs pages too ([Page artifacts](hosting-cloudflare.md#page-artifacts)).
+- **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages unless `OA_SAME_SITE_PAGES=true` turns
+  them on ([Page artifacts on one domain](#page-artifacts-on-one-domain)). While they are off, publishing one is
+  refused, and the start-up lines say `pages:   off`.
+
+The Cloudflare host runs pages too ([Page artifacts](hosting-cloudflare.md#page-artifacts)).
 
 What each role may do on a page, and what syncs with the computer it was published from:
 [Page on a site](types/page.md#on-a-site).
@@ -382,6 +435,11 @@ A page that declares `sample`, and an editor's model feature (Sheets' Suggest to
 Cloudflare) with **the viewer's own key**. The site has no key of its own, no sign-in with a provider, and lists no
 agent apps.
 
+**No site keeps a person's keys.** It has no route that takes one, stores one or answers one, for models, media or send
+targets, and this is a [lasting rule](../AGENTS.md#security-rules-that-stay) of the project, held by a test over every
+route of the host. A key a site's operator gives a [plugin](plugins.md) is the operator's own, in the site's
+configuration.
+
 - The first call opens the same consent dialog as on a computer. The viewer adds a model source there, or in the home
   page's **Settings → Models**: an endpoint, an API key, its models. The key is kept in that browser, for the app origin and
   the signed-in account (`anon` for someone not signed in). **This tab only** keeps it in the tab's memory instead,
@@ -402,7 +460,9 @@ agent apps.
   connection test says when the browser could not reach it. On an https site, an endpoint is https (or `localhost`);
   a browser may also refuse a public site's call to an address on the viewer's own network unless the endpoint allows
   it.
-- Permissions, limits, the AI mark and its usage panel work as on a computer, and are kept per browser and account.
+- Permissions, limits, the AI mark and its usage panel work as on a computer, and are kept per browser and account: the
+  hourly limit of an artifact, and the [daily limit](settings.md#models-permissions-and-connectors) of a source (500
+  calls unless the viewer sets another), which counts what this browser sent.
 - **`OA_SAMPLE`** defaults to `viewer-key`. With `off`, a page's `sample` call returns `tools_unavailable` without
   a prompt, and editors hide features that use `sample`. The start-up line `models:` shows the setting.
   Media has its own switch. If the site offers media, Settings → Models still shows the media sources and
@@ -411,6 +471,8 @@ agent apps.
   (`https://api.openai.com,https://gateway.example.com`). Unset, any https endpoint. The app origin's `connect-src`
   allows this list (or `https:`); a page's own origin is never widened.
 - The site's server never calls a model: a type's server-side `sample` is refused there.
+- Pages on a site never search the web, whatever key the viewer has: `sample` ignores `webSearch` there, and
+  `limits()` leaves it out.
 - Connectors are not served on a site: a page's `use("mcp")` still gives its namespace, and every call rejects
   `server_not_connected`. The connectors stay on the owner's computer.
 
@@ -425,7 +487,8 @@ for the kinds it makes. Video is not made on a site (below).
   who can edit this artifact can make media for it here." Nothing is asked and nothing is sent.
 - The first call opens the same consent dialog as on a computer. `limits()` answers as there: what each kind would use
   and what is left of the hour. A kind's hourly limit is 10 calls for music, 4 for video and 30 for the others unless
-  the viewer sets one (or the plugin, for its kinds).
+  the viewer sets one (or the plugin, for its kinds). A source with the viewer's key also has a daily limit, ten times
+  the hourly one unless they set it.
 - **The viewer's own key** (`OA_MEDIA=viewer-key`, the default). The home page's **Settings → Models** has a row per
   kind. The viewer adds a source there: a provider, its address, a key. The key is kept as a model source's key is
   (above): in that browser, for the app origin and the account, with **This tab only** and **Forget**, and signing out

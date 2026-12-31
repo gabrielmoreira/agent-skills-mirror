@@ -13,7 +13,7 @@ When `polish.passes` is above 1, or `polish.judge` is true, read `references/pol
 3. Implement. Replace, do not only remove. Removing clutter is good when it has no job, and removal alone leaves a page that is plain. Each thing you take out needs something stronger in its place.
 4. Shoot again with `100x shots <url> --label pass-1 --matrix standard` and the same `--steps`. Open both contact sheets side by side. If the page got plainer, put the character back.
 5. Log. `100x log polish "pass 1. <what changed>" "<why>" "shots broken 3 to 0, weak 11 to 4, from `100x shots` before and after" keep`.
-6. Commit and tag `100x/polish-1`. Then `100x run set polishPasses 1`.
+6. Commit and tag `100x/polish-1`, using the Stage 0 prefix when set. Check `100x run show` before tagging. For example, `tagPrefix` of `100x/glow` means `100x/glow/polish-1` and the same prefix on each later pass. A title alone does not identify a run. Then `100x run set polishPasses 1`.
 7. Boundary. Run `100x handoff check <the used tokens your app reports>` (never an estimate; no argument when the app gives none). If it says HANDOFF, follow `100x ref handoff` and end the turn.
 
 No judge looks at this pass. The review in stage 6 sees the result. In a solo run the pass still ends with the written challenge of `100x ref solo`.

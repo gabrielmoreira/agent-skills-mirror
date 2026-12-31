@@ -1,6 +1,6 @@
 ---
 name: kortix-artifacts
-description: "Default for briefs, call prep, reports, research, plans, comparisons, decks, spreadsheets and dashboards; publish, revise or share a doc, an HTML page or a real file (.pptx, .xlsx, .csv, .pdf, .docx) in the Library."
+description: "Default for briefs, call prep, reports, research, plans, comparisons, decks, spreadsheets and dashboards, and for several variants of one thing in one page; publish, revise or share a doc, an HTML page or a real file (.pptx, .xlsx, .csv, .pdf, .docx) in the Library."
 ---
 
 <skill name="kortix-artifacts">
@@ -34,6 +34,23 @@ an artifact.
 Change the existing artifact when the user asks to revise, extend or fix one.
 Never publish a second copy (see `<update>`).
 </when>
+
+<variants>
+Several variants, options, directions or versions of one thing are **one**
+artifact, never one artifact each. It holds for 2 or 20, and in every field:
+hero sections, ad copy, sales emails, pricing models, architectures, org plans.
+Make it one interactive page (`html`) where the person switches between the
+variants, compares them and picks one. Build it as `references/design.md`,
+"Variants", says.
+
+- A new round (one more variant, a mix of two) updates the same artifact.
+- Publish a second artifact only when the user asks for separate ones, or when
+  the results are different things, not variants of one.
+- Options the person will edit by hand belong on one canvas, one board each,
+  when the `kortix-canvas` skill is installed. That is one artifact too.
+- Options that must be real files (three `.pptx` directions) are the exception:
+  one `file` artifact each, because a folder holds one entry document.
+</variants>
 
 <method>
 Two steps, like Claude's Artifacts: write the file, then publish it.

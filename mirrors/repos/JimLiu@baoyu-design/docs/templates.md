@@ -89,8 +89,8 @@ When you have an example you like (a file, a link, an artifact), give it to your
   an official template (`<id>@open-artifacts`, or just its `<id>`) is not installed on this computer yet, Open Artifacts
   searches the official marketplace, installs an exact match automatically (unless the official marketplace is removed or
   disallowed by `allowedMarketplaces`), and starts using it right away.
-- On the home page, click its card in **Templates**, under the **New** tiles or in the Templates tab (your own and the
-  ones you installed are under **Installed** in the source menu). Give it your material and pick who does the work under
+- On the home page, click it on the line of **Templates** over your artifacts, pick it in **New → Templates**, or click
+  its card in the Templates tab (your own and the ones you installed are under **Installed** in the source menu). Give it your material and pick who does the work under
   **Hand to**: a conversation that is open, a new one in an app that starts by itself or that opens with everything
   typed in, or **Copy prompt** for any other app. **Start** makes the artifact, with what you filled in as its first
   request, and hands it over ([Start from a template](library.md#start-from-a-template)).
@@ -182,13 +182,18 @@ instructions in full (what agents will be told). A `.oatype` file from before 0.
 yourself in Finder or Explorer works too: the files may be at its top, and `__MACOSX/` and `.DS_Store` are left out.
 When the repository is a marketplace, you are told to add it as one instead.
 
-The official templates show how often each was installed, on the home page's shelf and in their details. Installing one that is
+The official templates show how often each was installed, on their cards in Templates, in their details and in their tooltip on
+the home page. Installing one that is
 not on your computer yet adds one to that count: the dialog and the command line say so first, and only its name and
 version are sent. Templates from anywhere else are never counted. See [Anonymous statistics](statistics.md), which also
 says how to turn it off.
 
-An official template is brought to its newest version before each use, unless the new one asks for more or you changed
-its files; any other template changes when you update it. See [Updates](custom-types.md#updates).
+An official template is brought to its newest version before each use, unless the new one asks for more, sends your agent
+to a new address, has it run a new command, or you changed its files; any other template changes when you update it. See
+[Updates](custom-types.md#updates).
+
+If an official template turns out to be harmful, its version is withdrawn: your computer stops using it, and the home page
+says why and which of your artifacts were made with it. See [Withdrawn versions](custom-types.md#withdrawn-versions).
 
 A template someone else made can do less than one of your own: see
 [Install someone else's type](custom-types.md#install-someone-elses-type).

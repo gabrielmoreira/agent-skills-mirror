@@ -6,7 +6,7 @@
 
 ## 三个工具
 
-daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义；连不上 daemon 时，kit 退回到它自带的定义。用 `call(name, args, caller)`（`tools.call`）运行它们。
+daemon 有三个工具。用 `tools()`（`tools.list`）拿到它们的定义，`tools({ short: true })` 给出同样的工具、说明约短一半；连不上 daemon 时，kit 退回到它自带的定义。用 `call(name, args, caller)`（`tools.call`）运行它们。
 
 | 工具 | 操作 | 用途 |
 | --- | --- | --- |

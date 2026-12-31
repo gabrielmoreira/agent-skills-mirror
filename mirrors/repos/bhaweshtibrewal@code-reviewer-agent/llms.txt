@@ -1,0 +1,38 @@
+# Code Reviewer Agent
+
+> Code Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs one independent, read-only code review of a diff or pull request. Findings are FILE:LINE with Critical, Major or Minor severity and a fix. Free under Apache-2.0.
+
+Code Reviewer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/code-reviewer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/code-reviewer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [findings-format.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/findings-format.md): reference the skill loads on demand
+- [review-checklist.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/review-checklist.md): reference the skill loads on demand
+- [reviewer-brief.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/reviewer-brief.md): reference the skill loads on demand
+- [trigger-table.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/trigger-table.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/worked-example.md): reference the skill loads on demand
+- [review_tools.py](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/scripts/review_tools.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/code-reviewer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/code-reviewer-agent` then `/plugin install code-reviewer-agent@code-reviewer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/CITATION.cff): how to cite this repo

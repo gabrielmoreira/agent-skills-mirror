@@ -7,7 +7,7 @@ ref: v3
 
 # Mirror Manifest
 
-Mirror of `nocobase/nocobase` — 26 default patterns, 1 followed patterns, 132 file(s) materialized.
+Mirror of `nocobase/nocobase` — 26 default patterns, 1 followed patterns, 129 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `nocobase/nocobase` — 26 default patterns, 1 followed patterns, 132 
 | Ref           | `v3` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 132 |
+| Files         | 129 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -165,32 +165,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 104 | ✓ | [`packages/plugins/app-plugin-notification-web-push/CLAUDE.md`](packages/plugins/app-plugin-notification-web-push/CLAUDE.md) |
 | 105 | ✓ | [`packages/plugins/app-plugin-notification-web-push/skills/nocobase-app-plugin-notification-web-push/SKILL.md`](packages/plugins/app-plugin-notification-web-push/skills/nocobase-app-plugin-notification-web-push/SKILL.md) |
 | 106 | ✓ | [`packages/plugins/app-plugin-notification/skills/nocobase-app-plugin-notification/SKILL.md`](packages/plugins/app-plugin-notification/skills/nocobase-app-plugin-notification/SKILL.md) |
-| 107 | ✓ | [`packages/plugins/app-plugin-organization/AGENTS.md`](packages/plugins/app-plugin-organization/AGENTS.md) |
-| 108 | ✓ | [`packages/plugins/app-plugin-organization/CLAUDE.md`](packages/plugins/app-plugin-organization/CLAUDE.md) |
-| 109 | ✓ | [`packages/plugins/app-plugin-organization/skills/nocobase-app-plugin-organization/SKILL.md`](packages/plugins/app-plugin-organization/skills/nocobase-app-plugin-organization/SKILL.md) |
-| 110 | ✓ | [`packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md`](packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md) |
-| 111 | ✓ | [`packages/plugins/app-plugin-table-views/AGENTS.md`](packages/plugins/app-plugin-table-views/AGENTS.md) |
-| 112 | ✓ | [`packages/plugins/app-plugin-table-views/CLAUDE.md`](packages/plugins/app-plugin-table-views/CLAUDE.md) |
-| 113 | ✓ | [`packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md`](packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md) |
-| 114 | ✓ | [`packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md`](packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md) |
-| 115 | ✓ | [`packages/plugins/app-plugin-users/AGENTS.md`](packages/plugins/app-plugin-users/AGENTS.md) |
-| 116 | ✓ | [`packages/plugins/app-plugin-users/CLAUDE.md`](packages/plugins/app-plugin-users/CLAUDE.md) |
-| 117 | ✓ | [`packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md`](packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md) |
-| 118 | ✓ | [`packages/plugins/app-plugin-verification/AGENTS.md`](packages/plugins/app-plugin-verification/AGENTS.md) |
-| 119 | ✓ | [`packages/plugins/app-plugin-verification/CLAUDE.md`](packages/plugins/app-plugin-verification/CLAUDE.md) |
-| 120 | ✓ | [`packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md`](packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md) |
-| 121 | ✓ | [`packages/templates/app-template-default/AGENTS.md`](packages/templates/app-template-default/AGENTS.md) |
-| 122 | ✓ | [`packages/templates/app-template-default/ai/skills/nocobase-app-cli/SKILL.md`](packages/templates/app-template-default/ai/skills/nocobase-app-cli/SKILL.md) |
-| 123 | ✓ | [`packages/templates/app-template-default/CLAUDE.md`](packages/templates/app-template-default/CLAUDE.md) |
-| 124 | ✓ | [`packages/tools/create-plugin/template/AGENTS.md`](packages/tools/create-plugin/template/AGENTS.md) |
-| 125 | ✓ | [`packages/tools/create-plugin/template/CLAUDE.md`](packages/tools/create-plugin/template/CLAUDE.md) |
-| 126 | ✓ | [`packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md`](packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md) |
-| 127 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
-| 128 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
-| 129 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
-| 130 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
-| 131 | ✓ | [`skills/README.md`](skills/README.md) |
-| 132 | → | [`.changeset/README.md`](.changeset/README.md) |
+| 107 | ✓ | [`packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md`](packages/plugins/app-plugin-scheduler/skills/nocobase-app-plugin-scheduler/SKILL.md) |
+| 108 | ✓ | [`packages/plugins/app-plugin-table-views/AGENTS.md`](packages/plugins/app-plugin-table-views/AGENTS.md) |
+| 109 | ✓ | [`packages/plugins/app-plugin-table-views/CLAUDE.md`](packages/plugins/app-plugin-table-views/CLAUDE.md) |
+| 110 | ✓ | [`packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md`](packages/plugins/app-plugin-table-views/skills/nocobase-app-plugin-table-views/SKILL.md) |
+| 111 | ✓ | [`packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md`](packages/plugins/app-plugin-template-print/skills/nocobase-app-plugin-template-print/SKILL.md) |
+| 112 | ✓ | [`packages/plugins/app-plugin-users/AGENTS.md`](packages/plugins/app-plugin-users/AGENTS.md) |
+| 113 | ✓ | [`packages/plugins/app-plugin-users/CLAUDE.md`](packages/plugins/app-plugin-users/CLAUDE.md) |
+| 114 | ✓ | [`packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md`](packages/plugins/app-plugin-users/skills/nocobase-app-plugin-users/SKILL.md) |
+| 115 | ✓ | [`packages/plugins/app-plugin-verification/AGENTS.md`](packages/plugins/app-plugin-verification/AGENTS.md) |
+| 116 | ✓ | [`packages/plugins/app-plugin-verification/CLAUDE.md`](packages/plugins/app-plugin-verification/CLAUDE.md) |
+| 117 | ✓ | [`packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md`](packages/plugins/app-plugin-verification/skills/nocobase-app-plugin-verification/SKILL.md) |
+| 118 | ✓ | [`packages/templates/app-template-default/AGENTS.md`](packages/templates/app-template-default/AGENTS.md) |
+| 119 | ✓ | [`packages/templates/app-template-default/ai/skills/nocobase-app-cli/SKILL.md`](packages/templates/app-template-default/ai/skills/nocobase-app-cli/SKILL.md) |
+| 120 | ✓ | [`packages/templates/app-template-default/CLAUDE.md`](packages/templates/app-template-default/CLAUDE.md) |
+| 121 | ✓ | [`packages/tools/create-plugin/template/AGENTS.md`](packages/tools/create-plugin/template/AGENTS.md) |
+| 122 | ✓ | [`packages/tools/create-plugin/template/CLAUDE.md`](packages/tools/create-plugin/template/CLAUDE.md) |
+| 123 | ✓ | [`packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md`](packages/tools/create-plugin/template/skills/nocobase-app-plugin-__NOCOBASE_SHORT_NAME__/SKILL.md) |
+| 124 | ✓ | [`skills/nocobase-app-installer/references/remote-deployment.md`](skills/nocobase-app-installer/references/remote-deployment.md) |
+| 125 | ✓ | [`skills/nocobase-app-installer/SKILL.md`](skills/nocobase-app-installer/SKILL.md) |
+| 126 | ✓ | [`skills/nocobase-app-plugin-development/SKILL.md`](skills/nocobase-app-plugin-development/SKILL.md) |
+| 127 | ✓ | [`skills/nocobase-create-app/SKILL.md`](skills/nocobase-create-app/SKILL.md) |
+| 128 | ✓ | [`skills/README.md`](skills/README.md) |
+| 129 | → | [`.changeset/README.md`](.changeset/README.md) |
 
 ---
 

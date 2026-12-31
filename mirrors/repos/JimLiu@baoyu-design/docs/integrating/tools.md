@@ -7,7 +7,8 @@ a call sends off the computer, limit what a session may do, and report files you
 
 ## Three tools
 
-The daemon has three tools. Get their definitions with `tools()` (`tools.list`); the kit falls back to the definitions it
+The daemon has three tools. Get their definitions with `tools()` (`tools.list`), or `tools({ short: true })` for the
+same tools with texts about half as long; the kit falls back to the definitions it
 carries when no daemon answers. Run them with `call(name, args, caller)` (`tools.call`).
 
 | Tool | Actions | For |

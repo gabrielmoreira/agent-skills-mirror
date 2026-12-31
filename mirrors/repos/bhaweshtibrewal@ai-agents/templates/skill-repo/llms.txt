@@ -1,0 +1,28 @@
+# {{title}}
+
+> {{seo_description}}
+
+{{title}} is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by {{maker}}. Source: https://github.com/{{owner}}/{{name}}. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: {{version}}. The skill file is the source of truth for the workflow.
+
+{{use_it_with_llms}}
+
+## Docs
+
+- [README]({{blob}}/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md]({{blob}}/skills/{{name}}/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md]({{blob}}/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+{{reference_links}}
+
+## Install
+
+- Skills installer: `npx skills add {{owner}}/{{name}}`
+- Claude Code: `/plugin marketplace add {{owner}}/{{name}}` then `/plugin install {{name}}@{{name}}`
+
+## Optional
+
+{{changelog_link}}
+- [LICENSE]({{blob}}/LICENSE): Apache License 2.0
+- [CITATION.cff]({{blob}}/CITATION.cff): how to cite this repo

@@ -215,7 +215,14 @@ Chromium downloads the ZIP with progress and verifies its exact size and SHA-256
 endpoint hands only that verified ZIP to Electron's native macOS updater, which checks integrity and code signing
 before reporting it ready. Once ready, it installs
 on normal quit, or the person can choose Restart and Update. The existing pending-save and unsaved-work confirmation
-runs before restart; canceling leaves the staged update ready. Development, ad hoc, unsupported-platform and test
+runs before restart; canceling leaves the staged update ready.
+
+Checks go on while an update is ready: every 6 hours, by hand, and when its window is opened with automatic checks on. A
+newer release is then offered beside the ready one, or downloaded at once with automatic downloads on, and replaces it,
+so one restart reaches the newest version. The ready one can still be installed instead, and a failed check, a cancelled
+download or a ZIP that fails its SHA-256 leaves it as it was. Only when the new ZIP goes to the native updater, which
+drops what it had staged, is nothing ready until that ZIP passes; if its signature is refused, the app stays on the
+version it runs and offers the download again. Restart and Update itself does not check first. Development, ad hoc, unsupported-platform and test
 builds never check or install. An older app without this updater needs one manual download of an updater-enabled
 release. The updater itself needs no GitHub token or additional signing secrets.
 

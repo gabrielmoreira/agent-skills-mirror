@@ -10,7 +10,7 @@ compatibility: Needs git, the tracker's CLI or MCP, the gh CLI (authenticated) f
 
 Before you start, copy every step into your todo tool.
 
-1. **Read** each issue with its comments, its blockers, and its parent for the spec and doc texts, with the tracker commands of the **status** skill. A parent stands for its open sub-issues, and a plan file is a parent. Note the branch or pull request an issue already has.
+1. **Read** each issue with its comments, its artifacts (on GitHub, `gh api 'repos/<owner>/<repo>/issues/<n>/artifacts?per_page=100'`), its blockers, and its parent for the spec and doc texts, with the tracker commands of the **status** skill. A parent stands for its open sub-issues, and a plan file is a parent. Note the branch or pull request an issue already has.
 2. **Hold back** an issue whose criteria are missing or can't be checked, that disagrees with the code, that is closed or assigned to someone else, or that has a blocker whose work is neither in the base nor part of this run. Ask about all of them together, and carry on with the rest.
 3. **Assign** each issue you will build, and a parent the user named that nobody else holds, to the account your tracker tool is signed in as, before any code. Assign one you held back once it is cleared. When the tracker refuses, say so in the reply and carry on.
 4. **Build.**

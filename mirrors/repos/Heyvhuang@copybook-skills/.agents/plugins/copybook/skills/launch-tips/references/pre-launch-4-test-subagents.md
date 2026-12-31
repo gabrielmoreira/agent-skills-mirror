@@ -19,7 +19,7 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Before you ship, have Opus 5.5 send out 4 subagents whose only job is to break your app, and split these 16 questions between them:
+Before you ship, send out 4 subagents whose only job is to break your app, and split these 16 questions between them:
 
 Security
 - Do your bundled frontend JS or git history contain private keys like sk_ or service_role?
@@ -48,7 +48,7 @@ Environment
 Set all 4 subagents to high effort. The security one covers payments and login, where one mistake is a disaster, so you can raise it to xhigh or even max. Anthropic's Thariq has said that turning effort up mostly buys more verification and edge-case testing.
 
 Send this whole post to Claude Code, and add this line at the end 👇
-"Create 4 testing subagents in ~/.claude/agents, one for each group above: security-breaker, data-breaker, flow-breaker and env-breaker. Use model opus for all of them, effort high, and xhigh for security-breaker. Give them permission only to read files, run commands and use a browser (Playwright), with no changes to code or config. Install Playwright first if it's missing.
+"Create 4 testing subagents in ~/.claude/agents, one for each group above: security-breaker, data-breaker, flow-breaker and env-breaker. Set their effort to high, and xhigh for security-breaker. Give them permission only to read files, run commands and use a browser (Playwright), with no changes to code or config. Install Playwright first if it's missing.
 Before every launch, run the app locally or in a test environment and have each of them work through its group item by item. If login is needed, ask me for two test accounts first. Use payment test mode only. Mock the AI APIs, or use a test key with a spending cap. Write test data only to a test database and clean it up afterwards. If you find production keys or a live domain, stop immediately and ask me.
 For every issue, write the steps to reproduce, a screenshot and the fix. Combine them, rank them by severity and hand them to the main session to fix. Mark anything you can't test as "untested" with the reason. Show me the files you'll create first, and don't write them until I confirm."
 ```

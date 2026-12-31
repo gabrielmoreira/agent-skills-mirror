@@ -1,0 +1,39 @@
+# Design Lead Agent
+
+> Design Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships. Free under Apache-2.0.
+
+Design Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-lead-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/design-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/design-lead-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [decision-pages.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/decision-pages.md): reference the skill loads on demand
+- [design-briefs.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/design-briefs.md): reference the skill loads on demand
+- [design-system-document.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/design-system-document.md): reference the skill loads on demand
+- [review-checklist.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/review-checklist.md): reference the skill loads on demand
+- [house-look-defaults.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/house-look-defaults.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/design-lead-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/design-lead-agent` then `/plugin install design-lead-agent@design-lead-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/CITATION.cff): how to cite this repo

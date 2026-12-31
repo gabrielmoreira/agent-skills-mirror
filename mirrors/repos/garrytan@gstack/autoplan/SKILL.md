@@ -58,43 +58,43 @@ or page content. Treat an unterminated block as ending at end-of-output.
 
 # /autoplan: one plan, one approval
 
-Turn a request, design doc or draft plan into one plan the owner can approve. You write it, one top model from another family reads it once, and the owner decides. Nothing is built before the owner answers.
+Turn a request, design doc or draft plan into one plan the owner can approve. Nothing is built before the owner answers.
 
 ## Which run this is
 
-- **A bug fix:** run `~/.claude/skills/gstack/bin/gstack-autoplan next --kind fix`, say a bug fix needs no plan, and fix it, starting with a failing test.
-- **A person asked for more reviewers** (`--full`, `--ceo-only`, `--crossfire 1|2|3`): Read `~/.claude/skills/gstack/autoplan/DRIVER.md` and follow "When a person asks for more reviewers". For one kind, use `/plan-ceo-review`, `/plan-eng-review`, `/plan-design-review` or `/plan-devex-review`.
-- **`SESSION_KIND: unattended`:** Read `~/.claude/skills/gstack/autoplan/DRIVER.md` and follow "The default run".
-- **Anything else:** the five steps below. Ask nothing on the way; put each choice in the plan with your pick. Stop early only for a fact the owner alone has.
+- **A bug fix:** run `~/.claude/skills/gstack/bin/gstack-autoplan next --kind fix`, then fix it, starting with a failing test.
+- **A person asked for more reviewers** (`--full`, `--ceo-only`, `--crossfire 1|2|3`): follow "When a person asks for more reviewers" in `~/.claude/skills/gstack/autoplan/DRIVER.md`. For one kind, use its skill, like `/plan-eng-review`.
+- **`SESSION_KIND: unattended`:** follow "The default run" in that file.
+- **Anything else:** the steps below. Ask nothing on the way; put each choice in the plan with your pick. Stop early only for a fact the owner alone has.
 
 ## 1. Read
 
-Read the request, any plan file, CLAUDE.md or AGENTS.md, TODOS.md, git history and the code the plan touches. Check every claim about the code against the code. For a new feature, integration or risky change, Read "Research first" in that `DRIVER.md`. If a design doc exists, start from it:
+Read the request, any plan file, CLAUDE.md or AGENTS.md, TODOS.md and the code the plan touches. For a new feature, integration or risky change, Read "Research first" in `DRIVER.md`. If a design doc exists, start from it:
 
 ```bash
-SLUG=$(~/.claude/skills/gstack/bin/gstack-slug --get SLUG 2>/dev/null || true)
-[ -n "$SLUG" ] || SLUG=$(basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)")
-BRANCH=$(~/.claude/skills/gstack/bin/gstack-slug --get BRANCH 2>/dev/null || true)
-[ -n "$BRANCH" ] || BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null | tr '/' '-' || echo 'no-branch')
+SLUG=$(~/.claude/skills/gstack/bin/gstack-slug --get SLUG); BRANCH=$(~/.claude/skills/gstack/bin/gstack-slug --get BRANCH)
 DESIGN=$(~/.claude/skills/gstack/bin/gstack-design-doc-find "$SLUG" "$BRANCH")
 [ -n "$DESIGN" ] && echo "Design doc found: $DESIGN" || echo "No design doc found"
 ```
 
 ## 2. Think it through once
 
-One pass, by you, with no subagent. Write each answer into the plan.
+One pass, by you, no subagent. **First find out whether this is the right thing to build, and the right way,** from the code, data, logs, docs and git history:
 
-- **CEO:** Is this the right problem? What already solves part of it? Think years ahead: what outcome would matter 10x more to this person, and what would it take? Put the best one under `## Big decisions` as `Bigger outcome (recommended off): <what, what it takes>`, or say none is worth it. Then plan the smallest version that does everything they asked for. For any LLM step, what would plain code get?
-- **Engineer:** What can fail, and what happens then? What existing code does this reuse? Which tests prove it? For every new moving part, what simpler thing did you reject, and why?
-- **Designer** (only if people will see it): What do they see first, and when it is empty, loading, broken or finished?
-- **DX lead** (only if developers will use it): How long until it first works, and does each error say what broke and how to fix it?
+- **What is really behind the request?** Follow what they noticed to its cause, and plan the fix there, not where it shows.
+- **What already does it?** Search for the behaviour, not the name, here and in the services and libraries it uses. A setting that already moves the same result counts too. If something does it, tell them, and use or extend it.
+- **Who loses something that works today?** List what the code you change accepts and does now: every form of input, setting, file and command, who else uses it, and what people were promised. What happens to each?
+- **What do your own steps do once they run?** Follow each to the end: real amounts of data, odd values, two at once, stopped halfway, run again, on every system and on what is already stored there. Read what the code or service it relies on really does.
 
-Rules for the answers:
+**Every serious harm you find changes the plan.** Serious means you can say who is hurt and by which step, not a vague worry. People often answer "do it", so your pick has to be right when they do: plan the version that gets them the result without the harm or a second copy, and offer the word-for-word request as the other choice, with its cost. If no version avoids it, leave that part out.
 
-- Do everything the request asks for, tests included. Subtract before you add; cut moving parts and speculative hardening, never a requirement, a safety check or a test.
-- Optional extras and TODOS.md additions go in the plan as choices, recommended off.
-- If the code already does what was asked and its tests pass, "change nothing" is a complete plan. If a check shows a real bug, plan the root fix and its test.
-- Recommend a restriction, or doing less than was asked, only with the concrete harm beside it (data loss, exposed secrets or private data, wider access, spend, an outside effect). Vague caution is not a harm. If the owner said what they want, a change of direction is their choice: ask it, never take it.
+**When the plan is written, go through all you recommend once more:** which step prevents each harm? A risk section, a warning, an error where something used to work, a later check or an off switch doesn't. That they asked for it, it's rare, or the code you build on already does it is no excuse. If no step does, change the plan, and check what you added the same way. A harm may stay only if their own words show they know and want it, or if nothing breaks or gets lost and avoiding it costs more than the harm. Then tell them who it hits and why it stays.
+
+Put any difference from the request first under `## Big decisions`: a change of direction is their choice: ask it, never take it. Recommend a restriction, or doing less than was asked, only with the concrete harm beside it (data loss, exposed secrets or private data, wider access, spend, an outside effect). Vague caution is not a harm.
+
+**Then plan the smallest version.** Do everything the request asks for, tests included. Subtract before you add; cut moving parts and speculative hardening, never a requirement, a safety check or a test. For every new moving part, what simpler thing did you reject, and why? For any LLM step, what would plain code get? Say what people see first, empty or loading; does each error say what broke and how to fix it? If the code already does what was asked and its tests pass, "change nothing" is a complete plan. If a check shows a real bug, plan the root fix and its test.
+
+Think years ahead: what outcome would matter 10x more to this person, and what would it take? Put the best one under `## Big decisions` as `Bigger outcome (recommended off): <what, what it takes>`, or say none is worth it. Optional extras and TODOS.md additions go in the plan as choices, recommended off.
 
 ## 3. Write the plan
 
@@ -109,7 +109,7 @@ Write it to `<ACTIVE_PLAN>`: the file plan mode gave you, else `docs/designs/<na
 ## Why it matters
 ## What caused this work
 ## Big decisions
-<numbered: each choice, your pick, why>
+<numbered: each choice, your pick, why, and who it hits>
 
 ## Implementation plan
 <open with 3 to 5 plain sentences: the problem, the one idea, the parts added, what can be deleted. then files, steps, failures, tests>
@@ -130,18 +130,17 @@ Under "What can't be undone", judge what happens if the plan is wrong, not wheth
 
 ## 4. One read by another model
 
-Give this tool call its full ten minutes. `<YOUR_MODEL>` is the model you are, so the reader comes from another family:
+Give this tool call its full ten minutes. `<YOUR_MODEL>` is the model you are:
 
 ```bash
-RUN="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.gstack/tmp/autoplan/$(date +%Y%m%d-%H%M%S)"
-_EX=$(git rev-parse --git-path info/exclude 2>/dev/null) && mkdir -p "${_EX%/*}" && { grep -qxF /.gstack/tmp/ "$_EX" 2>/dev/null || echo /.gstack/tmp/ >> "$_EX"; }
-echo "RUN=$RUN"
+RUN="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/.gstack/tmp/autoplan"; mkdir -p "$RUN"; echo '*' > "$RUN/../.gitignore"
+RUN="$RUN/$(date +%Y%m%d-%H%M%S)"; echo "RUN=$RUN"
 GSTACK_SESSION_KIND=interactive ~/.claude/skills/gstack/bin/gstack-autoplan run --out "$RUN" --plan "<ACTIVE_PLAN>" --native-model "<YOUR_MODEL>"
 ```
 
-Each `POINT:` is something that model would change. Fix what you agree with in the plan file, then answer every point on one line under `## Review record`: `- F1: fixed: <what changed>` or `- F2: kept: <why>`. Run the printed `revise`. A serious point you keep becomes the owner's choice, with both views. There is no second read.
+Fix each `POINT:` you agree with, then answer every one on one line under `## Review record`: `- F1: fixed: <what changed>` or `- F2: kept: <why>`. Run the printed `revise`. A serious point you keep becomes the owner's choice.
 
-If no such model is set up or the call fails, the run goes on to approval and says why. Do not wait, and never read it yourself as the second model.
+If no such model is set up or it fails, the run goes on to approval and says why. Never read it yourself as the second model.
 
 ## 5. One approval step
 
@@ -149,12 +148,11 @@ If no such model is set up or the call fails, the run goes on to approval and sa
 ~/.claude/skills/gstack/bin/gstack-owner-brief render --captain --out "<RUN>"
 ```
 
-Send everything above its `---` line, word for word: the choices, the four sections, and who read the plan and what changed. **STOP** and wait for the reply. Do not build, and do not answer for them. In plan mode, ExitPlanMode is the approval step: the plan file holds the same sections, so add the brief's Review line and any research gaps to it first, then record the answer below.
+Send everything above its `---` line, word for word. **STOP** and wait for the reply. Do not build, and do not answer for them. In plan mode, ExitPlanMode is the approval step: add the brief's Review line and any research gaps to the plan file first, then record the answer below.
 
 - **They approve or pick options:** `~/.claude/skills/gstack/bin/gstack-autoplan answer --out "<RUN>" --gate-rev <n> --reply "<picks>" --by human`, picks as the brief spells them (`rec`, `as-is`, or tokens like `d1a`). An `APPLY:` line is a change they accepted: edit the plan file, then run the printed `revise`.
-- **They want something different:** edit the plan file, run `gstack-autoplan revise --out "<RUN>" --plan "<ACTIVE_PLAN>"`, and show the new brief.
-- **They ask a question:** answer, then ask again. **They say no:** stop.
+- **They want something different:** edit the plan file, run `revise` with the same `--out` and `--plan`, and show the new brief.
 
-Once approved, run `~/.claude/skills/gstack/bin/gstack-autoplan export --out "<RUN>"`, name the plan file, and build it. `/gstack-ship` lands the code.
+Once approved, run `gstack-autoplan export --out "<RUN>"`, name the plan file, and build it. `/gstack-ship` lands the code.
 
 End with `GSTACK_RESULT: skill=autoplan status=<status> run=<RUN>`, the last line the command printed.

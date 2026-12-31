@@ -60,7 +60,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.github/prompts/release-notes-rewrite.md`](.github/prompts/release-notes-rewrite.md) |
-| 2 | ✓ | [`apps/plite/AGENTS.md`](apps/plite/AGENTS.md) |
+| 2 | ✓ | [`apps/browser-harness/AGENTS.md`](apps/browser-harness/AGENTS.md) |
 | 3 | ✓ | [`apps/www/AGENTS.md`](apps/www/AGENTS.md) |
 | 4 | ✓ | [`apps/www/src/app/(app)/llms.txt/route.ts`](apps/www/src/app/(app)/llms.txt/route.ts) |
 | 5 | ✓ | [`apps/www/src/app/(app)/pricing.md/route.ts`](apps/www/src/app/(app)/pricing.md/route.ts) |

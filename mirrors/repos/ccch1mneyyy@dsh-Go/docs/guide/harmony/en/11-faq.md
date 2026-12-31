@@ -72,7 +72,9 @@ If the AI reports unsupported: screen reading, tapping inside other apps, readin
 On HarmonyOS's local engine, these commands rely on the Linux environment (see [Engine and remote hosts](03-engine-hosts.md#linux-environment)). Check the page status:
 
 - **Off**: turn on **Turn on Linux** and wait until first-time setup finishes before retrying (commands fail immediately rather than queuing during setup).
+- If you see `ERR_OHOS_LINUX_ASSETS_UNAVAILABLE`, the app package lacks usable Linux components. Use a build that includes them and keep your existing Linux data.
 - Engine not running: start the local engine first; if asked to reopen the app, tap **Reopen app** or restart manually, then turn Linux on.
+- If a clean shutdown could not be confirmed, turn off Linux to stop automatic recovery attempts. The disk is still there. Avoid reinstalling if you need the files inside Linux.
 - Existing Linux data incompatible (often after an app update): tap **Reinstall Linux** (clears packages inside Linux, keeps workspace files), then turn on **Turn on Linux**.
 - **Failed** or an error code: include the code and a diagnostics bundle when reporting.
 - Linux busy: only one command runs at a time; a plugin's persistent Python service occupies it, so disable that plugin or try later.

@@ -1,0 +1,13 @@
+@title A Light Before Dawn
+@language en
+@scene place=beacon zone=outside role=h weather=storm light=blackout day=1
+outside hold=76 mood=tense camera=pull :: Your lighthouse just went dark.
+skiff role=j friend=red hold=80 :: Two sailors need a signal.
+below prop=fuse state=floor hold=74 weather=clear fx=splash :: Your last fuse fell overboard.
+bridge zone=deck prop=net hold=68 :: You grab a net.
+recover prop=fuse hold=57 weather=clear :: One sweep. Got it.
+relay zone=control hold=51 :: The contacts click.
+wide state=on light=night hold=60 fx=bell :: The beam cuts through.
+@set day=2 light=day weather=clear
+skiff zone=deck role=j friend=red hold=66 :: Both sailors make it back.
+sleep zone=room hold=68 :: You finally get some sleep.

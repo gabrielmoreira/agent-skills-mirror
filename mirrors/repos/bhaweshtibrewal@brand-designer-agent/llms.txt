@@ -1,0 +1,41 @@
+# Brand Designer Agent
+
+> Brand Designer Agent: AI brand design agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns a design brief into finished brand assets: article covers, YouTube thumbnails, Open Graph and link preview images, social banners, carousel slides, favicons, app icons, logo packs, print. Free under Apache-2.0.
+
+Brand Designer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/brand-designer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/brand-designer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [asset-checklist.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/asset-checklist.md): reference the skill loads on demand
+- [brand-brief-template.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/brand-brief-template.md): reference the skill loads on demand
+- [platform-sizes.json](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/platform-sizes.json): reference the skill loads on demand
+- [platform-sizes.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/platform-sizes.md): reference the skill loads on demand
+- [print-production.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/print-production.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/worked-example.md): reference the skill loads on demand
+- [carousel-export.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/carousel-export.md): reference the skill loads on demand
+- [house-look-defaults.md](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/references/house-look-defaults.md): reference the skill loads on demand
+- [asset_check.py](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/skills/brand-designer-agent/scripts/asset_check.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/brand-designer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/brand-designer-agent` then `/plugin install brand-designer-agent@brand-designer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/brand-designer-agent/blob/main/CITATION.cff): how to cite this repo

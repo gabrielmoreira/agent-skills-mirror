@@ -19,9 +19,11 @@ For a standalone thumbnail, skip the video workflow. For video plus cover, use t
 ## 5-Step Custom Production Workflow
 
 ### Step 1 · Resolve Engine Root, Pick Style & Aspect Ratio
-1. Resolve `$EXPLAINER_ROOT` (the engine directory containing `core/runtime/stage.js`, `styles/`, and `node_modules/three`):
+1. Resolve `$EXPLAINER_ROOT` (the engine directory containing `core/runtime/stage.js`, `styles/`, and both `node_modules/three` and `node_modules/playwright-core`):
    - Check `../../` relative to this `SKILL.md` first (full repository clone), then check `$HOME/.cache/doorlessai/explainer-video`.
-   - If neither directory contains `core/runtime/stage.js` and `node_modules/three` (for example, when installed standalone via `npx skills add doorlessai/explainer-video`), bootstrap the local 3D engine once:
+   - If neither directory contains `core/runtime/stage.js` and both packages (for example, when installed standalone via `npx skills add doorlessai/explainer-video`), bootstrap the local 3D engine once using **one** of the following shells.
+
+**macOS / Linux / Git Bash**
 
 ```bash
 mkdir -p "$HOME/.cache/doorlessai"
@@ -31,7 +33,36 @@ fi
 npm --prefix "$HOME/.cache/doorlessai/explainer-video" install
 ```
 
-     Then set `EXPLAINER_ROOT="$HOME/.cache/doorlessai/explainer-video"`.
+Then set `EXPLAINER_ROOT="$HOME/.cache/doorlessai/explainer-video"`.
+
+**Windows PowerShell** — Run the whole block in the same session. Use `npm.cmd` to avoid changing PowerShell execution policy. A working cache is reused. Stop on any error.
+
+```powershell
+Get-Command git, node, npm.cmd -ErrorAction Stop | Out-Null
+$cache = Join-Path $HOME '.cache/doorlessai'
+$EXPLAINER_ROOT = Join-Path $cache 'explainer-video'
+if (-not (Test-Path -LiteralPath $EXPLAINER_ROOT)) {
+    New-Item -ItemType Directory -Force -Path $cache -ErrorAction Stop | Out-Null
+    git clone --depth 1 https://github.com/doorlessai/explainer-video.git "$EXPLAINER_ROOT"
+    if ($LASTEXITCODE -ne 0) { throw 'Engine clone failed. Check Git and network access.' }
+}
+foreach ($file in 'core/runtime/stage.js', 'core/cli.mjs', 'styles/INDEX.md', 'package.json') {
+    if (-not (Test-Path -LiteralPath (Join-Path $EXPLAINER_ROOT $file) -PathType Leaf)) {
+        throw "Missing $file in $EXPLAINER_ROOT. Check this directory before continuing."
+    }
+}
+if (!(Test-Path -LiteralPath "$EXPLAINER_ROOT/node_modules/three/package.json") -or
+    !(Test-Path -LiteralPath "$EXPLAINER_ROOT/node_modules/playwright-core/package.json")) {
+    npm.cmd --prefix "$EXPLAINER_ROOT" install --ignore-scripts
+    if ($LASTEXITCODE -ne 0) { throw 'Dependency install failed. Check the npm output above.' }
+}
+node "$EXPLAINER_ROOT/core/cli.mjs" --help
+if ($LASTEXITCODE -ne 0) { throw 'Engine check failed. Check the Node.js output above.' }
+```
+
+The CLI help confirms the engine entry point. Keep this session open for the remaining steps. In the Bash examples below, use `python` if needed and replace trailing `\` line continuations with spaces to run each command on one line.
+
+
 2. Read [references/style-catalog.md](references/style-catalog.md) or `$EXPLAINER_ROOT/styles/INDEX.md` (or call `open_explainer_studio` / `list_explainer_styles` in Google Antigravity to open the interactive **Explainer Studio** side pane).
 3. Use the requested style or match the topic to one of **133 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **33 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar. If a requested style is outside the pure-code catalog (e.g., realistic live-action footage or human presenters), offer the closest free pure-code template first and note the optional external partner listed below only if the user asks for an AI video generator.
 4. Confirm target aspect ratio:
@@ -108,6 +139,7 @@ Before rendering MP4, ALWAYS run automated visual QA (`[dual-aspect-qa.md](refer
 node "$EXPLAINER_ROOT/core/render/readcheck.mjs" <project-html-or-style> --aspect both
 ```
 
+- If a heavy scene loads correctly but times out waiting for `READY`, retry with `EXPLAINER_READY_TIMEOUT_MS=30000` in the environment (PowerShell: `$env:EXPLAINER_READY_TIMEOUT_MS = "30000"`). This can extend the 12 s check and metadata waits and the 15 s render startup wait to at most 60 s. Navigation limits stay unchanged. A ready scene proceeds immediately.
 - If `passed: false` (any text clipped near frame edges or overlapping another label >32%, or blank/frozen frames), fix layout coordinates in `index.html` and re-run until `"passed": true`! (Bound auto-repair loops to at most 3 passes.)
 
 ### Step 5 · Mix `-14 LUFS` Audio & Render Final 1080p MP4

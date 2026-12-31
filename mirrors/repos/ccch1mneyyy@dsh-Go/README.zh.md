@@ -118,12 +118,21 @@
 
 ## 安装
 
-- **Android（8.0+）**：在 [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) 或[官网下载页](https://go.chimneys.ai/download)下 `arm64` APK（支持应用内更新）。
+- **Android（8.0+）**：在 [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) 或[官网下载页](https://go.chimneys.ai/download)下 `arm64` APK（支持应用内更新）。系统须支持 `arm64-v8a`，仅支持 `armeabi-v7a` 的 32 位系统无法安装此包。
+  - 如果安装器显示 `PackageInfo is null`，先确认系统为 Android 8.0 及以上且支持 `arm64-v8a`。核对下载文件与发布页 APK 的大小，下载不完整时请重新下载。仍失败时，请附上手机型号、系统版本、APK 文件名和错误截图。排查前无需卸载旧版，以免丢失本机数据。
 - **iOS（15.0+）**：在 Releases 下 `*-ios-unsigned.ipa` 自签安装，或按 [app/ios/README.md](app/ios/README.md) 自己编。
 - **鸿蒙（7.0 / API 26+）**：在 Releases 下 `*-ohos-unsigned.hap` 签名旁加载（[首次上机指南](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)）。
 - **Windows（x64）**：在 Releases 下 `dsh-go-windows-x64-*.zip`，解压就能跑（自带 Node 22 和 VC++ 运行库，手机扫码即可局域网配对）。
 - **macOS（13 及以上）**：下载 `dsh-go-macos-arm64-*.dmg`（Apple 芯片）或 `dsh-go-macos-x64-*.dmg`（Intel），把 DSH Go 拖进「应用程序」。安装包没有经过 Apple 公证：第一次打开被拦后，到「系统设置 › 隐私与安全性」点**仍要打开**。自带 Node 22 与 npm，支持应用内更新。
 - **Linux（x64）**：下载单文件一键运行包 `dsh-go-linux-x64-*.AppImage`（赋予可执行权限后双击或直接运行，自带 Node 22 与托盘/密钥运行库，无需 `libfuse2`）；或解压 `dsh-go-linux-x64-*.tar.gz` 运行 `./dsh_go`（可选 `./install-linux.sh` 安装应用菜单启动器与图标）。
+- **NixOS / Nix（x86_64 Linux）** 启用 flakes 后，在仓库根目录执行 `nix run .#dsh-go` 即可运行，也可用 `nix profile add .#dsh-go` 安装启动器和桌面菜单入口。Flake 封装的是固定的 [Linux 2.3.0 发行包](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0)，不会编译当前工作区的改动。
+
+  要试用其他 AppImage（包括用 `tooling/build-desktop-linux.sh --format appimage --out dist` 自行构建的包），可参考 [NixOS AppImage 指南](https://wiki.nixos.org/wiki/AppImage)，把示例路径换成实际文件路径。
+
+  ```sh
+  nix-shell -p appimage-run
+  appimage-run ./dist/dsh-go-linux-x64-VERSION.AppImage
+  ```
 
 首次打开可以选**本机运行**、**连远程主机**或**只用酒馆**，后两种不用装本机环境。
 
@@ -139,6 +148,17 @@ bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
 ```
+
+在 x86_64 Android 设备上，可先构建仅连接远程主机的 APK。下面两个兼容选项都可以单独省略。
+
+```bash
+bash tooling/build-apk.sh --debug -f x64 --remote-only --no-companion -- \
+  --dart-define=DSH_WIDE_LANDSCAPE=true --dart-define=DSH_X64_SKIA=true
+```
+
+`DSH_WIDE_LANDSCAPE` 让高度不足 480 逻辑像素的短宽屏也按宽度分栏。遇到 Vulkan 花屏时，`DSH_X64_SKIA` 可让 x64 构建切换到 Skia。当前 Flutter 引擎已将关闭 Impeller 的方式标为弃用，升级 Flutter 后请在目标设备上复测。需要本机引擎时，先运行 `bash runtime/build-runtime.sh x86_64`，再去掉 `--remote-only`。
+
+只用远程聊天时，可运行 `bash tooling/build-apk.sh --debug --remote-chat --no-companion` 构建独立安装的 **DSH Go Chat**。它省去本机引擎、手机操控、悬浮窗、通知读取和应用内安装，保留远程连接、通知、相机和语音。升级和权限范围见[构建说明](docs/release.md)。
 
 - **iOS**（macOS + Xcode）：先跑 `tooling/ios/prepare-engine.sh`，再到 `app/` 下构建（[app/ios/README.md](app/ios/README.md)）。
 - **鸿蒙**：见 [app/ohos/README.md](app/ohos/README.md) 和[首次上机指南](docs/design/harmonyos/first-device.md)。

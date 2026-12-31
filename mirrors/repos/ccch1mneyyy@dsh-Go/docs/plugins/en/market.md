@@ -29,6 +29,8 @@ The app's plugin market has two independent views that never block each other: *
 
 The **DSH Go Market** view displays every package listed in the official index, with scope filters (**All** / **Official** / **Made for DSH Go**) plus category and tag filtering. For packages with the same name in **Community**, the official index's reviewed, pinned version takes precedence. Details display tags, native adaptation capabilities (`dshGo.features`), risk flags, the minimum app version, screenshots, and bilingual descriptions.
 
+For a host-only plugin or one with a `dsh.client.platform: web` panel, describe in the bilingual `summary` which features run on the host and which require DSH Web. Leave `tier` to the index builder. If you depend on internal DSH APIs, declare the tested version range in `package.json` under `engines.dsh`. Check for the required APIs when the plugin starts and report any missing ones. A matching version alone cannot guarantee that internal APIs are available.
+
 ### To submit
 
 1. Go to [dsh-go-market](https://github.com/ccch1mneyyy/dsh-go-market) and add one JSON file under `plugins/` (`<name>.json` for unscoped packages, `@scope__name.json` for scoped packages).

@@ -95,6 +95,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **An Error in a log entry or JSON payload:** `serializeError()`, `toLoggableData()` in `src/shared/serializeError.ts`, with `ipcErrorMessage(err, fallback?)` beside them for the text to SHOW from a rejected `window.maestro.*` call.
 - **An ssh run that never reached the host (exit 255):** `isSshConnectionFailure()`, `describeSshUnreachable(remote, stderr)` in `src/shared/sshConnection.ts`, applied to every remote file op by `execRemoteCommand()` in `src/main/utils/remote-fs.ts`.
 - **An SSH remote went down (one dialog per remote):** `noteSshExit()`, `checkSshRemote()` in `src/main/ssh-reachability.ts`; run one-shot remote commands with `execSshCommand()` in `src/main/utils/ssh-command-builder.ts`.
+- **Running a one-shot command on an SSH host (per-host cap, deadline, sharing a run, many files):** `execSshCommand()` / `execSshProbe()` in `src/main/utils/ssh-command-builder.ts` over `src/main/utils/ssh-host-limiter.ts`, `createSingleFlight()` in `src/main/utils/concurrency.ts`, `readManyFilesRemote()` in `src/main/utils/remote-fs.ts`.
 - **Strip ANSI / collapse progress overwrites:** `stripAnsiCodes()`, `processCarriageReturns()` in `src/shared/stringUtils.ts`
 - **Pasting text without the blank lines around it:** `stripBlankLineEdges()` in `src/shared/stringUtils.ts`, `pasteTextWithoutBlankLineEdges()` in `src/renderer/utils/pasteText.ts`.
 - **Reading what a TUI painted from a raw capture:** `replayTerminalScreen()`, `capturedAlternateScreen()` in `src/maestro-p/screen-replay.ts`, with `TerminalScreen` beside them for a live stream.
@@ -190,7 +191,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Session lookup:** `selectActiveSession()`, `selectSessionById()` in `src/renderer/stores/sessionStore.ts`.
 - **Reading settings without the lifecycle effects:** `useSettingsValues()` in `src/renderer/hooks/settings/useSettings.ts`.
 - **A Settings section the search can show inline:** `GENERAL_SECTIONS` / `DISPLAY_SECTIONS` / `ENCORE_SECTIONS` in each tab's `sections.tsx`, looked up by `findSettingsSection(settingId)` in `src/renderer/components/Settings/settingsSections.ts`.
-- **Which agent this client is looking at:** `persistActiveSessionId()` / `readPersistedActiveSessionId()` in `src/renderer/utils/activeSessionPersistence.ts`.
+- **Which agent this client is looking at:** `persistActiveSessionId()`, `readPersistedActiveSessionId()`, `takeRequestedActiveTabId()` in `src/renderer/utils/activeSessionPersistence.ts`.
 - **Telling the other clients an agent appeared or went away:** `sessions:lifecycleSync`, emitted by `sessions:setMany` / `sessions:setAll` in `src/main/ipc/handlers/persistence.ts` and applied by `useSessionLifecycleSync` (`src/renderer/hooks/session/useSessionLifecycleSync.ts`).
 - **Session mutation:** `updateSessionWith(sessionId, updater)` for a whole agent, plus one single-tab updater per tab type in `src/renderer/stores/sessionStore.ts`.
 - **Moving an agent to another directory:** `withWorkingDirectory(session, dir)`, `workingDirectoryChangeBlocker(session)`, `rebasePathOntoRoot()` in `src/renderer/utils/agentWorkingDirectory.ts`, with `isSameDirectory(a, b)` in `src/shared/sameDirectory.ts`.
@@ -211,6 +212,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **Whether a tab survives the unread filter:** `aiTabPassesUnreadFilter()`, `nonAiTabPassesUnreadFilter()` in `src/renderer/utils/tabHelpers`, over `getStuckTabIds()` in `src/renderer/utils/stuckTabs.ts`.
 - **Counting or listing an agent's tabs by visibility:** `tabStripSlotKeys()`, `tabStripVisibility()`, `countTabStrip()`, `countOpenTabs()`, `dropOrphanedTabs()`, `collectGroupMemberTabKeys()`, `standaloneAiTabIds()` (AI chips in drawn order) in `src/shared/tabStripMembership.ts`.
 - **Never leaving an agent with an empty tab strip:** `ensureAgentHasVisibleTab()`, `agentHasVisibleTab()`, `createBlankAiTab()` in `src/renderer/utils/unifiedTabOrderUtils.ts`.
+- **The History / Thinking defaults a new AI tab starts with:** `resolveNewTabDefaults(settings)` in `src/shared/newTabDefaults.ts`, already applied by `createBlankAiTab(overrides?)` (renderer) and `createPluginAiTab()` in `src/main/plugins/plugin-ai-tab.ts` (main); never a bare `AITab` literal.
 - **Audio/video playback:** media NEVER becomes a file preview tab; `handleOpenFileTab()` in `src/renderer/hooks/tabs/internal/useFilePreviewTabHandlers.ts` diverts it to `useMediaPlaybackStore.openMedia()` / `enqueueMedia()`, and the one player is `FloatingMediaPlayer` under `MediaPlaybackHost`.
 - **Opening a clicked link:** `openUrl(url, { ctrlKey })` in `src/renderer/utils/openUrl.ts`, over `parseUrlRoutingHint()` / `isWebUrl()` / `stripUrlRoutingHint()` in `src/shared/urlRoutingHint.ts`
 - **A `file://` URL to a path and back (incl. Windows drives):** `fileUrlToPath(href)`, `windowsDrivePathToFileUrl(path)` in `src/renderer/utils/openFileUrl.ts`.
@@ -352,6 +354,7 @@ Grep-verified 2026-11-05 (`npm run docs:verify` re-checks every path). This is t
 - **A modal default sized to the screen:** `viewportModalSize({ width, height })` in `src/renderer/utils/modalSizing.ts`, passed as `defaultSize` to `useResizableModal`.
 - **Focus after render:** `useFocusAfterRender()` in `src/renderer/hooks/utils/useFocusAfterRender.ts` (do NOT use `useEffect + setTimeout(() => ref.focus())`).
 - **Event listeners:** `useEventListener()` in `src/renderer/hooks/utils/useEventListener.ts` (do NOT pair raw `addEventListener`/`removeEventListener` inside useEffect)
+- **One-time announcement of major news:** `ACTIVE_ANNOUNCEMENT` in `src/renderer/constants/oneTimeAnnouncement.ts` (null = dormant), drawn by `<OneTimeAnnouncementModal>`.
 - **Debounce/throttle:** `useDebouncedValue()`, `useDebouncedCallback()`, `useThrottledCallback()` in `src/renderer/hooks/utils/useThrottle.ts` (filename is misleading - all three live here)
 - **Identity-stable callback:** `useStableCallback()` in `src/renderer/hooks/utils/useStableCallback.ts`.
 - **Render markdown:** `<Markdown preset="chat | document | release-notes">` from `src/renderer/components/Markdown/` (do NOT hand-roll `<ReactMarkdown>` + a per-surface `components`/plugin map).

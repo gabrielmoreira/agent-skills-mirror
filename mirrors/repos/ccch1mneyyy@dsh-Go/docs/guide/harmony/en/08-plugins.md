@@ -13,6 +13,8 @@ Two tabs: **Installed** and **Plugin market**. Installed shows your plugins and 
 
 The first time you open the plugin market, **Plugin marketplace risks and disclaimer** comes up: third-party plugins are submitted and maintained by their developers, and being listed or passing automated checks is no official endorsement or guarantee of safety. **I’ve read this. Continue** goes in and is not asked again; **Not now** stays out, and it asks again next time.
 
+When installed plugins have updates, tap **Update available** and the count to see just those plugins. Tap again to see all installed plugins.
+
 ## Install
 
 <!-- nav: commonSettings,hubPlugins,pluginsMarketTitle -->
@@ -45,6 +47,10 @@ Over DSH Remote, plugins can only be turned on or off. To install or uninstall, 
 
 Open **Connectors & MCP** from the **Installed** tab to view accounts signed in to official connectors (such as Feishu, DingTalk, or Notion) alongside MCP servers running on the current host (connected tool count, connecting, needs authorization, missing credentials, stopped, or failed). Use **More actions** to **Test connection** or **Restart** a server; turning official connectors themselves on or off stays under the **DSH official** plugin group.
 
+On hosts that allow MCP management, tap **Import from JSON** and paste a `mcpServers` or `servers` map or a single server configuration. Choose one server at a time. Disabled or unsupported servers appear dimmed in the list. You can still select the others. If the Connectors plugin is off, the app turns it on only when you tap **Save**. Check commands, arguments and secrets before saving. Commands run on the current host.
+
+To run a browser on a computer in the background, first install [Playwright MCP](https://github.com/microsoft/playwright-mcp) and a browser on that computer. Connect to that host and select **Add MCP server** → **Local command** → **Fill in the Playwright MCP command**. Check that the host can find `playwright-mcp` or enter its full path. Save the server and test the connection. The template uses `--headless` and `--isolated`, so closing the browser clears its sign-in state. The command still runs with your host account’s permissions.
+
 ## Edit plugin settings in the app
 
 Enable the plugin, then open **Settings** in its details. When the plugin supplies supported settings, the app shows switches, choices, text or number inputs directly, without switching to the web. Some changes take effect at once. If the page shows **Unsaved**, tap **Save** at the bottom and wait for **Applied**. For fields that need typing, tap **Done** in the sheet, then check whether the page still shows **Unsaved**. These changes apply to the plugin on the current host.
@@ -54,6 +60,8 @@ Some items can only be edited on the web. Their rows say **Edit this item on the
 Locked settings, read-only hosts and disconnected hosts can't be edited. If a save fails, check the reason shown on the page and try again. If DSH Web can't be opened over DSH Remote, make the change in DSH Web on that computer.
 
 ## Native UI
+
+To hide a web plugin in chats, open its details and turn off **Show web plugin in conversations** under **In-app interface**. This device remembers the choice separately for each host. The web entries disappear from chats and conversation details. The plugin and its native panels remain available. The switch appears when the host reports a web entry.
 
 Plugins with a native UI can appear in these places:
 

@@ -7,6 +7,17 @@ sidebar_position: 3
 管理可攜式 MCP 連線定義，並同步原生 Agent 設定。
 先從 [設定一次 MCP](/docs/how-to/daily-tasks/sharing-mcp) 開始。
 
+## Pi Roam {#pi-roam}
+
+`~/.config/pi/mcp.json` · `.pi/mcp.json`
+
+專案和 Pi CLI 共用檔案，請只選一個寫入者。Roam 支援 stdio 與 HTTP。專案能停用全域伺服器，無法覆寫連線。請在 Roam 管理憑證。不支援標頭、內嵌驗證、原生選項和變數展開。環境變數可繼承同名變數。
+
+```bash
+skillshare mcp add docs --target pi-roam --url https://example.org/mcp -g
+skillshare sync mcp -g --dry-run
+```
+
 ## Commands
 
 ```bash
@@ -463,8 +474,7 @@ OpenCode 2 會用同名的 project 項目整個取代 global 伺服器，並丟�
 Claude Code 會從單一 scope 整個取用一個 server 項目，絕不會合併欄位，所以
 在 `.mcp.json` 中設一個開關會取代該 server，而不是把它關閉。它把
 自己每個 project 的關閉清單存放在 `~/.claude.json` 中，也就是 `/mcp` 面板編輯的那份。
-Skillshare 會把名稱加到那裡，放在這個 project 的絕對路徑下，
-不會寫入 `.mcp.json`。
+Skillshare 解析符號連結後，會以主儲存庫根目錄為鍵加入名稱，不會寫入 `.mcp.json`。即使在子目錄或連結的 worktree 執行，也會對整個儲存庫和所有 worktree 停用這個 server。
 
 ```bash
 skillshare mcp add company-docs --disabled --target claude

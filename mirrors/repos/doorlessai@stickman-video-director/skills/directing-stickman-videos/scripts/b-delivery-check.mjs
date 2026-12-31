@@ -2,6 +2,7 @@
 // No approvals are issued here. Never import a project's renderer to validate its data.
 import {verifyCaptionReview} from './b-caption-check.mjs';
 import {testRoot} from './b-simulation.mjs';
+import {pythonFor} from './b-environment.mjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -59,7 +60,7 @@ function nativeProject(style,project,report) {
     matches(inside(dir,render.video),report.output.sha256,'B6 encoded output');
   } else {
     // Installed B8 validator recomputes global and per-shot digests and verifies all artifacts.
-    const validate=spawnSync(process.env.B8_PYTHON||'python3',['-B',path.join(ROOT,'scripts/b8_workflow.py'),
+    const validate=spawnSync(pythonFor('B8'),['-B',path.join(ROOT,'scripts/b8_workflow.py'),
       'validate',file,'--review',row.review.file],{cwd:ROOT,encoding:'utf8',timeout:120000});
     need(validate.status===0,'B8 current project validation failed: '+(validate.stderr||validate.error||validate.stdout).toString().slice(0,400));
     need(JSON.parse(validate.stdout).ok===true,'B8 review is stale for current project');

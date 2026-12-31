@@ -15,7 +15,7 @@ The excerpts below are for reference. Follow the scoped steps above.
 ### Checklist
 
 ```text
-Claude Code tip: a vibe-coded app can get you sued with zero sales. Before you ship, have Opus 5.5 send out 6 subagents to check these 6 legal traps, then fix them all in one pass:
+Claude Code tip: a vibe-coded app can get you sued with zero sales. Before you ship, send out 6 subagents to check these 6 legal traps, then fix them all in one pass:
 
 No under-13 check at signup
 → Collecting personal info from kids under 13 without parental consent breaks COPPA: up to $53K per violation

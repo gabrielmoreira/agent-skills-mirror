@@ -130,9 +130,13 @@ To keep them under your own Open Artifacts folder instead (`~/OpenArtifacts/<pro
 
 The plugin follows Agent Plugins 1.0.0. The files below are relative to the folder containing `plugin.json`.
 
-- `mcp.json` provides `Artifact`, `ArtifactData` and `ArtifactComments` over stdio through the local daemon.
+- `mcp.json` provides `Artifact`, `ArtifactData` and `ArtifactComments` over stdio through the local daemon, in their
+  [lean form](../README.md#when-a-session-gets-the-tools): with GPT models Copilot CLI sends every tool whole in each
+  request. With Claude models it gives the model the tools' names alone until it looks for one, so there the skill's
+  description is what says when to make an artifact.
   With MCP Apps enabled, the desktop app gives the model `ShowArtifact` and the card a read-only `ArtifactPreview` tool.
-- `skills/open-artifacts/` contains the skill and the daemon.
+- `skills/open-artifacts/` contains the skill and the daemon. Its front matter has only the keys of the Agent Skills
+  format: Copilot CLI leaves out a plugin's skill that has any other.
 - `com.github.copilot/hooks/hooks.json` registers `sessionStart`, `userPromptTransformed` and `agentStop`.
 
 ## Pages that ask a model

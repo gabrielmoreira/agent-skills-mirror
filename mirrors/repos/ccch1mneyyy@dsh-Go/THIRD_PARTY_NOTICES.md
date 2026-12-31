@@ -110,7 +110,7 @@ used under the MIT License with the author's permission.
 | 项目 | DS Bot，https://github.com/Fei2411/DeepSeek-Bot （基于提交 `1bebe82`） |
 | 版权人 | Copyright 2026 Fei2411 and the DS Bot contributors |
 | 许可 | Apache License 2.0 |
-| 用途 | 可交互回复（dsh-ui）的规范化、校验、上限、摘要、选择规则与图表刻度；DS Bot 客户端的配色与默认颜色 |
+| 用途 | 可交互回复（dsh-ui）的规范化、校验、上限、摘要、选择规则与图表刻度；DS Bot 客户端的配色、默认颜色、静态头像与默认角色 |
 
 以下文件均已修改，每个文件第二行起有 `Modified: …` 说明改动：
 
@@ -122,6 +122,7 @@ used under the MIT License with the author's permission.
 | `app/test/chat/dsh_ui/dsh_ui_model_test.dart` | `ds-bot/test/views.test.js` 的用例 |
 | `packages/dsh_client/lib/src/dsbot_api.dart` | `src/client/inks.js`（配色表）、`src/client/characters.js`（`fnv1a`、`defaultColor`） |
 | `app/android/.../runtime/GuestSetup.kt` | `ds-bot/src/host/tools.js`、`prompt.js`（`show_view` 说明与提示规则） |
+| `app/lib/ui/bots/bot_shapes.g.dart`、`packages/dsh_client/lib/src/dsbot_api.dart` | [DS Bot e818174](https://github.com/Fei-Craft/DS-Bot/blob/e818174f1d48b06150989ee21239c2ed5bf05e66/ds-bot/src/shared/characters.js)（Apache-2.0；角色轮廓转为绝对坐标、旧形状别名及 `defaultShape`） |
 | `app/lib/ui/bots/bot_mention.dart` | `ds-bot/src/shared/mentions.js`（「所有人」与地址判定等提及规则） |
 
 DS Bot 的 NOTICE 原文附在文末。
@@ -276,7 +277,7 @@ Libraries.dev metal-fx, translated to Flutter GLSL.
 | 版权人 | Copyright (c) 2023 LobeHub |
 | 许可 | MIT |
 | 用途 | 外部 Agent 的标志（主机面板「Agent 引擎」、自定义 Agent、换个 Agent 接着做、Agent 新对话页）；标志本身是各家的商标 |
-| 文件 | `app/assets/agents/` 下 8 张 PNG：取 `light/` 里的 `codex-color`、`claude-color`、`antigravity-color`、`gemini-color`、`qwen-color` 与单色的 `opencode`、`goose`、`pi`，裁边后按视觉大小缩放到 192×192（`codex-color` 自带的白色底板已去掉）；单色的三张只用透明度，App 按主题着色 |
+| 文件 | `app/assets/agents/` 下 9 张 PNG：取 `light/` 里的 `codex-color`、`claude-color`、`antigravity-color`、`gemini-color`、`qwen-color`、`minimax-color` 与单色的 `opencode`、`goose`、`pi`，裁边后按视觉大小缩放到 192×192（`codex-color` 自带的白色底板已去掉）；单色的三张只用透明度，App 按主题着色 |
 
 ### jQuery 3.7.1（MIT）
 
@@ -507,7 +508,7 @@ APK 内置的 Linux 运行时由 `runtime/build-runtime.sh` 构建，以下组�
 
 | 组件 | 版本 | 来源 | 许可 |
 |---|---|---|---|
-| proot | 5.1.107.105 | Termux（源码 https://github.com/termux/proot） | GPL-2.0（`licenses/proot-COPYING.txt`） |
+| proot | 5.1.107.106 | Termux（源码 https://github.com/termux/proot） | GPL-2.0（`licenses/proot-COPYING.txt`） |
 | libtalloc | 2.6.0 | Termux | LGPL-3.0-or-later（`licenses/libtalloc-notice.txt`） |
 | libandroid-shmem | 0.7 | Termux | BSD-3-Clause（`licenses/libandroid-shmem-copyright.txt`） |
 | Ubuntu Base 与软件包（tzdata、ca-certificates、git 及依赖） | 24.04.5 | Canonical / Ubuntu | 各包自带，见 `/usr/share/doc/` |
@@ -516,7 +517,7 @@ APK 内置的 Linux 运行时由 `runtime/build-runtime.sh` 构建，以下组�
 | pnpm | 11.28.5 | npm | MIT |
 | DeepSeek Harness 主包（`@deepseek-ai/dsh`） | 0.3.0-rc.2 | npm | MIT；构建补丁集合由 `runtime/patches/pins.json` 决定 |
 
-GPL / LGPL 组件的对应源码：proot、libtalloc、libandroid-shmem 的二进制取自 Termux 官方 apt 仓库（https://packages.termux.dev/apt/termux-main ），`runtime/build-runtime.sh` 固定了每个 .deb 的 SHA-256。源码分别在 https://github.com/termux/proot （tag `v5.1.107.105`，构建时一并下载并核对哈希）、https://www.samba.org/ftp/talloc/ （2.6.0）、https://github.com/termux/libandroid-shmem （0.7）；Termux 的构建配方在 https://github.com/termux/termux-packages 。本项目对这三个二进制的修改只有上面说的 DT_NEEDED / DT_SONAME 改名。
+GPL / LGPL 组件的对应源码：proot、libtalloc、libandroid-shmem 的二进制取自 Termux 官方 apt 仓库（https://packages.termux.dev/apt/termux-main ），`runtime/build-runtime.sh` 固定了每个 .deb 的 SHA-256。源码分别在 https://github.com/termux/proot （tag `v5.1.107.106`，构建时一并下载并核对哈希）、https://www.samba.org/ftp/talloc/ （2.6.0）、https://github.com/termux/libandroid-shmem （0.7）；Termux 的构建配方在 https://github.com/termux/termux-packages 。本项目对这三个二进制的修改只有上面说的 DT_NEEDED / DT_SONAME 改名。
 
 ### npm 传递依赖与发行核验
 

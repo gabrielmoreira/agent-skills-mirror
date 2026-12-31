@@ -43,8 +43,10 @@ Notes:
 
 - **The four moments are always present**: the situation is simplified to make it repeat,
   but it does not stop when the ball is lost (the defending side always has something to attack).
-- **Always goals, mini-goals or a line to cross.** No directionless keep-ball or rondos, not
-  even as activation: without a target, players pass to keep the ball, not to advance it.
+- **Goals, mini-goals or a line to cross in every drill that trains a principle.** Without a
+  target, players pass to keep the ball, not to advance it. Rondos and keep-ball without goals
+  are allowed only as activation, at the start of the session, for up to 10′, starting gently
+  and preferably with a direction. They get no drill card.
 - **Match spaces**: the drill happens in the zone of the pitch where the situation happens in
   the match, so it carries the same information (distances, angles, lanes).
 - **Everyone active**: players rotating out have a task on the pitch or at the side. In speed

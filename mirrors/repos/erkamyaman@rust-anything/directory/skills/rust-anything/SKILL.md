@@ -15,6 +15,13 @@ the decisions, researches the dependencies, records the whole app, puts a Rust f
 of the original, runs the steps below for every unit, then lifts the app to a standalone Rust
 binary (or, for a library, one pure Rust crate). CLIs, HTTP servers and libraries.
 
+**When nobody can answer** (a headless or background run, or the user said so): keep every check,
+and take your recommended answer wherever a step waits for the user. Write each one to
+`rust/DECISIONS.md` as `Status: assumed` and list them at the end. Record the original before you
+write any Rust. An app you can read whole needs no front door: port it as one crate at `rust/`, run
+`rust-anything app replay <repo> --build <binary>` until every case passes, then
+`rust-anything gate <repo>`. Whatever loosens a check stays with the user: leave it red and report it.
+
 **A new app in Rust** (nothing to port: the user wants a new command-line tool): read
 [new-app.md](new-app.md) and follow it. The user's approved cases stand in for the original:
 `rust-anything new` starts the app with a spec, the user approves its cases, and `spec check`

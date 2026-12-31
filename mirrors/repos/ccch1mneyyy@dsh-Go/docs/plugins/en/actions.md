@@ -13,7 +13,7 @@ app runs them (only if they arrive within 3 s of the tap) ◀──┘
 | Effect | Form | Constraints | The app |
 |---|---|---|---|
 | Insert | `{ type: 'insert', text }` | 1–2000 characters | Inserts at the cursor and **never sends**; the person taps Send |
-| Slash command | `{ type: 'command', name, args? }` | `name` without `/`; `args` ≤ 500 | Runs it in the current chat; ignored without one |
+| Slash command | `{ type: 'command', name, args? }` | `name` without `/`; `args` ≤ 500 | Runs in the bound DSH chat. Without a chat, the app shows the command and asks before creating a new chat to run it. External agent commands stay off DSH. |
 | Open | `{ type: 'open', page }` | An app page id, or `panel:<your panel id>` | Opens it; unknown pages are ignored |
 | Link | `{ type: 'link', url }` | `https://` only, ≤ 2048 characters | Confirms each time, showing the domain, then opens the browser |
 | Toast | `{ type: 'toast', text }` | ≤ 40 characters, longer is cut | A one-line notice, throttled |

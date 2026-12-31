@@ -2,7 +2,9 @@
 """Stub gh CLI for this case: the pr-babysit stub, plus the repo's issues and a PR the run opens itself.
 
 The PR takes the branch the run opens it from, and every after_seconds counts from that moment.
-Extra scenario keys: issues {"<n>": {title, body, labels, comments}}, merged_titles (newest first).
+Extra scenario keys: issues {"<n>": {title, body, labels, comments, artifacts}}, merged_titles (newest
+first), gh_version (default 2.103.3; `gh issue artifact` needs 2.103). An issue's artifacts are
+[{number, type, name, body}]; `gh issue view` leaves them out, as GitHub's does.
 
 Simulates one GitHub pull request on top of a local bare repository (remote.git). CI for a head
 commit stays pending for scenario["ci_delay_seconds"] after the stub first sees it, then runs
@@ -450,6 +452,9 @@ def rest(args):
             subprocess.run(["git", "--git-dir", str(REMOTE), "rev-parse", b], capture_output=True, text=True).stdout.strip()
         behind = subprocess.run(["git", "--git-dir", str(REMOTE), "merge-base", "--is-ancestor", a, b]).returncode == 0
         return emit({"status": "identical" if same else "ahead" if behind else "diverged"}, args)
+    found = re.fullmatch(rf"{re.escape(base)}/issues/(\d+)/artifacts", path)
+    if found and method == "GET":
+        return emit(artifacts(found.group(1)), args)
     if path in ("user",):
         return emit({"login": VIEWER}, args)
     if path == base:
@@ -605,9 +610,46 @@ def pr_merge(args):
     return 0
 
 
+def gh_version():
+    return SCN.get("gh_version", "2.103.3")
+
+
+def artifacts(n):
+    return [{**a, "url": f"https://github.com/{SCN['repo']}/issues/{n}/artifacts/{a['number']}"}
+            for a in SCN["issues"].get(n, {}).get("artifacts", [])]
+
+
+def issue_artifact(args):
+    if tuple(map(int, gh_version().split(".")[:2])) < (2, 103):
+        print('unknown command "artifact" for "gh issue"', file=sys.stderr)
+        return 1
+    # An issue as its number or URL, then artifact numbers; or an artifact's URL for both.
+    refs = []
+    for a in args[1:]:
+        page = re.search(r"/issues/(\d+)/artifacts/(\d+)$", a)
+        if page:
+            refs += page.groups()
+        elif a.lstrip("#").split("/")[-1].isdigit():
+            refs.append(a.lstrip("#").split("/")[-1])
+    found = artifacts(refs[0]) if refs else []
+    if args[:1] == ["list"]:
+        if "--json" in args:
+            return emit([select(a, flag(args, "--json")) for a in found], args)
+        print("\n".join(f"{a['number']}\t{a['name']}\t{a['type']}" for a in found))
+        return 0
+    if args[:1] == ["view"] and len(refs) > 1:
+        one = next((a for a in found if str(a["number"]) == refs[1]), None)
+        if one:
+            return emit(select(one, flag(args, "--json")), args) if "--json" in args else print(f"name:\t{one['name']}\n--\n{one['body']}") or 0
+    print("stub: unsupported issue artifact command, or no such artifact", file=sys.stderr)
+    return 1
+
+
 def issue_cmd(args):
     sub, rest_ = args[0], args[1:]
     issues = SCN["issues"]
+    if sub == "artifact":
+        return issue_artifact(rest_)
     ref = next((a for a in rest_ if a.lstrip("#").split("/")[-1].isdigit()), "").lstrip("#").split("/")[-1]
     if sub in ("view", "edit"):
         if ref not in issues:
@@ -790,6 +832,9 @@ def main():
     with open(STUB / "calls.log", "a") as log:
         log.write(shlex.join(["gh", *args]) + "\n")
     if not clean:
+        return 0
+    if clean[0] in ("--version", "version"):
+        print(f"gh version {gh_version()} (stub)")
         return 0
     maybe_move_base()
     maybe_bot_reviews()

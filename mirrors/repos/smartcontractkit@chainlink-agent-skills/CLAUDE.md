@@ -18,6 +18,8 @@ Each skill tracks its own version in its `SKILL.md` frontmatter under `metadata.
 
 **When you modify any file within a skill directory, bump that skill's patch version** (the `0.0.x` component) in its `SKILL.md` frontmatter. Only bump the skill that was actually changed. Do not bump versions for other skills that were not touched.
 
+**One bump per skill per PR:** if a skill already has a bumped patch version in the current PR/branch, do not bump it again for follow-up changes. The bump applies once per skill per PR, not once per individual change or file.
+
 ## Skill Format
 
 Skills follow the [Agent Skills specification](https://agentskills.io/specification). The `SKILL.md` frontmatter must include:
@@ -52,12 +54,13 @@ Run agent evals for chainlink-data-feeds-skill, functional cases only
 For baseline-vs-skill comparisons, read and follow `evals/run-agent-ab-test.md`. This is the preferred no-API path when the goal is to prove whether a skill improves answers, identify regressions, or drive an improvement loop:
 
 ```
-Run an agent A/B test for chainlink-cre-skill using mixed-chainlink
+Run an agent A/B test for chainlink-vrf-skill
+Run an agent A/B test for all skills, both orders
 Run an agent A/B test for chainlink-cre-skill using mixed-chainlink, then propose improvements
 Run an agent A/B test for chainlink-ccip-skill, smoke tier
 ```
 
-The agent A/B protocol creates isolated baseline, skill-enabled, evaluator, and aggregator subagents. It writes generated artifacts under `evals/runs/<skill>/<tag>/`; those run artifacts are for local review and should not be committed unless explicitly requested.
+The agent A/B protocol creates isolated baseline, skill-enabled, judge, and aggregator subagents. By default it uses the `skillbench.yaml` prompts, so every skill gets compared on the same prompts Skillbench runs. Judging is blind: `evals/shared/agent_ab_test.py` randomly assigns the answers to Response A and Response B and keeps the key sealed until the verdicts are in. It writes run artifacts under `evals/runs/<skill>/<tag>/` (or `evals/runs/all-skills/<tag>/`); those are for local review and should not be committed unless explicitly requested.
 
 ### With API keys (promptfoo)
 

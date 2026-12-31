@@ -146,7 +146,9 @@ describe('the voice sample', () => {
     const voice = (id: string) => disk.path.join(dir, 'assets/voices/' + id + '.sample.wav');
     for (const file of ['assets/a.mp4', 'assets/b.mp4']) {
       expect(asked.get(file)?.audios).toEqual([voice('host'), voice('guest')]);
-      expect(asked.get(file)?.prompt).toContain(VOICE_NAMED(['host', 'guest'], 1));
+      expect(asked.get(file)?.prompt.startsWith(VOICE_NAMED(['host', 'guest'], 1).trim())).toBe(true);
+      expect(asked.get(file)?.prompt).toContain('@image1 (host) speaks with @audio1');
+      expect(asked.get(file)?.prompt).toContain('@image2 (guest) speaks with @audio2');
     }
     expect(asked.get('assets/c.mp4')?.audios).toEqual([disk.path.join(dir, 'assets/voices/guest.sample.wav')]);
     expect(asked.get('assets/c.mp4')?.prompt).toContain('The voice of guest is @audio1');

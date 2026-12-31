@@ -35,6 +35,8 @@ Codex's computer use is one of the things I use most right now, and it's really 
 
 It can only control apps you've approved in Codex, and Terminal is blocked outright. It's unofficial, so a ChatGPT update could break it any time, but right now it's ridiculously good. Send this to Claude Code.
 
+It registers one MCP server, codex-cu, for your whole user account, and Claude Code asks you before running that command unless you've turned its prompts off.
+
 ## Source
 
 From [Copybook](https://copybook.page/t/use-codex-computer-use-in-claude-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2106866954908635425) on 4 Oct 2026, 1.1K saves as of 1 Nov 2026. For Claude Code and Codex.

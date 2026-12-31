@@ -37,6 +37,7 @@
 | 应用的主机名 | `APP_HOST` | 无 |
 | 内容域名（另一个可注册域名） | `CONTENT_DOMAIN` | 无 |
 | 内容域名就是应用自己的域名（[只有一个域名](#只有一个域名)） | `OA_CONTENT_SAME_SITE` | `false` |
+| 在这一个域名上也运行页面类作品（[要接受哪些风险](hosting.zh-CN.md#一个域名上的页面类作品)） | `OA_SAME_SITE_PAGES` | `false` |
 | [可嵌入单件作品的可信门户](hosting.zh-CN.md#在门户中嵌入作品) | `OA_FRAME_ANCESTORS` | 无 |
 | 每个作品按需申请证书，还是用 DNS 申请一张通配证书 | `COMPOSE_FILE` | 按需 |
 | 登录方式 | `OA_AUTH` | 只有 owner key |
@@ -360,8 +361,11 @@ app.example.com.          A     203.0.113.10
 421。Let's Encrypt 每个注册域名每周 50 张新证书的上限，现在和 `example.com` 上的其他服务共用；超过了就改用通配证书。Caddy
 用 `app.example.com` 自己的配置块服务它，因为确切的名字优先于 `*.example.com`。
 
+这种布局默认不运行页面类作品。要运行，先和对方一起读[一个域名上的页面类作品](hosting.zh-CN.md#一个域名上的页面类作品)；对方接受的话，
+在 `.env` 里加上 `OA_SAME_SITE_PAGES=true`，并改用通配证书（任何站点上的页面类作品都需要它）。
+
 **预期：** `docker compose logs host` 显示 `content: https://{id}.example.com (same site as the app:
-OA_CONTENT_SAME_SITE)`。
+OA_CONTENT_SAME_SITE)`，以及 `pages:   off` 或 `pages:   on`。
 
 **检查：**
 
@@ -379,7 +383,7 @@ curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' 
 (__Host-oa_session) on /api/open-artifacts.auth.me`。
 
 **如果失败：** `must be a different site … OA_CONTENT_SAME_SITE=true allows it`：`.env` 里没有这个设置，或者 `compose.yaml`
-比这个设置旧（新版会把 `OA_CONTENT_SAME_SITE` 传给站点）。`app.example.com` 上出现 421：`APP_HOST` 和你输入的名字对不上。
+比这个设置旧（新版会把 `OA_CONTENT_SAME_SITE` 和 `OA_SAME_SITE_PAGES` 传给站点）。`app.example.com` 上出现 421：`APP_HOST` 和你输入的名字对不上。
 `the app's host name … is, or is under, an artifact's content host`：应用的名字以 `art-` 开头；换一个。
 
 **这里没有运行**（没有 Docker，也没有域名）。站点自己的回答（421、重复 cookie 的拒绝、启动时那一行）在这里不用 Docker、

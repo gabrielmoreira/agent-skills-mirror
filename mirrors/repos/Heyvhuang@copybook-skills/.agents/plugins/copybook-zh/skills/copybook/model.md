@@ -1,6 +1,6 @@
-# Models and cost · 17 tips
+# Models and cost · 18 tips
 
-Copybook's 17 tips on models and cost. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../model-tips/references/<name>.md`.
+Copybook's 18 tips on models and cost. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../model-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -21,3 +21,4 @@ Copybook's 17 tips on models and cost. The order is by saves, not by fit: read t
 | state-md-and-new-session-rules | Using up your Claude Code limit: a STATE.md per task, a summary to switch chats at each approved milestone or 200 thousand tokens. |
 | astra-without-default-subagents | Astra burns Codex quota on subagents: rules that spawn them gone, solo by default; 3 of 3 runs vs 0 on one bug fix. |
 | claude-code-token-waste-audit | Where your setup wastes tokens each turn: measured, each instruction line marked Keep, Move or Cut, applied on your OK. |
+| 6-fixes-for-opus-5-6 | If Claude swaps your task for an easier one or follows rules it made up: six fixes, set up with you one at a time. |

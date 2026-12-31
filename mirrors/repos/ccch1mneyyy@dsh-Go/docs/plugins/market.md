@@ -29,6 +29,8 @@ App 的插件市场分为互不阻塞的两个视图：**DSH Go 市场**（官�
 
 App 的**DSH Go 市场**视图展示官方市场索引收录的全部插件，支持按范围（全部 / 官方 / 适配 DSH Go）、一级分类和二级标签筛选与搜索。同名包在社区目录里也优先使用官方市场经过检查的固定版本；详情展示标签、原生适配能力（`dshGo.features`）、风险标记、最低 App 版本、截图和双语介绍。
 
+只提供主机功能，或另带 `dsh.client.platform: web` 面板时，在双语 `summary` 里说明哪些功能在主机运行、哪些要打开 DSH Web。作者不能填写 `tier`。依赖 DSH 内部接口时，在 `package.json` 的 `engines.dsh` 写明实际验证过的版本范围，并在插件启动时检查所需接口。版本匹配无法保证内部接口可用，缺少接口时请报告具体原因。
+
 ### 投稿步骤
 
 1. 到 [dsh-go-market](https://github.com/ccch1mneyyy/dsh-go-market) 仓库，按「提交插件」的说明在 `plugins/` 新增一个 JSON 条目（非 scoped 包用 `<包名>.json`，scoped 包用 `@scope__name.json`）。

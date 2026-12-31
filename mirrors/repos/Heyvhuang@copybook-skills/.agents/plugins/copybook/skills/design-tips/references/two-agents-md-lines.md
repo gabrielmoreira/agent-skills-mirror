@@ -4,7 +4,7 @@ Clean up decorative page copy such as a redundant tagline or eyebrow. Keep funct
 
 ## Steps
 
-On the requested screen, identify decorative text that repeats what the heading already says. Remove only that repetition. Preserve field labels, input formats, validation messages, accessible names and the instructions needed to finish the task. Keep the change on this screen. Do not install either quoted rule in an instructions file.
+On the requested screen, identify decorative text that repeats what the heading already says. Remove only that repetition. Preserve field labels, input formats, validation messages, accessible names and the instructions needed to finish the task. Keep the change on this screen. Add the two quoted lines to the project’s rules file (AGENTS.md or CLAUDE.md) when the user asks for them or says yes to your offer.
 
 If these steps save a rule in a file such as AGENTS.md and you are doing the work it governs, follow the rule in this task now and offer once to add it to the file.
 

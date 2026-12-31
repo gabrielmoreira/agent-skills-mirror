@@ -155,6 +155,8 @@ view.webContents.loadURL(withLanguage(embedUrl, app.getLocale()));
 
 `sidebar: true`（收起时为 `false`）表示你的应用在视图旁边有一个侧栏。侧栏打开或收起时调用 `setSidebar(shown)`；kit 会再发一次 `host_hello`。之后页面可以请求显示或收起它：motion 影片的 `⌘\` 会把它自己的侧边面板和你的侧栏一起收起，再按一次把它收起的东西放回来。`onSidebar(show)` 收到这个请求；照做，再调用 `setSidebar`。没说有侧栏的宿主不会收到请求。
 
+`setShown(false)` 表示你把视图收起来了，但仍让它保持加载：它的面板关了，或者应用里另一个标签页挡在了前面。用户重新看到它时调用 `setShown(true)`；一开始就加载在关着的面板里的视图，传 `shown: false`。这期间页面作品什么都不播放：声音和视频暂停，新开始的播放先等着，不能让屏幕保持常亮，脚本也抢不走焦点。重新显示后都会继续，只有已经过去的那一下短音不再补放。其他类型的编辑器不受影响。这件事要由你来说：对页面来说，隐藏的视图和浏览器后台的标签页没有区别，而后台标签页里的音乐照常播放。支持它的运行时会列出功能 `embed.shown`；旧的运行时会忽略它。
+
 `toolbar: true` 表示你的应用画自己的工具栏；Shell 会隐藏它的关闭按钮。
 
 `switcher: true` 表示你的应用自己列出和切换作品（标签页、侧栏）；Shell 的标题菜单里没有“Switch artifact”和“All artifacts”，它们会让视图离开你打开的作品。最后的保存状态也在返回对象的 `saved` 上。
@@ -168,6 +170,12 @@ view.webContents.loadURL(withLanguage(embedUrl, app.getLocale()));
 `goto(hash)` 随时可以调用，包括刚调用完 `embedArtifact` 时和 `onReady` 里，也就是框架里的编辑器还在加载时：位置会先存着，
 作品能跳过去时再显示。多次调用以最后一次为准。`onPlace` 可能先报告作品打开时所在的位置，再报告你要的位置，所以在到达之前
 不要覆盖你保存的位置。0.40.3 及更早的 Shell 会丢掉编辑器就绪前发的 `goto`；面对这样的运行时，在第一次 `onPlace` 时再发一次。
+
+## 页面作品的位置
+
+页面作品的位置有它的 `#name` 视图；自己按片段导航的页面还有路由（`#/orders/7`）。`onPlace` 两种都会给，`goto` 两种都收。要打开作品文件夹里的另一张页面，在 Shell 的地址上加 `path`：`/a/<id>?path=guide/setup.html#install`。文件夹里没有这个路径时打开首页。这种链接在哪里嵌入都能用：你的 iframe、白板、另一张页面。
+
+作为卡片（`open_artifacts_card`）或嵌入（`open_artifacts_embed=1`）被框住时，页面只显示 `#name` 指的那个元素；它是标题时，显示这个标题下面的整节。
 
 ## 白板上的实时页面
 

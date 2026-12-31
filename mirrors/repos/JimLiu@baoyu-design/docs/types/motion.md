@@ -16,6 +16,13 @@ To try optional tools, set the `open-artifacts.video.flags` entry in the browser
 
 ## Key features
 
+- **Try a software walkthrough.** Supply consecutive screenshots or a screen recording. The camera can follow one action through several scenes in a single window. Ask to review the result with the audio off. The full-video check flags text that disappears too soon.
+- **Adjust text and captions.** Pause on a caption to drag it, nudge it with an arrow key or resize it from a corner. Change a text box's width to reflow the words. When searching the video, the highlighted result and the search panel follow the current frame.
+- **Revise narration.** With voiceover tools enabled, listen to a sample and record only the changed lines. A synthesized preview may sound different from the configured voice. You can keep editing while a new take is being made. Shared clips remain available to other variants.
+- **Place a sound.** With `soundFiles` enabled, add a short effect to Media and time it to a gesture. You can also reuse a sound already stored in the video.
+- **Follow an export.** On a desktop with enough memory the progress ring lets you return to the editor. Select it to check progress, cancel or save the file. Keep the page open. When the encoder and file budget allow, large screen recordings start at 1080p without supersampling.
+- **Watch an embedded video.** The read-only player adapts to the space available and follows playback positions supplied by its host. The editor's saved version history stays separate from parallel cuts, called **variants**.
+
 - **Title cards and maps.** Ask for a deck of timed cards, or for a map that traces a journey. A deck can reuse its type and colors across a title, a quote, a statistic and an illustrated screen. A map can turn with the route. The coastline comes from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) at 1:110 million. Check close views against a local map.
 - **Sound on a cut.** A muted score stays silent in a selection as well as in the full film. Where recording and microphone cleanup are enabled, new takes get a local noise reduction pass. Existing uploads stay as they are. If cleanup fails, the recording keeps its sound.
 - **Deterministic time-driven scenes**: Each scene (`modules/scene-<id>.js`) renders cleanly from time `t`, ensuring smooth interactive scrubbing in the browser and frame-accurate video export.

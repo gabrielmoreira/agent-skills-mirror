@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `galyarderlabs/galyarder-framework` — 26 default patterns, 0 followed patterns, 1302 file(s) materialized.
+Mirror of `galyarderlabs/galyarder-framework` — 26 default patterns, 0 followed patterns, 1303 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `galyarderlabs/galyarder-framework` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 1302 |
+| Files         | 1303 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -1361,6 +1361,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1300 | ✓ | [`skills/trade/SKILL.md`](skills/trade/SKILL.md) |
 | 1301 | ✓ | [`skills/triage/SKILL.md`](skills/triage/SKILL.md) |
 | 1302 | ✓ | [`skills/video/SKILL.md`](skills/video/SKILL.md) |
+| 1303 | ✓ | [`web/public/llms.txt`](web/public/llms.txt) |
 
 ---
 

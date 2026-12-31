@@ -19,7 +19,7 @@ Provide a single-terminal command center for managing a milestone. Display a das
 
 This command is designed for power users who want to parallelize work across phases from one terminal. You can discuss one phase while another phase plans or executes in the background.
 
-- **Creates/Updates:** No files are created directly; work is dispatched to existing GSD commands via `Skill()` and background `Task` agents. The workflow reads `{planning_root}/STATE.md`, `{planning_root}/ROADMAP.md`, and phase directories for status (`{planning_root}` is the active scope's root from `planning.inspect`).
+- **Creates/Updates:** No files are created directly. Work is dispatched to existing GSD commands via `Skill()` and background `Task` agents. The workflow reads `{planning_root}/STATE.md`, `{planning_root}/ROADMAP.md`, and phase directories for status (`{planning_root}` is the active scope's root from `planning.inspect`).
 - **After:** The user exits when finished managing, or all phases complete and the milestone lifecycle is suggested.
 </objective>
 
@@ -31,7 +31,7 @@ This command is designed for power users who want to parallelize work across pha
 <context>
 No arguments are required. This command requires an active milestone with `ROADMAP.md` and `STATE.md`.
 
-Project context, phase lists, dependencies, and recommendations are resolved inside the workflow using `gsd-tools query init.manager`. No upfront context loading is needed.
+Project context, phase lists, dependencies, and recommendations are resolved inside the workflow using `"__GSD_PI_ENGINE_ROOT__/gsd-core/bin/gsd_run" query init.manager`. No upfront context loading is needed.
 </context>
 
 <process>

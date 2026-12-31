@@ -217,6 +217,14 @@ opens or closes; the kit sends `host_hello` again. A page may then ask to show o
 own side panel and your sidebar together, and the next press brings back what it hid. `onSidebar(show)` hears the ask;
 do it and call `setSidebar`. A host that says nothing of a sidebar is never asked.
 
+`setShown(false)` says that you put the view away and keep it loaded: its panel closed, or another tab of your app came in
+front of it. Call `setShown(true)` when the person sees it again, or pass `shown: false` for a view you load in a closed
+panel. Meanwhile a page artifact plays nothing: its sound and video pause, what it starts waits, it may not keep the
+screen on, and its scripts take no focus. All of it goes on when it is shown, but for sounds of a moment that has
+passed. The editors of the other types do not change. Say it yourself: a hidden view looks to the page like a browser
+tab in the background, where music plays on. A runtime that knows this lists the feature `embed.shown`; an older one
+ignores it.
+
 `toolbar: true` says your app draws its own toolbar; the Shell hides its close button.
 
 `switcher: true` says your app lists and switches artifacts itself (tabs, a sidebar); the Shell's title menu has no
@@ -239,6 +247,16 @@ still loading: the place is kept, and shown once the artifact can go there. The 
 first report where the artifact opened, then the place you asked for, so do not overwrite the place you kept until it
 arrives. A Shell of 0.40.3 or earlier loses a `goto` sent before its editor is ready; for such a runtime, send it again
 on the first `onPlace`.
+
+## A page's places
+
+A page artifact's places are its `#name` views and, in a page that finds its way by the fragment, its routes
+(`#/orders/7`). `onPlace` gives either and `goto` takes either. To open another page of the artifact's folder, add
+`path` to the Shell's address: `/a/<id>?path=guide/setup.html#install`. A path that is not in the folder opens the first
+page. A link in this form works wherever an artifact is embedded: in your iframe, on a board and in another page.
+
+Framed as a card (`open_artifacts_card`) or an embed (`open_artifacts_embed=1`), the page shows only the element that
+`#name` names, or the section under it when it names a heading.
 
 ## Live pages on a whiteboard
 

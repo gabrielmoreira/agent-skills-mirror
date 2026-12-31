@@ -324,8 +324,8 @@ restricted too, and reaches no other site. It cannot be lifted while the copy sy
 
 ### Start one from the home page
 
-A type with `inputs` or start prompts opens a form when you click its card in the home page's **Templates** (or pick it
-under New). Beside its picture the form says what to give it (**Give it**: the label of its first input to write in or
+A type with `inputs` or start prompts opens a form when you click it on the home page's line of **Templates** (or pick it
+in **New → Templates**). Beside its picture the form says what to give it (**Give it**: the label of its first input to write in or
 add files to) and what it makes (**You get**: its `summary`, else its description). From the top, the form has:
 
 - The required inputs, and one that takes material (`source` or `files`) even when it is optional. With neither, the
@@ -582,7 +582,7 @@ is installed again.
 A marketplace is a list of types (templates among them) that someone keeps: a `marketplace.json` in a GitHub
 repository, at an `https://` address or in a folder, usually with its lock, `marketplace.lock.json`, beside it. The
 official one, `open-artifacts` (`openartifactsai/open-artifacts-templates#main`), is there by default, and the home page
-reads it the first time it shows, for the official templates on its [Templates shelf](#templates-on-the-home-page). What was read is
+reads it the first time it shows, for the official templates on its [line of templates](#templates-on-the-home-page). What was read is
 kept. A marketplace is read again when you press **Refresh** (or run `marketplace update`). The official one is also
 read again once an hour has passed since the last read, when you open the home page or Templates, or come back to a home
 page you left open: the cards read before show at once and are replaced when the new list arrives. An agent about to use
@@ -652,12 +652,14 @@ or by **Start**, its newest version is installed, and the agent says so in its r
 tells you there is a newer version and why it was not installed, when:
 
 - the new version asks for more than the installed one: a capability, or a site to reach;
+- its instructions send your agent to an address (or an e-mail address) the installed ones do not name, have it run a command
+  they do not have, or bring a script file. The template's details list them; your agent only says how many there are;
 - its files were changed on this computer, since an update replaces them.
 
 Update it yourself then, in its details in Templates, which show what changes (and say so when your own changes would be
 replaced), or with `types update <id>`. You can also update before using it: when there is a newer version, its start
 form has **Update to <version>** beside the version. An official template is updated in place and what you typed stays;
-one of the two cases above, or a third party's template, opens its details first. When GitHub
+one of the cases above, or a third party's template, opens its details first. When GitHub
 does not answer in time, the installed version is used and the next use tries again. Artifacts made already stay as they
 are.
 
@@ -666,6 +668,32 @@ address, and an official type with a page of its own. A template in your own typ
 
 A computer's settings can limit what may be added: `allowedMarketplaces` lists the sources allowed (as `marketplace
 list` writes them; a GitHub one without `#ref` allows any branch). See [Settings](settings.md#your-file).
+
+### The official list's signature
+
+A maintainer signs the official marketplace's list by hand, with a key that is on no server. A version of Open Artifacts
+that knows the maintainers' keys installs and updates official templates only from a signed list, and refuses a list older
+than one it has seen. What someone else puts in the repository, or on the website's copy, reaches nobody. `open-artifacts
+marketplace list` says `signed` with the date when the list on this computer was checked that way; without it, this version
+has no key yet and reads the official list like any other. When a list does not pass, the one read before stays, and
+Templates and `marketplace update` say why.
+
+Third-party marketplaces are not signed by us: their templates never carry **Official**, are installed only when you say so,
+and are never updated by themselves. The official marketplace takes no templates from other people for now.
+
+### Withdrawn versions
+
+A version of an official template that may do harm can be withdrawn in the signed list. A computer reads that list before it
+uses an official template, when the home page opens, and every six hours while Open Artifacts runs. Once it has read it:
+
+- the version is not used any more, also offline: an agent that asks for it is told why, and is not given its instructions;
+- a safe version takes its place by itself. If you changed the template's files, or the safe version asks for more or has new
+  addresses or commands, the template stays off until you look at it: **See the update** opens its details;
+- the home page shows a notice: the template and version, what was wrong, what became of it, and the artifacts made with that
+  version, to look through for links, text or files you did not ask for. **OK** puts the notice away for good.
+
+Your artifacts are not changed. An agent that opens one of them is told that its template was withdrawn, and not to do what the
+old instructions said. What this computer knows of withdrawn versions is in `<OPEN_ARTIFACTS_HOME>/official-templates.json`.
 
 ### Templates on the home page
 
@@ -774,17 +802,17 @@ marketplace** stays off:
 
 Use these buttons yourself or ask an agent with full access to run the corresponding CLI commands.
 
-**The Templates shelf.** Under the **New** tiles (the built-in types only), the home page has a **Templates**
-shelf: your installed templates first (the ones you used last first), then the official marketplace's templates not
-installed yet, each a card with its picture, name, line, how it stands (**Installed**, **Update available**, or
-**Based on Docs** for one not installed), how often an official one was installed, and **Use**. Its heading counts them ("2 installed · 5 more official"). The
-shelf is one row: when more cards than fit, **‹** and **›** beside the heading move it a row at a time (so do a
-trackpad's sideways swipe and Shift with the wheel), and its last card, like **Browse all templates →** in the heading,
-opens Templates. Clicking a card does what it does in Templates. The official templates are there only while the official
-marketplace is in your settings, could be read and lists something; with no template at all, the shelf is not there and
-the **New** tiles end with **Browse templates…** instead. In a side panel narrower than 600 pixels the shelf is rows,
-the first four, under **Templates** with **All templates ›**, and Templates' dialogs take the whole panel
-([In a side panel](library.md#in-a-side-panel)).
+**The line of templates.** Over your artifacts, the home page has one line of **Templates**: your installed templates
+first (the ones you used last first), then, after a rule, the official marketplace's templates not installed yet. Each
+is its picture and its name, with a blue dot while an update is available. Its tooltip says how it stands (**Official**;
+**Installed**, **Update available**, or **Based on Docs** for one not installed), how often an official one was
+installed, and its line. When more than fit, **‹** and **›** move the line (so do a trackpad's sideways swipe and Shift
+with the wheel); **Browse all templates →** opens Templates. Clicking one does what clicking its card in Templates does.
+The official templates are there only while the official marketplace is in your settings, could be read and lists
+something; with no template at all, the line is not there. Your installed templates are also in the **New** menu, under
+**Templates**, which ends with **Browse templates…**; picking one there makes its artifact at once when it asks nothing
+at its start. In a side panel narrower than 600 pixels the line is rows, the first four, under **Templates** with **All
+templates ›**, and Templates' dialogs take the whole panel ([In a side panel](library.md#in-a-side-panel)).
 
 In Open Artifacts Desktop, a link `open-artifacts://install?entry=<slug>@<marketplace>` (on a web page, or given to the
 app when it starts) opens Templates at that entry's details. It installs nothing by itself: you read the details and
@@ -864,14 +892,14 @@ open-artifacts types unpublish trip-planner --remote work
   publisher's, as with an installed one.
 
 Who may publish types at all is the site's choice (`OA_TYPES_PUBLISH`: site admins by default; always `off` on a
-site with one domain for both, `OA_CONTENT_SAME_SITE=true`, which runs no pages).
+site with one domain for both, `OA_CONTENT_SAME_SITE=true`, even when its admin runs Page artifacts there).
 
 ## A type's page on a site
 
 With [one domain for both](hosting.md#one-domain-for-both), only admins see **Settings → Types**. The list is
 read-only and shows the site's built-in editors. There are no published types or type pages in this mode.
 
-On Node and Cloudflare sites that run pages, each published type has a page at `https://<site>/t/<id>`.
+On Node and Cloudflare sites whose artifacts have a domain of their own, each published type has a page at `https://<site>/t/<id>`.
 **Settings → Types** (`/#settings/types` or `/#types`) links to your own types and the types shared with the
 whole site. Site admins see all published types. Each page shows the site's name (a link home), with your account
 or **Sign in** beside it and, when you are signed in, a link back to Settings → Types. It shows

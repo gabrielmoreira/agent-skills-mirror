@@ -1,6 +1,6 @@
-# Long runs · 22 tips
+# Long runs · 23 tips
 
-Copybook's 22 tips on long runs. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../long-run-tips/references/<name>.md`.
+Copybook's 23 tips on long runs. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../long-run-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -26,3 +26,4 @@ Copybook's 22 tips on long runs. The order is by saves, not by fit: read the who
 | agent-task-template | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | coordinator-for-claude-and-codex | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
 | mac-checkup-prompt | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |
+| potetos-8-agent-team | Your agents ask you about every little thing and repeat old mistakes: a team with one job each, where only one can merge. |

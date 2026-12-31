@@ -1,0 +1,37 @@
+# Core Product Manager Agent
+
+> Core Product Manager Agent: AI product manager, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's. Free under Apache-2.0.
+
+Core Product Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/core-product-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/core-product-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [acceptance-and-defects.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/acceptance-and-defects.md): reference the skill loads on demand
+- [actor-walkthrough-and-invariants.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/actor-walkthrough-and-invariants.md): reference the skill loads on demand
+- [release-switches.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/release-switches.md): reference the skill loads on demand
+- [spec-template.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/spec-template.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/core-product-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/core-product-manager-agent` then `/plugin install core-product-manager-agent@core-product-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/CITATION.cff): how to cite this repo

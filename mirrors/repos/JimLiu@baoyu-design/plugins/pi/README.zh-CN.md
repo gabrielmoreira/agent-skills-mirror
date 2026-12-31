@@ -39,12 +39,18 @@ pi install npm:pi-open-artifacts
 | --- | --- |
 | 工具 `Artifact`、`ArtifactData`、`ArtifactComments` | 以 daemon 自己的参数 schema 注册为 Pi 工具。每次调用都带上 Pi 的会话，做出的作品归这个会话。daemon 返回错误时调用失败，错误文本保留 daemon 说的全部内容（冲突时包括文件的当前内容）。按 Esc 停止等待；除此之外调用不设超时。 |
 | 页面上的评论和请求 | 立刻送到拥有该作品的会话。你本人的话作为用户消息：Pi 空闲时开始新一轮，正在工作时插入当前这一轮。协作者的评论或系统消息（后台任务的结果）作为 `open-artifacts` 自定义消息交给模型，不会被当作你说的话；Pi 空闲时同样会被唤醒。会话关闭期间发来的消息，在你重新打开它（`pi --resume`）时送达。 |
-| 系统提示词 | 常驻的 Open Artifacts 提示词，作为 Pi 系统提示词里单独的 `<open_artifacts>` 一节。 |
-| Skill `open-artifacts` | 按 Pi 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/pi/`，启动时交给 Pi。用 `/skill:open-artifacts` 加载。 |
+| 系统提示词 | 常驻的 Open Artifacts 提示词，作为 Pi 系统提示词里单独的 `<open_artifacts>` 一节；会话拿到工具之前是一段短的（[见下](#会话什么时候拿到工具)）。没有作品工具的运行（`--tools`、`--exclude-tools`）不带这一节；只有其中几个工具时，只讲有的那几个。 |
+| Skill `open-artifacts` | 按 Pi 的方式渲染（原生工具、页面在电脑的浏览器里打开），写到 `~/.agents/open-artifacts/skills/pi/`，启动时交给 Pi。它只写怎样开始，其余由工具给出。用 `/skill:open-artifacts` 加载。 |
 | 命令 `/open-artifacts <类型或模板> <要做什么>` | 带着你的要求运行这个 skill，并把已安装的类型和模板作为补全，类型在前。 |
 | 会话状态 | Pi 工作时为 `running`，结束后为 `idle`，页面据此显示 agent 是否在忙。Pi 自己的 `write` 和 `edit` 工具改动的文件会上报（`agent.wrote`），打开着的页面立刻跟上。 |
 
 Pi 没有自己的页面视图：`Artifact {action: "open"}` 在电脑的浏览器里打开页面，agent 也会把 `view_url` 给你。
+
+## 会话什么时候拿到工具
+
+三个工具和它们的说明约 20,000 个字符，每次请求都要带。所以会话开始时只带约 1,000 个字符：Open Artifacts 是什么、什么时候该做成作品，以及一个小工具 `open_artifacts`，模型调用它就能拿到其余的。`/open-artifacts`、`/skill:open-artifacts`、`open-artifacts://` 地址，以及页面发来的评论和请求，不用这次调用，在同一次请求里就带上它们。会话拿到以后一直保留，`pi --continue`、`/resume` 和 `/fork` 之后也在。模型自己调用时多一次请求，说明放在这次调用的结果里：Pi 每一轮只拼一次系统提示词。会话中途才拿到工具时，不支持中途加工具的模型会把已经缓存的内容重读一次。
+
+要让每个会话一开始就有这些工具，并带上完整的说明（约 28,800 个字符），在启动 Pi 的环境里设置 `OPEN_ARTIFACTS_LOADING=always`；你自己的扩展调用 `openArtifacts()` 时，传 `loading: 'always'`（[全部插件](../README.md#when-a-session-gets-the-tools)）。`--tools` 点名了作品工具，或者用了 `--exclude-tools open_artifacts` 时，也是一开始就有。
 
 ## 向模型提问的页面
 

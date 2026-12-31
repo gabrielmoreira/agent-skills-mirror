@@ -45,6 +45,8 @@ App 自带主机的全部文件（`runtime/agent-host` 就是一个 Flutter 资�
 2. 没有，或者 App 带的更新：把压缩包送过去，解开后由它自己安装、启动。
 3. 主机只监听 `127.0.0.1`，App 在同一条 SSH 连接上另开一条转发去连它，不经过 DSH。
 
+在 POSIX 主机上，如果登录配置在 Agent Host 脚本启动前报 `Bad substitution`，这条连接会改用 `sh -c`，上传时也沿用该模式。脚本已启动时不会重试。
+
 电脑需要 Node.js 22 以上；能跑 DSH 的电脑都满足。
 
 ### 原生 DSH 成员

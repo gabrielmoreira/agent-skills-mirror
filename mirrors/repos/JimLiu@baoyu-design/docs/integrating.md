@@ -492,12 +492,18 @@ your app may use its own name, given in `commands` (`createHarness({ commands: [
 - `installSkill({ dir, agentName, tools, opens })` writes the skill rendered for your harness, as `skill install` does,
   and writes it again after a runtime update changes it. See
   [`examples/harness-node/skill.mjs`](../examples/harness-node/skill.mjs).
-- `form` says how much of it the agent reads before it starts. `full` (the default) is the whole skill, about 37,000
-  characters with all the built-in types. `entry` is about 3,000: how your agent calls the tools, and to call
+- `form` says how much of it the agent reads before it starts. `full` (the default) is the whole skill, about 26,000
+  characters. `entry` is at most 4,000: how your agent calls the tools, and to call
   `quickstart`, whose answer brings the steps, and then the instructions of the one type it makes. **When your agent has
   the tools** (`tools: "mcp"` or `"native"`), take `form: "entry"` and give it `skill.prompt` as part of its system prompt:
-  that is the short text on when to make an artifact, where output goes and what to do with comments. Keep `full` for an
-  agent with only a shell. Pass `form` to `renderSkill`, `installSkill`, `localSkill`, `keepSkillInstalled` or
+  that is the short text on when to make an artifact, where output goes and what to do with comments. When some of your
+  sessions have fewer tools (a bot, a subagent with a tool filter), pass it through
+  `sessionPrompt(skill.prompt, (name) => <whether the session has that tool>)` from `@openartifactsai/protocol`: empty
+  for a session with none of the three, and naming no tool the session lacks. If your app can add tools to a running
+  session, sessions can start without them: give `onDemandPrompt(skill.prompt, "<a small tool of yours>")` and that tool, and add
+  the three tools with `skill.prompt` once it is called, or a message needs them (`needsArtifactTools(text)`).
+  `ENTRY_TOOL_DEFINITION` and `entryToolAnswer` are the small tool
+  [our own plugins](../plugins/README.md#when-a-session-gets-the-tools) use. Keep `full` for an agent with only a shell. Pass `form` to `renderSkill`, `installSkill`, `localSkill`, `keepSkillInstalled` or
   `skill.get`; on the command line it is `skill render --form entry`.
 - `opens` says how the page reaches the person, and so how the skill's "show it" step reads. Pass it to
   `installSkill`, `renderSkill`, `localSkill` and `keepSkillInstalled`:
@@ -593,7 +599,8 @@ and the Shell still take the older names, and send them to a peer that speaks on
 | Answering pages' model calls with your app's model | [integrating/sampling.md](integrating/sampling.md) |
 | A program of your own that makes speech, transcripts, pictures, music, sound effects or video for artifacts (a media source) | [integrating/media.md](integrating/media.md) |
 | One tool of an MCP server as a media source, with a mapping | [integrating/media.md#a-tool-of-a-connector](integrating/media.md#a-tool-of-a-connector) |
-| A program of your own that a doc can be sent to: a blog, a wiki, a mailing service (a send target) | [integrating/send-program.md](integrating/send-program.md) |
+| A program of your own that a doc can be sent to: a wiki, a mailing service, a folder of posts (a send target) | [integrating/send-program.md](integrating/send-program.md) |
+| An endpoint on your blog or website that takes docs as posts, with their pictures and videos (Micropub) | [integrating/blog-endpoint.md](integrating/blog-endpoint.md) |
 | Making speech, transcripts, pictures, music, sound effects or video for artifacts with your app's own models | [integrating/media-adapter.md](integrating/media-adapter.md) |
 | Lending your app's MCP servers to pages | [integrating/connectors.md](integrating/connectors.md) |
 | Adapters not written in JavaScript | [integrating/non-node.md](integrating/non-node.md) |

@@ -5,15 +5,13 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.2.0"
+  version: "0.2.1"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
 # 100x
 
-The owner asks for a fix, a feature or an app. You do it, use it the way they will, and show proof. "Done" is something you show, never something you say.
-
-This file sizes the job (Stage 0, step 2) and holds the full run for an app. A fix or a feature leaves here for its own short guide.
+Run `100x version` first. If unavailable, try `~/.100x/bin/100x version` and use that path throughout if it works. If both fail, stop before any configuration or `100x ref` call and install nothing yourself. Tell the owner to run `scripts/install.sh` only from an identified 100x source checkout containing both that script and `bin/100x.mjs` (add `--also claude` for Claude Code). For a plugin, a copy or an unknown source, point to the [pinned release](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release) and its checksum.
 
 ## Stance
 
@@ -29,8 +27,8 @@ This file sizes the job (Stage 0, step 2) and holds the full run for an app. A f
 - **No rework.** The final message ends the work. List the likely next asks first.
 - **Quiet machine.** Never play audio here. Mute every browser you drive.
 - **Plain words.** Never show a setting name, a setting value or an internal stage name as if it were English. Say "one careful test of the one thing that must not break", not `after-polish`; `references/words.md` has the phrase for each.
-- **Voice.** Short and easy to scan, in every mode: at most three points, one idea per line, the answer on line 1 and the one question last with your guess attached. A status answer is at most six lines. `references/voice.md` has the whole shape. The `100x-adhd` skill holds a whole thread to a smaller shape still.
-- **Short, never thin.** Name the file and line, paste no code. Cut words, never facts: keep every error, trade-off, uncertainty and exact name, value, command or number that matters. Brevity never replaces a check or hides a failure, in any mode, for helpers and judges too.
+- **Voice.** Answer first. At most three points, one idea per line. End with the one question and your guess. Status takes at most six lines. See `references/voice.md`. The `100x-adhd` skill holds a whole thread to these limits.
+- **Short, never thin.** Name file and line. Keep every failure, trade-off, uncertainty and exact command or number. This applies to helpers and judges too.
 
 ## Modes are skills
 
@@ -39,7 +37,7 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | You call | What happens |
 |---|---|
 | `100x` | a fix, a feature or an app, sized by Stage 0 |
-| `100x-cook` | one sentence in, a finished product out. It lists what the product needs, builds it, and goes on until a fresh judge says it is ready to ship |
+| `100x-cook` | list what a product needs, build it, try a fresh copy and grind within the review limits |
 | `100x-mockup` | your idea as running code, fast: only the moment has to work. It runs no judges, ignores any time, versions or rounds of judging in the message, and ends UNREVIEWED, saying so on its card and in the final message |
 | `100x-wrapup` | deadline mode: the main path works, the rest is hidden |
 | `100x-overnight` | you are leaving: watchdog on, clock set, briefs run as children |
@@ -47,7 +45,7 @@ Each mode is its own skill, and the owner picks it by calling it. A word inside 
 | `100x-setup` | one question: tell me your models. They get sorted into jobs |
 | `100x-continue` | pick up the unfinished run in this folder |
 | `100x-judge` | judge rounds on what is built. Nothing new builds |
-| `100x-grind` | judge, fix and judge again until a judge says ready to ship; a brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
+| `100x-grind` | judge, fix and judge again until ready to ship. A brief builds first. It stops early after three ship tests in a row that bring nothing better, at 15 rounds, or when the clock has no room |
 | `100x-solo` | the whole run in this one chat: no subagents, no helpers, no second model. It judges its own work in writing, from another chair, and says so in the report and final message |
 | `100x-status` | where we are at, answered short |
 | `100x-adhd` | a short back and forth, one question at a time. It answers questions about the project and shapes a loose idea into a brief. Nothing builds until you say go |
@@ -95,12 +93,12 @@ Done when you have sent the pre-flight, saved it in `project.md` and logged the 
    - **Feature.** One thing a project that exists never did. Follow `references/feature.md`: build it like its neighbours, use it, get one second look. Skip the rest of this file.
    - **App.** Something new, several features at once, or a rewrite. Go on here. New: work in the current folder when it is empty or holds only the brief, otherwise in `./<slug>/`, on the main branch. In a repo with history: branch `100x/<slug>`, stage only files you changed, and leave the owner's uncommitted files untouched. The slug is the goal in at most four lowercase hyphenated words, like `tip-splitter`, made once and reused for the folder, the branch and the log id.
    Between a feature and an app, take the feature. A fix and a feature end with the receipt `100x proof done` prints.
-3. `100x init` in the folder you settled on. It makes `.100x/`, keeps it out of git and prints the stack, run command and deploy hints; an empty folder has none yet, so step 5 sets them. When it says an earlier run is here, this brief is a new run: `100x init --fresh` moves the old files and stage tags aside and starts clean. If the shell cannot find `100x`, call `~/.100x/bin/100x`. If that is missing, install nothing yourself (`references/trust.md`). Tell the owner to run `scripts/install.sh` from the checkout two folders above this skill's real path; as the Claude plugin there is no checkout, so tell them to install the pinned release (version and checksum at https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release), then run `100x install`. Run no other install command in its place.
+3. `100x init` here. It creates `.100x/`, ignores it in git and lists the stack, start command and deploy hints. For a new brief over an old run, `100x init --fresh` archives the files and tags. If runs share a repository, set a unique prefix now with `100x run set tagPrefix 100x/glow` (use an unused name). Replace `100x/` in every stage tag with that prefix and a slash.
 4. Read `~/.100x/profile.md`, or `references/profile.default.md` when it does not exist, and `100x config print`. Read the owner's rules and settle any major difference (`references/rules.md`).
 5. Write the prompt in `.100x/project.md`: the brief word for word, then the longer prompt the owner would have written, after reading what the brief names. Run `100x prompt check` and fix what it names; decide and log inside the prompt, never ask. What it holds and how to write it: `references/open.md` and `references/prompt.md`. Open `references/prompt-example.md` only when the check still refuses your second try.
 6. Modifiers. Each number phrase becomes a `100x config set ... --local` line; a length of work becomes `100x clock set "<the owner's words>" --fill` plus the watchdog; `Mode: overnight` or `Grind: yes` is recorded when a mode skill sent you here. The commands are in `references/open.md`, and `3 versions` reads `references/variants.md`.
 7. `100x log --start <slug>-<yyyymmdd-hhmm>`, then `100x log start "<goal>" "<why this reading>"`.
-8. Send the pre-flight, at most 12 lines, and keep working: seven fixed lines (goal, asks, moment, riskiest unknown, the one thing that must not break with its properties, number phrases in effect, time), at most three assumptions, one or two "call X to change Y" lines (`100x-setup` always one) and a model line when one applies. `references/open.md` has the rules for each line. Paste the sent lines under `## Pre-flight` in `.100x/project.md`.
+8. Send the pre-flight, at most 12 lines, and keep working: seven fixed lines (goal, asks, moment, riskiest unknown, the one thing that must not break with its properties, number phrases in effect, time), a review line, up to two assumptions and one or two "call X to change Y" lines (`100x-setup` always one). A model line replaces an assumption. `references/open.md` has the rules for each line. Paste the sent lines under `## Pre-flight` in `.100x/project.md`.
 
 No brief and no run to continue. Reply with one line asking for the brief.
 

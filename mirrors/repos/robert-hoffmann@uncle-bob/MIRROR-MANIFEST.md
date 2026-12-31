@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `robert-hoffmann/uncle-bob` — 26 default patterns, 0 followed patterns, 119 file(s) materialized.
+Mirror of `robert-hoffmann/uncle-bob` — 26 default patterns, 0 followed patterns, 46 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `robert-hoffmann/uncle-bob` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 119 |
+| Files         | 46 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,124 +60,51 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/.gitkeep`](.agents/.gitkeep) |
-| 2 | ✓ | [`.agents/skills/ub-authoring/references/authoring-conventions.md`](.agents/skills/ub-authoring/references/authoring-conventions.md) |
-| 3 | ✓ | [`.agents/skills/ub-authoring/SKILL.md`](.agents/skills/ub-authoring/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/ub-css/references/browser-support-baseline.md`](.agents/skills/ub-css/references/browser-support-baseline.md) |
-| 5 | ✓ | [`.agents/skills/ub-css/references/modern-css-source.md`](.agents/skills/ub-css/references/modern-css-source.md) |
-| 6 | ✓ | [`.agents/skills/ub-css/SKILL.md`](.agents/skills/ub-css/SKILL.md) |
-| 7 | ✓ | [`.agents/skills/ub-customizations/references/bundles.md`](.agents/skills/ub-customizations/references/bundles.md) |
-| 8 | ✓ | [`.agents/skills/ub-customizations/references/hooks.md`](.agents/skills/ub-customizations/references/hooks.md) |
-| 9 | ✓ | [`.agents/skills/ub-customizations/references/mcp.md`](.agents/skills/ub-customizations/references/mcp.md) |
-| 10 | ✓ | [`.agents/skills/ub-customizations/references/prompt-engineering.md`](.agents/skills/ub-customizations/references/prompt-engineering.md) |
-| 11 | ✓ | [`.agents/skills/ub-customizations/references/skills.md`](.agents/skills/ub-customizations/references/skills.md) |
-| 12 | ✓ | [`.agents/skills/ub-customizations/references/validation.md`](.agents/skills/ub-customizations/references/validation.md) |
-| 13 | ✓ | [`.agents/skills/ub-customizations/SKILL.md`](.agents/skills/ub-customizations/SKILL.md) |
-| 14 | ✓ | [`.agents/skills/ub-governance/references/adr-registry.schema.json`](.agents/skills/ub-governance/references/adr-registry.schema.json) |
-| 15 | ✓ | [`.agents/skills/ub-governance/references/adr-template-madr.md`](.agents/skills/ub-governance/references/adr-template-madr.md) |
-| 16 | ✓ | [`.agents/skills/ub-governance/references/agent-validation-record.schema.json`](.agents/skills/ub-governance/references/agent-validation-record.schema.json) |
-| 17 | ✓ | [`.agents/skills/ub-governance/references/ci-artifact-contract.md`](.agents/skills/ub-governance/references/ci-artifact-contract.md) |
-| 18 | ✓ | [`.agents/skills/ub-governance/references/claim-register.schema.json`](.agents/skills/ub-governance/references/claim-register.schema.json) |
-| 19 | ✓ | [`.agents/skills/ub-governance/references/decision-memory-and-claims.md`](.agents/skills/ub-governance/references/decision-memory-and-claims.md) |
-| 20 | ✓ | [`.agents/skills/ub-governance/references/evidence-artifact-taxonomy.md`](.agents/skills/ub-governance/references/evidence-artifact-taxonomy.md) |
-| 21 | ✓ | [`.agents/skills/ub-governance/references/evidence-baseline.md`](.agents/skills/ub-governance/references/evidence-baseline.md) |
-| 22 | ✓ | [`.agents/skills/ub-governance/references/evidence-lifecycle.md`](.agents/skills/ub-governance/references/evidence-lifecycle.md) |
-| 23 | ✓ | [`.agents/skills/ub-governance/references/exception-contract.md`](.agents/skills/ub-governance/references/exception-contract.md) |
-| 24 | ✓ | [`.agents/skills/ub-governance/references/execution-playbook.md`](.agents/skills/ub-governance/references/execution-playbook.md) |
-| 25 | ✓ | [`.agents/skills/ub-governance/references/gate-and-report-contract.md`](.agents/skills/ub-governance/references/gate-and-report-contract.md) |
-| 26 | ✓ | [`.agents/skills/ub-governance/references/github-implementation-playbook.md`](.agents/skills/ub-governance/references/github-implementation-playbook.md) |
-| 27 | ✓ | [`.agents/skills/ub-governance/references/governance-commands.md`](.agents/skills/ub-governance/references/governance-commands.md) |
-| 28 | ✓ | [`.agents/skills/ub-governance/references/high-risk-paths.yaml`](.agents/skills/ub-governance/references/high-risk-paths.yaml) |
-| 29 | ✓ | [`.agents/skills/ub-governance/references/profile-model.md`](.agents/skills/ub-governance/references/profile-model.md) |
-| 30 | ✓ | [`.agents/skills/ub-governance/references/release-please-playbook.md`](.agents/skills/ub-governance/references/release-please-playbook.md) |
-| 31 | ✓ | [`.agents/skills/ub-governance/references/repository-baseline.md`](.agents/skills/ub-governance/references/repository-baseline.md) |
-| 32 | ✓ | [`.agents/skills/ub-governance/references/stack-baseline.md`](.agents/skills/ub-governance/references/stack-baseline.md) |
-| 33 | ✓ | [`.agents/skills/ub-governance/references/testing-policy-and-signals.md`](.agents/skills/ub-governance/references/testing-policy-and-signals.md) |
-| 34 | ✓ | [`.agents/skills/ub-governance/references/vocabulary.md`](.agents/skills/ub-governance/references/vocabulary.md) |
-| 35 | ✓ | [`.agents/skills/ub-governance/scripts/build_adr_registry.py`](.agents/skills/ub-governance/scripts/build_adr_registry.py) |
-| 36 | ✓ | [`.agents/skills/ub-governance/scripts/check_adr_gate.py`](.agents/skills/ub-governance/scripts/check_adr_gate.py) |
-| 37 | ✓ | [`.agents/skills/ub-governance/scripts/check_claim_register.py`](.agents/skills/ub-governance/scripts/check_claim_register.py) |
-| 38 | ✓ | [`.agents/skills/ub-governance/scripts/check_test_signal.py`](.agents/skills/ub-governance/scripts/check_test_signal.py) |
-| 39 | ✓ | [`.agents/skills/ub-governance/SKILL.md`](.agents/skills/ub-governance/SKILL.md) |
-| 40 | ✓ | [`.agents/skills/ub-nuxt/references/ecosystem-preferences.md`](.agents/skills/ub-nuxt/references/ecosystem-preferences.md) |
-| 41 | ✓ | [`.agents/skills/ub-nuxt/references/nuxt-legacy-to-modern-migration.md`](.agents/skills/ub-nuxt/references/nuxt-legacy-to-modern-migration.md) |
-| 42 | ✓ | [`.agents/skills/ub-nuxt/references/nuxt-vue-patterns.md`](.agents/skills/ub-nuxt/references/nuxt-vue-patterns.md) |
-| 43 | ✓ | [`.agents/skills/ub-nuxt/references/typescript-modern.md`](.agents/skills/ub-nuxt/references/typescript-modern.md) |
-| 44 | ✓ | [`.agents/skills/ub-nuxt/SKILL.md`](.agents/skills/ub-nuxt/SKILL.md) |
-| 45 | ✓ | [`.agents/skills/ub-python/assets/ruff-template/ruff.toml`](.agents/skills/ub-python/assets/ruff-template/ruff.toml) |
-| 46 | ✓ | [`.agents/skills/ub-python/assets/task-bundle/ub-python.Taskfile.yml`](.agents/skills/ub-python/assets/task-bundle/ub-python.Taskfile.yml) |
-| 47 | ✓ | [`.agents/skills/ub-python/references/python-standards.md`](.agents/skills/ub-python/references/python-standards.md) |
-| 48 | ✓ | [`.agents/skills/ub-python/references/repository-python-workflows.md`](.agents/skills/ub-python/references/repository-python-workflows.md) |
-| 49 | ✓ | [`.agents/skills/ub-python/references/ruff-config-resolution.md`](.agents/skills/ub-python/references/ruff-config-resolution.md) |
-| 50 | ✓ | [`.agents/skills/ub-python/references/task-bundle.md`](.agents/skills/ub-python/references/task-bundle.md) |
-| 51 | ✓ | [`.agents/skills/ub-python/scripts/scaffold_ruff.py`](.agents/skills/ub-python/scripts/scaffold_ruff.py) |
-| 52 | ✓ | [`.agents/skills/ub-python/SKILL.md`](.agents/skills/ub-python/SKILL.md) |
-| 53 | ✓ | [`.agents/skills/ub-quality/references/design-patterns.md`](.agents/skills/ub-quality/references/design-patterns.md) |
-| 54 | ✓ | [`.agents/skills/ub-quality/references/documentation-structure-refactoring.md`](.agents/skills/ub-quality/references/documentation-structure-refactoring.md) |
-| 55 | ✓ | [`.agents/skills/ub-quality/references/formatting-alignment.md`](.agents/skills/ub-quality/references/formatting-alignment.md) |
-| 56 | ✓ | [`.agents/skills/ub-quality/references/freshness-portability.md`](.agents/skills/ub-quality/references/freshness-portability.md) |
-| 57 | ✓ | [`.agents/skills/ub-quality/references/important-tags-and-doc-generation.md`](.agents/skills/ub-quality/references/important-tags-and-doc-generation.md) |
-| 58 | ✓ | [`.agents/skills/ub-quality/references/response-readability.md`](.agents/skills/ub-quality/references/response-readability.md) |
-| 59 | ✓ | [`.agents/skills/ub-quality/SKILL.md`](.agents/skills/ub-quality/SKILL.md) |
-| 60 | ✓ | [`.agents/skills/ub-tailwind/references/framework-recipes.md`](.agents/skills/ub-tailwind/references/framework-recipes.md) |
-| 61 | ✓ | [`.agents/skills/ub-tailwind/references/tailwind-guardrails.md`](.agents/skills/ub-tailwind/references/tailwind-guardrails.md) |
-| 62 | ✓ | [`.agents/skills/ub-tailwind/references/tailwind-legacy-to-modern-migration.md`](.agents/skills/ub-tailwind/references/tailwind-legacy-to-modern-migration.md) |
-| 63 | ✓ | [`.agents/skills/ub-tailwind/SKILL.md`](.agents/skills/ub-tailwind/SKILL.md) |
-| 64 | ✓ | [`.agents/skills/ub-ts/assets/eslint-template/eslint.config.mjs`](.agents/skills/ub-ts/assets/eslint-template/eslint.config.mjs) |
-| 65 | ✓ | [`.agents/skills/ub-ts/assets/task-bundle/base/ub-ts.Taskfile.yml`](.agents/skills/ub-ts/assets/task-bundle/base/ub-ts.Taskfile.yml) |
-| 66 | ✓ | [`.agents/skills/ub-ts/assets/task-bundle/eslint/ub-ts.Taskfile.yml`](.agents/skills/ub-ts/assets/task-bundle/eslint/ub-ts.Taskfile.yml) |
-| 67 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/bundler/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/bundler/tsconfig.json) |
-| 68 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/library/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/library/tsconfig.json) |
-| 69 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/node/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/node/tsconfig.json) |
-| 70 | ✓ | [`.agents/skills/ub-ts/references/task-bundle.md`](.agents/skills/ub-ts/references/task-bundle.md) |
-| 71 | ✓ | [`.agents/skills/ub-ts/references/ts-config-resolution.md`](.agents/skills/ub-ts/references/ts-config-resolution.md) |
-| 72 | ✓ | [`.agents/skills/ub-ts/references/ts-legacy-to-modern-migration.md`](.agents/skills/ub-ts/references/ts-legacy-to-modern-migration.md) |
-| 73 | ✓ | [`.agents/skills/ub-ts/references/ts-modern-patterns.md`](.agents/skills/ub-ts/references/ts-modern-patterns.md) |
-| 74 | ✓ | [`.agents/skills/ub-ts/scripts/scaffold_ts_baseline.py`](.agents/skills/ub-ts/scripts/scaffold_ts_baseline.py) |
-| 75 | ✓ | [`.agents/skills/ub-ts/SKILL.md`](.agents/skills/ub-ts/SKILL.md) |
-| 76 | ✓ | [`.agents/skills/ub-vuejs/references/vue-legacy-to-modern-migration.md`](.agents/skills/ub-vuejs/references/vue-legacy-to-modern-migration.md) |
-| 77 | ✓ | [`.agents/skills/ub-vuejs/references/vue-modern-patterns.md`](.agents/skills/ub-vuejs/references/vue-modern-patterns.md) |
-| 78 | ✓ | [`.agents/skills/ub-vuejs/SKILL.md`](.agents/skills/ub-vuejs/SKILL.md) |
-| 79 | ✓ | [`.agents/skills/ub-workflow/assets/.gitkeep`](.agents/skills/ub-workflow/assets/.gitkeep) |
-| 80 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/index.md`](.agents/skills/ub-workflow/assets/initiative-template/index.md) |
-| 81 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/initiative.md`](.agents/skills/ub-workflow/assets/initiative-template/initiative.md) |
-| 82 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/options.md`](.agents/skills/ub-workflow/assets/initiative-template/options.md) |
-| 83 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/retained-note.md`](.agents/skills/ub-workflow/assets/initiative-template/retained-note.md) |
-| 84 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/roadmap.md`](.agents/skills/ub-workflow/assets/initiative-template/roadmap.md) |
-| 85 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/sprint-template/closeout.md`](.agents/skills/ub-workflow/assets/initiative-template/sprint-template/closeout.md) |
-| 86 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/sprint-template/decision-log.md`](.agents/skills/ub-workflow/assets/initiative-template/sprint-template/decision-log.md) |
-| 87 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/sprint-template/evidence/.gitignore`](.agents/skills/ub-workflow/assets/initiative-template/sprint-template/evidence/.gitignore) |
-| 88 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/sprint-template/evidence/index.md`](.agents/skills/ub-workflow/assets/initiative-template/sprint-template/evidence/index.md) |
-| 89 | ✓ | [`.agents/skills/ub-workflow/assets/initiative-template/sprint-template/sprint.md`](.agents/skills/ub-workflow/assets/initiative-template/sprint-template/sprint.md) |
-| 90 | ✓ | [`.agents/skills/ub-workflow/assets/operations-root/AGENTS.md`](.agents/skills/ub-workflow/assets/operations-root/AGENTS.md) |
-| 91 | ✓ | [`.agents/skills/ub-workflow/assets/operations-root/operation-guide.md`](.agents/skills/ub-workflow/assets/operations-root/operation-guide.md) |
-| 92 | ✓ | [`.agents/skills/ub-workflow/references/artifact-contracts.md`](.agents/skills/ub-workflow/references/artifact-contracts.md) |
-| 93 | ✓ | [`.agents/skills/ub-workflow/references/context-management.md`](.agents/skills/ub-workflow/references/context-management.md) |
-| 94 | ✓ | [`.agents/skills/ub-workflow/references/governance-bridge.md`](.agents/skills/ub-workflow/references/governance-bridge.md) |
-| 95 | ✓ | [`.agents/skills/ub-workflow/references/placeholder-contract.md`](.agents/skills/ub-workflow/references/placeholder-contract.md) |
-| 96 | ✓ | [`.agents/skills/ub-workflow/references/scaffold-helper.md`](.agents/skills/ub-workflow/references/scaffold-helper.md) |
-| 97 | ✓ | [`.agents/skills/ub-workflow/references/trace-tokens.md`](.agents/skills/ub-workflow/references/trace-tokens.md) |
-| 98 | ✓ | [`.agents/skills/ub-workflow/references/validation-and-completion.md`](.agents/skills/ub-workflow/references/validation-and-completion.md) |
-| 99 | ✓ | [`.agents/skills/ub-workflow/references/workflow-contract.md`](.agents/skills/ub-workflow/references/workflow-contract.md) |
-| 100 | ✓ | [`.agents/skills/ub-workflow/scripts/check_scaffold_placeholders.py`](.agents/skills/ub-workflow/scripts/check_scaffold_placeholders.py) |
-| 101 | ✓ | [`.agents/skills/ub-workflow/scripts/check_workflow_options.py`](.agents/skills/ub-workflow/scripts/check_workflow_options.py) |
-| 102 | ✓ | [`.agents/skills/ub-workflow/scripts/scaffold_workflow.py`](.agents/skills/ub-workflow/scripts/scaffold_workflow.py) |
-| 103 | ✓ | [`.agents/skills/ub-workflow/SKILL.md`](.agents/skills/ub-workflow/SKILL.md) |
-| 104 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 105 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 106 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/alpha-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/alpha-skill/SKILL.md) |
-| 107 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/beta-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/beta-skill/SKILL.md) |
-| 108 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/alpha-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/alpha-skill/SKILL.md) |
-| 109 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/beta-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/beta-skill/SKILL.md) |
-| 110 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/AGENTS.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-package-metadata-drift/AGENTS.md) |
-| 111 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/alpha-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/alpha-skill/SKILL.md) |
-| 112 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/beta-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/beta-skill/SKILL.md) |
-| 113 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/AGENTS.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-readme-agent-drift/AGENTS.md) |
-| 114 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/alpha-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/alpha-skill/SKILL.md) |
-| 115 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/beta-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/beta-skill/SKILL.md) |
-| 116 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/AGENTS.md`](tests/skills/ub-governance/fixtures/repo_integrity/fail-skill-schema/AGENTS.md) |
-| 117 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/pass/.agents/skills/alpha-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/pass/.agents/skills/alpha-skill/SKILL.md) |
-| 118 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/pass/.agents/skills/beta-skill/SKILL.md`](tests/skills/ub-governance/fixtures/repo_integrity/pass/.agents/skills/beta-skill/SKILL.md) |
-| 119 | ✓ | [`tests/skills/ub-governance/fixtures/repo_integrity/pass/AGENTS.md`](tests/skills/ub-governance/fixtures/repo_integrity/pass/AGENTS.md) |
+| 2 | ✓ | [`.agents/skills/README.md`](.agents/skills/README.md) |
+| 3 | ✓ | [`.agents/skills/ub-authoring/references/resources.md`](.agents/skills/ub-authoring/references/resources.md) |
+| 4 | ✓ | [`.agents/skills/ub-authoring/SKILL.md`](.agents/skills/ub-authoring/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/ub-css/SKILL.md`](.agents/skills/ub-css/SKILL.md) |
+| 6 | ✓ | [`.agents/skills/ub-customizations/references/hooks.md`](.agents/skills/ub-customizations/references/hooks.md) |
+| 7 | ✓ | [`.agents/skills/ub-customizations/references/mcp.md`](.agents/skills/ub-customizations/references/mcp.md) |
+| 8 | ✓ | [`.agents/skills/ub-customizations/SKILL.md`](.agents/skills/ub-customizations/SKILL.md) |
+| 9 | ✓ | [`.agents/skills/ub-nuxt/references/nuxt-vue-patterns.md`](.agents/skills/ub-nuxt/references/nuxt-vue-patterns.md) |
+| 10 | ✓ | [`.agents/skills/ub-nuxt/SKILL.md`](.agents/skills/ub-nuxt/SKILL.md) |
+| 11 | ✓ | [`.agents/skills/ub-python/assets/ruff-template/ruff.toml`](.agents/skills/ub-python/assets/ruff-template/ruff.toml) |
+| 12 | ✓ | [`.agents/skills/ub-python/references/ruff-config-resolution.md`](.agents/skills/ub-python/references/ruff-config-resolution.md) |
+| 13 | ✓ | [`.agents/skills/ub-python/scripts/scaffold_ruff.py`](.agents/skills/ub-python/scripts/scaffold_ruff.py) |
+| 14 | ✓ | [`.agents/skills/ub-python/SKILL.md`](.agents/skills/ub-python/SKILL.md) |
+| 15 | ✓ | [`.agents/skills/ub-quality/references/alignment.md`](.agents/skills/ub-quality/references/alignment.md) |
+| 16 | ✓ | [`.agents/skills/ub-quality/references/documentation.md`](.agents/skills/ub-quality/references/documentation.md) |
+| 17 | ✓ | [`.agents/skills/ub-quality/references/testing.md`](.agents/skills/ub-quality/references/testing.md) |
+| 18 | ✓ | [`.agents/skills/ub-quality/SKILL.md`](.agents/skills/ub-quality/SKILL.md) |
+| 19 | ✓ | [`.agents/skills/ub-tailwind/references/framework-recipes.md`](.agents/skills/ub-tailwind/references/framework-recipes.md) |
+| 20 | ✓ | [`.agents/skills/ub-tailwind/references/tailwind-legacy-to-modern-migration.md`](.agents/skills/ub-tailwind/references/tailwind-legacy-to-modern-migration.md) |
+| 21 | ✓ | [`.agents/skills/ub-tailwind/SKILL.md`](.agents/skills/ub-tailwind/SKILL.md) |
+| 22 | ✓ | [`.agents/skills/ub-ts/assets/eslint-template/eslint.config.mjs`](.agents/skills/ub-ts/assets/eslint-template/eslint.config.mjs) |
+| 23 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/bundler/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/bundler/tsconfig.json) |
+| 24 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/library/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/library/tsconfig.json) |
+| 25 | ✓ | [`.agents/skills/ub-ts/assets/tsconfig-template/node/tsconfig.json`](.agents/skills/ub-ts/assets/tsconfig-template/node/tsconfig.json) |
+| 26 | ✓ | [`.agents/skills/ub-ts/references/ts-config-resolution.md`](.agents/skills/ub-ts/references/ts-config-resolution.md) |
+| 27 | ✓ | [`.agents/skills/ub-ts/references/ts-modern-patterns.md`](.agents/skills/ub-ts/references/ts-modern-patterns.md) |
+| 28 | ✓ | [`.agents/skills/ub-ts/scripts/scaffold_ts_baseline.py`](.agents/skills/ub-ts/scripts/scaffold_ts_baseline.py) |
+| 29 | ✓ | [`.agents/skills/ub-ts/SKILL.md`](.agents/skills/ub-ts/SKILL.md) |
+| 30 | ✓ | [`.agents/skills/ub-vuejs/SKILL.md`](.agents/skills/ub-vuejs/SKILL.md) |
+| 31 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 32 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 33 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/alpha-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/alpha-skill/SKILL.md) |
+| 34 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/beta-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-legacy-root-registry/.agents/skills/beta-skill/SKILL.md) |
+| 35 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/alpha-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/alpha-skill/SKILL.md) |
+| 36 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/beta-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/.agents/skills/beta-skill/SKILL.md) |
+| 37 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/AGENTS.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-package-metadata-drift/AGENTS.md) |
+| 38 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/alpha-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/alpha-skill/SKILL.md) |
+| 39 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/beta-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/.agents/skills/beta-skill/SKILL.md) |
+| 40 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/AGENTS.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-readme-agent-drift/AGENTS.md) |
+| 41 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/alpha-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/alpha-skill/SKILL.md) |
+| 42 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/beta-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/.agents/skills/beta-skill/SKILL.md) |
+| 43 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/AGENTS.md`](tests/repo_maintenance/fixtures/repo_integrity/fail-skill-schema/AGENTS.md) |
+| 44 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/pass/.agents/skills/alpha-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/pass/.agents/skills/alpha-skill/SKILL.md) |
+| 45 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/pass/.agents/skills/beta-skill/SKILL.md`](tests/repo_maintenance/fixtures/repo_integrity/pass/.agents/skills/beta-skill/SKILL.md) |
+| 46 | ✓ | [`tests/repo_maintenance/fixtures/repo_integrity/pass/AGENTS.md`](tests/repo_maintenance/fixtures/repo_integrity/pass/AGENTS.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `magnus919/agent-skills` — 26 default patterns, 20 followed patterns, 514 file(s) materialized.
+Mirror of `magnus919/agent-skills` — 26 default patterns, 20 followed patterns, 516 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `magnus919/agent-skills` — 26 default patterns, 20 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 20 |
-| Files         | 514 |
+| Files         | 516 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -550,48 +550,50 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 470 | ✓ | [`waiting-list/SKILL.md`](waiting-list/SKILL.md) |
 | 471 | ✓ | [`web-accessibility/README.md`](web-accessibility/README.md) |
 | 472 | ✓ | [`web-accessibility/SKILL.md`](web-accessibility/SKILL.md) |
-| 473 | ✓ | [`wonderer-methodology/README.md`](wonderer-methodology/README.md) |
-| 474 | ✓ | [`wonderer-methodology/SKILL.md`](wonderer-methodology/SKILL.md) |
-| 475 | ✓ | [`woodpecker-ci/README.md`](woodpecker-ci/README.md) |
-| 476 | ✓ | [`woodpecker-ci/SKILL.md`](woodpecker-ci/SKILL.md) |
-| 477 | ✓ | [`workflow-architect/AGENTS.md`](workflow-architect/AGENTS.md) |
-| 478 | ✓ | [`workflow-architect/README.md`](workflow-architect/README.md) |
-| 479 | ✓ | [`workflow-architect/references/example-output/developer-pipeline-kanban/kanban/README.md`](workflow-architect/references/example-output/developer-pipeline-kanban/kanban/README.md) |
-| 480 | ✓ | [`workflow-architect/references/example-output/developer-pipeline-kanban/README.md`](workflow-architect/references/example-output/developer-pipeline-kanban/README.md) |
-| 481 | ✓ | [`workflow-architect/references/example-output/developer-triage/README.md`](workflow-architect/references/example-output/developer-triage/README.md) |
-| 482 | ✓ | [`workflow-architect/SKILL.md`](workflow-architect/SKILL.md) |
-| 483 | ✓ | [`workflow-architect/skills/bundle-builder/README.md`](workflow-architect/skills/bundle-builder/README.md) |
-| 484 | ✓ | [`workflow-architect/skills/bundle-builder/SKILL.md`](workflow-architect/skills/bundle-builder/SKILL.md) |
-| 485 | ✓ | [`workflow-architect/skills/observer/README.md`](workflow-architect/skills/observer/README.md) |
-| 486 | ✓ | [`workflow-architect/skills/observer/SKILL.md`](workflow-architect/skills/observer/SKILL.md) |
-| 487 | ✓ | [`writers-helper/README.md`](writers-helper/README.md) |
-| 488 | ✓ | [`writers-helper/SKILL.md`](writers-helper/SKILL.md) |
-| 489 | ✓ | [`yc-default-alive-calculator/README.md`](yc-default-alive-calculator/README.md) |
-| 490 | ✓ | [`yc-default-alive-calculator/SKILL.md`](yc-default-alive-calculator/SKILL.md) |
-| 491 | ✓ | [`yc-weekly-growth-compass/README.md`](yc-weekly-growth-compass/README.md) |
-| 492 | ✓ | [`yc-weekly-growth-compass/SKILL.md`](yc-weekly-growth-compass/SKILL.md) |
-| 493 | ✓ | [`youtube-thumbnail/README.md`](youtube-thumbnail/README.md) |
-| 494 | ✓ | [`youtube-thumbnail/SKILL.md`](youtube-thumbnail/SKILL.md) |
-| 495 | → | [`agent-skills/references/skill-boundaries.md`](agent-skills/references/skill-boundaries.md) |
-| 496 | → | [`agent-skills/references/skill-migration.md`](agent-skills/references/skill-migration.md) |
-| 497 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 498 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 499 | → | [`data-scientist/README.md`](data-scientist/README.md) |
-| 500 | → | [`docs/evaluation-evidence-and-test-routing.md`](docs/evaluation-evidence-and-test-routing.md) |
-| 501 | → | [`docs/harness-installation.md`](docs/harness-installation.md) |
-| 502 | → | [`docs/jev-ci-reference-runlog.md`](docs/jev-ci-reference-runlog.md) |
-| 503 | → | [`docs/magnus-mode-maintenance.md`](docs/magnus-mode-maintenance.md) |
-| 504 | → | [`docs/release-notes.md`](docs/release-notes.md) |
-| 505 | → | [`docs/repository-readiness-qualification.md`](docs/repository-readiness-qualification.md) |
-| 506 | → | [`docs/skill-consolidation-pilot.md`](docs/skill-consolidation-pilot.md) |
-| 507 | → | [`FAILURE-MODE-INDEX.md`](FAILURE-MODE-INDEX.md) |
-| 508 | → | [`LICENSE.md`](LICENSE.md) |
-| 509 | → | [`meshcore/references/skill-migration.md`](meshcore/references/skill-migration.md) |
-| 510 | → | [`product-shaping/references/simple-lovable-complete.md`](product-shaping/references/simple-lovable-complete.md) |
-| 511 | → | [`README.md`](README.md) |
-| 512 | → | [`references/agent-trust-routes.md`](references/agent-trust-routes.md) |
-| 513 | → | [`references/skill-triggers.md`](references/skill-triggers.md) |
-| 514 | → | [`solo-startup/references/solo-app-launch.md`](solo-startup/references/solo-app-launch.md) |
+| 473 | ✓ | [`webmcp/README.md`](webmcp/README.md) |
+| 474 | ✓ | [`webmcp/SKILL.md`](webmcp/SKILL.md) |
+| 475 | ✓ | [`wonderer-methodology/README.md`](wonderer-methodology/README.md) |
+| 476 | ✓ | [`wonderer-methodology/SKILL.md`](wonderer-methodology/SKILL.md) |
+| 477 | ✓ | [`woodpecker-ci/README.md`](woodpecker-ci/README.md) |
+| 478 | ✓ | [`woodpecker-ci/SKILL.md`](woodpecker-ci/SKILL.md) |
+| 479 | ✓ | [`workflow-architect/AGENTS.md`](workflow-architect/AGENTS.md) |
+| 480 | ✓ | [`workflow-architect/README.md`](workflow-architect/README.md) |
+| 481 | ✓ | [`workflow-architect/references/example-output/developer-pipeline-kanban/kanban/README.md`](workflow-architect/references/example-output/developer-pipeline-kanban/kanban/README.md) |
+| 482 | ✓ | [`workflow-architect/references/example-output/developer-pipeline-kanban/README.md`](workflow-architect/references/example-output/developer-pipeline-kanban/README.md) |
+| 483 | ✓ | [`workflow-architect/references/example-output/developer-triage/README.md`](workflow-architect/references/example-output/developer-triage/README.md) |
+| 484 | ✓ | [`workflow-architect/SKILL.md`](workflow-architect/SKILL.md) |
+| 485 | ✓ | [`workflow-architect/skills/bundle-builder/README.md`](workflow-architect/skills/bundle-builder/README.md) |
+| 486 | ✓ | [`workflow-architect/skills/bundle-builder/SKILL.md`](workflow-architect/skills/bundle-builder/SKILL.md) |
+| 487 | ✓ | [`workflow-architect/skills/observer/README.md`](workflow-architect/skills/observer/README.md) |
+| 488 | ✓ | [`workflow-architect/skills/observer/SKILL.md`](workflow-architect/skills/observer/SKILL.md) |
+| 489 | ✓ | [`writers-helper/README.md`](writers-helper/README.md) |
+| 490 | ✓ | [`writers-helper/SKILL.md`](writers-helper/SKILL.md) |
+| 491 | ✓ | [`yc-default-alive-calculator/README.md`](yc-default-alive-calculator/README.md) |
+| 492 | ✓ | [`yc-default-alive-calculator/SKILL.md`](yc-default-alive-calculator/SKILL.md) |
+| 493 | ✓ | [`yc-weekly-growth-compass/README.md`](yc-weekly-growth-compass/README.md) |
+| 494 | ✓ | [`yc-weekly-growth-compass/SKILL.md`](yc-weekly-growth-compass/SKILL.md) |
+| 495 | ✓ | [`youtube-thumbnail/README.md`](youtube-thumbnail/README.md) |
+| 496 | ✓ | [`youtube-thumbnail/SKILL.md`](youtube-thumbnail/SKILL.md) |
+| 497 | → | [`agent-skills/references/skill-boundaries.md`](agent-skills/references/skill-boundaries.md) |
+| 498 | → | [`agent-skills/references/skill-migration.md`](agent-skills/references/skill-migration.md) |
+| 499 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 500 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 501 | → | [`data-scientist/README.md`](data-scientist/README.md) |
+| 502 | → | [`docs/evaluation-evidence-and-test-routing.md`](docs/evaluation-evidence-and-test-routing.md) |
+| 503 | → | [`docs/harness-installation.md`](docs/harness-installation.md) |
+| 504 | → | [`docs/jev-ci-reference-runlog.md`](docs/jev-ci-reference-runlog.md) |
+| 505 | → | [`docs/magnus-mode-maintenance.md`](docs/magnus-mode-maintenance.md) |
+| 506 | → | [`docs/release-notes.md`](docs/release-notes.md) |
+| 507 | → | [`docs/repository-readiness-qualification.md`](docs/repository-readiness-qualification.md) |
+| 508 | → | [`docs/skill-consolidation-pilot.md`](docs/skill-consolidation-pilot.md) |
+| 509 | → | [`FAILURE-MODE-INDEX.md`](FAILURE-MODE-INDEX.md) |
+| 510 | → | [`LICENSE.md`](LICENSE.md) |
+| 511 | → | [`meshcore/references/skill-migration.md`](meshcore/references/skill-migration.md) |
+| 512 | → | [`product-shaping/references/simple-lovable-complete.md`](product-shaping/references/simple-lovable-complete.md) |
+| 513 | → | [`README.md`](README.md) |
+| 514 | → | [`references/agent-trust-routes.md`](references/agent-trust-routes.md) |
+| 515 | → | [`references/skill-triggers.md`](references/skill-triggers.md) |
+| 516 | → | [`solo-startup/references/solo-app-launch.md`](solo-startup/references/solo-app-launch.md) |
 
 ---
 

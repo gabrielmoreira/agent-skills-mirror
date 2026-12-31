@@ -1,6 +1,17 @@
 # 组件目录
 
-插件视图是一棵 JSON 组件树：每个节点 `{ "type": 组件名, …属性 }`。v1 共 16 个组件，前 10 个和模型输出的 `dsh-ui` 卡相同，后 6 个是插件视图独有；v2 再加 26 个（输入、结构、空状态、图集）。规格原文：[`docs/design/native-plugins-views.md`](../design/native-plugins-views.md)；机器可读：[`sdk/plugin-kit/schema/view.schema.json`](../../sdk/plugin-kit/schema/view.schema.json)。
+插件视图是一棵 JSON 组件树，每个节点写成 `{"type": 组件名, …属性}`。插件 v1 有 16 种组件，v2 增至 42 种。详见[设计说明](../design/native-plugins-views.md)和[插件视图的 JSON Schema](../../sdk/plugin-kit/schema/view.schema.json)。
+
+## 插件面板与聊天卡片
+
+| 使用位置 | 可用组件 |
+|---|---|
+| 聊天里的静态 `dsh-ui` 卡片 | `stack`、`row`、`text`、`metric`、`chart`、`compare`、`steps`、`callout`、`options`、`confirm` |
+| 聊天交互卡与插件 v2 面板共用 | 静态卡的 10 种组件、`list`、`keyValue`、`progress`、`table`，以及输入控件、表单和部分布局组件 |
+| 仅聊天交互卡 | `plot`、`quiz`、`timer`、`countdown`、`checklist` |
+| 仅插件面板 | v1 起支持 `actions` 和 `image`，v2 增加 `avatar`、`emptyState` 和 `gallery` |
+
+写[聊天交互卡](native-for-free.md)时，在根节点声明 `"v": 2`，避免 `list` 等名称被当作 genui 解析。插件面板则按 `caps.components` 选择组件，按插件 Schema 校验。两边同名的控件也可能有不同的动作，例如聊天中的 `confirm` 发送回复，面板中的 `confirm` 调用插件。
 
 截图是 App 的 golden 测试图（浅色 / 深色，390 宽），和真机渲染同一套代码。
 
@@ -35,7 +46,7 @@
 |---|---|
 | ![metric、chart（浅色）](../../app/test/chat/dsh_ui/goldens/dsh_ui_display_light.png) | ![metric、chart（深色）](../../app/test/chat/dsh_ui/goldens/dsh_ui_display_dark.png) |
 
-## 插件视图独有的 6 个
+## 插件 v1 的列表、进度、表格、操作与图片
 
 | 组件 | 属性 | 上限 | 说明 |
 |---|---|---|---|

@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { TestRuntime } from '../../src/testing/memory';
+import { promptMentionsForModel } from '../../src/video/generate/cloud';
 import { cli, err, KEY, ok, tinyPng, type Json } from '../image-helpers';
 import { CLIP, MOVE, PRODUCT, scene } from './video-api-fake';
 
@@ -356,5 +357,21 @@ describe('popost video generate image', () => {
     expect(r.code).toBe(0);
     expect(await rt.fs.readFile('/work/logo.jpg')).toEqual(stub.inlinePng);
     expect(r.stderr).toContain('could not be converted here');
+  });
+
+  it('rewrites canonical @image/@video/@audio mentions to the target model dialect before submission', async () => {
+    const raw = '@image1 是场景，@video1 是运镜，staff的声音是 @audio1；customer的声音是 @audio2。';
+    expect(promptMentionsForModel(raw, 'seedance-2-mini')).toBe('@图片1 是场景，@视频1 是运镜，staff的声音是 @音频1；customer的声音是 @音频2。');
+    expect(promptMentionsForModel(raw, 'seedance-2-5-flash')).toBe('@图片1 是场景，@视频1 是运镜，staff的声音是 @音频1；customer的声音是 @音频2。');
+    expect(promptMentionsForModel(raw, 'happywan')).toBe('图1 是场景，视频1 是运镜，staff的声音是 音频1；customer的声音是 音频2。');
+    expect(promptMentionsForModel(raw, 'wan-3')).toBe('图1 是场景，视频1 是运镜，staff的声音是 音频1；customer的声音是 音频2。');
+    expect(promptMentionsForModel(raw, 'kling-4-5')).toBe(raw);
+    expect(promptMentionsForModel(raw, undefined)).toBe(raw);
+
+    const { rt, stub } = await scene({ POPOST_VIDEO_MODEL: 'seedance-2-mini', POPOST_GEN_MAX_CREDITS: '60' });
+    const req = await request(rt, { prompt: '@image1 人物说话，声音参考 @audio1', seconds: 5, images: ['/work/product.png'] });
+    const r = await generate(rt, 'video', req, '/work/out.mp4');
+    expect(r.code).toBe(0);
+    expect(stub.calls('POST', '/videos/generations')[0]?.json?.prompt).toBe('@图片1 人物说话，声音参考 @音频1');
   });
 });

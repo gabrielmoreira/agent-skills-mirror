@@ -1,37 +1,25 @@
 ---
 name: fast-resources
-description: Measure or reduce memory, CPU, GPU and I/O use with Fast Anything. Use for resource limits, retained memory growth, local service measurements, build size comparisons or delivery costs.
+description: Use Fast Anything to measure or reduce CPU, RAM, GPU, VRAM and I/O, investigate memory growth, check service latency or enforce build size and delivery budgets.
 ---
 
-# Measure resource use
+# Choose the right Fast Anything measurement
 
-## Choose the measurement
+Use the supplied workload or discover one with `fast_inspect` and `compact:true`. Run trusted commands on disposable data. Copies can affect external systems.
 
-Start with `fast_inspect` to locate the workload, scenario or project plan. Read only the reference relevant to the request.
+| User symptom | MCP route |
+|---|---|
+| CPU, peak memory, GPU or I/O | `fast_resources` with **one** selector, e.g. `{"argv":["node","report.mjs"],"runs":5,"maxMemory":"512MiB"}`. Alternatives are `workload`, `script` with optional `workspace`, or `scenario`. Omit `whole`. |
+| Growth over time | Use [retention checks](references/leaks.md) with `fast_resources` and `action:"leaks"`. A single peak cannot diagnose retention. |
+| Slow endpoint | For trusted local HTTP use `fast_resources` with `{"action":"service","scenario":"fast-service.json"}`. **Runs in the project. Writes persist.** For process counters in a copy, send just `scenario`. |
+| Size or cost | Start with `fast_size` on an existing artifact. See [build comparisons and staged copies](references/size.md). |
 
-- **Growing memory across repeated calls or requests** — read [references/leaks.md](references/leaks.md). A peak measurement alone cannot establish retention.
-- **Built files, size limits, compression or delivery cost** — read [references/size.md](references/size.md). Existing artifact inspection runs no project code.
-- **Local HTTP response checks, latency and throughput** — use `fast_resources` with `{"action":"service","scenario":"fast-service.json"}`. For resource counters on a service, use the same `scenario` with the default measurement action.
-- **Elapsed time or process counters** — use the baseline and comparison guidance below.
+## Interpret the bottleneck
 
-Run only trusted commands. Workloads in a copy can still reach external systems. Use disposable fixtures for writes. For a project check plan, preview `fast_check` with `{"dryRun":true}`. Review commands and referenced files and pin the reviewed plan using its `planHash` for a trusted run.
+Compare CPU seconds with elapsed time and concurrency. Check blocked I/O before optimizing compute. For RAM, distinguish peak allocation from growth across iterations. For high read volume count redundant passes and test batching. Measure the same inputs and preserve throughput. Reuse an existing profile for attribution.
 
-## Establish a baseline
+## Decide what the evidence permits
 
-Pass one of `argv`, `workload`, `script` or `scenario` to `fast_resources`. For example, `{"argv":["node","report.mjs"],"runs":5,"compact":true}` corresponds to `fast-anything resources --runs 5 -- node report.mjs`. Inspect `resources.outputChecked`, `resources.metrics` and `resources.scope` before comparing runs.
+Read [counter scope, limits and trial selection](references/counters.md) for missing readings, noise, resource optimization or regressions. If `coach.next` is present, including zero, inspect `actions[coach.next]`. Use its tool and arguments only within scope.
 
-- On Windows, `memory` is the peak committed memory for the job and governs memory goals and caps. The separate `resident` diagnostic measures peak RAM for the direct process, excluding children. I/O counts transfers.
-- On Unix, peak RSS covers the largest individual process. Linux I/O counts storage blocks.
-- Launch the GPU executable directly. Short samples and child processes can leave readings incomplete. `resources.directGpu` excludes child processes and cannot satisfy missing whole-workload readings. Process counters cannot establish system-wide power savings.
-
-Set `maxTime`, `maxCpu` and `maxGpu` in `ms` or `s`. Set `maxMemory`, `maxVram`, `maxRead` and `maxWrite` in bytes or explicit units such as `MB` or `MiB`. For example, `{"maxTime":"900ms","maxMemory":"512MiB"}` maps to `--max-time 900ms --max-memory 512MiB`. These checks occur after execution and cannot prevent overspending.
-
-Read `resources.limits` or the candidate's `result.timing.limits`. Inspect `observedMax`, `above` and `runs` for each requested metric. Every measured run must pass. Report `exceeded` and `inconclusive` explicitly. For measurement alone, report the readings, scope and limitations and stop there.
-
-## Compare changes
-
-For a Git comparison, use `fast_guard`. For example, `{"goal":"cpu","growth":0.05,"slowdown":0.03}` allows 5% CPU growth and 3% more elapsed time independently. With a known good `base`, set `action:"investigate"` to follow a demonstrated regression through first-parent history.
-
-For an improvement request, use `fast_plan` on a saved scan to preview strategies. For peak memory try `{"goal":"memory","mode":"native"}`. Run `fast_optimize` on the same workload with the reviewed caps and objective. Choose `memory` for peak memory, `cpu` for CPU time, `gpu` for sampled engine time or `vram` for sampled dedicated graphics memory. The default elapsed increase allowance is 5%. An explicit 2% allowance uses `slowdown:0.02` or CLI `--max-slowdown 2`. Keep any stricter user limit.
-
-Check `objective`, `winner`, `result.status`, `result.reason`, `result.timing.resources` and behavior checks. Compact attempt lists expose `status`, `reason` and `timing` directly. A false `timing.recheck.agrees` warrants fresh evidence. Treat missing counters as unknown. Report before and after in the same units, elapsed time and which checks ran. Label other measured changes as descriptive. Review `fast_status` with `action:"diff"`. A verified saving alone does not authorize applying a patch.
+Report the workload, metric, units, scope, run count and worst cap violation. Label unavailable values unknown. For measurement requests stop there. For savings, use the same workload in a Fast Anything optimization session and require verified before/after evidence. Never relax the user's limits or apply a change without authorization.

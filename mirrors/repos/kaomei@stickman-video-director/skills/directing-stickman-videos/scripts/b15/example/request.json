@@ -1,0 +1,7 @@
+{
+  "style": "B15",
+  "ratio": "16:9",
+  "seconds": 6,
+  "story": "One mug sells for nine dollars. After costs, three dollars remain.",
+  "numbers": {"price": 9, "cost": 6}
+}

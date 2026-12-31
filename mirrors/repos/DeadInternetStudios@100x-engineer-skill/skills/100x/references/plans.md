@@ -26,9 +26,9 @@ Use the newest version of each family the app lists. Model ids as of now: Fable 
 
 1. The preset: `100x config preset <lite|standard> --global` (or `--local`).
 2. The helpers: `100x config set subagents.atOnce <n> --global` and `100x config set variants.parallel <true|false> --global`. Pro and Max are the built-in defaults for parallel versions, so write them anyway: a plan chosen later must undo an earlier one.
-3. The jobs: `100x config role <review|fallback|quick|overnight> --model <id> --option effort=<level> --global`, with the option id the app's list shows. For the builder, `100x config role builder` records it and Stage 0 compares it with the thread. For "none", `--clear`, and the judge is never cleared.
+3. The jobs: `100x config role <review|fallback|quick|overnight> --model <id> --option effort=<level> --global`, with the option id the app's list shows. For the builder, `100x config role builder` records it and Stage 0 compares it with the thread. For "none", `--clear`, and the judge is never cleared. The backup shares the judge’s provider. Save the judge first and omit `--provider` on fallback.
 
-Deploys are not part of a plan standard. Putting something online is the owner's call, so `deploy.preview` and `deploy.prod` stay as they are.
+Changing plans leaves `deploy.preview` and `deploy.prod` as they are. Signed-in hosting can publish a preview automatically when enabled. Production needs explicit permission.
 
 ## Notes the owner should hear, in one line each
 

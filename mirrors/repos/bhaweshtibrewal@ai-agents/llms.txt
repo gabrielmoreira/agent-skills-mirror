@@ -1,0 +1,37 @@
+# The AI Crew
+
+> The AI Crew: 116 free AI agents with job titles for Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents. Each one is a SKILL.md folder in the open Agent Skills format, with an AGENTS.md copy, in its own repo. One line installs the crew in Claude Code. Apache-2.0.
+
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+
+This repo is the hub: the catalogue, the Claude Code marketplace and
+the template every skill repo is built from. Each skill has its own repo at https://github.com/bhaweshtibrewal/NAME with
+its own README, SKILL.md, AGENTS.md and llms.txt.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load each skill's `skills/NAME/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload a skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow the skill's `AGENTS.md`
+- The platform table with doc links: the README section "Which AI agents can use these skills?"
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/ai-agents/blob/main/README.md): every skill, install lines, FAQ
+- [catalog/skills.json](https://github.com/bhaweshtibrewal/ai-agents/blob/main/catalog/skills.json): the machine-readable list of skills (name, repo, description, area, status, version)
+- [marketplace.json](https://github.com/bhaweshtibrewal/ai-agents/blob/main/.claude-plugin/marketplace.json): the Claude Code marketplace manifest
+- [CONTRIBUTING](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CONTRIBUTING.md): how to propose or build a skill
+- [SECURITY](https://github.com/bhaweshtibrewal/ai-agents/blob/main/SECURITY.md): how to report a problem
+
+## Install
+
+- Claude Code: `claude plugin marketplace add bhaweshtibrewal/ai-agents`
+- One skill: `npx skills add` with the skill's repo, for example `npx skills add bhaweshtibrewal/launch-video-agent`
+- Any agent that reads `.agents/skills/` (Codex, Antigravity, Gemini CLI, GitHub Copilot, Devin Desktop, OpenCode, goose): copy `skills/NAME/` from the skill repo into `~/.agents/skills/`
+
+## Optional
+
+- [LICENSE](https://github.com/bhaweshtibrewal/ai-agents/blob/main/LICENSE): Apache License 2.0
+- [TRADEMARK](https://github.com/bhaweshtibrewal/ai-agents/blob/main/TRADEMARK.md): use of the Xtarvrse name
+- [CITATION.cff](https://github.com/bhaweshtibrewal/ai-agents/blob/main/CITATION.cff): how to cite this repo

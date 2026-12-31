@@ -1,0 +1,42 @@
+# Website Frontend Engineer Agent
+
+> Website Frontend Engineer Agent: AI website builder agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit. Free under Apache-2.0.
+
+Website Frontend Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-frontend-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/website-frontend-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/website-frontend-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [finish-audit.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/finish-audit.md): reference the skill loads on demand
+- [motion-and-charts.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/motion-and-charts.md): reference the skill loads on demand
+- [seo-and-share.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/seo-and-share.md): reference the skill loads on demand
+- [page-builder-rules.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/page-builder-rules.md): reference the skill loads on demand
+- [performance-budget.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/performance-budget.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [live-parity-and-status.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/live-parity-and-status.md): reference the skill loads on demand
+- [house-look-defaults.md](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/skills/website-frontend-engineer-agent/references/house-look-defaults.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/website-frontend-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/website-frontend-engineer-agent` then `/plugin install website-frontend-engineer-agent@website-frontend-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent/blob/main/CITATION.cff): how to cite this repo

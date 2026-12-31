@@ -37,6 +37,8 @@ type Theme = 'light' | 'dark';
 type Entry = {
   light?: string | { ref: string };
   dark?: string | { ref: string };
+  mobile_light?: string;
+  mobile_dark?: string;
   value?: string;
   ref?: string;
   hex?: (string | null)[];
@@ -148,8 +150,13 @@ function webValue(t: Token, theme: Theme): string {
   if (s && typeof s === 'object') return `var(--${s.ref})`;
   return s as string;
 }
+function mobileSide(e: Entry, theme: Theme): Side {
+  const override = theme === 'light' ? e.mobile_light : e.mobile_dark;
+  if (override !== undefined) return override;
+  return side(e, theme);
+}
 function mobileValue(t: Token, theme: Theme): string {
-  const s = side(t.entry, theme);
+  const s = mobileSide(t.entry, theme);
   if (t.entry.mobile_value) return t.entry.mobile_value;
   if (t.name === 'chrome-background') return 'var(--sidebar)';
   if (s && typeof s === 'object') return `var(--${s.ref})`;
@@ -291,7 +298,7 @@ function mobileBlock(theme: Theme): string {
   for (const t of TOKENS) {
     if (!t.entry.mobile) continue;
     const v = mobileValue(t, theme);
-    const s = side(t.entry, theme);
+    const s = mobileSide(t.entry, theme);
     const src = typeof s === 'string' && !t.entry.mobile_value ? ` /* ${s} */` : '';
     L.push(decl(t.name, v, src));
     for (const alias of t.entry.mobile_aliases ?? []) L.push(decl(alias, `var(--${t.name})`));

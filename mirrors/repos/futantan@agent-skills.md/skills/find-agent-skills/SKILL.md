@@ -86,4 +86,4 @@ Run the `install` command from the result. It adds the skill to the current proj
 - No result: try two or three other words, then say that you found none and offer to do the task without a skill.
 - `400`: a parameter is not valid. The `error` field says which, for example `limit: Too big: expected number to be <=50`.
 - `404`: no skill has that id. Copy the id from a search result.
-- The Markdown ends after the list of facts: the directory has no copy of this SKILL.md. Read it on GitHub.
+- A fact that starts with `SKILL.md: could not be read`: the directory has no copy of this file. Read it on GitHub.

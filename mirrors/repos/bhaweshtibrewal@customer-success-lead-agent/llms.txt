@@ -1,0 +1,37 @@
+# Customer Success Lead Agent
+
+> Customer Success Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and reviews customer support and success after sign-up: response deadlines, severity, a sourced answer bank, onboarding help for stuck accounts, trial reviews, service metrics, an account health score. Free under Apache-2.0.
+
+Customer Success Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-lead-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/customer-success-lead-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [answer-bank-guide.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/references/answer-bank-guide.md): reference the skill loads on demand
+- [deadlines-and-severity.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/references/deadlines-and-severity.md): reference the skill loads on demand
+- [weekly-review-templates.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/references/weekly-review-templates.md): reference the skill loads on demand
+- [service-metrics.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/references/service-metrics.md): service numbers and how to compute them
+- [worked-example.md](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/skills/customer-success-lead-agent/references/worked-example.md): one invented month for a small support queue
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/customer-success-lead-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/customer-success-lead-agent` then `/plugin install customer-success-lead-agent@customer-success-lead-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/customer-success-lead-agent/blob/main/CITATION.cff): how to cite this repo

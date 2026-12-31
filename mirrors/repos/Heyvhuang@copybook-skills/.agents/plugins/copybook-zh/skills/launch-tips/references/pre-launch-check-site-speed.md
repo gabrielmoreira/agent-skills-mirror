@@ -5,7 +5,7 @@ A vibe-coded site that loads slowly: images, fonts, frontend, database, APIs and
 ## Steps
 
 1. Copy the prompt; when you need it, the line at the end tells it how to run.
-2. Send it to Opus in Claude Code, in your site's project.
+2. Send it to your agent, in your site's project.
 3. You get: 4 subagents check, then the main session fixes everything, with before-and-after Lighthouse numbers.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -19,7 +19,7 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Before you ship a vibe-coded site, have Opus 5.5 send out 4 subagents to check these 20 things that slow it down, then fix them all in one pass:
+Before you ship a vibe-coded site, send out 4 subagents to check these 20 things that slow it down, then fix them all in one pass:
 
 Images and fonts
 - Convert every image to WebP or AVIF, sized to how big it actually shows on the page

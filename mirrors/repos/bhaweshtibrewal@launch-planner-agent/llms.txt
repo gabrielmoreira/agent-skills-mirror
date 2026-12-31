@@ -1,0 +1,37 @@
+# Launch Planner Agent
+
+> Launch Planner Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links. Free under Apache-2.0.
+
+Launch Planner Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/launch-planner-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/launch-planner-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [launch-day-run-of-show.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/launch-day-run-of-show.md): reference the skill loads on demand
+- [launch-kit.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/launch-kit.md): reference the skill loads on demand
+- [platform-playbook.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/platform-playbook.md): reference the skill loads on demand
+- [rungs.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/rungs.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/worked-example.md): reference the skill loads on demand
+- [ladder.py](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/scripts/ladder.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/launch-planner-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/launch-planner-agent` then `/plugin install launch-planner-agent@launch-planner-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/LICENSE): Apache License 2.0

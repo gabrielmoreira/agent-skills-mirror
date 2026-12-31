@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.76"
+  },
+  "name": "motion-designer-mcp",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "start": "node server.ts",
+    "test": "node --test server.test.mjs",
+    "typecheck": "tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck server.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

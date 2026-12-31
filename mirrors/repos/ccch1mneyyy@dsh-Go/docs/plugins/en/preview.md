@@ -48,3 +48,8 @@ The command retains the checker's 0/1/2 result. Flutter compilation, layout, cap
 The image represents the selected viewport. Panel actions display their normal appearance but have no host handler; screenshots do not test actions, permissions or live feeds. No plugin asset resolver is installed, so `asset:` images use the App's placeholder. Inline images follow App decoding; asynchronous image timing needs separate tests. The tool does not load web pages or execute plugin code from Markdown.
 
 These are local renderings. The command never reads, updates or approves golden baselines. Final visual checks require complete product fonts and assets, with separate device checks for font fallback, GPU behavior, system scaling and interaction. Verified on Linux with Node 24 and Flutter 3.47; on other platforms, first confirm that Flutter tests run locally. On Windows, `--flutter` may point at `flutter.bat` (the default `flutter` on PATH works too); it is started through `cmd.exe`.
+
+### When no PNG appears
+
+- If Windows `shaderc` reports a missing `.glsl` include that exists and the checkout path looks garbled in the log, try a checkout in an ASCII-only path and run `flutter pub get` there. A directory junction may resolve back to the original path.
+- If back-to-back previews report `Connection closed before test suite loaded` or `did not complete`, let the other Flutter tests finish and retry the same input with a new `--out` directory. These messages alone tell you little about the view's height. After a successful run, check `remainingScrollExtent` in the theme JSON to see how much content lies below the viewport.

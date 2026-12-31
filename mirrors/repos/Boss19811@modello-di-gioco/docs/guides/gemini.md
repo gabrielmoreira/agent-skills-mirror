@@ -14,7 +14,8 @@ the Gemini website; Google says that you can then use it in the mobile app too.
 - **There are no tactical boards in Gemini.** In our test Gemini refused a skill that contains a
   program, and the boards need one. The file below is the same skill without them.
 - Upload and sessions were tested on 24 December 2026 with a free account and Gemini in Italian,
-  on an earlier version of the skill that had another name.
+  on an earlier version of the skill that had another name. The steps were checked again on
+  29 December 2026 against Google's guide.
   Button names may change: if something differs,
   [tell us](https://github.com/Boss19811/modello-di-gioco/issues/new/choose).
 
@@ -26,16 +27,18 @@ Do not unzip it.
 ### 2. Upload it to Gemini
 
 1. Go to [gemini.google.com](https://gemini.google.com) and sign in.
-2. In the side menu, open **Customize**, then the **Skills** tab at the top.
-3. Click **Create** → **Upload**. In the window that opens, click the word **file** and choose the zip.
-4. Click **Continue** if Gemini asks, look at the preview, then click **Create** at the top.
+2. In the side menu, open **Customize** (if it is not there, click **More** first), then **Skills**
+   at the top.
+3. Click **Create** → **Upload**. If a window opens, click the word **file** in it. Choose the zip,
+   click **Open** and, if it appears, **Upload** again (or **Continue**).
+4. Look at the preview, then click **Create** at the top.
 
 The skill now appears under the installed ones. Do not use the **+** next to the message box: that
 only attaches the zip to one chat and does not install the skill.
 
 ### 3. Try it
 
-Open a new chat, type `@`, choose `modello-di-gioco` and paste:
+Open a new chat, type `@` (or `/`), choose `modello-di-gioco` and paste:
 
 ```text
 I coach a senior amateur team. We train on Tuesday, Thursday and Friday
@@ -57,7 +60,7 @@ session before you take it to the pitch: Gemini can get a number or a rule wrong
 
 | What you see | What to do |
 |---|---|
-| **Skills** is not in the menu | Check that the account is personal and that you are 18 or older |
+| **Skills** is not in the menu | Open **Customize**, or **More** first; then check that the account is personal and that you are 18 or older |
 | **Upload** is missing | Use a computer and the website, not the app |
 | "A skill named … already exists" | Open the skill you have, then the **•••** menu → **Replace skill**, and choose the zip there |
 | "The skill contains executable code" | You uploaded the full skill: replace it with `modello-di-gioco-gemini.zip` |
@@ -88,7 +91,8 @@ di Gemini; Google dice che dopo puoi usarla anche nell'app sul telefono.
 - **Su Gemini non ci sono le lavagne tattiche.** Nella nostra prova Gemini ha rifiutato una skill che
   contiene un programma, e le lavagne ne usano uno. Il file qui sotto è la stessa skill senza lavagne.
 - Caricamento e sedute sono stati provati il 24 dicembre 2026 con un account gratuito e Gemini in
-  italiano, su una versione precedente della skill che aveva un altro nome. I nomi dei pulsanti possono cambiare: se qualcosa è diverso,
+  italiano, su una versione precedente della skill che aveva un altro nome. I passaggi sono stati
+  ricontrollati il 29 dicembre 2026 sulla guida di Google. I nomi dei pulsanti possono cambiare: se qualcosa è diverso,
   [segnalacelo](https://github.com/Boss19811/modello-di-gioco/issues/new/choose).
 
 ### 1. Scarica
@@ -99,16 +103,18 @@ Non scompattarlo.
 ### 2. Caricala in Gemini
 
 1. Vai su [gemini.google.com](https://gemini.google.com) ed entra con il tuo account.
-2. Nel menu laterale apri **Personalizza**, poi la scheda **Competenze** in alto.
-3. Clicca **Crea** → **Carica**. Nella finestra che si apre clicca la parola **file** e scegli lo zip.
-4. Clicca **Continua** se Gemini lo chiede, guarda l'anteprima e clicca **Crea** in alto.
+2. Nel menu laterale apri **Personalizza** (se non c'è, clicca prima **Altro**), poi **Skill** in
+   alto. In alcuni account si chiama **Competenze**.
+3. Clicca **Crea** → **Carica**. Se si apre una finestra, clicca la parola **file**. Scegli lo zip,
+   clicca **Apri** e, se compare, di nuovo **Carica** (o **Continua**).
+4. Guarda l'anteprima e clicca **Crea** in alto.
 
 La skill compare ora tra quelle installate. Non usare il **+** accanto al campo del messaggio: allega
 lo zip a una sola chat e non installa la skill.
 
 ### 3. Provala
 
-Apri una nuova chat, scrivi `@`, scegli `modello-di-gioco` e incolla:
+Apri una nuova chat, scrivi `@` (o `/`), scegli `modello-di-gioco` e incolla:
 
 ```text
 Alleno una prima squadra dilettante. Ci alleniamo martedì, giovedì e
@@ -129,14 +135,14 @@ prima di portarla in campo: Gemini può sbagliare un numero o una regola.
 
 | Cosa vedi | Cosa fare |
 |---|---|
-| **Competenze** non c'è nel menu | Controlla che l'account sia personale e che tu abbia almeno 18 anni |
+| **Skill** (o **Competenze**) non c'è nel menu | Apri **Personalizza**, o prima **Altro**; poi controlla che l'account sia personale e che tu abbia almeno 18 anni |
 | Manca **Carica** | Usa un computer e il sito, non l'app |
 | «A skill named … already exists» | Apri la skill che hai già, poi il menu **•••** → **Sostituisci skill**, e scegli lì lo zip |
 | «La skill contiene codice eseguibile» | Hai caricato la skill completa: sostituiscila con `modello-di-gioco-gemini.zip` |
 | La risposta è generica | Scrivi `@` e scegli la skill prima di scrivere la richiesta |
 | Gemini disegna un'immagine dell'esercitazione | È un'immagine sua, non una lavagna della skill: non farci affidamento |
 
-**Per aggiornarla:** scarica la nuova versione, apri la skill in **Personalizza** → **Competenze**, poi
+**Per aggiornarla:** scarica la nuova versione, apri la skill in **Personalizza** → **Skill**, poi
 **•••** → **Sostituisci skill**.
 
 **Privacy:** non scrivere nomi completi, contatti o informazioni sulla salute dei giocatori,

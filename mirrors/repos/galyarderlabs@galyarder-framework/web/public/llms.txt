@@ -1,0 +1,12 @@
+# Forge Anything
+
+> The system around your AI agent: skills, agents, commands, and seventeen
+> departments, delivered by CLI, MCP, scaffold, and native harness plugins.
+> One flow: intention > goal > shipped > earned > hopeback.
+
+- [Home](https://galyarderlabs.github.io/forge-anything/): what Forge Anything is
+- [How it works](https://galyarderlabs.github.io/forge-anything/how-it-works/): pieces, departments, flow, where things live
+- [Install](https://galyarderlabs.github.io/forge-anything/install/): CLI, skills alone, harness plugin
+- [Chatbot](https://galyarderlabs.github.io/forge-anything/chatbot/): a plain chatbot becomes agentic through MCP
+- [Comparison](https://galyarderlabs.github.io/forge-anything/comparison/): Forge vs skill collections
+- [Source](https://github.com/galyarderlabs/forge-anything): code, docs, releases (GPL-3.0-or-later)

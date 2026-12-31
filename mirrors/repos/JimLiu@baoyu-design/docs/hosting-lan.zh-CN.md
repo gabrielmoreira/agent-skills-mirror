@@ -101,6 +101,9 @@ export OA_APP_ORIGIN=http://nas.lan:4900 OA_CONTENT_ORIGIN='http://{id}.nas.lan:
 
 DNS 服务器必须把 `nas.lan` 和所有 `*.nas.lan` 都解析到这台电脑的地址（dnsmasq：`address=/nas.lan/192.168.1.20` 两者都管）。
 
+这种布局默认不运行[页面类作品](hosting.zh-CN.md#页面类作品)，`OA_SAME_SITE_PAGES=true` 可以打开。在纯 http 上这样做风险最大，
+站点启动时会打印警告：先读[一个域名上的页面类作品](hosting.zh-CN.md#一个域名上的页面类作品)。
+
 **预期：** 在[第 4 步](#4-启动站点)，content 那一行会注明：
 
 ```
@@ -591,7 +594,11 @@ docker compose exec host node packages/host/src/node/main.ts owner-key
 
   Tailscale 自身的流量由 WireGuard 加密，但这条规则看的是名字，不看隧道。完整的 Tailscale 配置（MagicDNS 没有通配名字，
   作品要用 `{id}.100-101-102-103.nip.io` 并配 `OA_ALLOW_HTTP`）没有运行过。`tailscale serve` 配 https 的 `*.ts.net` 名字
-  只有一个主机名，不够作品的通配用。
+  只有一个主机名，不够作品的通配用。如果你的 tailnet 能给一台机器提供它名字下面的通配名字和对应的证书
+  （`https://box.<tailnet>.ts.net` 和 `https://{id}.box.<tailnet>.ts.net`），那就是 https 上的
+  [只有一个域名](hosting.zh-CN.md#只有一个域名)：设 `OA_CONTENT_SAME_SITE=true`，要运行页面类作品再加
+  [`OA_SAME_SITE_PAGES=true`](hosting.zh-CN.md#一个域名上的页面类作品)。tailnet 里的其他机器也在这个域名下。这种配置没有在
+  真实的 tailnet 上运行过。
 
 ## 站点拒绝启动时
 

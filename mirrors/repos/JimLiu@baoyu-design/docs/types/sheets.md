@@ -32,7 +32,7 @@ contents stay out of this request. Click a suggestion or press Enter on the high
 /open-artifacts sheets a hiring tracker with status dropdowns, checkboxes, and conditional formatting
 ```
 
-Or start with no agent: on the home page, click the **Sheets** tile under **Make something new** (rename it later from its card). A blank sheet opens in its editor and you type in the cells yourself. What you **Send to agent** waits until a session takes the sheet.
+Or start with no agent: on the home page, pick **Sheets** in the **New** menu (rename it later from its card). A blank sheet opens in its editor and you type in the cells yourself. What you **Send to agent** waits until a session takes the sheet.
 
 ### Edit, analyze & export
 - **Direct cell editing**: Type values and formulas (`=SUM(...)`, `=IF(...)`, etc.), filter tables, add worksheets, or format cells right in the browser.

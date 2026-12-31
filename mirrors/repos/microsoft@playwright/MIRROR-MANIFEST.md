@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/playwright` — 26 default patterns, 6 followed patterns, 25 file(s) materialized.
+Mirror of `microsoft/playwright` — 26 default patterns, 7 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `microsoft/playwright` — 26 default patterns, 6 followed patterns, 2
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 6 |
-| Files         | 25 |
+| Followed pats | 7 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,6 +51,7 @@ Mirror of `microsoft/playwright` — 26 default patterns, 6 followed patterns, 2
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `.claude/skills/playwright-dev/testing.md`
 - `docs/design/library.md`
 - `.claude/skills/playwright-dev/api.md`
 - `.claude/skills/playwright-dev/tools.md`
@@ -77,18 +78,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 11 | ✓ | [`.claude/skills/playwright-devops/SKILL.md`](.claude/skills/playwright-devops/SKILL.md) |
 | 12 | ✓ | [`.claude/skills/playwright-release-notes/SKILL.md`](.claude/skills/playwright-release-notes/SKILL.md) |
 | 13 | ✓ | [`.claude/skills/playwright-test-results/SKILL.md`](.claude/skills/playwright-test-results/SKILL.md) |
-| 14 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 15 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 16 | ✓ | [`docs/design/tools.md`](docs/design/tools.md) |
-| 17 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md) |
-| 18 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md) |
-| 19 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md) |
-| 20 | → | [`.claude/skills/playwright-dev/api.md`](.claude/skills/playwright-dev/api.md) |
-| 21 | → | [`.claude/skills/playwright-dev/tools.md`](.claude/skills/playwright-dev/tools.md) |
-| 22 | → | [`.claude/skills/playwright-dev/vendor.md`](.claude/skills/playwright-dev/vendor.md) |
-| 23 | → | [`docs/design/library.md`](docs/design/library.md) |
-| 24 | → | [`docs/design/server-security.md`](docs/design/server-security.md) |
-| 25 | → | [`docs/design/trace-system-guide.md`](docs/design/trace-system-guide.md) |
+| 14 | ✓ | [`.claude/skills/playwright-test-triage/SKILL.md`](.claude/skills/playwright-test-triage/SKILL.md) |
+| 15 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 16 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 17 | ✓ | [`docs/design/tools.md`](docs/design/tools.md) |
+| 18 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-cli/SKILL.md) |
+| 19 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md) |
+| 20 | ✓ | [`packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md`](packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md) |
+| 21 | → | [`.claude/skills/playwright-dev/api.md`](.claude/skills/playwright-dev/api.md) |
+| 22 | → | [`.claude/skills/playwright-dev/testing.md`](.claude/skills/playwright-dev/testing.md) |
+| 23 | → | [`.claude/skills/playwright-dev/tools.md`](.claude/skills/playwright-dev/tools.md) |
+| 24 | → | [`.claude/skills/playwright-dev/vendor.md`](.claude/skills/playwright-dev/vendor.md) |
+| 25 | → | [`docs/design/library.md`](docs/design/library.md) |
+| 26 | → | [`docs/design/server-security.md`](docs/design/server-security.md) |
+| 27 | → | [`docs/design/trace-system-guide.md`](docs/design/trace-system-guide.md) |
 
 ---
 

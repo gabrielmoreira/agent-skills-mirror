@@ -1,5 +1,6 @@
 import {hashFile} from './file-sha256.mjs';
 import fs from 'node:fs';
+import {pythonFor} from './b-environment.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
@@ -58,7 +59,7 @@ export function runProduction(command,args) {
   const cmd=[path.join(base,'run.py'),command,base];
   for(const name of ['--ratio','--start','--seconds','--output','--report','--review','--note','--draft-scale','--required-views'])if(args.includes(name))cmd.push(name,opt(args,name));
   if(args.includes('--trusted-code'))cmd.push('--trusted-code');
-  const r=spawnSync(opt(args,'--python',process.env.B6_PYTHON||'python3'),cmd,{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},maxBuffer:4*1024*1024});
+  const r=spawnSync(opt(args,'--python',pythonFor('B6',true)),cmd,{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},maxBuffer:4*1024*1024});
   if(r.error)throw r.error;
   if(r.status!==0)throw new Error(r.stderr||r.stdout||'B6 production failed');
   const last=r.stdout.lastIndexOf('\nRESULT ');

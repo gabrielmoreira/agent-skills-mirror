@@ -40,6 +40,13 @@ pages that show it (`warmSteps`, `pageShown`, `TestWarmUpOnlyForPagesShown`).
 It reads the Usage page's calls first and counts the stats after them, so the
 stats it keeps aren't held beside the whole history's calls
 (`TestWarmUpCountsStatsLast`).
+It runs only when the indexes on disk may be far behind: when they were
+written in another format (`warmFormats`: `usage.IndexFormats` and
+`sessions.IndexFormat`, noted in the `warmed` file beside them), or more than
+a day ago. An update that writes them the same way isn't one
+(`TestWarmUpNotForAnUpdate`, `TestIndexFormatsNameEachIndex`,
+`TestIndexFormatNamesEachParse`). A new index with a format of its own is
+added to those names.
 
 WorkBuddy and CodeBuddy Code name their conversation in `X-Conversation-ID`.
 The gateway reads it as a native session header, after the existing native
@@ -205,8 +212,11 @@ they scroll (or for a word typed in the filter, which is looked for in every
 session); `total` is the agent's rows and `more` says there are rows after
 the page. A page gone back to names the list it has (`X-Magpie-Had`) and is
 sent the rows that changed since (`writeJSONRows`); an ask with `&offset=`
-doesn't, so older rows never stand for the list. The rows that come in can put
-two folders under one that wasn't
+doesn't, so older rows never stand for the list. What tells a changed row is
+its sum, read from its fields without encoding it (`rowSum.managed`): a field
+added to `managedJSON` or `sessions.Managed` must be read there too
+(`TestManagedSumSeesWhatJSONShows`, `TestReadRowsSumsAllocateNothing`).
+The rows that come in can put two folders under one that wasn't
 drawn before: folders in sight stay in sight, the new one over them open
 (`keepInSight`), and the rows in view stay where they are on screen
 (`inPlace`). The rows are placed by their last activity first, from what
@@ -343,8 +353,8 @@ which looks the natives' keys up in the projection and stops at the limit)
 and what the gateway sent (`ViaIndex.SeenOf`), in the order
 `sessions.MergedOrder` gives. A poll takes each row's sum (`rowSum`) and
 encodes only the rows the page doesn't have, so a field added to
-`sessionJSON` or to anything in it must be read by `rowSum.session` too, or
-a page goes on showing the old value. Before, each poll while a session grew
+`sessionJSON` or to anything in it must be read by `rowSum.listed` or
+`rowSum.session` too, or a page goes on showing the old value. Before, each poll while a session grew
 made all ~6,600 rows and encoded each for its hash. Verification:
 `TestSessionsListMakesOnlyTheGatewayRowsItShows`,
 `TestSessionsRowsAreWhatEachWasMadeOf`, `TestRowSumSeesWhatJSONShows`,
@@ -820,7 +830,10 @@ records it under (`usage.AgentOf`): `withGatewayTitles` and
 ids the index doesn't name go to `sessions.Titles` as `codex:` keys first,
 so a rollout's own first prompt names it. Nothing is read that the page
 couldn't already show on the Sessions page, and nothing leaves the local
-GUI. Verification: `TestSessionTitlesFallBackToFirstPrompt`,
+GUI. For an Alma `<thread>:subagent:<uuid>` without a title or recorded
+prompt of its own, Routing alone uses the local thread's title, under
+the child's own key (`routingTitles`, #11166). Each keeps its own group.
+Verification: `TestAlmaSubagentSessionTitles`, `TestSessionTitlesFallBackToFirstPrompt`,
 `routing-session-folder.test.cjs`.
 
 A gateway projection can be deleted (lc on Discord). `sessions.DeleteGateway`
@@ -1071,6 +1084,13 @@ that app by (`clientapp.Remember` into `client-apps.json` beside the
 settings; an unreadable file is left alone), until the user gives one:
 each field the user set wins (`namedClients`;
 `TestFoundAppIsTheClientsLook`, `TestPruneIconsKeepsClientIcons`).
+An agent in a WSL distro is in the ledger too, by the id its MCP calls
+through magpie are logged under (`codex@wsl:Ubuntu`), though
+`agent.Clients` leaves the distros unasked: it is named as its row on the
+Agents page is and drawn as its kind, *Codex · WSL Ubuntu*
+(`usage.ShownBy`, through `usageapi.lookOf` and `usage.ShownAgent`;
+CyberCaius on Discord: the Agent filter had bare ids beside a blank box;
+`TestWSLAgentsAreNamedAndDrawn`, `TestShownAgent`).
 The stats' `keys` name these sessions too (`MergeExternalStats`), since
 Usage › Sessions lists only the keys it is given (linkaww on Discord: a
 Docker magpie in gateway mode listed almost none;
@@ -1862,7 +1882,7 @@ Other sessions need a folder. There are two kinds:
   ([`carry_convert.go`](../../internal/sessions/carry_convert.go)). It writes
   a **new** session in the target's own store and returns `{agent, id,
   command}`, the target's resume line. The page copies it, or with `open`
-  (macOS app only) opens it in the session terminal.
+  (the app only, not a page in a browser) opens it in the session terminal.
 
 For **Kiro Crew**, Continue in offers Codex, Claude Code and Pi for a
 conversation with at least one prompt marked `meta.human: true`.
@@ -2442,16 +2462,24 @@ writes again replaces its tokens, read on or read whole. Its title and
 folder are its row of `conversation_summaries.db` (`title`, and the first
 local `workspace_uris` entry, `agyFolder` turning `file:///C:/…` into
 `C:\…` on Windows). agy writes the title after the transcript, so the row
-is the file's `rev` and a new title reads the conversation again; the
-database is read again only when it or its `-wal` changed, and a failed
-read keeps the rows read before. A row whose conversation has its
+is the file's `rev` and a new title reads the conversation again. A row
+written over in place can leave the database's time and size unchanged.
+If either the database or its `-wal` was under two seconds old at the
+last read, the next listing reads the rows again even with the same time
+and size ([`sqliteStamp`](../../internal/sessions/sqlite_stamp.go),
+`TestAgyRowWrittenWithinATick`, #8088). A failed read keeps the rows
+from the last good read. A row whose conversation has its
 `conversations/<id>.db` and no transcript (#1718; that database is protobuf,
 not read) is listed from the row alone: title, folder, `last_modified_time`,
 no tokens and no conversation to open (`readable`). Resume is `agy --conversation <id>`, which
 picks it up from any folder; when agy is set to use magpie it is the
 agent's launch command (the gateway's variables and `--model`) with
 `--conversation` after it (`sessions.AgyStart`, set by package agent).
-Subagents (`parent_conversation_id`) are not read. On Windows, agy's
+A subagent's `parent_conversation_id` puts it under the conversation
+that started the chain (`agyFold`). If its parent is missing it keeps its
+own entry. The year in review counts the subagent's tools once and drops
+the separate session when the parent link arrives
+(`TestActivityThroughAgyBranch`). On Windows, agy's
 conversations in a WSL distro's `~/.gemini/antigravity-cli` are read with
 the distro's other sessions (`wslScan`, `TestWSLAntigravityApp`).
 OpenCode's in a WSL distro (uk.jent on Discord) are read from

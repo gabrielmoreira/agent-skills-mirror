@@ -1,17 +1,17 @@
 ---
 name: model-tips
-description: "Models and cost · 17 tips: model pairings, effort, cache timing, leftover quota."
+description: "Models and cost · 18 tips: model pairings, effort, cache timing, leftover quota."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Models and cost · 17 tips
+# Models and cost · 18 tips
 
-Copybook's 17 tips on models and cost, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 18 tips on models and cost, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 166 tips.
+- If none fits, say so and suggest copybook, which looks through all 179 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -32,3 +32,4 @@ Copybook's 17 tips on models and cost, most saved first. Each tip's text, where 
 | [STATE.md and new-session rules for CLAUDE.md](references/state-md-and-new-session-rules.md) `state-md-and-new-session-rules` | Using up your Claude Code limit: a STATE.md per task, a summary to switch chats at each approved milestone or 200 thousand tokens. |
 | [Codex subagents burning quota: Astra rule](references/astra-without-default-subagents.md) `astra-without-default-subagents` | Astra burns Codex quota on subagents: rules that spawn them gone, solo by default; 3 of 3 runs vs 0 on one bug fix. |
 | [Token waste audit for Claude Code on Opus 5.5](references/claude-code-token-waste-audit.md) `claude-code-token-waste-audit` | Where your setup wastes tokens each turn: measured, each instruction line marked Keep, Move or Cut, applied on your OK. |
+| [6 fixes if Opus 5.6 does its own thing](references/6-fixes-for-opus-5-6.md) `6-fixes-for-opus-5-6` | If Claude swaps your task for an easier one or follows rules it made up: six fixes, set up with you one at a time. |

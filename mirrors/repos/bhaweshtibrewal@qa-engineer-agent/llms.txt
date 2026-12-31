@@ -1,0 +1,40 @@
+# QA Engineer Agent
+
+> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as. Free under Apache-2.0.
+
+QA Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/qa-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/qa-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [run-checklist.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/run-checklist.md): reference the skill loads on demand
+- [writing-tests.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/writing-tests.md): reference the skill loads on demand
+- [exploratory-and-accessibility.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/exploratory-and-accessibility.md): reference the skill loads on demand
+- [real-browser-checks.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/real-browser-checks.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [browser-and-timing-traps.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/browser-and-timing-traps.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/qa-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/qa-engineer-agent` then `/plugin install qa-engineer-agent@qa-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/CITATION.cff): how to cite this repo

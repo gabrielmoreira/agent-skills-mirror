@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
+Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `claw-cli/claw-code-rust` — 26 default patterns, 0 followed patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -75,12 +75,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 14 | ✓ | [`crates/skills/assets/bundled/extension-setup/references/skills.md`](crates/skills/assets/bundled/extension-setup/references/skills.md) |
 | 15 | ✓ | [`crates/skills/assets/bundled/extension-setup/SKILL.md`](crates/skills/assets/bundled/extension-setup/SKILL.md) |
 | 16 | ✓ | [`crates/skills/assets/bundled/goal/SKILL.md`](crates/skills/assets/bundled/goal/SKILL.md) |
-| 17 | ✓ | [`crates/skills/assets/bundled/powerpoint/SKILL.md`](crates/skills/assets/bundled/powerpoint/SKILL.md) |
-| 18 | ✓ | [`crates/skills/assets/bundled/refine/SKILL.md`](crates/skills/assets/bundled/refine/SKILL.md) |
-| 19 | ✓ | [`crates/skills/assets/bundled/rlm-schedule/SKILL.md`](crates/skills/assets/bundled/rlm-schedule/SKILL.md) |
-| 20 | ✓ | [`crates/skills/assets/bundled/skill-creator/SKILL.md`](crates/skills/assets/bundled/skill-creator/SKILL.md) |
-| 21 | ✓ | [`crates/skills/assets/bundled/websearch/SKILL.md`](crates/skills/assets/bundled/websearch/SKILL.md) |
-| 22 | ✓ | [`crates/skills/assets/bundled/word/SKILL.md`](crates/skills/assets/bundled/word/SKILL.md) |
+| 17 | ✓ | [`crates/skills/assets/bundled/plan/SKILL.md`](crates/skills/assets/bundled/plan/SKILL.md) |
+| 18 | ✓ | [`crates/skills/assets/bundled/powerpoint/SKILL.md`](crates/skills/assets/bundled/powerpoint/SKILL.md) |
+| 19 | ✓ | [`crates/skills/assets/bundled/refine/SKILL.md`](crates/skills/assets/bundled/refine/SKILL.md) |
+| 20 | ✓ | [`crates/skills/assets/bundled/rlm-schedule/SKILL.md`](crates/skills/assets/bundled/rlm-schedule/SKILL.md) |
+| 21 | ✓ | [`crates/skills/assets/bundled/skill-creator/SKILL.md`](crates/skills/assets/bundled/skill-creator/SKILL.md) |
+| 22 | ✓ | [`crates/skills/assets/bundled/websearch/SKILL.md`](crates/skills/assets/bundled/websearch/SKILL.md) |
+| 23 | ✓ | [`crates/skills/assets/bundled/word/SKILL.md`](crates/skills/assets/bundled/word/SKILL.md) |
 
 ---
 

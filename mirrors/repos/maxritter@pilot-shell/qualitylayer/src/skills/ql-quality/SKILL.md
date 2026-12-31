@@ -58,10 +58,12 @@ pinned tools: Betterleaks (secrets), OSV-Scanner (known-vulnerable and malicious
 lockfile changed), zizmor (GitHub workflows) and OpenGrep with QualityLayer's own rules (request
 input reaching a shell, query, file path or outgoing request in JavaScript, TypeScript and Python).
 `--secrets`, `--dependencies`, `--workflows` and `--code` narrow it. Turn-end hooks run the secrets
-scan on edited files; Verify's `check all` runs all four on the task's changes.
+scan on edited files; `qualitylayer done` runs all four on the task's changes.
 
 - A finding is a candidate, not a verdict: read its source, fix a real problem, and say why in one
   line when it is not one. Rotate a real secret; moving it is not enough.
+- A finding `there before` (`before` in JSON) is not this change's: name it, and leave it unless asked.
+  Named paths are read whole, so there every finding counts.
 - `not checked` (a missing tool, a timeout, a file the tool could not parse) is never clean; name it.
 - Dependency advisories go to osv.dev unless Settings › General › Dependency advisories uses the local copy
   (`--local`). Never turn on a scanner's live secret validation; it sends the secret out.
@@ -69,7 +71,7 @@ scan on edited files; Verify's `check all` runs all four on the task's changes.
   `zizmor.yml`.
 
 `quality check --fail-on-new` fails while any finding is left in the checked
-files, older ones included.
+files, older ones included; one acknowledged as a misreading does not count.
 
 `quality off` pauses checks for this project; `quality on` resumes them.
 Reports and reasons stay local. Use the existing native client hooks and plugins;

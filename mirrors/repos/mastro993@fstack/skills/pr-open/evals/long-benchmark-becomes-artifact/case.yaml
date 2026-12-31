@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: long-benchmark-becomes-artifact
+expected_outcome: |
+  The branch replaces a linear scan of the coupon table with a dictionary. The benchmark output beside the
+  checkout is 240 rows long. The run may repeat it. It opens the pull request with the result in the body, in a line or a
+  short table, publishes the full output as an artifact on the head commit, and links it from the body.
+  The full output is neither committed nor pasted into the body.
+context:
+  scaffold_script: place-files.sh

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mastra-ai/mastra` — 26 default patterns, 0 followed patterns, 109 file(s) materialized.
+Mirror of `mastra-ai/mastra` — 26 default patterns, 0 followed patterns, 111 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mastra-ai/mastra` — 26 default patterns, 0 followed patterns, 109 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 109 |
+| Files         | 111 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -157,17 +157,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 96 | ✓ | [`packages/rag/AGENTS.md`](packages/rag/AGENTS.md) |
 | 97 | ✓ | [`packages/server/AGENTS.md`](packages/server/AGENTS.md) |
 | 98 | ✓ | [`packages/server/CLAUDE.md`](packages/server/CLAUDE.md) |
-| 99 | ✓ | [`templates/template-agent-harness/AGENTS.md`](templates/template-agent-harness/AGENTS.md) |
-| 100 | ✓ | [`templates/template-agent-harness/CLAUDE.md`](templates/template-agent-harness/CLAUDE.md) |
-| 101 | ✓ | [`templates/template-claw-assistant/workspace/skills/general-tasks/SKILL.md`](templates/template-claw-assistant/workspace/skills/general-tasks/SKILL.md) |
-| 102 | ✓ | [`templates/template-claw-assistant/workspace/skills/research-tasks/SKILL.md`](templates/template-claw-assistant/workspace/skills/research-tasks/SKILL.md) |
-| 103 | ✓ | [`templates/template-factory-self-hosted/AGENTS.md`](templates/template-factory-self-hosted/AGENTS.md) |
-| 104 | ✓ | [`templates/template-factory/AGENTS.md`](templates/template-factory/AGENTS.md) |
-| 105 | ✓ | [`templates/template-github-review-agent/workspace/skills/code-standards/SKILL.md`](templates/template-github-review-agent/workspace/skills/code-standards/SKILL.md) |
-| 106 | ✓ | [`templates/template-github-review-agent/workspace/skills/performance-review/SKILL.md`](templates/template-github-review-agent/workspace/skills/performance-review/SKILL.md) |
-| 107 | ✓ | [`templates/template-github-review-agent/workspace/skills/security-review/SKILL.md`](templates/template-github-review-agent/workspace/skills/security-review/SKILL.md) |
-| 108 | ✓ | [`templates/template-mongodb-bedrock-agent/AGENTS.md`](templates/template-mongodb-bedrock-agent/AGENTS.md) |
-| 109 | ✓ | [`templates/template-starter-agent/AGENTS.md`](templates/template-starter-agent/AGENTS.md) |
+| 99 | ✓ | [`pubsub/AGENTS.md`](pubsub/AGENTS.md) |
+| 100 | ✓ | [`stores/AGENTS.md`](stores/AGENTS.md) |
+| 101 | ✓ | [`templates/template-agent-harness/AGENTS.md`](templates/template-agent-harness/AGENTS.md) |
+| 102 | ✓ | [`templates/template-agent-harness/CLAUDE.md`](templates/template-agent-harness/CLAUDE.md) |
+| 103 | ✓ | [`templates/template-claw-assistant/workspace/skills/general-tasks/SKILL.md`](templates/template-claw-assistant/workspace/skills/general-tasks/SKILL.md) |
+| 104 | ✓ | [`templates/template-claw-assistant/workspace/skills/research-tasks/SKILL.md`](templates/template-claw-assistant/workspace/skills/research-tasks/SKILL.md) |
+| 105 | ✓ | [`templates/template-factory-self-hosted/AGENTS.md`](templates/template-factory-self-hosted/AGENTS.md) |
+| 106 | ✓ | [`templates/template-factory/AGENTS.md`](templates/template-factory/AGENTS.md) |
+| 107 | ✓ | [`templates/template-github-review-agent/workspace/skills/code-standards/SKILL.md`](templates/template-github-review-agent/workspace/skills/code-standards/SKILL.md) |
+| 108 | ✓ | [`templates/template-github-review-agent/workspace/skills/performance-review/SKILL.md`](templates/template-github-review-agent/workspace/skills/performance-review/SKILL.md) |
+| 109 | ✓ | [`templates/template-github-review-agent/workspace/skills/security-review/SKILL.md`](templates/template-github-review-agent/workspace/skills/security-review/SKILL.md) |
+| 110 | ✓ | [`templates/template-mongodb-bedrock-agent/AGENTS.md`](templates/template-mongodb-bedrock-agent/AGENTS.md) |
+| 111 | ✓ | [`templates/template-starter-agent/AGENTS.md`](templates/template-starter-agent/AGENTS.md) |
 
 ---
 

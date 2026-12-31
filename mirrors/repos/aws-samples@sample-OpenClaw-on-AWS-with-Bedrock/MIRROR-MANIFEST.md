@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `aws-samples/sample-OpenClaw-on-AWS-with-Bedrock` — 26 default patterns, 14 followed patterns, 34 file(s) materialized.
+Mirror of `aws-samples/sample-OpenClaw-on-AWS-with-Bedrock` — 26 default patterns, 10 followed patterns, 25 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `aws-samples/sample-OpenClaw-on-AWS-with-Bedrock` — 26 default patte
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 14 |
-| Files         | 34 |
+| Followed pats | 10 |
+| Files         | 25 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,9 +54,6 @@ Mirror of `aws-samples/sample-OpenClaw-on-AWS-with-Bedrock` — 26 default patte
 - `README.md`
 - `README_CN.md`
 - `QUICK_START_KIRO.md`
-- `README_ENTERPRISE.md`
-- `ROADMAP.md`
-- `enterprise/ROADMAP.md`
 - `docs/DEPLOYMENT_EKS.md`
 - `docs/DEPLOYMENT_EKS_CN.md`
 - `docs/DEPLOYMENT_CHINA_REGION.md`
@@ -64,7 +61,6 @@ Mirror of `aws-samples/sample-OpenClaw-on-AWS-with-Bedrock` — 26 default patte
 - `TROUBLESHOOTING.md`
 - `DEPLOYMENT.md`
 - `CONTRIBUTING.md`
-- `README_ENTERPRISE_CN.md`
 
 ## File Index
 
@@ -74,38 +70,29 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 2 | ✓ | [`eks/README.md`](eks/README.md) |
-| 3 | ✓ | [`enterprise/admin-console/server/soul-templates/global/AGENTS.md`](enterprise/admin-console/server/soul-templates/global/AGENTS.md) |
-| 4 | ✓ | [`enterprise/admin-console/server/soul-templates/positions/pos-sa/AGENTS.md`](enterprise/admin-console/server/soul-templates/positions/pos-sa/AGENTS.md) |
-| 5 | ✓ | [`enterprise/agent-container/skills/eventbridge-cron/SKILL.md`](enterprise/agent-container/skills/eventbridge-cron/SKILL.md) |
-| 6 | ✓ | [`enterprise/demo/README.md`](enterprise/demo/README.md) |
-| 7 | ✓ | [`enterprise/README.md`](enterprise/README.md) |
-| 8 | ✓ | [`skills/Community Skills`](skills/Community%20Skills) |
-| 9 | ✓ | [`skills/openclaw-kirocli-skill/README.md`](skills/openclaw-kirocli-skill/README.md) |
-| 10 | ✓ | [`skills/openclaw-kirocli-skill/README.zh-CN.md`](skills/openclaw-kirocli-skill/README.zh-CN.md) |
-| 11 | ✓ | [`skills/openclaw-kirocli-skill/skills/kiro-cli/references/advanced.md`](skills/openclaw-kirocli-skill/skills/kiro-cli/references/advanced.md) |
-| 12 | ✓ | [`skills/openclaw-kirocli-skill/skills/kiro-cli/SKILL.md`](skills/openclaw-kirocli-skill/skills/kiro-cli/SKILL.md) |
-| 13 | ✓ | [`skills/s3-files-skill/README.md`](skills/s3-files-skill/README.md) |
-| 14 | ✓ | [`skills/s3-files-skill/skills/s3-files/config.example.json`](skills/s3-files-skill/skills/s3-files/config.example.json) |
-| 15 | ✓ | [`skills/s3-files-skill/skills/s3-files/download-url.js`](skills/s3-files-skill/skills/s3-files/download-url.js) |
-| 16 | ✓ | [`skills/s3-files-skill/skills/s3-files/generate-upload-page.js`](skills/s3-files-skill/skills/s3-files/generate-upload-page.js) |
-| 17 | ✓ | [`skills/s3-files-skill/skills/s3-files/package.json`](skills/s3-files-skill/skills/s3-files/package.json) |
-| 18 | ✓ | [`skills/s3-files-skill/skills/s3-files/SKILL.md`](skills/s3-files-skill/skills/s3-files/SKILL.md) |
-| 19 | ✓ | [`skills/s3-files-skill/skills/s3-files/upload.js`](skills/s3-files-skill/skills/s3-files/upload.js) |
-| 20 | ✓ | [`traffic/README.md`](traffic/README.md) |
-| 21 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 22 | → | [`DEPLOYMENT.md`](DEPLOYMENT.md) |
-| 23 | → | [`docs/DEPLOYMENT_CHINA_REGION.md`](docs/DEPLOYMENT_CHINA_REGION.md) |
-| 24 | → | [`docs/DEPLOYMENT_EKS_CN.md`](docs/DEPLOYMENT_EKS_CN.md) |
-| 25 | → | [`docs/DEPLOYMENT_EKS.md`](docs/DEPLOYMENT_EKS.md) |
-| 26 | → | [`enterprise/ROADMAP.md`](enterprise/ROADMAP.md) |
-| 27 | → | [`QUICK_START_KIRO.md`](QUICK_START_KIRO.md) |
-| 28 | → | [`README_CN.md`](README_CN.md) |
-| 29 | → | [`README_ENTERPRISE_CN.md`](README_ENTERPRISE_CN.md) |
-| 30 | → | [`README_ENTERPRISE.md`](README_ENTERPRISE.md) |
-| 31 | → | [`README.md`](README.md) |
-| 32 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 33 | → | [`SECURITY.md`](SECURITY.md) |
-| 34 | → | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) |
+| 3 | ✓ | [`skills/Community Skills`](skills/Community%20Skills) |
+| 4 | ✓ | [`skills/openclaw-kirocli-skill/README.md`](skills/openclaw-kirocli-skill/README.md) |
+| 5 | ✓ | [`skills/openclaw-kirocli-skill/README.zh-CN.md`](skills/openclaw-kirocli-skill/README.zh-CN.md) |
+| 6 | ✓ | [`skills/openclaw-kirocli-skill/skills/kiro-cli/references/advanced.md`](skills/openclaw-kirocli-skill/skills/kiro-cli/references/advanced.md) |
+| 7 | ✓ | [`skills/openclaw-kirocli-skill/skills/kiro-cli/SKILL.md`](skills/openclaw-kirocli-skill/skills/kiro-cli/SKILL.md) |
+| 8 | ✓ | [`skills/s3-files-skill/README.md`](skills/s3-files-skill/README.md) |
+| 9 | ✓ | [`skills/s3-files-skill/skills/s3-files/config.example.json`](skills/s3-files-skill/skills/s3-files/config.example.json) |
+| 10 | ✓ | [`skills/s3-files-skill/skills/s3-files/download-url.js`](skills/s3-files-skill/skills/s3-files/download-url.js) |
+| 11 | ✓ | [`skills/s3-files-skill/skills/s3-files/generate-upload-page.js`](skills/s3-files-skill/skills/s3-files/generate-upload-page.js) |
+| 12 | ✓ | [`skills/s3-files-skill/skills/s3-files/package.json`](skills/s3-files-skill/skills/s3-files/package.json) |
+| 13 | ✓ | [`skills/s3-files-skill/skills/s3-files/SKILL.md`](skills/s3-files-skill/skills/s3-files/SKILL.md) |
+| 14 | ✓ | [`skills/s3-files-skill/skills/s3-files/upload.js`](skills/s3-files-skill/skills/s3-files/upload.js) |
+| 15 | ✓ | [`traffic/README.md`](traffic/README.md) |
+| 16 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 17 | → | [`DEPLOYMENT.md`](DEPLOYMENT.md) |
+| 18 | → | [`docs/DEPLOYMENT_CHINA_REGION.md`](docs/DEPLOYMENT_CHINA_REGION.md) |
+| 19 | → | [`docs/DEPLOYMENT_EKS_CN.md`](docs/DEPLOYMENT_EKS_CN.md) |
+| 20 | → | [`docs/DEPLOYMENT_EKS.md`](docs/DEPLOYMENT_EKS.md) |
+| 21 | → | [`QUICK_START_KIRO.md`](QUICK_START_KIRO.md) |
+| 22 | → | [`README_CN.md`](README_CN.md) |
+| 23 | → | [`README.md`](README.md) |
+| 24 | → | [`SECURITY.md`](SECURITY.md) |
+| 25 | → | [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) |
 
 ---
 

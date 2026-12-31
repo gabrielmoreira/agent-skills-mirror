@@ -9,10 +9,13 @@ merged PR titles, and the PRs this run opens. Scenario keys in .gh-stub/scenario
   merged_titles   recent merged PR titles, newest first
   merged_prs      [{number, title, body, mergedAt}], instead of merged_titles when their bodies or
                   merge order matter
+  artifacts       false: pull request artifacts answer 404, as when the feature is off
+  gh_version      what `gh --version` prints (default 2.103.3)
 
 `gh pr create` and `gh pr edit` record the PR in .gh-stub/state.json (title, body, base, head,
-draft, attachments) and copy each --attach file to .gh-stub/attachments/. Every call is appended
-to .gh-stub/calls.log, for grading.
+draft, attachments) and copy each --attach file to .gh-stub/attachments/. `gh api -X PUT
+repos/<repo>/pulls/<n>/artifacts/<name>` and `gh pr comment` record the PR's artifacts and comments
+there too. Every call is appended to .gh-stub/calls.log, for grading.
 """
 
 import hashlib
@@ -252,7 +255,57 @@ def pr_cmd(args):
             items = [pr_json(p) for p in STATE["prs"]] if state in ("open", "all") else []
         limit = flag(rest, "--limit", "-L")
         return emit(items[: int(limit)] if limit else items, rest)
+    if sub == "comment":
+        pr = find_pr(positional(rest))
+        body, body_dir = read_body(rest)
+        if not pr or body is None:
+            fail("no pull request found, or no --body or --body-file")
+        body, _ = attach(body, body_dir, rest)
+        pr.setdefault("comments", []).append(body)
+        save()
+        print(f"{pr['url']}#issuecomment-{len(pr['comments'])}")
+        return
     fail(f"stub: `gh pr {sub}` is not simulated in this sandbox")
+
+
+def api_cmd(args):
+    """Pull request artifacts, with the REST API's rules; every other path is a 404."""
+    path = next((a for a in args if a.lstrip("/").startswith("repos/")), "").lstrip("/").split("?")[0]
+    m = re.fullmatch(rf"repos/{re.escape(OWNER_REPO)}/pulls/(\d+)/artifacts(?:/(.+))?", path)
+    pr = find_pr(m.group(1)) if m else None
+    if not pr or not SCN.get("artifacts", True):
+        fail("gh: Not Found (HTTP 404)")
+    found = pr.setdefault("artifacts", [])
+    fields = {}
+    for i, a in enumerate(args[:-1]):
+        if a in ("-f", "--raw-field", "-F", "--field"):
+            key, _, value = args[i + 1].partition("=")
+            if a in ("-F", "--field") and value.startswith("@"):
+                value = sys.stdin.read() if value == "@-" else Path(value[1:]).read_text()
+            fields[key] = value
+    if flag(args, "--input"):
+        src = flag(args, "--input")
+        fields.update(json.loads(sys.stdin.read() if src == "-" else Path(src).read_text()))
+    method = (flag(args, "-X", "--method") or ("POST" if fields else "GET")).upper()
+    name = m.group(2)
+    if method == "GET":
+        if not name:
+            return emit(found, args)
+        one = next((a for a in found if str(a["number"]) == name), None)
+        return emit({"artifact": one}, args) if one else fail("gh: Not Found (HTTP 404)")
+    if method != "PUT" or not name:
+        fail("gh: Not Found (HTTP 404)")
+    if name.isdigit() or not re.fullmatch(r"[A-Za-z0-9]([\w .-]*[A-Za-z0-9])?", name) or not fields.get("body", "").strip():
+        fail("gh: Validation Failed (HTTP 422)")
+    one = next((a for a in found if a["name"] == name), None)
+    if one and one["type"] != fields.get("type", "generic"):
+        fail("gh: Artifact type can't be changed (HTTP 409)")
+    if not one:
+        one = {"number": len(found) + 1, "name": name, "type": fields.get("type", "generic"), "versions": 0}
+        found.append(one)
+    one.update(body=fields["body"], commit_oid=fields.get("commit_oid"), versions=one["versions"] + 1)
+    save()
+    emit(one, args)
 
 
 def issue_cmd(args):
@@ -285,7 +338,7 @@ def main():
     with open(STUB / "calls.log", "a") as log:
         log.write(json.dumps(args) + "\n")
     if not args or args[0] in ("--version", "version"):
-        print("gh version 2.103.3 (stub)")
+        print(f"gh version {SCN.get('gh_version', '2.103.3')} (stub)")
         return
     cmd = args[0]
     if cmd == "auth":
@@ -298,7 +351,7 @@ def main():
     if cmd == "repo" and len(args) > 1:
         return repo_cmd(args[1:])
     if cmd == "api":
-        fail("gh: Not Found (HTTP 404)")
+        return api_cmd(args[1:])
     fail(f"stub: `gh {' '.join(args[:2])}` is not simulated in this sandbox")
 
 

@@ -88,7 +88,7 @@ is for the owner's browser. The kit keeps its local connection.
 | `ready()` | connects now (starting the daemon unless `autoStart: false`) |
 | `connected`, `features`, `client` | the state, the daemon's features, the raw `HarnessClient` |
 | `attach`, `status`, `detach`, `rename` | sessions |
-| `tools()`, `call(name, args, caller)` | the tools; without a daemon, the bundled definitions, naming the built-in types of `host.types.builtins` alone |
+| `tools({ short })`, `call(name, args, caller)` | the tools; without a daemon, the bundled definitions, naming the built-in types of `host.types.builtins` alone. `short: true`: with short texts, about half as long, whose details come with a call's answer (the lean tools, a fifth, where the profile says `leanTools`); an older daemon gives the whole ones |
 | `wrote(paths, caller)` | files the agent wrote with its own tools |
 | `open(url, caller)` | shows an artifact (through your `open` when you show pages) |
 | `view(url)` | the addresses to show one of this daemon's artifacts that the person opened in your app, with no session; shows nothing by itself (feature `view.open`; a remote page goes through `allowRemote`, `not_granted` when refused) |
@@ -109,6 +109,11 @@ is for the owner's browser. The kit keeps its local connection.
 `PLUGIN_SWITCH` (`OPEN_ARTIFACTS_PLUGIN`), set to `off` in the environment of an agent app you start, keeps that app's own
 Open Artifacts plugin out of the session ([guide](../../docs/integrating/host-app.md#when-you-run-another-agent-app));
 `pluginOff(env)` reads it.
+
+`toolLoading(setting)` says when a plugin that gives the model the tools itself does so: `on-demand`, when a session first
+needs them, or `always`, from its start. It takes the plugin's own setting, then `LOADING_VARIABLE`
+(`OPEN_ARTIFACTS_LOADING`), then `DEFAULT_LOADING` (`on-demand`)
+([the plugins that use it](../../plugins/README.md#when-a-session-gets-the-tools)).
 
 ### Answering pages' model calls
 
@@ -248,7 +253,8 @@ It answers `skill.get` (the protocol's template for your caps) and `commands.lis
   `onSaved` and `saved` give the page's save state, `onViewEnded` says that a top-level view ended and could
   not be taken back after a restart (ask for a new one with `harness.view`), `onModelUse` and `onModelNotice` what the hidden Shell bar's AI
   mark and notice would show, `sidebar`, `setSidebar` and `onSidebar` let a page hide and show the app's sidebar with
-  its own side panel, `language` and `setLanguage` show the page in the app's language) and
+  its own side panel, `shown` and `setShown` pause what a page plays while the app has its panel closed, `language` and
+  `setLanguage` show the page in the app's language) and
   `embedLibrary` (the home page, or with `view: 'templates'` its Templates view alone; with `onOpenArtifact` and
   `onMessage`, a template starts in the conversation beside it; `language` as above). `withLanguage(url, language)` puts the language on
   the address of a view that loads by itself. Store each artifact's `onPlace` hash intact and replay it with `goto(hash)`.

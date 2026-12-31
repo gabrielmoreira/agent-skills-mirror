@@ -27,7 +27,7 @@
 /open-artifacts design-system 基于这些 Logo 和视觉规范为 Acme 创建一套品牌手册
 ```
 
-不经 Agent：在首页点 **设计系统**（Design System）图块，会从空白开始并直接打开。欢迎页上的「Start by hand」会带你到各个分区，自己添加颜色、字体、间距和素材。
+不经 Agent：在首页的**新建**菜单里选 **设计系统**（Design System），会从空白开始并直接打开。欢迎页上的「Start by hand」会带你到各个分区，自己添加颜色、字体、间距和素材。
 
 ### 浏览、编辑与跨作品复用
 - **管理文件**。从文件详情可以跳到使用它的分区，删除前可以查看受影响的分区。设置期间，如果文件在打开确认框后有更新，编辑器会保留新版。媒体上传上限为本机 32 MiB、站点 25 MiB，SVG 均为 2 MiB。
@@ -65,7 +65,7 @@ open-artifacts import https://claude.ai/artifact/<id>                      # 放
 open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # 放进你指定的文件夹
 ```
 
-不用 Agent 的话，把链接粘贴到首页 **+** 菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档、表格、白板和数据看板该怎么搬过来。
+不用 Agent 的话，把链接粘贴到首页**新建**菜单里的**从链接导入…**（`open-artifacts open`；Open Artifacts Desktop 里在标签栏的 **+** 菜单里，或者用**文件 > 从链接导入…**），再点**复制一份**：副本放进你的 Open Artifacts 文件夹并打开。有素材没带过来时，对话框会在打开副本之前先说明是哪个，点**打开**再打开它。别的类型的 claude.ai 作品会在对话框里被拒绝，对话框也会说明 Claude 文档、表格、白板和数据看板该怎么搬过来。
 
 - 副本是这台电脑上的一个新 design-system 作品，按设计系统的标题命名（没有标题时叫 `claude-design-system`）；交给 Agent 做的话，它会为你打开。改它不会改动 claude.ai 上的任何东西。这里的其他作品可以像安装别的设计系统一样安装它。
 - 设计系统必须公开分享，也就是分享给任何拿到链接的人；否则副本会被拒绝（`not_found`）。请它的所有者这样分享一下。

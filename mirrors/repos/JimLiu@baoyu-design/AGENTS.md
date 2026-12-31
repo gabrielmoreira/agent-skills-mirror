@@ -15,7 +15,7 @@ plain folders on disk.
 | `packages/` | Core platform (`daemon`, `shell`, `protocol`, `runtime`, `type-server`, `server-sdk`, `live-store`, `host*`, `harness-kit`, `library-page`, `model-gateway`, `media-providers`: the only place vendor media calls live: speech, transcripts, pictures, music, sound effects, video), 8 type pairs (`<type>-core` + `<type>-editor`), shared UI/canvas/export kits, and `wasm-*` bindings. |
 | `crates/` | Rust crates compiled to WebAssembly (`packages/wasm-*/generated/` is committed). |
 | `plugins/` | Per-app agent plugins (`claude-code`, `codex`, `cursor`, `copilot`, `antigravity`, `grok`, `zcode`, `devin`, `workbuddy`, `kimi`, `dsh`, `pi`, `omp`, `opencode`, `hermes`, `chatgpt`, `trae`, `minimax`, a light plugin whose launcher runs the computer's runtime, `doubao`, a light skill uploaded as a ZIP, and `grok-bot`, a skill given to a Bot as a ZIP) and the Orca app plugin (`orca`). |
-| `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`, `host-app`) and host plugins. |
+| `examples/` | Runnable agent-app integrations (`harness-node`, `harness-electron`, `harness-stdio`, `host-app`), host plugins, and `blog-endpoint`, a blog that docs can be sent to. |
 | `apps/desktop/` | Open Artifacts Desktop (Electron, strict TypeScript): sidebar, tabs of artifacts, the library page as home, bundled runtime, no agent. Own `package.json`; not a workspace, not in `npm test`. |
 | `docs/` | Bilingual user & agent guides (`*.md` and `*.zh-CN.md`), `docs/types/`, the integrator guide (`docs/integrating*`, `docs/spec/`), and contributor `docs/references/`. |
 | `scripts/` | Build, plugin packaging, WASM, npm staging/publishing, and changelog scripts. |
@@ -39,6 +39,7 @@ npm run test:integration       # Process-isolated stateful/server/subprocess poo
 npm run test:packaging         # No-browser packaged plugin and runtime lifecycle suites (also run in Ubuntu CI)
 npm run check                  # typecheck + unit/integration tests
 npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser, --concurrency <n>)
+node scripts/token-budget.mjs  # Size of every text an agent gets, beside its limit (run after changing one)
 npm run test:sea               # Build and test the single executable (official Node 25.5+; not in npm test)
 open-artifacts doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run
 node scripts/build-wasm.mjs    # Only needed when modifying Rust crates in crates/
@@ -73,6 +74,19 @@ When a commit addresses a GitHub issue, include the issue author as a co-author 
 the commit message body, then add one `Co-authored-by: Name <ID+LOGIN@users.noreply.github.com>` trailer per distinct
 issue author. Use their login if they have no display name. Keep these trailers when squashing commits.
 
+## Security rules that stay
+
+Change these only when the project owner says so in as many words:
+
+- **No server keeps a person's API keys.** Keys for models, media services and send targets stay on the person's own
+  computer. A host, the share service, a remote and the website neither ask for them, nor accept them, nor store them.
+- **No third-party templates in the official marketplace** until every version is reviewed and what a template can do is
+  isolated. Other people's templates come from marketplaces that people add themselves, are never updated by themselves,
+  and never carry the Official mark.
+
+Official templates reach people only through a list a maintainer signed by hand. Never sign it in CI, never ask for or use a
+signing key, and never weaken the check: [docs/references/official-templates.md](docs/references/official-templates.md).
+
 ## Documentation sync rule (mandatory)
 
 Whenever you **add, remove, or modify** a user-facing or agent-facing feature, you MUST update the corresponding
@@ -81,6 +95,8 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | If you change… | Update these docs |
 | --- | --- |
 | How templates are made, shared or installed (`/open-artifacts new-template`, Make a template, Export, `types pack`, `types install` sources) | `skills/open-artifacts/reference/new-template.md`, `docs/templates.md` & `.zh-CN.md`, `docs/custom-types.md` & `.zh-CN.md`, the skill's text in `packages/protocol/src/skill.ts` (then `node scripts/build-skill.mjs`), and `plugins/README.md`. |
+| How the official list is signed, checked or withdrawn, or what holds an update back (`marketplace-signature.ts`, `official-list.ts`, `withdrawn-templates.ts`, `instruction-steps.ts`, `scripts/sign-templates.mjs`) | `docs/references/official-templates.md`, `docs/templates.md`, `docs/custom-types.md` (Marketplaces, Updates), `docs/agent-guide.md` & their `.zh-CN.md`, `docs/references/architecture.md`. |
+| Where a person's keys are kept (`keyStorage`, `key-keeper.ts`, `secret-store.ts`), the hourly and daily limits, or `doctor`'s `keys` check | `docs/settings.md`, `docs/send.md`, `docs/hosting.md`, `docs/integrating/security.md` & their `.zh-CN.md`, `docs/references/architecture.md`. |
 | An artifact type's features, commands, format, imports, or exports | `artifact-types/<type>/SKILL.md` (+ `reference/`), `artifact-types/<type>/artifact-type.json`, `docs/types/<type>.md` & `.zh-CN.md`, and `docs/artifact-types.md` & `.zh-CN.md` (plus `README.md` & `README.zh-CN.md` if summary/exports change). |
 | Add or remove an artifact type | All of the above, plus `skills/open-artifacts/SKILL.md`, `docs/README.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `plugins/README.md`, `docs/references/artifact-types.md`, and the type lists in `.github/ISSUE_TEMPLATE/bug.yml` & `feature.yml`. |
 | MCP tools, CLI commands, hooks, or comment/wake behavior | `skills/open-artifacts/SKILL.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, and `docs/references/architecture.md`. |
@@ -89,7 +105,7 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | What a packaged runtime folder holds, or the `open-artifacts runtime` commands (`runtime pack`) | `docs/integrating/runtime.md` & `.zh-CN.md`, `packages/harness-kit/README.md`, `docs/references/build-test-release.md` (Shared page files), `docs/references/architecture.md`. |
 | Agent app plugins or install steps | `plugins/<app>/README.md`, `plugins/README.md`, `README.md` & `README.zh-CN.md`. |
 | The `open-artifacts agents` command (its subcommands, states, drivers, messages, variables) or Desktop's Agent plugins page | `plugins/README.md` (Install and upgrade), the app's `plugins/<app>/README.md`, `docs/agent-guide.md` & `.zh-CN.md`, `docs/settings.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `docs/references/architecture.md`, `docs/references/build-test-release.md`, `e2e/README.md`. |
-| Where a doc can be sent (a service, its settings, fields or limits, the Send targets section, Send to on the Export page, `open-artifacts send`, Artifact call `send`, the program protocol) | `docs/send.md` & `.zh-CN.md`, `docs/integrating/send-program.md` & `.zh-CN.md`, `docs/settings.md` & `.zh-CN.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, `docs/references/architecture.md`, and `e2e/README.md`. |
+| Where a doc can be sent (a service, its settings, fields or limits, the Send targets section, Send to on the Export page, `open-artifacts send`, Artifact call `send`, the program protocol) | `docs/send.md` & `.zh-CN.md`, `docs/integrating/send-program.md` & `.zh-CN.md`, `docs/integrating/blog-endpoint.md` & `.zh-CN.md` with `examples/blog-endpoint`, `docs/settings.md` & `.zh-CN.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, `docs/references/architecture.md`, and `e2e/README.md`. |
 | Where new artifacts go, a settings key, `open-artifacts config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
 | Anything counted, sent or shown by the anonymous statistics (fields, names, when, the switch, the notice) | `docs/statistics.md` & `.zh-CN.md` first (it promises exactly what is sent), then `docs/settings.md`, `docs/templates.md`, `docs/agent-guide.md`, `docs/integrating/runtime.md` & their `.zh-CN.md`, `docs/references/architecture.md`. |
 | Self-hosting, remotes, or host plugins | `docs/hosting*.md`, `docs/connecting-agents*.md`, `docs/plugins*.md` (both EN & zh-CN), `packages/host/README.md`. |
@@ -109,6 +125,10 @@ skill to `open-artifacts-skills`, and attaches one `open-artifacts-<app>.zip` pe
 website's download on the previous Desktop. A release is done when both the Publish to npm and the Desktop release
 workflows have passed for `x.y.z`. The website (open-artifacts.ai) is maintained outside this repository and is deployed
 separately after a release.
+
+The npm workflow builds in a job without any right to publish, and publishes in one that installs no dependency. Keep it
+so: a step that needs an npm package belongs in `build`
+([What can publish](docs/references/build-test-release.md#what-can-publish)).
 
 Desktop release pins one trusted commit. Development tests, the macOS launcher test and the two native packages
 run in separate checkouts in parallel. Publication requires all of them. Retry failed jobs in the same run to reuse
@@ -172,5 +192,6 @@ Read these only when relevant to your task:
 - [docs/references/architecture.md](docs/references/architecture.md) — Platform architecture, package responsibilities, MCP & wake flow, hosting, WASM crates.
 - [docs/references/artifact-types.md](docs/references/artifact-types.md) — Storage models, `artifact-type.json`, editor/core split, adding or modifying a type.
 - [docs/references/build-test-release.md](docs/references/build-test-release.md) — Build pipeline details, WASM & plugin builds, testing, npm publishing & release checks.
+- [docs/references/official-templates.md](docs/references/official-templates.md) — Signing the official template list, withdrawing a version, what holds an update back.
 - [docs/references/docs-maintenance.md](docs/references/docs-maintenance.md) — Full documentation inventory, sync rules, bilingual parity, and style guide.
 - [docs/README.md](docs/README.md) — User & agent documentation index (EN / zh-CN).

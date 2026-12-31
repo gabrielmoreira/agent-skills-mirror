@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `yamadashy/repomix` — 26 default patterns, 0 followed patterns, 65 file(s) materialized.
+Mirror of `yamadashy/repomix` — 26 default patterns, 0 followed patterns, 67 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `yamadashy/repomix` — 26 default patterns, 0 followed patterns, 65 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 65 |
+| Files         | 67 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -97,33 +97,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 36 | ✓ | [`.agents/skills/verify-repomix/features/README.md`](.agents/skills/verify-repomix/features/README.md) |
 | 37 | ✓ | [`.agents/skills/verify-repomix/features/remote-repos.md`](.agents/skills/verify-repomix/features/remote-repos.md) |
 | 38 | ✓ | [`.agents/skills/verify-repomix/features/security-and-tokens.md`](.agents/skills/verify-repomix/features/security-and-tokens.md) |
-| 39 | ✓ | [`.agents/skills/verify-repomix/scripts/mcp-call.mjs`](.agents/skills/verify-repomix/scripts/mcp-call.mjs) |
-| 40 | ✓ | [`.agents/skills/verify-repomix/scripts/verify.sh`](.agents/skills/verify-repomix/scripts/verify.sh) |
-| 41 | ✓ | [`.agents/skills/verify-repomix/SKILL.md`](.agents/skills/verify-repomix/SKILL.md) |
-| 42 | ✓ | [`.cursor/rules/base.mdc`](.cursor/rules/base.mdc) |
-| 43 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
-| 44 | ✓ | [`.github/instructions/base.instructions.md`](.github/instructions/base.instructions.md) |
-| 45 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 46 | ✓ | [`browser/.claude/skills/browser-extension-developer/SKILL.md`](browser/.claude/skills/browser-extension-developer/SKILL.md) |
-| 47 | ✓ | [`browser/CLAUDE.md`](browser/CLAUDE.md) |
-| 48 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 49 | ✓ | [`skills/repomix-explorer/SKILL.md`](skills/repomix-explorer/SKILL.md) |
-| 50 | ✓ | [`website/.claude/skills/website-maintainer/SKILL.md`](website/.claude/skills/website-maintainer/SKILL.md) |
-| 51 | ✓ | [`website/client/src/de/guide/mcp-server.md`](website/client/src/de/guide/mcp-server.md) |
-| 52 | ✓ | [`website/client/src/en/guide/mcp-server.md`](website/client/src/en/guide/mcp-server.md) |
-| 53 | ✓ | [`website/client/src/es/guide/mcp-server.md`](website/client/src/es/guide/mcp-server.md) |
-| 54 | ✓ | [`website/client/src/fr/guide/mcp-server.md`](website/client/src/fr/guide/mcp-server.md) |
-| 55 | ✓ | [`website/client/src/hi/guide/mcp-server.md`](website/client/src/hi/guide/mcp-server.md) |
-| 56 | ✓ | [`website/client/src/id/guide/mcp-server.md`](website/client/src/id/guide/mcp-server.md) |
-| 57 | ✓ | [`website/client/src/it/guide/mcp-server.md`](website/client/src/it/guide/mcp-server.md) |
-| 58 | ✓ | [`website/client/src/ja/guide/mcp-server.md`](website/client/src/ja/guide/mcp-server.md) |
-| 59 | ✓ | [`website/client/src/ko/guide/mcp-server.md`](website/client/src/ko/guide/mcp-server.md) |
-| 60 | ✓ | [`website/client/src/pt-br/guide/mcp-server.md`](website/client/src/pt-br/guide/mcp-server.md) |
-| 61 | ✓ | [`website/client/src/ru/guide/mcp-server.md`](website/client/src/ru/guide/mcp-server.md) |
-| 62 | ✓ | [`website/client/src/tr/guide/mcp-server.md`](website/client/src/tr/guide/mcp-server.md) |
-| 63 | ✓ | [`website/client/src/vi/guide/mcp-server.md`](website/client/src/vi/guide/mcp-server.md) |
-| 64 | ✓ | [`website/client/src/zh-cn/guide/mcp-server.md`](website/client/src/zh-cn/guide/mcp-server.md) |
-| 65 | ✓ | [`website/client/src/zh-tw/guide/mcp-server.md`](website/client/src/zh-tw/guide/mcp-server.md) |
+| 39 | ✓ | [`.agents/skills/verify-repomix/scripts/compress.mjs`](.agents/skills/verify-repomix/scripts/compress.mjs) |
+| 40 | ✓ | [`.agents/skills/verify-repomix/scripts/mcp-call.mjs`](.agents/skills/verify-repomix/scripts/mcp-call.mjs) |
+| 41 | ✓ | [`.agents/skills/verify-repomix/scripts/repositories.txt`](.agents/skills/verify-repomix/scripts/repositories.txt) |
+| 42 | ✓ | [`.agents/skills/verify-repomix/scripts/verify.sh`](.agents/skills/verify-repomix/scripts/verify.sh) |
+| 43 | ✓ | [`.agents/skills/verify-repomix/SKILL.md`](.agents/skills/verify-repomix/SKILL.md) |
+| 44 | ✓ | [`.cursor/rules/base.mdc`](.cursor/rules/base.mdc) |
+| 45 | ✓ | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+| 46 | ✓ | [`.github/instructions/base.instructions.md`](.github/instructions/base.instructions.md) |
+| 47 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 48 | ✓ | [`browser/.claude/skills/browser-extension-developer/SKILL.md`](browser/.claude/skills/browser-extension-developer/SKILL.md) |
+| 49 | ✓ | [`browser/CLAUDE.md`](browser/CLAUDE.md) |
+| 50 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 51 | ✓ | [`skills/repomix-explorer/SKILL.md`](skills/repomix-explorer/SKILL.md) |
+| 52 | ✓ | [`website/.claude/skills/website-maintainer/SKILL.md`](website/.claude/skills/website-maintainer/SKILL.md) |
+| 53 | ✓ | [`website/client/src/de/guide/mcp-server.md`](website/client/src/de/guide/mcp-server.md) |
+| 54 | ✓ | [`website/client/src/en/guide/mcp-server.md`](website/client/src/en/guide/mcp-server.md) |
+| 55 | ✓ | [`website/client/src/es/guide/mcp-server.md`](website/client/src/es/guide/mcp-server.md) |
+| 56 | ✓ | [`website/client/src/fr/guide/mcp-server.md`](website/client/src/fr/guide/mcp-server.md) |
+| 57 | ✓ | [`website/client/src/hi/guide/mcp-server.md`](website/client/src/hi/guide/mcp-server.md) |
+| 58 | ✓ | [`website/client/src/id/guide/mcp-server.md`](website/client/src/id/guide/mcp-server.md) |
+| 59 | ✓ | [`website/client/src/it/guide/mcp-server.md`](website/client/src/it/guide/mcp-server.md) |
+| 60 | ✓ | [`website/client/src/ja/guide/mcp-server.md`](website/client/src/ja/guide/mcp-server.md) |
+| 61 | ✓ | [`website/client/src/ko/guide/mcp-server.md`](website/client/src/ko/guide/mcp-server.md) |
+| 62 | ✓ | [`website/client/src/pt-br/guide/mcp-server.md`](website/client/src/pt-br/guide/mcp-server.md) |
+| 63 | ✓ | [`website/client/src/ru/guide/mcp-server.md`](website/client/src/ru/guide/mcp-server.md) |
+| 64 | ✓ | [`website/client/src/tr/guide/mcp-server.md`](website/client/src/tr/guide/mcp-server.md) |
+| 65 | ✓ | [`website/client/src/vi/guide/mcp-server.md`](website/client/src/vi/guide/mcp-server.md) |
+| 66 | ✓ | [`website/client/src/zh-cn/guide/mcp-server.md`](website/client/src/zh-cn/guide/mcp-server.md) |
+| 67 | ✓ | [`website/client/src/zh-tw/guide/mcp-server.md`](website/client/src/zh-tw/guide/mcp-server.md) |
 
 ---
 

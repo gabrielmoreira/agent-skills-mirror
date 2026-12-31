@@ -22,9 +22,11 @@ rename leaves the HTML intact. Editing the page's `<title>` gives it a new name.
 | `whiteboard` | [Whiteboard](types/whiteboard.md) | Brainstorms, retros, flowcharts, architecture diagrams, mind maps, workshops | Live doc store (`db/board/meta.json`) | Images, SVGs, embeds | PNG, animated GIF and MP4 video of flowing arrows (+ `.zip` archive) | No |
 | `sheets` | [Sheets](types/sheets.md) | Budgets, trackers, schedules, record tables, financial models with live formulas | Workbook edit log (`sheet/sheet.json`) | CSV | XLSX, CSV (+ `.zip` archive) | No |
 | `data` | [Data](types/data.md) | Live dashboards, KPI scorecards, embeddable interactive charts, recurring reports and scroll stories | Live doc store (`db/dash/meta.json`) | CSV, TSV, JSON, text, Excel (converted), live MCP connectors | PDF, HTML, JSON (+ `.zip` archive) | Yes |
-| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive); **Copy HTML** on a site or shared copy; [sent](send.md) to WeChat drafts, Feishu or Google Docs | No |
-| `motion` | [Motion](types/motion.md) | Animated stories, screen demos, launch clips, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, audio, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
+| `docs` | [Docs](types/docs.md) | Proposals, specs, plans, reports, handbooks, memos, meeting notes | Tabbed block/char store (`doc/doc.json`) | Markdown, text, Word (`.docx`), PDF | Markdown, plain text, Word (`.docx`), PDF, HTML (+ `.zip` archive); **Copy HTML** on a site or shared copy; [sent](send.md) to WeChat drafts, Feishu, Google Docs or your blog | No |
+| `motion` | [Motion](types/motion.md) | Animated stories, continuous software demos, launch videos, explainers, title cards and GIFs | Live doc store (`db/film/meta.json`) | Images, fonts, narration, sound effects, video, film source ZIP, optional screen and camera recording | MP4 and GIF, optionally MOV, standalone HTML and source ZIP with SRT | Yes |
 | `page` | [Page](types/page.md) | Small interactive pages no other type fits: widgets, tools, calculators, mini games, explainer pages, polls and checklists; a web page translated, rebuilt or copied from its URL | The folder itself (`index.html`, capabilities in `.artifact.json`) | Any files the page loads; a page shared on claude.ai, from its link; a web page mirrored from its URL on this computer (`capture`) | — (publishes to a Node or Cloudflare site) | No |
+
+A `page` that declares no export formats of its own can still be saved as a PDF, with the print dialog, or as Markdown.
 
 To start from a PowerPoint file or a PDF, drop it into an empty [Slides deck](types/slides.md). PowerPoint layouts can be reused. Each PDF page becomes an image. Choose **Import the rest** with the same file to finish a partially saved import. Editable PowerPoint can retain timed builds, and offline HTML plays styled transitions.
 
@@ -44,8 +46,8 @@ new version. On a Page, the owner's sharing settings also apply to the page's bu
 
 ### Making one without an agent
 
-The home page's type tiles, under **Make something new**, offer every built-in type (Open Artifacts Desktop's
-home tab groups the built-in ones by how they start). A tile makes an untitled artifact of its type and opens it.
+The home page's **New** menu offers every built-in type (Open Artifacts Desktop's home tab groups them by how they
+start). Picking one makes an untitled artifact of that type and opens it.
 Docs, Sheets, Whiteboard, Slides and Design System start right away: the artifact gets its type's starting files and
 opens in its editor, so you can write it yourself; on a Design System's welcome page, **Start by hand** goes to its
 sections to add colors, type and spacing. In the empty Motion editor you can start with a title, shape,
@@ -67,8 +69,8 @@ which moves the artifact there (useful when the session that had it is gone). Wi
 in an agent app and paste the prompt under the picker into it (**Copy**): what you wrote goes before it. With nothing
 written and nothing in the title, the agent asks you what it should be first.
 An empty artifact of a type that starts right away also shows **Start blank** in the Shell, which keeps the
-artifact's owner. Types made on this computer (templates) are on the home page's **Templates** shelf, under the tiles,
-and open empty for an agent like Design. Whatever you
+artifact's owner. Types made on this computer (templates) are in the same menu, under **Templates**, and on the line of
+templates over your artifacts; they open empty for an agent like Design. Whatever you
 make on the home page belongs to no agent session until one takes it over.
 
 ## Which type should I choose?
@@ -140,6 +142,17 @@ stays disabled until the hand-over finishes. Refreshing the page or switching ar
 
 When you hand an empty artifact to a local session, the agent gets your brief and instructions for taking over.
 Your message in Ask history shows just the brief, even in a new tab.
+
+### Resizing a comment box
+
+Drag the left or right edge of a comment box to make it wider or narrower, on the artifact or beside **All comments**.
+The other edge stays where it is, and **Esc** during the drag puts the box back. With the keyboard, move to the edge with
+**Tab** and use the left and right arrow keys (Shift for bigger steps). A box gets no narrower than it first was, and
+every comment box opens at the width you left, in other artifacts and on your next visit too. A touch screen has no
+edges to drag, and the comments beside a doc keep the width of its margin.
+
+A new comment's **Send to** box starts the way you last left it (in Sheets, the way you last left it in that spreadsheet).
+Taking the agent out of one comment with Backspace, or picking a session from the menu below, changes that comment only.
 
 ### Choosing who gets a comment
 

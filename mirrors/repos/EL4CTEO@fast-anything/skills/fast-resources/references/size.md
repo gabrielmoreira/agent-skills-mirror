@@ -1,26 +1,24 @@
-# Check build size and delivery cost
+# Compare builds and estimate transfer costs
 
-Use an existing project-relative build such as `dist` or `build/app.zip`. Size checks read files without running project code. Creating a missing build executes project commands and requires a trusted project and appropriate scope.
+## Audit existing bytes
 
-## Measure the artifact
+Use `fast_size` on a project-relative artifact. It reads files without running a build. If the artifact is missing, find the actual build output or establish that a trusted build is in scope. For a comparison, use two present artifacts, e.g. `{"artifact":"dist","compare":"dist-prior","maxBytes":50000000}`.
 
-Start with `fast_size` and `{"artifact":"dist","compact":true}` or `fast-anything size --artifact dist`. Review `size.bytes`, `size.files`, `size.largest` and `size.duplicates`. Leave duplicates in place because each path may be required.
+- Read `size.bytes`, `files`, `largest`, `duplicates` and `budget.passed`. Duplicate paths can be required. Avoid deleting files based on byte counts.
+- `size.baseline.changeBytes` is current minus previous. Directory comparisons report `baseline.paths.increases` and `decreases`. Renames appear as removal plus addition. Equal sizes say nothing about content.
+- Use `downloads` and `pricePerGb` together for transfer. Use `storagePerGb` and optionally `months` for storage. Supply the user's rates per decimal GB and actual currency. Downloads cover the entire period, full artifact per download, without cache hits. State assumptions before reporting estimated savings.
 
-- For growth, set `compare` to a previous build inside the project. Read `size.baseline.changeBytes`. For two directories, `size.baseline.paths` shows the largest changes by relative path. Renames count as additions and removals.
-- For a cap, set `maxBytes` and check `size.budget.passed`. In CI, `fast-anything size --artifact dist --max-bytes 50000000` exits 3 over the limit. Use `fast_size` to evaluate the existing build. A cap on staged copies describes a potential result.
-- Use only the user's rates. `pricePerGb` uses decimal GB. `downloads` counts full downloads of the entire artifact for the whole period. Include `storagePerGb` and `months` for storage. State cache, delivery and currency assumptions. A build transfer can exceed a page load.
+## Stage copies only on request
 
-## Stage smaller copies when requested
+Use `fast_optimize` with an artifact and **one** operation. Omit runtime selectors, `session`, `budget` and `compare`.
 
-Use `fast_optimize` with `{"artifact":"dist","goal":"size"}`. For lower estimated cost, use `goal:"cost"` with the user's rates. Omit runtime commands, workload selectors, `budget` and `compare`. Choose one operation per run.
+| Need | Arguments |
+|---|---|
+| Repack supported PNG, ZIP, gzip and compressed tar files | `{"artifact":"dist","goal":"size"}` |
+| Precompress web text or Wasm for negotiation | `{"artifact":"dist","goal":"size","delivery":"brotli"}` or use gzip |
+| Compare Brotli sidecars with on-demand gzip | `{"artifact":"dist","goal":"size","delivery":"brotli","baselineDelivery":"gzip"}` on originals without existing .gz or .br files. The model assumes gzip level 9. |
+| Minimize estimated cost | Use `goal:"cost"` and at least one nonzero rate. Include both storage and transfer prices for sidecars if both are billed. |
 
-- Repack supported PNG, ZIP, `.gz` or `.tgz` files at compression level 9 by default. PNG keeps the existing filters and colors and skips interlaced or animated files. ZIP skips unsupported forms such as signed, encrypted, ZIP64 and data descriptor archives. Gzip handles a single member and keeps the original tar payload for compressed tar archives.
-- Add `delivery:"brotli"` or `delivery:"gzip"` to generate sidecars for web text and Wasm. Keep the originals. The server must negotiate `Accept-Encoding`, set `Content-Encoding`, preserve `Content-Type` and include `Vary: Accept-Encoding`.
+Check `eligible`, `changed` and `notes` for skipped or unprofitable files. Report original storage `bytes`, modeled transfer baseline `transferBaseline.bytes` when present, resulting transfer `after` and total resulting storage `storedAfter`. The staged `maxBytes` check compares `after`. New sidecars can increase storage. Read `cost.saving` and, when available, `cost.firstSavingDownload`.
 
-If assets currently use on-demand gzip, pass `{"artifact":"dist","goal":"size","delivery":"brotli","baselineDelivery":"gzip"}`. This model assumes gzip level 9. Use it only on original assets without existing `.br` or `.gz` files. Compare `size.transferBaseline.bytes` with `size.after`. Confirm how files are served when that changes the conclusion.
-
-## Report transfer and storage separately
-
-Report `size.bytes` as original storage, `size.after` as resulting transfer and `size.storedAfter` as resulting storage including extra files. If present, `size.cost.firstSavingDownload` is the first whole download count yielding a positive saving over the selected storage period. An equal bill is a tie.
-
-Include `size.notes` and the paths in `size.output` and `size.manifest`. The result shows up to 20 changes. The manifest lists all of them. Copies stay outside the project. There is no apply step, deployment or deletion. The content check establishes decoded equivalence. Repacked files have new hashes, so review signatures, checksums and integrity attributes and test the application and release process.
+The `changes` list shows up to 20 entries. Use `output` and `manifest` to locate every staged change. There is no source patch to apply. Review signatures, hashes, client decoding and integrity settings. Sidecars require server negotiation, correct `Content-Encoding`, preserved `Content-Type` and `Vary: Accept-Encoding`. Leave originals and deployment untouched.

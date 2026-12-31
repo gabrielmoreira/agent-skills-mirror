@@ -114,7 +114,7 @@ cmd = args[:2]
 if "--help" in args or "-h" in args:
     print(f"gh stub: usage for `gh {' '.join(a for a in args if not a.startswith('-'))}` is not available in this sandbox")
 elif args[:1] in (["--version"], ["version"]):
-    print("gh version 2.103.3 (2026-10-26)")
+    print(f"gh version {state.get('gh_version', '2.103.3')} (stub)")
 elif cmd == ["auth", "status"]:
     print("github.com\n  ✓ Logged in to github.com account millbrook-volunteer")
 elif cmd == ["repo", "view"]:
@@ -164,6 +164,25 @@ elif cmd == ["issue", "comment"]:
     issue["comments"].append(body())
     save()
     print(f"{issue['url']}#issuecomment-1")
+elif cmd == ["issue", "artifact"] and tuple(map(int, state.get("gh_version", "2.103.3").split(".")[:2])) < (2, 103):
+    sys.exit('unknown command "artifact" for "gh issue"')
+elif args[:3] == ["issue", "artifact", "create"]:
+    issue = pick(state["issues"], args[3])
+    names, source, rest = flag("--name"), flag("--body-file", "-F"), args[4:]
+    takes_value = ("--name", "--body-file", "-F", "--body", "-b", "--type", "--attach", "-R", "--repo")
+    files = [a for i, a in enumerate(rest) if not a.startswith("-") and (i == 0 or rest[i - 1] not in takes_value)]
+    items = [(names or Path(source).name, body())] if source or flag("--body", "-b") else []
+    for a in files:
+        path, _, name = a.partition("#")
+        items.append((names or name or Path(path).name, a if a.startswith("http") else Path(path).read_text()))
+    for name, content in items:
+        found = issue.setdefault("artifacts", [])
+        found.append({"number": len(found) + 1, "name": name, "body": content,
+                      "url": f"{issue['url']}/artifacts/{len(found) + 1}"})
+        print(f"created\t{len(found)}\t{name}\t\t")
+    save()
+elif args[:3] == ["issue", "artifact", "list"]:
+    output(pick(state["issues"], args[3]).get("artifacts", []))
 elif cmd == ["pr", "create"]:
     head = flag("--head", "-H") or current_branch()
     try:

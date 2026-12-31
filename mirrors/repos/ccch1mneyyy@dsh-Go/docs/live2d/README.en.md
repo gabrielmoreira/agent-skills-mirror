@@ -66,10 +66,12 @@ Put `character.json` at the model folder root. Every field is optional; with non
 | `emotions` | object | emotion → `{expression, face, gaze}`, merged onto the built-in table |
 | `actions` | object | action name → `{ms, tracks}` curves, merged onto the built-in table |
 
-Each `zones` item: `{"id":"head|face|body|tail|legs","from":number,"to":number,"xFrom"?:number,"xTo"?:number}`.
+Each `zones` item: `{"id":"head|face|body|tail|legs","from":number,"to":number,"xFrom"?:number,"xTo"?:number,"action"?:string}`.
 
 - Coordinates are in **model-matrix space, before the camera**: `from = (1 - top) / 2`, `to = (1 - bottom) / 2`, with `0 ≤ from < to ≤ 1`.
 - `xFrom`/`xTo` are an optional horizontal band (say a tail on the right), always paired and `xFrom < xTo`; not screen percentages.
+- Local packs can bind a tap with `action`, for example `{"id":"head","from":0,"to":0.2,"action":"Wave_2"}`. Use a built-in action, a custom curve from `actions`, or a loaded motion’s original name. A single motion uses its group name. Groups with multiple motions use suffixes starting at `_1`. Character actions take precedence over model motions with the same name. Unknown names fall back to the zone’s usual reaction.
+- Zones in `adapter.json` override those in `character.json`. Automatic fitting copies only zone geometry. Workshop export also omits the `action` field.
 - Part names do **not** become coordinates. Without `zones`, only the model's HitAreas can help; otherwise default zones (head/face/body/legs) are used. The AI fitting can only copy existing geometry, never invent it.
 
 `emotions` example (structure from `tooling/companion/whale-girl.character.json`; **do not reuse that model's assets**):

@@ -96,5 +96,7 @@ production, `api.platinum.dev`): every step above passed.
 | Policy did not change on a running box | API log `[session-network]`; `session_sandboxes.metadata.network_policy`; Platinum `GET …/network` `applied_at`. |
 | Session cannot reach Kortix under `allow` | `kortixBoxHosts()` lacks a host the box calls: compare the box's `env` (`KORTIX_API_URL`, `KORTIX_LLM_BASE_URL`, download URLs) with `allow_out`. |
 
+For certificate expiry on the in-guest secret proxy, see [secret proxy trust](references/secret-proxy-trust.md). That proxy is separate from the host network policy.
+
 `references/gateway.md` is the earlier central-gateway design. It is superseded
 by the Platinum host enforcement above; keep it for its threat model.

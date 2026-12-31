@@ -20,7 +20,7 @@ import { accountBalance } from '../hosted-api';
 import { readProductSheet } from '../product/sheet';
 import { policyOf, type PromptPolicy } from '../prompt-lang';
 import type { Problem } from '../types';
-import { downloadVoiceAudio, quoteHostedVoice, selectHostedVoice, speechPrice } from '../voice/hosted';
+import { downloadVoiceAudio, quoteHostedVoice, recordingNote, selectHostedVoice, speechPrice } from '../voice/hosted';
 import { speaksHosted } from '../voice/index';
 import { readVoices } from '../voice/profile';
 import { narrationOf, speakerOfVoice } from '../voice/narration';
@@ -174,7 +174,8 @@ const voiceOf = async (rt: Runtime, dir: string, v: PlannedVoice): Promise<Shown
   try {
     const voice = await selectHostedVoice(rt, v.voice);
     const items = lines.length ? await speechPrice(rt, lines, v.voice, v.speed ?? 1) : [];
-    const shown: ShownVoice = { ...base, id: voice.id, name: voice.name, language: v.language ?? voice.language, credits: items.reduce((n, i) => n + i.credits, 0), ...(lines.length ? {} : { priceNote: 'no lines in the plan yet' }) };
+    const shared = recordingNote(voice);
+    const shown: ShownVoice = { ...base, id: voice.id, name: voice.name, language: v.language ?? voice.language, credits: items.reduce((n, i) => n + i.credits, 0), ...(lines.length ? {} : { priceNote: 'no lines in the plan yet' }), ...(shared ? { note: shared } : {}) };
     if (own) return { ...shown, sample: own };
     if (voice.sampleUrl) {
       const file = INPUTS_DIR + '/voice-' + v.speaker.replace(/[^A-Za-z0-9_-]/g, '_') + '-sample.wav';
@@ -184,7 +185,7 @@ const voiceOf = async (rt: Runtime, dir: string, v: PlannedVoice): Promise<Shown
     }
     const text = sentence(lines[0] ?? '');
     const credits = text ? await quoteHostedVoice(rt, voice.id, text).catch(() => null) : null;
-    return { ...shown, paidSample: { text, credits, command: 'popost video voice quote --voice ' + voice.id + ' --text "<one sentence>"' }, note: 'This voice has no free preview. Nothing was spoken: a sample costs credits, and the user may ask for one.' };
+    return { ...shown, paidSample: { text, credits, command: 'popost video voice quote --voice ' + voice.id + ' --text "<one sentence>"' }, note: (shared ? shared + ' ' : '') + 'This voice has no free preview. Nothing was spoken: a sample costs credits, and the user may ask for one.' };
   } catch (e) {
     return { ...base, ...(own ? { sample: own } : {}), priceNote: 'could not be read (' + oneLine(errorText(e)).slice(0, 160) + ')', note: 'The voice could not be looked up on the platform; popost video voice list shows the voices.' };
   }

@@ -81,6 +81,7 @@ still finds a 0.22 daemon that is running (by `/__open-artifact/health`) and cal
 | `media.create` | calls `media.create` on an adapter whose caps declare `media` (speech, transcripts, pictures, music, sound effects and video for artifacts), takes its `media.progress` notifications, sends `media.cancel`, and serves the call's one-time file addresses |
 | `install.request` | in the home of an app that [carries Open Artifacts](../integrating/host-app.md), calls `install.request` on that app's adapter when an agent needs a template the person decides about, and takes `install.requests` and `install.answer` |
 | `embed.language` | shows its pages in the language an app says: `lang` on their address, and `language` in [`host_hello`](embed.md#host--shell) |
+| `embed.shown` | plays nothing of a page an app has put away and keeps loaded: `shown: false` in [`host_hello`](embed.md#host--shell) |
 
 `session.*`, `tools.list`, `tools.call`, `agent.wrote`, `artifact.open`, `inbox.take`, `inbox.wait` and `subscribe` are
 the base protocol and need no feature.
@@ -132,8 +133,8 @@ no place that lists artifacts; there is no separate value for that.
 | `session.detach` | `session`, `workspace` | `{ ok }` |
 | `session.rename` | `session`, `workspace`, `title` | `{ ok }` |
 | `session.wake` | `session`, `workspace` | `{ ok, reason? }`; feature `session.orca`, [below](#sessions-in-orca) |
-| `tools.list` | — | `{ tools }` (name, description, inputSchema, `actions`, `remoteActions`) |
-| `tools.call` | `name`, `arguments`, `caller?` | the tool's result |
+| `tools.list` | `{ short? }` | `{ tools }` (name, description, inputSchema, `actions`, `remoteActions`). `short: true`: the same tools and arguments with short texts, or the lean tools where the profile says [`leanTools`](profile.md); the details come with `quickstart`'s `steps`, `{action: "help", name}` (an action, or a topic it lists without a name) and a refused call's `fix`. A daemon from before it answers the whole texts |
+| `tools.call` | `name`, `arguments` (beside `action`, or in `args`), `caller?` | the tool's result |
 | `agent.wrote` | `paths`, `caller?` or `session`/`workspace` | `{ ok, artifacts? }` |
 | `artifact.open` | `url`, `caller?` or `session`/`workspace` | `{ opened, view_url? }` |
 | `inbox.take` | `session`/`workspace` or `caller` | `{ messages }` |

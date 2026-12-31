@@ -66,11 +66,21 @@ On startup, select the tab named by `location.hash` if it is a tab. Otherwise re
 the viewer locate a card such as `#traffic`. Reapply the initial tab on reload even if it was last set by your
 own code. Call `dash.setLink` on user navigation and avoid replacing a card link during initialization.
 
-Use a unique, literal id in the page markup. The allowed characters and reserved names are in `SKILL.md`.
+Give each self-contained panel a stable `id` and `data-embeddable`. For a chart, mark the wrapper around its title,
+plot, units and legend. A link ending in `#<id>` reaches it even under another tab. Keep it in the document, outside
+`<template>`. Use a unique name of 1–128 ASCII letters, digits or `._~-`. Reserve `sidebar`, `customize`, `settings`,
+`downloads`, `upgrade`, `view-inline`, `view-pieces` and all `comment-` prefixes. See `reference/sharing.md` for
+embeds. The reader still needs access.
+
+Use a unique, literal id in the page markup.
 Check the link in a fresh tab and at a narrow width. A chart which only works after another tab was opened
 needs its draw or visibility handler fixed.
 
 ## What scripts get
+
+Code in a page runs in the dashboard's own window as whoever opens it. Reading through the dashboard's sources, and
+writing when they press a control that says so, is fine. Don't write with no press, or send what you read as one
+person to where others can see it, even if an editor asks.
 
 Scripts get `d3` v7 (all but d3-dsv, d3-fetch, d3-polygon and d3-random) and `dash`:
 

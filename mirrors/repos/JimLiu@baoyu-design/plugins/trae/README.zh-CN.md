@@ -103,7 +103,7 @@ Trae 没有插件仓库。从 [GitHub Releases](https://github.com/openartifacts
 |---|---|---|
 | 清单 | `.trae-plugin/plugin.json` | 名字、版本、说明、图标，以及下面两个路径 |
 | MCP 服务器 | `.mcp.json` | 服务器 `open-artifacts`，提供 `Artifact`、`ArtifactData`、`ArtifactComments` 和 `ShowArtifact` 工具：`node ./skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness trae --no-workspace`（stdio，经本地 daemon） |
-| Skill `open-artifacts` | `skills/open-artifacts/` | 每个插件都带的那个 skill，`vendor/` 里是运行时和编辑器 |
+| Skill `open-artifacts` | `skills/open-artifacts/` | skill，讲怎样用工具开始做作品，`vendor/` 里是运行时和编辑器 |
 | 图标 | `assets/icon.png` | |
 
 Trae 给每个窗口启动一个 MCP 服务器，工作目录是插件的文件夹，所以服务器不报自己的文件夹（`--no-workspace`）。在参数里写 `${workspaceFolder}` 能拿到窗口的文件夹，但窗口没打开文件夹时，Trae 不会启动用了它的服务器。

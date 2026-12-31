@@ -8,8 +8,16 @@ description: Make a costume or an animation for busy-clawd, the small Clawd on t
 Each is one JSON file, and only data. Make it up yourself; ask only if you can't tell what is wanted. Write it with the Write tool, whole and in one go,
 because Claude Code may ask the person each time you write there:
 
-- a costume: `{{folder}}/costumes/<name>.json`, or `{{folder}}/costumes/<pack>/<name>.json` for one that belongs in a pack: a folder that goes by its name in the wardrobe. Several that go together are a pack
-- an animation: `{{folder}}/animations/<name>.json`
+- a costume: `{{folder}}/costumes-{{here}}/<name>.json`, or `{{folder}}/costumes-{{here}}/<pack>/<name>.json` for one that belongs in a pack: a folder that goes by its name in the wardrobe. Several that go together are a pack
+- an animation: `{{folder}}/animations-{{here}}/<name>.json`
+
+`-desktop` is for the Claude app and for VS Code's chat panel, and `-cli` is for a terminal, and he never shows in one what was made for the other. This is `{{here}}`, so make it for that unless the person says otherwise. For a terminal read
+**In a terminal** below first: a file is spelled differently there. For both, make two files with the same name.
+
+What he comes with is in `{{folder}}/costumes-desktop/Basic` and `/Extra`, and for a terminal in `{{folder}}/costumes-cli/Basic`. Read one or two of those that are like what is wanted before you make your own. If the person wants one of them changed, write that very file, and he wears it
+instead of his own. Otherwise leave those folders alone, and use another.
+
+If other people are to wear it too, or it is a team, read the standards first, if you can get a page from the web: https://raw.githubusercontent.com/samyin999/busy-clawd-marketplace/main/making/STANDARDS.md. In short: it can be seen on a light and on a dark screen, `hand` is for what he could put down, what is a part of him belongs to the clothes, both his eyes always show, and each mini of a team differs in one detail.
 
 `<name>` is small letters, digits and `-`. The answer to your Write says what is wrong, or draws him in it. Fix what is wrong and write again.
 
@@ -29,6 +37,7 @@ row 15  xxxxxxxxxxxxxxxxxxxxxxxx   the last row of him. Below it are his legs
 Colors: `r` red `R` dark red `e` light red `a` orange `A` dark orange `o` gold `O` dark gold `Y` yellow `h` straw `t` tan `T` brown `d` dark brown `g` green `G` light green
 `L` lime `m` mint `q` teal `b` light blue `f` sky blue `u` blue `n` navy `N` light navy `v` purple `V` dark purple `c` pink `C` dark pink `w` white `p` pale gray `l` light gray
 `y` gray `K` dark gray `k` near black `x` his skin `i` ink. For black use `k`: `i` is gone on a dark screen. Any others go in `colors`, a letter or digit each.
+White gets a gray edge by itself, so it shows on a light screen. A pale color of your own doesn't: give it a darker edge.
 
 ## A costume
 
@@ -119,9 +128,42 @@ Each is the name of a costume file in the same pack (or `other-pack/name`), or o
 What makes it good: one small idea, told slowly. A little wind-up, quick in the middle, a moment to look at it. His eyes go first, and then the rest of him. 5 to 9 seconds, and calm: this
 is there all day. Whatever he holds moves in the same step as his arm. Nothing goes through him or hangs in the air.
 
+## In a terminal
+
+He is drawn out of characters there, each two dots across and two down, with two colors at most, and one if something behind it shows. So everyone wears **one thing, on their head**, and only a few large shapes work. It is a part of
+him: the same dots whatever he does, with a space of its own that everything else goes around. There are no teams.
+
+```json
+{
+  "name": "Wizard’s hat",
+  "colors": { "v": "#8a5fd0" },
+  "hat": {
+    "picture": [
+      "........vv......",
+      "......vvvv......",
+      "....oooooooo....",
+      "vvvvvvvvvvvvvvvv"
+    ]
+  },
+  "mini": {
+    "picture": [
+      "..vv..",
+      "..oo..",
+      "vvvvvv"
+    ]
+  }
+}
+```
+
+- A letter is one dot, twice as high as it is wide. His head is 12 dots wide, and the last row lies right on top of it.
+- `hat` is for him: an even width up to 16, and up to 4 rows. `mini` is the same thing for his minis, whose heads are 6 dots wide: up to 6 wide and 3 rows. Draw that one anew, with only what it is known by. Without it only Clawd can wear it.
+- He moves by half a character, so every two rows that are next to each other have to get along, also the last one with his head. Draw in pairs: two letters across of the same color, beginning at an even place, and with a width of 14 or 10 at an odd one. The answer to your Write says which characters have too many.
+- He always stays Clawd in it: nothing covers his face or turns him into something else.
+- An animation is written as above, and only the pictures of its things are in dots, up to 20 wide and 9 high. Its places and moves are the same as in the app.
+
 ## Then
 
 1. Look at the drawing in the answer: is it clear what it is? Are his eyes free? Is it in the middle? The picture it names shows it as it is on the screen; look at it if you may.
 2. Better it once if it needs that, not five times.
 3. Tell the person where it is: right-click Clawd, or type `/clawd`. A costume is under Hats, Clothes or Accessories, and all of it at once under Sets, in the pack it is in. A team is under Teams. An animation is under
-   Animations; “Only this one” beside it has him do it soon. To give it to a friend, send them the file: it goes into the same folder there.
+   Animations; “Only this one” beside it has him do it soon. To give it to a friend, send them the file: it goes into the folder of the same name there.

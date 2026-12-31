@@ -66,10 +66,12 @@ my-model.zip
 | `emotions` | 对象 | 情绪 → `{expression, face, gaze}`，和内置情绪表合并 |
 | `actions` | 对象 | 动作名 → `{ms, tracks}` 曲线，和内置动作表合并 |
 
-`zones` 每项：`{"id":"head|face|body|tail|legs","from":数字,"to":数字,"xFrom":可选,"xTo":可选}`。
+`zones` 每项：`{"id":"head|face|body|tail|legs","from":数字,"to":数字,"xFrom":可选,"xTo":可选,"action":"可选动作名"}`。
 
 - 坐标在**模型矩阵之后、相机之前**：`from = (1 - top) / 2`，`to = (1 - bottom) / 2`，要求 `0 ≤ from < to ≤ 1`。
 - `xFrom`/`xTo` 是可选的横向区间（比如尾巴只在右侧），必须成对且 `xFrom < xTo`；它不是屏幕百分比。
+- 本地素材可给单击绑定 `action`，例如 `{"id":"head","from":0,"to":0.2,"action":"Wave_2"}`。可填内置动作名、`actions` 中的自定义曲线名，或模型已加载的原始动作名。`Motions` 同组多条时从 1 编号，单条直接用组名。同名时先用角色的动作，找不到时保留该分区的默认反应。
+- 有效的 `adapter.json` 分区会覆盖 `character.json` 分区。自动适配只复制几何，工坊导出也会去掉 `action`。
 - 部件名**不会**自动变成坐标。没有 `zones` 时只有模型自带的 HitAreas 能救，再没有就用默认分区（头/脸/身体/腿）；AI 适配只能复制已有几何，不会凭空造。
 
 `emotions` 示例（结构来自 `tooling/companion/whale-girl.character.json`，**不要复制那个模型的素材**）：

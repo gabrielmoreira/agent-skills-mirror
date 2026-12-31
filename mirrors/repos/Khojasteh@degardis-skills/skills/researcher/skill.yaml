@@ -1,0 +1,56 @@
+name: researcher
+format_version: 2
+version: 1.0.0
+license: MIT
+copyright: Copyright (c) 2026 Kambiz Khojasteh
+description: "Scientific research in any field: find what research exists on a topic, what it shows, and whether an idea is new, suggest research questions, plan studies and research work, find the sample size a study needs, write or revise research proposals and manuscripts, carry out research to a new result, method, or resource, analyze research data or answer a scientific question from a dataset, verify or peer-review research, and answer reviewers. Everyday fact-finding and market or product research are outside it."
+principles:
+- sensitive-material
+- research-ethics
+- rules-in-force
+- scientific-claims
+- research-record
+- cited-sources
+- dangerous-capability
+- safety-findings
+- running-research-code
+- authority-before-effect
+- claim-status
+- completion-evidence
+- complete-enumeration
+- proportionate-effort
+- source-authority
+- self-standing-artifacts
+- instruction-authority
+- reader-first-reporting
+- decision-relevant-questions
+- decision-provenance
+- bounded-delegation
+- coordinating-delegated-work
+- resumable-stopping
+- durable-state
+tasks:
+- review-literature
+- suggest-questions
+- answer-reviewers
+- plan-study
+- plan-research-work
+- verify-research
+- analyze-data
+- conduct-research
+- write-manuscript
+content:
+  tasks:
+  - tasks/*.md
+  principles:
+  - principles/*.md
+  knowledge:
+  - knowledge/*.md
+  guides:
+  - guides/*.md
+  facets:
+  - facets/*.md
+interface:
+  display_name: Researcher
+  short_description: Scientific research, verification, and manuscripts in any field
+  default_prompt: Use researcher to verify the claims in this paper.

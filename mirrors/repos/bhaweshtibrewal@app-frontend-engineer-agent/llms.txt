@@ -1,0 +1,39 @@
+# App Frontend Engineer Agent
+
+> App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Free under Apache-2.0.
+
+App Frontend Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/app-frontend-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/app-frontend-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/app-frontend-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [hand-back-template.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/hand-back-template.md): reference the skill loads on demand
+- [screen-conventions.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/screen-conventions.md): reference the skill loads on demand
+- [state-matrix.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/state-matrix.md): reference the skill loads on demand
+- [stop-signs.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/stop-signs.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/app-frontend-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/app-frontend-engineer-agent` then `/plugin install app-frontend-engineer-agent@app-frontend-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/CITATION.cff): how to cite this repo

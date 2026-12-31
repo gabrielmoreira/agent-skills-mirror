@@ -1,17 +1,17 @@
 ---
 name: long-run-tips
-description: "Long runs · 22 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
+description: "Long runs · 23 tips: multi-agent roles, progress dashboards, handoffs, remote workflows."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Long runs · 22 tips
+# Long runs · 23 tips
 
-Copybook's 22 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 23 tips on long runs, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 166 tips.
+- If none fits, say so and suggest copybook, which looks through all 179 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -37,3 +37,4 @@ Copybook's 22 tips on long runs, most saved first. Each tip's text, where it goe
 | [Agent task template: goal, done, limits](references/agent-task-template.md) `agent-task-template` | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | [Coordinator skill for Claude Code and Codex](references/coordinator-for-claude-and-codex.md) `coordinator-for-claude-and-codex` | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
 | [Mac checkup: keep it, fix it or buy a new one](references/mac-checkup-prompt.md) `mac-checkup-prompt` | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |
+| [poteto's 8-agent team for your project](references/potetos-8-agent-team.md) `potetos-8-agent-team` | Your agents ask you about every little thing and repeat old mistakes: a team with one job each, where only one can merge. |

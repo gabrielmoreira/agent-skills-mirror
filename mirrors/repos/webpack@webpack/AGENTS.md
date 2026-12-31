@@ -288,7 +288,7 @@ Produced by `yarn fix:special`; never edit by hand:
 - `types.d.ts`, from JSDoc + schemas.
 - `schemas/**/*.check.{js,d.ts}`, precompiled schema validators.
 - Generated runtime code under `lib/` (`tooling/generate-runtime-code.js`).
-- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/data.js`, `lib/javascript/syntax-printer-data.js`, `lib/javascript/parse-error-codes.js`, `lib/javascript/field-goals.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser, printer and editor read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how a generator derives its tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
+- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/{data,typescript-data,syntax-printer-data,parse-error-codes,field-goals}.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser, printer and editor read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how a generator derives its tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
 
 A `syntax-tokenizer.js`, `syntax-parser.js` or `syntax-printer.js` is algorithm only: a new lookup table belongs in the matching generator. Generator-written regions such as `// #region html entities` are the exception; `syntax.js` is a facade, neither.
 
@@ -343,7 +343,7 @@ Runtime-emitting code (chunk loading, resource hints, library and externals pres
 
 ### Performance and memory
 
-Users measure a build tool by build time and peak heap. Much of `lib/` sits on per-module hot paths (sometimes per module × runtime, or per chunk × module), so constant factors compound: weigh time and memory in every change, bug fixes and refactors included. Less allocation, smaller `Map`/`Set` footprints and fewer closures retained on hot paths are wins. Ask whether per-`Compilation` state can be released after seal/emit so large structures aren't retained longer than needed (see #15521). Sanity-check perf changes with `FILTER="<case-name>" yarn benchmark` before CI's benchmarks flag them.
+Users measure a build tool by build time and peak heap. Much of `lib/` sits on per-module hot paths (sometimes per module × runtime, or per chunk × module), so constant factors compound: weigh time and memory in every change, bug fixes and refactors included. Less allocation, smaller `Map`/`Set` footprints and fewer closures retained there are wins. Release per-`Compilation` state after seal/emit where possible (see #15521). **Changing a minimizer's time or memory? Re-measure its `getMinPoolInputSize`** ([how](./docs/performance.md#minimizer-pool-cutoffs)). Check perf changes with `FILTER="<case-name>" yarn benchmark` before CI does.
 
 ### Startup cost
 

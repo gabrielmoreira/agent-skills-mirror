@@ -58,7 +58,7 @@ python3 /absolute/new-story/b8/run.py proposal
 
 ### 依赖
 
-Python ≥3.9、Pillow、NumPy、SciPy、FFmpeg/FFprobe（须有 libx264）。B8 本身不需要 Canvas/Sharp，也不需要 API key 才能复现附带样片。测试版本见 `scripts/requirements-b8.txt`，新项目本地副本为 `b8/requirements.txt`；这些是显式安装清单，不会自动安装。按当前环境获准的安装方式在独立环境中配置，`B8_PYTHON` 或 `--python` 可指定 Node 入口调用的解释器，`FFMPEG`/`FFPROBE` 可指定程序。不要改变其他 B 路线的环境。
+Python ≥3.9、Pillow、NumPy、SciPy、FFmpeg/FFprobe（须有 libx264）。B8 本身不需要 Canvas/Sharp，也不需要 API key 才能复现附带样片。测试版本见 `scripts/requirements-b8.txt`，新项目本地副本为 `b8/requirements.txt`；首次制作由代理运行[按需安装](b-setup.md) `node scripts/autopilot.mjs setup --style B8 --install` 并使用返回的解释器。`B8_PYTHON` 或 `--python` 可指定 Node 入口调用的解释器，`FFMPEG`/`FFPROBE` 可指定程序。不要改变其他 B 路线的环境。
 
 `doctor` 检查本地渲染依赖、基准文件及项目运行时完整性，不调用绘图、配音或付费生成。当前代理另行发现实际可用绘图工具并核实能否接收真实参考图；doctor 不证明该工具可用，也不验证画风。字体缺字检查使用随运行时附带的 cmap 解析，不新增 Python 依赖。开发/安装回归用 `npm run test:b8` 集中运行 B8 Node 与 Python 检查；原 `npm test` 和其他画风入口保持原有范围。合成测试验证接口边界，不要求用户另做测试片，也不替代已确认样片的默认标准。
 

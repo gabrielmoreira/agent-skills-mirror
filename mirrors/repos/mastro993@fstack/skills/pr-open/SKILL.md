@@ -33,9 +33,10 @@ Open or update one only when the user authorized it, which a pasted link alone d
    ```
 
    When GitHub refuses, or it is a fork, keep the base and say they aren't linked.
-8. Read it back with `gh pr view --json title,body,url`.
+8. **Publish** the evidence that is too long or too interactive for the body, such as a verification report, a benchmark, or an HTML demo, as an artifact: [references/artifacts.md](references/artifacts.md).
+9. Read it back with `gh pr view --json title,body,url`.
 
-While it is open, commit and push each further change the user asks for without asking again, credited the same way, and say so in the reply.
+While it is open, commit and push each further change the user asks for without asking again, credited the same way, and say so in the reply. Publish again each artifact the change made wrong.
 
 ## Default body
 

@@ -1,0 +1,41 @@
+# UI Engineer Agent
+
+> UI Engineer Agent: AI design system engineer, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the design system layer of a web product: design tokens, token-only primitives, the app shell, icons, the theme switch and the automated guards that keep literal colours out of screens. Free under Apache-2.0.
+
+UI Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ui-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/ui-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/ui-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [style-guards.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/style-guards.md): reference the skill loads on demand
+- [theme-switch.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/theme-switch.md): reference the skill loads on demand
+- [token-change-checklist.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/token-change-checklist.md): reference the skill loads on demand
+- [primitive-accessibility.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/primitive-accessibility.md): reference the skill loads on demand
+- [touch-and-overflow.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/touch-and-overflow.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [house-look-defaults.md](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/skills/ui-engineer-agent/references/house-look-defaults.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/ui-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/ui-engineer-agent` then `/plugin install ui-engineer-agent@ui-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/ui-engineer-agent/blob/main/CITATION.cff): how to cite this repo

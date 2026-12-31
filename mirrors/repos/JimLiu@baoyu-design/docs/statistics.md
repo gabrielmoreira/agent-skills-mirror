@@ -79,8 +79,8 @@ later, for up to 35 days, and then dropped. One the service answered is not sent
 
 ### The counts on the cards
 
-To show how often each official template was installed, on the home page's **Templates** shelf and in a template's
-details, the home page reads the public counts, at most once an hour:
+To show how often each official template was installed, on the template's card in **Templates**, in its details and in
+its tooltip on the home page, the home page reads the public counts, at most once an hour:
 
 ```http
 GET https://open-artifacts.ai/api/v1/stats/templates

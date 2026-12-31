@@ -2,6 +2,7 @@ import {requiredArt} from './b-required-art.mjs';
 // Offline integrity for saved outputs. A result is neither a provider attestation
 // nor a visual pass. Never send files, start generation or overwrite evidence.
 import fs from 'node:fs';
+import {pythonFor} from './b-environment.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -104,7 +105,7 @@ function check(data,base,{style,asset,image,cast,recording=false,forLayer=false}
     if(style==='B8'){
       const box=[info.left,info.top,info.left+info.w,info.top+info.h];
       need(box.every(Number.isInteger),'missing B8 preparation crop');
-      const ck=spawnSync('python3',['-E','-B','-c','import sys; sys.path[:1]=[sys.argv[1]]; import json; from pathlib import Path; from b8_art_source import compare_pixels; compare_pixels(Path(sys.argv[2]),Path(sys.argv[3]),json.loads(sys.argv[4]))',path.join(root,'scripts'),output,ready,JSON.stringify(box)],{encoding:'utf8',timeout:30000});
+      const ck=spawnSync(pythonFor('B8'),['-E','-B','-c','import sys; sys.path[:1]=[sys.argv[1]]; import json; from pathlib import Path; from b8_art_source import compare_pixels; compare_pixels(Path(sys.argv[2]),Path(sys.argv[3]),json.loads(sys.argv[4]))',path.join(root,'scripts'),output,ready,JSON.stringify(box)],{encoding:'utf8',timeout:30000});
       need(ck.status===0,'B8 prepared pixels or crop changed. '+(ck.stderr||'').slice(-200));
     }
     if(asset==='character'&&(style==='B1'||(style==='B6'&&(recording||forLayer))))
@@ -167,7 +168,7 @@ export function verifyArt({project,receipt,...args}) {
         'receipt=sys.argv[3]',
         'print(json.dumps(b.check_face_review(base,receipt,b.read(b.local(base,receipt)))))'
       ].join('\n');
-      const run=spawnSync('python3',['-I','-B','-c',code,path.join(root,'scripts'),base,receipt],
+      const run=spawnSync(pythonFor('B6',true),['-I','-B','-c',code,path.join(root,'scripts'),base,receipt],
         {encoding:'utf8',timeout:30000});
       need(run.status===0,run.error?.message || run.stderr?.trim().split('\n').at(-1) || 'B6 face review failed');
       result.inputs.push(...JSON.parse(run.stdout).map(f=>local(base,f)));

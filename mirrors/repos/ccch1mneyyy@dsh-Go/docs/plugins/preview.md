@@ -48,3 +48,8 @@ node sdk/plugin-kit/bin/preview.mjs /绝对路径/view.json \
 图片只代表所选视口。面板按钮显示其正常外观，但没有主机处理函数；不要把图片当作动作、权限或后台流的测试。`asset:` 图片没有插件资产解析器，会显示既有占位；内联图片沿用 App 解码，异步图片的完整时序仍需专门测试。不会读取网页或执行 Markdown 中的插件代码。
 
 这是本地渲染结果，不会读取、写入或批准任何 golden 基准。最终视觉检查应使用完整产品字体和资产；真实设备的字体回退、GPU、系统字号策略及点击行为仍要单独检查。已在 Linux、Node 24、Flutter 3.47 上验证；其他系统请先确认本机能正常运行 Flutter 测试。Windows 上 `--flutter` 可以直接给 `flutter.bat` 的路径（不给时用 PATH 里的 `flutter`），会经 `cmd.exe` 启动。
+
+### 没有输出 PNG 时
+
+- 如果 Windows 的 `shaderc` 报找不到实际存在的 `.glsl` 文件，且日志里的仓库路径显示乱码，试把仓库放在纯 ASCII 路径下，重新运行 `flutter pub get`。指向原路径的目录联接可能仍会被解析回原位置。
+- 如果连续预览出现 `Connection closed before test suite loaded` 或 `did not complete`，先等其他 Flutter 测试结束，再用新的 `--out` 目录重跑同一份视图。单凭这条日志无法判断视图高度有问题。成功后可看主题 JSON 中的 `remainingScrollExtent` 判断是否还有未显示的内容。

@@ -252,7 +252,7 @@ the user gave or from an approved clip in which the person speaks with:
 popost video voice sample project --speaker host --from <recording or clip> [--start 3.2 --end 9.0]
 ```
 
-Without `--start`/`--end` it takes the cleanest run of speech.
+Without `--start`/`--end` it takes the cleanest run of speech. Listen to the user's recording when registering it with `popost video voice add project --speaker <id> --file <slice.wav> --mode native-reference --accent "<observed accent/dialect/vocal texture>"` (for example `--accent "地道川渝四川话口音"`): direct local slicing is free, and placing both the `@imageN ↔ @audioM` link and the observed accent at the very start of the clip prompt locks both voice timbre and dialect without paid audio separation.
 
 **A speaker of more than one clip has a voice before any clip is made.** A video model gives a speaker another voice
 in every clip unless each clip is told whose voice to use, and it returns one sound track with no voice apart, so a
@@ -271,7 +271,8 @@ popost video voice design project --speaker customer \
 
 - `--describe` is the voice in words: gender, age, pitch, timbre, pace, manner, accent. When a reference video is
   re-made, describe what is heard there for that role. It is a kind of voice, never "the voice of" a named real
-  person, and no recording of the reference is sent anywhere for it. Speakers of one video get clearly different
+  person, and no recording of the reference is sent anywhere for it (the default; for a user who asks for the
+  reference's own voice see [below](#the-voice-heard-in-the-reference)). Speakers of one video get clearly different
   descriptions (pitch, pace, manner), so that the model tells them apart.
 - `--line` is what the sample says: about 8 s of speech (30 Chinese characters or more, or 20 English words; at most
   150 characters) in the language the speaker speaks, in the mood they mostly speak in. Write one or two full
@@ -297,6 +298,17 @@ made, listen across the cuts for each speaker; a model can still raise a voice w
 shorter so that they fit the model's reference sounds together; a model that takes fewer reference sounds than a
 clip needs is refused before anything is uploaded or paid. Ask the user then: another model only when they name one,
 and the voice sample is not left out without them.
+
+### The voice heard in the reference
+
+By default the voice of a person in the reference video is described and designed, never copied. It is taken from
+the reference only when the user asks for that very voice in their own words ("use the voice from this video"); a
+wish for "a voice like that" or a re-make as such is not this request. Then cut the role's speech from the reference
+(`popost video voice sample project --speaker <id> --from <the reference video>`, with `--start`/`--end` where others
+speak too) and register it as a recording the user gave (`voice add`): the clips and the narration follow the table
+below. A platform voice made from it needs the user's statement (`--consent`) like every recording: ask for it, never
+add it yourself. Say in what you show with the inputs and in the delivery notes that this voice was taken from the
+reference video at the user's request, in their words.
 
 ## One voice for clips and narration
 

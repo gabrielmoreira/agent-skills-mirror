@@ -157,6 +157,12 @@ The [anonymous statistics](statistics.md):
 | --- | --- | --- |
 | `statistics` | unset | `false`: nothing is counted or sent, and the installs of official templates are not read. `true`, or unset: on, once you were told of them. The same switch as **Settings → Statistics** and `open-artifacts statistics on` / `off`. `DO_NOT_TRACK=1` and `OPEN_ARTIFACTS_STATISTICS=off` in the environment turn them off whatever it says. What was counted and sent is in `statistics/` in the home folder, not here. |
 
+The keys you enter ([Where your keys are kept](#where-your-keys-are-kept)):
+
+| Key | Default | Means |
+| --- | --- | --- |
+| `keyStorage` | unset | `system`: in this computer's own key store. `file`: in `models.json` and `send.json`, which only you can read. Unset: `system` for your own home, `~/.agents/open-artifacts`; `file` for any other (`OPEN_ARTIFACTS_HOME`, an app with a home of its own). `open-artifacts config set keyStorage file` moves the keys back into the files at once, `system` out of them. Yours alone to set: an agent is refused at every [access level](#agent-permissions). |
+
 The home folder also holds `agent-plugins/`, which is not a setting: the plugin folders `open-artifacts agents install`
 assembles for the agent apps (laid out as a marketplace, the apps' own commands install from it; for Hermes and Devin,
 the folder the app is given, which `agents install` makes and `agents update` replaces; for ZCode, the folder
@@ -226,7 +232,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
 
 - **Keys:** `artifactsLocation`, `artifactsDir`, `homeWorkspace`, `serverPort`, `agentAccess`, `sharing.enabled`,
   `sharing.defaultSite`, `sharing.autoShare`, `sharing.sync`, `sharing.syncEvery`, the older `share.endpoint` and
-  `share.enabled` (written as the `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
+  `share.enabled` (written as the `sharing` keys that replaced them), `orca.wakeIdleAgents`, `orca.wakeLine`, `language` (the [pages' language](library.md): `en`, `zh-CN`, `pt-BR` or `ko`), `statistics` (the [anonymous statistics](statistics.md): `on` or `off`), `keyStorage` ([where your keys are kept](#where-your-keys-are-kept): `system` or `file`) and `templateAttribution` (whether templates add Open Artifacts attribution in artifact metadata: `on` or `off`). `--project` and `--local` take the
   first two. The `sharing` keys are about [sharing an artifact to the web](sharing.md#settings), the `orca` keys about
   [waking agents in Orca](#your-file); only your own file has them.
 - **When local copies sync:** `sharing.sync` is `auto` (the default) or `manual`, and `sharing.syncEvery` is a number of
@@ -239,7 +245,7 @@ open-artifacts config unset artifactsLocation [--local | --project]
   that are not used.
 - `set` and `unset` go through the daemon, so it uses the change at once. After editing a file by hand, restart it:
   `open-artifacts daemon restart`.
-- Agents can use `list` and `get`. Changing settings requires **Full access**. Removing the last project setting
+- Agents can use `list` and `get`. Changing settings requires **Full access**, and `keyStorage` is never theirs to change. Removing the last project setting
   deletes the empty file.
 
 ## Agent permissions
@@ -312,9 +318,9 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | Section | What you do there |
 | --- | --- |
 | **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). In Open Artifacts Desktop a site's **…** menu also has **Open site**: a site with live sharing opens in a Desktop tab, another opens its page in your browser ([Sites in Desktop](sharing.md#sites-in-desktop)). |
-| **Models** | Your model sources: add, edit, test, make one the default, remove. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). Under **Media**, who makes speech, transcripts, pictures, music, sound effects and video for artifacts ([Media](#media-sound-pictures-and-video)). |
-| **Send targets** | The places a doc can be sent to, such as a WeChat Official Account, Feishu, Google Docs or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
-| **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour and the output tokens per answer. |
+| **Models** | Your model sources: add, edit, test, make one the default, remove, and where your keys are kept. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). Under **Media**, who makes speech, transcripts, pictures, music, sound effects and video for artifacts ([Media](#media-sound-pictures-and-video)). |
+| **Send targets** | The places a doc can be sent to, such as a WeChat Official Account, Feishu, Google Docs, your blog or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
+| **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour, the calls per source per day with today's count, the output tokens per answer, and the media limits by the hour and by the day. |
 | **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
 | **Types** | Template attribution switch (**Include Open Artifacts template attribution**, remembered for all templates), where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
 | **Statistics** | The [anonymous statistics](statistics.md) of this computer (not **Usage**, which is what pages asked of models): the switch, and why they are off when the environment turns them off; what is sent and what never is; what will be sent next and what was sent, word for word; **Clear** empties that record. |
@@ -328,7 +334,9 @@ The old address of the home page, `/_open-artifacts/home/`, takes you to `/`.
 In Open Artifacts Desktop, **Settings** in the sidebar (or **Settings…**, `⌘,` in the app menu on macOS, `Ctrl+,` in the
 **File** menu on Windows) opens the same view in the home tab, with the app's own
 sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. Where
-Desktop updates itself (macOS on Apple silicon), one update covers the app and the service on this computer, and
+Desktop updates itself (macOS on Apple silicon), one update covers the app and the service on this computer. While a
+downloaded update waits for a restart, a newer release is still found and offered, so you restart only once; the one
+already downloaded can be installed first. There,
 **Offer updates in other apps** only decides what the library in the browser and your agent apps say. In
 DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
 from there on its own.
@@ -403,9 +411,9 @@ in an artifact's folder, so an export or a copy carries none of it.
 
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds | Changed in |
 | --- | --- | --- |
-| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, the model and effort you chose for each agent app's command line (`harness`), and your media sources (`media`, [below](#media-sound-pictures-and-video)). Written with mode `0600`; a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
+| `models.json` (`$OPEN_ARTIFACTS_MODELS` names another path) | Your key sources (with each one's effort), the default one, the limits, the model and effort you chose for each agent app's command line (`harness`), and your media sources (`media`, [below](#media-sound-pictures-and-video)). Written with mode `0600`. Your keys are in this computer's key store, and here is what stands for each ([below](#where-your-keys-are-kept)); a key may be written `${ENV_VAR}` to read it from the environment. No route ever answers a key: lists show its last four characters. | **Settings → Models** on the home page; the consent dialog's **Add a model source…** |
 | `grants.json` | What you allowed: one artifact, every artifact of a type, or every artifact (**Always allow**); a page refused with **Not this page**; each artifact's connector permissions; and the devices (camera, microphone, …) you allowed or declined for a page. A deleted artifact's entries go with it. | The dialog a page's first call opens; the page's **AI models** and **Permissions** panels; **Settings → Access & limits** |
-| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), duration, result. A media call's line has its `kind` and `units` instead of tokens. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
+| `usage/models.jsonl` | One line per model call: when, which artifact, source, model, tokens (exact, estimated or not reported), web searches, duration, result. A media call's line has its `kind` and `units` instead of tokens. Never the prompt or the answer, and never a key. A call you refused is kept too, as "not allowed", and counts toward no total; refusals of one artifact with the same code in the same minute are one line with a count (×N in the panel). Lines older than 400 days are folded into one total per artifact, and past 50,000 lines the oldest days are folded into one total per day, so the file stays small and the totals stay right. | Nothing: a record (shown in **Settings → Usage**) |
 | `connectors.json` (`$OPEN_ARTIFACTS_CONNECTORS` names another path) | Your connectors: the MCP servers pages and Data dashboards may call. | By hand ([Data](types/data.md)) |
 | `connector-usage.json` | Each artifact's calls per connector and tool: counts, failures, the last call. Never arguments or results. | Nothing: a record |
 
@@ -414,7 +422,15 @@ The limits in `models.json`, both in **Settings → Access & limits**:
 | Key | Default | Means |
 | --- | --- | --- |
 | `limits.perArtifactPerHour` | `60` | Calls that reach a model, per artifact, per hour; `0` for no hourly limit. One more is refused `rate_limited`. |
+| `limits.perSourcePerDay` | `500` | Calls that reach one source with a key of yours, over all artifacts, per day of this computer's calendar; `0` for no daily limit. One more is refused `rate_limited` before it goes to the source. |
 | `limits.maxOutputTokens` | `16000` | The output cap of each answer. |
+
+The daily limit bounds what a page, or a program that calls the daemon, can spend with your key in a day. It counts from
+the usage records, so a restart does not start it again, and it is kept when several calls run at once. A question whose
+answer took several rounds of a page's tools is one call. Agent apps answering under their own subscription, sources
+without a key, and **Test** are not counted. **Settings → Access & limits** shows today's count of each source, with a
+warning from 80% of the limit and when it is used up. It does not bound what a key taken from this computer can spend
+elsewhere: only the spending limit at the provider does.
 
 Choosing a source's model and effort, in **Settings → Models**:
 
@@ -434,7 +450,26 @@ Choosing a source's model and effort, in **Settings → Models**:
   other pages use it too); **Don’t allow** keeps nothing. An app answering through its adapter or MCP connection has
   nothing to choose there.
 
-Allowing and taking back:
+### Web search
+
+A page that declares it may let the model search the web while it answers (`sample` with `webSearch: true`).
+
+- Only your own API key at the provider's own address can search, for OpenAI (`https://api.openai.com/v1`) and
+  Anthropic (`https://api.anthropic.com`). A Gemini key, a compatible endpoint or proxy, and an agent app cannot. The
+  model then answers from what it knows, and no search is sent.
+- **It costs more.** The provider charges your key for the searches, on top of the tokens. One call makes at most 5, and
+  nothing here repeats a search that failed. `limits.perArtifactPerHour` and `limits.perSourcePerDay` count calls, not
+  searches: a page at its limit can have made five times as many searches. The provider's own spending limit is what
+  bounds the bill.
+- **The words searched for leave the provider** for an outside search service, and the model takes them from what the page
+  sends. Do not type private things into a page that searches.
+- The dialog says that the page can have the web searched. A page you allowed before it declared this, by itself, by its
+  type or with **Always allow**, asks once more.
+- **Settings → Usage**, the **AI models** panel and the CSV (`today_searches`, `month_searches`, `total_searches`, at the
+  end of each row) show the searches the provider counted, once a page has made any.
+- Pages on a site and the built-in editors never search.
+
+### Allowing and taking back
 
 - A page's first call opens a dialog in the Open Artifacts window: pick a source, then **Allow this page**, **Allow all
   <type> artifacts** or **Always allow, don’t ask again**. **Don’t allow** refuses it. A page allowed by its type or by
@@ -467,6 +502,60 @@ endpoint must allow calls from the site, CORS). **This tab only, don’t save** 
 Your permissions and usage are kept in the browser too, and signing out forgets that account's keys first. Allowing
 a page for its type or every artifact is offered only on artifacts you own on that site. The site's
 operator can turn this off or limit the endpoints ([hosting](hosting.md)). Connectors are not available to pages on a site.
+
+### Where your keys are kept
+
+The keys you enter for model sources, media sources and send targets stay on this computer, in its own key store:
+
+| On | A key is kept |
+| --- | --- |
+| macOS | in your login keychain, as an item named **Open Artifacts** |
+| Linux with a desktop | in the keyring (Secret Service: GNOME Keyring, KWallet), through `secret-tool` (Debian and Ubuntu: `libsecret-tools`) |
+| Windows | in the file, encrypted for your Windows account (DPAPI) |
+
+`models.json` and `send.json` then have a reference in its place: `oskey:…#wxyz`, or `dpapi:…#wxyz` with the
+encrypted key. The four characters at the end are the key's last four (only of a key of 12 or more), for the lists. A key
+written `${ENV_VAR}` stays as you wrote it.
+
+- **Keys from before** are moved when the daemon starts: each is put in the store, read back and compared, and only
+  then replaced in the file. If anything fails, the file stays as it is. `<home>/logs/daemon.log` gets one line, without a key.
+- **No key store** (over SSH, a server without a desktop, CI), a locked one, or one that does not answer: the key goes
+  into the file with mode `0600`, as in 0.41.0 and older. **Settings → Models** (**Where keys are kept**) and
+  `open-artifacts doctor` say so and why.
+- **A key the store does not give back** fails its source and asks you to enter it again. This version never sends
+  the reference itself to a provider.
+- Removing a source or target, or entering another key, takes the old one out of the store. `<home>/key-store.json` lists
+  the items that are this home's, without a key.
+- The references mean nothing on another computer. After copying the folder there, or restoring an old `models.json`,
+  enter the keys again.
+- To keep keys in the files: `open-artifacts config set keyStorage file`.
+
+**What it protects, and what it does not.** Your keys are no longer in a file that a backup, a synced folder, a support
+bundle or a program collecting configuration files takes along. That raises the bar, and no more: a program that runs as
+you can ask the key store as Open Artifacts does. So also:
+
+- Give Open Artifacts **a key made only for it, with a spending limit set at the provider**. The limit holds wherever the
+  key is used, and you can revoke that key without touching anything else.
+- Keep the daily limit near what you use.
+- If you installed something you do not trust, revoke the key at the provider. Removing it here is not enough.
+
+**What stays in a file** only you can read (`0600`): the sign-ins at Feishu and Google (`send-tokens.json`), the sign-ins
+at sites, and the daemon's own token (`daemon.json`).
+
+**An older version cannot use these keys.** The apps on this computer share one daemon, started from the newest runtime
+any of them has, so an app that carries an older one normally uses the newer. An older one does run when you pinned it
+(`open-artifacts runtime pin`), or when the newer cannot start here. It takes the reference for the key and sends that:
+the provider answers that the key is refused. When it saves a change to the model or media settings, it also
+drops the daily limits, which are then the defaults again. So before you go back to 0.41.0 or older:
+
+```bash
+open-artifacts config set keyStorage file    # with the newer version: the keys are in the files again
+```
+
+If you went back already, return to the newer version and run it, or enter the keys again.
+
+**No server keeps your keys.** That is a [lasting rule](../AGENTS.md#security-rules-that-stay) of the project: no site,
+the official one included, takes, stores or answers them. On a site a key stays in your browser (above).
 
 ### Media: sound, pictures and video
 
@@ -616,7 +705,7 @@ open-artifacts media add <name> --server <connector> --tool <tool> [--kinds <kin
 open-artifacts media tools [<connector>] [--json]     the connectors' tools a source can bind, and the shipped mappings
 open-artifacts media use <kind> <name>|harness:<app>|none   the source of a kind (speech, transcript, image, music, sfx, video)
 open-artifacts media prefer <kind> app|source         the agent app's own tool first (the default), or always your source
-open-artifacts media remove <name> | limit <kind> <n> | install
+open-artifacts media remove <name> | limit <kind> <n> [--daily] | install
 open-artifacts media test <name> [--kind <kind>] [--text <words>] [--out <file>]   one short real call
 ```
 
@@ -630,14 +719,15 @@ open-artifacts media add openai-voice --provider openai --kinds speech --key-env
 open-artifacts media use speech openai-voice          # OpenAI's voices from now on, not ElevenLabs'
 open-artifacts media test eleven --kind speech --out ~/test.mp3
 open-artifacts media limit image 10                   # 10 image calls per artifact per hour
+open-artifacts media limit image 50 --daily           # 50 image calls a day to each source with a key, over all artifacts
 open-artifacts media prefer image source              # every picture from your source, not the agent app's own tool
 open-artifacts media tools                            # the connectors and their tools
 open-artifacts media add eleven-mcp --server elevenlabs --tool text_to_speech   # the shipped mapping, picked by the tool's name
 ```
 
 - A key is never on the command line. `--key-env NAME` keeps `${NAME}`, and the daemon reads the variable when the
-  source runs, so set it where the daemon starts. `--key-stdin` reads the key from standard input and keeps it in
-  `models.json`.
+  source runs, so set it where the daemon starts. `--key-stdin` reads the key from standard input and keeps it
+  [where your keys are kept](#where-your-keys-are-kept).
 - Without `--kinds`, a provider's source makes every kind the provider makes (the providers package has to be on this
   computer to say which). `--model` sets the model of each kind the source makes, `--voice` the speech voice, and
   `--default` makes it the source of its kinds now.
@@ -664,6 +754,7 @@ In `models.json`:
     },
     "default": { "speech": "eleven", "transcript": "eleven", "image": "pictures" },
     "limits": { "image": 10 },
+    "dailyLimits": { "image": 50 },
     "prefer": { "image": "source" }
   }
 }
@@ -675,7 +766,7 @@ In `models.json`:
 | `provider` or `command` | One of the two (or `tool`, below): a provider of the package, or your program and its arguments (a list, never run through a shell; `~`, or a program or argument that starts with `~/`, is your home folder). |
 | `kinds` | The kinds it makes. |
 | `tool` | Instead of `provider` or `command`: `{server, name}`, the connector (its name in `connectors.json`, or `host:<name>`) and the tool. With `preset` (a shipped mapping's name), `map` (your own, by kind) or both (yours laid over the shipped one). No `apiKey` or `baseUrl`: the connector has its own. |
-| `apiKey` | The key, or `${ENV_VAR}`. The source gets it in the variable `OPEN_ARTIFACTS_MEDIA_KEY`, never on its command line. |
+| `apiKey` | What stands for the key in [the key store](#where-your-keys-are-kept), the key itself, or `${ENV_VAR}`. The source gets it in the variable `OPEN_ARTIFACTS_MEDIA_KEY`, never on its command line. |
 | `baseUrl` | Another address for the vendor's service (a proxy, a compatible server). |
 | `label` | What lists show. Left out: the provider's name, or the source's own name for a program of yours. |
 | `timeoutMs` | How long one run may take: 1,000 to 1,800,000 ms; left out, 10 minutes (30 for a video). No kind runs longer than its own limit. A tool of a connector: each of its calls is also waited for at most 10 minutes, 2 for a `host:` server. |
@@ -684,8 +775,9 @@ In `models.json`:
 | `default.<kind>` | The source of each kind. A kind without one has no source, and the agent does without. |
 | `prefer.<kind>` | `source`: every file of the kind from your source, before the agent app's own tool and its adapter. Left out (`app`): the agent app's own tool first. |
 | `limits.<kind>` | Calls per artifact per hour: when left out, `30` (music `10`, video `4`), `0` for no hourly cap. At most 2 calls of one artifact and kind run at once and 4 wait; one more is refused `rate_limited`. |
+| `dailyLimits.<kind>` | Calls that go to one source with a key of yours, over all artifacts, per day: when left out, ten times the kind's hourly limit, `0` for no daily cap. One more is refused `rate_limited` before it goes to the source. An agent app's own source and one without a key are not counted. Both limits are in **Settings → Access & limits** (**Media limits**), with today's count. |
 
-The file's rules are the same as for model sources: mode `0600`, a key may be written `${ENV_VAR}`, and no route
+The file's rules are the same as for model sources: mode `0600`, keys in the key store, a key may be written `${ENV_VAR}`, and no route
 answers a key (lists show its last four characters, or the variable's name and whether it is set). An edit that
 leaves out the key, `options` or `timeoutMs` keeps them, but a source whose provider, address or command changes keeps
 no saved key: give it again.
@@ -720,23 +812,26 @@ the clip on a computer, and an artifact published with Link brings it to the sit
 source of its own (a host plugin), the row of each kind it makes names it:
 it makes those kinds without your key, comes first for them, and the site's hourly limits apply. The dialog, the
 limits and the usage are as on this computer, kept per browser and account (**Settings → Usage**): each kind's hourly
-limit is 10 for music, 4 for video and 30 for the others unless you set one. The site's
+limit is 10 for music, 4 for video and 30 for the others unless you set one, and each source with a key has its
+[daily limit](#media-sound-pictures-and-video) there too. The site's
 operator can turn your keys off or limit the addresses ([hosting](hosting.md#pages-and-editors-that-make-media)).
 
 ### Send targets
 
 A **send target** is a place a doc goes to from its page: the drafts of a WeChat Official Account, Feishu or Lark, Google
-Docs, or a program of your own. [Sending a doc](send.md) has the steps for each service. You set them up in **Settings →
-Send targets**, or in a terminal:
+Docs, a blog or website, or a program of your own. [Sending a doc](send.md) has the steps for each service. You set them up
+in **Settings → Send targets**, or in a terminal:
 
 ```bash
 open-artifacts send targets                              # what is set up; --json for a program
 open-artifacts send targets add mp --provider wechat --set appId=wx… --secret-env WECHAT_APP_SECRET
 open-artifacts send targets add fs --provider feishu --set region=lark --set appId=cli_… --secret-stdin
-open-artifacts send targets add blog --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
+open-artifacts send targets add my-blog --provider micropub --set endpoint=https://example.com/micropub --secret-env BLOG_TOKEN
+open-artifacts send targets add posts --set folder=/Users/me/posts -- node ~/bin/to-blog.mjs
 open-artifacts send targets set mp --label "Our account" # changes one; what you leave out stays
 open-artifacts send targets set fs --agent-may-send on   # agents may send there when you ask them to; off takes it back
 open-artifacts send targets test mp
+open-artifacts send targets check my-blog                # a blog or website only: tries everything, and leaves a test post there
 open-artifacts send targets signin fs                    # opens the service's page in your browser
 open-artifacts send targets remove mp
 ```
@@ -751,13 +846,18 @@ there on request at any [access level](#agent-permissions). Changing accounts or
 WeChat has no such switch. Agents can always save drafts there, and only you can publish them
 ([Ask your agent to send it](send.md#ask-your-agent-to-send-it)).
 
-`--set` takes `appId` and `apiBase` for `wechat`, `region`, `appId` and `folder` for `feishu`, `clientId` for `google`, and any
-name for a program of your own ([Writing a program to send docs with](integrating/send-program.md)). A program can get a
-secret too, and `--format` chooses the file it is given.
+`--set` takes `appId` and `apiBase` for `wechat`, `region`, `appId` and `folder` for `feishu`, `clientId` for `google`,
+`endpoint` for `micropub` (a blog or website, whose secret is its token), and any name for a program of your own ([Writing a
+program to send docs with](integrating/send-program.md)). A program can get a secret too, and `--format` chooses the file it
+is given.
+
+`check` is for whoever builds a site's endpoint. It uploads files, makes a post, reads and updates it, and prints one line a
+step ([Try it](integrating/blog-endpoint.md#try-it)). The post stays on the site. When the site does not say that it keeps
+drafts, the post may be public, so `check` stops unless you add `--publish`.
 
 | File (in `~/.agents/open-artifacts/`, or `$OPEN_ARTIFACTS_HOME`) | Holds |
 | --- | --- |
-| `send.json` | The targets, their keys, and whether agents may send there (`agentMaySend`). Mode `0600`. No page, agent or list ever gets a key: they show its last four characters |
+| `send.json` | The targets, what stands for their keys in [the key store](#where-your-keys-are-kept) (or the keys), whether agents may send there (`agentMaySend`), and for a site the other host that its last test found files go to (`mediaHost`). Mode `0600`. No page, agent or list ever gets a key: they show its last four characters |
 | `send-tokens.json` | The sign-ins at Feishu and Google. Mode `0600`. **Sign out** and removing the target delete them |
 | `send/<artifact id>.json` | What was sent where: the title, what you filled in, and the document's id at the service, so that the next send can update it. Kept while the artifact is in the trash |
 
@@ -773,8 +873,9 @@ daemon serves your original files. No site deployment or upload is needed. For s
 changing agent permissions, installing types and starting agent sessions.
 Editors use the library computer's model and media sources, with the same consent prompts and limits as on that computer.
 
-1. Choose a **dedicated** IP or DNS name. Other HTTPS services at that name, even on different ports, would receive
-   the same sign-in cookie. Use a certificate trusted by the other device that covers the name or IP you will open.
+1. Choose a **dedicated** IP or DNS name, one that serves nothing else. A browser sends its sign-in cookie to every
+   HTTPS service at that name, on any port, and whoever has the cookie has your library. This matters more for a
+   device that [stays signed in](#stay-signed-in-on-a-device). Use a certificate trusted by the other device that covers the name or IP you will open.
    Keep the PEM certificate chain and private key on the computer running Open Artifacts. Two ways to get one without
    running anything else:
    - [mkcert](https://github.com/FiloSottile/mkcert): `mkcert 192.168.1.20` writes `192.168.1.20.pem` and
@@ -792,18 +893,36 @@ open-artifacts access enable --host 192.168.1.20 --name library.example.com --ce
 
 3. Open the printed HTTPS address in the other browser and enter the code privately. The code (twelve characters in
    groups of four, such as `7K2M-Q9XD-4HTR`; case and spaces do not matter) grants one sign-in for five minutes.
-   Five wrong tries cancel it, and requesting another invalidates the unused one. Each browser stays signed in for up
-   to 12 hours. Never send the code to an agent or paste it into a URL.
+   Five wrong tries cancel it, and requesting another invalidates the unused one. The browser stays signed in for up
+   to 12 hours or until the daemon restarts, unless you tick
+   [Stay signed in on this device](#stay-signed-in-on-a-device). Never send the code to an agent or paste it into a URL.
 
 ```bash
-open-artifacts access status    # address and ports currently in use
-open-artifacts access code      # issue a new code
-open-artifacts access disable   # disconnect every browser and forget the listener
+open-artifacts access status            # address and ports currently in use
+open-artifacts access code              # issue a new code
+open-artifacts access devices           # the browsers signed in
+open-artifacts access logout <device>   # sign one of them out
+open-artifacts access disable           # disconnect every browser and forget the listener
 ```
 
 **Settings → Access & limits → Remote access** shows whether it is on, the address to copy and the command for a
-code, or, when the saved listener could not start again, why. On a remote device, choose **Sign out** there to end
-that browser's session and leave your other devices connected.
+code, or, when the saved listener could not start again, why.
+
+### Stay signed in on a device
+
+On your own phone or tablet, tick **Stay signed in on this device** on the sign-in page. That browser then stays signed
+in, also after the daemon restarts, until you don't use it for 30 days. The box starts off, the first sign-in always
+needs a code, and the 30 days cannot be changed. Leave it off on a device that other people use.
+
+On the computer that runs Open Artifacts, **Settings → Access & limits → Signed-in devices** and
+`open-artifacts access devices` list every browser that is signed in, when it was last used and whether it stays signed
+in. **Sign out** there, or `open-artifacts access logout <device>`, ends one of them at once and closes what it has
+open: do that when you lose a phone. Names come from what the browser says, so Safari on an iPad may be listed as a
+Mac. A remote device does not see this list. It can only sign itself out, with **Sign out** in its own settings, which
+leaves your other devices connected. Agents can neither read the list nor sign a device out.
+
+When a sign-in has ended, an artifact you left open says so at the top. Choose **Sign in** there, enter a new code in the
+tab that opens, and go back: the page saves your edits by itself.
 
 The default library port is 4840. By default the next 1024 ports (up to 65535) are available for editors. Each
 editor type and each isolated page gets its own origin. Ports open on demand, skip occupied ports and keep their
@@ -812,8 +931,11 @@ needs named addresses (`localNames`). For a single forwarded port, use [SSH](#fr
 
 Access starts off. Enabling it keeps the daemon awake and saves the address, ports and certificate paths in
 `owner-access.json` under the Open Artifacts home. `owner-ports.json` keeps origin assignments. Restarting the daemon
-restores the listener and invalidates all codes and sessions. If the certificate or port is unavailable, check
-`access status`. Local use still works. To change the address, range or credentials, disable and enable it again.
+restores the listener and invalidates every code, and every sign-in that was not kept. A page you left open keeps your
+unsaved edits. Once its browser is signed in, the page saves them by itself. `owner-devices.json` holds the devices that
+stay signed in: a name, two dates and a hash of each cookie, which signs nobody in. If the certificate or port is
+unavailable, check `access status`. Local use still works. After you renew the certificate at the same path, restart the
+daemon. To change the address, range or paths, disable and enable it again, which signs out every device.
 The existing loopback port, CLI, MCP and Harness interfaces stay local. Each `access` command also accepts `--json`.
 
 ## From another computer, through one port
@@ -857,7 +979,7 @@ the daemon passes them to the type's server. What one page keeps in your browser
 open-artifacts doctor --harness claude-code      # in the project; --workspace <dir> names another folder
 ```
 
-Among its checks, six are about this page:
+Among its checks, seven are about this page:
 
 | Check | Says |
 | --- | --- |
@@ -867,6 +989,7 @@ Among its checks, six are about this page:
 | `settings-projects` | A warning for entries of `projects` in your settings whose folder is gone, or that are not named by an absolute path. |
 | `local-copies` | For each site you have [local copies](connecting-agents.md#the-copy-on-your-computer) of: how many syncs had changes to bring since the first one, how many of them found changes on both sides, and how many asked you to choose. Counted on this computer and sent nowhere; many choices are a reason to sync more often (`sharing.syncEvery`). |
 | `media` | Who makes speech, transcripts, pictures, music, sound effects and video, and where the providers package is. A warning when a source takes its key from a variable that is not set here, or binds a tool of a connector that `connectors.json` lacks or turns off. It reads `models.json` and `connectors.json` only: no source or connector runs, nothing is sent. |
+| `keys` | Where the keys of model and media sources and of send targets are kept. A warning when this computer's key store could not be used for all of them, with why and how many keys are in the file. It does not open the key store. |
 
 Its `home` check says when the home from before 0.23 was moved, and warns when it is still in use (both folders are
 there, or it could not be moved), with what to do.

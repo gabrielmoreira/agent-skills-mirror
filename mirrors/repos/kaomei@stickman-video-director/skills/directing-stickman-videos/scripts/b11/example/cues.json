@@ -1,0 +1,84 @@
+[
+  {
+    "start": 0.22,
+    "end": 3.5,
+    "text": "Nico put out an empty tip jar.",
+    "lines": [
+      "Nico put out",
+      "an empty tip jar."
+    ]
+  },
+  {
+    "start": 3.67,
+    "end": 6.73,
+    "text": "All morning, nobody touched it.",
+    "lines": [
+      "All morning,",
+      "nobody touched it."
+    ]
+  },
+  {
+    "start": 6.9,
+    "end": 9.68,
+    "text": "At lunch, he tried something.",
+    "lines": [
+      "At lunch,",
+      "he tried something."
+    ]
+  },
+  {
+    "start": 9.85,
+    "end": 13.25,
+    "text": "He dropped in two coins of his own.",
+    "lines": [
+      "He dropped in",
+      "two coins of his own."
+    ]
+  },
+  {
+    "start": 13.42,
+    "end": 16.44,
+    "text": "A customer glanced at the jar.",
+    "lines": [
+      "A customer glanced",
+      "at the jar."
+    ]
+  },
+  {
+    "start": 16.61,
+    "end": 19.25,
+    "text": "She added another coin."
+  },
+  {
+    "start": 19.42,
+    "end": 21.96,
+    "text": "The next customer did too.",
+    "lines": [
+      "The next customer",
+      "did too."
+    ]
+  },
+  {
+    "start": 22.13,
+    "end": 25.09,
+    "text": "Same coffee. Same service.",
+    "lines": [
+      "Same coffee.",
+      "Same service."
+    ]
+  },
+  {
+    "start": 25.26,
+    "end": 27.83,
+    "text": "But now tipping looked normal.",
+    "lines": [
+      "But now tipping",
+      "looked normal."
+    ]
+  },
+  {
+    "start": 28,
+    "end": 29.91,
+    "text": "That's social proof."
+  }
+]

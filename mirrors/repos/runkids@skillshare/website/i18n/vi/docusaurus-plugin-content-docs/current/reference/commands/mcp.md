@@ -8,6 +8,17 @@ description: Tài liệu tham chiếu cho skillshare mcp, lệnh quản lý các
 Quản lý các định nghĩa MCP connection di động và sync cài đặt gốc của Agent.
 Hãy bắt đầu với [Thiết lập MCP một lần](/docs/how-to/daily-tasks/sharing-mcp).
 
+## Pi Roam {#pi-roam}
+
+`~/.config/pi/mcp.json` · `.pi/mcp.json`
+
+Chỉ chọn một công cụ ghi tệp dự án dùng chung với Pi CLI. Roam hỗ trợ stdio và HTTP. Dự án có thể tắt máy chủ toàn cục nhưng không được định nghĩa lại kết nối. Quản lý thông tin xác thực trong Roam. Không hỗ trợ tiêu đề HTTP, xác thực nội tuyến, tùy chọn gốc hoặc mở rộng biến. Biến môi trường có thể kế thừa biến cùng tên.
+
+```bash
+skillshare mcp add docs --target pi-roam --url https://example.org/mcp -g
+skillshare sync mcp -g --dry-run
+```
+
 ## Lệnh {#commands}
 
 ```bash
@@ -590,8 +601,7 @@ chúng giữ chúng nếu máy chủ sau đó rời cấu hình toàn cục.
 Claude Code lấy toàn bộ một mục máy chủ từ một phạm vi và không bao giờ hợp nhất các trường, vì vậy một
 công tắc trong `.mcp.json` sẽ thay thế máy chủ thay vì tắt nó. Nó giữ
 danh sách tắt theo từng dự án riêng của nó trong `~/.claude.json`, cái bảng `/mcp` chỉnh sửa.
-Skillshare thêm tên ở đó, dưới đường dẫn tuyệt đối của dự án này, và ghi
-không gì vào `.mcp.json`.
+Skillshare thêm tên vào thư mục gốc của kho chính sau khi phân giải liên kết tượng trưng và không ghi vào `.mcp.json`. Ngay cả khi chạy trong thư mục con hoặc worktree liên kết, lệnh này vẫn tắt máy chủ cho toàn bộ kho và mọi worktree.
 
 ```bash
 skillshare mcp add company-docs --disabled --target claude

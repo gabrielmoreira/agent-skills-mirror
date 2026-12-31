@@ -141,7 +141,10 @@ opaque part is an HMAC of the signing key over the artifact, the person and the 
 keeps access. See [Page artifacts](../../docs/hosting.md#page-artifacts) for details. `OA_PAGE_NETWORK` sets what
 pages may fetch. `OA_PAGE_CDN_ORIGINS` sets where they may load scripts, stylesheets and fonts from.
 
-With `OA_CONTENT_SAME_SITE=true` the host runs no Page artifacts or published types. Only site admins see
+With `OA_CONTENT_SAME_SITE=true` the host runs no published types, and no Page artifacts until
+`OA_SAME_SITE_PAGES=true` turns them on. That is a risk whoever runs the site takes: a page's code then runs on the
+app's own domain, and every member can write one. Read
+[Page artifacts on one domain](../../docs/hosting.md#page-artifacts-on-one-domain) first. Only site admins see
 **Settings → Types**. It lists the names and IDs of the host's built-in editors, with no management controls.
 Agents can list the types available to them by calling `Artifact {action: "list", scope: "types"}` on the
 [site's MCP server](../../docs/connecting-agents.md#remote-mcp).
@@ -289,6 +292,7 @@ naming the variable and what is wrong with it.
 | `OA_APP_ORIGIN` | `http://localhost:4900` | The app origin. It must be https unless it is localhost or a private network's name ([On a home or office network](#on-a-home-or-office-network)). It decides the session cookie: `__Host-oa_session` with `Secure` on https. |
 | `OA_CONTENT_ORIGIN` | `http://{id}.content.localhost:4900` | The content origin template. `{id}` must start the first label; a fixed suffix of a dash, letters and digits may follow it there, up to 8 characters (`https://{id}-oa.example.com`). It must be a different site from the app, unless `OA_CONTENT_SAME_SITE` is on. The same http rule applies. |
 | `OA_CONTENT_SAME_SITE` | `false` | `true` lets the content origin be on the app's registrable domain (one domain for both). The person who runs the site decides, after reading "One domain for both" in `docs/hosting.md`. The app's host must still not be, or be under, a content host (no `art-` label). |
+| `OA_SAME_SITE_PAGES` | `false` | `true` also runs Page artifacts while `OA_CONTENT_SAME_SITE` is on. The person who runs the site decides, after reading "Page artifacts on one domain" in `docs/hosting.md`. No effect without `OA_CONTENT_SAME_SITE`: pages always run then. Published types stay off either way. |
 | `OA_ALLOW_HTTP` | `false` | `true` allows plain http for any name, not only localhost and a private network. |
 | `OA_SIGNING_KEYS` | required, except on localhost or a private network, where `<OA_DATA_DIR>/keys.json` is made | Comma-separated secrets of at least 32 characters each. The first one signs and encrypts; all of them verify. |
 | `OA_OWNER_KEY` | none: the host makes one and prints it once | The owner-key sign-in secret, at least 24 characters. When it is set, `owner-key` refuses to run; change the variable instead. |
@@ -607,6 +611,7 @@ token; every write from the app origin only):
 | Route | Does | Who |
 | --- | --- | --- |
 | `GET artifacts?folder=<id>` | [Filter the list](../../docs/hosting.md#listing-a-folder-in-a-portal) to visible works in a folder and all descendants. Missing or invisible folders give 404. An empty, malformed or repeated ID or a request with `trashed=1` gives 400. | signed in, any role on the folder |
+| `GET artifacts.thumbnail?id=&v=&scheme=` | The picture a page names for its card (`core/thumbnails.ts`; `scheme=dark`: the dark one when there is one), at the address `ArtifactView.thumbnail` gives. Kept by the browser for good under its own version `v`, not at all under another. 404 when the artifact names none. | who can open the artifact |
 | `GET folders.default` | Personal `{ folderId, unavailable, suggestedFolderIds }`. A saved top level suppresses suggestions. An inaccessible saved folder returns a null ID and `unavailable: true`. | signed in |
 | `POST folders.default` `{ folderId }` | Save a personal choice. Use `null` for the top level. Returns the same shape as GET. | signed in, can add to the target |
 | `GET folders` | `{ folders, limits }`: their own folders, the folders shared with them (or whose link they opened), and the folders inside those. A `FolderView` has `role`, `owner` (when it is someone else's), `shared`, `can`, `home` (the home page's artifact id, or `null`) and `description` (when set). | signed in |

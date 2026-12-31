@@ -34,7 +34,7 @@ gh pr create --base <base> --title "<title>" --body-file <dir>/body.md \
   --attach '<dir>/after-checkout.png#Checkout with an expired coupon, after' [--draft]
 ```
 
-`--attach` uploads images and video only, up to 50 per command. A body reference such as `![…](./before-checkout.png)`, resolved from the body file's directory, is rewritten to the upload and keeps its own alt text; an unreferenced file is appended to the end. Video has no alt text. Put other files, such as logs or traces, on a prerelease asset or the repository's approved artifact store, and link them.
+`--attach` uploads images and video only, up to 50 per command. A body reference such as `![…](./before-checkout.png)`, resolved from the body file's directory, is rewritten to the upload and keeps its own alt text; an unreferenced file is appended to the end. Video has no alt text. Logs, traces, and reports go in an artifact, as [artifacts.md](artifacts.md) says.
 
 ## Blocked
 

@@ -25,8 +25,10 @@ Structure it in two layers:
   each one `### G<n> — Name`. An ID never changes and is never reused;
   research notes cite goals by ID and the checker rejects unknown IDs.
 - **Subsystem goals** — for each major subsystem, the metrics it owns. A
-  subsystem goal must trace up to a project goal; if it doesn't, either the
-  subsystem is unimportant or the project goals are incomplete.
+  subsystem goal must trace up to a project goal, so head it
+  `### Name → serves G<n>`; the checker rejects a goal ID that doesn't exist.
+  If it traces to none, either the subsystem is unimportant or the project
+  goals are incomplete.
 
 Use `templates/GOALS.md` as the starting shape.
 
@@ -91,16 +93,16 @@ Use `templates/GOALS.md` as the starting shape.
 
 ## The checker
 
-`install.sh` puts a copy of the checker next to this file, at
-`scripts/elemental.py`. Run it with the project directory as the argument:
+The checker is next to this file, at `scripts/elemental.py`. Run it with
+the project directory as the argument:
 
 ```bash
 python3 <this skill's directory>/scripts/elemental.py check <project dir>
 ```
 
-It exits non-zero on structural errors. If the file is missing (the skill
-was copied by hand), say so in your reply and carry on; do not claim the
-check passed.
+It exits non-zero on structural errors. If it is missing or says it cannot
+find the checker (the skill was copied by hand), say so in your reply and
+carry on; do not claim the check passed.
 
 ## Checklist (copy into your task list)
 

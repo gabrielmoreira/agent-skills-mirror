@@ -49,6 +49,7 @@ harness profile 是 daemon 在适配器开口之前（以及之外）对一个 A
 | `agentMedia` | `("speech" \| "transcript" \| "image" \| "music" \| "sfx" \| "video")[]` | 是 | 应用的 Agent 用应用自带的工具做的媒体种类（[下文](#agentmedia)）；只影响文字，不给任何权限 |
 | `policy` | `{ offer?, reuse?, artifacts?, roles?, confirm? }` | 是 | 以数据表示的规则（[见下文](#policy)） |
 | `rules` | string，最多 4000 个字符 | 是 | 以文本表示的规则：会放在 MCP `initialize` 指令、`skill.get`、`quickstart`、`publish` 和 `adopt` 的最前面，优先于随后的指令；不改变任何权限 |
+| `leanTools` | boolean | 是 | 应用每次请求都把所有工具完整发给模型、不按需查找，并且会把 schema 没声明的参数传过来：它的会话拿到[精简工具](../../plugins/README.md#when-a-session-gets-the-tools)，只声明常用参数，其余放在 `args` 里。只影响文字，不给任何权限 |
 | `commands` | string[] | 是 | harness 的命令名，例如 `["artifact"]` |
 | `toolNames` | `{ Artifact?, ArtifactData?, ArtifactComments? }` | 是 | harness 给工具起的名字 |
 | `source` | `shipped` \| `adapter` \| `user` | 否 | profile 的来源 |

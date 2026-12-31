@@ -1,0 +1,36 @@
+# Chief Marketing Officer Agent
+
+> Chief Marketing Officer Agent: AI CMO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans the quarter and the week, turns goals into one owner per task, scores channels and fixes a test budget with a stop line, frames spend decisions with options and a pick, reviews marketing work. Free under Apache-2.0.
+
+Chief Marketing Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-marketing-officer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/chief-marketing-officer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/skills/chief-marketing-officer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [decision-and-spend-memos.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md): reference the skill loads on demand
+- [plan-and-review-templates.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/skills/chief-marketing-officer-agent/references/plan-and-review-templates.md): reference the skill loads on demand
+- [weekly-review-and-okrs.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/skills/chief-marketing-officer-agent/references/weekly-review-and-okrs.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/skills/chief-marketing-officer-agent/references/worked-example.md): one invented quarter from state check to the first monthly report
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/chief-marketing-officer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-marketing-officer-agent` then `/plugin install chief-marketing-officer-agent@chief-marketing-officer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/chief-marketing-officer-agent/blob/main/CITATION.cff): how to cite this repo

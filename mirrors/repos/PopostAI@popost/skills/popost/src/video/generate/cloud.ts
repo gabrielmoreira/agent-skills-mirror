@@ -149,6 +149,28 @@ export const agreeToPrice = (s: CloudSettings, price: PriceToConfirm, unplanned?
   );
 };
 
+/**
+ * Rewrites canonical reference mentions (`@imageN`, `@videoN`, `@audioN`) to the dialect the target video model
+ * actually binds in its prompt: Seedance 2.x uses `@图片N` / `@视频N` / `@音频N`; Wan 3.0 and HappyWan use
+ * `图N` / `视频N` / `音频N` without `@`. Other models keep the canonical ASCII mentions as written.
+ */
+export const promptMentionsForModel = (prompt: string, model: string | undefined): string => {
+  if (!model) return prompt;
+  if (/^seedance-2/i.test(model)) {
+    return prompt
+      .replace(/@image(\d+)\b/gi, '@图片$1')
+      .replace(/@video(\d+)\b/gi, '@视频$1')
+      .replace(/@audio(\d+)\b/gi, '@音频$1');
+  }
+  if (/^(?:wan-3|happywan)(?:$|-)/i.test(model)) {
+    return prompt
+      .replace(/@image(\d+)\b/gi, '图$1')
+      .replace(/@video(\d+)\b/gi, '视频$1')
+      .replace(/@audio(\d+)\b/gi, '音频$1');
+  }
+  return prompt;
+};
+
 /** The idempotency key of a request: what it asks for, with its references by content. The same request, the same key. */
 export const requestKey = (kind: GenerateKind, fields: JsonRecord): string => kind + '-' + sha256(JSON.stringify(fields));
 
@@ -437,7 +459,8 @@ const submit = async (rt: Runtime, client: PopostClient, s: CloudSettings, job: 
     if (job.request.priceOnly) throw new ConfirmNeeded(quote.price, 'This costs ' + quote.price.credits + ' credits. Only its price was asked for: nothing was made or charged.');
     agreeToPrice(s, quote.price, job.unplanned);
     try {
-      const task = await createTask(rt, client, { ...body, prompt: job.request.prompt, quoteId: quote.quoteId, idempotencyKey: keyOf(sent) });
+      const prompt = promptMentionsForModel(job.request.prompt, quote.price.model ?? s.videoModel);
+      const task = await createTask(rt, client, { ...body, prompt, quoteId: quote.quoteId, idempotencyKey: keyOf(sent) });
       const paid = typeof task.credits === 'number' ? task.credits : quote.price.credits;
       await save(rt, job.file, { ...sent, taskId: task.id, paid });
       await job.onPaid(paid);
@@ -622,7 +645,7 @@ export const makeClip = async (rt: Runtime, client: PopostClient, s: CloudSettin
   const byContent = Object.fromEntries(LISTS.map(([kind, list]) => [list, refs.filter((r) => r.kind === kind && !r.frame).map(identity)]));
   // The frames join the key only when there are any, so a request without them keeps the key it always had.
   const frames = Object.fromEntries(refs.flatMap((r) => (r.frame ? [[r.frame + 'Frame', identity(r)]] : [])));
-  const key = requestKey('video', { model: s.videoModel ?? null, resolution: s.resolution ?? null, prompt: request.prompt, seconds, aspect: request.aspect ?? null, ...byContent, ...frames, ...(silent ? { generateAudio: false } : {}) });
+  const key = requestKey('video', { model: s.videoModel ?? null, resolution: s.resolution ?? null, prompt: promptMentionsForModel(request.prompt, s.videoModel), seconds, aspect: request.aspect ?? null, ...byContent, ...frames, ...(silent ? { generateAudio: false } : {}) });
   const file = recordFile(rt, key);
   let sent = await readRecord(rt, file, key);
   let task = sent.taskId ? await findTask(client, sent.taskId) : undefined;

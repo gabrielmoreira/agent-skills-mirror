@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patterns, 272 file(s) materialized.
+Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patterns, 397 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Khojasteh/degardis-skills` — 26 default patterns, 0 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 272 |
+| Files         | 397 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -329,8 +329,133 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 268 | ✓ | [`skills/degardis-authoring/tasks/plan.md`](skills/degardis-authoring/tasks/plan.md) |
 | 269 | ✓ | [`skills/degardis-authoring/tasks/review.md`](skills/degardis-authoring/tasks/review.md) |
 | 270 | ✓ | [`skills/degardis-authoring/tasks/revise.md`](skills/degardis-authoring/tasks/revise.md) |
-| 271 | ✓ | [`trials/AGENTS.md`](trials/AGENTS.md) |
-| 272 | ✓ | [`trials/fixtures/coder/timeline-lookup/CHANGELOG.md`](trials/fixtures/coder/timeline-lookup/CHANGELOG.md) |
+| 271 | ✓ | [`skills/researcher/CHANGELOG.md`](skills/researcher/CHANGELOG.md) |
+| 272 | ✓ | [`skills/researcher/facets/agriculture.md`](skills/researcher/facets/agriculture.md) |
+| 273 | ✓ | [`skills/researcher/facets/algorithms.md`](skills/researcher/facets/algorithms.md) |
+| 274 | ✓ | [`skills/researcher/facets/animal-biology.md`](skills/researcher/facets/animal-biology.md) |
+| 275 | ✓ | [`skills/researcher/facets/animal-science.md`](skills/researcher/facets/animal-science.md) |
+| 276 | ✓ | [`skills/researcher/facets/anthropology.md`](skills/researcher/facets/anthropology.md) |
+| 277 | ✓ | [`skills/researcher/facets/archaeology.md`](skills/researcher/facets/archaeology.md) |
+| 278 | ✓ | [`skills/researcher/facets/architecture-and-design.md`](skills/researcher/facets/architecture-and-design.md) |
+| 279 | ✓ | [`skills/researcher/facets/astronomy.md`](skills/researcher/facets/astronomy.md) |
+| 280 | ✓ | [`skills/researcher/facets/biomedical-engineering.md`](skills/researcher/facets/biomedical-engineering.md) |
+| 281 | ✓ | [`skills/researcher/facets/chemical-engineering.md`](skills/researcher/facets/chemical-engineering.md) |
+| 282 | ✓ | [`skills/researcher/facets/chemistry.md`](skills/researcher/facets/chemistry.md) |
+| 283 | ✓ | [`skills/researcher/facets/citation-data.md`](skills/researcher/facets/citation-data.md) |
+| 284 | ✓ | [`skills/researcher/facets/climate-and-oceans.md`](skills/researcher/facets/climate-and-oceans.md) |
+| 285 | ✓ | [`skills/researcher/facets/clinical-treatment.md`](skills/researcher/facets/clinical-treatment.md) |
+| 286 | ✓ | [`skills/researcher/facets/communication-and-media.md`](skills/researcher/facets/communication-and-media.md) |
+| 287 | ✓ | [`skills/researcher/facets/computer-security.md`](skills/researcher/facets/computer-security.md) |
+| 288 | ✓ | [`skills/researcher/facets/computer-systems.md`](skills/researcher/facets/computer-systems.md) |
+| 289 | ✓ | [`skills/researcher/facets/diagnosis-and-prognosis.md`](skills/researcher/facets/diagnosis-and-prognosis.md) |
+| 290 | ✓ | [`skills/researcher/facets/ecology.md`](skills/researcher/facets/ecology.md) |
+| 291 | ✓ | [`skills/researcher/facets/economics.md`](skills/researcher/facets/economics.md) |
+| 292 | ✓ | [`skills/researcher/facets/education.md`](skills/researcher/facets/education.md) |
+| 293 | ✓ | [`skills/researcher/facets/electrical-engineering.md`](skills/researcher/facets/electrical-engineering.md) |
+| 294 | ✓ | [`skills/researcher/facets/energy-systems.md`](skills/researcher/facets/energy-systems.md) |
+| 295 | ✓ | [`skills/researcher/facets/environmental-science.md`](skills/researcher/facets/environmental-science.md) |
+| 296 | ✓ | [`skills/researcher/facets/epidemiology.md`](skills/researcher/facets/epidemiology.md) |
+| 297 | ✓ | [`skills/researcher/facets/evolution.md`](skills/researcher/facets/evolution.md) |
+| 298 | ✓ | [`skills/researcher/facets/finance.md`](skills/researcher/facets/finance.md) |
+| 299 | ✓ | [`skills/researcher/facets/fisheries.md`](skills/researcher/facets/fisheries.md) |
+| 300 | ✓ | [`skills/researcher/facets/food-science.md`](skills/researcher/facets/food-science.md) |
+| 301 | ✓ | [`skills/researcher/facets/genomics.md`](skills/researcher/facets/genomics.md) |
+| 302 | ✓ | [`skills/researcher/facets/geography.md`](skills/researcher/facets/geography.md) |
+| 303 | ✓ | [`skills/researcher/facets/geology.md`](skills/researcher/facets/geology.md) |
+| 304 | ✓ | [`skills/researcher/facets/health-services.md`](skills/researcher/facets/health-services.md) |
+| 305 | ✓ | [`skills/researcher/facets/history.md`](skills/researcher/facets/history.md) |
+| 306 | ✓ | [`skills/researcher/facets/human-computer-interaction.md`](skills/researcher/facets/human-computer-interaction.md) |
+| 307 | ✓ | [`skills/researcher/facets/human-physiology.md`](skills/researcher/facets/human-physiology.md) |
+| 308 | ✓ | [`skills/researcher/facets/indigenous-peoples.md`](skills/researcher/facets/indigenous-peoples.md) |
+| 309 | ✓ | [`skills/researcher/facets/life-cycle-assessment.md`](skills/researcher/facets/life-cycle-assessment.md) |
+| 310 | ✓ | [`skills/researcher/facets/linguistics.md`](skills/researcher/facets/linguistics.md) |
+| 311 | ✓ | [`skills/researcher/facets/machine-learning.md`](skills/researcher/facets/machine-learning.md) |
+| 312 | ✓ | [`skills/researcher/facets/management.md`](skills/researcher/facets/management.md) |
+| 313 | ✓ | [`skills/researcher/facets/materials-science.md`](skills/researcher/facets/materials-science.md) |
+| 314 | ✓ | [`skills/researcher/facets/mathematics.md`](skills/researcher/facets/mathematics.md) |
+| 315 | ✓ | [`skills/researcher/facets/mechanical-engineering.md`](skills/researcher/facets/mechanical-engineering.md) |
+| 316 | ✓ | [`skills/researcher/facets/microbiology.md`](skills/researcher/facets/microbiology.md) |
+| 317 | ✓ | [`skills/researcher/facets/molecular-biology.md`](skills/researcher/facets/molecular-biology.md) |
+| 318 | ✓ | [`skills/researcher/facets/natural-experiments.md`](skills/researcher/facets/natural-experiments.md) |
+| 319 | ✓ | [`skills/researcher/facets/neuroscience.md`](skills/researcher/facets/neuroscience.md) |
+| 320 | ✓ | [`skills/researcher/facets/nutrition.md`](skills/researcher/facets/nutrition.md) |
+| 321 | ✓ | [`skills/researcher/facets/online-platform-data.md`](skills/researcher/facets/online-platform-data.md) |
+| 322 | ✓ | [`skills/researcher/facets/physics.md`](skills/researcher/facets/physics.md) |
+| 323 | ✓ | [`skills/researcher/facets/plant-biology.md`](skills/researcher/facets/plant-biology.md) |
+| 324 | ✓ | [`skills/researcher/facets/political-science.md`](skills/researcher/facets/political-science.md) |
+| 325 | ✓ | [`skills/researcher/facets/preclinical-research.md`](skills/researcher/facets/preclinical-research.md) |
+| 326 | ✓ | [`skills/researcher/facets/psychology-and-behavior.md`](skills/researcher/facets/psychology-and-behavior.md) |
+| 327 | ✓ | [`skills/researcher/facets/robotics.md`](skills/researcher/facets/robotics.md) |
+| 328 | ✓ | [`skills/researcher/facets/sociology.md`](skills/researcher/facets/sociology.md) |
+| 329 | ✓ | [`skills/researcher/facets/software-engineering.md`](skills/researcher/facets/software-engineering.md) |
+| 330 | ✓ | [`skills/researcher/facets/spatial-data.md`](skills/researcher/facets/spatial-data.md) |
+| 331 | ✓ | [`skills/researcher/facets/statistical-methods.md`](skills/researcher/facets/statistical-methods.md) |
+| 332 | ✓ | [`skills/researcher/facets/surveys.md`](skills/researcher/facets/surveys.md) |
+| 333 | ✓ | [`skills/researcher/facets/text-as-data.md`](skills/researcher/facets/text-as-data.md) |
+| 334 | ✓ | [`skills/researcher/guides/computational-experiments.md`](skills/researcher/guides/computational-experiments.md) |
+| 335 | ✓ | [`skills/researcher/guides/data-preparation.md`](skills/researcher/guides/data-preparation.md) |
+| 336 | ✓ | [`skills/researcher/guides/evidence-synthesis.md`](skills/researcher/guides/evidence-synthesis.md) |
+| 337 | ✓ | [`skills/researcher/guides/external-studies.md`](skills/researcher/guides/external-studies.md) |
+| 338 | ✓ | [`skills/researcher/guides/figures-and-tables.md`](skills/researcher/guides/figures-and-tables.md) |
+| 339 | ✓ | [`skills/researcher/guides/literature-search.md`](skills/researcher/guides/literature-search.md) |
+| 340 | ✓ | [`skills/researcher/guides/manuscript-structure.md`](skills/researcher/guides/manuscript-structure.md) |
+| 341 | ✓ | [`skills/researcher/guides/mathematical-argument.md`](skills/researcher/guides/mathematical-argument.md) |
+| 342 | ✓ | [`skills/researcher/guides/peer-review-reports.md`](skills/researcher/guides/peer-review-reports.md) |
+| 343 | ✓ | [`skills/researcher/guides/qualitative-analysis.md`](skills/researcher/guides/qualitative-analysis.md) |
+| 344 | ✓ | [`skills/researcher/guides/question-development.md`](skills/researcher/guides/question-development.md) |
+| 345 | ✓ | [`skills/researcher/guides/reported-number-checks.md`](skills/researcher/guides/reported-number-checks.md) |
+| 346 | ✓ | [`skills/researcher/guides/reporting-guidelines.md`](skills/researcher/guides/reporting-guidelines.md) |
+| 347 | ✓ | [`skills/researcher/guides/reproducible-materials.md`](skills/researcher/guides/reproducible-materials.md) |
+| 348 | ✓ | [`skills/researcher/guides/result-reproduction.md`](skills/researcher/guides/result-reproduction.md) |
+| 349 | ✓ | [`skills/researcher/guides/review-confidentiality.md`](skills/researcher/guides/review-confidentiality.md) |
+| 350 | ✓ | [`skills/researcher/guides/scientific-prose.md`](skills/researcher/guides/scientific-prose.md) |
+| 351 | ✓ | [`skills/researcher/guides/source-appraisal.md`](skills/researcher/guides/source-appraisal.md) |
+| 352 | ✓ | [`skills/researcher/guides/statistical-analysis.md`](skills/researcher/guides/statistical-analysis.md) |
+| 353 | ✓ | [`skills/researcher/guides/study-design.md`](skills/researcher/guides/study-design.md) |
+| 354 | ✓ | [`skills/researcher/guides/submission-requirements.md`](skills/researcher/guides/submission-requirements.md) |
+| 355 | ✓ | [`skills/researcher/knowledge/author-supplied-facts.md`](skills/researcher/knowledge/author-supplied-facts.md) |
+| 356 | ✓ | [`skills/researcher/knowledge/contribution.md`](skills/researcher/knowledge/contribution.md) |
+| 357 | ✓ | [`skills/researcher/knowledge/kinds-of-evidence.md`](skills/researcher/knowledge/kinds-of-evidence.md) |
+| 358 | ✓ | [`skills/researcher/knowledge/novelty.md`](skills/researcher/knowledge/novelty.md) |
+| 359 | ✓ | [`skills/researcher/knowledge/research-accounts.md`](skills/researcher/knowledge/research-accounts.md) |
+| 360 | ✓ | [`skills/researcher/knowledge/research-frame.md`](skills/researcher/knowledge/research-frame.md) |
+| 361 | ✓ | [`skills/researcher/principles/authority-before-effect.md`](skills/researcher/principles/authority-before-effect.md) |
+| 362 | ✓ | [`skills/researcher/principles/bounded-delegation.md`](skills/researcher/principles/bounded-delegation.md) |
+| 363 | ✓ | [`skills/researcher/principles/cited-sources.md`](skills/researcher/principles/cited-sources.md) |
+| 364 | ✓ | [`skills/researcher/principles/claim-status.md`](skills/researcher/principles/claim-status.md) |
+| 365 | ✓ | [`skills/researcher/principles/complete-enumeration.md`](skills/researcher/principles/complete-enumeration.md) |
+| 366 | ✓ | [`skills/researcher/principles/completion-evidence.md`](skills/researcher/principles/completion-evidence.md) |
+| 367 | ✓ | [`skills/researcher/principles/coordinating-delegated-work.md`](skills/researcher/principles/coordinating-delegated-work.md) |
+| 368 | ✓ | [`skills/researcher/principles/dangerous-capability.md`](skills/researcher/principles/dangerous-capability.md) |
+| 369 | ✓ | [`skills/researcher/principles/decision-provenance.md`](skills/researcher/principles/decision-provenance.md) |
+| 370 | ✓ | [`skills/researcher/principles/decision-relevant-questions.md`](skills/researcher/principles/decision-relevant-questions.md) |
+| 371 | ✓ | [`skills/researcher/principles/durable-state.md`](skills/researcher/principles/durable-state.md) |
+| 372 | ✓ | [`skills/researcher/principles/instruction-authority.md`](skills/researcher/principles/instruction-authority.md) |
+| 373 | ✓ | [`skills/researcher/principles/proportionate-effort.md`](skills/researcher/principles/proportionate-effort.md) |
+| 374 | ✓ | [`skills/researcher/principles/reader-first-reporting.md`](skills/researcher/principles/reader-first-reporting.md) |
+| 375 | ✓ | [`skills/researcher/principles/research-ethics.md`](skills/researcher/principles/research-ethics.md) |
+| 376 | ✓ | [`skills/researcher/principles/research-record.md`](skills/researcher/principles/research-record.md) |
+| 377 | ✓ | [`skills/researcher/principles/resumable-stopping.md`](skills/researcher/principles/resumable-stopping.md) |
+| 378 | ✓ | [`skills/researcher/principles/rules-in-force.md`](skills/researcher/principles/rules-in-force.md) |
+| 379 | ✓ | [`skills/researcher/principles/running-research-code.md`](skills/researcher/principles/running-research-code.md) |
+| 380 | ✓ | [`skills/researcher/principles/safety-findings.md`](skills/researcher/principles/safety-findings.md) |
+| 381 | ✓ | [`skills/researcher/principles/scientific-claims.md`](skills/researcher/principles/scientific-claims.md) |
+| 382 | ✓ | [`skills/researcher/principles/self-standing-artifacts.md`](skills/researcher/principles/self-standing-artifacts.md) |
+| 383 | ✓ | [`skills/researcher/principles/sensitive-material.md`](skills/researcher/principles/sensitive-material.md) |
+| 384 | ✓ | [`skills/researcher/principles/source-authority.md`](skills/researcher/principles/source-authority.md) |
+| 385 | ✓ | [`skills/researcher/README.md`](skills/researcher/README.md) |
+| 386 | ✓ | [`skills/researcher/skill.yaml`](skills/researcher/skill.yaml) |
+| 387 | ✓ | [`skills/researcher/tasks/analyze-data.md`](skills/researcher/tasks/analyze-data.md) |
+| 388 | ✓ | [`skills/researcher/tasks/answer-reviewers.md`](skills/researcher/tasks/answer-reviewers.md) |
+| 389 | ✓ | [`skills/researcher/tasks/conduct-research.md`](skills/researcher/tasks/conduct-research.md) |
+| 390 | ✓ | [`skills/researcher/tasks/plan-research-work.md`](skills/researcher/tasks/plan-research-work.md) |
+| 391 | ✓ | [`skills/researcher/tasks/plan-study.md`](skills/researcher/tasks/plan-study.md) |
+| 392 | ✓ | [`skills/researcher/tasks/review-literature.md`](skills/researcher/tasks/review-literature.md) |
+| 393 | ✓ | [`skills/researcher/tasks/suggest-questions.md`](skills/researcher/tasks/suggest-questions.md) |
+| 394 | ✓ | [`skills/researcher/tasks/verify-research.md`](skills/researcher/tasks/verify-research.md) |
+| 395 | ✓ | [`skills/researcher/tasks/write-manuscript.md`](skills/researcher/tasks/write-manuscript.md) |
+| 396 | ✓ | [`trials/AGENTS.md`](trials/AGENTS.md) |
+| 397 | ✓ | [`trials/fixtures/coder/timeline-lookup/CHANGELOG.md`](trials/fixtures/coder/timeline-lookup/CHANGELOG.md) |
 
 ---
 

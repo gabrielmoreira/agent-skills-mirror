@@ -194,7 +194,7 @@ agent makes media for a published artifact on the computer it was published from
 ([Hosting](../docs/hosting.md#pages-and-editors-that-make-media)).
 
 For an existing local doc, agents check `send_targets` in `Artifact {action: "read", url}` before looking for another tool.
-This lists compatible WeChat, Feishu, Google Docs and custom targets ([Sending a doc](../docs/send.md), [for
+This lists compatible WeChat, Feishu, Google Docs, blog and custom targets ([Sending a doc](../docs/send.md), [for
 agents](../docs/agent-guide.md#sending-a-doc-to-another-service-send)). `Artifact {action: "call", url, name: "send", args: {}}`
 lists the fields. Passing the target's `to` in `args` sends the doc. At any access level, agents can save WeChat
 drafts without publishing. Other targets require **Let agents send here**, `sharing` or `full` access. Otherwise
@@ -302,7 +302,7 @@ and you run `update`.
 |---|---|---|
 | Claude Code, Codex (also the `codex` inside the ChatGPT desktop app), GitHub Copilot CLI, Grok Build | Through the app's own command line (`claude plugin …`, `codex plugin …`, `copilot plugin …`, `grok plugin …`), from a marketplace folder Open Artifacts keeps in `<home>/agent-plugins/` | Claude Code: `/reload-plugins` or a new session. Codex: restart it, and approve the plugin's hooks in `/hooks` after every update. Copilot CLI: a new session or `/restart`. Grok Build: a new session |
 | Cursor, Antigravity | The plugin folder is copied into the app's own plugin folder (`~/.cursor/plugins/local/open-artifacts`, `~/.gemini/config/plugins/open-artifacts`) | Cursor: **Developer: Reload Window**. Antigravity: restart it; its first Open Artifacts tool call asks for permission once |
-| Hermes Agent | `~/.hermes/plugins/open-artifacts` becomes a link (a junction on Windows) to `<home>/agent-plugins/hermes`; the skill is rendered into `~/.hermes/skills/open-artifacts` by the runtime the plugin carries (`node …/open-artifacts.mjs skill install --harness hermes`); then `hermes plugins enable open-artifacts` and `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. An update replaces the folder the link leads to and renders the skill again | If you share a gateway, [check the account settings](hermes/README.md#upgrade) first. Restart Hermes (`hermes gateway restart` for the gateway) or start a new session. To let pages ask for a model by name, run `hermes plugins enable open-artifacts` in a terminal and grant `llm.model_override` |
+| Hermes Agent | `~/.hermes/plugins/open-artifacts` becomes a link (a junction on Windows) to `<home>/agent-plugins/hermes`; the skill is rendered into `~/.hermes/skills/open-artifacts` by the runtime the plugin carries (`node …/open-artifacts.mjs skill install --harness hermes --form entry`); then `hermes plugins enable open-artifacts` and `hermes config set plugins.entries.open-artifacts.allow_gateway_injection true`. An update replaces the folder the link leads to and renders the skill again | If you share a gateway, [check the account settings](hermes/README.md#upgrade) first. Restart Hermes (`hermes gateway restart` for the gateway) or start a new session. To let pages ask for a model by name, run `hermes plugins enable open-artifacts` in a terminal and grant `llm.model_override` |
 | Devin | `devin plugins install --local -y <home>/agent-plugins/devin` (Devin reads the folder, so an update replaces it). Signed out, it stops with `sign_in_first`: run `devin auth login` first | A new session |
 | WorkBuddy (macOS) | The app's own command line, `WorkBuddy AI.app/Contents/Resources/app.asar.unpacked/cli/bin/codebuddy`, run with `CODEBUDDY_FORCE_LITE_WB_BUNDLE=1` and `CODEBUDDY_CONFIG_DIR=~/.workbuddy-ai`: `plugin marketplace add <home>/agent-plugins`, then `plugin install open-artifacts@open-artifacts --scope user`; an update runs `plugin update`. Only the command line inside the app is used: a `codebuddy` on PATH is CodeBuddy Code itself, with its own folder (`~/.codebuddy`). Signed out of WorkBuddy, it stops with `app_signed_out`: open the app and sign in first. On Windows and Linux, the steps by hand (`agents guide workbuddy`) | A new task |
 | Kimi Work (macOS) | The app's own command line, `Kimi.app/Contents/Resources/resources/daimon-bundle/bin/kimi-daimon`, run with `DAIMON_BUNDLE_NODE_BIN` set to the Node.js the app carries (`…/resources/runtime/node`): `kimi-plugin register-personal <home>/agent-plugins/kimi --share-dir <share> --json` registers the folder in Kimi Work's Personal plugins, without installing it. `<share>` is `KIMI_SHARE_DIR`, else the one Kimi Work's `daimon-storage.json` names, else `~/Library/Application Support/kimi-desktop/daimon-share`. `install` and `update` both run it (an update assembles the folder again first); there is no `uninstall`. It needs no sign-in, and Kimi Work need not be running. Only the command line inside the app is used: a `kimi` on PATH is Kimi Code's own (`OPEN_ARTIFACTS_KIMI_BIN` names another `kimi-daimon`). On other systems Kimi Work is not looked for | In Kimi Work, **Plugins**, the **Personal** tab: install **Open Artifacts** (+), or after an update click **Update** (while a chat runs, Kimi Work defers it); chats use it without a restart. To remove it: uninstall it there, then **Delete** |
@@ -544,7 +544,8 @@ but WorkBuddy's and Kimi Work's, which carry it at their root (`SKILL.md`, `scri
 `.codebuddy-plugin/` or `kimi.plugin.json`): WorkBuddy loads every `SKILL.md` under a plugin's `skills/`, nested ones
 too, which would make the type skills in the skill's `vendor/artifact-types/` skills of the plugin, and at the root it
 loads `SKILL.md` alone; Kimi Work takes the root `SKILL.md` as a plugin's only skill when its manifest names no
-`skills`. `dist/plugins/kimi/` is in no marketplace file: Kimi Work registers a plugin folder in its Personal plugins
+`skills`. A plugin that gives its app the tools has a short `SKILL.md`
+([The skill, in steps too](#when-a-session-gets-the-tools)). `dist/plugins/kimi/` is in no marketplace file: Kimi Work registers a plugin folder in its Personal plugins
 instead. The skill folder, like
 every runtime folder built here, also has `scripts/open-artifact.mjs` and `vendor/open-artifact.mjs` (small files that
 run the new entry and bundle) and the `openArtifact.protocols` field beside `openArtifacts.protocols`: an
@@ -613,7 +614,7 @@ hook events, `type: "command"` and a timeout of 1 to 10 seconds; each skill's `n
 `build-skill.mjs` checks the copy the skill carries in `vendor/agent-plugins/minimax/`, which `agents install minimax`
 copies whole, the same way. It is in no marketplace file and goes to no repository: it is in `open-artifacts-minimax.zip`.
 
-`trae/` (Trae) carries the whole skill, runtime included, in `skills/open-artifacts/`: Trae loads only the skills right in
+`trae/` (Trae) carries the skill, runtime included, in `skills/open-artifacts/`: Trae loads only the skills right in
 `skills/`, and has no limit on a plugin's size that we met. Its manifest, `.trae-plugin/plugin.json`, names the MCP file by
 its path (`"./.mcp.json"`; Trae does not load a plugin whose servers are written in the manifest) and no hooks, since
 Trae takes none from a plugin. The MCP server runs with `--no-workspace` and no `${workspaceFolder}`: Trae does not start
@@ -736,7 +737,9 @@ told it may write the Open Artifacts folder. The whole of it, with what was meas
   the computer's runtime with the same arguments (for the hooks too; a hook never downloads one), and the server is
   started with `--no-workspace` (below).
   The `--harness` it names wins over the session variables of other agent apps (`CLAUDECODE`, `CODEX_THREAD_ID`), which
-  an app started from inside another agent's session inherits.
+  an app started from inside another agent's session inherits. The tools and the instructions come with short texts
+  ([below](#when-a-session-gets-the-tools)). With `--harness codex` the instructions begin with a still shorter text
+  that is whole where Codex cuts them.
 - With MCP Apps, [Claude Desktop](claude-code/README.md#claude-desktop) (chat and Claude Code sessions), [Codex Desktop](codex/README.md#the-card-in-the-conversation)
   and the [GitHub Copilot desktop app](copilot/README.md#github-copilot-desktop-app) share a read-only preview card.
   [OpenCode Desktop](opencode/README.md#optional-preview-cards-in-opencode-desktop) adds it alongside the native
@@ -824,6 +827,87 @@ passes on). `pluginOff` in the kit reads it.
   passes on nothing of the kind, so its MCP server does not see the switch.
 
 A new plugin with code of its own checks `pluginOff()` before it registers anything.
+
+### When a session gets the tools
+
+What Open Artifacts says about itself is in every request of a session, whether it makes an artifact or not. Said in
+full, the three tools and their instructions are about 29,000 characters. So every plugin loads them in steps, as a
+skill does: when to make an artifact and how to begin is always there, how to go on comes with the artifact, and a rarer
+action explains itself when it is asked. There are three ways, by what the app can do.
+
+**Short texts, in every plugin.** The three tools are there from the start, with the same names, actions and arguments,
+and with about 10,000 characters of text (`packages/protocol/src/short-tools.ts`). The details come when there is
+something to do with them:
+
+| What the agent needs to know | Where it comes from |
+| --- | --- |
+| How to make an artifact of a type | the `steps` that `quickstart` answers, and the type's instructions in the create result |
+| How to answer a comment or a request | the message it arrives in |
+| What an action takes | `{action: "help", name: "<action>"}`, which every one of the three tools answers |
+| What it needs only sometimes: marks and pictures in comments, sharing, sites, folders, imports, sessions, plugins | `Artifact {action: "help", name: "<topic>"}`; the `steps`, the skill and `help` without a name list the nine topics |
+| What a refused call should have been | the `fix` in its answer |
+| How to begin, when the person types `/open-artifacts` | the `open-artifacts` skill |
+
+The instructions of a type come with every artifact created. An agent that makes several of one type in a session can say
+`have_instructions: true` on the later creates: the daemon leaves them out when it did send them to that session.
+
+The list of tools never changes in a session, so the app has to support nothing for this. Many apps read an MCP server's
+list once: a server that added its tools later would leave their model without them.
+
+**The skill, in steps too.** Typing `/open-artifacts` loads the skill's `SKILL.md`. The whole one, about 26,000
+characters, repeats what `quickstart` answers, so a plugin that gives its app the tools carries the entry form, under
+4,000: how to call the tools, `quickstart` first, and where the rest is. That is every plugin whose harness profile names
+the MCP server it starts (`mcp`), and those that register the tools themselves (`hermes/`, `pi/`, `omp/`, `opencode/`,
+`dsh/`). The whole form stays where the skill is all the agent has: `skills/open-artifacts/` itself, the copies
+`agents skill install` makes, and the light plugins (`doubao/`, `grok-bot/`, `minimax/`, `gemini/`), and in `chatgpt/`,
+whose connector a person adds by hand. `packages/daemon/src/plugin-skill.ts` decides it when a plugin is built or
+assembled. The skill's `reference/`, `scripts/` and `vendor/` are the same in all of them.
+
+The skill's description is in every request too. In `claude-code/` and `codex/` it is a short one (450 characters
+instead of about 1,000), as those two apps also give their model the MCP server's instructions, which say when to make an
+artifact.
+
+`node scripts/token-budget.mjs` prints the size of each of these texts beside its limit.
+
+**Lean tools, where the app sends its model every tool whole.** Many apps give their model a tool's text only once it
+looks for the tool (Claude Code, Codex, Cursor). `hermes/` and `copilot/` carry all of them in every request, so theirs
+are smaller still, about 3,800 characters with the instructions (`packages/protocol/src/lean-tools.ts`; the harness's
+profile says [`leanTools`](../docs/spec/profile.md)). The names and the actions are the same. The arguments of the
+everyday actions are declared; any other goes in `args`, or beside `action`, and `help` says which there are.
+
+**One small tool first, where the app can add tools later.** `pi/`, `omp/`, `opencode/` and `dsh/` give the model the
+tools themselves. Their sessions start with about 1,000 characters, a text (`onDemandPrompt`) and the tool
+`open_artifacts`, and get the three tools with their instructions when they first need them. The rules they share are in
+`packages/protocol/src/on-demand.ts`:
+
+- `/open-artifacts`, an `open-artifacts://` address, and a comment or a request from a page have the tools in their own
+  request. The model asks for them with `open_artifacts`.
+- Once a session has them it keeps them, also when it is resumed or forked.
+- A session that may not use the artifact tools gets neither the text nor `open_artifacts`.
+
+It costs one more request when the model asks by itself. When the tools come after a session's first message, a model that
+takes no new tools in the middle of a session reads what it had cached of it again, once. In DeepSeek Harness' `ptc`
+preset that would be the declarations of all of the app's tools, so such a session has the lean tools from its start
+([DSH](dsh/README.md#when-a-session-gets-the-tools)).
+
+**The command always makes one.** `/open-artifacts <type or template> …` ends in an artifact, however small the request.
+Every text above says so first, and so does the skill. Some apps send the command to the model as it was typed, without
+the skill's text (Copilot CLI with `-p`, Codex). There the prompt hook adds a line that says what was typed and which
+call to make first (`packages/daemon/src/typed-command.ts`), for a message that begins with the command.
+
+To have the whole texts from a session's start, set `OPEN_ARTIFACTS_LOADING=always` in the environment the app is started
+with. A plugin's own setting comes before it:
+
+| Plugin | Its own setting |
+| --- | --- |
+| `pi/`, `omp/` | `openArtifacts({ loading })` in an extension of your own |
+| `opencode/` | the plugin option `loading` |
+| `dsh/` | `loading` in the plugin's configuration |
+
+`toolLoading` in the kit reads both. `open-artifacts mcp` passes the variable on to the daemon, where the app passes it on
+to its MCP servers (`cursor/mcp.json` and `grok/.mcp.json` name it; Codex passes on nothing of the kind). Codex gets the short texts with `always` too: it cuts longer ones. A [site](../docs/connecting-agents.md)'s
+own MCP server gives the whole texts: its `quickstart` answers no steps, and no skill comes with it. Its `help` has the
+topics that apply there: `comments`, `changing`, `sharing` and `embedding`.
 
 ## What was checked
 

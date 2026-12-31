@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 160 file(s) materialized.
+Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 197 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 16
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 160 |
+| Files         | 197 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -185,51 +185,88 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 113 | ✓ | [`.agents/skills/mechanical-refactor-verify/SKILL.md`](.agents/skills/mechanical-refactor-verify/SKILL.md) |
 | 114 | ✓ | [`.agents/skills/mechanical-refactor-verify/spec-reproduction-cli.md`](.agents/skills/mechanical-refactor-verify/spec-reproduction-cli.md) |
 | 115 | ✓ | [`.agents/skills/mechanical-refactor-verify/spec-reproduction-utils.md`](.agents/skills/mechanical-refactor-verify/spec-reproduction-utils.md) |
-| 116 | ✓ | [`.agents/skills/processor-mm-parity/SKILL.md`](.agents/skills/processor-mm-parity/SKILL.md) |
-| 117 | ✓ | [`.agents/skills/processor-model-parity/SKILL.md`](.agents/skills/processor-model-parity/SKILL.md) |
-| 118 | ✓ | [`.agents/skills/rerun-test/SKILL.md`](.agents/skills/rerun-test/SKILL.md) |
-| 119 | ✓ | [`.agents/skills/sglang-bisect-ci-regression/SKILL.md`](.agents/skills/sglang-bisect-ci-regression/SKILL.md) |
-| 120 | ✓ | [`.agents/skills/sglang-cherrypick/scripts/cherrypick.sh`](.agents/skills/sglang-cherrypick/scripts/cherrypick.sh) |
-| 121 | ✓ | [`.agents/skills/sglang-cherrypick/SKILL.md`](.agents/skills/sglang-cherrypick/SKILL.md) |
-| 122 | ✓ | [`.agents/skills/sglang-multi-graph-check/references/cli.md`](.agents/skills/sglang-multi-graph-check/references/cli.md) |
-| 123 | ✓ | [`.agents/skills/sglang-multi-graph-check/SKILL.md`](.agents/skills/sglang-multi-graph-check/SKILL.md) |
-| 124 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/case-studies.md`](.agents/skills/sglang-prod-incident-triage/references/case-studies.md) |
-| 125 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/decision-tree.md`](.agents/skills/sglang-prod-incident-triage/references/decision-tree.md) |
-| 126 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/endpoints-and-signals.md`](.agents/skills/sglang-prod-incident-triage/references/endpoints-and-signals.md) |
-| 127 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/replay-trace-profile.md`](.agents/skills/sglang-prod-incident-triage/references/replay-trace-profile.md) |
-| 128 | ✓ | [`.agents/skills/sglang-prod-incident-triage/scripts/incident_artifact_tool.py`](.agents/skills/sglang-prod-incident-triage/scripts/incident_artifact_tool.py) |
-| 129 | ✓ | [`.agents/skills/sglang-prod-incident-triage/scripts/replay_trusted_request_dump.py`](.agents/skills/sglang-prod-incident-triage/scripts/replay_trusted_request_dump.py) |
-| 130 | ✓ | [`.agents/skills/sglang-prod-incident-triage/SKILL.md`](.agents/skills/sglang-prod-incident-triage/SKILL.md) |
-| 131 | ✓ | [`.agents/skills/sglang-runtime-context/references/resolution-and-overrides.md`](.agents/skills/sglang-runtime-context/references/resolution-and-overrides.md) |
-| 132 | ✓ | [`.agents/skills/sglang-runtime-context/references/testing-and-pitfalls.md`](.agents/skills/sglang-runtime-context/references/testing-and-pitfalls.md) |
-| 133 | ✓ | [`.agents/skills/sglang-runtime-context/SKILL.md`](.agents/skills/sglang-runtime-context/SKILL.md) |
-| 134 | ✓ | [`.agents/skills/simplify-pr/SKILL.md`](.agents/skills/simplify-pr/SKILL.md) |
-| 135 | ✓ | [`.agents/skills/speculative-naming/SKILL.md`](.agents/skills/speculative-naming/SKILL.md) |
-| 136 | ✓ | [`.agents/skills/write-sglang-test/SKILL.md`](.agents/skills/write-sglang-test/SKILL.md) |
-| 137 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 138 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 139 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
-| 140 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md) |
-| 141 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md) |
-| 142 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md) |
-| 143 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md) |
-| 144 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md) |
-| 145 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md) |
-| 146 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md) |
-| 147 | ✓ | [`python/sglang/multimodal_gen/.claude/CLAUDE.md`](python/sglang/multimodal_gen/.claude/CLAUDE.md) |
-| 148 | ✓ | [`python/sglang/multimodal_gen/AGENTS.md`](python/sglang/multimodal_gen/AGENTS.md) |
-| 149 | → | [`.claude/rules/comment-style.md`](.claude/rules/comment-style.md) |
-| 150 | → | [`.claude/rules/cookbook-first.md`](.claude/rules/cookbook-first.md) |
-| 151 | → | [`.claude/rules/forward-batch-init-new-purity.md`](.claude/rules/forward-batch-init-new-purity.md) |
-| 152 | → | [`.claude/rules/general-code-style.md`](.claude/rules/general-code-style.md) |
-| 153 | → | [`.claude/rules/kernel-benchmark.md`](.claude/rules/kernel-benchmark.md) |
-| 154 | → | [`.claude/rules/modify-component-must-read.md`](.claude/rules/modify-component-must-read.md) |
-| 155 | → | [`.claude/rules/no-dataclasses.md`](.claude/rules/no-dataclasses.md) |
-| 156 | → | [`.claude/rules/no-getattr-defensive.md`](.claude/rules/no-getattr-defensive.md) |
-| 157 | → | [`.claude/rules/prefer-sgl-eval.md`](.claude/rules/prefer-sgl-eval.md) |
-| 158 | → | [`.claude/rules/schedule-batch-out-of-place-mutation.md`](.claude/rules/schedule-batch-out-of-place-mutation.md) |
-| 159 | → | [`.claude/rules/scripted-runtime.md`](.claude/rules/scripted-runtime.md) |
-| 160 | → | [`.claude/rules/unit-test-admission.md`](.claude/rules/unit-test-admission.md) |
+| 116 | ✓ | [`.agents/skills/npu-model-bringup/.gitattributes`](.agents/skills/npu-model-bringup/.gitattributes) |
+| 117 | ✓ | [`.agents/skills/npu-model-bringup/assets/bench/bench_16k_0k_r0_p0_cc32_rr0_n64.sh`](.agents/skills/npu-model-bringup/assets/bench/bench_16k_0k_r0_p0_cc32_rr0_n64.sh) |
+| 118 | ✓ | [`.agents/skills/npu-model-bringup/assets/bench/bench_16k_1k_r100_p1_cc32_rr0_n64.sh`](.agents/skills/npu-model-bringup/assets/bench/bench_16k_1k_r100_p1_cc32_rr0_n64.sh) |
+| 119 | ✓ | [`.agents/skills/npu-model-bringup/assets/config/e0.example.json`](.agents/skills/npu-model-bringup/assets/config/e0.example.json) |
+| 120 | ✓ | [`.agents/skills/npu-model-bringup/assets/eval/eval_gpqa.sh`](.agents/skills/npu-model-bringup/assets/eval/eval_gpqa.sh) |
+| 121 | ✓ | [`.agents/skills/npu-model-bringup/assets/profile/profile.sh`](.agents/skills/npu-model-bringup/assets/profile/profile.sh) |
+| 122 | ✓ | [`.agents/skills/npu-model-bringup/assets/serve/serve.sh`](.agents/skills/npu-model-bringup/assets/serve/serve.sh) |
+| 123 | ✓ | [`.agents/skills/npu-model-bringup/references/adaptation.md`](.agents/skills/npu-model-bringup/references/adaptation.md) |
+| 124 | ✓ | [`.agents/skills/npu-model-bringup/references/environment.md`](.agents/skills/npu-model-bringup/references/environment.md) |
+| 125 | ✓ | [`.agents/skills/npu-model-bringup/references/gates.md`](.agents/skills/npu-model-bringup/references/gates.md) |
+| 126 | ✓ | [`.agents/skills/npu-model-bringup/references/measurement.md`](.agents/skills/npu-model-bringup/references/measurement.md) |
+| 127 | ✓ | [`.agents/skills/npu-model-bringup/references/model-contract.md`](.agents/skills/npu-model-bringup/references/model-contract.md) |
+| 128 | ✓ | [`.agents/skills/npu-model-bringup/references/operator-catalog.md`](.agents/skills/npu-model-bringup/references/operator-catalog.md) |
+| 129 | ✓ | [`.agents/skills/npu-model-bringup/references/performance-tuning.md`](.agents/skills/npu-model-bringup/references/performance-tuning.md) |
+| 130 | ✓ | [`.agents/skills/npu-model-bringup/references/precision-debugging.md`](.agents/skills/npu-model-bringup/references/precision-debugging.md) |
+| 131 | ✓ | [`.agents/skills/npu-model-bringup/references/profiling.md`](.agents/skills/npu-model-bringup/references/profiling.md) |
+| 132 | ✓ | [`.agents/skills/npu-model-bringup/references/runtime-debugging.md`](.agents/skills/npu-model-bringup/references/runtime-debugging.md) |
+| 133 | ✓ | [`.agents/skills/npu-model-bringup/references/state-templates.md`](.agents/skills/npu-model-bringup/references/state-templates.md) |
+| 134 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/bootstrap.sh`](.agents/skills/npu-model-bringup/scripts/e0/bootstrap.sh) |
+| 135 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/create_container.sh`](.agents/skills/npu-model-bringup/scripts/e0/create_container.sh) |
+| 136 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/e0_bootstrap.py`](.agents/skills/npu-model-bringup/scripts/e0/e0_bootstrap.py) |
+| 137 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/install_mindie.sh`](.agents/skills/npu-model-bringup/scripts/e0/install_mindie.sh) |
+| 138 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/prepare_accuracy.py`](.agents/skills/npu-model-bringup/scripts/e0/prepare_accuracy.py) |
+| 139 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/prepare_aisbench.sh`](.agents/skills/npu-model-bringup/scripts/e0/prepare_aisbench.sh) |
+| 140 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/prepare_kb.sh`](.agents/skills/npu-model-bringup/scripts/e0/prepare_kb.sh) |
+| 141 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/prepare_repos.sh`](.agents/skills/npu-model-bringup/scripts/e0/prepare_repos.sh) |
+| 142 | ✓ | [`.agents/skills/npu-model-bringup/scripts/e0/setup_host.sh`](.agents/skills/npu-model-bringup/scripts/e0/setup_host.sh) |
+| 143 | ✓ | [`.agents/skills/npu-model-bringup/scripts/lookup_prs.py`](.agents/skills/npu-model-bringup/scripts/lookup_prs.py) |
+| 144 | ✓ | [`.agents/skills/npu-model-bringup/scripts/s1/collect.py`](.agents/skills/npu-model-bringup/scripts/s1/collect.py) |
+| 145 | ✓ | [`.agents/skills/npu-model-bringup/scripts/s1/prompts.py`](.agents/skills/npu-model-bringup/scripts/s1/prompts.py) |
+| 146 | ✓ | [`.agents/skills/npu-model-bringup/scripts/s1/weights.py`](.agents/skills/npu-model-bringup/scripts/s1/weights.py) |
+| 147 | ✓ | [`.agents/skills/npu-model-bringup/SKILL.md`](.agents/skills/npu-model-bringup/SKILL.md) |
+| 148 | ✓ | [`.agents/skills/npu-model-bringup/tests/test_e0_handoff.py`](.agents/skills/npu-model-bringup/tests/test_e0_handoff.py) |
+| 149 | ✓ | [`.agents/skills/npu-model-bringup/tests/test_lookup_prs.py`](.agents/skills/npu-model-bringup/tests/test_lookup_prs.py) |
+| 150 | ✓ | [`.agents/skills/npu-model-bringup/tests/test_model_contract.py`](.agents/skills/npu-model-bringup/tests/test_model_contract.py) |
+| 151 | ✓ | [`.agents/skills/npu-model-bringup/tests/test_workflow.py`](.agents/skills/npu-model-bringup/tests/test_workflow.py) |
+| 152 | ✓ | [`.agents/skills/npu-model-bringup/VERSION`](.agents/skills/npu-model-bringup/VERSION) |
+| 153 | ✓ | [`.agents/skills/processor-mm-parity/SKILL.md`](.agents/skills/processor-mm-parity/SKILL.md) |
+| 154 | ✓ | [`.agents/skills/processor-model-parity/SKILL.md`](.agents/skills/processor-model-parity/SKILL.md) |
+| 155 | ✓ | [`.agents/skills/rerun-test/SKILL.md`](.agents/skills/rerun-test/SKILL.md) |
+| 156 | ✓ | [`.agents/skills/sglang-bisect-ci-regression/SKILL.md`](.agents/skills/sglang-bisect-ci-regression/SKILL.md) |
+| 157 | ✓ | [`.agents/skills/sglang-cherrypick/scripts/cherrypick.sh`](.agents/skills/sglang-cherrypick/scripts/cherrypick.sh) |
+| 158 | ✓ | [`.agents/skills/sglang-cherrypick/SKILL.md`](.agents/skills/sglang-cherrypick/SKILL.md) |
+| 159 | ✓ | [`.agents/skills/sglang-multi-graph-check/references/cli.md`](.agents/skills/sglang-multi-graph-check/references/cli.md) |
+| 160 | ✓ | [`.agents/skills/sglang-multi-graph-check/SKILL.md`](.agents/skills/sglang-multi-graph-check/SKILL.md) |
+| 161 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/case-studies.md`](.agents/skills/sglang-prod-incident-triage/references/case-studies.md) |
+| 162 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/decision-tree.md`](.agents/skills/sglang-prod-incident-triage/references/decision-tree.md) |
+| 163 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/endpoints-and-signals.md`](.agents/skills/sglang-prod-incident-triage/references/endpoints-and-signals.md) |
+| 164 | ✓ | [`.agents/skills/sglang-prod-incident-triage/references/replay-trace-profile.md`](.agents/skills/sglang-prod-incident-triage/references/replay-trace-profile.md) |
+| 165 | ✓ | [`.agents/skills/sglang-prod-incident-triage/scripts/incident_artifact_tool.py`](.agents/skills/sglang-prod-incident-triage/scripts/incident_artifact_tool.py) |
+| 166 | ✓ | [`.agents/skills/sglang-prod-incident-triage/scripts/replay_trusted_request_dump.py`](.agents/skills/sglang-prod-incident-triage/scripts/replay_trusted_request_dump.py) |
+| 167 | ✓ | [`.agents/skills/sglang-prod-incident-triage/SKILL.md`](.agents/skills/sglang-prod-incident-triage/SKILL.md) |
+| 168 | ✓ | [`.agents/skills/sglang-runtime-context/references/resolution-and-overrides.md`](.agents/skills/sglang-runtime-context/references/resolution-and-overrides.md) |
+| 169 | ✓ | [`.agents/skills/sglang-runtime-context/references/testing-and-pitfalls.md`](.agents/skills/sglang-runtime-context/references/testing-and-pitfalls.md) |
+| 170 | ✓ | [`.agents/skills/sglang-runtime-context/SKILL.md`](.agents/skills/sglang-runtime-context/SKILL.md) |
+| 171 | ✓ | [`.agents/skills/simplify-pr/SKILL.md`](.agents/skills/simplify-pr/SKILL.md) |
+| 172 | ✓ | [`.agents/skills/speculative-naming/SKILL.md`](.agents/skills/speculative-naming/SKILL.md) |
+| 173 | ✓ | [`.agents/skills/write-sglang-test/SKILL.md`](.agents/skills/write-sglang-test/SKILL.md) |
+| 174 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 175 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 176 | ✓ | [`docs/AGENTS.md`](docs/AGENTS.md) |
+| 177 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/add-diffusion-model/SKILL.md) |
+| 178 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/benchmark-and-profile.md) |
+| 179 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/existing-fast-paths.md) |
+| 180 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-benchmark-profile/SKILL.md) |
+| 181 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-cache-dit/SKILL.md) |
+| 182 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-modelopt-quant/SKILL.md) |
+| 183 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md) |
+| 184 | ✓ | [`python/sglang/multimodal_gen/.claude/CLAUDE.md`](python/sglang/multimodal_gen/.claude/CLAUDE.md) |
+| 185 | ✓ | [`python/sglang/multimodal_gen/AGENTS.md`](python/sglang/multimodal_gen/AGENTS.md) |
+| 186 | → | [`.claude/rules/comment-style.md`](.claude/rules/comment-style.md) |
+| 187 | → | [`.claude/rules/cookbook-first.md`](.claude/rules/cookbook-first.md) |
+| 188 | → | [`.claude/rules/forward-batch-init-new-purity.md`](.claude/rules/forward-batch-init-new-purity.md) |
+| 189 | → | [`.claude/rules/general-code-style.md`](.claude/rules/general-code-style.md) |
+| 190 | → | [`.claude/rules/kernel-benchmark.md`](.claude/rules/kernel-benchmark.md) |
+| 191 | → | [`.claude/rules/modify-component-must-read.md`](.claude/rules/modify-component-must-read.md) |
+| 192 | → | [`.claude/rules/no-dataclasses.md`](.claude/rules/no-dataclasses.md) |
+| 193 | → | [`.claude/rules/no-getattr-defensive.md`](.claude/rules/no-getattr-defensive.md) |
+| 194 | → | [`.claude/rules/prefer-sgl-eval.md`](.claude/rules/prefer-sgl-eval.md) |
+| 195 | → | [`.claude/rules/schedule-batch-out-of-place-mutation.md`](.claude/rules/schedule-batch-out-of-place-mutation.md) |
+| 196 | → | [`.claude/rules/scripted-runtime.md`](.claude/rules/scripted-runtime.md) |
+| 197 | → | [`.claude/rules/unit-test-admission.md`](.claude/rules/unit-test-admission.md) |
 
 ---
 

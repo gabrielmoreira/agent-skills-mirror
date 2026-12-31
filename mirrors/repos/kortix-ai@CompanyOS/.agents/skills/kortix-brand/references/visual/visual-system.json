@@ -20,56 +20,66 @@
       "Blue (--ring / kortix-base) is a signal: focus, links, selection. Never a fill."
     ],
     "semantic": {
-      "background": { "light": "oklch(1 0 0)", "dark": "oklch(15% 0 0)", "hex": ["#ffffff", "#0b0b0b"], "ramp": "canvas", "utility": "bg-background", "mobile": true, "use": "The page itself." },
-      "pane": { "light": "oklch(1 0 0)", "dark": "oklch(0.1543 0 0)", "hex": ["#ffffff", "#0c0c0c"], "ramp": "base", "utility": "bg-pane", "mobile": true, "use": "Content pane inside the app shell." },
+      "background": { "light": "oklch(1 0 0)", "dark": "oklch(15% 0 0)", "mobile_light": "oklch(0.996 0.0018 248)", "mobile_dark": "oklch(0 0 0)", "hex": ["#ffffff", "#0b0b0b"], "ramp": "canvas", "utility": "bg-background", "mobile": true, "use": "The page itself." },
+      "pane": { "light": "oklch(1 0 0)", "dark": "oklch(0.1543 0 0)", "mobile_light": "oklch(0.996 0.0018 248)", "mobile_dark": "oklch(0 0 0)", "hex": ["#ffffff", "#0c0c0c"], "ramp": "base", "utility": "bg-pane", "mobile": true, "use": "Content pane inside the app shell." },
       "surface": {
         "light": "oklch(0.9911 0 0)",
         "dark": "oklch(0.1913 0 0)",
+        "mobile_light": "oklch(0.992 0.002 248)",
+        "mobile_dark": "oklch(0.227 0.004 286)",
         "hex": ["#fcfcfc", "#141414"],
         "ramp": "surface",
         "utility": "bg-surface",
         "mobile": true,
         "use": "Full-bleed shell pane that stands in for the page (settings at side=fullscreen). Never a card, row or panel."
       },
-      "foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-foreground", "mobile": true, "use": "Primary text." },
+      "foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-foreground", "mobile": true, "use": "Primary text." },
       "foreground-strong": { "ref": "foreground", "utility": "text-foreground-strong", "mobile": true, "use": "Alias for title-weight text." },
       "foreground-weak": { "ref": "muted-foreground", "utility": "text-foreground-weak", "mobile": true, "use": "Alias for description-weight text." },
       "card": {
         "light": "oklch(0.9672 0 0)",
         "dark": "oklch(0.1913 0 0)",
+        "mobile_light": "oklch(0.98 0.0026 248)",
+        "mobile_dark": "oklch(0.227 0.004 286)",
         "hex": ["#f4f4f4", "#141414"],
         "ramp": "surface-1",
         "utility": "bg-card",
         "mobile": true,
         "use": "Washed lifted region. Not the panel default (that is popover)."
       },
-      "card-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-card-foreground", "mobile": true },
+      "card-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-card-foreground", "mobile": true },
       "popover": {
         "light": "oklch(1 0 0)",
         "dark": "oklch(0.1913 0 0)",
+        "mobile_light": "oklch(0.999 0.001 248)",
+        "mobile_dark": "oklch(0.227 0.004 286)",
         "hex": ["#ffffff", "#141414"],
         "ramp": "canvas / surface-1",
         "utility": "bg-popover",
         "mobile": true,
         "use": "Panels, rows, overlays: the default panel fill. Floating use pairs with border + shadow."
       },
-      "popover-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-popover-foreground", "mobile": true },
+      "popover-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-popover-foreground", "mobile": true },
       "primary": {
         "light": "oklch(0.2393 0 0)",
         "dark": "oklch(1 0 0)",
+        "mobile_light": "oklch(0.238 0.004 250)",
+        "mobile_dark": "oklch(1 0 0)",
         "hex": ["#1f1f1f", "#ffffff"],
         "ramp": "ink",
         "utility": "bg-primary",
         "mobile": true,
         "use": "Black (light) / white (dark) pill CTA."
       },
-      "primary-foreground": { "light": "oklch(1 0 0)", "dark": "oklch(0.1398 0 0)", "hex": ["#ffffff", "#090909"], "utility": "text-primary-foreground", "mobile": true },
-      "secondary": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-secondary", "mobile": true, "use": "Inset controls, chips." },
-      "secondary-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-secondary-foreground", "mobile": true },
-      "muted": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-muted", "mobile": true },
+      "primary-foreground": { "light": "oklch(1 0 0)", "dark": "oklch(0.1398 0 0)", "mobile_light": "oklch(0.999 0.001 248)", "mobile_dark": "oklch(0 0 0)", "hex": ["#ffffff", "#090909"], "utility": "text-primary-foreground", "mobile": true },
+      "secondary": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "mobile_light": "oklch(0.96 0.003 248)", "mobile_dark": "oklch(0.26 0.004 286)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-secondary", "mobile": true, "use": "Inset controls, chips." },
+      "secondary-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-secondary-foreground", "mobile": true },
+      "muted": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "mobile_light": "oklch(0.96 0.003 248)", "mobile_dark": "oklch(0.227 0.004 286)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-muted", "mobile": true },
       "muted-foreground": {
         "light": "oklch(0.5103 0 0)",
         "dark": "oklch(0.683 0 0)",
+        "mobile_light": "oklch(0.51 0.004 248)",
+        "mobile_dark": "oklch(0.68 0.008 286)",
         "hex": ["#666666", "#999999"],
         "ramp": "ink-muted",
         "utility": "text-muted-foreground",
@@ -79,13 +89,15 @@
       "accent": {
         "light": "oklch(0.9672 0 0)",
         "dark": "oklch(0.1913 0 0)",
+        "mobile_light": "oklch(0.968 0.0028 248)",
+        "mobile_dark": "oklch(0.273 0.003 286)",
         "hex": ["#f4f4f4", "#141414"],
         "ramp": "surface-1",
         "utility": "bg-accent",
         "mobile": true,
         "use": "Solid hover surface. Not a hue: kortix-* are the hues."
       },
-      "accent-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-accent-foreground", "mobile": true },
+      "accent-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-accent-foreground", "mobile": true },
       "destructive": {
         "light": "oklch(0.583 0.2387 28.4765)",
         "dark": "oklch(0.7022 0.1892 22.2279)",
@@ -98,13 +110,15 @@
       "border": {
         "light": "oklch(0.8953 0 0)",
         "dark": "oklch(0.2924 0 0)",
+        "mobile_light": "oklch(0.905 0.0032 248)",
+        "mobile_dark": "oklch(0.295 0.004 286)",
         "hex": ["#dcdcdc", "#2c2c2c"],
         "ramp": "hairline",
         "utility": "border-border",
         "mobile": true,
         "use": "The border token. One border reads it: border-border (global, every element by default), this value mixed 17.5% toward --background at 0.8px. There is no emphasis border. Defined in packages/ui/src/styles/theme.css."
       },
-      "input": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-input", "mobile": true, "use": "Legacy. Add no new use: fields use bg-popover." },
+      "input": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "mobile_light": "oklch(0.96 0.003 248)", "mobile_dark": "oklch(0.295 0.004 286)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-input", "mobile": true, "use": "Legacy. Add no new use: fields use bg-popover." },
       "ring": {
         "light": "oklch(0.669 0.1837 248.8066)",
         "dark": "oklch(0.669 0.1837 248.8066)",
@@ -120,22 +134,26 @@
       "sidebar": {
         "light": "oklch(0.9672 0 0)",
         "dark": "oklch(0.1913 0 0)",
+        "mobile_light": "oklch(0.984 0.0024 248)",
+        "mobile_dark": "oklch(0 0 0)",
         "hex": ["#f4f4f4", "#141414"],
         "ramp": "surface-1",
         "utility": "bg-sidebar",
         "mobile": true,
         "mobile_aliases": ["chrome-background"]
       },
-      "sidebar-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-sidebar-foreground", "mobile": true },
+      "sidebar-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-sidebar-foreground", "mobile": true },
       "sidebar-primary": {
         "ref": "ring",
+        "mobile_light": "oklch(0.238 0.004 250)",
+        "mobile_dark": "oklch(1 0 0)",
         "utility": "bg-sidebar-primary",
         "mobile": true,
         "use": "Selection in the sidebar. Follows --ring, so a white-label accent reaches the sidebar. 0 class uses in apps/web at audit time."
       },
-      "sidebar-primary-foreground": { "light": "oklch(1 0 0)", "dark": "oklch(1 0 0)", "hex": ["#ffffff", "#ffffff"], "utility": "text-sidebar-primary-foreground", "mobile": true },
-      "sidebar-accent": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-sidebar-accent", "mobile": true },
-      "sidebar-accent-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-sidebar-accent-foreground", "mobile": true },
+      "sidebar-primary-foreground": { "light": "oklch(1 0 0)", "dark": "oklch(1 0 0)", "mobile_dark": "oklch(0 0 0)", "hex": ["#ffffff", "#ffffff"], "utility": "text-sidebar-primary-foreground", "mobile": true },
+      "sidebar-accent": { "light": "oklch(0.9461 0 0)", "dark": "oklch(0.2264 0 0)", "mobile_light": "oklch(0.956 0.0032 248)", "mobile_dark": "oklch(0.227 0.004 286)", "hex": ["#ededed", "#1c1c1c"], "ramp": "surface-2", "utility": "bg-sidebar-accent", "mobile": true },
+      "sidebar-accent-foreground": { "light": "oklch(0.2393 0 0)", "dark": "oklch(1 0 0)", "mobile_light": "oklch(0.238 0.004 250)", "mobile_dark": "oklch(1 0 0)", "hex": ["#1f1f1f", "#ffffff"], "ramp": "ink", "utility": "text-sidebar-accent-foreground", "mobile": true },
       "sidebar-row": {
         "light": { "ref": "card" },
         "dark": { "ref": "sidebar-accent" },
@@ -152,7 +170,7 @@
         "mobile": false,
         "use": "A control on a filled sidebar row: one step above sidebar-row."
       },
-      "sidebar-border": { "light": "oklch(0.9128 0 0)", "dark": "oklch(0.2178 0 0)", "hex": ["#e2e2e2", "#1a1a1a"], "ramp": "hairline / hairline-soft", "utility": "border-sidebar-border", "mobile": true },
+      "sidebar-border": { "light": "oklch(0.9128 0 0)", "dark": "oklch(0.2178 0 0)", "mobile_light": "oklch(0.922 0.003 248)", "mobile_dark": "oklch(0.295 0.004 286)", "hex": ["#e2e2e2", "#1a1a1a"], "ramp": "hairline / hairline-soft", "utility": "border-sidebar-border", "mobile": true },
       "sidebar-ring": { "ref": "ring", "utility": "ring-sidebar-ring", "mobile": true, "use": "Focus ring in the sidebar. Follows --ring, so a white-label focus color reaches the sidebar." }
     },
     "accents": {

@@ -3,6 +3,7 @@
 - **Date:** YYYY-MM-DD
 - **Verdict:** adopt | adapt | reject | ask
 - **Ask from:** <who/what proposed this>
+- **Outcome:** pending
 
 ## Claim
 

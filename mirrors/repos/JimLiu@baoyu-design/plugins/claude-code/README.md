@@ -134,7 +134,7 @@ settings. Without that, Claude Code asks before each write outside the working f
 | Part | File | Does |
 |---|---|---|
 | MCP server `open-artifacts` | `.mcp.json` | the `Artifact`, `ArtifactData` and `ArtifactComments` tools, through the local daemon; in the desktop app also `ShowArtifact`, the [preview card](#claude-code-sessions-in-the-desktop-app) |
-| Skill `/open-artifacts` | `skills/open-artifacts/` | how to pick the type, create, fill, check and show an artifact; carries the daemon |
+| Skill `/open-artifacts` | `skills/open-artifacts/` | how to begin with the tools, which say the rest as it is needed ([in steps](../README.md#when-a-session-gets-the-tools)); its description is short, since it is in every request; carries the daemon |
 | Hooks | `hooks/hooks.json` | SessionStart, UserPromptSubmit and Stop: comments sent from the page reach Claude at session start, with your next message, or keep its turn going when they arrive while it works. In the Claude desktop app a second Stop hook waits in the background and wakes an idle session when comments arrive |
 | Monitor | `monitors/monitors.json` | in the terminal, once the session has used the `/open-artifacts` skill, a notice whenever comments wait for it, so Claude reads them without you asking; a session that never uses the skill has none |
 

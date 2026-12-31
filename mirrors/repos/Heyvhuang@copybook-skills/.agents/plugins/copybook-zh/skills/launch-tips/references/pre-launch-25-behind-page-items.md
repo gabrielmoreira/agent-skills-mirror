@@ -19,7 +19,7 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Before you ship a vibe-coded site, have Opus 5.5 send out 5 subagents to check these 25 things behind the pages, then fix them all in one pass:
+Before you ship a vibe-coded site, send out 5 subagents to check these 25 things behind the pages, then fix them all in one pass:
 
 Keys and access
 - Keep secret keys like your OpenAI key and Stripe secret key on the server only. Search your frontend files and git history, and replace any that show up

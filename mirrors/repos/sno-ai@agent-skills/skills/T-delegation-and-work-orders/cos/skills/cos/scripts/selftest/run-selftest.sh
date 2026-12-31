@@ -55,6 +55,28 @@ if [[ $status != 2 || -n "$out" ||
     exit 1
 fi
 
+for bad_stamp in yesterday 2026-12-28 2026122 20261228Z 20261228T08Z; do
+    status=0
+    out="$(PATH="$tmp" "$BASH" "$since" "$bad_stamp" 2>"$tmp/stderr")" || status=$?
+    if [[ $status != 2 || -n "$out" ||
+        $(<"$tmp/stderr") != 'usage: cos-since.sh <utc-stamp YYYYMMDDTHHMMSSZ> [repo-dir]' ]]; then
+        printf 'cos-since with invalid stamp %s: unexpected result (exit %s)\nstdout: %s\nstderr: %s\n' \
+            "$bad_stamp" "$status" "$out" "$(<"$tmp/stderr")" >&2
+        exit 1
+    fi
+done
+
+for good_prefix in 20261228 20261228T08; do
+    status=0
+    out="$(PATH="$tmp" "$BASH" "$since" "$good_prefix" 2>"$tmp/stderr")" || status=$?
+    if [[ $status != 2 || -n "$out" ||
+        $(<"$tmp/stderr") != 'cos-since: set PL_SKILL_DIR to the installed pl skill directory' ]]; then
+        printf 'cos-since with valid prefix %s: unexpected result (exit %s)\nstdout: %s\nstderr: %s\n' \
+            "$good_prefix" "$status" "$out" "$(<"$tmp/stderr")" >&2
+        exit 1
+    fi
+done
+
 status=0
 out="$(PATH="$tmp" "$BASH" "$since" 20261201T000000Z 2>"$tmp/stderr")" || status=$?
 if [[ $status != 2 || -n "$out" ||

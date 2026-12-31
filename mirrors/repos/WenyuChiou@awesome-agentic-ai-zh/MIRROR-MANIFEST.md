@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `WenyuChiou/awesome-agentic-ai-zh` — 26 default patterns, 0 followed patterns, 3 file(s) materialized.
+Mirror of `WenyuChiou/awesome-agentic-ai-zh` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `WenyuChiou/awesome-agentic-ai-zh` — 26 default patterns, 0 followed
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 3 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,7 +61,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 2 | ✓ | [`examples/capstone/quotation-review/SKILL.md`](examples/capstone/quotation-review/SKILL.md) |
-| 3 | ✓ | [`examples/stage-5/tool-calling-tutor/SKILL.md`](examples/stage-5/tool-calling-tutor/SKILL.md) |
+| 3 | ✓ | [`examples/dinner/src/en/SKILL.md`](examples/dinner/src/en/SKILL.md) |
+| 4 | ✓ | [`examples/dinner/src/zh-Hans/SKILL.md`](examples/dinner/src/zh-Hans/SKILL.md) |
+| 5 | ✓ | [`examples/dinner/src/zh-TW/SKILL.md`](examples/dinner/src/zh-TW/SKILL.md) |
+| 6 | ✓ | [`examples/stage-5/tool-calling-tutor/SKILL.md`](examples/stage-5/tool-calling-tutor/SKILL.md) |
 
 ---
 

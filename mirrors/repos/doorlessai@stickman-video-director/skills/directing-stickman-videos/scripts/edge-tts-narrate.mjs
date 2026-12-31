@@ -12,6 +12,7 @@
 //   "lines": [{ "shot": 1, "text": "Spoken phrase.", "caption": "Spoken phrase." }, ...]
 // }
 import fs from 'node:fs';
+import {pythonFor} from './b-environment.mjs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -73,7 +74,7 @@ asyncio.run(main())
 let synthesized = false;
 for (let attempt = 1; attempt <= 5; attempt++) {
   try {
-    execFileSync('python3', ['-c', pyRunner, fullText, voice, rate, rawMp3, rawBoundsJson], { stdio: 'pipe' });
+    execFileSync(pythonFor('edge'), ['-c', pyRunner, fullText, voice, rate, rawMp3, rawBoundsJson], { stdio: 'pipe' });
     if (fs.existsSync(rawMp3) && fs.statSync(rawMp3).size > 2048 && fs.existsSync(rawBoundsJson)) {
       const parsed = JSON.parse(fs.readFileSync(rawBoundsJson, 'utf8'));
       if (Array.isArray(parsed) && parsed.length > 0) {

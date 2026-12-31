@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `aaron-he-zhu/aaron-marketing-skills` — 26 default patterns, 53 followed patterns, 196 file(s) materialized.
+Mirror of `aaron-he-zhu/aaron-marketing-skills` — 26 default patterns, 54 followed patterns, 197 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `aaron-he-zhu/aaron-marketing-skills` — 26 default patterns, 53 foll
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 53 |
-| Files         | 196 |
+| Followed pats | 54 |
+| Files         | 197 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -92,6 +92,7 @@ Mirror of `aaron-he-zhu/aaron-marketing-skills` — 26 default patterns, 53 foll
 - `ad/README.md`
 - `influencer/README.md`
 - `launch/README.md`
+- `docs/skill-evolution.md`
 - `references/capability-profiles.md`
 - `VERSIONS.md`
 - `SECURITY.md`
@@ -277,36 +278,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 164 | → | [`docs/README.zh.md`](docs/README.zh.md) |
 | 165 | → | [`docs/repo-family.md`](docs/repo-family.md) |
 | 166 | → | [`docs/skill-dashboard.md`](docs/skill-dashboard.md) |
-| 167 | → | [`docs/system-architecture.md`](docs/system-architecture.md) |
-| 168 | → | [`email/README.md`](email/README.md) |
-| 169 | → | [`influencer/README.md`](influencer/README.md) |
-| 170 | → | [`launch/README.md`](launch/README.md) |
-| 171 | → | [`narrative/README.md`](narrative/README.md) |
-| 172 | → | [`PRIVACY.md`](PRIVACY.md) |
-| 173 | → | [`README.md`](README.md) |
-| 174 | → | [`references/auditor-runbook.md`](references/auditor-runbook.md) |
-| 175 | → | [`references/capability-profiles.md`](references/capability-profiles.md) |
-| 176 | → | [`references/cite-domain-rating.md`](references/cite-domain-rating.md) |
-| 177 | → | [`references/core-eeat-benchmark.md`](references/core-eeat-benchmark.md) |
-| 178 | → | [`references/echo-benchmark.md`](references/echo-benchmark.md) |
-| 179 | → | [`references/measurement-protocol.md`](references/measurement-protocol.md) |
-| 180 | → | [`references/policy-kernel.md`](references/policy-kernel.md) |
-| 181 | → | [`references/ramp-benchmark.md`](references/ramp-benchmark.md) |
-| 182 | → | [`references/roas-benchmark.md`](references/roas-benchmark.md) |
-| 183 | → | [`references/scheduling.md`](references/scheduling.md) |
-| 184 | → | [`references/scoring-semantics.md`](references/scoring-semantics.md) |
-| 185 | → | [`references/send-benchmark.md`](references/send-benchmark.md) |
-| 186 | → | [`references/skill-contract.md`](references/skill-contract.md) |
-| 187 | → | [`references/star-benchmark.md`](references/star-benchmark.md) |
-| 188 | → | [`references/tale-benchmark.md`](references/tale-benchmark.md) |
-| 189 | → | [`references/wiki/index.md`](references/wiki/index.md) |
-| 190 | → | [`references/wiki/SCHEMA.md`](references/wiki/SCHEMA.md) |
-| 191 | → | [`references/wiki/skill-evolution-proposal.md`](references/wiki/skill-evolution-proposal.md) |
-| 192 | → | [`scripts/connectors/README.md`](scripts/connectors/README.md) |
-| 193 | → | [`SECURITY.md`](SECURITY.md) |
-| 194 | → | [`seo-geo/README.md`](seo-geo/README.md) |
-| 195 | → | [`social/README.md`](social/README.md) |
-| 196 | → | [`VERSIONS.md`](VERSIONS.md) |
+| 167 | → | [`docs/skill-evolution.md`](docs/skill-evolution.md) |
+| 168 | → | [`docs/system-architecture.md`](docs/system-architecture.md) |
+| 169 | → | [`email/README.md`](email/README.md) |
+| 170 | → | [`influencer/README.md`](influencer/README.md) |
+| 171 | → | [`launch/README.md`](launch/README.md) |
+| 172 | → | [`narrative/README.md`](narrative/README.md) |
+| 173 | → | [`PRIVACY.md`](PRIVACY.md) |
+| 174 | → | [`README.md`](README.md) |
+| 175 | → | [`references/auditor-runbook.md`](references/auditor-runbook.md) |
+| 176 | → | [`references/capability-profiles.md`](references/capability-profiles.md) |
+| 177 | → | [`references/cite-domain-rating.md`](references/cite-domain-rating.md) |
+| 178 | → | [`references/core-eeat-benchmark.md`](references/core-eeat-benchmark.md) |
+| 179 | → | [`references/echo-benchmark.md`](references/echo-benchmark.md) |
+| 180 | → | [`references/measurement-protocol.md`](references/measurement-protocol.md) |
+| 181 | → | [`references/policy-kernel.md`](references/policy-kernel.md) |
+| 182 | → | [`references/ramp-benchmark.md`](references/ramp-benchmark.md) |
+| 183 | → | [`references/roas-benchmark.md`](references/roas-benchmark.md) |
+| 184 | → | [`references/scheduling.md`](references/scheduling.md) |
+| 185 | → | [`references/scoring-semantics.md`](references/scoring-semantics.md) |
+| 186 | → | [`references/send-benchmark.md`](references/send-benchmark.md) |
+| 187 | → | [`references/skill-contract.md`](references/skill-contract.md) |
+| 188 | → | [`references/star-benchmark.md`](references/star-benchmark.md) |
+| 189 | → | [`references/tale-benchmark.md`](references/tale-benchmark.md) |
+| 190 | → | [`references/wiki/index.md`](references/wiki/index.md) |
+| 191 | → | [`references/wiki/SCHEMA.md`](references/wiki/SCHEMA.md) |
+| 192 | → | [`references/wiki/skill-evolution-proposal.md`](references/wiki/skill-evolution-proposal.md) |
+| 193 | → | [`scripts/connectors/README.md`](scripts/connectors/README.md) |
+| 194 | → | [`SECURITY.md`](SECURITY.md) |
+| 195 | → | [`seo-geo/README.md`](seo-geo/README.md) |
+| 196 | → | [`social/README.md`](social/README.md) |
+| 197 | → | [`VERSIONS.md`](VERSIONS.md) |
 
 ---
 

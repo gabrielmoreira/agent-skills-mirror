@@ -1,0 +1,170 @@
+{
+  "rain": {
+    "credit": "Ylmir",
+    "origin": "https://opengameart.org/content/rain-loopable",
+    "source": "audio/ylmir-rain/3.ogg",
+    "sha256": "73a0f5ef19ed9f64599c0425b1fb52d857acfc42c0fd5eab85c4577ace18f0ed",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "metal": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_metal_hit_01.ogg",
+    "sha256": "ad7167446b3d2fe0f5bb9009c4c4c6bca583107d4525549239782a22d84a5db0",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "turn": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_metal_02.ogg",
+    "sha256": "d33548b1b6d977ecd5b8433c305dd99533232a2aad40d2e0bc5bc90e8549cbd2",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "bolt": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_metal_05.ogg",
+    "sha256": "64e7b8d40642f59c0aa2f925d66ce9333b0cbb20bc010f1496cd89cd7197d247",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "door": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_door_03.ogg",
+    "sha256": "9776b3858ca41bb6e8363b8195a70ebc70e3404a6c08ead1907177c65ccd04b6",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "motor": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_loop_machine_04.ogg",
+    "sha256": "a704a39b52999a767e88416fd26cb6d43124b965d4fffd3c37272447bc6382c7",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "motorLow": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_loop_machine_01.ogg",
+    "sha256": "18aa96bda8feb81ffa4158545749a4fddbd419124025832d0014bb0ddfaecc8a",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "storm": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_thunder_01.ogg",
+    "sha256": "8a4f1dee999546b363f989eff92174375eeae7c241dc9beaa0892fb131ef12a9",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "meow": {
+    "credit": "Kerzoven",
+    "origin": "https://opengameart.org/content/cat-purr-meow",
+    "source": "audio/kerzoven-cat/cat_mewfood.wav",
+    "sha256": "3550f080882b52e236c8810a353756b2e0395fb7dadf0aeface0a06893cd181f",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "mew": {
+    "credit": "Kerzoven",
+    "origin": "https://opengameart.org/content/cat-purr-meow",
+    "source": "audio/kerzoven-cat/cat_softmew.wav",
+    "sha256": "7de9fed4401b677ccbf072781182857d875093a8e9b5727fc21b38028cfd5a90",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "snarl": {
+    "credit": "Kerzoven",
+    "origin": "https://opengameart.org/content/cat-purr-meow",
+    "source": "audio/kerzoven-cat/cat_mewpurr2.wav",
+    "sha256": "918a896111936f3f6316d1cc7fd64aa1ef0a31a4162dfcbe02c058758b0f2458",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "cloth": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/rpg-audio",
+    "source": "audio/kenney-rpg/cloth2.ogg",
+    "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "latch": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/rpg-audio",
+    "source": "audio/kenney-rpg/metalLatch.ogg",
+    "sha256": "ba9ba60b172b3ebc131a940f25793cd2e207aca7af73dc80d637277f060f1708",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "boom": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/impact-sounds",
+    "source": "audio/kenney-impact/impactMetal_heavy_001.ogg",
+    "sha256": "83554049f81f4db9209379e103c30bfa63f65c42189a03f300b045c2c82e23ae",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "heel": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/impact-sounds",
+    "source": "audio/kenney-impact/footstep_concrete_001.ogg",
+    "sha256": "507a75eb19b897087855a3be3cf11a12d7fa37d143ad535eeebe0b8031c7325d",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "heel2": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/impact-sounds",
+    "source": "audio/kenney-impact/footstep_concrete_003.ogg",
+    "sha256": "8b513c2f0316324060b9174b8f28df6c2147418c506e6a53b77f18e149a5547b",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "wet": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_footstep_wet_01.ogg",
+    "sha256": "c2663b62fc7239972c044719b95daec4004976fc9bd0a1678c06170d99a3d408",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "wet2": {
+    "credit": "rubberduck",
+    "origin": "https://opengameart.org/content/100-cc0-sfx-2",
+    "source": "audio/rubberduck-general-100-2/sfx100v2_footstep_wet_03.ogg",
+    "sha256": "4d475dd54d72a862cb72fcff4d1970161e619352f500f8b75755a2f5e987513e",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "scrape": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/rpg-audio",
+    "source": "audio/kenney-rpg/creak2.ogg",
+    "sha256": "8a990afdc03aebb91d528f5385e2f95582dbfa8e2c12c71098ab01be9142294a",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "clank": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/impact-sounds",
+    "source": "audio/kenney-impact/impactPlate_heavy_000.ogg",
+    "sha256": "112d4f93ddcc370b410630f971c0f5d991856102da9c76bc5c5540d388e75aaa",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  },
+  "thump": {
+    "credit": "Kenney",
+    "origin": "https://kenney.nl/assets/impact-sounds",
+    "source": "audio/kenney-impact/impactPunch_heavy_002.ogg",
+    "sha256": "7993dd4c156b9979ad69f17be5ebe31850b16039a3857f8477141be54dfee1b3",
+    "license": "CC0-1.0",
+    "edits": "Mono, normalized and trimmed excerpt"
+  }
+}

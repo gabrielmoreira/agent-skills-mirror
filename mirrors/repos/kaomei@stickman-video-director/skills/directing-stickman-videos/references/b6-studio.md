@@ -56,7 +56,7 @@ node scripts/autopilot.mjs workflow --style B6 --ratio 16:9 --project DIR
 node scripts/autopilot.mjs simulate DIR --style B6 --ratio 16:9 --script STORY.txt
 ```
 
-依赖 Node、带 libx264 的 FFmpeg、ffprobe、Python 3.12、可用的 WebGPU 适配器和[固定库版本](../assets/b6/studio/requirements.txt)。本地自动检测 ~/.local/share/directing-stickman-videos/b6/venv，或指定 B6_PYTHON。其他机器用独立虚拟环境安装依赖后先跑 doctor，再做抽帧。已在 Apple Silicon Metal 测试。Windows x64 和 Linux x64 的库已编译，仍需目标机验证。缺库、权限或显卡时说明具体情况，保持原工程，禁止静默降级或把旧片当新片。不要在项目包内改引擎、替换清单或写产物。
+依赖 Node、带 libx264 的 FFmpeg、ffprobe、Python 3.12、可用的 WebGPU 适配器和[固定库版本](../assets/b6/studio/requirements.txt)。本地自动检测 ~/.local/share/directing-stickman-videos/b6/venv，或指定 B6_PYTHON。首次制作由代理运行[按需安装](b-setup.md) `node scripts/autopilot.mjs setup --style B6 --install`，通过 doctor 再做抽帧。已在 Apple Silicon Metal 测试。Windows x64 和 Linux x64 的库已编译，仍需目标机验证。缺库、权限或显卡时说明具体情况，保持原工程，禁止静默降级或把旧片当新片。不要在项目包内改引擎、替换清单或写产物。
 
 ## 先用内置工具排镜
 

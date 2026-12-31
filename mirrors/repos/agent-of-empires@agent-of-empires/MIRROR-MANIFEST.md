@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 10 followed patterns, 29 file(s) materialized.
+Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 11 followed patterns, 30 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 10 follow
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 10 |
-| Files         | 29 |
+| Followed pats | 11 |
+| Files         | 30 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -56,6 +56,7 @@ Mirror of `agent-of-empires/agent-of-empires` — 26 default patterns, 10 follow
 - `docs/development/debugging-ci-flakes.md`
 - `CONTRIBUTING.md`
 - `MAINTAINERS.md`
+- `.github/SECURITY.md`
 - `docs/adr/0008-agent-integrations-are-plugins.md`
 - `CODE_OF_CONDUCT.md`
 - `docs/development.md`
@@ -88,15 +89,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 18 | ✓ | [`web/AGENTS.md`](web/AGENTS.md) |
 | 19 | ✓ | [`web/CLAUDE.md`](web/CLAUDE.md) |
 | 20 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 21 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 22 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 23 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
-| 24 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
-| 25 | → | [`docs/adr/0008-agent-integrations-are-plugins.md`](docs/adr/0008-agent-integrations-are-plugins.md) |
-| 26 | → | [`docs/development.md`](docs/development.md) |
-| 27 | → | [`docs/development/debugging-ci-flakes.md`](docs/development/debugging-ci-flakes.md) |
-| 28 | → | [`docs/development/releases.md`](docs/development/releases.md) |
-| 29 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
+| 21 | → | [`.github/SECURITY.md`](.github/SECURITY.md) |
+| 22 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 23 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 24 | → | [`docs/adr/0003-local-transport-uds-service-and-disk-fallback.md`](docs/adr/0003-local-transport-uds-service-and-disk-fallback.md) |
+| 25 | → | [`docs/adr/0004-cli-writes-through-the-daemon.md`](docs/adr/0004-cli-writes-through-the-daemon.md) |
+| 26 | → | [`docs/adr/0008-agent-integrations-are-plugins.md`](docs/adr/0008-agent-integrations-are-plugins.md) |
+| 27 | → | [`docs/development.md`](docs/development.md) |
+| 28 | → | [`docs/development/debugging-ci-flakes.md`](docs/development/debugging-ci-flakes.md) |
+| 29 | → | [`docs/development/releases.md`](docs/development/releases.md) |
+| 30 | → | [`MAINTAINERS.md`](MAINTAINERS.md) |
 
 ---
 

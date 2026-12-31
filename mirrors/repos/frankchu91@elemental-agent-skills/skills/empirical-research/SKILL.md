@@ -104,6 +104,11 @@ agents and humans
 must be able to find why something was or wasn't built. A verdict that lives
 only in chat history will be re-litigated.
 
+After an adopt or adapt ships, come back to the note and replace
+`**Outcome:** pending` with what the goal metric did, before and after. The
+checker warns about a shipped verdict that is over 30 days old with no
+outcome recorded.
+
 If the research shows a principle or goal is wrong, propose the amendment
 with the evidence attached. Do not edit those files unilaterally.
 
@@ -130,16 +135,16 @@ with the evidence attached. Do not edit those files unilaterally.
 
 ## The checker
 
-`install.sh` puts a copy of the checker next to this file, at
-`scripts/elemental.py`. Run it with the project directory as the argument:
+The checker is next to this file, at `scripts/elemental.py`. Run it with
+the project directory as the argument:
 
 ```bash
 python3 <this skill's directory>/scripts/elemental.py check <project dir>
 ```
 
-It exits non-zero on structural errors. If the file is missing (the skill
-was copied by hand), say so in your reply and carry on; do not claim the
-check passed.
+It exits non-zero on structural errors. If it is missing or says it cannot
+find the checker (the skill was copied by hand), say so in your reply and
+carry on; do not claim the check passed.
 
 ## Checklist (copy into your task list)
 

@@ -2,6 +2,8 @@
 
 > Stickman Video Director is an open-source coding agent skill for 2D stickman stories and faceless YouTube explainers. B9 draws whiteboard scenes locally without an image or video generation API. Your agent and voice service may cost extra.
 
+Additional local code styles include `B11` Mind Games · `B12` Parallax Animation · `B13` Deadpan History · `B14` Day-by-Day Survival · `B15` Storybook Economics.
+
 ## Official resources
 
 - [Website](https://doorlessai.github.io/stickman-video-director/)

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design decision</title>
+<style>
+  :root { --bg: #ffffff; --text: #1a1a1a; --muted: #555555; --line: #d9d9d9; --pick: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121212; --text: #f2f2f2; --muted: #b3b3b3; --line: #333333; --pick: #8ab4f8; } }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  .row { border: 1px solid var(--line); border-radius: 8px; padding: 12px; margin: 0 0 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+  figure { margin: 0; } figcaption { color: var(--muted); font-size: 14px; }
+  img { max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+  .controls button { margin-right: 8px; padding: 8px 14px; min-height: 44px; border: 1px solid var(--line);
+    border-radius: 6px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+  .controls button[aria-pressed="true"] { border-color: var(--pick); color: var(--pick); }
+  textarea { width: 100%; min-height: 120px; font: 14px/1.4 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<h1>Header redesign: current against proposed</h1>
+<p>For each row pick Take (use the proposed), Keep (stay with current) or Mix (say what to combine). Then copy the summary.</p>
+
+<!-- One .row per decision. Replace the image paths with real screenshots at the same size. -->
+<section class="row" data-id="header-desktop">
+  <h2>Header, desktop</h2>
+  <div class="pair">
+    <figure><img src="current-header.png" alt="Current header"><figcaption>Current</figcaption></figure>
+    <figure><img src="proposed-header.png" alt="Proposed header"><figcaption>Proposed</figcaption></figure>
+  </div>
+  <div class="controls"><button>Take</button><button>Keep</button><button>Mix</button></div>
+</section>
+
+<section class="row" data-id="header-phone">
+  <h2>Header, phone</h2>
+  <div class="pair">
+    <figure><img src="current-header-phone.png" alt="Current header on phone"><figcaption>Current</figcaption></figure>
+    <figure><img src="proposed-header-phone.png" alt="Proposed header on phone"><figcaption>Proposed</figcaption></figure>
+  </div>
+  <div class="controls"><button>Take</button><button>Keep</button><button>Mix</button></div>
+</section>
+
+<h2>Summary</h2>
+<textarea id="summary" readonly></textarea>
+<p><button id="copy">Copy summary</button></p>
+
+<script>
+  const picks = {};
+  function render() {
+    const lines = [...document.querySelectorAll(".row")].map(r => {
+      const p = picks[r.dataset.id];
+      return r.dataset.id + ": " + (p ? p.choice + (p.note ? " (" + p.note + ")" : "") : "not picked");
+    });
+    document.getElementById("summary").value = lines.join("\n");
+  }
+  document.querySelectorAll(".row").forEach(row => {
+    row.querySelectorAll(".controls button").forEach(btn => {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        row.querySelectorAll(".controls button").forEach(b => b.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        const note = btn.textContent === "Mix" ? (prompt("What should be combined?") || "") : "";
+        picks[row.dataset.id] = { choice: btn.textContent, note };
+        render();
+      });
+    });
+  });
+  document.getElementById("copy").addEventListener("click", () => {
+    const t = document.getElementById("summary");
+    t.select();
+    navigator.clipboard ? navigator.clipboard.writeText(t.value) : document.execCommand("copy");
+  });
+  render();
+</script>
+</body>
+</html>

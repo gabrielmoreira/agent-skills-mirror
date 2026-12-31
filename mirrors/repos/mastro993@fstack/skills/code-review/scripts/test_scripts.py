@@ -29,6 +29,22 @@ esac
 """
 
 
+# gh for PR #7 of o/r, which closes issue #5, with artifacts on both.
+FAKE_GH_ARTIFACTS = """#!/usr/bin/env bash
+case "$*" in
+  "pr view"*) echo '{"number": 7, "url": "https://github.com/o/r/pull/7", "state": "OPEN", "isDraft": false,
+    "author": {"login": "ada", "is_bot": false}, "baseRefName": "main", "headRefOid": "HEAD_SHA", "title": "Add mul",
+    "body": "Closes #5", "closingIssuesReferences": [{"number": 5}]}' ;;
+  "issue view"*) echo '{"number": 5, "title": "Multiply", "body": "We need mul", "comments": []}' ;;
+  *pulls/7/artifacts*commit_oid=HEAD_SHA*) echo '[{"number": 1, "type": "generic", "name": "verification-report", "body": "12 of 12 passed", "commit_oid": "HEAD_SHA"}]' ;;
+  *issues/5/artifacts*) echo '[{"number": 2, "type": "plan", "name": "Plan", "body": "Multiply integers only"},
+    {"number": 3, "type": "embedded_html", "name": "Mockup", "body": "<html>"}]' ;;
+esac
+"""
+# The same PR with no description and no issue.
+FAKE_GH_BARE_PR = FAKE_GH_ARTIFACTS.replace("Closes #5", "").replace('[{"number": 5}]', "[]")
+
+
 class ScriptsTest(unittest.TestCase):
     def setUp(self):
         root = Path(tempfile.mkdtemp()).resolve()
@@ -73,6 +89,41 @@ class ScriptsTest(unittest.TestCase):
         self.assertEqual(ctx["passes"], "bugs security standards history")
         self.assertIn("fix: add (#3)", (Path(ctx["work_dir"]) / "history.txt").read_text())
         self.assertEqual(ctx["tree"], str(self.repo))
+
+    def collect_pr_with_artifacts(self, fake_gh):
+        """Collect PR #7, answered by fake_gh, and return its context, its head, and its intent."""
+        self.write("src/mul.py", "def mul(a, b):\n    return a * b\n")
+        self.commit("Add mul")
+        head = self.git("rev-parse", "HEAD")
+        origin = self.repo.parent / "origin.git"
+        self.git("clone", "-q", "--bare", str(self.repo), str(origin))
+        self.git("--git-dir", str(origin), "update-ref", "refs/pull/7/head", head)
+        self.git("remote", "add", "origin", "https://github.com/o/r.git")
+        self.git("config", f"url.{origin}.insteadOf", "https://github.com/o/r.git")
+        bin_dir = self.tmp / "bin"
+        bin_dir.mkdir()
+        (bin_dir / "gh").write_text(fake_gh.replace("HEAD_SHA", head))
+        (bin_dir / "gh").chmod(0o755)
+        proc = self.run_script(COLLECT, "7", PATH=f"{bin_dir}:{os.environ['PATH']}")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        ctx = dict(line.split("=", 1) for line in proc.stdout.splitlines())
+        return ctx, head, (Path(ctx["work_dir"]) / "intent.md").read_text()
+
+    def test_artifacts_of_the_pr_and_its_issue_join_the_intent(self):
+        _, head, intent = self.collect_pr_with_artifacts(FAKE_GH_ARTIFACTS)
+        self.assertIn("### Artifact 1 on PR #7: verification-report, on " + head[:7] + "\n\n12 of 12 passed", intent)
+        self.assertIn("### Artifact 2 on issue #5: Plan\n\nMultiply integers only", intent)
+        self.assertIn("### Artifact 3 on issue #5: Mockup\n\n(HTML, not shown)", intent)
+        self.assertNotIn("<html>", intent)
+
+    def test_a_text_artifact_alone_turns_on_the_spec_pass(self):
+        ctx, _, _ = self.collect_pr_with_artifacts(FAKE_GH_BARE_PR)
+        self.assertIn("spec", ctx["passes"].split())
+
+    def test_an_html_artifact_alone_does_not(self):
+        ctx, _, intent = self.collect_pr_with_artifacts(FAKE_GH_BARE_PR.replace('"type": "generic"', '"type": "embedded_html"'))
+        self.assertIn("(HTML, not shown)", intent)
+        self.assertNotIn("spec", ctx["passes"].split())
 
     def test_change_that_only_adds_lines(self):
         self.write("src/mul.py", "def mul(a, b):\n    return a * b\n")

@@ -1,0 +1,42 @@
+# Head of SEO Agent
+
+> Head of SEO Agent: AI SEO strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans and leads search and AI visibility for a website: crawlability and indexing, crawler policy, Search Console and Bing setup, a question bank that feeds content, title and description standards. Free under Apache-2.0.
+
+Head of SEO Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/head-of-seo-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/head-of-seo-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/head-of-seo-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [ai-visibility-levers.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/ai-visibility-levers.md): reference the skill loads on demand
+- [crawler-policy.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/crawler-policy.md): reference the skill loads on demand
+- [monthly-readout-template.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/monthly-readout-template.md): reference the skill loads on demand
+- [question-bank-template.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/question-bank-template.md): reference the skill loads on demand
+- [site-migration-checklist.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/site-migration-checklist.md): reference the skill loads on demand
+- [title-description-standards.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/title-description-standards.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/worked-example.md): reference the skill loads on demand
+- [source-library.md](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/skills/head-of-seo-agent/references/source-library.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/head-of-seo-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/head-of-seo-agent` then `/plugin install head-of-seo-agent@head-of-seo-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/head-of-seo-agent/blob/main/CITATION.cff): how to cite this repo

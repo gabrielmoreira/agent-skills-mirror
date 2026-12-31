@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
   author: "DeadInternetStudios"
-  version: "0.2.0"
+  version: "0.2.1"
   repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
 ---
 
@@ -26,7 +26,7 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - No brief and a run in this folder: grind it. A run still before stage 6 goes through the `100x-continue` skill first. A run that already finished is ground anyway and finished again at the end, which replaces its report and its row.
    - No brief and no run: one line asking for the brief. Create nothing.
 2. For a run that exists, turn it on now. Leave its preset alone: more polish passes than the run made would keep it from finishing. `100x config set review.grind true --local`, write `Grind: yes` under Modifiers in `.100x/project.md`, and log it with `100x log frame "grind until a judge says yes" "<why>"`. Number phrases work as in the router: `5 rounds of judging` sets the usual rounds that come before the extra ones.
-3. Send the pre-flight. For a build it is the router's step 8, and its time line says there is no end time: it ends on a green light, after three ship tests in a row that bring nothing better, or at 15 rounds. For a run that exists it is at most four lines: where the run stands, how many rounds are held and what the last judge said (`100x status`), that same stop line, and one "call X to change Y" line.
+3. Before fresh or resumed work, send the pre-flight. A new build uses the router's step 8. For an existing run, use a short update. Give the progress, rounds held and last answer from `100x status`. Read `100x config` and name the actual polish passes, which have a judge, who reviews and the usual review rounds. Give the owner's time left from `100x clock` or say no clock. Stop at a green light, three ship tests in a row with no improvement, 15 total review rounds, or too little time. This can take hours and use a large share of a plan. Use the `judge` row from `100x doctor --json` for any review warning. When `100x config get deploy.preview` says `auto`, warn that signed-in hosting may publish a preview automatically. Production needs explicit permission.
 4. Run the rounds. Follow the `100x-judge` skill for each one, which is `100x brief`, the judge, the answers in `triage.md`, the fixes, then `100x triage`, and never shorten a round. With the grind on, `100x triage` keeps planning another ship test after the usual rounds until one is green. Each answered round is a stage boundary: the end of `100x-judge` runs `100x handoff check` and, on HANDOFF, follows `100x ref handoff`. A grind hands off the same way and continues in a fresh session, even when it grinds a run that had already finished: `100x-continue` goes on after resuming a handoff whatever the old finished marker says. Read its last line:
    - `Next, 100x brief for round N`: start the next round. After the usual rounds it begins with "Not green yet."
    - `Green light`: step 6.

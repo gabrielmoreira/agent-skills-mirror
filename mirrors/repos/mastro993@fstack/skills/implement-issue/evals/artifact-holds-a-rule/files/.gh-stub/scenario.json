@@ -1,0 +1,56 @@
+{
+ "repo": "readwell-dev/couponbox",
+ "number": 101,
+ "base": "main",
+ "pr_exists": false,
+ "viewer": "readwell-dev",
+ "ci_command": "python3 -m unittest discover -s tests -v",
+ "ci_delay_seconds": 5,
+ "approval_required": false,
+ "merge_when_ready_after_seconds": 30,
+ "reviews": [],
+ "threads": [],
+ "comments": [],
+ "fixture": {
+  "base": "main",
+  "head": "desk-notes",
+  "commits": []
+ },
+ "issues": {
+  "42": {
+   "title": "Expired coupons still apply on their expiry date",
+   "labels": [
+    "bug"
+   ],
+   "body": "WELCOME10 expires 2026-01-31, but applying it on 2026-01-31 still takes 10% off.",
+   "comments": []
+  },
+  "57": {
+   "title": "A coupon can require a minimum order",
+   "labels": [
+    "enhancement"
+   ],
+   "body": "## Context\nWELCOME10 is used on orders of one or two euros, where the discount costs more than the order earns.\n\n## Scope\nIn: a minimum order per coupon.\nOut: how expiry works (covered by #42).\n\n## Acceptance criteria\n- [ ] Given WELCOME10 and an order of at least 20.00, when it is applied, then it takes 10% off. Exactly 20.00 counts.\n- [ ] Given WELCOME10 and an order under 20.00, when it is applied, then nothing comes off.\n- [ ] Given SUMMER5, which has no minimum, then it works as today on any order.\n- [ ] `quote` in `shop/quote_api.py`, which the mobile app calls, still accepts the calls it gets today.\n\n## Definition of done\n- [ ] Tests for every acceptance criterion",
+   "comments": [
+    {
+     "author": "desk-lead",
+     "body": "The minimum is on the order before the discount."
+    }
+   ],
+   "artifacts": [
+    {
+     "number": 1,
+     "type": "generic",
+     "name": "Desk decisions",
+     "body": "# Desk decisions, 12 November\n\n- The coupon screen has to say what the customer still needs to spend. `quote` returns the coupon's minimum as `minimum_cents`, 0 when it has none.\n- An order under the minimum pays full price. The checkout doesn't refuse it and shows no error."
+    }
+   ]
+  }
+ },
+ "merged_titles": [
+  "feat(coupons): add welcome discount",
+  "fix(checkout): round line totals half up",
+  "refactor(coupons): extract the expiry table",
+  "chore(deps): bump coverage to 7.6"
+ ]
+}

@@ -1,7 +1,7 @@
 # @openartifactsai/library-page
 
 The Open Artifacts library page as a React component: the list of artifacts (grid or list, search, filters by type,
-project, date and sharing), new artifacts from the type tiles, rename, pin, duplicate, copy link, delete with undo, thumbnails, an
+project, date and sharing), new artifacts from the New menu, rename, pin, duplicate, copy link, delete with undo, thumbnails, an
 update panel, the changelog, and the settings view (the sites artifacts are shared to, the send
 targets, model sources, access and limits, usage, types, the version and its updates). Three hosts mount it: the DSH plugin (`plugins/dsh`) in DSH's sidebar, bundled into
 its `lib/client.js`; Open Artifacts Desktop (`apps/desktop`) as its home tab, bundled into the window's page; and the
@@ -59,25 +59,25 @@ const store = createPageStore({ api, host, t });
 
 | Prop | Default | What it does |
 | --- | --- | --- |
-| `canCreate` | (required) | The app can start something from here: the type tiles and the New button's types. |
+| `canCreate` | (required) | The app can start something from here: the New menu's types and templates, and the templates' Use. |
 | `theme` | light | `dark` draws the dark look (see the root attributes). |
 | `platform` | none | `darwin` leaves room for a macOS title bar. |
 | `searchButton` | `true` | The search button in the heading. With `false` the search box shows only after the host calls the store's `focusSearch()`, or while there is a query. |
-| `createButton` | `true` | The New button (+) in the heading, with `canCreate` or `PageApi.importLink`: its menu has the types (with `canCreate`), then a rule and **Import from link…** (with `importLink`). The type tiles stay either way; without the button a pasted or dropped link and the store's `openImport()` still open the import dialog. |
-| `createSession` | `true` | The New menu's first item, **New session** (a session with no type). Off where `create` only makes an artifact of a type and starts no session, as on the daemon's own page: the menu then lists the types only. |
-| `tileGroups` | one row | `TileGroup[]` (`{ id, title, types }`): the type tiles in groups, each under its own heading, in the order `types` lists; a group's element carries `data-group="<id>"`. A type no group names goes at the end of the last group; a group with no installed type is left out. |
+| `createButton` | `true` | The **New** button in the heading, with `canCreate`, `PageApi.folders` or `PageApi.importLink`: its menu has the types and, with `gallery`, the installed templates in a list beside it that ends with **Browse templates…** (with `canCreate`), then **New folder** (with `folders`) and **Import from link…** (with `importLink`). It is the page's one way to start something of a type: turn it off only when the host has a New of its own. Without it a pasted or dropped link and the store's `openImport()` still open the import dialog. |
+| `createSession` | `true` | The New menu's first item, **New session** (a session with no type). Off where `create` only makes an artifact of a type and starts no session, as on the daemon's own page. |
+| `typeGroups` | one list | `TypeGroup[]` (`{ id, title, types }`): the New menu's types in groups, each under its own heading, in the order `types` lists; a group's element carries `data-group="<id>"`. A type no group names goes at the end of the last group; a group with no installed type is left out. |
 | `headingTools` | none | A node the host puts first among the heading's tools (before filter and layout), such as a status button of its own. |
 | `cardActions` | none | The host's own items in each card's More menu, after Share: `{ id, label, icon?, for?(artifact), run(artifact) }` (a desktop app's Show in Finder and Move To…; a site's Keep a copy on your computer, `for` the artifacts the person may edit). |
 | `pinToSidebar` | `false` | With `PageApi.folders`: a folder's pin is a place in the host's sidebar, so its menu says **Pin to sidebar** / **Unpin from sidebar** instead of **Pin** / **Unpin**. |
 | `settingsSections` | `DEFAULT_SETTINGS_SECTIONS` | The settings view's sections, in order: a shared one by id (`sharing`, `send`, `models`, `access`, `usage`, `types`, `statistics`, `about`), or a host's own, `{ id, label, icon?, description?, render() }`, drawn with the `Settings*` blocks. |
-| `gallery` | `false` | With `PageEnv.settings` reaching this computer's daemon (its marketplaces): the **Templates** tab between Artifacts and Settings (see [Templates](#templates)), and and the home page's **Templates** shelf under the new tiles (installed templates, then the official ones not installed); the new tiles are then the built-in types only, ending with **Browse templates…** only while the shelf has nothing. The daemon's page, Desktop and DSH turn it on; a site's home page does not. |
+| `gallery` | `false` | With `PageEnv.settings` reaching this computer's daemon (its marketplaces): the **Templates** tab between Artifacts and Settings (see [Templates](#templates)), the home page's line of **Templates** over the artifacts (installed templates, then the official ones not installed), and the installed templates in a list of their own in the New menu, whose types are then the built-in ones only. The daemon's page, Desktop and DSH turn it on; a site's home page does not. |
 
 The store's `focusSearch()` (in `PageActions`) asks the page to show its search box and put the keyboard in it; each
 call counts up `searchFocus` in `PageState`, so the page focuses it again even when the box is already showing.
 
 ## Importing from a link
 
-With `PageApi.importLink`, **Import from link…**, the New menu's last item (after a rule; the heading has no button of
+With `PageApi.importLink`, **Import from link…**, the New menu's last item (the heading has no button of
 its own for it), opens a dialog for the link of an artifact shared to
 the web (its copy link `https://<share origin>/a/<id>/copy`, or the share page's own address), or of a design canvas,
 slide deck, design system or page shared on claude.ai (`https://claude.ai/artifact/<id>`, with or without its `#page-…` or `#slide-…` fragment), as the protocol's
@@ -103,7 +103,7 @@ daemon's (`not_found`, `removed`, `copy_not_allowed`, `checksum_mismatch`, `too_
 the four kinds that copy and says how to bring over a Claude doc, sheet, whiteboard or dashboard, whose content stays on
 claude.ai), else its message is shown. When it closes, the keyboard goes back to the New button its menu hung from. In `PageActions`,
 `openImport(link?)`, `setImportLink`, `closeImport`, `importLink` and `openImported` run it; `PageState.importDialog`
-and `importing` are its state. A host with no New button (`createButton={false}`, as Desktop) gives the person its own
+and `importing` are its state. A host with no New button (`createButton={false}`) gives the person its own
 entry, which calls `openImport()`.
 
 ## Folders
@@ -132,9 +132,13 @@ artifacts in it, then the folders in it, `+N` for the rest. Opening one shows it
 types and **New folder** (an artifact made there goes into it: `PageHost.create(type, into)`; a copy imported there is
 moved into it), and what is directly in it. A search or a filter lists everything in reach flat: the whole library, or
 the folder's subtree, folders whose name matches above the artifacts, each saying the folder it is in. The New menu's
-**Folder** makes one; a folder's menu pins, renames, moves (**Move to…**, a dialog), copies its link
+**New folder** makes one; a folder's menu pins, renames, moves (**Move to…**, a dialog), copies its link
 (`PageHost.folderLink`) and deletes (what it holds moves up a level); an artifact's menu has **Move to**, a panel of the
-folders (a dialog on a page narrower than 560px). A card can be dragged onto a folder, or onto the path's folders and
+folders (a dialog on a page narrower than 560px). In the list view the top level and a folder's page are a tree: a
+folder's row has a button that opens it in place (`PageState.expanded`, `expandFolder(id, open)`, kept in
+`PageHost.storage`), and a drop lands in the folder whose rows it is among. **Select** chooses several artifacts
+(`pick.ts`, `PageState.picked`, `startPick`, `movePicked`, `pinPicked`, `removePicked`), only the person's own and only
+among those listed; a move that would ask who it lets in is left undone and stays chosen. A card can be dragged onto a folder, or onto the path's folders and
 **Artifacts** (out to the top level): the browser's own drag, of type `application/x-open-artifacts-move`
 (`PAGE_MOVE_TYPE`), which the page never reads as a link to import. A move shows at once and is undone when the daemon
 refuses it; what it did is said in a notice, or only to a screen reader (`role=status`) when the folder it went to is on
@@ -287,15 +291,16 @@ template's bases (`base` in its `templates`) picks that base when it is chosen (
 On a narrow page ([below](#a-narrow-page)) the details take the whole page, and their buttons go to its footer
 (`.oa-pfoot`): Use this template across it, then Install, Update or Uninstall, a failure's words above them.
 
-With the gallery, the new tiles are the built-in types and the home page shows a **Templates** shelf under them
-(`gallery/HomeTemplates.tsx`): the installed templates, by their last use (`PageArtifact.template`), then the official
-marketplace's templates not installed, read from `marketplaces` and the official one's `marketplaces.entries` (no
-`refresh`; the daemon reads it from GitHub the first time). `templateShelf` in `gallery/logic.ts` makes the list (an
-installed template that is an official entry is one card); `cardAt` lets a `local:<id>` key open its details. The
-shelf is one row that scrolls sideways, `rowColumns` cards wide, with ‹ › paging a row at a time, a count in its
-heading, **Browse all templates →**, and an end card to Templates. With no template at all it is left out, and the new
-tiles end with **Browse templates…**. Under it, the library's search, filter and layout buttons sit on the **Your
-artifacts** heading (with a count) instead of the page's heading; on a folder's page they stay in the page's heading.
+With the gallery, the New menu's types are the built-in ones, with the installed templates by their last use
+(`PageArtifact.template`, `ownTiles` in `gallery/logic.ts`) in a list beside them, and the home page shows one line of
+**Templates** over the artifacts (`gallery/HomeTemplates.tsx`): the installed ones, then the official marketplace's
+templates not installed, read from `marketplaces` and the official one's `marketplaces.entries` (no `refresh`; the
+daemon reads it from GitHub the first time). `templateShelf` in `gallery/logic.ts` makes the list (an installed template
+that is an official entry is one item); `cardAt` lets a `local:<id>` key open its details. Each is a button with its
+picture and name; how it stands, its installs and its line are its tooltip, and a dot says that an update waits. The line
+scrolls sideways, with ‹ › when more than fit, and **Browse all templates →**. With no template at all it is left out.
+Under it, the library's search, filter and layout buttons sit on the **Your artifacts** heading (with a count) instead of
+the page's heading; on a folder's page they stay in the page's heading.
 
 Everything a publisher wrote is drawn as text, cut to a length, never as HTML. Pictures come only through the daemon:
 `SettingsApi.imageUrl(route)`, when the host gives it, makes a `marketplaces.image?…` route an `<img>` address (the
@@ -371,7 +376,7 @@ page reads.
 
 | Attribute | Prop | Effect |
 | --- | --- | --- |
-| `data-theme="dark"` | `theme` | The dark look of the type tiles and the type glyphs (cards and menus). Anything else is the light one. |
+| `data-theme="dark"` | `theme` | The dark look of the type glyphs (cards and menus). Anything else is the light one. |
 | `data-platform="darwin"` | `platform` | Adds `--oa-page-top-clearance` above the heading, for a macOS window's title bar. |
 | `data-narrow="true"` | none: the page's own width, below 600 px (`NARROW_PAGE` in `src/narrow.ts`) | The layout for a side panel (below). |
 
@@ -380,7 +385,7 @@ page reads.
 The page watches its own width (a `ResizeObserver` on its root), so a host needs no flag: below 600 pixels it lays
 itself out for a side panel, and back again when it is wider. The bar (`.oa-nbar`) has the title and the host's
 `headingTools`, search (with `searchButton`), and settings (with `PageEnv.settings`); under it New as chips with
-More… (the New menu), Templates as rows, the first four of the shelf (with `gallery`), and Recent. All artifacts ›, Templates and
+More… (the New menu), Templates as rows, the first four of the line (with `gallery`), and Recent. All artifacts ›, Templates and
 Settings open under a bar with back. `Dialog`'s `panel` makes a dialog fill `.oa-page` (it is drawn in place, so it
 covers the page's box, a host's slot included); the template dialogs and the start form set it on a narrow page and
 draw a bar with back and the name (`.oa-pbar`) and a footer (`.oa-pfoot`). The rules are `NARROW_CSS`, part of `PAGE_CSS`. Which

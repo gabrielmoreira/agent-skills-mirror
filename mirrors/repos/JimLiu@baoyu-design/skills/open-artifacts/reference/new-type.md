@@ -147,7 +147,7 @@ if (!db) return showReadOnly();
 | `user` | Who is viewing: id, name, whether they can edit. | works |
 | `room` | Messages and presence between the views open at the same time. | works |
 | `permissions` | What the page was granted. | works |
-| `sample` | Asks a model to write, with the model source the person picks; the person allows each page first (`not_granted` until then). `{"images": true}` to send images. | works |
+| `sample` | Asks a model to write, with the model source the person picks; the person allows each page first (`not_granted` until then). `{"images": true}` to send images, `{"webSearch": true}` to let it search the web. | works |
 | `mcp` | Tools of the person's connectors, or of a server an agent app lends (`host:<name>`). Declare every tool: `{"servers": [{"server": "github", "tools": ["search_issues"]}]}`. The person allows each connector per artifact. Not on a site. | works |
 | `tts`, `paste` | Declared, but they only answer with an error on this computer. | stubbed |
 

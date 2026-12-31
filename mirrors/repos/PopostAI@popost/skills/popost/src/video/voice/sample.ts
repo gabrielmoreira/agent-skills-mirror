@@ -44,12 +44,33 @@ export const sampleStart = (silences: readonly (readonly [number, number])[], se
   return { at: Math.round(best[0] * 100) / 100, seconds: Math.round(length * 100) / 100 };
 };
 
-/** The sentence that names the reference sounds of a clip's speakers: "host's voice is @audio1; guest's voice is @audio2". */
-export const VOICE_NAMED = (speakers: readonly string[], first: number): string => pl(VOICE_NAMED_EN(speakers, first),
-  ' ' + speakers.map((s, i) => s + '的声音是 @audio' + (first + i)).join('；') + '：' + (speakers.length === 1 ? '它' : '每一段') + '只确定声音的身份和音色。台词用' + (speakers.length === 1 ? '这个声音' : '这些声音') + '说出，绝不说参考录音里的话，并且这个声音在每个片段里保持一致。');
-const VOICE_NAMED_EN = (speakers: readonly string[], first: number): string =>
-  ' ' + speakers.map((s, i) => 'The voice of ' + s + ' is @audio' + (first + i)).join('; ')
-  + ': ' + (speakers.length === 1 ? 'it defines' : 'each defines') + ' the voice\'s identity and timbre only. The lines are spoken with ' + (speakers.length === 1 ? 'that voice' : 'those voices') + ', never with the words of the reference recording, and the voice stays the same through every clip.';
+export interface VoiceBindingMeta { imageIndex?: number; accent?: string }
+
+/**
+ * The sentence that binds each speaker's voice (and, when known, their cast `@imageN` and observed accent/dialect)
+ * to its reference audio `@audioM`. Placed at the very start of the clip prompt so video models lock face, timbre
+ * and accent immediately with peak attention weight.
+ */
+export const VOICE_NAMED = (speakers: readonly string[], first: number, meta?: Readonly<Record<string, VoiceBindingMeta>>): string => pl(
+  VOICE_NAMED_EN(speakers, first, meta),
+  ' ' + speakers.map((s, i) => {
+    const m = meta?.[s];
+    const who = m?.imageIndex ? '@image' + m.imageIndex + '（' + s + '）' : s;
+    const accent = m?.accent?.trim() ? '和' + m.accent.trim() : '与真实口音';
+    return who + '的台词完全使用 @audio' + (first + i) + ' 的真实音色、声线' + accent;
+  }).join('；')
+  + '。' + (speakers.length === 1 ? '这段' : '每一段') + '参考音频只用于锁定对应人物的真实音色、口音与语调，台词必须严格用对应参考声音说出，绝不说参考录音里的原话，全片保持一致。',
+);
+const VOICE_NAMED_EN = (speakers: readonly string[], first: number, meta?: Readonly<Record<string, VoiceBindingMeta>>): string => {
+  const bindings = speakers.map((s, i) => {
+    const m = meta?.[s];
+    const parts = [m?.imageIndex ? '@image' + m.imageIndex + ' (' + s + ') speaks with @audio' + (first + i) : '', m?.accent?.trim() ? s + ' uses ' + m.accent.trim() : ''].filter(Boolean);
+    return parts.join(', ');
+  }).filter(Boolean);
+  return ' ' + speakers.map((s, i) => 'The voice of ' + s + ' is @audio' + (first + i)).join('; ')
+    + ': ' + (speakers.length === 1 ? 'it defines' : 'each defines') + ' the voice\'s identity and timbre only, including the speaker\'s natural accent, dialect, pitch and vocal texture. The lines are spoken with ' + (speakers.length === 1 ? 'that voice' : 'those voices') + ' rather than a generic default voice, never with the words of the reference recording, and the voice stays the same through every clip.'
+    + (bindings.length ? ' ' + bindings.join('; ') + '.' : '');
+};
 
 const readRecord = (rt: Runtime, file: string): Promise<VoiceSample | undefined> =>
   rt.fs.readText(file + '.json').then((t) => JSON.parse(t) as VoiceSample, () => undefined);

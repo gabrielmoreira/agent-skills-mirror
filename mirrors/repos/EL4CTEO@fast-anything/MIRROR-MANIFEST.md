@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 22 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `EL4CTEO/fast-anything` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 22 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,16 +61,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json) |
 | 2 | ✓ | [`skills/fast-anything/agents/openai.yaml`](skills/fast-anything/agents/openai.yaml) |
-| 3 | ✓ | [`skills/fast-anything/SKILL.md`](skills/fast-anything/SKILL.md) |
-| 4 | ✓ | [`skills/fast-optimize/agents/openai.yaml`](skills/fast-optimize/agents/openai.yaml) |
-| 5 | ✓ | [`skills/fast-optimize/references/porting.md`](skills/fast-optimize/references/porting.md) |
-| 6 | ✓ | [`skills/fast-optimize/SKILL.md`](skills/fast-optimize/SKILL.md) |
-| 7 | ✓ | [`skills/fast-resources/agents/openai.yaml`](skills/fast-resources/agents/openai.yaml) |
-| 8 | ✓ | [`skills/fast-resources/references/leaks.md`](skills/fast-resources/references/leaks.md) |
-| 9 | ✓ | [`skills/fast-resources/references/size.md`](skills/fast-resources/references/size.md) |
-| 10 | ✓ | [`skills/fast-resources/SKILL.md`](skills/fast-resources/SKILL.md) |
-| 11 | ✓ | [`skills/fast-verify/agents/openai.yaml`](skills/fast-verify/agents/openai.yaml) |
-| 12 | ✓ | [`skills/fast-verify/SKILL.md`](skills/fast-verify/SKILL.md) |
+| 3 | ✓ | [`skills/fast-anything/references/diagnostics.md`](skills/fast-anything/references/diagnostics.md) |
+| 4 | ✓ | [`skills/fast-anything/SKILL.md`](skills/fast-anything/SKILL.md) |
+| 5 | ✓ | [`skills/fast-optimize/agents/openai.yaml`](skills/fast-optimize/agents/openai.yaml) |
+| 6 | ✓ | [`skills/fast-optimize/references/porting.md`](skills/fast-optimize/references/porting.md) |
+| 7 | ✓ | [`skills/fast-optimize/references/recovery.md`](skills/fast-optimize/references/recovery.md) |
+| 8 | ✓ | [`skills/fast-optimize/references/trials.md`](skills/fast-optimize/references/trials.md) |
+| 9 | ✓ | [`skills/fast-optimize/SKILL.md`](skills/fast-optimize/SKILL.md) |
+| 10 | ✓ | [`skills/fast-profile/agents/openai.yaml`](skills/fast-profile/agents/openai.yaml) |
+| 11 | ✓ | [`skills/fast-profile/references/attribution.md`](skills/fast-profile/references/attribution.md) |
+| 12 | ✓ | [`skills/fast-profile/references/recovery.md`](skills/fast-profile/references/recovery.md) |
+| 13 | ✓ | [`skills/fast-profile/SKILL.md`](skills/fast-profile/SKILL.md) |
+| 14 | ✓ | [`skills/fast-resources/agents/openai.yaml`](skills/fast-resources/agents/openai.yaml) |
+| 15 | ✓ | [`skills/fast-resources/references/counters.md`](skills/fast-resources/references/counters.md) |
+| 16 | ✓ | [`skills/fast-resources/references/leaks.md`](skills/fast-resources/references/leaks.md) |
+| 17 | ✓ | [`skills/fast-resources/references/size.md`](skills/fast-resources/references/size.md) |
+| 18 | ✓ | [`skills/fast-resources/SKILL.md`](skills/fast-resources/SKILL.md) |
+| 19 | ✓ | [`skills/fast-verify/agents/openai.yaml`](skills/fast-verify/agents/openai.yaml) |
+| 20 | ✓ | [`skills/fast-verify/references/evidence.md`](skills/fast-verify/references/evidence.md) |
+| 21 | ✓ | [`skills/fast-verify/references/pull-requests.md`](skills/fast-verify/references/pull-requests.md) |
+| 22 | ✓ | [`skills/fast-verify/SKILL.md`](skills/fast-verify/SKILL.md) |
 
 ---
 

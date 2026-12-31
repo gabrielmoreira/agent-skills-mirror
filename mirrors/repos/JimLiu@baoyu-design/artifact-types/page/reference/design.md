@@ -167,13 +167,21 @@ Then:
 - Every action answers: the row appears, the count moves, a line says what happened. A write to `db` can fail
   (`conflict`, `not_granted`, offline): say what went wrong and what to do, in the page's voice, without apology.
 - Targets at least 40px tall on touch screens. Every input has a visible label and a stable `id`. Keyboard works:
-  real `<button>`, `<a>` and form elements, a visible `:focus-visible` state, Enter submits a form.
+  real `<button>`, `<a>` and form elements, a visible `:focus-visible` state, Enter submits a form. A field for a price
+  or a weight is `<input type="number" inputmode="decimal" step="any">`: a phone shows its number pad for it, and the
+  comma of that pad types the point.
 - Ask before destroying something, in the page itself or with one `confirm()`. Offer undo where you can instead.
 - Copy to the clipboard, fullscreen, pointer lock and starting audio work only from a click handler, and can still
   be refused: call them there, catch the refusal, and say what happened.
 - A `mailto:` or `tel:` link may open nothing for the viewer. Leave the link in, also write the address or number out
   as plain text, and never tell the person a message was sent.
 - A form has nowhere to post: handle `submit` in script with `preventDefault()`.
+- A link to an `#id` inside a closed panel opens the panel by pressing the page's own control for it, when the markup
+  says which one: a closed `<details>`; a `role="tabpanel"` with `aria-labelledby` its tab, or a tab with
+  `aria-controls`; a row of buttons in a `<nav>`, each with the id of its panel in the same `data-` attribute and
+  `active` or `aria-current` on the one that is on. Mark tabs and views up that way and they can be linked to.
+- Sound and video may pause on their own while the app around the page has put it away, and go on when it is back.
+  Draw the play button from the element's `play` and `pause` events, not from the last click.
 - A recurring event's page (a weekly class, a monthly meeting) takes its dates from the usual schedule, lets saved
   data move or cancel any one of them (date, time and time zone), and shows the first that is not over.
 - A carousel, gallery, slider or anything else that moves sideways is a native scroller: `overflow-x: auto` with
@@ -226,6 +234,21 @@ Otherwise treat each as a sign that a choice was skipped:
   not leave a blank page.
 - Decorative or generative graphics: canvas, or a few simple SVG shapes. Long hand-written path data is a sign the
   picture wants another tool.
+
+## On paper
+
+People print a page, or save it as a PDF, from the Export page or with ⌘P. The page is then laid out 816 px wide (1056 px
+for a landscape sheet): boxes that scroll are opened to their end, what comes in on scroll is shown, a table wider than the
+paper is scaled down to fit, to half its size at most, and a deck that shows one slide at a time gives one sheet per slide.
+Most pages need nothing more. What a page can add:
+
+- `@media print` for what paper should not have (buttons, filters, a sticky bar). Colours set there are used as they are;
+  without any, a page with a light set prints in it.
+- `break-before: page` on what starts a new sheet: a chapter, a bill, a card per person.
+- `@page { size: landscape }` for a wide layout, and `margin: 0` for one that goes to the edge.
+- A deck answers the right arrow key and marks the slide on show with a class of its own, so that each slide can be found.
+- `aria-busy="true"` on a part that is still being drawn for the print, taken away when it is done: the print waits up to two
+  seconds. `beforeprint` and `afterprint` come when it begins and when it is over.
 
 ## Changing a page that exists
 

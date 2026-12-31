@@ -1,0 +1,38 @@
+# Content Writer Agent
+
+> Content Writer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word. Free under Apache-2.0.
+
+Content Writer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/content-writer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/content-writer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/content-writer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [outline-and-draft.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/outline-and-draft.md): reference the skill loads on demand
+- [research-and-sources.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/research-and-sources.md): reference the skill loads on demand
+- [self-check.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/self-check.md): reference the skill loads on demand
+- [headlines-and-arc.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/headlines-and-arc.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/content-writer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/content-writer-agent` then `/plugin install content-writer-agent@content-writer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/CITATION.cff): how to cite this repo

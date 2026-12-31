@@ -2,6 +2,12 @@
 
 Done when there is a preview URL that you tested quickly, or a recorded reason there is none. Production is never part of this stage unless the brief says "deploy to production" in words.
 
+## Tell the owner before the build
+
+A signed-in hosting setup can publish a preview automatically. The owner can turn that off with `100x config set deploy.preview off --local` in the project. Respect any stricter owner rule. Confirm who can see the URL on that host. Anyone with the link may have access. Publish no secrets or real customer data.
+
+In the report's Ship note say where the data lives, whether another device can see it, which services it needs and how to export or delete it. State any missing controls. Put the tested URL under Ship in the report. Explain access based on the actual host settings or say what remains unknown.
+
 ## When to deploy a preview
 
 `deploy.preview` is `auto` by default. Deploy a preview when the project has a deploy setup. `100x init` lists hints such as `vercel.json`, `netlify.toml`, `wrangler.toml`, `firebase.json` or `fly.toml`. `deploy.previewCommand` in the global config overrides the choice. A project file cannot set it, because the command would run for anyone who opens the project. `ask` and `off` mean skip and say why in the log.

@@ -11,16 +11,20 @@
 - **Your own page, whole**: no template, framework or build step. The page's `<title>` supplies the initial name. A [library rename](../library.md#rename-an-artifact) keeps the HTML intact and lasts until the page's title changes.
 - **Runtime capabilities you declare**: the page asks `window.openArtifacts.use("db")` (`window.claude` is the same object, for pages written for claude.ai; their `room.sendToClaudeSession` reaches the artifact's agent session, as `room.sendToAgentSession` does) for a small shared database, uploads, a file to save, who is viewing, live messages between open views, comments, one of your model sources (`sample`) and tools of your connectors (`mcp`). Only what the agent declares is granted, and you allow models and connectors yourself.
 - **Camera, microphone and other devices, when you allow them**: a page the agent declares them for can use your camera, microphone, speech recognition, location, motion sensors, MIDI devices or a shared screen. Nothing is on until you say **Allow** in the dialog its first call opens; the page then reloads, so press its button once more. **Permissions** in the title menu takes a device back, or lifts a **Decline**. Screen sharing has no dialog of its own: the browser asks which screen each time. Open Artifacts Desktop gives the camera, the microphone and your location to the artifacts on your computer, and macOS asks you once too. For MIDI devices, screen sharing, speech recognition, motion sensors, or a page of a site, use a browser.
-- **Live updates**. When `index.html` or the declaration changes, open views keep their scroll position. The active text field keeps your draft and selection even in a background tab if its `id` stays the same. A new default or a value the page supplies takes precedence. Sensitive fields are excluded. A form the agent builds puts back every field you filled in, never a password, card number or key. Database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
+- **Live updates**. When `index.html` or the declaration changes, the page you are looking at stays on the screen until the new version has drawn, and you keep your place by the words you were reading, even when text or pictures are added above them. What you scroll or type while the new version loads carries over, and a change waits a moment for text you are still composing with an input method. After a request you sent from the Ask pane, the page goes to the largest change, unless you have scrolled, pressed or typed something since. Pictures and styles that a lost connection cut off come back by themselves. The active text field keeps your draft and selection even in a background tab if its `id` stays the same. A new default or a value the page supplies takes precedence. Sensitive fields are excluded. A form the agent builds puts back every field you filled in, never a password, card number or key. Database writes show in every view at once. A page can hand its own state to the next view (`window.openArtifacts.hot`), or take a change without reloading.
 - **Where you left off**. In the same browser, a page opens again where you had scrolled to; a link to a section or a comment goes there instead. The place is found by what was at the top of the window, so after a large edit it can land a little off. This stays in your browser; a page shown inside a card, a frame or another app keeps none.
-- **Your other artifacts, live in it**: a page can show another of your artifacts (a dashboard, a doc, a deck, another page), or one part of one, running inside one of its elements (`embed`), instead of a copy redrawn by the agent. You can make it view-only there. It works on this computer and on a site, with the artifacts of that same place.
+- **Your other artifacts, live in it**: a page can show another of your artifacts (a dashboard, a doc, a deck, another page), or one part of one, running inside one of its elements (`embed`), instead of a copy redrawn by the agent. You can make it view-only there. A link to a heading shows that section, and a link to a screen of an app-like page opens that screen. It works on this computer and on a site, with the artifacts of that same place.
 - **Views you can link to**: a page that shows its views by `#name` (`#q3-costs`) puts the name in the Shell's address as you move between them, so a reload or a copied link opens the same view.
+- **Goes to what is folded away**: a link to something inside a closed note, an unselected tab or another view of the page opens it there, by the page's own buttons. While you comment, no button of the page is pressed.
+- **Links stay useful**: an email or phone link opens in its app, unless the page did something else with the click. A link or a form that leads to a page the artifact does not have, or that would post somewhere, says so and leaves you where you are.
+- **Quiet when put away**: when an app closes the panel an artifact is in and keeps it loaded, a page's sound and video pause, and go on when you open it again. A tab in the background of your browser plays on.
 - **Found by what it does**: the library's search and the agent's `Artifact list` match a page's `<meta name="description">` as well as its title.
-- **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in [Edit thumbnail](../sharing.md#title-and-thumbnail) still wins.
+- **A picture of its own**: a page can name its library and share thumbnail, with one for the dark scheme (`<link rel="artifact-thumbnail" href="thumb.png">`); one you pick in [Edit thumbnail](../sharing.md#title-and-thumbnail) still wins on this computer. A site you publish the page to shows the named one in its library too.
 - **Comments**: with `comments` declared, threads are kept beside the page and answered by the agent.
 - **On a site too**: a page published to a site (self-hosted Node, or Cloudflare) runs there for everyone it is shared with, each person on a page host of their own; the database, comments and uploads sync both ways with this computer.
 - **Pictures and sound from your own sources**: the agent can make the page's pictures, or a spoken clip it plays, with the sources you set up in **Settings → Models** ([Media](../settings.md#media-sound-pictures-and-video)). The files sit in the page's folder, under `media/`.
 - **Music, sound effects and video clips from your own sources**: with those sources set up, the agent can make a tune, a sound or a short clip the page plays, and the page itself can ask for one while you use it (`use("media")`: `music`, `sfx`, `video`), the first time of each kind with your permission. A video clip takes minutes and costs more than a picture.
+- **Prints as a document**: **Share → Export → PDF**, or ⌘P (Ctrl+P), prints the page itself, laid out for paper ([Print a page](#print-a-page)).
 
 ## How to use (for users)
 
@@ -31,6 +35,10 @@
 ```
 
 Ask in plain words too ("make me a widget", "做个小游戏"): with no type word, the agent chooses `page` from quickstart's catalog when nothing else fits.
+
+**Share > Export** saves a page as a PDF, with the browser's print dialog, or as Markdown: its headings, text, lists, tables,
+code and links as they are now, with what you typed or ticked. Passwords, card numbers and other private fields are left out,
+as is any field with `autocomplete="off"`. A page that declares export formats of its own offers those instead.
 
 ### Translate or rebuild a web page
 
@@ -54,6 +62,17 @@ artifact's folder ([Mirror a web page](#mirror-a-web-page-capture)). A page behi
 page; when headless Chrome is blocked (HTTP 403) or sign-in is required, you or the agent can save the rendered HTML
 from a normal browser and hand `html_file` (and optional `collected_file`) to `capture` to mirror its assets offline.
 
+### Print a page
+
+Open **Share → Export** and press **PDF**, or press ⌘P (Ctrl+P on Windows and Linux) with the page in front. The browser's print dialog opens with the page alone; choose **Save as PDF** there for a file. For the print the page is laid out anew, and it is as you left it once the dialog is closed:
+
+- What scrolls inside the page (a list, a side panel, a chat) is printed to its end. What would only appear as you scroll down is there too; an answer or a menu you have not opened stays closed.
+- A table or a chart wider than the paper is made smaller to fit, down to half its size.
+- A deck that shows one slide at a time prints every slide on a sheet of its own, on its side. The slide on show is printed as you see it.
+- A dark page prints in its light colors when it has them, and what you drew in white on it in dark lines.
+
+The page has about two seconds to get ready. If no print dialog can open where you are (some apps' built-in browsers), the Shell says so: open the page in a regular browser tab. **File → Print** in the browser's own menu prints the page alone as well, but as it stands on the screen.
+
 ### Bring a page over from claude.ai
 
 A page Claude made on claude.ai without a type (an HTML artifact) is one self-contained document, so Open Artifacts can make a local copy of it as a page. On claude.ai, share the page with anyone who has the link and copy the link from its Share menu (`https://claude.ai/artifact/<id>`). Paste it to your agent ("import this: https://claude.ai/artifact/…"), or run:
@@ -63,7 +82,7 @@ open-artifacts import https://claude.ai/artifact/<id>                      # int
 open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # into a folder of your choice
 ```
 
-Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
+Without an agent, paste the link into **Import from link…** in the home page's **New** menu (`open-artifacts open`; in
 Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
 opens. When it leaves something out, the dialog says what before the copy opens, and **Open** opens it. Another kind
 of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead.
@@ -115,13 +134,39 @@ Open local pages reload when their capability declaration changes, even if no pa
 
 The devices are `camera`, `microphone`, `speech`, `geolocation`, `motion`, `midi` and `screenshare` (`{"camera": true}`; `{"optional": true}` declares one without ever asking). The page uses the browser's own calls for them, and its frame is given a device only once the person allowed it, for that artifact alone. What they allowed is kept in `grants.json` (on a site, in the viewer's browser).
 
-Capabilities served on this computer: `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`, `sample`, `mcp`. With `sample` declared, `await sample(prompt)` asks one of the person's model sources to write; the person allows each page first in a dialog the first call opens, and until then calls reject `not_granted`. `{"sample": {"images": true}}` also lets a call carry pictures, which the page side makes smaller before they leave. `permissions.state('sample')` tells whether the page may call without asking, `permissions.request('sample')` asks ahead of a call, and `permissions.manage()` opens the person's AI models panel; there, refusals of the same code in the same minute show as one row with ×N. An agent app's command line that can still read files while it writes (Codex, Cursor) can be allowed for one page at a time only, and is never picked first. On a site, `sample` uses the viewer's own key, added in the same dialog and kept in their browser; a site set to `OA_SAMPLE=off` answers `tools_unavailable` ([Hosting](../hosting.md#pages-and-editors-that-ask-a-model)). With `mcp` declared tool by tool (`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`, or `host:<name>` for a connector an agent app lends), `mcp.callTool(server, tool, input)` calls a tool of a connector you set up; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too, and read-only answers can be cached in the view. You allow each connector for that artifact only, on its first call, in a dialog that lists its declared tools, and you confirm each call of a tool the connector does not mark read-only (once, always for that tool, or for every declared tool), seeing its whole arguments and their size; arguments over 64 KB are refused (`bad_request`) without a dialog. One confirmation of an artifact is open at a time. "Don't allow" has the focus, and a refusal rejects `not_granted`; for 30 seconds after "Don't allow" that tool is refused again without asking. An artifact runs 4 connector calls at once, 16 more wait, and 3600 run an hour; past them a call rejects `rate_limited`. The panel is then called **AI models and connectors**: it lists the connectors the page may use, with call counts (never arguments or results), and **Stop allowing**. `permissions.state('mcp:<server>')` tells without asking. On a site connectors are not served: every call rejects `server_not_connected`. With `network` declared, `await network.origins()` lists the external origins granted by the host to the type. The built-in page type has an empty list. Database snapshots are immutable, and unchanged documents keep their identity across listener updates. `embed` needs no declaration: `embed.render(element, {slug: 'art_…#part'})` shows another artifact of the same computer or site, or one part of it, live in a `div` or `section` of the page (12 at most; `editable: false` makes it view-only, the embedded page's writes refused; `input` passes JSON to a page made to be embedded, which reads `embed.input()` and answers with `embed.emit()`); the element's own children show where it does not run. What each one does is in `artifact-types/page/reference/capabilities.md`, with TypeScript declarations beside it.
+Capabilities served on this computer: `db`, `artifact`, `assets`, `downloads`, `comments`, `user`, `room`, `permissions`, `network`, `sample`, `mcp`. With `sample` declared, `await sample(prompt)` asks one of the person's model sources to write; the person allows each page first in a dialog the first call opens, and until then calls reject `not_granted`. `{"sample": {"images": true}}` also lets a call carry pictures, which the page side makes smaller before they leave. `{"sample": {"webSearch": true}}` lets a call ask the model to search the web (`await sample(prompt, { webSearch: true })`) and get back the pages its answer cites (`sources`). Only your own API key at some providers can search. The search words go to an outside search service, the provider charges for each search, and a call makes at most 5; the dialog says so, and asks again about a page you allowed before it searched ([Settings](../settings.md#web-search)). `permissions.state('sample')` tells whether the page may call without asking, `permissions.request('sample')` asks ahead of a call, and `permissions.manage()` opens the person's AI models panel; there, refusals of the same code in the same minute show as one row with ×N. An agent app's command line that can still read files while it writes (Codex, Cursor) can be allowed for one page at a time only, and is never picked first. On a site, `sample` uses the viewer's own key, added in the same dialog and kept in their browser; a site set to `OA_SAMPLE=off` answers `tools_unavailable` ([Hosting](../hosting.md#pages-and-editors-that-ask-a-model)). With `mcp` declared tool by tool (`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`, or `host:<name>` for a connector an agent app lends), `mcp.callTool(server, tool, input)` calls a tool of a connector you set up; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too, and read-only answers can be cached in the view. You allow each connector for that artifact only, on its first call, in a dialog that lists its declared tools, and you confirm each call of a tool the connector does not mark read-only (once, always for that tool, or for every declared tool), seeing its whole arguments and their size; arguments over 64 KB are refused (`bad_request`) without a dialog. One confirmation of an artifact is open at a time. "Don't allow" has the focus, and a refusal rejects `not_granted`; for 30 seconds after "Don't allow" that tool is refused again without asking. An artifact runs 4 connector calls at once, 16 more wait, and 3600 run an hour; past them a call rejects `rate_limited`. The panel is then called **AI models and connectors**: it lists the connectors the page may use, with call counts (never arguments or results), and **Stop allowing**. `permissions.state('mcp:<server>')` tells without asking. On a site connectors are not served: every call rejects `server_not_connected`. With `network` declared, `await network.origins()` lists the external origins granted by the host to the type. The built-in page type has an empty list. Database snapshots are immutable, and unchanged documents keep their identity across listener updates. `embed` needs no declaration: `embed.render(element, {slug: 'art_…#part'})` shows another artifact of the same computer or site, or one part of it, live in a `div` or `section` of the page (12 at most; `editable: false` makes it view-only, the embedded page's writes refused; `input` passes JSON to a page made to be embedded, which reads `embed.input()` and answers with `embed.emit()`); the element's own children show where it does not run. What each one does is in `artifact-types/page/reference/capabilities.md`, with TypeScript declarations beside it.
+
+### On your local network
+
+A page is shared on your network like the other types: **Share** → **This network**, or
+`Artifact {action: "share", url, lan: true, role: "viewer"}` when you allow the agent to share
+([Share](../sharing.md)). The links, the three roles, the guest's name and removing a guest work the same way.
+
+- **Its address**: guests open `http://<this computer's address>:<port>/…`, and the page itself loads from a second port
+  of the same address, so that its scripts stay apart from the controls around it. A firewall that lists ports must let
+  both through. The second port opens while the page is shared and closes when you stop.
+- **Roles**: a viewer reads, a commenter also comments, an editor also writes the database, uploads files and changes
+  the page's own files (frame level `admin`), as on a site. `db` rules apply. The page learns a guest's name only when
+  it declares `user` with the `profile` scope.
+- **What stays yours**: your models, connectors and media sources, the other artifacts a page embeds, and your agent's
+  session are never used for a guest, an editor included. There `use("media")` and `use("embed")` are `null`, `sample`
+  rejects `tools_unavailable` and `mcp` rejects `server_not_connected`.
+- **Plain http**: browsers keep some things for https and for this computer. At a network address a page has no camera,
+  microphone or location, no clipboard access, no service worker and no `crypto.subtle`. `crypto.randomUUID()` works.
+- **When a guest changes the page**: what you had allowed it (models, connectors, media, devices) was for the page you
+  knew, so it is taken back before the change is saved, and the page asks you again when it next needs one. From then on
+  a permission for all pages does not cover this one, only one for the page itself. What you refused stays refused.
+
+An artifact of a type you made or installed that runs as a page cannot be shared on the network yet. It can go to a site
+that has the type.
 
 ### On a site
 
 A page goes to a site (`open-artifacts publish <id>`, publishing by itself, or `Artifact share {cloud}` where the
 person lets agents publish) when the site runs pages: its Link `hello` says `features.pages`. An older site, or one in
-single-domain mode (`OA_CONTENT_SAME_SITE`), refuses it with `unsupported`, and the page stays on this computer. The
+single-domain mode (`OA_CONTENT_SAME_SITE`) whose admin has not
+[turned pages on](../hosting.md#page-artifacts-on-one-domain) (`OA_SAME_SITE_PAGES`), refuses it with `unsupported`, and
+the page stays on this computer. The
 Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cloudflare.md#page-artifacts)).
 
 - **Where it runs**: the artifact's content host frames the inner shell (`art-<id>.<content domain>/page/<page token>/`),
@@ -129,9 +174,10 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   page host serves the page's files, read only; every write and capability call goes through the inner shell.
 - **Levels**: viewer reads, commenter also comments, editor also writes the database and the page's files (frame level
   `admin`), owner does everything. `db` rules apply as here. Guests are marked as guests; the page learns names and
-  emails only as the `user` declaration allows.
+  emails only as the `user` declaration allows. With names allowed, a page an editor or the owner has open can also ask
+  what role the people it lists have (`user.profiles(ids, { roles: true })`), up to 32 people a call.
 - **Sharing controls** apply to open pages. When the owner turns off viewer exports, a viewer cannot use the
-  built-in Print / PDF action or save files through the Page SDK. A commenter can manage a discussion they started
+  built-in Print / PDF and Markdown exports or save files through the Page SDK. A commenter can manage a discussion they started
   and delete their own replies. Editors and the owner can manage all discussions. Viewers have no access to comments.
 - **What syncs**: `index.html` and the files beside it, `db/`, `comments.json` and `_blobs/`, both ways. The
   declaration travels on its own: a change made here goes to the site, and one the owner makes there (the site's MCP,
@@ -151,6 +197,11 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   that only has the site's MCP gets a page address in their place, read-only and good for 5 minutes, to open with its own
   browser ([Remote MCP](../connecting-agents.md#remote-mcp)): `snapshot` takes `width`, `height` and `scheme` there.
   `capture` runs on this computer only: a site answers `unsupported`, because it never fetches a page for an agent.
+- **Many embeds, and connectors' apps**: a long page may show any number of artifacts. Those near the view run, with the
+  last 12 that left it; the others start again as you come near. Some tools of your connectors answer with an interactive
+  page of their own, and a page that declares such a tool under `mcp` can show it (`embed.render` with `{server, tool,
+  input}`). You are asked as for any connector call, the tool runs each time the embed starts, and nothing of the page is
+  open to it.
 - **Embeds on a site**: a page shows another artifact of the same site, and each viewer sees only the ones they may
   open themselves; the others are refused (`not_found`) and the element shows its own words. A site's page cannot
   frame the site, so the Shell draws the embedded artifact over the page, where the element is: the page's own menus,
@@ -254,7 +305,7 @@ The type ships four short guides in `reference/`, beside `capabilities.md`, that
 
 | File | Covers |
 | --- | --- |
-| `design.md` | How much design a request wants (and checking the plan of a page with a point of view against generic looks), starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate (actions that need a click, `mailto:` and `tel:` links, forms, sideways carousels, a recurring event's dates), motion, wording and the tics of generated prose, the looks a generated page falls into, library versions, changing an existing page. |
+| `design.md` | How much design a request wants (and checking the plan of a page with a point of view against generic looks), starting from the subject, tokens and both themes, type without remote fonts, layout down to phone width, the first frame and its loading, empty and cannot-save states, pages people operate (actions that need a click, `mailto:` and `tel:` links, forms, sideways carousels, a recurring event's dates), motion, wording and the tics of generated prose, the looks a generated page falls into, library versions, changing an existing page. Also what a page can say about its print: rules of its own for paper, where a sheet starts, a landscape sheet. |
 | `diagrams.md` | When a figure is worth drawing, what to draw (the mechanism, the difference between options, labelled arrows), and how to hand-write it as inline SVG that follows the theme (Mermaid and DOT source is not rendered). |
 | `charts.md` | Whether it is a chart at all, the form for each job, one honest scale, marks, colour by job with a second signal beside colour, hover and accessibility, drawing without a remote library. |
 | `from-a-page.md` | A page made from an existing web page (a translation, a rebuild, a copy): capturing it as a browser renders it, listing every file it loads, bringing its pictures, SVGs, fonts, stylesheets and scripts into the folder, wiring a framework app's widgets with the original's own numbers, changing only what was asked, naming the source and comparing with the original. `design.md` does not apply to such a page. |
@@ -264,7 +315,20 @@ You can ask for any of it by name ("make it less generic", "add a diagram of the
 ### Where a comment is
 
 With `comments` declared, the Shell's Comment button (or Alt+C) turns comment mode on: click any element of the page and
-write. Every thread is numbered: `#12` on its pin, in its card's header and in the comments list. Each comment also says
+write. You can also:
+
+- **Drag over anything but text** to comment on an area. Hold **Shift** to start on text. The agent reads what you marked in
+  words, such as `Marked area: only heading row, body row 1 to 3 of 8`, and its box.
+- **Select words** to comment on them. The agent gets a quote of up to about 400 characters. A longer selection keeps its
+  beginning and end, and a list or table keeps the beginning of every item. When the same words stand there more than once,
+  the quote says which ones you chose.
+- **Hold Alt** and click, with comment mode off, to write one comment and go straight back to the page. A page that needs the
+  key itself sets `data-comment-alt="off"` on its `<html>`.
+
+A disabled button takes a comment too. So do the words over a canvas or video that fills the window. A page that holds the
+pointer, as a game does, lets go of it while you comment and gets it back after.
+
+Every thread is numbered: `#12` on its pin, in its card's header and in the comments list. Each comment also says
 what it is on, for the agent, in the thread's `location`:
 
 - `target`: the element: its `id` when it has one (`hero`), else a selector that finds it in the page
@@ -280,14 +344,28 @@ sale" (hero))` and `Target box: x 24, y 120, w 166, h 42, in page pixels`, and `
 and `space` with the thread. A comment the page places itself with `anchorFor(element)` says the same; one on the page's
 own anchor (`customAnchors`) names the element under its pin. Moving a pin takes the new place with it.
 
+When the agent rewrites the page, a pin follows its words: a paragraph with a new section before it keeps its comment, also
+after a small edit. An element's own `id` holds the comment as long as its words are nearly the same. When the words are gone,
+or stand in several other places, the comment has no pin. Text that changes by itself, such as a clock or a score, keeps
+its comment with `data-comment-live` on the element.
+
 In comment mode, press **Tab** to reach text or an image and **Enter** to write a comment there. **Shift+Tab**
-moves back. Controls and fields keep their keyboard behavior. The page keeps any tab stops you set yourself.
+moves back. Controls and fields keep their keyboard behavior. The page keeps any tab stops you set yourself: **Enter** on
+one of those writes a comment too, unless the page does something with the key. The focus goes back there afterwards.
+
+To comment on particular words, select them with the mouse or the keyboard and press the **Comment** button that appears by
+them: comment mode turns on with a new comment there, and the words are its label. Text in a field, or inside
+`data-comment-pass`, offers none, and neither does a page that places its own pins (`customAnchors`).
 
 A pin shows the first people to join the discussion. With four or more participants, you see two avatars and the
 number of other participants, such as `+2`. The thread keeps its `#12` badge. A hollow dot means the comment is queued
 for the agent. A filled dot means the agent has received it. The status clears after a reply or resolution. A comment whose
-element was taken out of the page, or is hidden, has no pin. Click it in **All comments** and its card opens beside the
+element was taken out of the page, is hidden, or is behind an open dialog has no pin. Nor does a comment on the page itself
+while the page shows another of its screens. Click it in **All comments** and its card opens beside the
 list, saying that what it was on is not showing on the page now. You can still read it, reply and resolve it there.
+When it is on another slide of a slideshow the page made itself, the page turns to that slide: with the `goTo(index)` of
+the element that holds the slides, or with the arrow keys. Slides are siblings with the class `slide`, `data-deck-slide` or
+`aria-roledescription="slide"`.
 
 If your page places its own pins with `customAnchors`, it can track drafts on string anchors by id without reading
 their text. Use `open(id)` to resume one. The `posted` callback reports saved thread ids and `reveal` can ask the
@@ -297,6 +375,20 @@ A page offers no mark tools (pen, shapes, text): the Comment button stays "Comme
 own, so marks drawn above it would trail the page while it scrolls, and only the page itself could take their picture.
 You can still paste a reference image or screenshot from your clipboard (⌘V / Ctrl+V) directly into a comment or reply
 box: it is stored alongside the comment under `_comments/` and passed to the agent when you send the comment.
+
+### Keys and focus
+
+- **⌘P** (Ctrl+P) prints the whole page, as Export › PDF does, from the page and from the Shell. A page that handles the
+  key itself keeps it.
+- **Escape** closes the comment card or list and ends comment mode, also while the page has the keyboard. The page keeps an
+  Escape it handles (`preventDefault()`), one typed in a field, and one that closes its open dialog or popover.
+- A button in the page that opened a question in the Shell (for the camera, say) has the focus again once the question
+  closes. A field you were typing in has it again, with its caret, whenever the keyboard comes back to the page. A `focus()` the
+  page calls before you have used it waits for that too, when the site around the artifact lets no frame take the focus.
+- On a board's live card, a page that uses **Tab** itself (a code editor, a grid) can still be left with the keyboard:
+  press Escape twice, then Tab.
+- Where a phone's number pad has a comma, the comma types the decimal point in an
+  `<input type="number" inputmode="decimal" step="any">`. A field of whole numbers (`step="1"`) takes no point.
 
 ### Comments sent to the agent
 
@@ -322,6 +414,8 @@ if (db.available) {
 const room = await use('room');
 if (room.available) room.on('vote', renderVote);
 ```
+
+`doc.set(data)` replaces the document. `doc.set(data, { merge: true })` keeps the fields `data` does not name, by the rules of `doc.update()`, and creates the document when there is none. Data that is not plain JSON is refused with `invalid_argument`.
 
 `at(name)` returns a stable reference synchronously. The default `use(name)` waits for the frame handshake and resolves to that same reference. Use `available` to check this viewer's declaration and grant. Calls on an unavailable reference reject with `not_granted`. An explicit contract can be requested with `/_/openartifacts:db@0.2.92` or `at('db', {contract: '0.2.92'})`. The host accepts its current contract exactly. The page's existing `window.openArtifacts.use(name)` still resolves to its namespace or `null`.
 

@@ -531,6 +531,9 @@ it before it acts: the probe of the reconciler (`ProbeUnknown`), the per-model
 check of the health monitor, the warm path of the router (`probeUnknown`), the
 eviction of a remote model and the check of a cached remote model. None of them
 may reap a row, count a miss or shut a model down on a transport failure.
+An inference call that finds no connection only drops the cached probe of its
+replica (`InFlightTrackingClient.OnUnreachable`), so that the next request
+probes it again.
 
 ## The peer link and the relay
 
@@ -743,6 +746,9 @@ See `core/services/nodes/approval.go`.
   proved to be the node (own credential, or the pinned P2P peer). Every other
   registration under an existing name is `RegisterNewHolder`, which does not
   keep the approval. A change of the node type does not keep it either.
+- A new holder gets the id of the node. State outside the registry that gives
+  rights to a node id must end them in `NodeRegistry.SetNewHolderHook`, as the
+  routes and grants of the prompt cache do.
 - `backfillNodeApprovals` writes the record for rows of an earlier version. Do
   not add a status to the ones it trusts without a reason that holds for a
   node that was never approved.
@@ -773,7 +779,9 @@ same rows. The node list (`GET /api/nodes`, `GET /api/nodes/:id`, option
 `cluster.DefaultReconnectGrace`) acts on that answer at each tick:
 
 - A route that carries work (`nats` or `tunnel`) is live: the node is healthy,
-  and is promoted if it was not. A lost route next to a live one, or a lost
+  and is promoted if it was not. A route that is only `reconnecting` keeps a
+  healthy node healthy and does not promote another one: a worker that was
+  killed looks the same for the length of the grace. A lost route next to a live one, or a lost
   heartbeat next to a held tunnel, is logged once and shown in `route_state`;
   the status does not change.
 - No such route is live and the heartbeat is stale: the stale rules apply as

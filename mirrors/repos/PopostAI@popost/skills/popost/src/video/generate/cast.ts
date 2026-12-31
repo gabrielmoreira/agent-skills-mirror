@@ -160,10 +160,10 @@ const readCastVersion = async (rt: Runtime, dir: string, legacyPaths = false): P
 };
 export const readCast = (rt: Runtime, dir: string): Promise<CastManifest> => readCastVersion(rt, dir);
 
-export const castImages = async (rt: Runtime, dir: string, ids: string[], uses: ReadonlyMap<string, number> = new Map()): Promise<{ images: string[]; instruction: string; legacyInstructions?: string[] }> => {
+export const castImages = async (rt: Runtime, dir: string, ids: string[], uses: ReadonlyMap<string, number> = new Map()): Promise<{ images: string[]; imageRoleIds: string[]; instruction: string; legacyInstructions?: string[] }> => {
   const cast = await readCast(rt, dir);
-  const render = async (manifest: CastManifest): Promise<{ images: string[]; instruction: string }> => {
-  const images: string[] = [], lines: string[] = [];
+  const render = async (manifest: CastManifest): Promise<{ images: string[]; imageRoleIds: string[]; instruction: string }> => {
+  const images: string[] = [], imageRoleIds: string[] = [], lines: string[] = [];
   for (const id of ids) {
     const role = manifest.roles.find(r => r.id === id);
     if (!role) throw new Error('No cast role named "' + id + '". Define its archetype in cast.json.');
@@ -177,10 +177,10 @@ export const castImages = async (rt: Runtime, dir: string, ids: string[], uses: 
     if (!role.image || !role.sha256 || !role.provenance) throw new Error('Recurring or user-selected cast role "' + id + '" has no completed identity image. Run video cast prepare, generate/import the real image, then video cast complete.');
     const bytes = await rt.fs.readFile(inside(rt, dir, role.image));
     if (sha256(bytes) !== role.sha256) throw new Error('Cast image for "' + id + '" changed. Complete the new image before generating clips.');
-    images.push(role.image); lines.push(id + pl(': ', '：') + role.description + castVisualInstruction(role));
+    images.push(role.image); imageRoleIds.push(role.id); lines.push(id + pl(': ', '：') + role.description + castVisualInstruction(role));
   }
-  if (pl('', 'zh')) return { images, instruction: (images.length ? '最后 ' + images.length + ' 张参考图是锁定的出镜人物。' : '这是只出现一次的出镜人物，直接为本次视频生成定义。') + lines.join('；') + '。保持所描述的身份、脸、身材、发型和服装。不要引入参考视频的创作者或别的演员。' };
-  return { images, instruction: (images.length ? 'The final ' + images.length + ' reference image(s) are the locked cast. ' : 'This is a single-appearance cast, defined directly for video generation. ') + lines.join('; ') + '. Preserve the described identity, face, build, hair and wardrobe. Do not introduce a reference creator or a different actor.' };
+  if (pl('', 'zh')) return { images, imageRoleIds, instruction: (images.length ? '最后 ' + images.length + ' 张参考图是锁定的出镜人物。' : '这是只出现一次的出镜人物，直接为本次视频生成定义。') + lines.join('；') + '。保持所描述的身份、脸、身材、发型和服装。不要引入参考视频的创作者或别的演员。' };
+  return { images, imageRoleIds, instruction: (images.length ? 'The final ' + images.length + ' reference image(s) are the locked cast. ' : 'This is a single-appearance cast, defined directly for video generation. ') + lines.join('; ') + '. Preserve the described identity, face, build, hair and wardrobe. Do not introduce a reference creator or a different actor.' };
   };
   const current = await render(cast);
   const legacy = await readCastVersion(rt, dir, true);

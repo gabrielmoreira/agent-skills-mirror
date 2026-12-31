@@ -67,6 +67,7 @@ if [[ "$SINCE" =~ ^([0-9]+)([mhd])$ ]]; then
   cutoff_epoch=$(( $(date -u +%s) - 10#${BASH_REMATCH[1]} * unit ))
 else
   [[ "$SINCE" == *[!$' \t']* ]] && cutoff_epoch="$(epoch_of "$SINCE")" || { printf 'away-brief: cannot read --since %s (use 12h, 2d, 30m or a date)\n' "$SINCE" >&2; exit 2; }
+  (( cutoff_epoch <= $(date -u +%s) )) || { printf 'away-brief: cannot read --since %s (date is in the future)\n' "$SINCE" >&2; exit 2; }
 fi
 cutoff_iso="$(date -u -d "@$cutoff_epoch" +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u -r "$cutoff_epoch" +%Y-%m-%dT%H:%M:%SZ)"
 now_epoch="$(date -u +%s)"

@@ -135,10 +135,11 @@ I 10 principi chiave, i segnali di pressione e il conteggio della preventiva son
    non si ferma il gioco per spiegare.
 2. **Le 6 leve**: spazio, numero di giocatori, porte e porticine, regole del punto, tempo,
    ripresa del gioco.
-3. **Ogni esercitazione ha porte, porticine o una linea da superare.** Niente possessi o
-   torelli senza direzione, nemmeno come attivazione. L'unica eccezione è il ripasso del piano
-   gara prima della partita (G-2 o G-1): disposizioni e riprese del gioco contro avversari
-   passivi, sempre verso una porta.
+3. **Ogni esercitazione che allena un principio ha porte, porticine o una linea da superare.**
+   Torelli e possessi senza porte si usano solo in attivazione, a inizio seduta, fino a 10′,
+   meglio con una direzione: mai per allenare un principio. Il ripasso del piano gara prima
+   della partita (G-2 o G-1) è un caso a parte: disposizioni e riprese del gioco contro
+   avversari passivi, sempre verso una porta.
 4. **I quattro momenti in ogni esercitazione**: il gioco non si ferma quando si perde palla.
 5. **Spazi della partita**: l'esercitazione si svolge nella zona del campo in cui la
    situazione avviene in partita. Il campo si riduce solo togliendo giocatori; nel giorno della

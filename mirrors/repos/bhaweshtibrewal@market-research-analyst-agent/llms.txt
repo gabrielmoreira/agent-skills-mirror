@@ -1,0 +1,39 @@
+# Market Research Analyst Agent
+
+> Market Research Analyst Agent: AI market research agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output. Free under Apache-2.0.
+
+Market Research Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/market-research-analyst-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/market-research-analyst-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [deep-research-audit.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/deep-research-audit.md): reference the skill loads on demand
+- [evidence-standards.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/evidence-standards.md): reference the skill loads on demand
+- [research-templates.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/research-templates.md): reference the skill loads on demand
+- [demand-check.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/demand-check.md): reference the skill loads on demand
+- [market-sizing.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/market-sizing.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/worked-example.md): reference the skill loads on demand
+- [public-page-teardown.md](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/skills/market-research-analyst-agent/references/public-page-teardown.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/market-research-analyst-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/market-research-analyst-agent` then `/plugin install market-research-analyst-agent@market-research-analyst-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/market-research-analyst-agent/blob/main/CITATION.cff): how to cite this repo

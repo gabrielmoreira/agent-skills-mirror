@@ -87,9 +87,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   from the new place, and a folder that is not the artifact's shows the daemon's answer as it is) and Remove from
   Library (the library's delete: the record goes, with Undo; no file is touched).
 - **Home**: the shared `ArtifactsPage` of `@openartifactsai/library-page`, with the page's own search button hidden
-  (the sidebar has Search), its New button in the heading (a menu of the types, New folder and Import from link; what
-  it makes goes where the library is, a folder's page or the top level), the Templates shelf under the tiles, the
-  filter and layout buttons on the Your artifacts heading, and its type tiles in two groups: types that start blank and open in their editor
+  (the sidebar has Search), its New button in the heading (a menu of the types, the installed templates, New folder and
+  Import from link; what it makes goes where the library is, a folder's page or the top level), the line of templates over
+  the artifacts, the filter and layout buttons on the Your artifacts heading, and the menu's types in two groups: types that start blank and open in their editor
   (`BUILTIN_START.blank`), and types an agent builds (`BUILTIN_START.agent`, made empty, the Shell shows the hand-over
   prompt). Thumbnails are taken by the main process in a hidden offscreen window of their own partition and shown
   through the `oa-thumbnail:` scheme: one for each artifact that has none, once its page shows something of it, also
@@ -173,7 +173,9 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   panel then says "Updated together with the app" and has no Check. When the service was updated first (the command
   line, a plugin or another app), the app follows (`AppUpdates.follow`): while automatic checks are on it downloads its
   own release of that version, automatic downloads on or not, and installs it at Restart or on quit. A download the
-  person cancelled is not started again this way.
+  person cancelled is not started again this way. Checks go on while an update waits for a restart: a newer release is
+  offered beside it (`staged` is the one ready, `release` the newest) and takes its place once downloaded, so one restart
+  is enough.
 - **Runtime updates where the app has no updates of its own** (Windows, Linux, Intel Macs, development and ad hoc
   builds): the shared update panel at the top of the library (`PageUpdates`): Update and Later, then
   "It takes effect when the service restarts" with Restart now, which asks in the service panel as its Restart does.
@@ -186,7 +188,7 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   read by `src/changelog.ts` over `desktop.changelog(upcoming)`); a runtime newer than that copy, and an offered one,
   are asked for at the repository's release tag (jsDelivr, then GitHub). `OPEN_ARTIFACTS_RELEASE_NOTES=off` asks the
   web for none, and a URL with `{version}` in it asks there instead.
-- **Templates** (the page's tab between Artifacts and Settings, and the home page's Templates shelf): the library
+- **Templates** (the page's tab between Artifacts and Settings, and the home page's line of templates): the library
   page's Templates view, in the Library tab in place of the library, as Settings is; the sidebar's Templates row opens it
   and is the current row while it is on screen (Settings is not); the sidebar's Library row, a
   search, New folder and Import from link go back to the library.
@@ -514,7 +516,8 @@ mode: `--locale en|zh` and `--theme light|dark` set the language and the look, b
 `--thumbnails` takes thumbnails although the window is never shown, and `--offline` refuses every request a page of
 the app makes past this computer (the window's, the views', the thumbnails'), logged as `offline: blocked …`.
 `--app-update <x.y.z>` stands in for a newer release of the app: the offer, its download and "ready" run in the app
-with nothing asked of the web, downloaded or installed.
+with nothing asked of the web, downloaded or installed. With several versions (`0.99.0,0.99.1`), each comes out once the
+one before it is downloaded.
 
 ## Artifacts installed as apps
 
@@ -703,7 +706,8 @@ npm run test:electron # builds, then runs Electron tests sequentially
   "check for updates" switch (`bundled` and back), and updates off for the computer (nothing offered, no buttons).
 - `one-update.test.ts`: one update for the app and the service, with a stand-in release (`--app-update`): a new
   version's notes as a dot on the version and no panel, the app's update as the only offer (sidebar, dot, changelog),
-  the one Updates group in Settings, and the app following a service that was updated first.
+  the one Updates group in Settings, the app following a service that was updated first, and a newer release that comes
+  out while one waits for a restart.
 - `settings-view.test.ts`: the settings view in the Library tab: the sections' order, names and icons, the sidebar's
   current row, the success and warning colors in both looks, the page's Artifacts and Settings tabs, Search and the
   Library row; Settings,

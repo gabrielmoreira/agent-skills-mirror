@@ -1,4 +1,4 @@
 interface:
   display_name: "Optimize a workload"
-  short_description: "Test local improvements or a cross-language port"
-  default_prompt: "Use $fast-optimize to compare bounded trials for this workload and verify the best change."
+  short_description: "Test focused changes and recover failed trials"
+  default_prompt: "Use $fast-optimize to improve this workload in a private copy and verify the change."

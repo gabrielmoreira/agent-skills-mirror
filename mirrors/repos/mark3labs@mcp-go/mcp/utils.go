@@ -837,6 +837,27 @@ func ParseCreateMessageParams(data json.RawMessage) (CreateMessageParams, error)
 	return params, nil
 }
 
+// ParseCreateMessageResult decodes a sampling response from the wire, keeping
+// the original structured tool results alongside the decoded values.
+func ParseCreateMessageResult(data json.RawMessage) (*CreateMessageResult, error) {
+	var result CreateMessageResult
+	if err := json.Unmarshal(data, &result); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal sampling response: %w", err)
+	}
+	var wire struct {
+		Content json.RawMessage `json:"content"`
+	}
+	if err := json.Unmarshal(data, &wire); err != nil {
+		return nil, err
+	}
+	content, err := parseWireSamplingContent(result.Content, wire.Content)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse sampling response content: %w", err)
+	}
+	result.Content = content
+	return &result, nil
+}
+
 func parseWireSamplingContent(value any, raw json.RawMessage) (any, error) {
 	content, err := ParseSamplingContent(value)
 	if err != nil {
@@ -1050,24 +1071,21 @@ func ParseCallToolResult(rawMessage *json.RawMessage) (*CallToolResult, error) {
 	}
 
 	var probe struct {
-		Content           json.RawMessage `json:"content"`
-		StructuredContent json.RawMessage `json:"structuredContent"`
-		ResultType        ResultType      `json:"resultType"`
+		Content json.RawMessage `json:"content"`
 	}
 	if err := json.Unmarshal(*rawMessage, &probe); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal response: %w", err)
-	}
-	// A structured-only result, and a result asking for more input (SEP-2322)
-	// that carries only the input requests and the request state, legitimately
-	// have no content. A null structuredContent counts as missing.
-	hasStructured := len(probe.StructuredContent) > 0 && !bytes.Equal(bytes.TrimSpace(probe.StructuredContent), []byte("null"))
-	if probe.Content == nil && !hasStructured && probe.ResultType != ResultTypeInputRequired {
-		return nil, fmt.Errorf("content is missing")
 	}
 
 	var result CallToolResult
 	if err := json.Unmarshal(*rawMessage, &result); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal response: %w", err)
+	}
+
+	// Structured-only results, input requests and task acknowledgements
+	// can omit content. A null structuredContent counts as missing.
+	if probe.Content == nil && result.StructuredContent == nil && result.ResultType != ResultTypeInputRequired && result.Task == nil {
+		return nil, fmt.Errorf("content is missing")
 	}
 
 	return &result, nil

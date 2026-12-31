@@ -121,6 +121,9 @@ status="$(run run --since ' ' --repo "$repo")"
 status="$(run run --since $'\t' --repo "$repo")"
 [[ "$status" == 2 && ! -s "$root/out" ]] && grep -Fxq $'away-brief: cannot read --since \t (use 12h, 2d, 30m or a date)' "$root/err" ||
     fail "a tab-only --since prints only the error on stderr and exits 2 (got $status)"
+status="$(run run --since 2099-01-01 --repo "$repo")"
+[[ "$status" == 2 && ! -s "$root/out" ]] && grep -Fxq 'away-brief: cannot read --since 2099-01-01 (date is in the future)' "$root/err" ||
+    fail "a future --since prints only the error on stderr and exits 2 (got $status)"
 ok 'usage: no arguments and --help exit 0, wrong input exits 2'
 for mode in run mark; do
     for option in --since --repo --charters --as; do

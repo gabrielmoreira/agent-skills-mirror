@@ -33,7 +33,7 @@ Crop and zoom in before you quote any text on screen. Only write what you can se
 
 Watching a clip ten times tells you that it works. A shot list tells you how: who stands where, when the joke lands, what moves behind them, where the light comes from.
 
-The film in the picture is our own, an earlier cut with ten shots. The prompt only took it apart: it reads the frames together, in order, next to the words, with a still from each side of every cut. That is where a prop that vanishes between two shots gives itself away.
+The [Tears of Steel](https://mango.blender.org/sharing/) excerpt is by (CC) Blender Foundation | mango.blender.org, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). We took ten seconds of [silent frames](https://media.xiph.org/tearsofsteel/tearsofsteel-1080-png/), resized them and added a sheet showing where each shot starts. The camera swings down to the controls without a cut.
 
 The last part lists the original's mistakes with their times, so your version doesn't copy them. It needs ffmpeg on your computer, and a speech tool such as Whisper for the transcript.
 

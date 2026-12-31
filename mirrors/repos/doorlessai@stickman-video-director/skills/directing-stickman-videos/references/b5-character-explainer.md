@@ -39,7 +39,7 @@ The neutral starter is not an automatic choreography engine. A new script needs 
 
 For first use or a new story, follow the [default first-preview recipe](b5-first-preview.md): actual approved reference study → current Mei scene plan → author → validate/render/encode internal candidate → one normal-speed playback review with sound → necessary local repair → requested preview. Technical diagnostics do not certify the effect. Strict evidence-bound QA is a separate opt-in route.
 
-From the installed Skill directory, run `npm ci` and `node scripts/autopilot.mjs doctor`. B5 additionally uses Sharp. FFmpeg/FFprobe and Node 20+ are required. Project files always live outside the installed Skill.
+From the installed Skill directory, run `node scripts/autopilot.mjs setup --style B5 --install`. B5 additionally uses Sharp. FFmpeg/FFprobe and Node 20+ are required. Project files always live outside the installed Skill.
 
 ```sh
 node scripts/autopilot.mjs init /absolute/new-project --style B5

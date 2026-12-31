@@ -45,13 +45,13 @@ Slots are numbered across every AMS unit (`A1`-`A4` = 1-4, `B1`-`B4` = 5-8). On 
 
 ## 3. `concept` — Filament-honest design visualization
 
-1. Follow `brief` above. Suggest interactive upgrades only from confirmed on-hand parts.
-2. Read `references/design-and-cad-rules.md` for the relevant geometry. Use the approved palette instead of requesting more data.
-3. Generate 2-3 options using confirmed hex colors. Identify shelf swaps. With a current authorized status file, show exact swaps using `bambu_spools.py plan-swaps --ams-status "$PPP_RUN_DIR/status.json" --colors "<c1>,<c2>,<c3>,<c4>"`.
+1. Check live AMS slots and shelf palette (`bambu_preflight.py status > "$PPP_RUN_DIR/status.json"` + `bambu_spools.py palette --live`) and local hardware drawer (`bambu_hardware.py inventory`) automatically when local CLI access is available. Suggest interactive upgrades only from confirmed on-hand parts.
+2. Read `references/design-and-cad-rules.md` for the relevant geometry. Use confirmed hex colors preferring loaded AMS spools first.
+3. Generate 2-3 options using confirmed hex colors. Identify shelf swaps using `bambu_spools.py plan-swaps --ams-status "$PPP_RUN_DIR/status.json" --colors "<c1>,<c2>,<c3>,<c4>"`.
 
 ## 4. `build` — HueForge oil painting or CAD/mesh authoring
 
-1. Follow `brief` above and read `references/design-and-cad-rules.md`. For assemblies, confirm part counts, common reference faces, joint travel and tool access. Keep hardware cutouts at real size, check each piece with protrusions and brims, then verify collisions and dry-fit order in the assembled pose.
+1. Read `references/design-and-cad-rules.md` and verify live AMS colors/grams when local CLI access is available (or use the supplied dated workshop brief when offline). For assemblies, confirm part counts, common reference faces, joint travel and tool access. Keep hardware cutouts at real size, check each piece with protrusions and brims, then verify collisions and dry-fit order in the assembled pose.
 2. For mating parts, use `bambu_hardware.py cad-spec --id <part_id>` for starting dimensions and local overrides. Check actual dimensions with calipers, especially when `measure_before_print` is true. Record them in `measurements.json` via `bambu_measurements.py record` and check prior clearances with `bambu_measurements.py suggest`. Test an unverified fit with a 5-step coupon before printing a large housing.
    ```bash
    python3 "$SCRIPTS_ROOT/bambu_fit_test.py" --kind bore --nominal-mm 6.0 --start-clearance 0.2 --output "$PPP_RUN_DIR/fit_coupon.stl"
@@ -141,15 +141,9 @@ python3 "$SCRIPTS_ROOT/bambu_slice_gate.py" slice \
 
 Visually inspect `$OUT_DIR/cad_turnaround.png`, `$OUT_DIR/assembled_preview.png` (when multi-part), and `$OUT_DIR/plate_1.png`, and confirm `verdict == "PROCEED"` before opening the GUI. Note: `--hardware` weight certification (such as `windup_walking_small` `<= 20 g`) requires an isolated 1-object shell slice because Bambu Studio `slice_info.config` reports plate-wide grams only.
 
-## 7. `print` — Local operator handoff
+## 7. `print` — Autonomous clear-bed check, stealth single-instance send, and `RUNNING` confirmation
 
-1. Review the exact project in Section 6. For Panda candidates recheck the files with `python3 "$SCRIPTS_ROOT/bambu_release.py" show "$ATTEMPT"`. Ask the operator to confirm the type and physical count of each insert for the selected plate. Ordered items do not count. Resolve missing or insufficient drawer inventory first. On denial, run `cancel "$ATTEMPT"` instead of handoff.
-2. For Panda candidates have the operator run the following locally, repeating `--on-hand ID=COUNT` for each insert type by inventory ID, or omitting it for plates without inserts:
-   ```bash
-   python3 "$SCRIPTS_ROOT/bambu_release.py" handoff "$ATTEMPT" --on-hand magnet=2
-   ```
-3. Give the selected `sliced` and `packed` paths and the operator checklist in `references/host-adapter.md`. Stop at manual handoff. It is not a ready, sent or running job. Do not click Send, retry or deduct filament. If the outcome is uncertain, only the operator may reconcile it against the device.
-4. After the operator identifies the actual job and supplies the final sliced plate, recheck it before generating guides. Distinguish operator reports from verified completion. If a previous job finished cleanly (`FINISH`), a verified completed-job identifier matches the exact sliced `.gcode.3mf`, and the send-time slot mapping is known, log manual-slot filament usage idempotently with `--only-manual-slots` so RFID slots are never double-deducted (never pass `--assume-full` automatically; skip if job identity, slot mapping, or starting weight is uncertain):
+1. Pin `bambu_preflight.py status` to the target printer (`--host "$BAMBU_HOST"` when multiple printers exist) and confirm live `state` is `IDLE` or `FINISH`, `print_error == 0`, and zero blocking HMS alerts. (Do not fail early on `bambu_preflight.py runway` if a required slot only needs missed-RFID assignment; resolve that assignment in Step 3 first, then re-fetch status and require `runway == "PROCEED"` before sending.) If the previous job finished cleanly (`FINISH`), a verified completed-job identifier matches the exact sliced `.gcode.3mf`, and the send-time slot mapping is known, log manual-slot filament usage idempotently with `--only-manual-slots` so RFID slots are never double-deducted (never pass `--assume-full` automatically; skip if job identity, slot mapping, or starting weight is uncertain):
    ```bash
    python3 "$SCRIPTS_ROOT/bambu_spools.py" log-usage \
      --from-3mf "$LAST_GCODE_3MF" \
@@ -158,13 +152,30 @@ Visually inspect `$OUT_DIR/cad_turnaround.png`, `$OUT_DIR/assembled_preview.png`
      --job-key "$VERIFIED_JOB_KEY" \
      --only-manual-slots
    ```
-5. For standalone plates run the post-print animated guide check on the sent `.3mf` (passing `--manifest` whenever `PLATE_MANIFEST` is set, and supplying an assembly-level `--manifest` when the final plate of a multi-plate build is a single object joining parts printed on an earlier plate):
+2. For imported Panda candidates (`bambu_release.py`), ask the user to confirm the physical count of each required insert at the machine (ordered items do not count), then run `bambu_release.py handoff "$ATTEMPT"` repeating `--on-hand ID=COUNT` for every required insert (or omitting `--on-hand` when the plate has no inserts; run `cancel "$ATTEMPT"` on denial):
+   ```bash
+   python3 "$SCRIPTS_ROOT/bambu_release.py" handoff "$ATTEMPT" --on-hand magnet=2
+   ```
+   Running `handoff` enforces the shared drawer-stock and physical-count check and transitions `$ATTEMPT` into Studio-send state (`manual`) without claiming wire-level payload proof, so `bambu_guide.py attempt --final-plate` and `bambu_log.py track` work after the GUI send.
+3. Once the user approves printing and `cua-driver` is available, execute the full **Single-instance stealth Bambu Studio protocol** in `references/host-adapter.md` autonomously without stealing focus:
+   - Open the verified packed `.3mf` silently: `open -g -a BambuStudio "$PACKED_3MF"`.
+   - Open `Device` and **select and verify the exact target printer name first** (matching Step 1) before checking its camera or editing its AMS slots.
+   - Check the selected printer's live build-plate camera autonomously (clicking Play if showing a stale `Non-live image` placeholder and confirming a clear bed visually). Only stop to ask the user if the camera fails to connect or something is physically on the bed.
+   - If Step 1 reported `needs_manual_assignment: true` on any required slot, widen the window (`1580 x 900`) and assign the matching material preset + color on that verified target printer's `Device` tab, then re-fetch fresh `bambu_preflight.py status` (pinned to that same printer).
+   - Run `bambu_preflight.py runway` against the fresh pinned status and require `verdict == "PROCEED"` before slicing/sending.
+   - On `Preview`, click `Slice plate`, verify `Slice ok.` with zero orange warnings, confirm expected time/grams, and whenever supports were enabled confirm `Enable support` is checked with `Support > 0 g`.
+   - If the plate has `--pause-z` hardware inserts or is an imported Panda candidate (`$ATTEMPT`), export the GUI-sliced archive (`$PPP_RUN_DIR/final.gcode.3mf`, never overwriting the review archive) and verify executable insert pauses before clicking `Send`: run `bambu_guide.py attempt "$ATTEMPT" --final-plate "$PPP_RUN_DIR/final.gcode.3mf" --out-html "$PPP_RUN_DIR/final.html"` first for imported candidates (to validate the final plate and write the stamped guide; use `--check` only when re-checking an existing guide), or `bambu_guide.py inspect-steps --input "$PPP_RUN_DIR/final.gcode.3mf"` for standalone pause plates.
+   - Click `Print plate`, verify the exact same target printer name, nozzle diameter, plate type, and exact 1-to-1 AMS slot mapping (plus nozzle side on dual-nozzle printers) in the `Send print job` dialog screenshot, then click `Send` in background mode.
+   - Poll `bambu_preflight.py status` (pinned to that same printer) until `state` transitions to `PREPARE` or `RUNNING` with matching job name and `print_error == 0`, then end your `cua-driver` session (`end_session`).
+   - For imported Panda candidates, record the started job with `python3 "$SCRIPTS_ROOT/bambu_log.py" track "$ATTEMPT" --job-id "$JOB_ID" --final-plate "$PPP_RUN_DIR/final.gcode.3mf"`.
+4. Fall back to **Manual Bambu Studio handoff** (`references/host-adapter.md`) only when `cua-driver` is unavailable, the build plate is occupied, an alert or spool/nozzle/runway/pause mismatch blocks the job, or the user explicitly asks for manual handoff.
+5. Right after the print is confirmed `PREPARE`/`RUNNING` (or once the operator supplies the final plate after manual handoff), run the post-print animated guide check on the checked final archive (`$FINAL_GCODE_3MF` when exported after a GUI re-slice, otherwise `$PACKED_3MF`; passing `--manifest` whenever `PLATE_MANIFEST` is set, and supplying an assembly-level `--manifest` when the final plate of a multi-plate build is a single object joining parts printed on an earlier plate):
    ```bash
    python3 "$SCRIPTS_ROOT/bambu_guide.py" inspect-steps \
-     --input "$PACKED_3MF" \
+     --input "${FINAL_GCODE_3MF:-$PACKED_3MF}" \
      ${PLATE_MANIFEST:+--manifest "$PLATE_MANIFEST"}
    ```
-   If `needs_guide == true` (multi-part assembly, tree supports, outer brim, standing stabilizer fins, `pause_z` inserts, or flexi joints), immediately execute Section 9 (`guide`) before ending the turn so the user sees the looping animated assembly/disconnect card inline right after the print starts.
+   If `needs_guide == true` (multi-part assembly, tree supports, outer brim, standing stabilizer fins, `pause_z` inserts, `small_parts_keep` loose dowels/pins, or flexi joints), immediately execute Section 9 (`guide`) before ending the turn so the user sees the looping animated assembly/disconnect card inline right after the print starts.
 
 ## 8. `troubleshoot` — Physical and slicer recovery
 

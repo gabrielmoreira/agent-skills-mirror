@@ -128,7 +128,7 @@ out of `~/.trae/hooks.json`; a file that held only those is deleted.
 |---|---|---|
 | Manifest | `.trae-plugin/plugin.json` | the name, the version, a description, the icon, and the two paths below |
 | MCP server | `.mcp.json` | the server `open-artifacts`, with the `Artifact`, `ArtifactData`, `ArtifactComments` and `ShowArtifact` tools: `node ./skills/open-artifacts/scripts/open-artifacts.mjs mcp --harness trae --no-workspace` (stdio, through the local daemon) |
-| Skill `open-artifacts` | `skills/open-artifacts/` | the skill every plugin carries, with the runtime and the editors in `vendor/` |
+| Skill `open-artifacts` | `skills/open-artifacts/` | the skill, which says how to begin with the tools, with the runtime and the editors in `vendor/` |
 | Icon | `assets/icon.png` | |
 
 Trae starts one MCP server per window, in the plugin's folder, so the server names no folder of its own

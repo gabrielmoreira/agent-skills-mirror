@@ -8,7 +8,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { createDiskRuntime } from '../../src/testing/disk';
-import { coverageProblems, dialogueProblems, dialoguePrompt, fastestPace, languageName, NO_MUSIC, timedDialogue, type BeatTimes, type DialogueSpeech } from '../../src/video/generate/dialogue';
+import { coverageProblems, dialogueProblems, dialoguePrompt, fastestPace, languageName, languageNameZh, NO_MUSIC, timedDialogue, type BeatTimes, type DialogueSpeech } from '../../src/video/generate/dialogue';
+import { withPromptLang } from '../../src/video/prompt-lang';
+import { VOICE_NAMED } from '../../src/video/voice/sample';
 import { beatsSaid, checkRequests, makeMaterials, type Generator, type GenerateRequest, type MaterialRequest } from '../../src/video/generate/index';
 import { isVisibleSpeech, speechPrompt } from '../../src/video/generate/speech';
 import { speechSpans } from '../../src/video/media/footage';
@@ -90,6 +92,13 @@ describe('the dialogue block of a prompt', () => {
 
   it('maps common language tags to names and falls back to the tag', () => {
     expect(['en-US', 'en-GB', 'zh-CN', 'zh', 'ja', 'ko-KR', 'pt-BR', 'yue', 'sw-KE'].map(languageName)).toEqual(['American English', 'British English', 'Mandarin Chinese', 'Mandarin Chinese', 'Japanese', 'Korean', 'Brazilian Portuguese', 'Cantonese', 'sw-KE']);
+    expect(['zh-CN', 'zh', 'zh-HK', 'yue', 'en-US', 'ja'].map(languageNameZh)).toEqual(['中文', '中文', '粤语', '粤语', '美式英语', '日语']);
+    const zhDialogue = withPromptLang('zh', 'user', () => dialoguePrompt({ mode: 'native', language: 'zh-CN', lines: [{ speaker: 'staff', text: '很高兴为您服务', at: 0.1, to: 1.5 }] }));
+    expect(zhDialogue).toContain('对白：用中文原生说出');
+    expect(zhDialogue).not.toContain('Mandarin Chinese');
+    const zhVoice = withPromptLang('zh', 'user', () => VOICE_NAMED(['staff', 'customer'], 1, { staff: { imageIndex: 4, accent: '地道川渝口音' }, customer: { imageIndex: 5, accent: '地道川渝口音' } }));
+    expect(zhVoice).toContain('@image4（staff）的台词完全使用 @audio1 的真实音色、声线和地道川渝口音');
+    expect(zhVoice).toContain('@image5（customer）的台词完全使用 @audio2 的真实音色、声线和地道川渝口音');
   });
 
   it('keeps the first form of speech as it was', () => {

@@ -94,7 +94,7 @@ whenToUse: The user wants to add something of their own to the dsh-go phone app 
 |---|---|---|---|---|
 | `composer.actions` | 2 | `label` 10 字 | `id` `label` `icon?` `effect?` | 有 `effect`：App 直接执行，不写代码；否则调 `on(id)` |
 | `message.actions` | 2 | `label` 12 字 | 同上 | 同上 |
-| `composer.strip` | 1 | `text` 24 字 | `id` `icon?` `text?` `panel?` | `panel` → 打开该面板；否则 `on(id)` |
+| `composer.strip` | 1 | 60 字 | `id` `icon?` `text?` `segments?` `shape?` `progress?` `tone?` `panel?` | `panel` → 打开该面板；否则 `on(id)` |
 | `panels` | 4 | `title` 16 字 | `id` `title` `icon?` `placement?` `presentation?` `view?` | 视图里的按钮 / 行 / 选项 → `actions` |
 | `composer.tools` | 2 | `label` 8 字 | `id` `label` `icon?` `effect?` `panel?` `requires?` | `panel` / `effect` App 直接执行（两者只写一个）；否则 `on(id)` |
 | `session.actions` | 2 | `label` 12 字 | `id` `label` `icon?` `effect?` `requires?` | 同胶囊 |
@@ -102,9 +102,12 @@ whenToUse: The user wants to add something of their own to the dsh-go phone app 
 
 App 另有全局上限：输入框上方胶囊合计 8 个、加号面板工具合计 8 个、回合尾注同时 2 个、note feed 8 条；超过的不显示。面板按钮 pending 状态的 label 不超过 16 字。
 
+- 状态条可在清单或实时数据里写 `segments: [{text:"余额 ¥10"}, {text:"22:30", tone:"warn"}]`。2–3 段共享 60 字，默认两端对齐，中段居中。每段可选 `align`（`left`、`center`、`right`）和 `tone`。实时数据用纯字符串。另写 `text` 兼容旧版。
+- `composer.strip` 默认是胶囊。在清单中写 `{"id":"today","shape":"ring","text":"¥0.66","tone":"good","progress":0.62,"panel":"usage"}` 可显示小圆环。实时数据同时发送 `text` 和 `progress`（0–1），未给进度时沿用初值，未设初值时画整圈。旧版仍显示文字。
+- 状态条指向的面板需要在清单里配置 `view` 文件，或用 `ctx.dshGo.panel(id, …)` 注册视图。面板尚未就绪时，状态文字仍可显示，点按交给已注册的 `on(id)` 处理。
 - `title`、`label`、`text` 写字符串或 `{ "zh": "…", "en": "…" }`；中英文都不能超上限。插件名 `title` ≤ 24 字。
 - `id`：字母数字开头，字母数字和 `_ . -`，≤ 40 字；**整个插件内不能重复**（跨插槽也算）。
-- `wants`：`clipboard`、`draft`（输入框文字）只给胶囊和 `composer.tools`；`message`（被长按的回复正文）只给菜单项。
+- `wants`：`clipboard`、`draft`（输入框文字）只给胶囊、`composer.tools` 和 `composer.commands`；`message`（被长按的回复正文）只给菜单项。
 - `placement`：`session.tab`（对话详情页，scope 带 sessionId，缺省）、`features`（全部功能）、`chat.panel`（聊天页输入框上方「插件」胶囊打开的弹层，scope 带 sessionId）、`plugin`（插件自己入口里的面板，较新 App）。可写一个字符串或数组；老 App 不认识的值会忽略，只放在 `plugin` 的面板退回 `session.tab`。
 - `presentation`：`page`（推整页，缺省）或 `sheet`（弹层）；较新 App 才认，老 App 忽略，仍按页打开。
 - 视图函数按 `caps.components` 判断可绘制组件，按 `caps.surfaces` 判断贡献能力（例如 `hasSurface(caps, 'panels')`）。`chat.panel` 是清单中的 `placement` 值，`caps.surfaces` 不用于探测它；`plugin` 位置的协商与回退沿用上文规则。
@@ -125,7 +128,7 @@ export function apply(ctx) {
     // 胶囊 / 菜单项 / 状态条的点按：(scope, event) → 效果
     ctx.dshGo.on('paste-quote', (scope, event) => scope.clipboard ? { insert: `> ${scope.clipboard}` } : { toast: '剪贴板里没有文字' })
 
-    // 状态条：推 { text ≤ 24, icon?, tone? }；返回取消函数
+    // 状态条：推 { text?, segments?, icon?, tone? }；返回取消函数
     ctx.dshGo.strip('today', (scope, emit, caps) => {
       const tick = () => emit({ text: caps.locale.startsWith('en') ? `Today ${count()}` : `今日 ${count()}` })
       tick()
@@ -157,6 +160,7 @@ export function apply(ctx) {
 | 写法 | 作用 |
 |---|---|
 | `{ insert: '…' }` | 放进输入框（≤ 2000 字），**绝不自动发送** |
+| `{ replace: '…' }` 或 `effects.replace(text)` | 改写整份草稿（1–2000 字，不能全是空白），保留附件，由用户发送 |
 | `{ toast: '…' }` | 一行提示（≤ 40 字） |
 | `{ copy: '…' }` | 复制（≤ 8000 字） |
 | `{ link: 'https://…' }` | 用户确认后浏览器打开，只收 https |
@@ -169,7 +173,9 @@ export function apply(ctx) {
 
 面板 `actions` 有默认面板来源，胶囊 / 菜单的 `on(id)` 没有，需显式指定目标。简写只展开顶层效果键：`{ patch: X }` 把整个 `X` 当作数据，不会把里面的 `id` 当面板目标；指定目标时用上表的完整 `type` 写法。
 
-**慢活（调模型、联网）用延后效果**：先回 `pending`，App 显示等待；结果 ≤ 60 秒到，只能是 `insert` `copy` `toast` `patch`；每插件同时最多 2 个；`signal` 在取消 / 超时 / 断开时触发，收到就停。
+改写或翻译输入框内容时，在插件的 `wants` 中声明 `draft`，给入口加 `requires: ["draft.replace"]`。处理函数收到 `scope.draft` 后才可返回 `replace`，例如 `scope.draft ? effects.replace(rewrite(scope.draft)) : { toast: '请先输入要改写的文字' }`。用户换了对话、继续编辑或草稿过长只传了前缀时，App 保留原文。静态按钮不能改写草稿。
+
+**慢活（调模型、联网）用延后效果**：先回 `pending`，App 显示等待；结果 ≤ 60 秒到，可用 `insert` `replace` `copy` `toast` `patch`；每插件同时最多 2 个；`signal` 在取消 / 超时 / 断开时触发，收到就停。
 
 ```js
 ctx.dshGo.on('translate', (scope) => ({
@@ -183,6 +189,8 @@ ctx.dshGo.on('translate', (scope) => ({
 一棵 JSON 组件树。任何值都可以写绑定 `{ "$": "data.a.b" }`，从推来的数据里取，取不到显示「—」；工具卡没有数据，直接写值。
 
 **先选视图版本**：根节点不写 `v` 或写 `v: 1` 时使用 v1 组件和原样式；需要新增控件、结构组件或有界样式时，在根节点写 `v: 2`。清单的 `dshGo.v` 仍为 `1`，与视图版本分开。
+
+**聊天卡片和插件面板**共用部分组件。`plot`、`quiz`、`timer`、`countdown` 和 `checklist` 只能写在聊天 `dsh-ui` 交互卡中。插件面板可使用 `actions`、`image`，以及 v2 的 `avatar`、`emptyState` 和 `gallery`。面板里的 `options` 和 `confirm` 调用插件动作。完整差异见 `docs/plugins/components.md`。
 
 下表只列 v1 的基础组件。v2 的完整组件与字段见自带的 `kit/schema/view.schema.json`；App 仓库的 `docs/plugins/components.md`、`styles.md`、`inputs.md` 说明新增组件、样式和表单。不要因为组件不在下表就拒绝 v2。兼容旧 App 时按 `caps.components` / SDK 的 `adaptView` 降级，文字保留 `text` 等基础字段。
 
@@ -250,7 +258,8 @@ presentationMeta: (args, value) => {
   - 工作台与输入：`files.actions` / `artifacts.actions`（可按 `extensions` 过滤）、`diff.actions`（可配合 `wants: ["diff"]`）、`terminal.toolbar`、`composer.commands`（自定义 `/cmd`，避开内置保留名）、`composer.mentions`（自定义 `@prefix`，配合 `ctx.dshGo.mention(id, fn)`）、`message.fences`（自定义代码块围栏渲染为 v2 视图，配合 `ctx.dshGo.fence(id, fn)`）、`composer.docks`（可折叠停靠视图，≤ 12 KiB，配合 `ctx.dshGo.dock`）。
 - **多后端过滤**：所有交互插槽均支持可选 `backends`（如 `["dsh"]`、`["external"]`、`["*"]` 或 `["claude"]` 等具体后端 id 数组）；省略时默认仅在 `dsh` 后端显示。
 - **扩展 Effects**：
-  - `effects.open(page, params)`：白名单页面支持结构化 `params`（`terminal` 含 `cwd`/`initialInput` 且禁换行/控制符；`session` 含 `sessionId`/`messageId`；`session-detail`、`files`/`artifacts`、`settings`、`panel:<id>`、`canvas:<id>`），需协商 `open-params`。
+  - `effects.open(page, params)`：白名单页面支持结构化 `params`（`terminal` 含 `cwd`/`initialInput` 且禁换行/控制符；`session` 必填 `sessionId`，可选 `messageId` 或正整数 `turn`，两者互斥；`session-detail`、`files`/`artifacts`、`settings`、`panel:<id>`、`canvas:<id>`），需协商 `open-params`。
+    在支持回合定位的主机和 App 上，面板行可用 `effects.open('session', { sessionId, turn: 3 })` 跳到当前主机该对话的第 3 轮。兼容旧版时只传 `sessionId`。
   - `effects.attach(src, name, mediaType?)`：需声明 `"attach"` 能力，挂入待发送附件（`asset:<path>` 或 `ctx.dshGo.stageAttachment({ name, body, mediaType })` 生成的一次性 `stage:<token>`），绝不自动发送。
   - `effects.prompt({ action, title, fields, description?, submitLabel? })`：需显式点按且协商 `prompt`，收集 1–3 个字段（`text|number|toggle|select`）后通过带 `promptId` 的 `invoke` 续调，禁止嵌套弹层。
 - **生命周期钩子与私有存储**：
@@ -260,6 +269,7 @@ presentationMeta: (args, value) => {
 - **声明式主题与离线画布**：
   - `contributes.themes`（≤ 2）：零代码纯 Token 主题包（`extends`、`seed`、`light`/`dark` 48 色键、`surface`、`bubble`），无需 JS 与资源文件。
   - `contributes.canvases`（≤ 2）：需声明 `"canvas"` 能力，指定包内静态子目录 `root` 与 `.html` `entry`（≤ 50 文件、单文件 ≤ 2 MiB、总计 ≤ 4 MiB，禁外链网络与 `eval`，建议配 `fallbackPanel` 供不支持画布的客户端降级），可用 `ctx.dshGo.canvas(id, { data, actions })` 互通数据与动作。
+  - 在入口 HTML 中通过 `<script src="startup.js"></script>` 加载包内脚本。脚本先用 `window.dshCanvas.onInit(render)` 接收初始数据，再调用 `window.dshCanvas.ready()` 报告就绪。页面加载完成后有 5 秒握手时间。把 `invoke(actionId, payload)` 放到用户点按后的回调里。启动时调用会收到 `gesture-required`，这时宿主动作不会执行。
 
 ## 声音与字幕（v1.2，可选）
 
@@ -283,5 +293,5 @@ ctx.dshGo.onCapability((scope, { event }) => {})   // audio.ended / voice.speech
 - v1 保留原样式；v2 可用文档列出的颜色、语义字号、字重、spans 和容器样式。不要写任意 CSS、字体文件、尺寸、透明度、渐变或动画参数；实际几何、可读色和内容边界仍由 App 决定。
 - 文案短、全角标点；报错像人话（「剪贴板里没有文字」），不写英文异常。
 - 不在视图、清单、代码里放密钥和令牌；读到的剪贴板 / 消息只用于这一次点按。
-- 不在没有点按时做有副作用的事；`insert` 永远不发送。
+- 不在没有点按时做有副作用的事；`insert` 和 `replace` 永远不发送。
 - 按所选视图版本的 schema 和组件目录写字段，用自带检查器验证；不要编造未支持的字段。完整说明在 App 仓库的 `docs/plugins/`。

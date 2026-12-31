@@ -43,6 +43,7 @@ restore script, and every host command and message quoted. Steps that use Docker
 | The app's host name | `APP_HOST` | none |
 | The content domain (another registrable domain) | `CONTENT_DOMAIN` | none |
 | The content domain is the app's own domain ([One domain for both](#one-domain-for-both)) | `OA_CONTENT_SAME_SITE` | `false` |
+| Page artifacts on that one domain too ([what you accept](hosting.md#page-artifacts-on-one-domain)) | `OA_SAME_SITE_PAGES` | `false` |
 | [Trusted portals that may frame individual artifacts](hosting.md#embedding-an-artifact-in-a-portal) | `OA_FRAME_ANCESTORS` | none |
 | One certificate per artifact on demand, or one wildcard by DNS | `COMPOSE_FILE` | on demand |
 | Sign-in methods | `OA_AUTH` | the owner key only |
@@ -382,8 +383,12 @@ passes it on and the site answers 421. The Let's Encrypt limit of 50 new certifi
 now shared with everything else on `example.com`; past it, use the wildcard certificate. Caddy serves
 `app.example.com` from its own block, since an exact name wins over `*.example.com`.
 
+Page artifacts are off in this layout. To run them, read
+[Page artifacts on one domain](hosting.md#page-artifacts-on-one-domain) with the person; if they accept it, add
+`OA_SAME_SITE_PAGES=true` to `.env` and use the wildcard certificate, which pages need on every site.
+
 **Expect:** `docker compose logs host` shows `content: https://{id}.example.com (same site as the app:
-OA_CONTENT_SAME_SITE)`.
+OA_CONTENT_SAME_SITE)`, and `pages:   off` or `pages:   on`.
 
 **Check:**
 
@@ -401,7 +406,7 @@ curl -s -o /dev/null -D - -H 'cookie: __Host-oa_session=a; __Host-oa_session=b' 
 /api/open-artifacts.auth.me` in `docker compose logs host`.
 
 **If it fails:** `must be a different site … OA_CONTENT_SAME_SITE=true allows it`: the setting is not in `.env`, or
-`compose.yaml` is older than the setting (it passes `OA_CONTENT_SAME_SITE` to the site). A 421 on `app.example.com`:
+`compose.yaml` is older than the setting (it passes `OA_CONTENT_SAME_SITE` and `OA_SAME_SITE_PAGES` to the site). A 421 on `app.example.com`:
 `APP_HOST` does not match the name you typed. `the app's host name … is, or is under, an artifact's content host`:
 the app's name starts with `art-`; pick another.
 

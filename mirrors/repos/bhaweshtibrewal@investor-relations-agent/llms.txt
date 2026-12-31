@@ -1,0 +1,40 @@
+# Investor Relations Agent
+
+> Investor Relations Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It keeps an early-stage company ready for investors: a readiness checklist, a metrics pack from real data, a sourced narrative, the monthly update, a data room index and honest answers to hard questions. Free under Apache-2.0.
+
+Investor Relations Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/investor-relations-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/investor-relations-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/investor-relations-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [hard-questions-bank.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/hard-questions-bank.md): reference the skill loads on demand
+- [investor-research-tracker.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/investor-research-tracker.md): reference the skill loads on demand
+- [investor-update.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/investor-update.md): reference the skill loads on demand
+- [metrics-and-narrative.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/metrics-and-narrative.md): reference the skill loads on demand
+- [readiness-and-data-room.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/readiness-and-data-room.md): reference the skill loads on demand
+- [terms-glossary.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/terms-glossary.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/skills/investor-relations-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/investor-relations-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/investor-relations-agent` then `/plugin install investor-relations-agent@investor-relations-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/investor-relations-agent/blob/main/CITATION.cff): how to cite this repo

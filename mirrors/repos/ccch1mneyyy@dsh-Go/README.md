@@ -118,12 +118,21 @@
 
 ## Install
 
-- **Android (8.0+):** Get the `arm64` APK from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) or [go.chimneys.ai](https://go.chimneys.ai/download) (supports in-app updates).
+- **Android (8.0+):** Get the `arm64` APK from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) or [go.chimneys.ai](https://go.chimneys.ai/download) (supports in-app updates). The APK requires Android with `arm64-v8a` support. Devices running a 32-bit-only `armeabi-v7a` system cannot install it.
+  - If the installer reports `PackageInfo is null`, check for Android 8.0 or later and `arm64-v8a` support. Compare the file size with the release APK and download it again if incomplete. If installation still fails, report the phone model, OS version, APK filename and an error screenshot. Keep the previous installation to preserve local data.
 - **iOS (15.0+):** Download `*-ios-unsigned.ipa` from Releases and self-sign, or build from source via [app/ios/README.md](app/ios/README.md).
 - **HarmonyOS (7.0 / API 26+):** Download `*-ohos-unsigned.hap` from Releases and sideload ([first-device guide](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)).
 - **Windows (x64):** Download `dsh-go-windows-x64-*.zip`, unzip, and run (includes Node 22 and the VC++ runtime; scan the QR code from your phone to pair over LAN).
 - **macOS (13+):** Download `dsh-go-macos-arm64-*.dmg` (Apple silicon) or `dsh-go-macos-x64-*.dmg` (Intel) and drag DSH Go into Applications. The build is not notarized by Apple: after the first launch is blocked, choose **Open Anyway** in System Settings › Privacy & Security. Bundles Node 22 and npm; updates itself in the app.
 - **Linux (x64):** Download `dsh-go-linux-x64-*.AppImage` (single-file runnable package; `chmod +x` or allow execution and launch directly — bundles Node 22 and tray/secret runtime libs, no `libfuse2` required) or unpack `dsh-go-linux-x64-*.tar.gz` and run `./dsh_go` (optional `./install-linux.sh` for app-menu launcher/icon).
+- **NixOS / Nix (x86_64 Linux)** — With flakes enabled, run `nix run .#dsh-go` from the repository root, or install the launcher and desktop entry with `nix profile add .#dsh-go`. The flake wraps the pinned [Linux 2.3.0 release](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v2.3.0). Local edits are not part of that binary.
+
+  To try a different AppImage (including one you built with `tooling/build-desktop-linux.sh --format appimage --out dist`), see the [NixOS AppImage guide](https://wiki.nixos.org/wiki/AppImage). Replace the example path with your file's actual path.
+
+  ```sh
+  nix-shell -p appimage-run
+  appimage-run ./dist/dsh-go-linux-x64-VERSION.AppImage
+  ```
 
 On first launch you can choose **This phone**, **Remote host**, or **Tavern only** — remote-only and Tavern-only setups skip the local runtime.
 
@@ -139,6 +148,17 @@ bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
 ```
+
+For x86_64 Android, build a remote-only APK without the local runtime. Both compatibility switches below are optional.
+
+```bash
+bash tooling/build-apk.sh --debug -f x64 --remote-only --no-companion -- \
+  --dart-define=DSH_WIDE_LANDSCAPE=true --dart-define=DSH_X64_SKIA=true
+```
+
+`DSH_WIDE_LANDSCAPE` uses the usual width breakpoints even below 480 logical pixels in height. `DSH_X64_SKIA` uses Skia on x64 for devices with Vulkan rendering artifacts. The current Flutter engine warns that opting out of Impeller is deprecated. Retest on the target device after a Flutter upgrade. For an APK with a local engine, first run `bash runtime/build-runtime.sh x86_64` and omit `--remote-only`.
+
+For remote chat, run `bash tooling/build-apk.sh --debug --remote-chat --no-companion` to build **DSH Go Chat**. It installs separately and leaves out the local engine, device control, overlays, notification access and in-app APK installation. Remote connections, chat notifications, the camera and voice input remain available. See [build notes](docs/release.md) for updates and permissions.
 
 - **iOS** (macOS + Xcode): run `tooling/ios/prepare-engine.sh`, then build under `app/` ([app/ios/README.md](app/ios/README.md)).
 - **HarmonyOS**: see [app/ohos/README.md](app/ohos/README.md) and the [first-device guide](docs/design/harmonyos/first-device.md).

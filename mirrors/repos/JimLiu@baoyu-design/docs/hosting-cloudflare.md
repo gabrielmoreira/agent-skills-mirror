@@ -426,6 +426,10 @@ same hostname"; among routes, the most specific pattern wins; a route pattern ma
 there for its DNS record and its certificate. Universal SSL covers `app.example.com` and `art-….example.com` (one level
 under the zone).
 
+[Page artifacts](#page-artifacts) are off in this layout. `"OA_SAME_SITE_PAGES": "true"` beside the `vars` below turns
+them on; read [Page artifacts on one domain](hosting.md#page-artifacts-on-one-domain) with the person first. It is
+their decision too.
+
 In `wrangler.local.jsonc`, instead of the step 4 values:
 
 ```jsonc
@@ -720,8 +724,10 @@ Object, next to its files and database.
   `media` bundled in `plugins.mjs` is the site's own source, as on Node. See
   [Pages and editors that make media](hosting.md#pages-and-editors-that-make-media). Another value stops the site with
   a configuration error naming it.
-- **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages. `link.hello` does not say
-  `features.pages`, publishing a page is refused with `unsupported`, and a page host gets the 421 of a stray name.
+- **One domain for both** (`OA_CONTENT_SAME_SITE=true`): the site runs no pages, unless `OA_SAME_SITE_PAGES=true` (a
+  `vars` entry) turns them on, at a risk: [Page artifacts on one domain](hosting.md#page-artifacts-on-one-domain). While
+  they are off, `link.hello` does not say `features.pages`, publishing a page is refused with `unsupported`, and a page
+  host gets the 421 of a stray name. Run here under `wrangler dev`, off and on.
 - **An agent's snapshot address of a page** (`Artifact call snapshot` over
   [remote MCP](connecting-agents.md#remote-mcp)) works as on the Node site: a read-only view for 5 minutes, on a page
   host of its own that stops with it. While one is open, the object stays awake for that time at most.
@@ -748,7 +754,7 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
 
 - **`OA_TYPES_PUBLISH`** (a `vars` entry): `admins` (default), `members` or `off`, as on Node; another value stops
   the site with a configuration error naming it. With one domain for both (`OA_CONTENT_SAME_SITE=true`) it is always
-  `off`. `link.hello` says `features.types` and `typesPublish`, so a computer knows before it sends a package.
+  `off`, with or without `OA_SAME_SITE_PAGES`. `link.hello` says `features.types` and `typesPublish`, so a computer knows before it sends a package.
 - **Where they are kept: in D1 only.** No object storage is needed or used. The catalog row is in the `types` table,
   as on Node. The package as published is in `type_package_chunks`, 768 KiB of the package per row (1 MiB as base64
   text, about half of D1's 2,000,000-byte row limit), with a head row in `type_packages` (its sha256, size, number of
@@ -761,7 +767,7 @@ artifact, and an agent on the site's MCP is told that the type's text is its pub
   files, 16 MiB per file, 64 MiB unpacked.
 - With [one domain for both](#one-domain-for-both), only admins see **Settings → Types**. It lists the built-in
   editors in the Worker build. These rows have no type page or publishing controls.
-- **Published types** on a site that runs pages work as on [a Node site](custom-types.md#a-types-page-on-a-site).
+- **Published types** on a site with a domain of its own for artifacts work as on [a Node site](custom-types.md#a-types-page-on-a-site).
   Each type has its page at `/t/<id>` (its publisher, its SKILL.md drawn as text, the install command, and who sees it
   for its publisher or a site admin to change), the home page's Settings has a Types section, and the app's API has the site type
   routes (`/api/open-artifacts.types`, `.type`, `.types.package`, `.types.update`, `.types.unpublish`). Who sees a type
@@ -834,7 +840,8 @@ the site's MCP listing it with the notice, making an artifact of it that opens a
 - A dashboard's live connectors: its figures come from the owner's computer as of the last refresh (every 6 hours by
   default), once the owner confirmed its data may be published.
 - `OA_ALLOW_HTTP`, and plain http except `localhost` under `wrangler dev`.
-- Pages at all in [one domain for both](#one-domain-for-both) mode.
+- Published types in [one domain for both](#one-domain-for-both) mode. Page artifacts are off there until
+  `OA_SAME_SITE_PAGES=true` turns them on.
 
 ## Updates
 
@@ -853,6 +860,11 @@ each isolate, so an interrupted request cannot leave later requests waiting on i
 A deploy restarts every object, so open pages reconnect
 once, as they do on any deploy. A code-only change can be undone with
 `wrangler rollback`. Neither an upgrade nor a rollback was run, here or on the 2026-11-22 deployment.
+
+A rollback leaves the catalog as the newer version made it. A version before 0.38.0 does not count the changes it makes,
+which the library's pictures and the local copies on computers go by. The next deploy of a newer version counts what was
+edited, made or moved to the trash meanwhile, so both catch up. What was restored from the trash or given another owner
+meanwhile is noticed at its next change.
 
 ## Export and backup
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `ParadevAI/Paradev` — 26 default patterns, 1 followed patterns, 123 file(s) materialized.
+Mirror of `ParadevAI/Paradev` — 26 default patterns, 1 followed patterns, 124 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `ParadevAI/Paradev` — 26 default patterns, 1 followed patterns, 123 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 123 |
+| Files         | 124 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -155,33 +155,34 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 94 | ✓ | [`plugins/paradev/skills/plugins/SKILL.md`](plugins/paradev/skills/plugins/SKILL.md) |
 | 95 | ✓ | [`plugins/paradev/skills/setup/SKILL.md`](plugins/paradev/skills/setup/SKILL.md) |
 | 96 | ✓ | [`plugins/paradev/skills/standup/SKILL.md`](plugins/paradev/skills/standup/SKILL.md) |
-| 97 | ✓ | [`plugins/peec/skills/diagnose-ai-visibility/SKILL.md`](plugins/peec/skills/diagnose-ai-visibility/SKILL.md) |
-| 98 | ✓ | [`plugins/peec/skills/work-peec-actions/SKILL.md`](plugins/peec/skills/work-peec-actions/SKILL.md) |
-| 99 | ✓ | [`plugins/resend/skills/debug-resend-delivery/SKILL.md`](plugins/resend/skills/debug-resend-delivery/SKILL.md) |
-| 100 | ✓ | [`plugins/resend/skills/send-with-resend/SKILL.md`](plugins/resend/skills/send-with-resend/SKILL.md) |
-| 101 | ✓ | [`plugins/sazabi/skills/add-logging/SKILL.md`](plugins/sazabi/skills/add-logging/SKILL.md) |
-| 102 | ✓ | [`plugins/sazabi/skills/build-a-dashboard/SKILL.md`](plugins/sazabi/skills/build-a-dashboard/SKILL.md) |
-| 103 | ✓ | [`plugins/sazabi/skills/instrument-with-sazabi/SKILL.md`](plugins/sazabi/skills/instrument-with-sazabi/SKILL.md) |
-| 104 | ✓ | [`plugins/sazabi/skills/investigate-production/SKILL.md`](plugins/sazabi/skills/investigate-production/SKILL.md) |
-| 105 | ✓ | [`plugins/sazabi/skills/send-agent-telemetry/SKILL.md`](plugins/sazabi/skills/send-agent-telemetry/SKILL.md) |
-| 106 | ✓ | [`plugins/sazabi/skills/triage-issues/SKILL.md`](plugins/sazabi/skills/triage-issues/SKILL.md) |
-| 107 | ✓ | [`plugins/sazabi/skills/use-project-memory/SKILL.md`](plugins/sazabi/skills/use-project-memory/SKILL.md) |
-| 108 | ✓ | [`plugins/sazabi/skills/verify-a-deploy/SKILL.md`](plugins/sazabi/skills/verify-a-deploy/SKILL.md) |
-| 109 | ✓ | [`plugins/sentry/skills/debug-with-sentry/SKILL.md`](plugins/sentry/skills/debug-with-sentry/SKILL.md) |
-| 110 | ✓ | [`plugins/sentry/skills/find-in-sentry/SKILL.md`](plugins/sentry/skills/find-in-sentry/SKILL.md) |
-| 111 | ✓ | [`plugins/stripe/skills/build-a-stripe-integration/SKILL.md`](plugins/stripe/skills/build-a-stripe-integration/SKILL.md) |
-| 112 | ✓ | [`plugins/stripe/skills/refund-and-dispute/SKILL.md`](plugins/stripe/skills/refund-and-dispute/SKILL.md) |
-| 113 | ✓ | [`plugins/stripe/skills/trace-a-payment/SKILL.md`](plugins/stripe/skills/trace-a-payment/SKILL.md) |
-| 114 | ✓ | [`plugins/superhuman/skills/find-in-superhuman/SKILL.md`](plugins/superhuman/skills/find-in-superhuman/SKILL.md) |
-| 115 | ✓ | [`plugins/superhuman/skills/reply-from-superhuman/SKILL.md`](plugins/superhuman/skills/reply-from-superhuman/SKILL.md) |
-| 116 | ✓ | [`plugins/superhuman/skills/schedule-with-superhuman/SKILL.md`](plugins/superhuman/skills/schedule-with-superhuman/SKILL.md) |
-| 117 | ✓ | [`plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md`](plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md) |
-| 118 | ✓ | [`plugins/traceroot/skills/debug-with-traceroot/SKILL.md`](plugins/traceroot/skills/debug-with-traceroot/SKILL.md) |
-| 119 | ✓ | [`plugins/traceroot/skills/query-traceroot-metrics/SKILL.md`](plugins/traceroot/skills/query-traceroot-metrics/SKILL.md) |
-| 120 | ✓ | [`plugins/traceroot/skills/triage-traceroot-findings/SKILL.md`](plugins/traceroot/skills/triage-traceroot-findings/SKILL.md) |
-| 121 | ✓ | [`plugins/zapier/skills/run-zapier-actions/SKILL.md`](plugins/zapier/skills/run-zapier-actions/SKILL.md) |
-| 122 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
-| 123 | → | [`scripts/release/README.md`](scripts/release/README.md) |
+| 97 | ✓ | [`plugins/paradev/skills/teleport/SKILL.md`](plugins/paradev/skills/teleport/SKILL.md) |
+| 98 | ✓ | [`plugins/peec/skills/diagnose-ai-visibility/SKILL.md`](plugins/peec/skills/diagnose-ai-visibility/SKILL.md) |
+| 99 | ✓ | [`plugins/peec/skills/work-peec-actions/SKILL.md`](plugins/peec/skills/work-peec-actions/SKILL.md) |
+| 100 | ✓ | [`plugins/resend/skills/debug-resend-delivery/SKILL.md`](plugins/resend/skills/debug-resend-delivery/SKILL.md) |
+| 101 | ✓ | [`plugins/resend/skills/send-with-resend/SKILL.md`](plugins/resend/skills/send-with-resend/SKILL.md) |
+| 102 | ✓ | [`plugins/sazabi/skills/add-logging/SKILL.md`](plugins/sazabi/skills/add-logging/SKILL.md) |
+| 103 | ✓ | [`plugins/sazabi/skills/build-a-dashboard/SKILL.md`](plugins/sazabi/skills/build-a-dashboard/SKILL.md) |
+| 104 | ✓ | [`plugins/sazabi/skills/instrument-with-sazabi/SKILL.md`](plugins/sazabi/skills/instrument-with-sazabi/SKILL.md) |
+| 105 | ✓ | [`plugins/sazabi/skills/investigate-production/SKILL.md`](plugins/sazabi/skills/investigate-production/SKILL.md) |
+| 106 | ✓ | [`plugins/sazabi/skills/send-agent-telemetry/SKILL.md`](plugins/sazabi/skills/send-agent-telemetry/SKILL.md) |
+| 107 | ✓ | [`plugins/sazabi/skills/triage-issues/SKILL.md`](plugins/sazabi/skills/triage-issues/SKILL.md) |
+| 108 | ✓ | [`plugins/sazabi/skills/use-project-memory/SKILL.md`](plugins/sazabi/skills/use-project-memory/SKILL.md) |
+| 109 | ✓ | [`plugins/sazabi/skills/verify-a-deploy/SKILL.md`](plugins/sazabi/skills/verify-a-deploy/SKILL.md) |
+| 110 | ✓ | [`plugins/sentry/skills/debug-with-sentry/SKILL.md`](plugins/sentry/skills/debug-with-sentry/SKILL.md) |
+| 111 | ✓ | [`plugins/sentry/skills/find-in-sentry/SKILL.md`](plugins/sentry/skills/find-in-sentry/SKILL.md) |
+| 112 | ✓ | [`plugins/stripe/skills/build-a-stripe-integration/SKILL.md`](plugins/stripe/skills/build-a-stripe-integration/SKILL.md) |
+| 113 | ✓ | [`plugins/stripe/skills/refund-and-dispute/SKILL.md`](plugins/stripe/skills/refund-and-dispute/SKILL.md) |
+| 114 | ✓ | [`plugins/stripe/skills/trace-a-payment/SKILL.md`](plugins/stripe/skills/trace-a-payment/SKILL.md) |
+| 115 | ✓ | [`plugins/superhuman/skills/find-in-superhuman/SKILL.md`](plugins/superhuman/skills/find-in-superhuman/SKILL.md) |
+| 116 | ✓ | [`plugins/superhuman/skills/reply-from-superhuman/SKILL.md`](plugins/superhuman/skills/reply-from-superhuman/SKILL.md) |
+| 117 | ✓ | [`plugins/superhuman/skills/schedule-with-superhuman/SKILL.md`](plugins/superhuman/skills/schedule-with-superhuman/SKILL.md) |
+| 118 | ✓ | [`plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md`](plugins/superhuman/skills/triage-superhuman-inbox/SKILL.md) |
+| 119 | ✓ | [`plugins/traceroot/skills/debug-with-traceroot/SKILL.md`](plugins/traceroot/skills/debug-with-traceroot/SKILL.md) |
+| 120 | ✓ | [`plugins/traceroot/skills/query-traceroot-metrics/SKILL.md`](plugins/traceroot/skills/query-traceroot-metrics/SKILL.md) |
+| 121 | ✓ | [`plugins/traceroot/skills/triage-traceroot-findings/SKILL.md`](plugins/traceroot/skills/triage-traceroot-findings/SKILL.md) |
+| 122 | ✓ | [`plugins/zapier/skills/run-zapier-actions/SKILL.md`](plugins/zapier/skills/run-zapier-actions/SKILL.md) |
+| 123 | ✓ | [`scripts/skills-repo/skills/paradev-mcp/SKILL.md`](scripts/skills-repo/skills/paradev-mcp/SKILL.md) |
+| 124 | → | [`scripts/release/README.md`](scripts/release/README.md) |
 
 ---
 

@@ -1,0 +1,38 @@
+# Customer Success Manager Agent
+
+> Customer Success Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you. Free under Apache-2.0.
+
+Customer Success Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/customer-success-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [guided-trial-playbook.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/guided-trial-playbook.md): reference the skill loads on demand
+- [health-signals.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/health-signals.md): reference the skill loads on demand
+- [stop-and-expansion.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/stop-and-expansion.md): reference the skill loads on demand
+- [health-score.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/health-score.md): reference the skill loads on demand
+- [renewal-and-qbr.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/renewal-and-qbr.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/customer-success-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/customer-success-manager-agent` then `/plugin install customer-success-manager-agent@customer-success-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/CITATION.cff): how to cite this repo

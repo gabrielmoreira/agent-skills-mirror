@@ -29,7 +29,7 @@ Open the book itself to edit or comment. On supported Android browsers, Back dis
 /open-artifacts design-system create a brand book for Acme from these logo files and guidelines
 ```
 
-Without an agent: the **Design system** tile on the home page starts one blank and opens it. On its welcome page, **Start by
+Without an agent: **Design system** in the home page's **New** menu starts one blank and opens it. On its welcome page, **Start by
 hand** goes to its sections, where you add colors, type, spacing and assets yourself.
 
 ### Browse, edit & apply across artifacts
@@ -68,7 +68,7 @@ open-artifacts import https://claude.ai/artifact/<id>                      # int
 open-artifacts import https://claude.ai/artifact/<id> --folder ./brand     # into a folder of your choice
 ```
 
-Without an agent, paste the link into **Import from link…** in the home page's **+** menu (`open-artifacts open`; in
+Without an agent, paste the link into **Import from link…** in the home page's **New** menu (`open-artifacts open`; in
 Open Artifacts Desktop the tab bar's **+** menu, or **File > Import from Link…**) and choose **Make a copy**: the copy goes into your Open Artifacts folder and
 opens. When it leaves an upload out, the dialog says which before the copy opens, and **Open** opens it. Another kind
 of claude.ai artifact is refused in the dialog, which says how to bring a Claude doc, sheet, whiteboard or dashboard over instead.

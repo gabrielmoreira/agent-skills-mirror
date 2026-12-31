@@ -1,0 +1,40 @@
+# Site Reliability Engineer Agent
+
+> Site Reliability Engineer Agent: AI SRE agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs read-only production checks (daily health, the deploy watch after a push, background jobs, backups and capacity), works an incident or outage from declare to blameless postmortem, sets SLOs. Free under Apache-2.0.
+
+Site Reliability Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/site-reliability-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/site-reliability-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [change-card.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/change-card.md): reference the skill loads on demand
+- [daily-health-check.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/daily-health-check.md): reference the skill loads on demand
+- [deploy-watch.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/deploy-watch.md): reference the skill loads on demand
+- [incident-response.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/incident-response.md): reference the skill loads on demand
+- [runbook-banner.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/runbook-banner.md): reference the skill loads on demand
+- [slo-and-alerts.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/slo-and-alerts.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [edge-traps.md](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/skills/site-reliability-engineer-agent/references/edge-traps.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/site-reliability-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/site-reliability-engineer-agent` then `/plugin install site-reliability-engineer-agent@site-reliability-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/site-reliability-engineer-agent/blob/main/CITATION.cff): how to cite this repo

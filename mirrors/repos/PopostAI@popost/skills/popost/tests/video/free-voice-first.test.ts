@@ -78,6 +78,19 @@ describe('word times of a voice that gives none', () => {
     expect(quoted).toEqual([]);
   });
 
+  it('voice quote says where the recording of a free voice of the user goes, and names the paid voice that stays', async () => {
+    const mine = { ...male, id: '22222222-3333-4444-8555-666666666666', name: 'My voice', official: false, defaultFor: null };
+    const own = { ...twin, id: '33333333-4444-4555-8666-777777777777', name: 'My voice (free)', official: false, freeDefaultFor: null, paidVoiceId: mine.id, sharedWith: ['Service A', 'Service B'] };
+    const { rt } = setup({ voices: [male, female, twin, mine, own] });
+    expect((await runCli(rt, ['video', 'voice', 'quote', '--voice', own.id, '--text', 'Hello'])).code).toBe(0);
+    const shared = rt.json() as { recording: string };
+    expect(shared.recording).toMatch(/sends their recording.*Service A, Service B.*improve its models.*before anything is spoken/);
+    expect(shared.recording).toContain(mine.id);
+    expect((await runCli(rt, ['video', 'voice', 'quote', '--voice', 'default-male', '--text', 'Hello'])).code).toBe(0);
+    expect((rt.json() as Record<string, unknown>).recording).toBeUndefined();
+    expect((await runCli(rt, ['video', 'voice', 'list'])).code).toBe(0);
+    expect((rt.json() as { notes: string[] }).notes[0]).toMatch(/"sharedWith".*say so to the user/);
+  });
   it('voice quote says the voice is free, what timing its words costs and what to recommend for another speed', async () => {
     const { rt } = setup({ balance: 50 });
     expect((await runCli(rt, ['video', 'voice', 'quote', '--voice', 'default-male', '--text', lines.join('')])).code).toBe(0);

@@ -66,6 +66,7 @@
 | `media.create` | 对 caps 声明了 `media` 的适配器调用 `media.create`（为作品生成语音、文字稿、图片、配乐、音效和视频），接收它的 `media.progress` 通知，发送 `media.cancel`，并提供这次调用的一次性文件地址 |
 | `install.request` | 在[把 Open Artifacts 做进自己产品](../integrating/host-app.zh-CN.md)的应用的主目录里，Agent 需要一个由用户决定的模板时，对该应用的适配器调用 `install.request`，并接受 `install.requests` 和 `install.answer` |
 | `embed.language` | 用应用说的语言显示页面：页面地址上的 `lang`，以及 [`host_hello`](embed.zh-CN.md#宿主--shell) 里的 `language` |
+| `embed.shown` | 应用把页面收起来但仍让它保持加载时，页面什么都不播放：[`host_hello`](embed.zh-CN.md#宿主--shell) 里的 `shown: false` |
 
 `session.*`、`tools.list`、`tools.call`、`agent.wrote`、`artifact.open`、`inbox.take`、`inbox.wait` 和 `subscribe` 是基础协议，不需要功能名。
 
@@ -110,8 +111,8 @@
 | `session.detach` | `session`、`workspace` | `{ ok }` |
 | `session.rename` | `session`、`workspace`、`title` | `{ ok }` |
 | `session.wake` | `session`、`workspace` | `{ ok, reason? }`；功能名 `session.orca`，[见下文](#orca-里的会话) |
-| `tools.list` | — | `{ tools }`（name、description、inputSchema、`actions`、`remoteActions`） |
-| `tools.call` | `name`、`arguments`、`caller?` | 工具的结果 |
+| `tools.list` | `{ short? }` | `{ tools }`（name、description、inputSchema、`actions`、`remoteActions`）。`short: true`：工具和参数不变，说明用短的；profile 写了 [`leanTools`](profile.zh-CN.md) 的给精简工具。细节随 `quickstart` 的 `steps`、`{action: "help", name}`（动作名，或不带 `name` 时列出的主题）和被拒调用的 `fix` 给出。没有这个参数的旧 daemon 返回完整说明 |
+| `tools.call` | `name`、`arguments`（和 `action` 并列，或放在 `args` 里）、`caller?` | 工具的结果 |
 | `agent.wrote` | `paths`、`caller?` 或 `session`/`workspace` | `{ ok, artifacts? }` |
 | `artifact.open` | `url`、`caller?` 或 `session`/`workspace` | `{ opened, view_url? }` |
 | `inbox.take` | `session`/`workspace` 或 `caller` | `{ messages }` |

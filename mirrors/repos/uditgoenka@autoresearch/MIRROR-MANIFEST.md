@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `uditgoenka/autoresearch` — 26 default patterns, 1 followed patterns, 33 file(s) materialized.
+Mirror of `uditgoenka/autoresearch` — 26 default patterns, 1 followed patterns, 34 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `uditgoenka/autoresearch` — 26 default patterns, 1 followed patterns
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 1 |
-| Files         | 33 |
+| Files         | 34 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -81,17 +81,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 20 | ✓ | [`.agents/skills/autoresearch/scenario.md`](.agents/skills/autoresearch/scenario.md) |
 | 21 | ✓ | [`.agents/skills/autoresearch/scripts/orchestrate.sh`](.agents/skills/autoresearch/scripts/orchestrate.sh) |
 | 22 | ✓ | [`.agents/skills/autoresearch/scripts/score-regression.sh`](.agents/skills/autoresearch/scripts/score-regression.sh) |
-| 23 | ✓ | [`.agents/skills/autoresearch/security.md`](.agents/skills/autoresearch/security.md) |
-| 24 | ✓ | [`.agents/skills/autoresearch/ship.md`](.agents/skills/autoresearch/ship.md) |
-| 25 | ✓ | [`.agents/skills/autoresearch/SKILL.md`](.agents/skills/autoresearch/SKILL.md) |
-| 26 | ✓ | [`.claude/skills/autoresearch/SKILL.md`](.claude/skills/autoresearch/SKILL.md) |
-| 27 | ✓ | [`.muse/skills/autoresearch/SKILL.md`](.muse/skills/autoresearch/SKILL.md) |
-| 28 | ✓ | [`.opencode/skills/autoresearch/SKILL.md`](.opencode/skills/autoresearch/SKILL.md) |
-| 29 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 30 | ✓ | [`claude-plugin/skills/autoresearch/SKILL.md`](claude-plugin/skills/autoresearch/SKILL.md) |
-| 31 | ✓ | [`pi-extension/skills/autoresearch/SKILL.md`](pi-extension/skills/autoresearch/SKILL.md) |
-| 32 | ✓ | [`plugins/autoresearch/skills/autoresearch/SKILL.md`](plugins/autoresearch/skills/autoresearch/SKILL.md) |
-| 33 | → | [`pi-extension/README.md`](pi-extension/README.md) |
+| 23 | ✓ | [`.agents/skills/autoresearch/scripts/scorekeeper.cjs`](.agents/skills/autoresearch/scripts/scorekeeper.cjs) |
+| 24 | ✓ | [`.agents/skills/autoresearch/security.md`](.agents/skills/autoresearch/security.md) |
+| 25 | ✓ | [`.agents/skills/autoresearch/ship.md`](.agents/skills/autoresearch/ship.md) |
+| 26 | ✓ | [`.agents/skills/autoresearch/SKILL.md`](.agents/skills/autoresearch/SKILL.md) |
+| 27 | ✓ | [`.claude/skills/autoresearch/SKILL.md`](.claude/skills/autoresearch/SKILL.md) |
+| 28 | ✓ | [`.muse/skills/autoresearch/SKILL.md`](.muse/skills/autoresearch/SKILL.md) |
+| 29 | ✓ | [`.opencode/skills/autoresearch/SKILL.md`](.opencode/skills/autoresearch/SKILL.md) |
+| 30 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 31 | ✓ | [`claude-plugin/skills/autoresearch/SKILL.md`](claude-plugin/skills/autoresearch/SKILL.md) |
+| 32 | ✓ | [`pi-extension/skills/autoresearch/SKILL.md`](pi-extension/skills/autoresearch/SKILL.md) |
+| 33 | ✓ | [`plugins/autoresearch/skills/autoresearch/SKILL.md`](plugins/autoresearch/skills/autoresearch/SKILL.md) |
+| 34 | → | [`pi-extension/README.md`](pi-extension/README.md) |
 
 ---
 

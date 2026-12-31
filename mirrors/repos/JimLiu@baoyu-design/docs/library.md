@@ -7,7 +7,7 @@ address `http://127.0.0.1:<port>/`), the home tab of Open Artifacts Desktop, the
 home page of a [site you run](hosting.md) are the same page. This guide covers **folders**, the
 way to sort a long list of artifacts into places, on your computer and [on a site](#folders-on-a-site), where a folder
 can also be shared with other people. For the page's **Settings** tab see [Settings](settings.md#settings-on-the-home-page);
-for its **Templates** tab and the **Templates** shelf under the **New** tiles, see [Templates on the home
+for its **Templates** tab and the line of templates over your artifacts, see [Templates on the home
 page](custom-types.md#templates-on-the-home-page). In a narrow side panel the page lays itself out differently: see [In a
 side panel](#in-a-side-panel).
 
@@ -83,23 +83,29 @@ Until an artifact has a picture, its card shows a drawing of its type.
 
 A page can name [its own picture](types/page.md), which is used instead.
 
+**On a site**, a card has the picture its page names, light and dark, and follows it when the page is written again: a
+library that is open shows the new one by itself. A site takes no pictures, and does not get the ones taken or picked on
+a computer, so every other artifact has the drawing of its type there. Only people who can open a page get its picture.
+
 ## The home page
 
-From the top: the **New** tiles, the **Templates** shelf, then **Your artifacts**.
+Your artifacts start near the top. What you can start is in the **New** menu, and a line of templates sits between the
+two.
 
-- **The tiles** are the built-in types (Open Artifacts Desktop groups them by how they start). Installing templates
-  does not add tiles.
-- **Templates** sits on a tinted band of its own: first the templates on this computer (the ones you installed and
-  your own, the ones you used last first, each marked **Installed**, or **Update available**), then the official
-  marketplace's templates you have not installed (marked **Official**). Each card has its picture, its name, one line
-  and **Use**. Clicking the card starts the template too; one that asks nothing at its start shows its details
-  instead, as **Use** makes its artifact at once. Beside the title it says how many are installed and how many
-  official ones there are besides. The shelf is one row: when there are more than fit, **‹** and **›** beside
-  **Browse all templates →** move it a row's width (a trackpad scrolls it too), and it ends with **Browse all
-  templates**. With nothing to show, the tiles end with **Browse templates…** instead.
+- **New**, at the right of the tabs, lists the built-in types (Open Artifacts Desktop groups them by how they start: the
+  ones you write yourself, then the ones an agent builds). Point at a type to read what it makes. Under them
+  **Templates** opens a list of the ones you installed and your own, the ones you used last first, ending with
+  **Browse templates…** (with none installed, **Browse templates…** is in the menu itself); then come **New folder** and
+  **Import from link…**. In a folder, **New** makes things in that folder.
+- **Templates** is one line: first the templates on this computer (the ones you installed and your own, the ones you
+  used last first), then, after a rule, the official marketplace's templates you have not installed. Click one to start
+  it; one that asks nothing at its start shows its details instead. A blue dot means an update is available. Point at
+  one to read what it is for, whether it is official or installed, and how often it was installed. When there are more
+  than fit, **‹** and **›** beside **Browse all templates →** move the line (a trackpad scrolls it too). With nothing to
+  show, the line is left out.
 - **Your artifacts**, with how many there are (or how many a filter or a search leaves, "3 of 23"), has the library's
-  search, **Sort and filter** and the list or grid switch at its right; **New** stays at the top. A folder's page has
-  them in its own heading.
+  search, [**Select**](#select-several-artifacts), **Sort and filter** and the list or grid switch at its right; **New**
+  stays at the top. A folder's page has them in its own heading. An empty library has a **New** button of its own.
 
 ## Local copies
 
@@ -133,7 +139,7 @@ minutes.
 
 ## Start from a template
 
-Click a template on the home page's shelf or in **Templates**, or pick it under **New**. When it asks for something at
+Click a template on the home page's line of templates or in **Templates**, or pick it in **New → Templates**. When it asks for something at
 its start (as any type may), a form opens.
 
 **On the left is the template:** its picture (its pages turn as you move the pointer across it), the types it makes, its
@@ -235,9 +241,9 @@ by its own width, so it changes back as soon as it is wider again.
 - **Make something new:** four built-in types as chips (the ones you make most, in their usual order; Docs, Slides,
   Sheets and Design to begin with), and **More…**, which opens the whole **New** menu: every type and your installed
   templates, and the rest of that menu where the page has it (a folder, Import from link).
-- **Templates**, with **All templates ›**: the first four on the wide page's shelf as rows (your installed templates
-  first, then the official ones), each with its picture, its name, Official for the official marketplace's, one line
-  and **Use**. A row starts its template as the wide page's card does. With none to show, **Browse templates…** sits
+- **Templates**, with **All templates ›**: the first four of the wide page's line of templates as rows (your installed
+  templates first, then the official ones), each with its picture, its name, Official for the official marketplace's, one line
+  and **Use**. A row starts its template as the wide page's does. With none to show, **Browse templates…** sits
   with the chips (on a page with Templates).
 - **Recent**, with **All artifacts ›**: the five artifacts changed last, each with its type and when. A row opens the
   artifact as its card does.
@@ -287,12 +293,29 @@ Deleting an artifact from the title menu asks first. Back in the list you have t
 as when deleting from a card. On this computer the files stay on disk, and any web share stays live. On a site,
 you can also restore it later from **Settings → Trash**.
 
+### In the list view
+
+Switch to **List view** and the list becomes a tree. The arrow before a folder shows what is in it under its row, folders
+inside folders too, and the page stays where it is. The folders you leave open are open the next time. A click on the
+folder's name still opens its page.
+
+You can drag onto any row you see:
+
+- onto a folder, however deep it is, to file something there;
+- among what an open folder holds, which files it in that folder;
+- among the rows of the list itself, which takes it out: to the top level on the home page, or into the folder whose page
+  you are on.
+
+On the keyboard, **→** opens a folder and then goes into it, **←** closes it or goes to the folder a row is in, and **↑**
+and **↓** go from row to row. A search or a filter lists everything flat, without the arrows.
+
 ## Put artifacts in a folder, and take them out
 
 - **Move to** in an artifact's card menu opens a list of your folders. Search for one by name, pick it, or pick **No
   folder** to take the artifact out of every folder. A place that cannot take it is greyed out and says why.
 - Drag an artifact's card onto a folder's card. On a folder's page, drag it onto a folder in the path, or onto
-  **Artifacts** to take it out to the top level. While you drag, the places that take it are highlighted.
+  **Artifacts** to take it out to the top level. While you drag, the places that take it are highlighted. The [list
+  view](#in-the-list-view) reaches folders inside folders too.
 - An artifact you make **inside a folder** (with **New** on that folder's page) is filed in that folder. A duplicate of
   an artifact is filed where the original is.
 
@@ -303,6 +326,26 @@ When you choose **Make a copy** in **Import from link…**, the library remember
 If moving the copy there needs a sharing decision, review it first. If you cancel the move or the folder
 can no longer take the copy, the notice tells you where to find it. You can retry the move without downloading
 the artifact again.
+
+## Select several artifacts
+
+To file, pin or delete several artifacts at once, click **Select** beside the search, or choose **Select** in a card's
+menu to start with that one (in a [side panel](#in-a-side-panel) the menu is where it is).
+
+- **Choose them.** A click on a card or a row now chooses it instead of opening it. Hold **Shift** and click to choose
+  everything between the last one and this one. **Select all** takes all that is listed; search or filter first to
+  narrow that. In the list view, those in the folders you opened count as listed.
+- **Then** use the bar over the list, which stays in sight while you scroll: **Move to…**, **Pin** or **Unpin**, and
+  **Delete**.
+- **Escape**, or **×** in the bar, stops choosing and changes nothing.
+
+Good to know:
+
+- What leaves the list (another search, a folder you close) is no longer chosen, so nothing you cannot see is deleted.
+- **Delete** asks once, naming them, and one **Undo** brings all of them back.
+- If some cannot be moved or deleted, the notice says how many and why, and those stay chosen.
+- Folders cannot be chosen, and on a site only your own artifacts can. A folder shared with others takes several
+  artifacts one at a time, because each move [asks who it lets in](#a-move-that-changes-who-can-open-something-asks-first).
 
 ## Move, rename, pin and delete a folder
 
@@ -580,6 +623,7 @@ What the menu offers follows the person's role on the artifact:
 | **Pin** / **Unpin**, **Copy address**, **Share…** | Everyone with a role on the artifact (pinning is each person's own). |
 | **Rename** | Editors and the owner. |
 | **Move to**, and dragging onto a folder | The owner. |
+| **Select** ([several at once](#select-several-artifacts)) | The owner. |
 | **Move to trash** | The owner. It asks first, then says it moved the artifact with an **Undo**; **Settings → Trash** restores it. |
 
 A folder's menu follows the role the same way: **Rename**, **Move to…** and **Delete** are the owner's, **Pin** and

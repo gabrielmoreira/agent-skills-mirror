@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 9 followed patterns, 301 file(s) materialized.
+Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 9 followed patterns, 300 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `code-yeongyu/oh-my-openagent` — 26 default patterns, 9 followed pat
 | Ref           | `dev` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 301 |
+| Files         | 300 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -335,39 +335,38 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 266 | ✓ | [`packages/shared-skills/skills/refactor/SKILL.md`](packages/shared-skills/skills/refactor/SKILL.md) |
 | 267 | ✓ | [`packages/shared-skills/skills/remove-ai-slops/SKILL.md`](packages/shared-skills/skills/remove-ai-slops/SKILL.md) |
 | 268 | ✓ | [`packages/shared-skills/skills/review-work/SKILL.md`](packages/shared-skills/skills/review-work/SKILL.md) |
-| 269 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md`](packages/shared-skills/skills/ultimate-browsing/engine/AGENTS.md) |
-| 270 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/SKILL.md`](packages/shared-skills/skills/ultimate-browsing/SKILL.md) |
-| 271 | ✓ | [`packages/shared-skills/skills/ulw-execute/SKILL.md`](packages/shared-skills/skills/ulw-execute/SKILL.md) |
-| 272 | ✓ | [`packages/shared-skills/skills/ulw-plan/SKILL.md`](packages/shared-skills/skills/ulw-plan/SKILL.md) |
-| 273 | ✓ | [`packages/shared-skills/skills/ulw-research/AGENTS.md`](packages/shared-skills/skills/ulw-research/AGENTS.md) |
-| 274 | ✓ | [`packages/shared-skills/skills/ulw-research/SKILL.md`](packages/shared-skills/skills/ulw-research/SKILL.md) |
-| 275 | ✓ | [`packages/shared-skills/skills/visual-qa/AGENTS.md`](packages/shared-skills/skills/visual-qa/AGENTS.md) |
-| 276 | ✓ | [`packages/shared-skills/skills/visual-qa/SKILL.md`](packages/shared-skills/skills/visual-qa/SKILL.md) |
-| 277 | ✓ | [`packages/skills-loader-core/AGENTS.md`](packages/skills-loader-core/AGENTS.md) |
-| 278 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/AGENTS.md`](packages/skills-loader-core/src/features/builtin-skills/AGENTS.md) |
-| 279 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md) |
-| 280 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md) |
-| 281 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md) |
-| 282 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md) |
-| 283 | ✓ | [`packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md`](packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md) |
-| 284 | ✓ | [`packages/team-core/AGENTS.md`](packages/team-core/AGENTS.md) |
-| 285 | ✓ | [`packages/telemetry-core/AGENTS.md`](packages/telemetry-core/AGENTS.md) |
-| 286 | ✓ | [`packages/thread-address-core/AGENTS.md`](packages/thread-address-core/AGENTS.md) |
-| 287 | ✓ | [`packages/tmux-core/AGENTS.md`](packages/tmux-core/AGENTS.md) |
-| 288 | ✓ | [`packages/utils/AGENTS.md`](packages/utils/AGENTS.md) |
-| 289 | ✓ | [`packages/web/AGENTS.md`](packages/web/AGENTS.md) |
-| 290 | ✓ | [`script/AGENTS.md`](script/AGENTS.md) |
-| 291 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
-| 292 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
-| 293 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 294 | → | [`CLA.md`](CLA.md) |
-| 295 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 296 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
-| 297 | → | [`docs/reference/omo-ai-publishing.md`](docs/reference/omo-ai-publishing.md) |
-| 298 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
-| 299 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
-| 300 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 301 | → | [`SECURITY.md`](SECURITY.md) |
+| 269 | ✓ | [`packages/shared-skills/skills/ultimate-browsing/SKILL.md`](packages/shared-skills/skills/ultimate-browsing/SKILL.md) |
+| 270 | ✓ | [`packages/shared-skills/skills/ulw-execute/SKILL.md`](packages/shared-skills/skills/ulw-execute/SKILL.md) |
+| 271 | ✓ | [`packages/shared-skills/skills/ulw-plan/SKILL.md`](packages/shared-skills/skills/ulw-plan/SKILL.md) |
+| 272 | ✓ | [`packages/shared-skills/skills/ulw-research/AGENTS.md`](packages/shared-skills/skills/ulw-research/AGENTS.md) |
+| 273 | ✓ | [`packages/shared-skills/skills/ulw-research/SKILL.md`](packages/shared-skills/skills/ulw-research/SKILL.md) |
+| 274 | ✓ | [`packages/shared-skills/skills/visual-qa/AGENTS.md`](packages/shared-skills/skills/visual-qa/AGENTS.md) |
+| 275 | ✓ | [`packages/shared-skills/skills/visual-qa/SKILL.md`](packages/shared-skills/skills/visual-qa/SKILL.md) |
+| 276 | ✓ | [`packages/skills-loader-core/AGENTS.md`](packages/skills-loader-core/AGENTS.md) |
+| 277 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/AGENTS.md`](packages/skills-loader-core/src/features/builtin-skills/AGENTS.md) |
+| 278 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/dev-browser/SKILL.md) |
+| 279 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/frontend/SKILL.md) |
+| 280 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/hyperplan/SKILL.md) |
+| 281 | ✓ | [`packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md`](packages/skills-loader-core/src/features/builtin-skills/security-research/SKILL.md) |
+| 282 | ✓ | [`packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md`](packages/skills-loader-core/src/features/opencode-skill-loader/AGENTS.md) |
+| 283 | ✓ | [`packages/team-core/AGENTS.md`](packages/team-core/AGENTS.md) |
+| 284 | ✓ | [`packages/telemetry-core/AGENTS.md`](packages/telemetry-core/AGENTS.md) |
+| 285 | ✓ | [`packages/thread-address-core/AGENTS.md`](packages/thread-address-core/AGENTS.md) |
+| 286 | ✓ | [`packages/tmux-core/AGENTS.md`](packages/tmux-core/AGENTS.md) |
+| 287 | ✓ | [`packages/utils/AGENTS.md`](packages/utils/AGENTS.md) |
+| 288 | ✓ | [`packages/web/AGENTS.md`](packages/web/AGENTS.md) |
+| 289 | ✓ | [`script/AGENTS.md`](script/AGENTS.md) |
+| 290 | ✓ | [`scripts/AGENTS.md`](scripts/AGENTS.md) |
+| 291 | ✓ | [`tests/AGENTS.md`](tests/AGENTS.md) |
+| 292 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 293 | → | [`CLA.md`](CLA.md) |
+| 294 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 295 | → | [`docs/model-capabilities-maintenance.md`](docs/model-capabilities-maintenance.md) |
+| 296 | → | [`docs/reference/omo-ai-publishing.md`](docs/reference/omo-ai-publishing.md) |
+| 297 | → | [`docs/reference/omo-json.md`](docs/reference/omo-json.md) |
+| 298 | → | [`docs/reference/release-process.md`](docs/reference/release-process.md) |
+| 299 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 300 | → | [`SECURITY.md`](SECURITY.md) |
 
 ---
 

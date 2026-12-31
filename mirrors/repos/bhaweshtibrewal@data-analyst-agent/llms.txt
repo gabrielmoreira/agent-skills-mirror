@@ -1,0 +1,38 @@
+# Data Analyst Agent
+
+> Data Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI. Free under Apache-2.0.
+
+Data Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/data-analyst-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/data-analyst-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [comparing-periods.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/comparing-periods.md): reference the skill loads on demand
+- [reconciliation.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/reconciliation.md): reference the skill loads on demand
+- [sql-patterns.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/sql-patterns.md): reference the skill loads on demand
+- [weekly-report-template.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/weekly-report-template.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/worked-example.md): reference the skill loads on demand
+- [sql_guard.py](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/scripts/sql_guard.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/data-analyst-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/data-analyst-agent` then `/plugin install data-analyst-agent@data-analyst-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/CITATION.cff): how to cite this repo

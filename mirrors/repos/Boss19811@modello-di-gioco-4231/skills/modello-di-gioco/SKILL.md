@@ -5,7 +5,7 @@ license: CC-BY-NC-ND-4.0
 compatibility: Tactical boards need Python 3 (standard library only) and permission to write files; cards, sessions and weeks work without them.
 metadata:
   author: Andrea Bussone
-  version: "2.0.3"
+  version: "2.0.4"
   language: en
 ---
 
@@ -130,9 +130,11 @@ The 10 key principles, the pressing triggers and the rest-defence count are in
    do not stop play to explain.
 2. **The 6 levers**: space, number of players, goals and mini-goals, scoring rules, time,
    restart of play.
-3. **Every drill has goals, mini-goals or a line to cross.** No keep-ball rondos without a
-   direction, not even as a warm-up. The only exception is the game-plan walk-through before
-   the match (MD-2 or MD-1): shapes and restarts against passive opponents, still towards a goal.
+3. **Every drill that trains a principle has goals, mini-goals or a line to cross.** Rondos and
+   keep-ball without goals are allowed only as activation, at the start of the session, for up
+   to 10′, preferably with a direction: never to train a principle. The game-plan walk-through
+   before the match (MD-2 or MD-1) is a separate case: shapes and restarts against passive
+   opponents, still towards a goal.
 4. **All four moments inside each drill**: play does not stop when the ball is lost.
 5. **Match spaces**: the drill takes place in the zone of the pitch where the situation
    happens in the match. Reduce the pitch only by removing players; on the tension day stop at

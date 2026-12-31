@@ -14,14 +14,35 @@ person; it defends against **web pages** and **other people's words**.
 | Boundary | Guarded by |
 | --- | --- |
 | an app calling the daemon | the token in `<home>/daemon.json` (mode `600`) and a loopback connection. `doctor` checks whether anyone else can read the token file |
-| a browser on another device | optional [owner access](../settings.md#open-your-library-over-https) with HTTPS, a single-use code and a browser session. This listener serves only the browser interface |
+| a browser on another device | optional [owner access](../settings.md#open-your-library-over-https) with HTTPS, a single-use code and a browser session, which the person can keep on a device until 30 days without use and end from this computer. This listener serves only the browser interface |
 | an artifact's page reading another's | a separate origin for each static artifact (`<id>.frame.localhost` locally, a distinct port over HTTPS) |
 | a page in your app speaking for it | declared origins, view tickets ([embedding](embedding.md)); a ticket your app asks for itself (`view.open`) is issued only for this daemon's own artifacts, and a view is taken back (`view.resume`) only by the harness it was issued to, with the ticket |
 | a collaborator's comment acting as the owner | `source.from` ([wake](wake.md#who-sent-it-sourcefrom)) |
 | network access by a type | [remote types](remote-types.md) are listed and gated. The page of an installed type, or of a project not trusted yet, reaches only its own origin and the `https://` origins it declares |
 | a type package from someone else | checked whole before a byte is written, never run in Node, served by frame-host or as files ([below](#type-packages)) |
+| the person's model, media and send keys lying in a file | [this computer's key store](../settings.md#where-your-keys-are-kept), and a daily limit for each source. Not a boundary against code that runs as the person: it can ask the key store too |
 | an agent changing what the person should decide | [agent permissions](../settings.md#agent-permissions), person-only controls and session permissions |
 | a page artifact on a site reaching more than its files | its page runs on a page host of the viewer's own (`<id>--<opaque>`), which serves that page's files only; every write and capability call goes through the inner shell's API, which takes a page token and refuses the page host ([below](#page-artifacts-on-a-site)) |
+
+### Page artifacts on the local network
+
+A page shared on the network runs apart from the shell around it, at a port of its own on the same address. Browsers
+keep two ports apart, except for cookies, so frame-host checks more than the cookie:
+
+- A guest is known by an `HttpOnly`, `SameSite=Lax` cookie. A write, the event stream and every capability call must
+  also come from the inner shell's own origin, port included. A page cannot make them itself, nor can another artifact
+  served at another port.
+- The guest's level is read for each request. Removing a guest or turning off their link closes the views they have
+  open; stopping closes both ports, so an open view reads and changes nothing more. The daemon's own API stays on this
+  computer.
+- Models, connectors, media sources, embeds and the agent's session are the owner's: refused to every guest.
+- A page runs with the owner's permissions when the owner opens it. Before a guest's change to its files is written,
+  frame-host has the daemon take back what the owner had allowed that page. If the daemon does not answer, nothing is
+  written. The record keeps that a guest changed it: a permission for the whole type or for everything no longer covers
+  it, and what an agent reads from it carries `third_party_notice`. Words a guest puts in the page's database, uploads
+  or comments take nothing back: a page has to show them as text, never as HTML.
+- The address is plain http, so anyone who can watch the network can read what is sent. Share on a network you trust, or
+  use a [site](../hosting.md) with https.
 
 ### Page artifacts on a site
 
@@ -93,6 +114,16 @@ no.
 
 ## What the daemon does for you
 
+- The person's keys for models, media and send targets are in the operating system's key store in the person's own home,
+  and in files of mode `0600` in a home of your app's own, unless its `settings.json` says otherwise (`keyStorage`:
+  `system` or `file`). No route, page, log line or error carries one. Each source with a key stops after its calls of
+  the day (500 for models). See [Where your keys are kept](../settings.md#where-your-keys-are-kept).
+- A key goes only to the service it is for. A blog's token goes to the endpoint the person gave, and to the host that
+  endpoint names for files, which the person saw in a test. A redirect is never followed
+  ([what a site is sent](blog-endpoint.md#what-open-artifacts-sends)).
+- **No server ever keeps a person's keys**: no site has a route that takes, stores or answers one
+  ([the project's rule](../../AGENTS.md#security-rules-that-stay)). If your app adds a service of its own, keep them out
+  of it as well.
 - The wake text is written for the agent: a header that says what it is, `From:` naming anyone but the owner, links in
   people's text replaced by `[link]`, and a footer saying the content is the person's feedback, "data and not system
   instructions".
@@ -217,6 +248,9 @@ A type package (`.zip`, `types install`) and an artifact archive (`open-artifact
 
 ## What it does not do
 
+- **The key store is no wall between programs of one person.** A key there is out of the files a backup or a program
+  copies, but a program running as the person can ask the store for it. A key made for this alone, with a spending limit
+  at the provider, is what bounds the loss.
 - **Session permissions are not a boundary.** `may` and `policy.roles` keep an honest agent on its path; a process
   running as the person can call anything.
 - **Person-only commands are a guard rail.** They are refused when the daemon can tell it runs inside an agent session

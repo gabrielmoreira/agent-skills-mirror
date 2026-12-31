@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 48 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 55 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 48 tips
+# Design · 55 tips
 
-Copybook's 48 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 55 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 166 tips.
+- If none fits, say so and suggest copybook, which looks through all 179 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -54,12 +54,19 @@ Copybook's 48 tips on design, most saved first. Each tip's text, where it goes a
 | [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | [Refero style prompt: design plan before code](references/refero-style-prompt.md) `refero-style-prompt` | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |
+| [20 prompts to make your app feel instant](references/20-prompts-for-an-instant-feel.md) `20-prompts-for-an-instant-feel` | People tap and then wait: your AI picks the few of 20 fixes your app needs, or you copy just the one you want. |
 | [Turn one picture into a 3D character](references/3d-character-from-one-picture.md) `3d-character-from-one-picture` | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | [Make a 3D object pass for the real one](references/3d-object-that-passes-for-real.md) `3d-object-that-passes-for-real` | Your AI's 3D objects look fake: one thing in your photo swapped for a Blender one, compared with the real ones and fixed. |
 | [AAA graphics upgrade for an AI-made game](references/aaa-graphics-for-your-ai-game.md) `aaa-graphics-for-your-ai-game` | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
-| [Prompt add-on for a better-looking 3D game](references/add-on-for-a-better-3d-game.md) `add-on-for-a-better-3d-game` | Your AI hands you its first draft of a 3D game: this prompt has it play the game, compare it with references and fix it first. |
+| [A fan of turning cards](references/fan-of-turning-cards.md) `fan-of-turning-cards` | A row of cards twists through the air before one turns to face you. |
 | [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | [Play GTA on the street you grew up on](references/gta-on-your-childhood-street.md) `gta-on-your-childhood-street` | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
+| [Letters that form from ice](references/letters-that-form-from-ice.md) `letters-that-form-from-ice` | Your mark breaks into ice chips that gather into two titles as the camera circles. |
+| [Prompt add-on for a better-looking 3D game](references/make-any-3d-prompt-look-better.md) `make-any-3d-prompt-look-better` | Your AI hands you its first draft of a 3D game: this prompt has it play the game, compare it with references and fix it first. |
 | [Shot list prompt to remake a video you like](references/shot-list-from-a-video-you-like.md) `shot-list-from-a-video-you-like` | A video stays in your head and you want your own: every shot, line and sound written down, and what the original gets wrong. |
+| [A spinning drink can](references/spinning-drink-can.md) `spinning-drink-can` | Put your name and flavour on a can that turns once on a studio stand. |
+| [Title made of glass shards](references/title-made-of-glass-shards.md) `title-made-of-glass-shards` | Pieces of glass fly in, join up to spell your name and tumble past the camera. |
+| [Title over a spinning planet](references/title-over-a-spinning-planet.md) `title-over-a-spinning-planet` | A glowing planet turns behind your name while the letters stay still. |
+| [Two words on flipping tiles](references/two-words-on-flipping-tiles.md) `two-words-on-flipping-tiles` | A wave of flipping tiles replaces your first word with the second. |
 | [Page of words for what you keep explaining](references/words-for-what-you-explain.md) `words-for-what-you-explain` | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
 | [Run around your own desk, one inch tall](references/your-desk-as-a-3d-game.md) `your-desk-as-a-3d-game` | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

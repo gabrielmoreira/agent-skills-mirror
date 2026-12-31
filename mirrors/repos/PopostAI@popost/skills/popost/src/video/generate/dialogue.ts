@@ -56,10 +56,23 @@ const TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
 const WIDE_LANGUAGES = ['zh', 'yue', 'ja', 'ko'];
 const WIDE = /[\u{3040}-\u{30ff}\u{3400}-\u{9fff}\u{ac00}-\u{d7af}]/u;
 
+const NAMES_ZH: Readonly<Record<string, string>> = {
+  en: '英语', 'en-us': '美式英语', 'en-gb': '英式英语', 'en-au': '澳式英语', 'en-in': '印度英语',
+  zh: '中文', 'zh-cn': '中文', 'zh-hans': '中文', 'zh-tw': '台湾中文', 'zh-hk': '粤语', yue: '粤语',
+  ja: '日语', ko: '韩语', es: '西班牙语', 'es-mx': '墨西哥西班牙语', pt: '葡萄牙语', 'pt-br': '巴西葡萄牙语', fr: '法语', de: '德语', it: '意大利语',
+  ru: '俄语', ar: '阿拉伯语', hi: '印地语', id: '印尼语', ms: '马来语', th: '泰语', vi: '越南语', tr: '土耳其语', nl: '荷兰语', pl: '波兰语', fil: '菲律宾语',
+};
+
 /** A language tag in plain words ("en-US": "American English"); a tag the list does not know is said as it is. */
 export const languageName = (tag: string): string => {
   const t = tag.trim().toLowerCase();
   return NAMES[t] ?? NAMES[t.split('-')[0] ?? ''] ?? tag.trim();
+};
+
+/** Chinese label for a language tag ("zh-CN": "中文" — never forces standard broadcast Mandarin over a speaker's real accent). */
+export const languageNameZh = (tag: string): string => {
+  const t = tag.trim().toLowerCase();
+  return NAMES_ZH[t] ?? NAMES_ZH[t.split('-')[0] ?? ''] ?? languageName(tag);
 };
 
 export const wideLanguage = (tag: string): boolean => WIDE_LANGUAGES.includes(tag.trim().toLowerCase().split('-')[0] ?? '');
@@ -267,12 +280,12 @@ export const dialoguePrompt = (d: TimedDialogue): string => {
       return stamp(line.at) + '-' + stamp(line.to) + (zh ? ' 秒 ' : ' s ') + line.speaker + role + (zh ? ' 说 ' : ' says ') + JSON.stringify(line.text);
     }).join(zh ? '；' : '; ');
     return zh
-      ? ' 用' + languageName(d.language) + '按时间原生录制以下对白：' + timeline
+      ? ' 用' + languageNameZh(d.language) + '按时间原生录制以下对白：' + timeline
         + '。画外说话人的声音来自镜头后方，画面不出现画外说话人。出镜人物只在自己的台词时对口型，听对方时自然反应。没有额外对白、旁白、字幕或屏幕文字。'
       : ' Record this native dialogue in ' + languageName(d.language) + ': ' + timeline
         + '. Off-camera speakers are heard from behind the camera and are never shown in those lines. Visible speakers lip-sync only to their own lines and react naturally while listening. No extra dialogue, narrator, captions or on-screen text.';
   }
-  if (pl('', 'zh')) return ' 对白：用' + languageName(d.language) + '原生说出，与画面同时录制并对好口型，' + (speakers.length === 1 ? speakers[0] + '的嘴' : '每个说话人的嘴') + '与' + (speakers.length === 1 ? '台词' : '各自的台词') + '完全同步。台词的时间线，从片段开始算起，单位为秒：'
+  if (pl('', 'zh')) return ' 对白：用' + languageNameZh(d.language) + '原生说出，与画面同时录制并对好口型，' + (speakers.length === 1 ? speakers[0] + '的嘴' : '每个说话人的嘴') + '与' + (speakers.length === 1 ? '台词' : '各自的台词') + '完全同步。台词的时间线，从片段开始算起，单位为秒：'
     + d.lines.map((l) => stamp(l.at) + '-' + stamp(l.to) + ' 秒 ' + l.speaker + ' 说 ' + JSON.stringify(l.text)).join('；')
     + '。这些时间之外没有人说话，两句台词之间嘴保持闭合。没有其他对白，没有旁白，没有字幕或屏幕文字，没有配音，也没有翻译后的语音。生成的语音就是最终音频，之后不会被替换。';
   const lines = d.lines.map((l) => stamp(l.at) + '-' + stamp(l.to) + ' s ' + l.speaker + ' says ' + JSON.stringify(l.text)).join('; ');

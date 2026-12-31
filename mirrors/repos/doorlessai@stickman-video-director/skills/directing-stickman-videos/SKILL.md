@@ -1,9 +1,11 @@
 ---
 name: directing-stickman-videos
-description: "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 20 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9). Use for 火柴人视频, 白板动画, stickman YouTube thumbnails / 缩略图, installation & setup."
+description: "Turn topics, notes, articles or scripts into finished 2D stickman (stick figure) & whiteboard animated MP4 videos for explainers, short stories, faceless YouTube, Shorts & TikTok across 25 styles (minimal line art, VideoScribe-style whiteboard, Greek myth, thriller, retro CRT, pixel art, rubber hose, Ghibli, meme). Model Engine (A) delivers storyboards & video-model prompts/clips; Code Engine (B, Autopilot) renders voiced, captioned, SFX-mixed videos locally via FFmpeg (including zero-API pure-code styles B3/B7/B9 and new workflows B11–B15). Use for 火柴人视频, 白板动画, stickman YouTube thumbnails / 缩略图, installation & setup."
 ---
 
 # Directing Stickman Videos
+
+For B11–B15 follow [the selected code workflow](references/b-plus.md) first. Keep story and cost approvals. B12 defaults to wordless sound.
 
 **Every B1 video, across channels, languages and ratios:** watch and listen to [Ryan V4](assets/b1/approved-2026-10-23.mp4) before writing. Follow [B1 lettering and delivery](references/b1-minimal-handdrawn.md) even for untagged projects and custom renderers. Use quiet, rounded handwritten subtitles. Explain one visible change at a time, pause for its result and time each reveal to the selected voice. Check the encoded picture and sound together.
 
@@ -13,7 +15,7 @@ For every new B1–B10 story use [sample captions and simulated users](reference
 
 For new B6 projects follow [Studio 62](references/b6-studio.md) for story, acting, references and art. V44, Puppet and image preparation instructions apply only to legacy B6. For B1–B5, legacy B6, B9 and B10 use the [new-story checks](references/b-story-transfer.md) before preview.
 
-For every B project, apply the [installation, language, asset and preview checks](references/b-portability.md) before generating. Keep the local script and verified word boundaries. Use a matching local font when the primary lacks glyphs. Never strip a language or skip a review.
+Before B production or simulation run [setup](references/b-setup.md) for the selected style with `--install`. Stop on failure. Apply [portability checks](references/b-portability.md). Keep local script and verified word boundaries. Use a matching local font for missing glyphs. Never strip a language or skip a review.
 
 For B1, B2, B3, B5, legacy B6, B9 and B10 follow [action direction](references/b-action-review.md) and checks.performance before storyboarding. Use the helper for the actual contact or gesture. B9 starts with an independent story. B10 starts with the [runnable walk and hand-contact study](examples/b10-window/README.md). Add --beats with the actual event times to delivery.compare for these modes only. For B4, B7 and B8 omit --beats and use their native evidence.
 

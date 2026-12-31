@@ -2,12 +2,12 @@
 repo: intelligencedev/manifold
 repoUrl: https://github.com/intelligencedev/manifold.git
 refType: branch
-ref: develop
+ref: main
 ---
 
 # Mirror Manifest
 
-Mirror of `intelligencedev/manifold` — 26 default patterns, 0 followed patterns, 5 file(s) materialized.
+Mirror of `intelligencedev/manifold` — 26 default patterns, 5 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -15,10 +15,10 @@ Mirror of `intelligencedev/manifold` — 26 default patterns, 0 followed pattern
 |---------------|-------|
 | Repo          | `intelligencedev/manifold` |
 | Ref Type      | `branch` |
-| Ref           | `develop` |
+| Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 5 |
+| Followed pats | 5 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,11 @@ Mirror of `intelligencedev/manifold` — 26 default patterns, 0 followed pattern
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CONTRIBUTING.md`
+- `CODE_REVIEW.md`
+- `web/agentd-ui/README.md`
+- `internal/signals/testdata/signals.md`
+- `tests/desktop/README.md`
 
 ## File Index
 
@@ -60,10 +64,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`assets/skills/manifold-api/SKILL.md`](assets/skills/manifold-api/SKILL.md) |
-| 3 | ✓ | [`assets/skills/warpp-workflow-authoring/SKILL.md`](assets/skills/warpp-workflow-authoring/SKILL.md) |
-| 4 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
-| 5 | ✓ | [`web/agentd-ui/AGENTS.md`](web/agentd-ui/AGENTS.md) |
+| 2 | ✓ | [`assets/skills/warpp-workflow-authoring/SKILL.md`](assets/skills/warpp-workflow-authoring/SKILL.md) |
+| 3 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 4 | ✓ | [`web/agentd-ui/AGENTS.md`](web/agentd-ui/AGENTS.md) |
+| 5 | → | [`CODE_REVIEW.md`](CODE_REVIEW.md) |
+| 6 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 7 | → | [`internal/signals/testdata/signals.md`](internal/signals/testdata/signals.md) |
+| 8 | → | [`tests/desktop/README.md`](tests/desktop/README.md) |
+| 9 | → | [`web/agentd-ui/README.md`](web/agentd-ui/README.md) |
 
 ---
 

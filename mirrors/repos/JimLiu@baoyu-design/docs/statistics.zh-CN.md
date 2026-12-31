@@ -72,7 +72,7 @@ POST https://open-artifacts.ai/api/v1/stats/usage
 
 ### 卡片上的安装次数
 
-为了在首页的**模板**一栏和模板详情里显示每个官方模板被安装了多少次，首页会读取公开的计数，最多每小时一次：
+为了在**模板库**的卡片、模板详情和首页上模板的提示里显示每个官方模板被安装了多少次，首页会读取公开的计数，最多每小时一次：
 
 ```http
 GET https://open-artifacts.ai/api/v1/stats/templates

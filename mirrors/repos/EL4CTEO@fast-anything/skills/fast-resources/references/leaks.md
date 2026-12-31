@@ -1,25 +1,23 @@
-# Investigate retained memory
+# Distinguish a peak from retained growth
 
-Use `fast_inspect` to find `fast-leaks.json` or `fast-service.json`. Call `fast_resources` with `{"action":"leaks"}` for a configured function. Use trusted code and disposable data. Imports run initialization code, and every batch repeats the side effects.
+Use `fast_resources` with `action:"leaks"` for repeated operations within one process. Two fresh copies each warm up and measure ten batches. Check the operation, imports, server startup and fixtures first. Their effects recur across batches.
 
-## Pick the operation
+## Choose a probe
 
-**Function.** Use a module-level function in Python, Node.js or TypeScript that Node can load directly. Supply a project-relative source file and a JSON file with 1–16 distinct argument lists. For `total(4, 8)` and `total(9, 3)` the file contains `[[4,8],[9,3]]`. Pass `{"action":"leaks","focus":"app.py::total","inputs":"cases.json"}` to `fast_resources` or run `fast-anything leaks --focus app.py::total --inputs cases.json`.
+- For an existing `fast-leaks.json`, call `{"action":"leaks"}`. A function configuration can specify `{"file":"app.mjs","name":"processRequest","inputs":[[73],[91]],"iterations":4}`. Set batch iterations in the configuration.
+- For a module-level Python, Node or directly loadable TypeScript function, use `{"action":"leaks","focus":"app.py::total","inputs":"cases.json"}`. The inputs file contains 1–16 distinct JSON argument arrays, e.g. `[[4,8],[9,3]]`. Choose representative calls that exercise the suspected retention path.
+- For a local service use `{"action":"leaks","scenario":"fast-service.json"}`. Launch one server directly. Avoid wrappers, reloaders and worker pools. Let pending work settle between batches. Keep the route sequence, inputs and response checks fixed.
 
-A reusable `fast-leaks.json` can bundle these settings, for example `{"file":"app.mjs","name":"processRequest","inputs":[[73],[91]],"iterations":4}`.
+Node and Python normally track retained allocations after garbage collection. For a service, `resident:true` requests an OS counter. Read `leaks.counter` for Windows private bytes or Linux/macOS RSS. These cover the direct process, include caches and allocator behavior, and provide no allocation sites. Keep the same counter on both sides of any comparison.
 
-**Local service.** Pass `{"action":"leaks","scenario":"fast-service.json"}` to `fast_resources`. Launch one server directly, without package runners, reloaders or worker pools. Let outstanding work finish between batches.
+## Decide from both passes
 
-Node and Python normally measure retained allocations after garbage collection. Other servers can use OS counters where available. To request those counters for a service explicitly, add `resident:true` or run `fast-anything leaks --scenario fast-service.json --resident`. Check `leaks.counter` for Windows private bytes or Linux/macOS RSS. These readings exclude children, can include allocator retention and caches, and cannot identify allocation sites.
+Read `leaks.status`, `reason`, `callsPerBatch`, `thresholdBytes`, `bytesPerCall` and each pass's `trendBytes` and `noiseBytes`. Full output retains checkpoints and per-pass sites. Request it up front if you need a curve.
 
-## Interpret both passes
+| Verdict | Next step |
+|---|---|
+| `growth` | Inspect recurring `sites` and retained owners. Check whether a bounded cache reaches capacity before calling this a leak. Missing sites are possible with native allocations and sampled Node stacks. |
+| `stable` | Report the detection threshold, workload and duration. Slower growth can escape detection. |
+| `inconclusive` | Check whether the passes disagree, whether the result changed, or whether noise dominates. Resolve instability first. Lengthen batches only if justified by the signal and budget. |
 
-Each fresh process runs warmup and ten measured batches. Read `leaks.status` together with the trends from both passes.
-
-- `growth` indicates repeatable retention. A bounded cache may still be filling. Check recurring sites against object ownership and the required retention policy before changing caches or histories.
-- `stable` applies only to the tested inputs and duration.
-- For `inconclusive` inspect both trends before increasing iterations. Unstable results require a deterministic fixture.
-
-Node samples may point to a containing function or omit external allocations. Python tracing can miss native allocations. Treat missing sites as unknown.
-
-If a fix is requested, repeat the same cases before and after the edit. Compare retained bytes per call or request. Stable return values do not cover mutation or side effects. Test those separately.
+For a requested fix, repeat exactly the same probe against both versions. Compare retained bytes per call or request. Check mutations, writes and output separately. A lower peak alone cannot show that retention stopped.

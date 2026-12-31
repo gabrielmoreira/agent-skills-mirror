@@ -8,6 +8,31 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.42.0] - 2026-12-30
+
+Select several artifacts at once, share a page on your local network and keep your library signed in on a device you trust.
+
+### Added
+
+- Expand folders in the library list and select multiple artifacts together. The New menu holds types and templates so your work appears first.
+- Download a video from its menu in Docs.
+- Set daily limits for each API key source across artifacts, including media.
+
+### Changed
+
+- Open Artifacts uses the system key store where available. Template updates that introduce a new address, command or script wait for approval.
+- Agents start with shorter instructions and can request help for individual actions. An explicit Open Artifacts command always creates an artifact.
+- Desktop can download a newer update while an earlier one waits for restart.
+
+### Fixed
+
+- Slides preserves dark PowerPoint themes and keeps a word’s color from spreading to the whole text box.
+- Docs recovers from interrupted Chrome exports on macOS. Motion improves editing, playback and export.
+
+### Integrators
+
+- Harness profiles can request compact tool definitions with `leanTools`. The kit supports on-demand loading. Tools accept arguments inside `args` or alongside `action`.
+
 ## [0.41.0] - 2026-12-30
 
 Docs now speaks Brazilian Portuguese, and imported PowerPoint slides keep more of their original formatting.
@@ -2202,6 +2227,7 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.42.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.5...v0.41.0
 [0.40.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.4...v0.40.5
 [0.40.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.40.3...v0.40.4

@@ -1,0 +1,7 @@
+# B11 · Mind Games
+
+Read [light and grip direction](b11-cinema.md). Start with a decision under pressure. Let the viewer register the price, pause, face, choice and new information in that order. Use a motivated source like the desk light on a watch or a small glint on a coin. Preserve the dark side of the face. Avoid a halo around the whole person. B15 teaches a calculation, while B11 lets behavior reveal a bias.
+
+Author scene.cjs for the brief. See [the two-coin example](../scripts/b11/example/). Export a function receiving ({d,actor,ink,forearm,tall,w,h}, t, request), with t in seconds and logical dimensions 960×540 or 540×960. Block for the actual aspect. Draw the set before the cast, then foreground and light. d.R(x,y,w,h,fill,stroke,width,radius), d.O(x,y,rx,ry,fill,stroke,width), d.P(svgPath,fill,stroke,width), d.L([x,y,...],color,width) and d.glow(x,y,r,'#ffcc9944') work in the current transform.
+
+Call actor(d,{x,y,s,turn,gaze,tilt,brow,blink,mouth,outfit,style,cloth,hair,skin,legs:true,armL,armR,frontArm:'R',cel:true}). Head center is (x,y), radius about 60s, feet near y+240s. Choose part, bob, crop, bun or curl for style, tee, apron or tux for outfit and smile, grin, hmm, shock, flat or talk for mouth. Set each arm from an array like [-50,140,15,1] as in the example. Give the prop one owner at a time. Share a single world-space point between palm and prop until release. Freeze that point at release and then animate the object's own motion. Time the effect to the landing. Review one frame before, during and after each handoff.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `teng-lin/notebooklm-py` — 26 default patterns, 9 followed patterns, 25 file(s) materialized.
+Mirror of `teng-lin/notebooklm-py` — 26 default patterns, 9 followed patterns, 27 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `teng-lin/notebooklm-py` — 26 default patterns, 9 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 25 |
+| Files         | 27 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,28 +70,30 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 3 | ✓ | [`docs/auth-cookie-lifecycle.md`](docs/auth-cookie-lifecycle.md) |
-| 4 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
-| 5 | ✓ | [`docs/conventions.md`](docs/conventions.md) |
-| 6 | ✓ | [`docs/deprecations.md`](docs/deprecations.md) |
-| 7 | ✓ | [`docs/fault-injection.md`](docs/fault-injection.md) |
-| 8 | ✓ | [`docs/live-voice.md`](docs/live-voice.md) |
-| 9 | ✓ | [`docs/quota-limits.md`](docs/quota-limits.md) |
-| 10 | ✓ | [`docs/refactor-history.md`](docs/refactor-history.md) |
-| 11 | ✓ | [`docs/rpc-development.md`](docs/rpc-development.md) |
-| 12 | ✓ | [`docs/rpc-reference.md`](docs/rpc-reference.md) |
-| 13 | ✓ | [`docs/security.md`](docs/security.md) |
-| 14 | ✓ | [`docs/stability.md`](docs/stability.md) |
-| 15 | ✓ | [`docs/web-android-public-behavior.md`](docs/web-android-public-behavior.md) |
-| 16 | ✓ | [`SKILL.md`](SKILL.md) |
-| 17 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 18 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 19 | → | [`docs/cli-exit-codes.md`](docs/cli-exit-codes.md) |
-| 20 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
-| 21 | → | [`docs/development.md`](docs/development.md) |
-| 22 | → | [`docs/installation.md`](docs/installation.md) |
-| 23 | → | [`docs/mcp-guide.md`](docs/mcp-guide.md) |
-| 24 | → | [`docs/python-api.md`](docs/python-api.md) |
-| 25 | → | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
+| 4 | ✓ | [`docs/comics.md`](docs/comics.md) |
+| 5 | ✓ | [`docs/configuration.md`](docs/configuration.md) |
+| 6 | ✓ | [`docs/conventions.md`](docs/conventions.md) |
+| 7 | ✓ | [`docs/deprecations.md`](docs/deprecations.md) |
+| 8 | ✓ | [`docs/fault-injection.md`](docs/fault-injection.md) |
+| 9 | ✓ | [`docs/immersive-audio.md`](docs/immersive-audio.md) |
+| 10 | ✓ | [`docs/live-voice.md`](docs/live-voice.md) |
+| 11 | ✓ | [`docs/quota-limits.md`](docs/quota-limits.md) |
+| 12 | ✓ | [`docs/refactor-history.md`](docs/refactor-history.md) |
+| 13 | ✓ | [`docs/rpc-development.md`](docs/rpc-development.md) |
+| 14 | ✓ | [`docs/rpc-reference.md`](docs/rpc-reference.md) |
+| 15 | ✓ | [`docs/security.md`](docs/security.md) |
+| 16 | ✓ | [`docs/stability.md`](docs/stability.md) |
+| 17 | ✓ | [`docs/web-android-public-behavior.md`](docs/web-android-public-behavior.md) |
+| 18 | ✓ | [`SKILL.md`](SKILL.md) |
+| 19 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 20 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 21 | → | [`docs/cli-exit-codes.md`](docs/cli-exit-codes.md) |
+| 22 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
+| 23 | → | [`docs/development.md`](docs/development.md) |
+| 24 | → | [`docs/installation.md`](docs/installation.md) |
+| 25 | → | [`docs/mcp-guide.md`](docs/mcp-guide.md) |
+| 26 | → | [`docs/python-api.md`](docs/python-api.md) |
+| 27 | → | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
 
 ---
 

@@ -31,7 +31,7 @@ esac
 SINCE="${1:-}"
 REPO="${2:-$PWD}"
 
-if [ -z "$SINCE" ]; then
+if [[ ! "$SINCE" =~ ^([0-9]{8}|[0-9]{8}T[0-9]{0,6}|[0-9]{8}T[0-9]{6}Z)$ ]]; then
 	echo "usage: cos-since.sh <utc-stamp YYYYMMDDTHHMMSSZ> [repo-dir]" >&2
 	exit 2
 fi

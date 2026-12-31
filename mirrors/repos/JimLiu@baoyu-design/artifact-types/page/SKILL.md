@@ -57,14 +57,9 @@ or folders.
    ```
 
    The answer's `image` is a PNG path; `width` (320–3840, default 1440), `height` (240–2160, default 900) and `scheme`
-   (`light` or `dark`) are optional. With it come `outline`, `problems` (missing files, console/script errors,
-   sideways scrolling, clipped text, plus carry-over warnings when `_agent/capture/capture.json` exists), and
-   `clickable` (one selector a line). Fix every problem it lists; a remote file unreachable from this computer can be
-   fine for the person. Extra checks when needed: `scroll` (pixels or CSS selector), `screens` (`true` or 1–12 for a
-   long page), `compare_capture: true` (matches capture viewport and offsets, returning `pairs`), `hovers` / `clicks`
-   (up to 10 total selectors, each adding a PNG to `images`; first failure ends the list), `wait_ms` (settle time),
-   and `after_ms` (second PNG plus `motion.changed` to verify animations move). Snapshot only reads (loads that write
-   show the refusal) and needs Chrome, Chromium or Edge (`unsupported` otherwise).
+   (`light` or `dark`) are optional. With it come `outline`, `problems` and
+   `clickable`. Fix every problem it lists; a remote file unreachable from this computer can be fine for the person.
+   Other checks (scrolling, clicking, a long page, motion): `reference/checking.md`.
 
    A page that stores things: read back once (`ArtifactData` `list`); `info` lists files and capabilities. For a **new**
    page, fix what is visibly broken in one pass (focus on the chart for a chart page; run one pure check for a
@@ -74,20 +69,8 @@ or folders.
 
 ## From an existing web page
 
-When the person gives a URL (or saved page) to translate, rebuild, copy or edit in part, carry it over — read
-`reference/from-a-page.md` before writing anything. Short form:
-
-- Capture the rendered page (scrolled to load lazy pictures) and its asset list. Without a browser of your own, call
-  `Artifact {"action": "call", "url": "<url>", "name": "capture", "args": {"source": "https://…"}}`: files land in
-  `assets/`, rewritten HTML in `_agent/capture/source.html` (`index.html` with `"index": true`), screenshots in
-  `_agent/capture/screens/`, and script/motion clues in `_agent/capture/capture.json`. If headless Chrome gets HTTP 403
-  or a sign-in wall, save the rendered HTML (and collector JSON) from your own browser and pass `html_file` (plus
-  `collected_file`) to `capture` to mirror assets offline.
-- Build `index.html` directly from `_agent/capture/source.html` and `assets/css/` — never write a new stylesheet or
-  redraw photos, SVGs, charts, palettes or widgets from scratch. Check `scripts.app` and `motion` (`keyframes`,
-  `hoverSelectors`, `figures`) in `capture.json`, and take widget logic/timing from the original scripts.
-- Change only what was asked (`alt` and SVG text too for a translation), name the source in one line, and verify with
-  `snapshot` as that reference says before handing over.
+When the person gives a URL (or saved page) to translate, rebuild, copy or edit in part, carry it over: read
+`reference/from-a-page.md` before writing anything. Never redraw it, and change only what was asked.
 
 `Design it` below does not apply to such a page: the original's design is the design.
 
@@ -105,19 +88,12 @@ read `reference/design.md`. The short form:
   cannot-save states.
 - Quiet by default: one bold idea at most, and only where the request calls for it.
 
-Before a flow, an architecture or a comparison drawn in the page, read `reference/diagrams.md`.
-Before a chart or a number tile, read `reference/charts.md`.
-
 ## Generated media
 
-From what the status above lists: **image**, **speech**, **music**, **sfx** and **video** for files the page needs
-(a picture, a spoken line, a tune, a sound, a clip: `reference/capabilities.md`, `media`); **transcript** for a
-recording they give you, transcribed first and used as material.
-`Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect, quality: "draft"}}` (or `kind:
-"speech", lines: [{text}]`) keeps each file as one of the page's uploads; its `ref` (`/_blob/<id>`) is the URL to
-load. Only where the page needs them. They spend the person's quota or account: `draft` first, one batch, no remaking
-over and over. The usual rules on real people, trademarks and copyright hold; every picture gets alt text. Never promise
-a kind the status doesn't list; asked for one, say it is set up in Settings → Models.
+When the page needs a picture, a spoken line, music, a sound or a clip and the status above lists that kind, make it
+with `Artifact {action: "call", url, name: "media", …}` as `reference/capabilities.md`, `media`, says. Only where the
+page needs them: they spend the person's quota or account, so `draft` first. Never promise a kind the status doesn't
+list. Every picture gets alt text.
 
 ## Declare capabilities, then use them
 
@@ -156,28 +132,12 @@ In the page, ask for each one with `use`, and handle `null` (not declared, or no
   `sample`, `mcp` and `media` (asks first; may be `null`). Also `camera`, `microphone` and other devices, used through
   the browser's own calls.
 - **Another artifact in the page:** embed it (`embed`, undeclared); never redraw it or write an `iframe`.
-- **Comments.** Every page can be commented on without a declaration (the viewer clicks a target, or tabs to text
-  and presses Enter): keep page content accessible. Declare `comments`
-  only when the page itself calls the comments API: its own comment buttons, sending to the agent from the page, or
-  a canvas with its own coordinates (`customAnchors` in `reference/capabilities.md`).
-- **Sharing** can change while a page is open. Handle a refused `downloads.save` and check
-  `comments.canSendToAgent()` before offering to send. When the comment is already saved, retry with its thread ID alone.
-- **`sample`** asks one of the person's model sources to write (`await sample(prompt, { onText, signal })`,
-  `sample.json(…)`, page `tools`, and `images` when declared as `{"sample": {"images": true}}`). The person allows each
-  page first, in a dialog the first call opens; until then, or after "Not this page", calls reject `not_granted`, so the
-  page must say a model is needed and still work without one. `permissions.state('sample')` tells without asking,
-  `permissions.request('sample')` asks ahead of a call, `permissions.manage()` opens the person's AI models panel.
-  On a site it uses each viewer's own key and may be off (`tools_unavailable`): treat `not_granted` and no model as
-  normal outcomes.
-- **`mcp`** calls tools of the person's connectors, declared tool by tool:
-  `{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}` (`host:<name>` for one an agent app
-  lends; `"mcp": true` alone declares nothing, and every call answers `server_not_connected`). `mcp.callTool(server,
-  tool, input)` resolves the answer with its `payload`, `mcp.server('github').search_issues(input)` the `payload`
-  alone; `listTools`, `describeTool`, `watchTool` (polls, never asks) and `invalidate` are there too. The person allows
-  each connector for this artifact on its first call, and confirms each call of a tool not marked read-only, so handle
-  `not_granted`, `server_not_found`, `needs_reauth` and `rate_limited` as outcomes the page shows. The confirmation
-  shows the whole arguments, so arguments over 64 KB reject `bad_request` (send less). `permissions.state('mcp:github')`
-  tells without asking. On a site every call answers `server_not_connected`.
+- **Comments.** Every page can be commented on without a declaration: keep page content accessible. Declare `comments`
+  only when the page itself calls the comments API.
+- **`sample`** asks one of the person's model sources to write; **`mcp`** calls tools of the person's connectors,
+  declared tool by tool: `{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`. The person allows
+  each in a dialog the first call opens, and either may be missing: treat `not_granted` and no source as normal
+  outcomes the page shows, and let the page work without them.
 - **Only answer with an error here:** `tts` and `paste` (`capability_disabled`): the page must work without them.
 - **Anything else** is unknown here: `use()` gives `null`.
 
@@ -201,14 +161,7 @@ filled halfway, a chosen tab) is lost unless the page hands it over itself throu
 </script>
 ```
 
-- `snapshot(fn)` runs just before the view is replaced; what it returns (or resolves to, within `timeoutMs`) is
-  given to the next view as `hot.data`. `ready(start)` runs `start(hot.data)` once; when `start` returns a promise,
-  the view is shown when it settles (at most 5 seconds later). `hot.from` says how the handover went (`handoff`: `ok`, `empty`,
-  `snapshot_timeout`, `oversize`, …), `hot.gen` counts the reloads, `hot.signal` aborts as the view is replaced.
-- In `hot.accept(update => …)`, `update.changed` lists paths added, edited or deleted (`null` if unknown).
-  Use `update.adopt()` to keep the view and fetch new files by relative URL, or `update.defer()` to wait for
-  `hot.restart()`. `update.restart()` or no decision reloads. `hot.restart({ required: "hard-reload" })` skips handover.
-- `hot` is missing outside an Open Artifacts view (a file opened by hand): write it with `?.`, as above.
+The rest of `hot` (`from`, `gen`, `signal`, keeping the view with `accept`): `reference/capabilities.md`, `hot`.
 
 **Fields people fill in.** A reload puts back only the active text field. A page with fields to fill in (a form, a
 calculator, a sign-up) puts back the rest itself: when you build one, or make more than a small change (adding a field
@@ -225,51 +178,11 @@ values, draws the fields or has other state to lose (framework state, steps, add
 yourself with `hot.snapshot` and `hot.ready` in place of this script, never beside it (`ready` takes one `start`), and
 without passwords, card numbers or keys.
 
-## Views a link can open
-
-A page reopens where the person had scrolled to; to show them a part, link to it with its `#id`.
-
-A plain `#name` on the page's address is the page's own: the Shell's address follows `location.hash`, and opening
-the artifact with `#name` gives the page that hash. Route on it only when the page has several views worth
-bookmarking or sending (a tab, a step, a region): name each with ASCII letters, digits, `.`, `_`, `~` and `-`
-(`#q3-costs`), and on load and on `hashchange` show the view `location.hash` names, or the first view when it names
-none. Everything else stays in the page. `#comment-…`, `#sidebar`, `#settings`, `#customize`, `#upgrade` and `#downloads` are the Shell's;
-`#/path`, `#key=value`, `pushState` paths and query strings do not travel. The hash shows in history and in copied
-links: never put a key, a token or a private value in it.
-
-## Shown on a whiteboard
-
-A whiteboard can show the page in place of its link card. Only when the person asks for a page that works with its
-board, have it ask to be connected: a card you write can connect it (the whiteboard type's live reference), else the
-person sees **Connect to board** over it. The page then gets the board's open page as an embed with `"board": "change"`
-does (that type's embeds reference). Ask once per load, from a script at the end of the page:
-
-```js
-const link = new MessageChannel();
-let board = null, asked = 0;
-link.port1.onmessage = ({ data }) => {
-  if (typeof data.ping === 'number') link.port1.postMessage({ kind: 'echo', n: data.ping });
-  else if ('copy' in data) { board = data.copy === null ? null : { ...JSON.parse(data.copy), self: data.self, canChange: data.canChange }; draw(); }
-  else if (typeof data.answered === 'number') done(data.took === true);
-};
-parent.postMessage({ boardEmbed: 'port', want: true }, '*', [link.port2]);
-addEventListener('pointerdown', (event) => link.port1.postMessage({ kind: 'press', age: performance.now() - event.timeStamp }), true);
-// From a click handler, while board?.canChange: link.port1.postMessage({ kind: 'change', edits: JSON.stringify(edits), nth: ++asked });
-// To bring an item into view: link.port1.postMessage({ kind: 'show', id });
-```
-
-`board` stays `null` outside a board, until the person connects the page and after they disconnect it, so the page
-must work without it. The board takes a change only right after the person clicks or presses a key in the page.
-
 ## Where things go
 
 - `<root>/index.html`: the page. `<root>/<anything>`: files it loads by relative URL.
 - Data over about 100 KB is a file of its own next to `index.html` (CSV, or JSON: one array, one record per line)
   that the page loads with `fetch()`: whoever changes the page next reads all of `index.html`.
-- A thumbnail, only when the person asks for one: a PNG or JPEG of about 1200×630 (at most 1 MB) beside the page,
-  named within the first 8 KB of the page's `index.html` by `<link rel="artifact-thumbnail" href="thumb.png">`, plus one with
-  `media="(prefers-color-scheme: dark)"` for the dark scheme. The library and share previews show it in place of a
-  picture of the page, until the person picks their own. Keep one the page already names.
 - `<root>/db/`: the page's database (`db`), one JSON file per document. Read and write it with `ArtifactData`, or
   from the page; do not edit it by hand while the page is open.
 - `<root>/_blobs/`: uploads, including what `media` made (how, in `_blobs/media-provenance.json`).
@@ -297,8 +210,21 @@ must work without it. The board takes a change only right after the person click
 - When you change a page, whatever people saved with the old one has to open in the new one, attached to the same
   things: keep the `db` collections, document shapes, `localStorage` keys and ids, or convert the old ones. A page stays open for hours: stamp a time
   when the thing is saved (unless the person edited the time), never keep the time the page loaded.
-- Pages on this computer are private to the person until they share them. A page can go to a site (Node or Cloudflare) the person
-  publishes it to (`open-artifacts publish`, the Share panel): there each viewer gets the level their role gives, and
-  `db` rules decide who writes what. A site that does not run pages refuses it with `unsupported`: say so.
+- Pages are private to the person until they share them: on their network (guests have no models, connectors or
+  devices: end of `reference/capabilities.md`) or on a site (`open-artifacts publish`, the Share panel). Viewers get
+  the level of their role; `db` rules decide who writes what. A site that does not run pages refuses it with
+  `unsupported`: say so.
 - Never make a page that impersonates a real person or organization, or one that collects passwords or payment
   details. A copy of someone else's page stays marked as a copy, with its source named.
+
+## The references
+
+| Read | Before |
+|---|---|
+| `reference/design.md` | writing any new page, or restyling one |
+| `reference/from-a-page.md` | carrying over a web page the person gives |
+| `reference/capabilities.md` | using a capability, `hot` or generated media (types: `reference/capabilities.d.ts`) |
+| `reference/checking.md` | a check beyond one picture |
+| `reference/diagrams.md` | drawing a flow, an architecture or a comparison in the page |
+| `reference/charts.md` | a chart or a number tile |
+| `reference/links-and-boards.md` | views a link can open (`#name`), a page that works with a whiteboard, a thumbnail |

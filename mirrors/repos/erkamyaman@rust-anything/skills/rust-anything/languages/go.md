@@ -2,10 +2,19 @@
 
 The bridge is typed cgo with a generated binary wire, in a package with the original API. Pointer,
 function, channel, `any` and fixed-array parameters keep a function in Go; an exported struct
-crosses as `serde_json::Value` with its exported fields, named by `json` tag.
+crosses as `serde_json::Value` with its exported fields, named by `json` tag. A struct behind a
+pointer is ported as a whole when `New<Type>` or `New` makes it.
 
 ## Constructs
 
+- **Structs with methods**: `src/port.rs` gets `pub struct Store` with `new` and the methods. Keep the
+  line `/// Port of class ...` above it: `refresh` finds the struct by it. Keep the original's state
+  in the struct. It needs no mutex, because calls on one value run one after another, and it must be
+  `Send` (no `Rc`). Generated recordings call the methods in a random order; add the orders that
+  matter to `--inputs`, with the Go names: `{"class": "Store", "ctor": [2], "calls": [{"method":
+  "Put", "args": ["a", 1]}]}`. An exported field, an embedded type, or one method that cannot cross
+  or waits for another goroutine keeps the whole type in Go. `shadow` compares functions only: for a
+  type, import the wrapper in `go/` in place of the package once `gate` passes.
 - **Errors**: a trailing `error` result is dropped from the port type: return `Err` where Go
   returns an error. `diff` compares the error text exactly: copy the original's message and build
   it the same way. `%q` is `strconv.Quote`, not Rust's `{:?}`: Go keeps every printable character

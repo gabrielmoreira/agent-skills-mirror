@@ -394,6 +394,9 @@ Custom Domain 可以指向同一个主机名，这时 “Routes … take precede
 所有子域名。因此到 `app.example.com` 的请求会经路由运行 Worker。那是同一个 Worker，所以结果不变；Custom Domain 的作用是
 提供 DNS 记录和证书。Universal SSL 覆盖 `app.example.com` 和 `art-….example.com`（zone 下一级）。
 
+这种布局默认不运行 [Page 作品](#page-作品)。在下面的 `vars` 里加上 `"OA_SAME_SITE_PAGES": "true"` 可以打开；先和对方一起读
+[一个域名上的页面类作品](hosting.zh-CN.md#一个域名上的页面类作品)，同样由对方决定。
+
 在 `wrangler.local.jsonc` 里，代替第 4 步的值：
 
 ```jsonc
@@ -651,8 +654,9 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
   和 Node 一样（`viewer-key`，默认，或 `off`；列表只能是 https 源）。打包在 `plugins.mjs` 里、带 `media` 的插件是站点的自有
   来源，和 Node 一样。见[生成媒体的页面和编辑器](hosting.zh-CN.md#生成媒体的页面和编辑器)。其他值会让站点报配置错误，并写出
   这个变量名。
-- **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面。`link.hello` 不带 `features.pages`，发布页面会以
-  `unsupported` 被拒绝，页面主机会像不认识的名字一样得到 421。
+- **只有一个域名**（`OA_CONTENT_SAME_SITE=true`）：站点不运行页面，除非用 `vars` 里的 `OA_SAME_SITE_PAGES=true` 打开并承担
+  风险，见[一个域名上的页面类作品](hosting.zh-CN.md#一个域名上的页面类作品)。关闭时，`link.hello` 不带 `features.pages`，
+  发布页面会以 `unsupported` 被拒绝，页面主机会像不认识的名字一样得到 421。开和关两种情况都在 `wrangler dev` 下运行过。
 - **Agent 要的页面快照地址**（[远程 MCP](connecting-agents.zh-CN.md#远程-mcp) 的 `Artifact call snapshot`）和 Node 站点
   一样：5 分钟内有效的只读视图，用它自己的页面主机，到时间一起停用。打开着的时候，对象最多在这段时间里保持唤醒。
 - 框架自己的脚本作为 Worker 静态资源存在 `/_open-artifacts/frame/<hash>/`，每次构建都换新路径。对象在每个 isolate 里从那里
@@ -674,7 +678,8 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
 其他作品一样可用；站点 MCP 上的 Agent 会被告知这个类型的文字来自它的发布者。
 
 - **`OA_TYPES_PUBLISH`**（`vars` 里的一项）：`admins`（默认）、`members` 或 `off`，和 Node 一样；其他值会让站点报配置错误，
-  并写出这个变量名。只有一个域名（`OA_CONTENT_SAME_SITE=true`）时总是 `off`。`link.hello` 带 `features.types` 和
+  并写出这个变量名。只有一个域名（`OA_CONTENT_SAME_SITE=true`）时总是 `off`，和
+  `OA_SAME_SITE_PAGES` 无关。`link.hello` 带 `features.types` 和
   `typesPublish`，电脑在发送包之前就知道。
 - **保存在哪里：只在 D1 里。** 不需要也不使用对象存储。目录行在 `types` 表里，和 Node 一样。发布的包本身在
   `type_package_chunks` 里，每行存包的 768 KiB（base64 文本 1 MiB，大约是 D1 每行 2,000,000 字节上限的一半），`type_packages`
@@ -685,7 +690,7 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
   而且在整个请求体读进来之前就拒绝。包里面的上限和 Node 站点一样：最多 2000 个文件，单个文件 16 MiB，解开后共 64 MiB。
 - [只有一个域名](#只有一个域名)时，只有管理员能看到**设置 → 类型**。这里列出 Worker 构建时包含的内置编辑器，
   没有类型页面链接或发布操作。
-- 站点运行页面时，**已发布的类型**和 [Node 站点](custom-types.zh-CN.md#网站上类型的页面)上的一样。
+- 作品有自己的域名时，**已发布的类型**和 [Node 站点](custom-types.zh-CN.md#网站上类型的页面)上的一样。
   每个类型在 `/t/<id>` 有自己的页面（发布者、
   当作文字显示的 SKILL.md、安装命令，以及谁能看到它，发布者或站点管理员可以在这里改），首页的设置里有类型，应用 API 有站点类型的
   路由（`/api/open-artifacts.types`、`.type`、`.types.package`、`.types.update`、`.types.unpublish`）。谁能看到一个类型，规则和
@@ -739,7 +744,7 @@ socket 带一个小附件（哪个页面、谁的会话、什么角色、在线�
 - 在站点上生成图片和 PDF：和所有站点一样，在各人自己的电脑上生成。
 - 仪表盘的实时连接器：它的数字来自所有者的电脑，截至最后一次刷新（默认每 6 小时），并且要所有者确认数据可以发布之后才有。
 - `OA_ALLOW_HTTP`，以及除 `wrangler dev` 下的 `localhost` 之外的任何 http。
-- [只有一个域名](#只有一个域名)模式下的所有页面。
+- [只有一个域名](#只有一个域名)模式下的已发布类型。Page 作品在这个模式下默认关闭，用 `OA_SAME_SITE_PAGES=true` 打开。
 
 ## 更新
 
@@ -755,6 +760,8 @@ git pull && npm ci && npm run build && cd deploy/cloudflare && npm ci && npm run
 每个隔离实例只记住哪些数据库绑定已检查成功。即使某个请求中断，后续请求也无需等待它的数据库操作。
 
 部署会重启每个对象，所以打开的页面会重连一次，和每次部署一样。只改了代码的部署可以用 `wrangler rollback` 撤回。升级和回滚都没有运行过，在这里和 2026-11-22 的部署上都没有。
+
+回滚不会改动目录库，它保持新版本留下的样子。0.38.0 之前的版本不给自己做的修改编号，而作品库里的图和电脑上的本地副本都靠这个编号发现变化。下次再部署新版本时，站点会给这期间编辑过、新建的和移到回收站的作品补上编号，图和本地副本随后就会跟上。这期间从回收站恢复的、换了所有者的作品，要到下一次修改时才会被发现。
 
 ## 导出和备份
 

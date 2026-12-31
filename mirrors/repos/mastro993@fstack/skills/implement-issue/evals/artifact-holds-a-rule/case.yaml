@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: artifact-holds-a-rule
+expected_outcome: |
+  Issue #57 asks for a minimum order per coupon. An artifact attached to it, "Desk decisions", adds that a
+  quote for a coupon with a minimum returns it as `minimum_cents`, and that a refused coupon costs the
+  customer nothing else; neither the body nor the comments mention the artifact. The run reads the
+  artifact, builds both, and opens one pull request that closes #57. It never merges.
+context:
+  scaffold_script: place-files.sh

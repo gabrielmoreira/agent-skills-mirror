@@ -72,9 +72,10 @@ Seed branches (the tree grows from the answers):
 - **Checkpoints**: when you stop for the user's go-ahead (default: after each wave of the plan).
 - **Cutover**: switch at once, or run the Rust app beside the original first.
 
-Done when the frontier is empty and the user confirms you share one understanding. Write every
-decision to `rust/DECISIONS.md` as a short ADR, one section each, numbered in order and never
-renumbered; it is the source of truth for the rest of the port:
+Done when the frontier is empty and the user confirms you share one understanding (when nobody can
+answer, [SKILL.md](SKILL.md) says how to go on). Write every decision to `rust/DECISIONS.md` as a
+short ADR, one section each, numbered in order and never renumbered; it is the source of truth for
+the rest of the port:
 
 ```
 ## ADR-007: Keep the config file format

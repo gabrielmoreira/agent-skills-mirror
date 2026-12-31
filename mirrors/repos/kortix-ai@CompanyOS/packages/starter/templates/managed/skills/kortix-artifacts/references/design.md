@@ -76,6 +76,25 @@ Summary precedes detail. State uses shape/text as well as numbers; semantic
 status colors are separate from accent. Charts get a faint grid and clear
 endpoint; controls look operable.
 
+## Variants
+
+Several variants of one thing are one page (SKILL.md `<variants>`):
+
+- One variant at a time at full size. A slim bar holds a control per variant
+  (a short letter or number and a name that says the idea: "B · Task preview"),
+  previous and next, and "Compare". Arrow keys switch, except while typing.
+- More than 6: a menu or a scrolling row of small previews, never wrapped tabs.
+- "Compare" shows them side by side, or as a grid, at one scale with the same
+  content; a click opens one. Text variants (copy, emails, plans) compare as
+  columns or a table of what differs.
+- "Pick" marks one and says so in words. The page cannot reach the chat, so
+  show a line to copy ("Go with B, Task preview").
+- Say in one line under the bar what each variant bets on. Only the axis under
+  test differs; the real content stays the same in all of them.
+- Keep each variant's letter and name in later rounds; add new ones at the end.
+- Keep shared styles once and scope each variant's own. Draw heavy variants
+  (video, 3D, charts) only while they show. The bar stays usable at 400px.
+
 ## 7. Editorial pages
 
 Review the token plan against this subject before building. Lead with its

@@ -131,6 +131,11 @@ signature verification/staging. Cancellation removes partial files; handoff/quit
 removes the temporary cache. The sidebar button appears only with a known newer version and opens `AppUpdateDialog`;
 the window can close while a download continues. Cancellation is offered during remote transfer, before native staging.
 
+In the update view `release` is the newest release known and `staged` the one the native updater has ready; they differ
+while a newer release is offered or downloaded beside a ready one. The adapter calls `handoff()` right before it gives the
+native updater a ZIP, because Squirrel removes what it had staged before it verifies the new one: `staged` is empty from
+there until `update-downloaded`. Whether the app can install is `staged`, not the phase.
+
 Add concrete fields and state variants to these contracts when extending the app. Preserve runtime checks for
 IPC arguments and data read from disk or subprocesses; `unknown` belongs at those input boundaries and in generic
 helpers. Do not replace application models with `any`, catch-all dynamic aliases or TypeScript suppression comments.

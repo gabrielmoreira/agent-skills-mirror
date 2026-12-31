@@ -53,13 +53,29 @@ pi install npm:pi-open-artifacts
 | --- | --- |
 | Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Registered as Pi tools with the daemon's own schemas. Each call names the Pi session, so the artifacts it makes belong to that session. A daemon error fails the call, and its text keeps everything the daemon said (a conflict's current files included). Esc stops waiting for a call; nothing else times a call out. |
 | Comments and requests from the page | They reach the session that owns the artifact right away. Your own words become a user message: a new turn when Pi is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes an `open-artifacts` custom message that the model reads and that is never taken for your words; it wakes an idle Pi the same way. What was sent while the session was closed comes when you open it again (`pi --resume`). |
-| System prompt | The always-on Open Artifacts prompt, as its own `<open_artifacts>` section of Pi's system prompt. |
-| Skill `open-artifacts` | Rendered for Pi (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/pi/` and given to Pi on start. `/skill:open-artifacts` loads it. |
+| System prompt | The always-on Open Artifacts prompt, as its own `<open_artifacts>` section of Pi's system prompt: a short one until the session has the tools ([below](#when-a-session-gets-the-tools)). A run without the artifact tools (`--tools`, `--exclude-tools`) gets none; one with some of them reads only about those. |
+| Skill `open-artifacts` | Rendered for Pi (native tools, pages in the computer's browser) into `~/.agents/open-artifacts/skills/pi/` and given to Pi on start. It says how to begin; the tools say the rest. `/skill:open-artifacts` loads it. |
 | Command `/open-artifacts <type or template> <what to make>` | Runs the skill with your request, with the installed types, then the templates, as completions. |
 | Session state | `running` while Pi works and `idle` when it has settled, so pages say whether the agent is busy. Files Pi's own `write` and `edit` tools change are reported (`agent.wrote`), so an open page follows at once. |
 
 Pi has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent
 gives you its `view_url` too.
+
+## When a session gets the tools
+
+The three tools and their instructions are about 20,000 characters, in every request. So a session starts with about
+1,000: what Open Artifacts is, when something belongs in an artifact, and one small tool, `open_artifacts`, which the
+model calls to get the rest. `/open-artifacts`, `/skill:open-artifacts`, an `open-artifacts://` address and a comment or
+request from a page bring them without that call, in the same request. Once a session has them it keeps them, also with
+`pi --continue`, `/resume` and `/fork`. When the model makes the call itself, that is one more request, and the
+instructions are in the call's answer: Pi puts its system prompt together once a turn. A model that takes no new tools in
+the middle of a session then reads what it had cached of it again, once.
+
+To give every session the tools from its start, with their whole texts (about 28,800 characters), set
+`OPEN_ARTIFACTS_LOADING=always` in the environment Pi starts in, or
+`loading: 'always'` when your own extension calls `openArtifacts()`
+([all the plugins](../README.md#when-a-session-gets-the-tools)). With `--tools` that names the artifact
+tools, or `--exclude-tools open_artifacts`, the run has them from its start too.
 
 ## Pages that ask a model
 

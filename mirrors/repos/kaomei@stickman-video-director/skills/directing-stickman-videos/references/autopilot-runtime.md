@@ -5,12 +5,11 @@ Run from this installed Skill's directory. No second Skill or repository is need
 **B8 local route:** read [B8](b8-greek-mythology.md) and its [approved default standard](b8-approved-standard.md) before applying this shared guide. Use the [installed B8 workflow](b8-installed-workflow.md) and dedicated CLI dispatch; keep shared source, audio, semantic-caption, cost, review and delivery gates.
 
 ```bash
-npm ci
-node scripts/autopilot.mjs doctor
+node scripts/autopilot.mjs setup --style B1 --install
 node scripts/autopilot.mjs init /absolute/path/my-video
 ```
 
-Install Node 20+ and FFmpeg/FFprobe using your platform's normal installer. Optional `FFMPEG`, `FFPROBE`, and `AUTOPILOT_FONT` environment variables select executables/font files; no macOS/Homebrew paths are hardcoded. The bundled Caveat font covers Latin; choose a suitable CJK/Arabic/etc font for those languages. The CLI fails on unavailable dependencies rather than silently generating a mute/placeholder film.
+Use the chosen ID in place of B1. Follow [first-use setup](b-setup.md) for Node 20+, FFmpeg/FFprobe and the returned Python. Optional `FFMPEG`, `FFPROBE`, and `AUTOPILOT_FONT` environment variables select executables/font files; no macOS/Homebrew paths are hardcoded. The bundled Caveat font covers Latin; choose a suitable CJK/Arabic/etc font for those languages. The CLI fails on unavailable dependencies rather than silently generating a mute/placeholder film.
 
 ## B6 project selection
 

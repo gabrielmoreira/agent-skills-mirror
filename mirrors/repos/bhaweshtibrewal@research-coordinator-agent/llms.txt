@@ -1,0 +1,37 @@
+# Research Coordinator Agent
+
+> Research Coordinator Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It splits a research question into narrow reader briefs run in parallel, caps each answer, checks every cited link and builds a claim ledger so only verified findings are merged. Free under Apache-2.0.
+
+Research Coordinator Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/research-coordinator-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/research-coordinator-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [merging.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/references/merging.md): reference the skill loads on demand
+- [splitting-questions.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/references/splitting-questions.md): reference the skill loads on demand
+- [verifying-reports.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/references/verifying-reports.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/references/worked-example.md): reference the skill loads on demand
+- [fanout.py](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/skills/research-coordinator-agent/scripts/fanout.py): standard-library helper script
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/research-coordinator-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/research-coordinator-agent` then `/plugin install research-coordinator-agent@research-coordinator-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/research-coordinator-agent/blob/main/CITATION.cff): how to cite this repo

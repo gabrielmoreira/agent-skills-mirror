@@ -1,0 +1,42 @@
+# Agent Runtime Engineer Agent
+
+> Agent Runtime Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable. Free under Apache-2.0.
+
+Agent Runtime Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/agent-runtime-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [diagnose-table.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/diagnose-table.md): reference the skill loads on demand
+- [operations-checklist.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/operations-checklist.md): reference the skill loads on demand
+- [run-lifecycle.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/run-lifecycle.md): reference the skill loads on demand
+- [test-matrix.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/test-matrix.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [service-mode.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/service-mode.md): reference the skill loads on demand
+- [sandbox-untrusted-code.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/sandbox-untrusted-code.md): reference the skill loads on demand
+- [act-time-checks.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/act-time-checks.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/agent-runtime-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/agent-runtime-engineer-agent` then `/plugin install agent-runtime-engineer-agent@agent-runtime-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/CITATION.cff): how to cite this repo

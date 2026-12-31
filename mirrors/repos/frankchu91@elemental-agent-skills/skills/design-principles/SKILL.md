@@ -102,16 +102,16 @@ pass.
 
 ## The checker
 
-`install.sh` puts a copy of the checker next to this file, at
-`scripts/elemental.py`. Run it with the project directory as the argument:
+The checker is next to this file, at `scripts/elemental.py`. Run it with
+the project directory as the argument:
 
 ```bash
 python3 <this skill's directory>/scripts/elemental.py check <project dir>
 ```
 
-It exits non-zero on structural errors. If the file is missing (the skill
-was copied by hand), say so in your reply and carry on; do not claim the
-check passed.
+It exits non-zero on structural errors. If it is missing or says it cannot
+find the checker (the skill was copied by hand), say so in your reply and
+carry on; do not claim the check passed.
 
 ## Checklist (copy into your task list)
 

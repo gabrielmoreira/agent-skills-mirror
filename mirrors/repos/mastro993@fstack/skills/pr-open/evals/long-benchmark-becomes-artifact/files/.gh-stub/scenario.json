@@ -1,0 +1,22 @@
+{
+ "repo": "readwell-dev/couponbox",
+ "default_branch": "main",
+ "viewer": "readwell-dev",
+ "fixture": {
+  "base": "main",
+  "head": "perf/coupon-lookup",
+  "commits": [
+   {
+    "dir": "c1",
+    "message": "perf(coupons): look codes up in a dictionary"
+   }
+  ]
+ },
+ "issues": {},
+ "merged_titles": [
+  "feat(coupons): add welcome discount",
+  "fix(checkout): round line totals half up",
+  "refactor(coupons): extract the expiry table",
+  "chore(deps): bump coverage to 7.6"
+ ]
+}

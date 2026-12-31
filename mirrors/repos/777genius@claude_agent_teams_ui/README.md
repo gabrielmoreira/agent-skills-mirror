@@ -166,7 +166,7 @@ https://github.com/user-attachments/assets/35e27989-726d-4059-8662-bae610e46b42
   <img width="935" height="484" alt="image" src="https://github.com/user-attachments/assets/cc916666-fed5-42d9-9b6d-84cc4c1b7d35" />
 </a>
 
-No prerequisites - the app can detect installed Claude Code, Codex, and OpenCode runtimes. You can also connect Cursor, SuperGrok, GitHub Copilot, Z.AI, MiniMax, and Kiro from the UI.
+No prerequisites. The app can detect installed Claude Code, Codex, and OpenCode runtimes. You can also connect Cursor, SuperGrok, GitHub Copilot, Z.AI, MiniMax, Kimi Code, Xiaomi MiMo, Kiro, and more from the UI.
 
 <table align="center">
 <tr>
@@ -234,7 +234,13 @@ No prerequisites - the app can detect installed Claude Code, Codex, and OpenCode
 ## ❤️ Sponsors and Partners
 
 <p>
-  <a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_041&ref=865fd99429754d27b1721c91236ded6d"><img src="https://i.imgur.com/AJN5mpd.png" alt="Sponsor: OpenDesign - low cost models" /></a>
+  <a href="https://modelgo.ai/?utm_source=agent-teams&utm_medium=sponsorship&utm_campaign=github&utm_adgroup=readme&aff=8H65L9W3"><img src="landing/public/sponsors/modelgo-en-models.webp" alt="ModelGo — Agent Teams sponsor" /></a>
+  <br />
+  <sub><strong>ModelGo · Sponsor.</strong> One API key for Claude, GPT, Gemini, DeepSeek, and more. Get $0.50 in credits at signup and up to $25 in bonus credits on your first top-up. <a href="https://modelgo.ai/?utm_source=agent-teams&utm_medium=sponsorship&utm_campaign=github&utm_adgroup=readme&aff=8H65L9W3">Get a ModelGo API key</a></sub>
+</p>
+
+<p>
+  <a href="https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_041&ref=865fd99429754d27b1721c91236ded6d"><img src="https://i.imgur.com/AJN5mpd.png" alt="Sponsor: OpenDesign - low cost models" width="30%" /></a>
   
   <a href="#partnerships"><img src="docs/assets/sponsor-become.png" alt="Become a sponsor - partner with or sponsor Agent Teams" width="26%" /></a>
 </p>

@@ -1,6 +1,17 @@
 # Components
 
-A plugin view is a JSON tree of components, each `{ "type": name, …properties }`. V1 has sixteen: the first ten are the same as the model's `dsh-ui` cards, the last six are plugin-only; v2 adds 26 (inputs, structure, the empty state and the gallery). Spec: [`docs/design/native-plugins-views.md`](../../design/native-plugins-views.md); machine-readable: [`sdk/plugin-kit/schema/view.schema.json`](../../../sdk/plugin-kit/schema/view.schema.json).
+A plugin view is a JSON tree. Each node has the form `{ "type": name, …properties }`. Plugin views support 16 components in v1 and 42 in v2. See the [design](../../design/native-plugins-views.md) and the [plugin view JSON Schema](../../../sdk/plugin-kit/schema/view.schema.json).
+
+## Plugin panels and chat cards
+
+| Where you can use it | Components |
+|---|---|
+| Static `dsh-ui` chat cards | `stack`, `row`, `text`, `metric`, `chart`, `compare`, `steps`, `callout`, `options`, `confirm` |
+| Both live chat cards and v2 plugin panels | The ten static components, `list`, `keyValue`, `progress`, `table`, input controls, forms and several layout components |
+| Live chat cards only | `plot`, `quiz`, `timer`, `countdown`, `checklist` |
+| Plugin panels only | `actions` and `image` from v1, plus `avatar`, `emptyState` and `gallery` in v2 |
+
+Set `"v": 2` on the root of a [live chat card](native-for-free.md) so names such as `list` are unambiguous when the parser also understands genui. For plugin panels, check `caps.components` and validate against the plugin schema. Even shared controls can behave differently. For example, `confirm` sends a reply in chat and invokes a plugin action in a panel.
 
 The screenshots are the app's golden test images (light / dark, 390 wide), drawn by the same code as on a phone.
 
@@ -35,7 +46,7 @@ Set `v: 2` at the root for semantic font sizes, weights, rich spans and readable
 |---|---|
 | ![metric, chart (light)](../../../app/test/chat/dsh_ui/goldens/dsh_ui_display_light.png) | ![metric, chart (dark)](../../../app/test/chat/dsh_ui/goldens/dsh_ui_display_dark.png) |
 
-## The six plugin-only components
+## Lists, progress, tables, actions and images in plugin v1
 
 | Component | Properties | Limit | Notes |
 |---|---|---|---|

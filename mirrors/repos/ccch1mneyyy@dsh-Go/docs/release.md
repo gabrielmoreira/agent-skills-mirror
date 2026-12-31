@@ -16,11 +16,22 @@ App 以 APK 分发、不上商店，更新靠 App 自己查 GitHub Releases、�
 | 构建号 | Android versionCode，由 `tooling/build-apk.sh` 按构建时间生成，见「构建号」 | `10251234` |
 | tag | `v` + 版本名（不带 `+N`） | `v1.2.0`、`v1.3.0-beta.1` |
 | APK | `dsh-go-<版本名>-<flavor>.apk`，正式版 flavor 固定为 `arm64`；文件名不带 `+N`（GitHub 会改写 `+`） | `dsh-go-1.2.0-arm64.apk` |
-| iOS 安装包 | `dsh-go-<版本名>-ios-unsigned.ipa`：iOS 编译工作流 `ios-unsigned-ipa` 产物里的 `DSH-Go-unsigned.ipa`（必须是发版提交上的那次运行，且「Archive as for TestFlight, and look inside」这一步通过；归档检查失败时 IPA 照样会上传，那份不能用），上传 Release 时改成这个名字；只挂在 GitHub Release，不进 `SHA256SUMS` 和 `update.json` | `dsh-go-1.2.0-ios-unsigned.ipa` |
+| iOS 安装包 | 从发版提交的 `ios-unsigned-ipa` 产物取 `DSH-Go-unsigned.ipa`，确认「Archive as for TestFlight, and look inside」通过后按下文加入伙伴包。归档失败时仍可能上传 IPA，请勿使用。只挂在 GitHub Release，不进 `SHA256SUMS` 和 `update.json` | `dsh-go-1.2.0-ios-unsigned.ipa` |
 | 增量补丁 | `dsh-go-<版本名>-from-<旧版本名>-arm64.dshdelta`，只发不到整包 60 % 的 | `dsh-go-1.2.0-from-1.1.0-arm64.dshdelta` |
 | 校验和 | `SHA256SUMS`，`sha256sum` 的标准输出，APK 和补丁都在里面 | `<hex>  dsh-go-1.2.0-arm64.apk` |
 | 清单 | `update.json`（schema 1），镜像和自托管源都读它 | 见下 |
 | 更新说明 | Release 正文（Markdown），App 弹窗里原样渲染 | |
+
+**iOS 伙伴素材**。公开 CI 没有授权的完整伙伴包。在发版机上用与 Android 相同的完整包生成一份新的未签名 IPA，再上传输出文件。示例中的 `version` 是不带 `v` 的版本名。
+
+```sh
+pack="${DSH_COMPANION_PACK:-$HOME/keys/dsh-go/companion-pack-whale-girl.zip}"
+ipa="dsh-go-${version}-ios-unsigned.ipa"
+python3 tooling/companion_pack.py ipa DSH-Go-unsigned.ipa "$pack" "$ipa"
+python3 tooling/companion_pack.py check "$ipa"
+```
+
+脚本保留原归档，把署名和素材一起写入新包，更新 Flutter 的 `AssetManifest.bin`，并核对清单、署名与运行库文件。签名在这一步之后进行。若有意发布不带素材的版本，在更新说明中注明首次使用小屋需手动导入含运行库的完整素材包。
 
 `update.json` 由脚本生成，不要手写：
 
@@ -28,6 +39,7 @@ App 以 APK 分发、不上商店，更新靠 App 自己查 GitHub Releases、�
 {
   "schema": 1,
   "version": "1.2.0+10251234",
+  "runtime": "r15-dsh0.2.1-rc.4-node24.22.1-ubuntu24.04-abcdef123456",
   "tag": "v1.2.0",
   "title": "DSH 1.2.0",
   "publishedAt": "2026-11-01T08:00:00Z",
@@ -45,6 +57,8 @@ App 以 APK 分发、不上商店，更新靠 App 自己查 GitHub Releases、�
 }
 ```
 
+`runtime` 来自实际 APK 内的 `assets/runtime/manifest.json`，更新前可与诊断页的版本号比较。多架构包分别写入 `assets.<架构>.runtime`，旧包缺清单时省略。GitHub 发布说明列出 arm64 包的版本。Android 引擎随应用内置，版本由运行时构建锁定，经补丁适配与回归后更新，不自动跟随 npm 的 `latest` 或 `next`。
+
 `assets.*.url` 可省：省略时 App 用 tag 和文件名拼 GitHub 下载地址；自托管时写绝对地址或相对 `update.json` 的地址（脚本的 `--base-url`）。公开下载桶的清单写绝对地址（`https://dl.chimneys.ai/download/<版本>/<文件>`）。Beta 清单用 `/beta/<版本>/<文件>`，App 沿用读取清单的域名下载。`patches` 没有补丁时不出现，条目不带 `url`：补丁在每条线路上都和 APK 在同一目录。旧版 App 不认识它，照常下整包。
 
 版本比较按 semver：预发布版低于正式版（`1.3.0-beta.1 < 1.3.0`），`+N` 只在两边都有时才参与比较（GitHub API 只给 tag，不带 `+N`）。所以 **同一个版本名重新打包不会被当成新版本**，要发就升版本名。
@@ -58,7 +72,15 @@ tooling/build-apk.sh                 # release arm64（真机）
 tooling/build-apk.sh -f x64          # 本地模拟器验证，不公开发布
 tooling/build-apk.sh -f all          # 双架构本地验证；正式发版不用此选项
 tooling/build-apk.sh --dry-run -f all   # 只打印要执行的命令
+tooling/build-apk.sh --remote-only --side --no-companion  # 只连远端的并行安装测试包
+tooling/build-apk.sh --debug --remote-chat --no-companion  # 独立安装的远程聊天包
 ```
+
+`--remote-only` 或环境变量 `DSH_REMOTE_ONLY=1` 为可选的 Android 远程构建。脚本跳过本机运行时检查、tawcroot 和 root-pty 编译，并传递 `--dart-define=DSH_REMOTE_ONLY=true`。Gradle 按该标志省去本机镜像和辅助库。首次启动直接选择远程主机，之后沿用自动连接偏好。换回完整包后仍可访问原来的本机环境。
+
+该选项本身不改包名。与正式版并存时加 `--side`，不要把精简包放进正式更新清单。精简包沿用用户已保存的自动检查偏好，未设置时默认关闭。主动通过官方渠道更新会取得完整版。
+
+`--remote-chat` 自动启用远程构建，使用独立的 `.chat` 包名和应用数据目录。它从 Android 清单移除无障碍、通知读取、录屏、悬浮窗、Shizuku、广泛存储访问和 APK 安装等声明，保留联网、后台连接、聊天通知、相机与麦克风。请用同一包名、同一签名的新版本手动覆盖升级。该包没有应用内安装入口，不能放入完整版更新清单。构建环境有 `aapt2` 时脚本会检查最终 APK 的包名和关键权限。
 
 脚本把构建时间编成 versionCode，传给 `--build-number`，同时传 `--build-name` 和 `DSH_APP_VERSION`：
 

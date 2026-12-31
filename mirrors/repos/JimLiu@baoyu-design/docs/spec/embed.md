@@ -29,7 +29,7 @@ artifact as `open-artifact://artifact/<id>`.
 
 | Message | Fields | |
 | --- | --- | --- |
-| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `message?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden), `language?` (a BCP 47 tag; what is none is left out) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set), your sidebar opens or closes, or the person switches your app's language |
+| `host_hello` | `caps` (`sessions?`, `toolbar?`, `artifacts?`, `message?`, `switcher?`, `home?`, `browser?`), `agentName?`, `harness?`, `protocol?`, `theme?` (`scheme`, `accent?`), `destinations?` (`id`, `label`; at most 8), `library?` (`harness?`, `workspace?`), `sidebar?` (`true` shown, `false` hidden), `shown?` (`false` while you have put the view away and keep it loaded), `language?` (a BCP 47 tag; what is none is left out) | the answer to `shell_hello` or `home_hello`; send it again when the theme changes (a theme without `accent` takes back the accent an earlier one set), your sidebar opens or closes, you put the view away or show it again, or the person switches your app's language |
 | `goto` | `hash` | show this place; the Shell answers with `place`. One sent while the artifact is still loading is kept and followed once it can be (the last one wins; Shells up to 0.40.3 lose it) |
 
 `caps.sessions`: you can start and open sessions. `caps.toolbar`: you draw your own toolbar, so the Shell hides its
@@ -68,7 +68,11 @@ folder is in or holds (so an artifact kept in the person's Open Artifacts folder
 fragment: a slide (`#slide-…`), a doc heading, a sheet (`#page=…`), a whiteboard element (`#element=…`), a design's
 page, playing screen or preview (`#page=…`, `#play-…`, `#preview-…`), or for a page
 the `#name` of the view it shows (letters, digits and `._~-`; not `#comment-…` nor the Shell's own `#sidebar`,
-`#settings`, `#customize`, `#upgrade`, `#downloads`). `saved` comes after
+`#settings`, `#customize`, `#upgrade`, `#downloads`). `goto` opens the panel of a page that hides the element with that
+id (a closed `<details>`, an unselected tab, a view behind the page's own buttons). When nothing has the id, the name's
+words, joined with `-`, find a part of the page: a button of its navigation, a tab, a heading or a section
+(`#open-orders` for the heading "Open orders"); a page that draws a view for each fragment itself is left to do so.
+`saved` comes after
 `host_hello` and whenever the page's save state or `leaveLosesWork` changes; `state` is `null` before the page reports
 one and while another page loads. `leaveLosesWork: true` means closing now loses work: ask before you close the view.
 An older Shell sends no `saved`.
@@ -150,14 +154,16 @@ host messages above.
 ## A page that embeds an artifact (`open_artifacts_embed=1`)
 
 On this computer a page artifact can show another artifact inside one of its elements (`use('embed')`, see the page
-type's `capabilities.md`). The page's runtime frames the other artifact's Shell, `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1`
-(with `open_artifacts_card=read` when the page asked for it view-only, and the part's fragment), in a closed shadow
-root of the element. That Shell talks with the page that frames it over four messages of its own:
+type's `capabilities.md`). The page's runtime frames the other artifact's Shell,
+`/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1` (with `open_artifacts_card=read` when the page asked for it view-only,
+`path` for a page other than the first, `open_artifacts_host=<id>` with the embedding artifact's id, which the page gets
+as `embed.host()`, and the part's fragment or the route), in a closed shadow root of the element. That Shell talks with
+the page that frames it over four messages of its own:
 
 | Message | Direction | Fields | |
 | --- | --- | --- | --- |
 | `embed_input` | page → Shell | `input` (JSON of at most 256 KB, `MAX_EMBED_INPUT_BYTES`, or `null`) | after each `shell_hello`, and when the input changes |
-| `embed_size` | Shell → page | `height` (px up to `MAX_EMBED_HEIGHT`, or `null` to fill the space), optional `tall` for a numeric height. `tall.shape` is the positive height-to-width ratio of the content. `tall.across` and `tall.room` give the combined side margins and available height in units of frame width. All three must be finite. Invalid hints are discarded. | as the embedded page reports it |
+| `embed_size` | Shell → page | `height` (px up to `MAX_EMBED_HEIGHT`, or `null` for the embed's own height), `fills: true` with `null` when the page is as tall as whatever frame it gets, optional `tall` for a numeric height. `tall.shape` is the positive height-to-width ratio of the content. `tall.across` and `tall.room` give the combined side margins and available height in units of frame width. All three must be finite. Invalid hints are discarded. | as the embedded page reports it |
 | `embed_emit` | Shell → page | `data` (JSON of at most 64 KB, `MAX_EMBED_EMIT_BYTES`) | as the embedded page sends it |
 | `embed_part` | Shell → page | `found` (boolean) | `false` when the part the address names is not there, `true` when it is back |
 
@@ -171,16 +177,38 @@ root of the element. That Shell talks with the page that frames it over four mes
   origins, it is refused and the embed keeps the viewer's scheme.
 - An embedded Shell hands its page no board port, and its page cannot embed again (`nested`).
 - `embed_part` comes from an editor whose address named a part (`#artboard-…`, `#play-…`, `#page-…`, `#slide-…`):
-  design, whiteboard, motion and slides. It judges once its content has loaded, waits until the part has been gone for
-  a second and nobody is typing or dragging in it, and says `found: true` as soon as the part is there again. A new
-  document in the frame counts as found. The embedding page keeps the frame, out of sight, under a line and Open.
-  A live card on a canvas on this computer (`open_artifacts_card=read` or `edit`) hears the same message from the Shell
-  it frames.
+  design, whiteboard, motion and slides, and from a page shown in an embed or a card, about its `#name`. An editor
+  judges once its content has loaded, waits until the part has been gone for a second and nobody is typing or dragging
+  in it, and says `found: true` as soon as the part is there again. A new document in the frame counts as found. The
+  embedding page keeps the frame, out of sight, under a line and Open. A live card on a canvas on this computer
+  (`open_artifacts_card=read` or `edit`) hears the same message from the Shell it frames.
 - A live card's Shell also sends `embed_escape` (no fields) to its parent window: Escape was pressed in the page and
   nothing there took it (not typed in a field, not prevented, and it closed and changed nothing). A board takes the
   keyboard back on the card. The Shell of a page embedded in a page sends none.
+- A board can take more of what a live card's page has no use for. See [below](#a-live-card-on-a-board).
 - With `open_artifacts_card=read`, a page artifact's inner shell adds `card=read` to its requests: the server serves it
   as a viewer that may only view, so saves, data writes and comments are refused.
+
+### A live card on a board
+
+A board, a canvas or a deck that shows an artifact as a live card (`open_artifacts_card`) says which input it takes, and
+the card's Shell passes on that input when the page made nothing of it. Validators: `cardTakesOf`, `cardKeyOf`,
+`cardGestureOf`.
+
+| Message | Direction | Fields | |
+| --- | --- | --- | --- |
+| `card_ready` | Shell → board | none | when the Shell starts: the board answers with `card_takes` |
+| `card_takes` | board → Shell | `takes`: `keys`, `wheel`, `zoom`, `drag`, each `true` or left out | after `card_ready`, and when it changes |
+| `card_key` | Shell → board | `key`: an arrow key, `PageUp`, `PageDown` or `' '` | the page did not use the key |
+| `card_gesture` | Shell → board | `gesture`: `kind` `wheel` (`x`, `y`, `dx`, `dy`), `zoom` (`x`, `y`, `dy`), `drag-start` (`x`, `y`, `screenX`, `screenY`), `drag-move`, `drag-end` or `drag-cancel` (`screenX`, `screenY`) | the page had nothing to scroll, zoom or drag there |
+
+- `x` and `y` are shares of the card's width and height, from 0 to 1. The steps of a drag give only the place on the
+  screen, since the card moves with it.
+- A page uses a key when it is typed in a field, when a control or a scrolling box at the focus answers it, or when a
+  listener prevents it or changes the page. It uses a wheel turn when something under the pointer can still scroll that
+  way, and a drag that starts on a control, on text or on what can be dragged or edited.
+- A board takes a message only from the card's own window and origin, and the Shell takes `card_takes` only from its
+  parent.
 
 ### On a site
 
@@ -191,16 +219,17 @@ never the other artifact's id, title or address. Validators: `embedOverlayOf`, `
 
 | Message | Direction | Fields | |
 | --- | --- | --- | --- |
-| `embed_frame` | inner shell → Shell | `key` (`EMBED_KEY`), `id`, `type`, `title`, `part` (`''` or a fragment), `editable`, `scheme` (`light` \| `dark`), `input` | when the page shows an embed, and again when its scheme or input changes |
+| `embed_frame` | inner shell → Shell | `key` (`EMBED_KEY`), `id`, `type`, `title`, `part` (`''` or a fragment), optional `path`, `editable`, `scheme` (`light` \| `dark`), `input` | when the page shows an embed, and again when its scheme or input changes |
 | `embed_place` | inner shell → Shell | `key`, `rect` (the element's box in the inner shell's viewport, px), `clip` (the part of it that shows, or `null`), `inert` (the page is in comment mode) | when any of them changes, and for every key when the page's frame moves or resizes |
 | `embed_drop` | inner shell → Shell | `key`, or `null` for every key | when the page removes an embed, and with `null` when the page's frame loads another document |
-| `embed_event` | Shell → inner shell | `key`, `event`: `hello`, `size` (`height`), `emit` (`data`), `part` (`found`), `refused` (`reason`), `scroll` (`dx`, `dy`) | passed to the page for a key it holds |
+| `embed_event` | Shell → inner shell | `key`, `event`: `hello`, `size` (`height`, `fills`), `emit` (`data`), `part` (`found`), `refused` (`reason`), `scroll` (`dx`, `dy`) | passed to the page for a key it holds |
 
 - Only a site's Shell draws overlays, and only from its own content frame. It holds at most `MAX_EMBEDS` (12) and
-  refuses another (`too_many`), its own artifact (`self`), any while it is itself an embed (`nested`), and an
-  `embed_frame` it cannot take (`bad_call`).
+  refuses another (`too_many`; the page's runtime then gives it the place of one that is out of view), its own artifact
+  (`self`), any while it is itself an embed (`nested`), and an `embed_frame` it cannot take (`bad_call`).
 - The Shell builds the overlay's address itself: `/a/<id>?toolbar=0&ask=0&open_artifacts_embed=1` on its own origin,
-  plus `open_artifacts_card=read` when `editable` is false, and `part` as the fragment. The site answers that request
+  plus `open_artifacts_card=read` when `editable` is false, `path`, the embedding artifact as `open_artifacts_host`, and
+  `part` as the fragment. The site answers that request
   with `frame-ancestors 'self'` (and the portals) and checks the viewer's access as for any `/a/<id>`.
 - Between the two Shells, on the same origin, the messages of this computer travel: `shell_hello`, `embed_size` and
   `embed_emit` and `embed_part` up, `host_hello` (theme only) and `embed_input` down. The embedded Shell opens that channel only when
@@ -213,6 +242,8 @@ never the other artifact's id, title or address. Validators: `embedOverlayOf`, `
   them.
 - A wheel or touch scroll over the overlay comes back to the page as `scroll` (`dx`, `dy`), and the page's runtime
   scrolls the element's scrollable ancestor (or the document) by that much.
+- An overlay the person had the focus in stays for 5 seconds after its `embed_drop`, out of sight and out of reach, so
+  that what they typed last can be saved.
 - The frame core resolves a link with the viewer's own access: an artifact the viewer may not open is `not_found`, and
   a share link to the page gives its guest none of the artifacts it embeds (only those they may open anyway).
 
@@ -282,7 +313,7 @@ A Shell framed at a port the daemon no longer uses cannot be helped from inside:
 | Option | |
 | --- | --- |
 | `url` | `viewUrl` (frame) or `embed_url` (view); set as the iframe's `src` when it differs |
-| `agentName`, `harness`, `toolbar`, `switcher`, `home`, `theme`, `destinations`, `sidebar`, `language` | what `host_hello` says; in a frame `language` also goes on the address (`lang`) |
+| `agentName`, `harness`, `toolbar`, `switcher`, `home`, `theme`, `destinations`, `sidebar`, `shown`, `language` | what `host_hello` says; in a frame `language` also goes on the address (`lang`) |
 | `onReady(info)` | `info`: `artifact`, `id`, `title`, `type`, `version`, `protocol` |
 | `onOpenSession({ session, harness, artifact })` | sets `caps.sessions` |
 | `onNewSession({ prompt, artifact })` | sets `caps.sessions` |
@@ -301,8 +332,8 @@ A Shell framed at a port the daemon no longer uses cannot be helped from inside:
 | `onError(error)` | a callback or a thumbnail failed |
 | `window` | the window to listen on |
 
-Returns `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), setLanguage(language), url(), destroy() }`. `setSidebar`
-and `setLanguage` send `host_hello` again when what they say changed. `url()` is the Shell's address with
+Returns `{ artifact, place, ready, saved, goto(hash), setTheme(theme), setSidebar(shown), setShown(shown), setLanguage(language), url(), destroy() }`. `setSidebar`,
+`setShown` and `setLanguage` send `host_hello` again when what they say changed. `url()` is the Shell's address with
 the last place and without a ticket or the app's language.
 
 ## `embedLibrary(iframe, options)`

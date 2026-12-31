@@ -7,6 +7,17 @@ sidebar_position: 3
 ポータブルな MCP 接続定義を管理し、ネイティブな Agent 設定を同期します。
 まずは [Set up MCP once](/docs/how-to/daily-tasks/sharing-mcp) から始めてください。
 
+## Pi Roam {#pi-roam}
+
+`~/.config/pi/mcp.json` · `.pi/mcp.json`
+
+Pi CLI と共有するプロジェクトファイルの書き込み先は一つだけ選択します。stdio と HTTP に対応します。プロジェクトでグローバルサーバーを無効にできますが、接続の再定義はできません。認証情報は Roam で管理します。ヘッダー、埋め込み認証、ネイティブオプション、変数展開は非対応です。同名の環境変数を継承できます。
+
+```bash
+skillshare mcp add docs --target pi-roam --url https://example.org/mcp -g
+skillshare sync mcp -g --dry-run
+```
+
 ## コマンド
 
 ```bash
@@ -388,7 +399,7 @@ OpenCode 2 は global サーバーを同名の project エントリで置き換�
 
 Claude Code は 1 つのスコープからサーバーエントリ全体を取得し、フィールドをマージすることは決してないため、`.mcp.json` 内のスイッチはサーバーをオフにするのではなく置き換えてしまいます。Claude Code は
 `/mcp` パネルが編集するのと同じ、project ごとの独自のオフリストを `~/.claude.json` に保持しています。
-Skillshare はこの project の絶対パスの下にその名前を追加し、`.mcp.json` には何も書き込みません。
+Skillshare はシンボリックリンクを解決したメインリポジトリのルートに名前を追加し、`.mcp.json` には書き込みません。サブフォルダやリンクされた worktree で実行しても、リポジトリ全体とすべての worktree でサーバーが無効になります。
 
 ```bash
 skillshare mcp add company-docs --disabled --target claude

@@ -53,7 +53,7 @@ styling inline. If a primitive is missing a capability, extend the primitive
 
 `components/ui/` is unmodified React Native Reusables (RNR) registry output —
 19 files, no barrel, no capitalized filenames. `components/kortix/` is
-Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
+Kortix-specific, built on top of `components/ui/`. **There is no
 `@/components/ui` barrel.** Import direct paths only, e.g.
 `@/components/ui/button`, `@/components/kortix/avatar`.
 
@@ -73,7 +73,7 @@ Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
 | Skeleton loading state | `@/components/ui/skeleton` → `<Skeleton>` | ad-hoc `animate-pulse` boxes — see also **Loading** rule below |
 | Switch | `@/components/kortix/switch` → `<Switch checked onCheckedChange>`: native `UISwitch` on iOS, the registry `@/components/ui/switch` on Android (Jay, 2026-10-20) | importing `@/components/ui/switch` or RN `Switch` in a screen |
 | Tabs | `@/components/ui/tabs` → `<Tabs>` + `TabsList` / `TabsTrigger` / `TabsContent` | custom tab bars |
-| Select | `SheetSelectField` for sheet forms (iOS system menu; RNR `Select` elsewhere); `SettingsSelectRow` for pick-one settings | custom picker menus |
+| Select | `SheetSelectField` for sheet forms (iOS system menu; `AnchoredMenu` on Android); `SettingsSelectRow` for pick-one settings | custom picker menus |
 | Popover | `@/components/ui/popover` → `<Popover>` + parts | custom anchored overlays |
 | Progress | `@/components/ui/progress` → `<Progress>` | custom progress bars |
 | Separator | `@/components/ui/separator` → `<Separator>` | ad-hoc `border-b` / hairline `View`s |
@@ -81,10 +81,13 @@ Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
 | Native-only animated wrapper | `@/components/ui/native-only-animated-view` → `<NativeOnlyAnimatedView>` | animating a view that must also render inertly on web |
 | Context menu (long press, anchored to its trigger) | `@/components/ui/context-menu` → `<ContextMenu relativeTo="trigger">` + `ContextMenuTrigger` / `ContextMenuContent` / `ContextMenuItem` / `ContextMenuLabel` (Android; on iOS the user message menu, `turn/user-message.tsx`, is the system context menu: `NativeContextMenu` from the local module `modules/kortix-context-menu`, a plain UIKit container with `UIContextMenuInteraction` around the React Native bubble, Liquid Glass on iOS 26. A binary without the module keeps the RNR menu. Never `@expo/ui` `ContextMenu` + `RNHostView` around a transcript row: SwiftUI sized the row a pass late and broke the thread's layout twice — Jay, 2026-10-20) | a bottom sheet for a short action list on one element; `react-native-context-menu-view` (native module, absent in Expo Go) |
 
-## Kortix-specific components — `components/kortix/` (39 files)
+## Kortix-specific components — `components/kortix/`
 
 | File | Purpose |
 | --- | --- |
+| `anchored-menu.tsx` | `AnchoredMenu`, `MenuRow`, `MenuLabel`, `MenuSeparator` — the one Android dropdown (selects, filters, the composer's `+`). iOS uses the system menu. |
+| `row-tiles.ts` | `TILES`, `tileStyle` — Android's row tiles: 2dp apart, outer corners round, no hairlines. |
+| `sheet-page.tsx` | The page a nested sheet becomes on Android. |
 | `avatar.tsx` | The single-prop avatar most screens use (agent/model/thread/trigger/custom). See **Avatar** section. |
 | `sheet.tsx` | `KortixBottomSheetModal`, `<Sheet>` bottom-sheet wrapper + `SheetHeader`/`SheetBody`, and the shared gorhom chrome — `SheetBackdrop`, `sheetHandleIndicatorStyle(isDark)`, `useSheetBackground()`. See **Bottom sheets** invariant below. |
 | `native-sheet.tsx` | `NativeSheet` — `KortixBottomSheetModal` on iOS: the system sheet (`FormSheet`, react-native-screens) behind gorhom's ref. `NATIVE_SHEET_AVAILABLE` picks it per binary. See **Native sheet on iOS** below. |
@@ -96,22 +99,24 @@ Kortix-specific: 39 files, built on top of `components/ui/`. **There is no
 | `settings-list.tsx` | `SettingsHeader` / `SettingsPage` / `SettingsGroup` / `SettingsRow` / `SettingsSelectRow` / `AppearanceRow` — the only layout for settings-style screens ((settings) stack, Account page, Accounts, Billing): back-button header (optional centred + transparent variant), page with an optional full-bleed `hero` above a rounded sheet, sentence-case group title, borderless `rounded-2xl` card, full-width separators, icon · label · trailing rows, `SettingsSelectRow` (a pick-one value that opens the native dropdown: iOS pull-down menu, Android Material dropdown) and `AppearanceRow` (System/Light/Dark as a `SettingsSelectRow`). Inside a sheet, a group's rows take `SHEET_ROW_SURFACE` (`bg-secondary dark:bg-background`) from `SurfaceContext` (`surface-context.ts`) automatically — never pass a row fill there. See `design.md` → Settings screens. |
 | `count-badge.tsx` | `CountBadge({ count, tone, textClassName })` — the one count pill beside a label in a row, button, tab or menu item (web's Review count recipe). Tones `neutral` (default) · `waiting` · `reminder` · `conflict` · `done`. Hidden at 0, `99+` above 99. See `design.md` §9 Counts. |
 | `search-header.tsx` | `SearchHeader` — iOS-style search mode for a screen header: filled 40pt pill (magnifier, auto-focused field, round clear button) + Cancel. A screen swaps its header row for it (projects header search). |
-| `platform-button.tsx` | `PlatformButton` — native SwiftUI button (`@expo/ui`, plain style on the `secondary` fill; no Liquid Glass, its shadow clips) on iOS, design-system `Button` with `rounded-full` on Android. Used for the projects "New" button and the settings Go back button. Same file: `PlatformFullWidthButton` — a full-width pill (label centred, `leading` React Native element pinned to the left edge) drawn natively on iOS in the design-system variant's tokens (`default` / `outline`, `size` `lg` / `xl`), design-system `Button` elsewhere; used by the auth welcome screen's three sign-in pills. Both fall back to the design-system button when the running binary lacks the `ExpoUI` native module (OTA-safe). |
+| `platform-button.tsx` | `PlatformButton` — native SwiftUI button (`@expo/ui`, plain style on the `secondary` fill; no Liquid Glass, its shadow clips) on iOS, design-system `Button` with `rounded-full` on Android. Used for the projects "New" button and the settings Go back button. Same file: `PlatformFullWidthButton` — a full-width pill (label centred, `leading` React Native element pinned to the left edge) drawn natively on iOS in the design-system variant's tokens (`default` / `outline`, `size` `lg` / `xl`), design-system `Button` elsewhere; used by the auth welcome screen's sign-in pills. Both fall back to the design-system button when the running binary lacks the `ExpoUI` native module (OTA-safe). |
+| `number-pad.tsx` / `code-dots.tsx` | `NumberPad` and `CodeDots`: the in-app number pad and the six rings of a passcode-style code screen (`MfaScreen`). See design.md §4. |
 | `KortixLogo.tsx` | Brand mark / wordmark, light and dark SVG variants. |
 | `search-list-header.tsx` | "Search input + add button" row under `PageHeader` on list pages (Android; iOS uses `bottom-search-bar.tsx`). |
 | `fade-edges.tsx` | `FadeEdges` — a scroll view's content fading out at its top (16pt) and bottom (24pt) edges by an alpha mask (`@react-native-masked-view`, required lazily), not a painted gradient: it reads the same on the iOS 26 sheet glass, which has no colour to fade to. Pad the content by at least the edge size. The workspace switcher's list (Jay, 2026-11-11). |
 | `native-menu-button.tsx` | `NativeMenuButton` + `NATIVE_MENU_AVAILABLE` — an icon button that opens the iOS system pull-down menu (SwiftUI `Menu` via `@expo/ui`): items are data, `action` rows (SF Symbol, `checked` draws a checkmark, `destructive`) and one level of `submenu`. Draws only the glyph in a 44pt box; the glass comes from where it sits (`PageHeader`'s right column). Not available on Android or a binary without `ExpoUI`: the caller keeps its React Native control. The Files page's View options (Jay, 2026-11-11). |
 | `bottom-search-bar.tsx` | `BottomSearchBar` + `usesBottomSearch()` + `useBottomSearchInset()` — the iOS list-page search at the bottom (Claude iOS Projects page; Jay, 2026-11-11): a `PinnedBar` row with a 44pt glass search circle (left), an optional `trailing` control (the Files version switcher) and the page's create `action` as the drawer's primary-tinted glass `lg` pill (right). The circle expands into a glass `SearchPill size="lg"` + a glass X circle riding 10pt above the keyboard (`KeyboardStickyView`, loaded on iOS only); X clears and collapses, text keeps it expanded after the keyboard closes. `fieldAtRest` (Apps) shows the full-width field at rest, with the X only while it is focused or holds text. Renders nothing on Android, where the page keeps `SearchListHeader`. Used by Sessions, Files, Schedules, Secrets, Apps, Artifacts and `/projects`. Same file: `GlassSearchField`, the expanded glass field on its own, for a search at the top of a surface (the workspace switcher sheet, under its title). See design.md → Bottom search (iOS). |
 | `page-header.tsx` | Unified top header (hamburger / title / "···" more button) for every page. |
+| `page-body.tsx` / `page-frame.tsx` | `PageBody` + `PageFrame`: how a page answers the tap at once on Android. The tap's commit holds only `frame` (the page's own header, `PageFrame`), and the content mounts right after that frame is drawn. iOS renders the content at once. No motion. Wrap a new project page in it. A page opened from the drawer is covered by its header first (`NextPageCover`, `lib/session/next-page.ts`); the opened page takes the cover down when it mounts, so it must render `PageBody` or call `uncoverNextPage()`; Settings comes down when its screen is up (`nextPageShown`). Android builds Settings ahead of its tap (`preloadRoute`): read a stack's open routes with `openRoutes(state)`, never `state.routes`. Fixed-height sheets on Android get `PageBody` from `sheet.tsx`. |
 | `page-content.tsx` | Content area under `PageHeader` — no card framing, consistent top spacing. |
-| `composer.tsx` | The chat input of the project home and of a thread (`SessionChatInput` wraps it): one card with the text field on top and a 36pt row of add · agent chip · send `Button`s below (`icon-md` icon buttons, `sm` agent chip — `ghost`, `secondary` for "Connect model" — that opens the agent and model sheet). Page colour (`bg-background`) in both themes, hairline `border-border` in both themes, no shadow. No animated placeholder. Thread-only slots: `header` (queue, staged command), `accessory` (AutoContinue), `busy` (Stop, only with `onStop`: in a shared session a member who may not stop the running turn — `useSession().canStop` false — gets no Stop, and Send queues). See design.md → Project home. |
+| `composer.tsx` | The chat input of the project home and of a thread (`SessionChatInput` wraps it): one card with the text field on top and a 36pt row of add · agent chip · send `Button`s below (`icon-md` icon buttons, `sm` agent chip — `ghost`, `secondary` for "Connect model" — that opens the agent and model sheet). Page colour (`bg-background`) in both themes, hairline `border-border` in both themes, no shadow. With `collapsible` it folds into one bar when unfocused and empty; one shared value moves the same `TextInput` between the two shapes (never add a second placeholder or a `LayoutAnimation`). Thread-only slots: `header` (queue, staged command), `accessory` (AutoContinue), `busy` (Stop, only with `onStop`: in a shared session a member who may not stop the running turn — `useSession().canStop` false — gets no Stop, and Send queues). See design.md → Project home. |
 | `dictation-waveform.tsx` | `DictationWaveform` — the composer's listening indicator: one bar per microphone metering sample, newest on the right. Runs on the UI thread from a shared value. See `design.md` → Dictation. |
 | `pinned-bar.tsx` | `PinnedBar` + `usePinnedBarInset`. Inside a bottom sheet, wrap the body in `SheetFill` (`sheet.tsx`) first: gorhom's content box is taller than the visible sheet, so `bottom: 0` alone lands off-screen (in the iOS native sheet the content view is the visible sheet and `SheetFill` is a plain `flex: 1` view). Inside `SheetFill` the bar follows the visible edge by `translateY` (`PinnedBarShiftContext`) while the sheet moves. The bar holds controls pinned to the bottom of a scrolling region, floating over a fade of the surface (clear → 85% at 45% → solid), 16pt above the safe area; the content scrolls under it and pads its end by the inset. The project drawer's bottom bar as a component (Jay, 2026-09-22); used by the session file preview sheet (Download · Add to chat). Never a solid footer under a separate fade strip. **A new control added to any header or chrome row prefers this gradient-fade backdrop over a flat one** (Jay, 2026-09-22) — see design.md's "New header controls" row. |
 | `animated-toggle-icon.tsx` | Cross-fade + rotate between an icon and its "X" close state, used by `PageHeader`. |
 | `kortix-loader.tsx` | `KortixLoader`, the app's loading spinner (the native `ActivityIndicator`), and `KortixBrandLoader`, the animated Kortix mark (Lottie) for the start-route screens only. See **Loading**. |
 | `status-chip.tsx` | `StatusChip` — an informational status pill, web's `StatusBadge`: `tone` `neutral` (`bg-secondary`), `success` / `warning` / `destructive` (`bg-kortix-green/15` / `-orange/15` / `-red/15`), label in ink (`small`). Generative-UI `Badge` renders it (`components/genui/`). A status is a fact, not an error: never a solid destructive fill. `components/ui/badge.tsx` stays for filled labels such as Compare's Pick. |
 | `accordion.tsx` | `AccordionItem({ title, defaultOpen? })` — one collapsible section: a title row (default `Text`, caret `CaretDownIcon` in `text-muted-foreground`) and its content below while open. Items open independently. The caret turns 180° in 200 ms on a strong ease-out (`Easing.bezier(0.23, 1, 0.32, 1)`); Reduce Motion snaps it. The content appears without a height animation. The trigger is a `button` with `accessibilityState.expanded`. Stack items in a `rounded-2xl bg-card` surface with a `Separator` between them. Generative-UI `Accordion` renders it (`components/genui/`). |
-| `text-shimmer.tsx` | `TextShimmer` — the "AI is working" status line. A gradient band sweeps across the glyphs on iOS and Android (`MaskedView`, a port of web's `text-shimmer.tsx`). Reduce Motion: base colour, no motion. `ToolMotionContext` (default `true`) turns motion off: a tool row provides `false` when its call still reads running or pending after its turn ended (Stop, an interrupt, a crash; `RowAmbient` in `tool-part-renderer.tsx`), and `TextShimmer` then draws still text in the base colour. `RunningLoader` is its twin for tool rows: `KortixLoader` while motion is on, an empty box of the same size while it is off. |
+| `text-shimmer.tsx` | `TextShimmer` — the "AI is working" status line. A soft band of light crosses the words on iOS and Android, on the native driver: a clipped window slides over a bright copy of the label (no `MaskedView`, which the Android build leaves out). Reduce animation (the phone's or the app's, `useReduceMotion`): still text. `ToolMotionContext` (default `true`) turns motion off: a tool row provides `false` when its call still reads running or pending after its turn ended (Stop, an interrupt, a crash; `RowAmbient` in `tool-part-renderer.tsx`), and `TextShimmer` then draws still text. `RunningLoader` is its twin for tool rows: `KortixLoader` while motion is on, an empty box of the same size while it is off. |
 | `StopIcon.tsx` | Stop-square SVG icon used on the composer's stop button. |
 | `PixelDeadFlower.tsx` | 16×16 pixel-art wilted flower, one `color` prop at 6 opacities (one `Path` per tone, no seams). One petal falls in a loop: whole-cell steps on the UI thread (Reanimated), off under Reduce Motion and while `animate={false}`. The empty session list in the project drawer (`DrawerEmptyFlower` runs the loop only while the drawer is open) and on the Sessions page (loop only while focused; errors and empty filter results keep their text) (Jay, 2026-09-24). The wrapper carries the "No sessions yet" `accessibilityLabel`. |
 | `OfflineBanner.tsx` | Global connectivity banner (slides in on disconnect / brief "Back online" flash). |
@@ -156,7 +161,8 @@ ships exactly these 12 — there is **no** `label` variant:
 
 ## Button
 
-`components/ui/button.tsx` is `rounded-md` (not `rounded-full`). Children are
+`components/ui/button.tsx` is `rounded-md` on iOS and a pill (`rounded-full`) on
+Android, set in the base class: never per screen. Children are
 styled through `TextClassContext`, so pass a plain `<Text>` (and `<Icon>`) as
 children.
 
@@ -181,7 +187,7 @@ children.
   Pass `hitSlop` only to differ, or when a `className` overrides the box.
   Every icon-only button needs an `accessibilityLabel`.
   `xl` is added to the registry output. Only the auth welcome screen's
-  three sign-in pills use it (Jay, 2026-09-17). Every other pill stays `lg`.
+  sign-in pills use it (Jay, 2026-09-17). Every other pill stays `lg`.
 
 **No sizing classes on a Button.** Never pass a height, width, padding, or
 text size/weight in a `Button`'s `className` (`h-14`, `h-[46px]`, `px-1`,
@@ -201,13 +207,13 @@ change `buttonTextVariants` (and check every consumer), don't patch around it.
 
 - `<Input>` — stock `TextInputProps`, **no `variant` prop**. Filled
   `bg-secondary`, **no border**, `font-roobert text-base` (16px Roobert
-  Regular), `rounded-xl`, `h-11`, muted placeholder. No input in the app has
+  Regular), `rounded-xl`, `h-11` (Android: `rounded-2xl`, `h-12`), muted placeholder. No input in the app has
   a border (Jay, 2026-09-14) — never add one back by class. It is a plain function component,
   **not `forwardRef`** — `ref.focus()` does not work. A screen that needs
   focus-chaining keeps a raw `TextInput` for that field and says why in a
   comment; do not silently drop the chaining.
 - `<Textarea>` — multiline field, same non-`forwardRef` caveat applies.
-- For a pill field on a full screen (44pt, matches `Button size="lg"`), use
+- For a pill field on a full screen (44pt on iOS, 48dp on Android), use
   `@/components/kortix/pill-input` → `<PillInput>`. It forwards its ref, so
   it supports focus-chaining. `BottomSheetTextInput` throws outside a sheet,
   so never reuse `SheetTextInput` there.
@@ -321,20 +327,30 @@ a binary built without it: that binary keeps gorhom. Android keeps gorhom.
   is `KeyboardAwareScrollView` there (`react-native-keyboard-controller`,
   insets mode), so a focused field scrolls above the keyboard. A field in a
   `SheetView` that the keyboard covers is not moved.
+- **Stacking on Android.** A sheet opened over another becomes a full page with a
+  Back arrow (`sheet-page.tsx`); `present()` decides, the call site does nothing.
 - **Stacking.** A sheet opened while another is up presents from the top-most
   presented view controller (it stacks; gorhom's "switch" has no counterpart).
   Dialogs, popovers and toasts draw in a `FullWindowOverlay` window, above
   every native sheet.
 
 **One sheet motion** (KRTX-2929): `SHEET_MOTION` in `components/kortix/sheet.tsx`.
-`open` is a critically damped spring (`stiffness` 256, `damping` 32, `mass` 1:
-95% in ~300 ms, no overshoot) for the present, every drag snap, pan-down and
+`open` is a critically damped spring (`stiffness` 484, `damping` 44, `mass` 1:
+95% in ~215 ms, no overshoot) for the present, every drag snap, pan-down and
 backdrop close; it takes the finger's release velocity. `close` is 250 ms on the
 iOS sheet curve `cubic-bezier(0.32, 0.72, 0, 1)` for `dismiss()` / `close()` from
 code. Never pass `animationConfigs` at a call site. A long list in a
 fixed-detent sheet renders its first rows while the sheet opens and the rest
 once it rests: `useSheetRowLimit(total)` (`components/kortix/sheet-settled.ts`;
 the picker rows, the switcher's projects).
+
+**Warm sheets (Android).** gorhom builds and measures a sheet's body after
+`present()`, so on a slow phone nothing moves for about half a second.
+`warm` on `KortixBottomSheetModal` builds the body ahead, closed below the
+screen, and `present()` only slides it up. The open thread's `···` sheet uses it
+(`SessionActionsSheet`'s `warmSession`, 1.2 s after the thread opens and again
+after each close). Use it only for a sheet a screen opens again and again: the
+body stays mounted. iOS ignores it.
 
 **Liquid Glass** (KRTX-2928): `FloatingTabCapsule glass` draws the capsule as
 iOS 26 Liquid Glass (`LiquidGlassCapsule`, SwiftUI `glassEffect` through

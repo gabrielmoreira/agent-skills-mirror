@@ -31,8 +31,9 @@ changes the title in place. The button on the picture opens **Edit thumbnail** (
 screenshot** uses the current view, **Upload image** takes a file, and an image can be pasted or dragged onto the
 picture, then moved in the frame. **Use original** goes back to the picture taken here, which was taken once and does
 not change with the artifact (see [The picture on a card](library.md#the-picture-on-a-card)). The gear is there for people
-who can edit the artifact. On a site the page has the title without the thumbnail, and for the owner also what viewers
-and editors may do.
+who can edit the artifact. On a site the page has the title and, for a page that names [its own
+picture](types/page.md), that picture, which is changed in the page's files and not here; for the owner also what
+viewers and editors may do.
 
 ### Sending an address or an invitation
 
@@ -104,12 +105,13 @@ Open Artifacts icon for the official site. Other sites can supply their own icon
    **Stop sharing** (it asks first, then goes back to the card). This network's card has no gear: its **Stop sharing**
    stays at its foot.
 
-This network's card, for a type that cannot be shared on the network yet, stays one row that says so ("Can't be shared
-on the network yet: Page stays on this computer"), with no Share. The people field takes only the kinds of people the
-site shares with: on a site that shares by email address only, it says so under the field and refuses a whole domain
-before anything is sent. Someone the artifact was shared with whose kind the site no longer allows (a whole domain, a
-group) is greyed, says they no longer have access, and offers only Remove. The site's own Share panel (a site you run,
-`OA_SHARE_PEOPLE`) does the same.
+This network's card, for a type that cannot be shared on the network yet (one you made or installed that runs as a
+page), stays one row that says so ("Can't be shared on the network yet: Field Notes stays on this computer"), with no
+Share. A [page](types/page.md#on-your-local-network) uses a second port while it is shared. The people field takes only
+the kinds of people the site shares with: on a site that shares by email address only, it says so under the field and
+refuses a whole domain before anything is sent. Someone the artifact was shared with whose kind the site no longer
+allows (a whole domain, a group) is greyed, says they no longer have access, and offers only Remove. The site's own
+Share panel (a site you run, `OA_SHARE_PEOPLE`) does the same.
 
 An address you add keeps its own place in the list. Once someone signs in to the site proving that address, the row
 shows their name with the address under it, no longer pending, and a role you choose there (or **Remove access**)

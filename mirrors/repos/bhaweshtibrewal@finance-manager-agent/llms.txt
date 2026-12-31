@@ -1,0 +1,39 @@
+# Finance Manager Agent
+
+> Finance Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated. Free under Apache-2.0.
+
+Finance Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/finance-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/finance-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/finance-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [ledger-template.csv](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/ledger-template.csv): reference the skill loads on demand
+- [ledger-template.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/ledger-template.md): reference the skill loads on demand
+- [usage-and-close.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/usage-and-close.md): reference the skill loads on demand
+- [vendor-limits-checklist.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/vendor-limits-checklist.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [ledger_check.py](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/scripts/ledger_check.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/finance-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/finance-manager-agent` then `/plugin install finance-manager-agent@finance-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/CITATION.cff): how to cite this repo

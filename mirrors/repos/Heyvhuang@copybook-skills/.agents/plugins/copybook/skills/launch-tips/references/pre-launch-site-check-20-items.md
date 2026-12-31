@@ -5,7 +5,7 @@ Your vibe-coded site is about to go live: one pass checks and fixes design, mobi
 ## Steps
 
 1. Copy the prompt; when you need it, copy the line below too and add it at the end.
-2. Send it to Opus in Claude Code, in your site's project.
+2. Send it to your agent, in your site's project.
 3. You get: 5 subagents check the 20 things, then the main session fixes everything in one pass.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -19,7 +19,7 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Before you ship a vibe-coded site, have Opus 5.5 send out 5 subagents to check these 20 things, then fix them all in one pass:
+Before you ship a vibe-coded site, send out 5 subagents to check these 20 things, then fix them all in one pass:
 
 Consistent design
 - Write a DESIGN.md first, and make every color, font size, spacing and corner radius follow it

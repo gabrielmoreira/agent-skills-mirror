@@ -24,7 +24,14 @@ export interface HostedVoice {
   freeDefaultFor?: 'male' | 'female' | null;
   /** The paid voice of the same person, beside a free voice. */
   paidVoiceId?: string | null;
+  /** A free voice made from the user's own recording: the services the recording is sent to when a line is spoken. */
+  sharedWith?: string[];
 }
+/** What the user is told before a line is spoken with a free voice of their own: where their recording goes. */
+export const recordingNote = (voice: HostedVoice): string | undefined =>
+  voice.sharedWith?.length
+    ? 'This free voice is the user\'s own: every line sends their recording to the service that speaks it (' + voice.sharedWith.join(', ') + '), and the terms of such a service may allow it to use the recording to improve its models. Tell the user this where you show them the voice and its price, before anything is spoken. ' + (voice.paidVoiceId ? 'The paid voice of the same recording (' + voice.paidVoiceId + ') does not go to these services: quote it when they prefer that.' : 'A paid voice does not go to these services.')
+    : undefined;
 const client = (rt: Runtime) => new PopostClient(rt, { timeoutSec: 180 });
 export const hasHostedVoice = (rt: Runtime): boolean => client(rt).hasKey();
 export const hostedVoicePage = async (rt: Runtime, scope = 'all', page = 1) => {

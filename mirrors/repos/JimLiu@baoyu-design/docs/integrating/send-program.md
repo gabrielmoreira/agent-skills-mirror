@@ -2,10 +2,12 @@
 
 [中文](send-program.zh-CN.md)
 
-A doc can go from its page to WeChat, Feishu or Google Docs ([Sending a doc](../send.md)). A program of your own can be
-such a **send target** too: your blog, your company's wiki, a mailing service. The daemon turns the doc into a file and
-starts your program with it. The program reads one request on standard input, answers lines of JSON on standard output,
-and exits. Any language will do.
+A doc can go from its page to WeChat, Feishu, Google Docs or a blog ([Sending a doc](../send.md)). A program of your own can
+be such a **send target** too: your company's wiki, a mailing service, a folder of posts. The daemon turns the doc into a
+file and starts your program with it. The program reads one request on standard input, answers lines of JSON on standard
+output, and exits. Any language will do.
+
+A site with a server of its own needs no program: [an endpoint on the site](blog-endpoint.md) takes docs from any computer.
 
 The person sets it up, never the agent: a target runs a program with a key.
 
@@ -64,11 +66,11 @@ Answer one JSON object. Every field is optional, so `{}` is a description too.
 | --- | --- |
 | `label` | what lists show, up to 80 characters; the person's own label wins |
 | `format` | the file you want: `markdown` (when left out), `docx`, `pdf`, `html`, `text` or `article` ([below](#pictures-article)). The person can set another for the target. A doc can only go to a target whose format its type writes |
-| `fields` | what the send form asks each time, up to 40: `[{name, label, type, required?, maxLength?, help?, choices?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). The title is always asked, so it is not one of them |
+| `fields` | what the send form asks each time, up to 40: `[{name, label, type, required?, maxLength?, help?, choices?, newOnly?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). `newOnly: true` marks a field that counts only for something new: a send that updates neither shows nor passes it. The title is always asked, so it is not one of them |
 | `titleMax` | the longest title, in characters |
 | `update` | `replace` when you can replace what an earlier send made, `none` (when left out) when every send makes a new one |
 | `leaves` | `document` (when left out) or `draft`: what a send leaves there |
-| `article` | with `format: "article"`: `{pictures: {types, maxBytes?, maxWidth?}, links?}` |
+| `article` | with `format: "article"`: `{pictures: {types, maxBytes?, maxWidth?}, links?, look?, markdown?, videos?}` |
 
 Reading a local doc can list your program in `send_targets` without running it. To get the current fields, an agent
 uses `Artifact {action: "call", url, name: "send", args: {}}`. This can request a description, as can Settings, a test
@@ -136,6 +138,8 @@ pictures inside the file. When your service wants plain HTML and each picture up
 | --- | --- |
 | `title`, `digest`, `language` | the doc's title, its first words (up to 120 characters), its language |
 | `html` | the body, with inline styles only: no `<style>`, `class`, `id` or script |
+| `markdown` | with `article.markdown`: the same text as Markdown |
+| `videos` | with `article.videos`: the videos that go along |
 | `characters` | how many characters a reader sees |
 
 and the request has `pictures: [{name, key, path, mime, bytes, alt, w, h}]`. The HTML names a picture
@@ -145,6 +149,25 @@ every send, so a program that remembers addresses by it uploads nothing twice.
 `article.pictures.types` in your description says which types you take, of `image/png`, `image/jpeg`, `image/gif` and
 `image/webp`; `maxBytes` and `maxWidth` say how large. The doc's pictures are converted to fit. `article.links` is `keep`,
 or `notes` for a service that takes links out: they become a numbered list at the end.
+
+Three more parts of `article` are for a place that has a style sheet of its own, such as a blog:
+
+- **`look: "plain"`** gives the tags alone, without any `style`. The only classes and ids are a code block's
+  `class="language-…"` and those of footnotes. `styled` is what you get when it is left out.
+- **`markdown: true`** adds the same text as Markdown under `markdown`: CommonMark with the tables, task lists and
+  strikethrough of GitHub and `[^1]` footnotes, without any HTML. Its pictures are `![alt](oa-picture:p1)`.
+- **`videos: {types, maxBytes?}`** lets uploaded videos go along, of the types `video/mp4` and `video/webm`. They are never
+  converted: one that does not fit, like every video without this, is a line with its name.
+
+The request does not list the videos. They are in the JSON file, as `videos: [{name, key, file, mime, bytes, title}]`, where
+`file` is relative to the JSON file's folder. In the text a video is always exactly
+
+```html
+<video src="oa-video:v1" controls preload="metadata"><a href="oa-video:v1">▶ its name</a></video>
+```
+
+in HTML and `[▶ its name](oa-video:v1)` in Markdown. Put the uploaded address in place of `oa-video:v1`, or the name in place
+of all of it when your service does not take the file.
 
 ## Where it runs
 

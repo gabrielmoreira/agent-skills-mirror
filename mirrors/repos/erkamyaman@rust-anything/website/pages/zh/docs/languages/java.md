@@ -27,3 +27,5 @@ description: 通过类型化 JNI 和生成的二进制传输协议，把由 publ
 经过 JIT 之后，叶子函数只需几纳秒，而一次带字符串的 JNI 调用开销比这更大。在 JDK 门面上，`bench` 测得移植版逐次调用更慢，耗时是原来的 5.6 倍：请移植更大的单元。在这里，改成 4 核批处理也没有优势：在 JMH 下，两边都用 4 个 worker 时，Java 原实现（9.8 ms）胜过 Rust 批处理（24.7 ms），所以早先的 3x 说法已经撤回。上线 Java 移植版之前，请先用 `bench` 测量。
 
 详情：[六种语言](/docs/real-world/six-languages)。
+
+更适合迁移的单元是整个服务：[把 Java 迁移到 Rust](/docs/migrate/java-to-rust)，附内存和 CPU 时间的实测数据。

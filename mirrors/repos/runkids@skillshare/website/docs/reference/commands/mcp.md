@@ -8,6 +8,17 @@ description: Reference for skillshare mcp, which manages portable MCP server def
 Manage portable MCP connection definitions and synchronize native Agent settings.
 Start with [Set up MCP once](/docs/how-to/daily-tasks/sharing-mcp).
 
+## Pi Roam {#pi-roam}
+
+`~/.config/pi/mcp.json` · `.pi/mcp.json`
+
+Use one writer for the project file shared with Pi CLI. Roam supports stdio and HTTP. A project may disable a machine server but cannot redefine its connection. Keep credentials in Roam. Headers, inline authentication, native options and variable expansion are unsupported. An environment variable may inherit its own name.
+
+```bash
+skillshare mcp add docs --target pi-roam --url https://example.org/mcp -g
+skillshare sync mcp -g --dry-run
+```
+
 ## Commands
 
 ```bash
@@ -592,8 +603,8 @@ them keeps them if the server later leaves the global config.
 Claude Code takes a whole server entry from one scope and never merges fields, so a
 switch in `.mcp.json` would replace the server instead of turning it off. It keeps
 its own per-project off list in `~/.claude.json`, the one the `/mcp` panel edits.
-Skillshare adds the name there, under this project's absolute path, and writes
-nothing to `.mcp.json`.
+Skillshare adds the name there under the folder Claude Code uses—the main repository
+folder with symlinks resolved—and writes nothing to `.mcp.json`.
 
 ```bash
 skillshare mcp add company-docs --disabled --target claude
@@ -602,6 +613,9 @@ skillshare sync mcp
 
 - The list lives on your machine, not in the repository. Each teammate runs
   `skillshare sync mcp` once in their own checkout.
+- Running this in a subfolder or a linked Git worktree writes the switch under the
+  main repository folder, turning the server off for the whole repository and all its
+  worktrees.
 - A name you turned off yourself in `/mcp` is never claimed or removed.
 - If you turn the server back on in `/mcp`, the next sync reports a conflict.
   Remove the entry from `.skillshare/config.yaml`, or replace to turn it off again.

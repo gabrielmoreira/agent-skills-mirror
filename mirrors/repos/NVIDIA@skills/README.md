@@ -53,10 +53,10 @@ A skill is available the next time your agent loads skills and encounters a rele
 Use this when you already know the skill name and want to skip prompts.
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --yes
+npx skills add nvidia/skills --skill cuopt --yes
 ```
 
-Replace `cuopt-numerical-optimization-api` with any skill name from the [Skill Catalog](#skill-catalog).
+Replace `cuopt` with any skill name from the [Skill Catalog](#skill-catalog).
 
 ### Install for a Specific Agent
 
@@ -65,50 +65,50 @@ Use `--agent` to target a specific AI coding agent. Initially, we'll support com
 **Claude Code**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent claude-code
+npx skills add nvidia/skills --skill cuopt --agent claude-code
 ```
 
 **Codex**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent codex
+npx skills add nvidia/skills --skill cuopt --agent codex
 ```
 
 **Snowflake CoCo**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent cortex
+npx skills add nvidia/skills --skill cuopt --agent cortex
 ```
 
 **Cursor**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent cursor
+npx skills add nvidia/skills --skill cuopt --agent cursor
 ```
 
 **Kiro**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent kiro-cli
+npx skills add nvidia/skills --skill cuopt --agent kiro-cli
 ```
 
 **Gemini CLI**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent gemini-cli
+npx skills add nvidia/skills --skill cuopt --agent gemini-cli
 ```
 
 **Google Antigravity**
 
 ```bash
-npx skills add nvidia/skills --skill cuopt-numerical-optimization-api --agent antigravity
+npx skills add nvidia/skills --skill cuopt --agent antigravity
 ```
 
 Use `--agent` more than once to install the same skill into multiple agents.
 
 ```bash
 npx skills add nvidia/skills \
-  --skill cuopt-numerical-optimization-api \
+  --skill cuopt \
   --agent claude-code \
   --agent codex \
   --agent cursor \
@@ -171,7 +171,7 @@ For non-interactive installs, global installs, agent-specific installs, updates,
 | **cuOpt** | GPU-accelerated optimization — LP, MILP, QP, and VRP. | [`cuopt-multi-objective-exploration`](skills/cuopt-multi-objective-exploration/SKILL.md), [`cuopt-mip-algorithm-discovery`](skills/cuopt-mip-algorithm-discovery/SKILL.md), [`cuopt`](skills/cuopt/SKILL.md) |
 | **cuPhoton** | CUDA-accelerated Python tools for astronomical imaging, radio interferometry, and X-ray trace analysis. | [`cuphoton-discover`](skills/cuphoton-discover/SKILL.md), [`cuphoton-read-fits`](skills/cuphoton-read-fits/SKILL.md), [`cuphoton-align-fits`](skills/cuphoton-align-fits/SKILL.md), [`cuphoton-measure-signal-delay`](skills/cuphoton-measure-signal-delay/SKILL.md), [`cuphoton-run-transient-chain`](skills/cuphoton-run-transient-chain/SKILL.md), [`cuphoton-propagate-uncertainty`](skills/cuphoton-propagate-uncertainty/SKILL.md) |
 | **CUTLASS** | Help developers migrate CuTe DSL code across releases using official deprecation guidance. | [`cute-dsl-deprecation-migration`](skills/cute-dsl-deprecation-migration/SKILL.md) |
-| **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali-dynamic-mode`](skills/dali-dynamic-mode/SKILL.md) |
+| **DALI** | GPU-accelerated data loading and processing with NVIDIA DALI. | [`dali`](skills/dali/SKILL.md), [`dali-dynamic-mode`](skills/dali-dynamic-mode/SKILL.md), [`data-loading-bottleneck`](skills/data-loading-bottleneck/SKILL.md) |
 | **DAQIRI** | Guide DAQIRI setup, configuration, troubleshooting, and first benchmarks. | [`daqiri-onboarding`](skills/daqiri-onboarding/SKILL.md) |
 | **DeepStream** | Agentic skills for guided DeepStream development. | [`amc-run-rtsp-calibration`](skills/amc-run-rtsp-calibration/SKILL.md), [`amc-run-sample-calibration`](skills/amc-run-sample-calibration/SKILL.md), [`amc-run-video-calibration`](skills/amc-run-video-calibration/SKILL.md), [`amc-setup-calibration-stack`](skills/amc-setup-calibration-stack/SKILL.md), [`deepstream-dev`](skills/deepstream-dev/SKILL.md), [`deepstream-generate-pipeline`](skills/deepstream-generate-pipeline/SKILL.md), [`deepstream-import-vision-model`](skills/deepstream-import-vision-model/SKILL.md), [`deepstream-profile-pipeline`](skills/deepstream-profile-pipeline/SKILL.md), [`deepstream-run-mv3dt`](skills/deepstream-run-mv3dt/SKILL.md), [`deepstream-sop`](skills/deepstream-sop/SKILL.md), [`rtvi-cv-customize-model`](skills/rtvi-cv-customize-model/SKILL.md), [`rtvi-cv-scaffold-vss-service`](skills/rtvi-cv-scaffold-vss-service/SKILL.md), [`rtvi-vlm-customize-model`](skills/rtvi-vlm-customize-model/SKILL.md) |
 | **DGX Spark Skills** | Agent guidance for DGX Spark and related GB10 system identification, troubleshooting, updates, playbooks, NVIDIA Sync, diagnostics, and support. | [`dgx-spark-skills`](skills/dgx-spark-skills/SKILL.md) |

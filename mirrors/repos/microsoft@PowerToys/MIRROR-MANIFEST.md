@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `microsoft/PowerToys` — 26 default patterns, 11 followed patterns, 64 file(s) materialized.
+Mirror of `microsoft/PowerToys` — 26 default patterns, 11 followed patterns, 65 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `microsoft/PowerToys` — 26 default patterns, 11 followed patterns, 6
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 11 |
-| Files         | 64 |
+| Files         | 65 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -88,51 +88,52 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | ✓ | [`.github/prompts/fix-spelling.prompt.md`](.github/prompts/fix-spelling.prompt.md) |
 | 18 | ✓ | [`.github/prompts/review-issue.prompt.md`](.github/prompts/review-issue.prompt.md) |
 | 19 | ✓ | [`.github/prompts/review-pr.prompt.md`](.github/prompts/review-pr.prompt.md) |
-| 20 | ✓ | [`.github/skills/powertoys-verification/SKILL.md`](.github/skills/powertoys-verification/SKILL.md) |
-| 21 | ✓ | [`.github/skills/release-note-generation/SKILL.md`](.github/skills/release-note-generation/SKILL.md) |
-| 22 | ✓ | [`.github/skills/ui-tests-local-vm/SKILL.md`](.github/skills/ui-tests-local-vm/SKILL.md) |
-| 23 | ✓ | [`.github/skills/ui-tests-maintenance/SKILL.md`](.github/skills/ui-tests-maintenance/SKILL.md) |
-| 24 | ✓ | [`.github/skills/ui-tests-pipeline-ci/SKILL.md`](.github/skills/ui-tests-pipeline-ci/SKILL.md) |
-| 25 | ✓ | [`.github/skills/winmd-api-search/SKILL.md`](.github/skills/winmd-api-search/SKILL.md) |
-| 26 | ✓ | [`.github/skills/wpf-to-winui3-migration/SKILL.md`](.github/skills/wpf-to-winui3-migration/SKILL.md) |
-| 27 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 28 | ✓ | [`doc/devdocs/core/settings/communication-with-modules.md`](doc/devdocs/core/settings/communication-with-modules.md) |
-| 29 | ✓ | [`doc/devdocs/core/settings/compatibility-legacy-settings.md`](doc/devdocs/core/settings/compatibility-legacy-settings.md) |
-| 30 | ✓ | [`doc/devdocs/core/settings/dsc-configure.md`](doc/devdocs/core/settings/dsc-configure.md) |
-| 31 | ✓ | [`doc/devdocs/core/settings/gpo-integration.md`](doc/devdocs/core/settings/gpo-integration.md) |
-| 32 | ✓ | [`doc/devdocs/core/settings/hotkeycontrol.md`](doc/devdocs/core/settings/hotkeycontrol.md) |
-| 33 | ✓ | [`doc/devdocs/core/settings/project-overview.md`](doc/devdocs/core/settings/project-overview.md) |
-| 34 | ✓ | [`doc/devdocs/core/settings/runner-ipc.md`](doc/devdocs/core/settings/runner-ipc.md) |
-| 35 | ✓ | [`doc/devdocs/core/settings/settings-implementation.md`](doc/devdocs/core/settings/settings-implementation.md) |
-| 36 | ✓ | [`doc/devdocs/core/settings/settings-utilities.md`](doc/devdocs/core/settings/settings-utilities.md) |
-| 37 | ✓ | [`doc/devdocs/core/settings/telemetry.md`](doc/devdocs/core/settings/telemetry.md) |
-| 38 | ✓ | [`doc/devdocs/core/settings/ui-architecture.md`](doc/devdocs/core/settings/ui-architecture.md) |
-| 39 | ✓ | [`doc/devdocs/core/settings/viewmodels.md`](doc/devdocs/core/settings/viewmodels.md) |
-| 40 | ✓ | [`doc/devdocs/processes/gpo.md`](doc/devdocs/processes/gpo.md) |
-| 41 | ✓ | [`doc/devdocs/tools/bug-report-tool.md`](doc/devdocs/tools/bug-report-tool.md) |
-| 42 | ✓ | [`doc/devdocs/tools/build-tools.md`](doc/devdocs/tools/build-tools.md) |
-| 43 | ✓ | [`doc/devdocs/tools/monitor-info-report.md`](doc/devdocs/tools/monitor-info-report.md) |
-| 44 | ✓ | [`doc/devdocs/tools/styles-report-tool.md`](doc/devdocs/tools/styles-report-tool.md) |
-| 45 | ✓ | [`doc/devdocs/tools/verification-scripts.md`](doc/devdocs/tools/verification-scripts.md) |
-| 46 | ✓ | [`doc/devdocs/tools/winappcli-sandbox-feedback.md`](doc/devdocs/tools/winappcli-sandbox-feedback.md) |
-| 47 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/copilot-instructions.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/copilot-instructions.md) |
-| 48 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-adaptive-card-form/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-adaptive-card-form/SKILL.md) |
-| 49 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md) |
-| 50 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md) |
-| 51 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-fallback-commands/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-fallback-commands/SKILL.md) |
-| 52 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/publish-extension/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/publish-extension/SKILL.md) |
-| 53 | ✓ | [`tools/project_template/README.md`](tools/project_template/README.md) |
-| 54 | → | [`doc/devdocs/core/architecture.md`](doc/devdocs/core/architecture.md) |
-| 55 | → | [`doc/devdocs/core/runner.md`](doc/devdocs/core/runner.md) |
-| 56 | → | [`doc/devdocs/core/settings/readme.md`](doc/devdocs/core/settings/readme.md) |
-| 57 | → | [`doc/devdocs/development/guidelines.md`](doc/devdocs/development/guidelines.md) |
-| 58 | → | [`doc/devdocs/development/logging.md`](doc/devdocs/development/logging.md) |
-| 59 | → | [`doc/devdocs/development/style.md`](doc/devdocs/development/style.md) |
-| 60 | → | [`doc/devdocs/development/ui-tests.md`](doc/devdocs/development/ui-tests.md) |
-| 61 | → | [`doc/devdocs/modules/interface.md`](doc/devdocs/modules/interface.md) |
-| 62 | → | [`doc/devdocs/tools/fuzzingtesting.md`](doc/devdocs/tools/fuzzingtesting.md) |
-| 63 | → | [`doc/devdocs/tools/readme.md`](doc/devdocs/tools/readme.md) |
-| 64 | → | [`tools/build/BUILD-GUIDELINES.md`](tools/build/BUILD-GUIDELINES.md) |
+| 20 | ✓ | [`.github/skills/partner-center-release/SKILL.md`](.github/skills/partner-center-release/SKILL.md) |
+| 21 | ✓ | [`.github/skills/powertoys-verification/SKILL.md`](.github/skills/powertoys-verification/SKILL.md) |
+| 22 | ✓ | [`.github/skills/release-note-generation/SKILL.md`](.github/skills/release-note-generation/SKILL.md) |
+| 23 | ✓ | [`.github/skills/ui-tests-local-vm/SKILL.md`](.github/skills/ui-tests-local-vm/SKILL.md) |
+| 24 | ✓ | [`.github/skills/ui-tests-maintenance/SKILL.md`](.github/skills/ui-tests-maintenance/SKILL.md) |
+| 25 | ✓ | [`.github/skills/ui-tests-pipeline-ci/SKILL.md`](.github/skills/ui-tests-pipeline-ci/SKILL.md) |
+| 26 | ✓ | [`.github/skills/winmd-api-search/SKILL.md`](.github/skills/winmd-api-search/SKILL.md) |
+| 27 | ✓ | [`.github/skills/wpf-to-winui3-migration/SKILL.md`](.github/skills/wpf-to-winui3-migration/SKILL.md) |
+| 28 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 29 | ✓ | [`doc/devdocs/core/settings/communication-with-modules.md`](doc/devdocs/core/settings/communication-with-modules.md) |
+| 30 | ✓ | [`doc/devdocs/core/settings/compatibility-legacy-settings.md`](doc/devdocs/core/settings/compatibility-legacy-settings.md) |
+| 31 | ✓ | [`doc/devdocs/core/settings/dsc-configure.md`](doc/devdocs/core/settings/dsc-configure.md) |
+| 32 | ✓ | [`doc/devdocs/core/settings/gpo-integration.md`](doc/devdocs/core/settings/gpo-integration.md) |
+| 33 | ✓ | [`doc/devdocs/core/settings/hotkeycontrol.md`](doc/devdocs/core/settings/hotkeycontrol.md) |
+| 34 | ✓ | [`doc/devdocs/core/settings/project-overview.md`](doc/devdocs/core/settings/project-overview.md) |
+| 35 | ✓ | [`doc/devdocs/core/settings/runner-ipc.md`](doc/devdocs/core/settings/runner-ipc.md) |
+| 36 | ✓ | [`doc/devdocs/core/settings/settings-implementation.md`](doc/devdocs/core/settings/settings-implementation.md) |
+| 37 | ✓ | [`doc/devdocs/core/settings/settings-utilities.md`](doc/devdocs/core/settings/settings-utilities.md) |
+| 38 | ✓ | [`doc/devdocs/core/settings/telemetry.md`](doc/devdocs/core/settings/telemetry.md) |
+| 39 | ✓ | [`doc/devdocs/core/settings/ui-architecture.md`](doc/devdocs/core/settings/ui-architecture.md) |
+| 40 | ✓ | [`doc/devdocs/core/settings/viewmodels.md`](doc/devdocs/core/settings/viewmodels.md) |
+| 41 | ✓ | [`doc/devdocs/processes/gpo.md`](doc/devdocs/processes/gpo.md) |
+| 42 | ✓ | [`doc/devdocs/tools/bug-report-tool.md`](doc/devdocs/tools/bug-report-tool.md) |
+| 43 | ✓ | [`doc/devdocs/tools/build-tools.md`](doc/devdocs/tools/build-tools.md) |
+| 44 | ✓ | [`doc/devdocs/tools/monitor-info-report.md`](doc/devdocs/tools/monitor-info-report.md) |
+| 45 | ✓ | [`doc/devdocs/tools/styles-report-tool.md`](doc/devdocs/tools/styles-report-tool.md) |
+| 46 | ✓ | [`doc/devdocs/tools/verification-scripts.md`](doc/devdocs/tools/verification-scripts.md) |
+| 47 | ✓ | [`doc/devdocs/tools/winappcli-sandbox-feedback.md`](doc/devdocs/tools/winappcli-sandbox-feedback.md) |
+| 48 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/copilot-instructions.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/copilot-instructions.md) |
+| 49 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-adaptive-card-form/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-adaptive-card-form/SKILL.md) |
+| 50 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-dock-band/SKILL.md) |
+| 51 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-extension-settings/SKILL.md) |
+| 52 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-fallback-commands/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/add-fallback-commands/SKILL.md) |
+| 53 | ✓ | [`src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/publish-extension/SKILL.md`](src/modules/cmdpal/ExtensionTemplate/TemplateCmdPalExtension/.github/skills/publish-extension/SKILL.md) |
+| 54 | ✓ | [`tools/project_template/README.md`](tools/project_template/README.md) |
+| 55 | → | [`doc/devdocs/core/architecture.md`](doc/devdocs/core/architecture.md) |
+| 56 | → | [`doc/devdocs/core/runner.md`](doc/devdocs/core/runner.md) |
+| 57 | → | [`doc/devdocs/core/settings/readme.md`](doc/devdocs/core/settings/readme.md) |
+| 58 | → | [`doc/devdocs/development/guidelines.md`](doc/devdocs/development/guidelines.md) |
+| 59 | → | [`doc/devdocs/development/logging.md`](doc/devdocs/development/logging.md) |
+| 60 | → | [`doc/devdocs/development/style.md`](doc/devdocs/development/style.md) |
+| 61 | → | [`doc/devdocs/development/ui-tests.md`](doc/devdocs/development/ui-tests.md) |
+| 62 | → | [`doc/devdocs/modules/interface.md`](doc/devdocs/modules/interface.md) |
+| 63 | → | [`doc/devdocs/tools/fuzzingtesting.md`](doc/devdocs/tools/fuzzingtesting.md) |
+| 64 | → | [`doc/devdocs/tools/readme.md`](doc/devdocs/tools/readme.md) |
+| 65 | → | [`tools/build/BUILD-GUIDELINES.md`](tools/build/BUILD-GUIDELINES.md) |
 
 ---
 

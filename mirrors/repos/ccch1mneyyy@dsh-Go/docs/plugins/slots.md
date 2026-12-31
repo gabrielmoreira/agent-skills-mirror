@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | `composer.actions` | 输入框上方的胶囊行，和用户在 ui.json 里写的胶囊同一行 | `id`、`label`、`icon?`、`effect?` | 2 | `label` 10 字 | 有 `effect` → App 直接执行；没有 → invoke `on(id)` |
 | `message.actions` | 助手/用户消息菜单与消息选词工具栏，按插件分组，组名是插件 `title` | 同上 | 2 | `label` 12 字 | 同上 |
-| `composer.strip` | 输入框上方一行；生成回复时让位；多个插件轮流 | `id`、`icon?`、`text?`、`panel?` | 1 | `text` 24 字 | 有 `panel` → 打开它；否则 invoke `on(id)` |
+| `composer.strip` | 输入框上方一行，多个插件轮流。普通对话生成回复时可滑动卡片组查看 | `id`、`icon?`、`text?`、`panel?` | 1 | `text` 60 字 | 有 `panel` → 打开它；否则 invoke `on(id)` |
 | `panels` | 对话详情页「插件」页签、全部功能、聊天页面板 | `id`、`title`、`icon?`、`placement?`、`view?` | 4 | `title` 16 字 | 视图里的按钮、行、选项 → invoke |
 
 工具卡（`presentationMeta`）不占插槽，不需要清单，见[快速开始](quickstart.md)。

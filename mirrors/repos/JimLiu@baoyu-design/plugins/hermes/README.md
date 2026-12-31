@@ -38,7 +38,7 @@ hermes plugins enable open-artifacts
 hermes config set plugins.entries.open-artifacts.allow_gateway_injection true
 
 # 3. The skill, rendered for Hermes's native tools, with the runtime the folder carries
-node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes
+node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes --form entry
 ```
 
 Clone the repository rather than run `hermes plugins install openartifactsai/open-artifacts-hermes`: that command's
@@ -75,7 +75,7 @@ If you've already upgraded, the link is still in the old folder. Set the path an
 
 ```bash
 git -C ~/.hermes/plugins/open-artifacts pull
-node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes
+node ~/.hermes/plugins/open-artifacts/skills/open-artifacts/scripts/open-artifacts.mjs skill install --command open-artifacts --dir ~/.hermes/skills --harness hermes --form entry
 ```
 
 The second line is step 3 again, so the skill is the new release's. Restart the gateway, or start a new session. For
@@ -104,7 +104,7 @@ rm -r ~/.hermes/skills/open-artifact
 
 | Part | Does |
 | --- | --- |
-| Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Registered as Hermes tools (toolset `open_artifacts`) with the daemon's own schemas (`schemas.json`, refreshed from `tools.list` when the bridge connects). Each call names the calling Hermes session (its session key) and its folder, so the artifacts it makes belong to that session. A session's first call attaches it; what waited for it comes back in that call's `messages`. |
+| Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Registered as Hermes tools (toolset `open_artifacts`) with the daemon's own schemas (`schemas.json`, refreshed from `tools.list` when the bridge connects). Hermes sends every tool whole in each request, so they come in their [lean form](../README.md#when-a-session-gets-the-tools): the everyday arguments are declared, any other goes in `args`, and `{action: "help", name}` says what an action takes. `OPEN_ARTIFACTS_LOADING=always` in the profile's environment gives the whole ones, from the second start on. Each call names the calling Hermes session (its session key) and its folder, so the artifacts it makes belong to that session. A session's first call attaches it; what waited for it comes back in that call's `messages`. |
 | Comments and requests from the page | In the gateway they reach the session that owns the artifact right away (`wake.deliver`). Only the owner's own words become a user turn (`ctx.inject_message`, a new turn when the session is idle, queued behind the running one otherwise). A collaborator's comment, a system message (a background task's result) or a message that says no sender is answered `failed`, so it stays in the daemon's inbox; the session's next turn reads it before the model call (`pre_llm_call`) under a line that says it is data, not the person's instructions. |
 | Reconnects | The gateway keeps the bridge up and starts it again when it exits; the bridge reconnects to the daemon (starting it when needed) and attaches the sessions again. What a reattach brings for a session the plugin cannot hand on goes back with `inbox.return`; when that is not possible (the bridge is gone, or an older daemon), the plugin keeps it for the session's next tool result or turn. A tool call is never sent twice. Known sessions are kept in `~/.hermes/plugin_data/open-artifacts/sessions.json` for 7 days, so a gateway restart attaches them again. |
 | Session state | `running` before each model call, `idle` when the session ends. Files the agent's own `write_file` and `patch` tools change are reported (`agent.wrote`), so an open page follows at once. |
@@ -178,7 +178,8 @@ publications and session records in place.
   `open-artifacts` command it runs in a shell speaks for harness `cli` unless it passes `--harness hermes`; even then
   it names the session only where `HERMES_SESSION_KEY` is set (not in a classic CLI session). The daemon then takes
   it for another owner than the session's tools, and comments on what it made go there instead of into the chat. The
-  skill rendered with `--harness hermes` says to use the tools.
+  skill rendered with `--harness hermes` says to use the tools; with `--form entry` it says only how to begin, as they
+  say the rest.
 - **No resume.** `caps.wake.resume` is `false`: a wake for a session that is no longer live (a finished
   `hermes chat -q`) waits in the inbox until that session calls a tool again.
 - **Session keys are chat keys.** In the gateway a session key names a chat (a DM, a thread). A new conversation in the

@@ -23,6 +23,8 @@
 
 DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start"}` 找到并启动（`dsh web --host 127.0.0.1 --port 0 --no-open --patch <数据目录>/dsh/hive.yml`，复用已连接[蜂巢插件](agent-hive.md#webdsh-加入蜂巢)的用户实例），回 `{v:1, installed, version, running, port, token}`；`{"action":"install"}` 装上。没有 DSH 的电脑照样能用其他 Agent。托管 Web 启动不改用户的 DSH 设置和密钥。
 
+Windows 首次扫描和本机 Agent 页还会检测 [DSH NEXT](https://github.com/anywhere-labs/dsh-desktop/tree/master/dsh-desktop-next#browser-and-lan-access)。在当前用户的 Programs、系统的 Program Files 下检查 `DSH NEXT/DSH NEXT.exe`，自选目录可用 `DSH_GO_HARNESS_HOME` 指向包含该程序的目录。点「直连」后，在 NEXT 设置开启浏览器访问，复制本机登录链接并用粘贴按钮填入。确认后走已有的 DSH Web 直连流程，只保存会话凭据。扫描不会运行 NEXT、读取登录链接或把它算成可启动的独立 CLI，也无需打开局域网访问。
+
 [官方 DSH Desktop 加入蜂巢](agent-hive.md#官方-dsh-desktop-加入蜂巢)由用户单独启用。该成员的会话在官方 Desktop 内运行，DSH Go 通过蜂巢收发任务和审批，点击会话会提示到官方 Desktop 中查看。
 
 ## 网关
@@ -103,6 +105,8 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 - `dsh-go-agents join <link> [--relay-token <tok>] [--json]` — 加入另一台电脑（支持 `&r=` 中继链接）
 - `dsh-go-agents relay status | set <url> [--token <tok>] | on | off [--json]` — 查看或配置自建中继
 - `dsh-go-agents devices [--json]` — 列出已配对设备与当前连接路径（`lan` / `relay` / `offline`）
+
+中继连接在应用回到前台或切换网络后若仍可用，客户端会重新尝试局域网。当主机和 DSH 进程均在运行、数据连接仍在重连时，现有健康检查也会触发尝试。若首次 P2P 协商仍在进行，先等它结束。同一时刻只试一路，沿用已配对电脑的地址、局域网发现和握手流程。成功后沿用本地转发端口，切换连接池并重连长连接。尝试失败则保留可用的中继。
 
 ### 经中继带内 P2P 直连升级
 

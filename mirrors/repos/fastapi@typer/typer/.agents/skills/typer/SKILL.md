@@ -209,7 +209,19 @@ python main.py --user Rick --user Morty --user Summer
 
 Use `list[str]` or `tuple[str, ...]` to keep the order and duplicates. Use `set[str]` for unique values or `frozenset[str]` for an immutable set. These types also work for positional arguments.
 
-With `tuple[str, str]`, you pass two values each time you use the option, as in `--user Rick Morty`.
+Use `tuple[str, int]` to pass two values with one option, as in `--user Rick 50`. Use `list[tuple[str, int]]` to repeat that option, as in `--user Rick 50 --user Morty 3`.
+
+## Numeric validation
+
+Use `ge` and `le` for inclusive limits and `gt` and `lt` for exclusive limits in `typer.Argument()` and `typer.Option()`. Typer shows these limits in `--help`.
+
+Only use `clamp=True` with inclusive limits.
+
+## String and collection validation
+
+Use `min_length`, `max_length` and `pattern` in `typer.Argument()` and `typer.Option()` to validate strings.
+
+For collections, `min_length` and `max_length` validate the number of items. To validate each item, use Pydantic's `Field()` inside `Annotated`, for example `list[Annotated[str, Field(min_length=3)]]`.
 
 ## Rich
 

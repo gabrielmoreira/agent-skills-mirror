@@ -55,13 +55,29 @@ omp plugin install npm:omp-open-artifacts
 | --- | --- |
 | Tools `Artifact`, `ArtifactData`, `ArtifactComments` | Registered as OMP tools with the daemon's own schemas, `essential` so they stay in the top-level tool list. Each call names the OMP session, so the artifacts it makes belong to that session. A daemon error fails the call, and its text keeps everything the daemon said (a conflict's current files included). Esc stops waiting for a call; nothing else times a call out. |
 | Comments and requests from the page | They reach the session that owns the artifact right away. Your own words become a user message: a new turn when OMP is idle, steered into the running turn otherwise. A collaborator's comment or a system message (a background task's result) becomes an `open-artifacts` custom message that the model reads and that is never taken for your words; it wakes an idle OMP the same way. What was sent while the session was closed comes when you open it again (`omp --resume`). |
-| System prompt | The always-on Open Artifacts prompt, added on `before_agent_start` to the system prompt OMP sends. |
-| Skill `open-artifacts` | Rendered for OMP (native tools, pages in the computer's browser) into this package's `skills/` folder, which OMP scans as an extension package; an installed copy rewrites it with the installed types once the daemon answers (a source checkout keeps the tracked file). `/skill:open-artifacts` loads it. |
+| System prompt | The always-on Open Artifacts prompt, added on `before_agent_start` to the system prompt OMP sends: a short one until the session has the tools ([below](#when-a-session-gets-the-tools)). A session without the artifact tools gets none; one with some of them reads only about those. |
+| Skill `open-artifacts` | Rendered for OMP (native tools, pages in the computer's browser) into this package's `skills/` folder, which OMP scans as an extension package; an installed copy rewrites it with the installed types once the daemon answers (a source checkout keeps the tracked file). It says how to begin; the tools say the rest. `/skill:open-artifacts` loads it. |
 | Command `/open-artifacts <type or template> <what to make>` | Sends the skill and your request as one user message, with the installed types, then the templates, as completions. OMP sends a message without expanding `/skill:`, so the command carries the skill text itself. |
 | Session state | `running` while OMP works and `idle` when it has settled, so pages say whether the agent is busy. A loop stop inside a run (OMP's `willContinue`) stays `running`. Files OMP's own `write` and `edit` tools change are reported (`agent.wrote`), so an open page follows at once. |
 
 OMP has no page view of its own: `Artifact {action: "open"}` opens the page in the computer's browser, and the agent
 gives you its `view_url` too.
+
+## When a session gets the tools
+
+The three tools and their instructions are about 20,000 characters, in every request. So a session starts with about
+1,000: what Open Artifacts is, when something belongs in an artifact, and one small tool, `open_artifacts`, which the
+model calls to get the rest. `/open-artifacts`, an `open-artifacts://` address and a comment or request from a page bring
+them without that call, in the same request. Once a session has them it keeps them, also with `/resume` and `/fork`; the
+extension notes it in the session with an `open-artifacts.tools` entry the model does not see. `/new` starts without them
+again. When the model makes the call itself, that is one more request, and the instructions are in the call's answer. A model that
+takes no new tools in the middle of a session then reads what it had cached of it again, once.
+
+To give every session the tools from its start, with their whole texts (about 28,800 characters), set
+`OPEN_ARTIFACTS_LOADING=always` in the environment OMP starts in, or
+`loading: 'always'` when your own extension calls `openArtifacts()`
+([all the plugins](../README.md#when-a-session-gets-the-tools)). A tool list that names the artifact tools
+(`--tools`, an agent's own) gives them from the start too, as does an OMP whose extensions cannot add tools later.
 
 ## Pages that ask a model
 

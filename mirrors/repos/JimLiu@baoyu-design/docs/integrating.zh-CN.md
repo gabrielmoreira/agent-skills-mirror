@@ -355,7 +355,7 @@ const oa = await createHarness({
 人通过输入命令来要一个作品。默认是 `/open-artifacts <类型或模板> <要做什么>`；你的应用可以用自己的命令名，写在 `commands`（`createHarness({ commands: ['artifact'] })`）或 profile 里。
 
 - `installSkill({ dir, agentName, tools, opens })` 写出按你的 harness 渲染的 skill，和 `skill install` 一样，并在运行时更新改变它之后重写。见 [`examples/harness-node/skill.mjs`](../examples/harness-node/skill.mjs)。
-- `form` 决定 Agent 动手前要读多少。`full`（默认）是整份 skill，带全部内置类型时约 37,000 个字符。`entry` 约 3,000 个字符：只讲你的 Agent 怎样调用工具，并让它去调用 `quickstart`；步骤由 `quickstart` 的结果带来，之后只会读到它要做的那一种类型的说明。**你的 Agent 有工具时**（`tools: "mcp"` 或 `"native"`），用 `form: "entry"`，并把 `skill.prompt` 放进它的系统提示词：这段短文字讲什么时候该做作品、产出放在哪里、怎样处理评论。Agent 只有命令行时仍用 `full`。`form` 可以传给 `renderSkill`、`installSkill`、`localSkill`、`keepSkillInstalled` 或 `skill.get`；命令行上是 `skill render --form entry`。
+- `form` 决定 Agent 动手前要读多少。`full`（默认）是整份 skill，约 26,000 个字符。`entry` 不超过 4,000 个字符：只讲你的 Agent 怎样调用工具，并让它去调用 `quickstart`；步骤由 `quickstart` 的结果带来，之后只会读到它要做的那一种类型的说明。**你的 Agent 有工具时**（`tools: "mcp"` 或 `"native"`），用 `form: "entry"`，并把 `skill.prompt` 放进它的系统提示词：这段短文字讲什么时候该做作品、产出放在哪里、怎样处理评论。你有些会话的工具更少时（机器人、限制了工具的子 Agent），先用 `@openartifactsai/protocol` 的 `sessionPrompt(skill.prompt, (name) => <这个会话有没有这个工具>)` 过一遍：三个工具都没有的会话得到空文本，其余的不会提到会话没有的工具。你的应用能给运行中的会话加工具时，会话开始可以不带它们：先给 `onDemandPrompt(skill.prompt, "<你的一个小工具>")` 和这个小工具，等它被调用，或者来了一条需要作品工具的消息（`needsArtifactTools(text)`），再加上三个工具和 `skill.prompt`。`ENTRY_TOOL_DEFINITION` 和 `entryToolAnswer` 就是[我们自己的插件](../plugins/README.md#when-a-session-gets-the-tools)用的那个小工具。Agent 只有命令行时仍用 `full`。`form` 可以传给 `renderSkill`、`installSkill`、`localSkill`、`keepSkillInstalled` 或 `skill.get`；命令行上是 `skill render --form entry`。
 - `opens` 说明页面怎样到达人面前，因此决定 skill 里“展示给人”那一步怎么写。`installSkill`、`renderSkill`、`localSkill` 和 `keepSkillInstalled` 都接受它：
 
   | `opens` | skill 告诉 Agent | 适用于 |
@@ -420,7 +420,8 @@ daemon 通过 profile 认识每个 harness：标题、Agent 名字、层级、�
 | 用你应用的模型替页面调用模型 | [integrating/sampling.zh-CN.md](integrating/sampling.zh-CN.md) |
 | 自己写程序为作品生成语音、转写、图片、配乐、音效或视频（媒体来源） | [integrating/media.zh-CN.md](integrating/media.zh-CN.md) |
 | 用一份对应方式把 MCP 服务器的一个工具当作媒体来源 | [integrating/media.zh-CN.md#连接器里的工具](integrating/media.zh-CN.md#连接器里的工具) |
-| 自己写程序接收发送的文档：博客、wiki、邮件服务（发送目标） | [integrating/send-program.zh-CN.md](integrating/send-program.zh-CN.md) |
+| 自己写程序接收发送的文档：wiki、邮件服务、放文章的文件夹（发送目标） | [integrating/send-program.zh-CN.md](integrating/send-program.zh-CN.md) |
+| 给自己的博客或网站加一个接口，接收文档连同图片和视频（Micropub） | [integrating/blog-endpoint.zh-CN.md](integrating/blog-endpoint.zh-CN.md) |
 | 用你应用自己的模型为作品生成语音、转写、图片、配乐、音效或视频 | [integrating/media-adapter.zh-CN.md](integrating/media-adapter.zh-CN.md) |
 | 把你应用的 MCP 服务器借给页面 | [integrating/connectors.zh-CN.md](integrating/connectors.zh-CN.md) |
 | 不用 JavaScript 写的适配器 | [integrating/non-node.zh-CN.md](integrating/non-node.zh-CN.md) |
