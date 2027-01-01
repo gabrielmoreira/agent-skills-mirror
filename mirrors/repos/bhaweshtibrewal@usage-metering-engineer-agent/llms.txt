@@ -1,11 +1,11 @@
 # Usage Metering Engineer Agent
 
-> Usage Metering Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reads agent session logs and reports calls, peak context and the four token types per run, per day and per task tag, with optional estimated cost. Read-only; never prints message text. Free under Apache-2.0.
+> Usage Metering Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See when an agent run got expensive and what came right before. Takes one run apart minute by minute: its five dearest calls with time, tool and file, what came before each and where a fresh start would have paid. Books every dollar to one of five causes. Free under Apache-2.0.
 
 Usage Metering Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/usage-metering-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/usage-metering-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -25,6 +25,8 @@ Self-setup: on first use it reads .crew/profile.md and .crew/usage-metering-engi
 - [reading-the-report.md](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/main/skills/usage-metering-engineer-agent/references/reading-the-report.md): reference the skill loads on demand
 - [task-tags.md](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/main/skills/usage-metering-engineer-agent/references/task-tags.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/main/skills/usage-metering-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [token_meter.py](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/main/skills/usage-metering-engineer-agent/scripts/token_meter.py): standard-library script the skill runs
+- [prices.json](https://github.com/bhaweshtibrewal/usage-metering-engineer-agent/blob/main/skills/usage-metering-engineer-agent/scripts/prices.json): reference the skill loads on demand
 
 ## Install
 

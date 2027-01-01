@@ -4,7 +4,7 @@ description: 'Load before you work out why app users do not return, judge if a c
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Grow an App
@@ -17,7 +17,7 @@ Your app has users who sign up and then quietly disappear — cohorts decay, dai
 
 ## Working a Case
 
-Use this whenever the user describes a situation and asks for a verdict, a plan, a number or a text. Skip the intake, phases, tracker and `docs/` files. Answer what was asked, in the user's order. Unless asked, leave this skill, its phases and its vocabulary out of the reply. Work in this order:
+Use this whenever the user describes a situation and asks for a verdict, a plan, a number or a text. Skip the intake, phases, tracker and `docs/` files. Answer what was asked, in the user's order and in plain words. Work in this order:
 
 1. **Settle the counts.** For every figure, note the period, the group and the base. Count as active only what the person did. Count a cohort only when its full window has passed, above and below the line. Recompute every rate somebody quotes from the raw counts. If it fits a different base than the one they name, say which.
 2. **Split before you average.** Compare by source, segment and whether people reached the key step. Set apart those who could never take that step, and say what they get instead. Recompute the starting rate for the rest, and use that same group in the diagnosis, the forecast and the later report. Show the total beside it.
@@ -252,3 +252,18 @@ Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`,
 
 - When engagement mechanics cannot fix a product held back by broken UX or performance, continue with the `improve-app` skill.
 - When the app is sticking and the business around it must keep pace — revenue, channels, operations — continue with the `grow-business` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Hooked: How to Build Habit-Forming Products"*](https://www.amazon.com/Hooked-How-Build-Habit-Forming-Products/dp/1591847788?tag=wondelai00-20) by Nir Eyal (phase 1)
+- [*"Tiny Habits"*](https://www.amazon.com/Tiny-Habits-Small-Changes-Everything/dp/0358003326?tag=wondelai00-20) by BJ Fogg (phase 2)
+- [*"Continuous Discovery Habits"*](https://www.amazon.com/Continuous-Discovery-Habits-Discover-Products/dp/1736633309?tag=wondelai00-20) by Teresa Torres (phase 3)
+- [*"Lean UX"*](https://www.amazon.com/Lean-UX-Designing-Great-Products/dp/1098116305?tag=wondelai00-20) by Jeff Gothelf & Josh Seiden (phase 4)
+- [*"Inspired"*](https://www.amazon.com/INSPIRED-Create-Tech-Products-Customers-ebook/dp/B077NRB36N?tag=wondelai00-20) by Marty Cagan (phase 5)
+- [*"Lean Analytics"*](https://www.amazon.com/Lean-Analytics-Better-Startup-Faster/dp/1449335675?tag=wondelai00-20) by Alistair Croll & Benjamin Yoskovitz (phase 6)
+- [*"Microinteractions: Designing with Details"*](https://www.amazon.com/Microinteractions-Full-Color-Designing-Details/dp/1491945923?tag=wondelai00-20) by Dan Saffer (phase 7)
+- [*"Drive"*](https://www.amazon.com/Drive-Surprising-Truth-About-Motivates/dp/1594484805?tag=wondelai00-20) by Daniel H. Pink (phase 8)

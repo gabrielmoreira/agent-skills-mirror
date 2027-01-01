@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/content-writer-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/content-writer-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/content-writer-agent` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,8 +67,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`skills/content-writer-agent/references/research-and-sources.md`](skills/content-writer-agent/references/research-and-sources.md) |
 | 7 | ✓ | [`skills/content-writer-agent/references/self-check.md`](skills/content-writer-agent/references/self-check.md) |
 | 8 | ✓ | [`skills/content-writer-agent/references/worked-example.md`](skills/content-writer-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/content-writer-agent/scripts/quote_check.py`](skills/content-writer-agent/scripts/quote_check.py) |
-| 10 | ✓ | [`skills/content-writer-agent/SKILL.md`](skills/content-writer-agent/SKILL.md) |
+| 9 | ✓ | [`skills/content-writer-agent/scripts/number_check.py`](skills/content-writer-agent/scripts/number_check.py) |
+| 10 | ✓ | [`skills/content-writer-agent/scripts/quote_check.py`](skills/content-writer-agent/scripts/quote_check.py) |
+| 11 | ✓ | [`skills/content-writer-agent/SKILL.md`](skills/content-writer-agent/SKILL.md) |
 
 ---
 

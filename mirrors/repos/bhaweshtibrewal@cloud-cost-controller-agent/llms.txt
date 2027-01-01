@@ -1,11 +1,11 @@
 # Cloud Cost Controller Agent
 
-> Cloud Cost Controller Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reads how much of each free-plan allowance you have used (CI minutes, deploys per day and any metered count you add) and warns before a limit blocks you. Free under Apache-2.0.
+> Cloud Cost Controller Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know which free plan stops your app first and at how many visitors. Reads the project, finds the services (Netlify, Vercel, Cloudflare, Render, GitHub Actions, Supabase, Neon, Upstash, Resend) and says which plan stops first and at how many visits a month, with the provider's own sentence, link and date for each cap. Free under Apache-2.0.
 
 Cloud Cost Controller Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/cloud-cost-controller-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,16 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [first_wall.py](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/scripts/first_wall.py): script the skill runs
+- [walls.json](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/scripts/walls.json): script the skill runs
+- [limits_guard.py](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/scripts/limits_guard.py): script the skill runs
+- [meters.py](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/scripts/meters.py): script the skill runs
+- [meter-recipes.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/meter-recipes.md): reference the skill loads on demand
+- [setting-caps.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/setting-caps.md): reference the skill loads on demand
+- [pre-push-hook.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/pre-push-hook.md): reference the skill loads on demand
+- [when-it-alerts.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/when-it-alerts.md): reference the skill loads on demand
+- [spend-review.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/spend-review.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/cloud-cost-controller-agent/blob/main/skills/cloud-cost-controller-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

@@ -10,7 +10,7 @@ permalink: /en/skill-catalog/
 # Skill Catalog
 {: .no_toc }
 
-A comprehensive catalog of all 94 Claude Trading Skills organized by category. Badge indicators show API requirements at a glance.
+A comprehensive catalog of all 105 Claude Trading Skills organized by category. Badge indicators show API requirements at a glance.
 {: .fs-6 .fw-300 }
 
 > Use English skill names ("CANSLIM", "VCP", "FinViz", etc.) for best search results on this page.
@@ -46,6 +46,8 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 
 | Skill | Operational role | Standalone rationale |
 |---|---|---|
+| `ai-judgment-backtester` | `research_only` | — |
+| `ai-trade-opportunity-ranker` | `research_only` | — |
 | `backtest-expert` | `workflow_step` | — |
 | `blind-backtest-replication` | `research_only` | — |
 | `breadth-chart-analyst` | `standalone` | Directly analyzes user-supplied breadth charts without a workflow handoff. |
@@ -56,7 +58,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | `cot-contrarian-detector` | `workflow_step` | — |
 | `cross-sectional-edge-miner` | `research_only` | — |
 | `crypto-regime-analyzer` | `standalone` | Provides an independent crypto regime assessment on demand. |
-| `data-quality-checker` | `standalone` | Runs directly against a document before publication or review. |
+| `data-quality-checker` | `standalone` | Checks documents or compares dated equity panels offline. |
 | `dividend-growth-pullback-screener` | `workflow_step` | — |
 | `dividend-growth-ranker` | `standalone` | Ranks an explicitly dated universe and dividend snapshot on demand using the fixed G1 research rules. |
 | `downtrend-duration-analyzer` | `research_only` | — |
@@ -78,12 +80,14 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | `exposure-coach` | `workflow_step` | — |
 | `failed-rally-screener` | `research_only` | — |
 | `finviz-screener` | `standalone` | Builds a screener URL directly from a user's standalone screening request. |
-| `forward-test-designer` | `research_only` | — |
+| `forward-test-designer` | `workflow_step` | — |
 | `ftd-detector` | `standalone` | Runs an independent follow-through-day assessment when requested. |
 | `futures-position-sizer` | `workflow_step` | — |
 | `fxmacrodata-calendar` | `standalone` | Fetches official macro calendar data directly for event-risk planning. |
+| `genetic-strategy-search` | `research_only` | — |
 | `ibd-distribution-day-monitor` | `standalone` | Runs an independent distribution-day risk assessment for QQQ or SPY. |
 | `institutional-flow-tracker` | `standalone` | Produces an independent institutional ownership and flow assessment on demand. |
+| `intraday-market-state-builder` | `research_only` | — |
 | `japan-trader-tax-guide` | `standalone` | Educational Japan tax-planning reference for solo traders holding US stocks; no workflow handoff or broker execution. |
 | `kanchi-dividend-review-monitor` | `workflow_step` | — |
 | `kanchi-dividend-sop` | `workflow_step` | — |
@@ -101,12 +105,15 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | `pair-trade-screener` | `standalone` | Screens and analyzes pair-trade candidates as a self-contained tool. |
 | `parabolic-short-trade-planner` | `standalone` | Runs its own screening and conditional short-planning lifecycle. |
 | `pead-screener` | `workflow_step` | — |
+| `portfolio-complement-search` | `research_only` | — |
+| `portfolio-ledger-reconciler` | `research_only` | — |
 | `portfolio-manager` | `workflow_step` | — |
 | `position-sizer` | `workflow_step` | — |
 | `pre-trade-discipline-gate` | `workflow_step` | — |
 | `quant-method-selector` | `research_only` | — |
 | `rebound-episode-analyzer` | `research_only` | — |
 | `relative-strength-ranker` | `standalone` | Ranks an explicitly dated complete universe on demand before optional setup screening. |
+| `research-sequence-runner` | `research_only` | — |
 | `residual-edge-analyzer` | `research_only` | — |
 | `scenario-analyzer` | `workflow_step` | — |
 | `sector-analyst` | `workflow_step` | — |
@@ -115,6 +122,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | `skill-idea-miner` | `internal_component` | — |
 | `skill-integration-tester` | `standalone` | Validates selected skill handoffs directly as a repository maintenance tool. |
 | `stanley-druckenmiller-investment` | `workflow_step` | — |
+| `start-date-risk-analyzer` | `research_only` | — |
 | `stockbee-20pct-study` | `workflow_step` | — |
 | `stockbee-episodic-pivot-analyzer` | `workflow_step` | — |
 | `stockbee-exhaustion-hammer-screener` | `workflow_step` | — |
@@ -123,14 +131,17 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | `strategy-ablation-analyzer` | `research_only` | — |
 | `strategy-pivot-designer` | `research_only` | — |
 | `strategy-portfolio-analyzer` | `research_only` | — |
-| `strategy-research-journal` | `research_only` | — |
+| `strategy-research-journal` | `workflow_step` | — |
+| `strategy-robustness-tester` | `research_only` | — |
+| `strategy-signal-library` | `research_only` | — |
 | `technical-analyst` | `workflow_step` | — |
 | `theme-detector` | `workflow_step` | — |
 | `trade-hypothesis-ideator` | `workflow_step` | — |
 | `trade-performance-coach` | `workflow_step` | — |
+| `trade-signal-monitor` | `research_only` | — |
 | `trader-memory-core` | `workflow_step` | — |
 | `trading-skills-navigator` | `standalone` | Acts as the direct user on-ramp that recommends, but does not join, workflows. |
-| `trading-strategy-auditor` | `research_only` | — |
+| `trading-strategy-auditor` | `workflow_step` | — |
 | `uptrend-analyzer` | `workflow_step` | — |
 | `us-market-bubble-detector` | `standalone` | Produces an independent market bubble-risk assessment on demand. |
 | `us-stock-analysis` | `standalone` | Produces a self-contained research report for a requested US equity. |
@@ -204,6 +215,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | **Stanley Druckenmiller Investment** | Encodes Druckenmiller's macro positioning philosophy: liquidity analysis, asymmetric risk/reward, conviction sizing, and loss-cutting discipline | <span class="badge badge-free">No API</span> |
 | **Strategy Pivot Designer** | Detects backtest stagnation and generates structurally different pivot proposals. 4 deterministic triggers, 3 pivot techniques across 8 strategy archetypes | <span class="badge badge-free">No API</span> |
 | **[Strategy Portfolio Analyzer]({{ '/en/skills/strategy-portfolio-analyzer/' | relative_url }})** | Compares explicit, fully funded, long-only allocations of one capital across strategies: a candidate funded from named sources, same-capital cash and passive alternatives, leave-one-out and a fixed grid. Reports returns-based and holdings-based redundancy separately, risk contributions, signed metric differences, crisis benefit versus normal-period drag and limit breaches. Never optimizes weights or authorizes trading. Beta. Exports one A10 pair for the auditor; the journal export arrives later | <span class="badge badge-free">No API</span> |
+| **[Portfolio Complement Search]({{ '/en/skills/portfolio-complement-search/' | relative_url }})** | Compare adding one strategy at a time with keeping the original portfolio, holding cash or funding a passive alternative. See which combinations of candidate, funding source and weight reduced drawdown or improved Sharpe after costs, and why others were excluded. Experimental. | <span class="badge badge-free">No API</span> |
 
 ---
 
@@ -219,7 +231,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | **[Weekly Performance Digest]({{ '/en/skills/weekly-performance-digest/' | relative_url }})** | Aggregate the week's closed trades into win rate, expectancy, profit factor, R-multiple, and MAE/MFE, with win/loss pattern analysis by source skill, exit reason, thesis type, sector, and mechanism. Pure local calculation | <span class="badge badge-free">No API</span> |
 | **[Position Sizer]({{ '/en/skills/position-sizer/' | relative_url }})** | Risk-based position sizing using Fixed Fractional, ATR-based, and Kelly Criterion methods. Portfolio constraints (max position %, max sector %). Works offline | <span class="badge badge-free">No API</span> |
 | **[Futures Position Sizer]({{ '/en/skills/futures-position-sizer/' | relative_url }})** | Contract-based futures position sizing from direction/entry/stop using a verified 23-market contract-spec table (multiplier, tick size, tick value). Explicit flags or contrarian-setup-gate READY_FOR_PLAN handoff. Beta. Works offline | <span class="badge badge-free">No API</span> |
-| **[Volatility Target Sizer]({{ '/en/skills/volatility-target-sizer/' | relative_url }})** | Volatility-targeted holding weight and trade quantity from a user-supplied price CSV, with a user-chosen cap, no-trade band, optional trend multiplier, and a fixed-weight portfolio mode. Sizing arithmetic only; every parameter is a user input. Pure local calculation | <span class="badge badge-free">No API</span> |
+| **[Volatility Target Sizer]({{ '/en/skills/volatility-target-sizer/' | relative_url }})** | Calculates holding weights and trade quantities for one asset or a fixed-weight portfolio from local CSVs. A research-only mode uses benchmark volatility for increases and strategy volatility for cuts | <span class="badge badge-free">No API</span> |
 | **[Breakout Trade Planner]({{ '/en/skills/breakout-trade-planner/' | relative_url }})** | Generates Minervini-style breakout trade plans from VCP screener output. Worst-case entry Gate, stop-limit bracket templates (pre_place / post_confirm), portfolio heat management | <span class="badge badge-free">No API</span> |
 | **[VCP Intraday Entry]({{ '/en/skills/vcp-intraday-entry/' | relative_url }})** | Checks a frozen daily VCP plan against completed US 5-minute bars and same-slot relative volume (close above pivot, upper 40% of range, RVOL >= 1.5x). Offline signal, replay and alert-only live modes; never submits orders. Beta | <span class="badge badge-free">No API</span> |
 | **[Parabolic Short Trade Planner]({{ '/en/skills/parabolic-short-trade-planner/' | relative_url }})** | Daily Parabolic Short screener (5-factor weighted score) plus pre-market plan generator that emits three conditional triggers per candidate (5-min ORL break, first red 5-min, VWAP fail). Alpaca ETB-only short check via `requests` (no SDK), SEC Rule 201 SSR tracker, blocking vs advisory manual confirmation reasons | <span class="badge badge-api">FMP Required</span> <span class="badge badge-optional">Alpaca Optional</span> |
@@ -256,6 +268,10 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | **Edge Pipeline Orchestrator** | Orchestrates the full edge research pipeline end-to-end with review-revision feedback loop (max 2 iterations). Supports resume, review-only, and dry-run modes | <span class="badge badge-free">No API</span> |
 | **[Edge Signal Aggregator]({{ '/en/skills/edge-signal-aggregator/' | relative_url }})** | Aggregates outputs from edge-candidate-agent, theme-detector, sector-analyst, and institutional-flow-tracker with configurable weighting, deduplication, and contradiction handling into a ranked conviction dashboard | <span class="badge badge-free">No API</span> |
 | **[Signal Postmortem]({{ '/en/skills/signal-postmortem/' | relative_url }})** | Records and analyzes post-trade outcomes for signals generated by edge pipeline and screeners. Classifies outcomes (true positive, false positive, regime mismatch), generates weight feedback for edge-signal-aggregator and skill improvement backlog entries | <span class="badge badge-optional">FMP Optional</span> |
+| **[Intraday Market State Builder]({{ '/en/skills/intraday-market-state-builder/' | relative_url }})** | Replay a watchlist at a chosen time using only observations already received. Inspect price, volume and data quality for each symbol. | <span class="badge badge-free">No API</span> |
+| **[AI Judgment Backtester]({{ '/en/skills/ai-judgment-backtester/' | relative_url }})** | Compare intraday selections and timing after costs across the original rules, a feature-only ranking and recorded AI judgments. | <span class="badge badge-free">No API</span> |
+| **[AI Trade Opportunity Ranker]({{ '/en/skills/ai-trade-opportunity-ranker/' | relative_url }})** | Compare a watchlist or shortlist across four intraday setups. See who moved into or out of each review list and which results are missing. | <span class="badge badge-free">No API</span> <span class="badge badge-optional">Jev Optional</span> |
+| **[Trade Signal Monitor]({{ '/en/skills/trade-signal-monitor/' | relative_url }})** | Keep symbols in watchlist order and track new, persistent and expired candidates separately for each intraday setup. | <span class="badge badge-free">No API</span> |
 | **[Rebound Episode Analyzer]({{ '/en/skills/rebound-episode-analyzer/' | relative_url }})** | Group repeat signals within each decline. Compare initial entries with add-ons under one capital limit and export completed recovery periods. | <span class="badge badge-free">No API</span> |
 | **[Residual Edge Analyzer]({{ '/en/skills/residual-edge-analyzer/' | relative_url }})** | Separates a strategy return series into declared baseline exposure and residual edge via OLS attribution with HAC inference, rolling stability, alternate-baseline sensitivity, and regime breakdowns. Answers whether returns contain alpha independent of market, momentum, or sector exposure | <span class="badge badge-free">No API</span> |
 | **[Cross-Sectional Edge Miner]({{ '/en/skills/cross-sectional-edge-miner/' | relative_url }})** | Compare three stock rankings against simple momentum using historical cohorts, rank IC and cost stresses | <span class="badge badge-free">No API</span> |
@@ -264,8 +280,14 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | **[Blind Backtest Replication]({{ '/en/skills/blind-backtest-replication/' | relative_url }})** | Compare a frozen independent implementation with the author’s backtest after all reviewers submit. Identify the first mismatch and export A1 replay evidence. | <span class="badge badge-free">No API</span> |
 | **[Lookahead Bias Tester]({{ '/en/skills/lookahead-bias-tester/' | relative_url }})** | Check whether removing or changing future data alters earlier decisions, orders or NAV. Report untested inputs and export A2 perturbation evidence. | <span class="badge badge-free">No API</span> |
 | **[Execution Feasibility Analyzer]({{ '/en/skills/execution-feasibility-analyzer/' | relative_url }})** | Replay orders against available prices, cash and settlement dates. Compare feasible fills with idealized results and export a ledger and A4 fills. | <span class="badge badge-free">No API</span> |
+| **[Portfolio Ledger Reconciler]({{ '/en/skills/portfolio-ledger-reconciler/' | relative_url }})** | Rebuild daily cash, holdings and NAV from recorded fills, settlements and corporate actions. Trace the first discrepancy against independent snapshots to the relevant events. | <span class="badge badge-free">No API</span> |
 | **[Strategy Ablation Analyzer]({{ '/en/skills/strategy-ablation-analyzer/' | relative_url }})** | Measure each rule's contribution to net returns and drawdowns. Check interactions and compare against holding cash or matching market exposure. | <span class="badge badge-free">No API</span> |
+| **[Strategy Robustness Tester]({{ '/en/skills/strategy-robustness-tester/' | relative_url }})** | Compare a fixed strategy with nearby parameter values, delayed fills, price noise and random entry timing. See whether the advantage over the benchmark changes sign and which reruns are missing. Experimental. | <span class="badge badge-free">No API</span> |
+| **[Strategy Signal Library]({{ '/en/skills/strategy-signal-library/' | relative_url }})** | Check six daily indicators using only observations available at each decision. Explain breakouts, volume comparisons and crossings, including why some conditions remain unknown. Experimental. | <span class="badge badge-free">No API</span> |
+| **[Genetic Strategy Search]({{ '/en/skills/genetic-strategy-search/' | relative_url }})** | Compare genetic and random searches over the same daily rules, costs and trial budget. Track failed trials and test frozen finalists on separate validation dates. Experimental. | <span class="badge badge-free">No API</span> |
+| **[Research Sequence Runner]({{ '/en/skills/research-sequence-runner/' | relative_url }})** | Resume research at a verified stage and issue a single final request for a frozen candidate. Preserve missing audit evidence. Experimental. | <span class="badge badge-free">No API</span> |
 | **[Forward Test Designer]({{ '/en/skills/forward-test-designer/' | relative_url }})** | Plans a forward test before it starts. Estimates the independent trades and calendar time needed, checks false alarms and power with a seeded simulation, and fixes looks and stop rules in a hashed plan. Never starts observation or trades. Experimental | <span class="badge badge-free">No API</span> |
+| **[Start Date Risk Analyzer]({{ '/en/skills/start-date-risk-analyzer/' | relative_url }})** | Compare 3-, 6- and 12-month net results, drawdowns and time to recover starting capital. Separate slices of ongoing strategy history from independent new-account replays. Experimental. | <span class="badge badge-free">No API</span> |
 | **[Trading Strategy Auditor]({{ '/en/skills/trading-strategy-auditor/' | relative_url }})** | Audits a completed backtest before forward testing: binds evidence files to the run by SHA-256, recomputes metrics from dated NAV or return series, and ends with one research disposition (INVALID_BACKTEST, INSUFFICIENT_EVIDENCE, ARCHIVE, HOLD, SHADOW_REVIEW_CANDIDATE). Beta; SHADOW_REVIEW_CANDIDATE needs complete, predeclared evidence, so most runs end INSUFFICIENT_EVIDENCE or HOLD, and it never authorizes live trading | <span class="badge badge-free">No API</span> |
 | **[Strategy Research Journal]({{ '/en/skills/strategy-research-journal/' | relative_url }})** | Keeps an offline, append-only research journal for a strategy family: hypothesis revisions, every trial and run, holdout views, selections and rejections with reasons. Counts attempts transparently, flags validation periods already seen, and never authorizes trading. Exports a `strategy_trial_ledger` file for the auditor's check A6. Beta; quant-plan linking and the discovery ledger mapping arrive later | <span class="badge badge-free">No API</span> |
 
@@ -275,7 +297,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 
 | Skill | Description | API Requirements |
 |-------|-------------|-----------------|
-| **Data Quality Checker** | Validates market analysis documents for price scale inconsistencies, date/weekday mismatches, allocation total errors, and unit mismatches. Advisory mode (warnings only) | <span class="badge badge-free">No API</span> |
+| **Data Quality Checker** | Reviews market commentary, checks historical equity panels and compares prices, membership and corporate actions across provider snapshots offline | <span class="badge badge-free">No API</span> |
 | **Dual Axis Skill Reviewer** | Reviews skill quality using dual-axis method: deterministic auto scoring (5-category, 0-100) + optional LLM deep review. Powers the automated skill improvement loop | <span class="badge badge-free">No API</span> |
 | **Skill Designer** | Designs new Claude skills from structured idea specifications. Produces complete skill directories (SKILL.md, references, scripts, tests) following repository conventions | <span class="badge badge-free">No API</span> |
 | **Skill Idea Miner** | Mines Claude Code session logs for skill idea candidates. Extracts, scores, and backlogs new skill ideas from recent coding sessions | <span class="badge badge-free">No API</span> |
@@ -341,12 +363,23 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 - **[manifoldbt Backtester]({{ '/en/skills/manifoldbt-backtester/' | relative_url }})** -- Executes a strategy spec and produces the metrics backtest-expert scores
 - **Strategy Pivot Designer** -- Generate new approaches when optimization stalls
 - **[Strategy Portfolio Analyzer]({{ '/en/skills/strategy-portfolio-analyzer/' | relative_url }})** -- Compare what funding a candidate does to a multi-strategy portfolio, against cash and passive controls
+- **[Portfolio Complement Search]({{ '/en/skills/portfolio-complement-search/' | relative_url }})** -- Shortlist additions to a portfolio under a fixed trial budget and funding rules
+- **[Intraday Market State Builder]({{ '/en/skills/intraday-market-state-builder/' | relative_url }})** -- Check what the watchlist showed before a late trade or correction arrived
+- **[AI Judgment Backtester]({{ '/en/skills/ai-judgment-backtester/' | relative_url }})** -- Check whether AI adds value after costs and delays under the same position limits
+- **[AI Trade Opportunity Ranker]({{ '/en/skills/ai-trade-opportunity-ranker/' | relative_url }})** -- See which five of thirty rebound candidates to review first
+- **[Trade Signal Monitor]({{ '/en/skills/trade-signal-monitor/' | relative_url }})** -- Find the charts that just qualified and check which results have expired
 - **[Rebound Episode Analyzer]({{ '/en/skills/rebound-episode-analyzer/' | relative_url }})** -- Check how many declines support a rebound strategy and what add-ons contributed
 - **[Blind Backtest Replication]({{ '/en/skills/blind-backtest-replication/' | relative_url }})** -- Compare blinded submissions against a frozen reference run
 - **[Lookahead Bias Tester]({{ '/en/skills/lookahead-bias-tester/' | relative_url }})** -- Test earlier decisions against changes to future inputs
 - **[Execution Feasibility Analyzer]({{ '/en/skills/execution-feasibility-analyzer/' | relative_url }})** -- Check whether orders could be funded and filled
+- **[Portfolio Ledger Reconciler]({{ '/en/skills/portfolio-ledger-reconciler/' | relative_url }})** -- Trace the first cash, holdings or NAV discrepancy in a simulated account
 - **[Strategy Ablation Analyzer]({{ '/en/skills/strategy-ablation-analyzer/' | relative_url }})** -- Compare a strategy with and without each rule under the same capital and cost assumptions
+- **[Strategy Robustness Tester]({{ '/en/skills/strategy-robustness-tester/' | relative_url }})** -- Test whether small changes reverse a strategy’s advantage over the same benchmark
+- **[Strategy Signal Library]({{ '/en/skills/strategy-signal-library/' | relative_url }})** -- Check whether each daily signal was knowable at the decision time
+- **[Genetic Strategy Search]({{ '/en/skills/genetic-strategy-search/' | relative_url }})** -- Compare genetic and random searches for daily rules with equal trial budgets
+- **[Research Sequence Runner]({{ '/en/skills/research-sequence-runner/' | relative_url }})** -- Resume a study without repeating the final evaluation
 - **[Forward Test Designer]({{ '/en/skills/forward-test-designer/' | relative_url }})** -- Work out how long a forward test must run and when to stop
+- **[Start Date Risk Analyzer]({{ '/en/skills/start-date-risk-analyzer/' | relative_url }})** -- Check how often starting in different months led to a first-year loss and how long recovery took
 - **[Strategy Research Journal]({{ '/en/skills/strategy-research-journal/' | relative_url }})** -- Keep an append-only record of every trial, revision, rejection and holdout view
 
 ---
@@ -355,8 +388,12 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 
 [Check FMP access by mode, including saved files, alternatives and request estimates]({{ '/en/fmp-access/' | relative_url }}).
 
+[AI Trade Opportunity Ranker]({{ '/en/skills/ai-trade-opportunity-ranker/' | relative_url }}) can run offline. Only the optional Jev mode requires `TYPESAFE_API_KEY`.
+
 | Skill | FMP | FINVIZ Elite | Alpaca |
 |-------|-----|--------------|--------|
+| AI Judgment Backtester | -- | -- | -- |
+| AI Trade Opportunity Ranker | -- | -- | -- |
 | Backtest Expert | -- | -- | -- |
 | Breadth Chart Analyst | -- | -- | -- |
 | Breakout Breadth Analyzer | Optional | -- | -- |
@@ -406,11 +443,14 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | Pair Trade Screener | Required | -- | -- |
 | Parabolic Short Trade Planner | Required | -- | Optional |
 | PEAD Screener | Required | -- | -- |
+| Portfolio Complement Search | -- | -- | -- |
+| Portfolio Ledger Reconciler | -- | -- | -- |
 | Portfolio Manager | -- | -- | Optional |
 | Position Sizer | -- | -- | -- |
 | Pre-Trade Discipline Gate | -- | -- | -- |
 | Event Edge Miner | -- | -- | -- |
 | Quant Method Selector | -- | -- | -- |
+| Intraday Market State Builder | -- | -- | -- |
 | Rebound Episode Analyzer | -- | -- | -- |
 | Relative Strength Ranker | Optional | -- | -- |
 | Residual Edge Analyzer | -- | -- | -- |
@@ -421,6 +461,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | Skill Idea Miner | -- | -- | -- |
 | Skill Integration Tester | -- | -- | -- |
 | Stanley Druckenmiller Investment | -- | -- | -- |
+| Start Date Risk Analyzer | -- | -- | -- |
 | Stockbee 20% Study | Required | -- | -- |
 | Stockbee Episodic Pivot Analyzer | Optional | -- | -- |
 | Stockbee Exhaustion Hammer Screener | Required | -- | -- |
@@ -433,6 +474,7 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | Theme Detector | Optional | Recommended | -- |
 | Trade Hypothesis Ideator | -- | -- | -- |
 | Trade Performance Coach | -- | -- | -- |
+| Trade Signal Monitor | -- | -- | -- |
 | Trader Memory Core | Optional | -- | -- |
 | Trading Skills Navigator | -- | -- | -- |
 | Uptrend Analyzer | -- | -- | -- |
@@ -450,6 +492,10 @@ A comprehensive catalog of all 94 Claude Trading Skills organized by category. B
 | Execution Feasibility Analyzer | -- | -- | -- |
 | Trading Strategy Auditor | -- | -- | -- |
 | Strategy Research Journal | -- | -- | -- |
+| Strategy Robustness Tester | -- | -- | -- |
+| Strategy Signal Library | -- | -- | -- |
+| Genetic Strategy Search | -- | -- | -- |
+| Research Sequence Runner | -- | -- | -- |
 | Japan Trader Tax Guide | -- | -- | -- |
 
 "--" means not required. "Required" means the skill cannot run without that provider; "Recommended" means the provider is the preferred path but a fallback exists; "Optional" means it only enhances functionality.

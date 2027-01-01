@@ -87,7 +87,7 @@ skip to Steps.
   other format. Pick the type that fits what they are making, usually the one they named.
 - **An artifact inside another.** When what you make should show one of the person's artifacts (this quarter's
   dashboard in the review deck, the brand in a brief), put the real one in, live, rather than a drawing of it; for one
-  figure, or how it looked on a day, copy that instead. Pages, decks and boards can hold one: the type's reference
+  figure, or how it looked on a day, copy that instead. Pages, decks, boards and docs can hold one: the type's reference
   says how. Where it cannot go in, give its link.
   - No link in the request: look with `Artifact {action: "list", scope: "all"}`. Ask when several match, when none
     does, or when the only match is someone else's and the person did not name it.

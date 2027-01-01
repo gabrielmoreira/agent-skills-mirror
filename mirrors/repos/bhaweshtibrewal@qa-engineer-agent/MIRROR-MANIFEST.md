@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/qa-engineer-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/qa-engineer-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/qa-engineer-agent` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,11 +63,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/qa-engineer-agent/references/browser-and-timing-traps.md`](skills/qa-engineer-agent/references/browser-and-timing-traps.md) |
 | 4 | ✓ | [`skills/qa-engineer-agent/references/exploratory-and-accessibility.md`](skills/qa-engineer-agent/references/exploratory-and-accessibility.md) |
-| 5 | ✓ | [`skills/qa-engineer-agent/references/real-browser-checks.md`](skills/qa-engineer-agent/references/real-browser-checks.md) |
-| 6 | ✓ | [`skills/qa-engineer-agent/references/run-checklist.md`](skills/qa-engineer-agent/references/run-checklist.md) |
+| 5 | ✓ | [`skills/qa-engineer-agent/references/run-checklist.md`](skills/qa-engineer-agent/references/run-checklist.md) |
+| 6 | ✓ | [`skills/qa-engineer-agent/references/what-each-line-means.md`](skills/qa-engineer-agent/references/what-each-line-means.md) |
 | 7 | ✓ | [`skills/qa-engineer-agent/references/worked-example.md`](skills/qa-engineer-agent/references/worked-example.md) |
 | 8 | ✓ | [`skills/qa-engineer-agent/references/writing-tests.md`](skills/qa-engineer-agent/references/writing-tests.md) |
-| 9 | ✓ | [`skills/qa-engineer-agent/SKILL.md`](skills/qa-engineer-agent/SKILL.md) |
+| 9 | ✓ | [`skills/qa-engineer-agent/scripts/page_check.mjs`](skills/qa-engineer-agent/scripts/page_check.mjs) |
+| 10 | ✓ | [`skills/qa-engineer-agent/scripts/sample-page/index.html`](skills/qa-engineer-agent/scripts/sample-page/index.html) |
+| 11 | ✓ | [`skills/qa-engineer-agent/SKILL.md`](skills/qa-engineer-agent/SKILL.md) |
 
 ---
 

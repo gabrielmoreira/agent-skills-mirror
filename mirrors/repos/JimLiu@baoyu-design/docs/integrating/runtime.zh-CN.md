@@ -146,7 +146,7 @@ app.on('before-quit', (event) => {
 });
 ```
 
-收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，`daemon.lock` 里写的进程号现在属于另一个程序时也一样：只有那个进程在 `daemon.json` 写的端口上监听，或者还没写出自己的 `daemon.json`、正在启动的一分钟之内，锁才算被占着。几个应用同时启动 daemon 时（它们共用的那个 daemon 结束后就会这样），只有一个拿到锁；其余的进程会退出，`ensureDaemon` 会等到正在运行的那个 daemon，并返回它。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
+收到 `SIGTERM` 后，daemon 通过类型服务器自己的处理函数让它们停止并等它们结束，删除 `daemon.json` 和 `daemon.lock`，并在 `<home>/logs/daemon.log` 里写下 `daemon <version> stopped (SIGTERM)`；通常几毫秒内就结束，类型服务器收尾慢时最多 6 秒。只停止你的应用自己 fork 的 daemon：别的应用的 daemon 已经在运行时，`spawn` 根本不会被调用，也就没有要停的东西。在 Windows 上 `kill()` 会立刻结束进程，和直接退出一样。留下的文件会被下一个启动的 daemon 替换，`daemon.lock` 里写的进程号现在属于另一个程序时也一样：只有那个进程在 `daemon.json` 写的端口上监听（在那里回答的是别的 home 的 daemon 时不算），或者还没写出自己的 `daemon.json`、正在启动的一分钟之内，锁才算被占着。几个应用同时启动 daemon 时（它们共用的那个 daemon 结束后就会这样），只有一个拿到锁；其余的进程会退出，`ensureDaemon` 会等到正在运行的那个 daemon，并返回它。[`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) 就是这样做的（`stopDaemonUtilityProcess`；在 macOS 的 Electron 42 上分别验证过有、没有这一步的情况）。
 
 **类型服务器。** daemon 以子进程方式、用它自己的可执行文件启动内置类型的服务器。daemon 运行在 Electron 进程里时，这个可执行文件是 Electron helper 或你的应用，不能当作 Node 启动，所以 daemon 改为在自己进程的 worker thread 里运行它们。它根据自己是怎样运行的来决定，不启动任何东西：
 
@@ -238,7 +238,7 @@ daemon 沿用它启动时的环境，而且由电脑上的所有应用共用。�
 
 在 Agent 会话里，`update`、`pin`、更改 `policy` 和 `daemon restart` 需要[完整访问](../settings.zh-CN.md#agent-权限)。
 
-在你的应用里，`harness.daemon.restart()` 替人做同样的事（一个“重启”按钮），并连接到新的 daemon；kit 的 `restartDaemon(options)` 是不带连接的版本。只有能回答健康检查的 daemon 才会被停下，所以只是复用了旧 pid 的进程永远不会收到信号。每个打开的页面和已连接的应用都会重新连接，kit 会把你的顶层视图认领回来；只有 `onViewEnded` 告诉你某个视图结束了，才需要重新打开它（`oa.view(url)`）。
+在你的应用里，`harness.daemon.restart()` 替人做同样的事（一个“重启”按钮），并连接到新的 daemon；kit 的 `restartDaemon(options)` 是不带连接的版本。只有能回答健康检查的 daemon 才会被停下，而且它的回答里写着自己的进程，所以只是复用了旧 pid 的进程永远不会收到信号。正在运行但没有及时回答的 daemon（正忙，或被挂起）也不会被动到：调用以 `daemon_failed` 失败，消息里写着它的 pid；`findDaemon(home)` 能区分这样的 daemon（`answers: false`）和没有 daemon（`null`）。每个打开的页面和已连接的应用都会重新连接，kit 会把你的顶层视图认领回来；只有 `onViewEnded` 告诉你某个视图结束了，才需要重新打开它（`oa.view(url)`）。
 
 `harness.daemon.stop()` 是人点的“停止”：用同样的办法停下 daemon，等它的进程退出；此后你的 harness 不会自己再把它启动起来：不重连，本来会去连接的调用直接以 `disconnected` 失败，而不是启动一个 daemon。`on('state')` 收到的是 `stopped`（掉线是 `disconnected`，kit 会自己重连），`harness.connected` 为假，`harness.daemon.stopped` 为真，服务面板据此显示“已停止”而不是“正在重连”。`harness.daemon.start()` 启动一个（`autoStart: false` 时也启动）并连上，重新挂上你的会话；`harness.daemon.restart()` 和 `harness.ready()` 也会结束停止状态。kit 的 `stopDaemon(options)` 是不带连接的版本。
 

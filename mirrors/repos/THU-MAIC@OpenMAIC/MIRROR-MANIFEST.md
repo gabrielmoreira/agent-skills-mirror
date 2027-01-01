@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 88 file(s) materialized.
+Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 86 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `THU-MAIC/OpenMAIC` — 26 default patterns, 5 followed patterns, 88 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 5 |
-| Files         | 88 |
+| Files         | 86 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -118,39 +118,37 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 53 | ✓ | [`skills/agent-runtime/teacher-style-clone/outline-constraints.json`](skills/agent-runtime/teacher-style-clone/outline-constraints.json) |
 | 54 | ✓ | [`skills/agent-runtime/teacher-style-clone/SKILL.md`](skills/agent-runtime/teacher-style-clone/SKILL.md) |
 | 55 | ✓ | [`skills/agent-runtime/understanding-by-design/SKILL.md`](skills/agent-runtime/understanding-by-design/SKILL.md) |
-| 56 | ✓ | [`skills/agent-runtime/vocational/outline-constraints.json`](skills/agent-runtime/vocational/outline-constraints.json) |
-| 57 | ✓ | [`skills/agent-runtime/vocational/SKILL.md`](skills/agent-runtime/vocational/SKILL.md) |
-| 58 | ✓ | [`skills/agent-runtime/workshop-style/outline-constraints.json`](skills/agent-runtime/workshop-style/outline-constraints.json) |
-| 59 | ✓ | [`skills/agent-runtime/workshop-style/SKILL.md`](skills/agent-runtime/workshop-style/SKILL.md) |
-| 60 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/references/exercise-lesson.md`](skills/agent-runtime/zone-of-proximal-development/references/exercise-lesson.md) |
-| 61 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/references/theory.md`](skills/agent-runtime/zone-of-proximal-development/references/theory.md) |
-| 62 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/SKILL.md`](skills/agent-runtime/zone-of-proximal-development/SKILL.md) |
-| 63 | ✓ | [`skills/classroom/classroom-explanation/SKILL.md`](skills/classroom/classroom-explanation/SKILL.md) |
-| 64 | ✓ | [`skills/openmaic/references/clone.md`](skills/openmaic/references/clone.md) |
-| 65 | ✓ | [`skills/openmaic/references/extend-cookbook.md`](skills/openmaic/references/extend-cookbook.md) |
-| 66 | ✓ | [`skills/openmaic/references/extend-sdk.md`](skills/openmaic/references/extend-sdk.md) |
-| 67 | ✓ | [`skills/openmaic/references/extend.md`](skills/openmaic/references/extend.md) |
-| 68 | ✓ | [`skills/openmaic/references/generate-flow.md`](skills/openmaic/references/generate-flow.md) |
-| 69 | ✓ | [`skills/openmaic/references/live-demo.md`](skills/openmaic/references/live-demo.md) |
-| 70 | ✓ | [`skills/openmaic/references/provider-keys.md`](skills/openmaic/references/provider-keys.md) |
-| 71 | ✓ | [`skills/openmaic/references/startup-modes.md`](skills/openmaic/references/startup-modes.md) |
-| 72 | ✓ | [`skills/openmaic/SKILL.md`](skills/openmaic/SKILL.md) |
-| 73 | ✓ | [`skills/pbl/pbl-check/SKILL.md`](skills/pbl/pbl-check/SKILL.md) |
-| 74 | ✓ | [`skills/pbl/pbl-code/SKILL.md`](skills/pbl/pbl-code/SKILL.md) |
-| 75 | ✓ | [`skills/pbl/pbl-decide/SKILL.md`](skills/pbl/pbl-decide/SKILL.md) |
-| 76 | ✓ | [`skills/pbl/pbl-explanation/SKILL.md`](skills/pbl/pbl-explanation/SKILL.md) |
-| 77 | ✓ | [`skills/pbl/pbl-plan/SKILL.md`](skills/pbl/pbl-plan/SKILL.md) |
-| 78 | ✓ | [`skills/pbl/pbl-project-opening/SKILL.md`](skills/pbl/pbl-project-opening/SKILL.md) |
-| 79 | ✓ | [`skills/pbl/pbl-recap/SKILL.md`](skills/pbl/pbl-recap/SKILL.md) |
-| 80 | ✓ | [`skills/pbl/pbl-repair/SKILL.md`](skills/pbl/pbl-repair/SKILL.md) |
-| 81 | ✓ | [`skills/pbl/pbl-teach/SKILL.md`](skills/pbl/pbl-teach/SKILL.md) |
-| 82 | ✓ | [`skills/pbl/pbl-tutor/SKILL.md`](skills/pbl/pbl-tutor/SKILL.md) |
-| 83 | ✓ | [`skills/README.md`](skills/README.md) |
-| 84 | → | [`.github/labels.md`](.github/labels.md) |
-| 85 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 86 | → | [`.github/triage/README.md`](.github/triage/README.md) |
-| 87 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 88 | → | [`MAINTAINING.md`](MAINTAINING.md) |
+| 56 | ✓ | [`skills/agent-runtime/workshop-style/outline-constraints.json`](skills/agent-runtime/workshop-style/outline-constraints.json) |
+| 57 | ✓ | [`skills/agent-runtime/workshop-style/SKILL.md`](skills/agent-runtime/workshop-style/SKILL.md) |
+| 58 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/references/exercise-lesson.md`](skills/agent-runtime/zone-of-proximal-development/references/exercise-lesson.md) |
+| 59 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/references/theory.md`](skills/agent-runtime/zone-of-proximal-development/references/theory.md) |
+| 60 | ✓ | [`skills/agent-runtime/zone-of-proximal-development/SKILL.md`](skills/agent-runtime/zone-of-proximal-development/SKILL.md) |
+| 61 | ✓ | [`skills/classroom/classroom-explanation/SKILL.md`](skills/classroom/classroom-explanation/SKILL.md) |
+| 62 | ✓ | [`skills/openmaic/references/clone.md`](skills/openmaic/references/clone.md) |
+| 63 | ✓ | [`skills/openmaic/references/extend-cookbook.md`](skills/openmaic/references/extend-cookbook.md) |
+| 64 | ✓ | [`skills/openmaic/references/extend-sdk.md`](skills/openmaic/references/extend-sdk.md) |
+| 65 | ✓ | [`skills/openmaic/references/extend.md`](skills/openmaic/references/extend.md) |
+| 66 | ✓ | [`skills/openmaic/references/generate-flow.md`](skills/openmaic/references/generate-flow.md) |
+| 67 | ✓ | [`skills/openmaic/references/live-demo.md`](skills/openmaic/references/live-demo.md) |
+| 68 | ✓ | [`skills/openmaic/references/provider-keys.md`](skills/openmaic/references/provider-keys.md) |
+| 69 | ✓ | [`skills/openmaic/references/startup-modes.md`](skills/openmaic/references/startup-modes.md) |
+| 70 | ✓ | [`skills/openmaic/SKILL.md`](skills/openmaic/SKILL.md) |
+| 71 | ✓ | [`skills/pbl/pbl-check/SKILL.md`](skills/pbl/pbl-check/SKILL.md) |
+| 72 | ✓ | [`skills/pbl/pbl-code/SKILL.md`](skills/pbl/pbl-code/SKILL.md) |
+| 73 | ✓ | [`skills/pbl/pbl-decide/SKILL.md`](skills/pbl/pbl-decide/SKILL.md) |
+| 74 | ✓ | [`skills/pbl/pbl-explanation/SKILL.md`](skills/pbl/pbl-explanation/SKILL.md) |
+| 75 | ✓ | [`skills/pbl/pbl-plan/SKILL.md`](skills/pbl/pbl-plan/SKILL.md) |
+| 76 | ✓ | [`skills/pbl/pbl-project-opening/SKILL.md`](skills/pbl/pbl-project-opening/SKILL.md) |
+| 77 | ✓ | [`skills/pbl/pbl-recap/SKILL.md`](skills/pbl/pbl-recap/SKILL.md) |
+| 78 | ✓ | [`skills/pbl/pbl-repair/SKILL.md`](skills/pbl/pbl-repair/SKILL.md) |
+| 79 | ✓ | [`skills/pbl/pbl-teach/SKILL.md`](skills/pbl/pbl-teach/SKILL.md) |
+| 80 | ✓ | [`skills/pbl/pbl-tutor/SKILL.md`](skills/pbl/pbl-tutor/SKILL.md) |
+| 81 | ✓ | [`skills/README.md`](skills/README.md) |
+| 82 | → | [`.github/labels.md`](.github/labels.md) |
+| 83 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 84 | → | [`.github/triage/README.md`](.github/triage/README.md) |
+| 85 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 86 | → | [`MAINTAINING.md`](MAINTAINING.md) |
 
 ---
 

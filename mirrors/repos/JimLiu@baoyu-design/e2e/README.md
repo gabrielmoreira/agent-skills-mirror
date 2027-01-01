@@ -81,7 +81,9 @@ and a daemon that reads its marketplaces from an address other than GitHub's sen
 `lib/fake-share-server.mjs` is a fake of the share service behind `open-artifacts share` and the Share panel's
 "Anyone with the link" (on `127.0.0.1`, with `approve` for a sign-in, `failNext` to make one request fail, `holdUploads` to keep an upload
 under way, `takeDown` for a share the service removes, keeping its live revision's files aside, and `restore` for one it
-brings back: `pending` without its files, or with `{ kept: true }` `live` again on the same revision). It serves the copy links too
+brings back: `pending` without its files, or with `{ kept: true }` `live` again on the same revision). With `expiry` (`true`, or `{ max }` in
+seconds) it takes `expires_in` and ends a share when its time is over (`runOut(id)`: now); without, it ignores the field, as an older service
+does. It serves the copy links too
 (`/a/<id>/copy`, `/a/<id>/copy.json`), each live revision's files from a content origin of its own on `127.0.0.1`, and
 lists the requests made there (`contentRequests`). The daemon's unit tests, `shell-web-share.test.mjs`,
 `share-copy.test.mjs`, `share-flatten.test.mjs`, `saved-page.test.mjs`, `docs-copy-html.test.mjs` and `library-import-link.test.mjs` (plus `packages/daemon/test/share-restore.test.ts` and `share-copy-cli.test.ts`) use it. Nothing calls the real service.
@@ -384,6 +386,12 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Delete on the first box removes its tag; once saved, → nudges the last box, and it moves on its own `<div class="box">`. Before the fix, it was written as a `<p>` with every style inline and no class.
 - ⌘Z twice, each after its save, undoes the nudge and then the delete: the first box comes back on its own `<div class="box">` and the file is as written. Before the fix, it came back as a `<p>` with every style inline and no class.
 
+**Slides: text in a row, a table row's colour and a picture of one slide** (`slides-8.test.mjs`, small decks of their own, Chrome only)
+
+- Three `flex:1` paragraphs side by side keep their 32px. Text with a height of its own, or in a full column, still shrinks.
+- A `color` on `<tr>` in `deck.css` reaches its cells; without it `check` reports the contrast of the dark words on the dark row.
+- `Artifact call snapshot {slide}` by place and by id returns a picture of that slide alone, and `no_page` for one the deck does not have.
+
 **Slides: catching up after the event stream was down** (`slides.test.mjs`, a two-slide source deck of its own, Chrome only)
 
 - The page's WebSockets are kept, and while the stream is held new ones go to a port nobody listens on. With a box on the first slide selected, the stream is closed; the first slide's title is rewritten on disk, a third slide written and added to `deck.json`. After 1.5 s the stage still shows the old title. Once the stream comes back, the stage shows the new title, the rail three slides, the box is still selected, and nothing was written over the changed file.
@@ -400,6 +408,10 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - After the export, the page's origin private file system holds one folder in `open-artifacts-mov-frames` with at least 90% of the file's bytes: the frames the movie is made of.
 - The page is closed and the film opened again: within 30 s (the editor looks 10 s after it opens) that folder is gone, its page no longer holding its lock.
 
+**Motion: the first batch its instructions show** (`motion.test.mjs`, a daemon of its own, no browser)
+
+- The batch in `reference/rough-cut.md`, its placeholders filled in, is accepted through `ArtifactData` on a film just created, whose `film/meta` the create had written.
+
 **Motion: the toolbar** (`motion.test.mjs`, the "floats the playback and action bars on top" case, Chrome only)
 
 - At 1200px two bars float on top. Playback holds Play, Back to the start and Loop, a divider, then the time (and Mute, for a film with sound); Actions ends with Export, Full screen, More and Properties. Neither has a shape menu or a Comments button (comments sit in the Shell's header).
@@ -413,6 +425,23 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Focus on the playhead and on a scene's button keeps the page up (before the fix a hook behind a condition crashed it), and the arrow keys move the film.
 - A comment at 0:01 has a stem there and a pin over the cards with its author's initial and no number; one on 0:03.5–0:04.5 has a bar along that stretch and its pin at the middle. A press on a pin goes to the moment and opens the thread.
 - Six comments within 50 ms show three pins and **+3**, with all six stems. **+3** opens the group with the row to itself, and Escape closes it.
+
+**Motion: going to a voice line while the film is changing** (`motion.test.mjs`, "motion narration and caption placement", the "goes to where a voice line starts once the film an undo or redo changed is up" case, Chrome only)
+
+- Undoing a recorded line makes its scene shorter, so the line starts at 0.3 s and not 0.39 s. The line's time in Properties is pressed in the turn after ⌘Z, and again after ⇧⌘Z, before the changed film is up: the playhead ends where the line starts in the changed film, and its caption can be moved. Before the fix it stayed at the line's old time, before the line and its caption.
+- The same with the changed film up and its takes still being decoded (held by the test), when the lines on show are the ones before.
+- Home pressed after the line keeps the playhead at the start of the film.
+
+**Motion: going to anything else while the film is changing** (`motion-places.test.mjs`, Chrome only; name it in `--only`, `motion` does not bring it)
+
+- A film whose first scene is made 1.5 s longer by hand, in a frame as the Shell frames it. Each entry is pressed in the turn after ⌘Z or ⇧⌘Z, before the changed film is up, and the playhead must end at its place in the changed film: a scene card, a title, a laid shape, a caption (on the timeline, in the panel, **Edit captions**), a comment's pin, a voiceover line (on the timeline and in the panel), a scene in the script, **Next scene**, **Properties** in a scene's menu, a layer off the picture, a keyframe and **Next keyframe**, a clip in Media, **Next cut** and **Previous cut**, End, Page Up and Page Down, a storyboard scene, a scene in Read as text, and **Next match** in Find with the match on show or not. All but the voiceover lines were 1.5 s off before the fix.
+- Home or Play pressed after the entry is left alone.
+- A moment's link (`#t11`) past the end of the shorter film goes there once the longer one is up; a comment drafted on a title's track keeps its place on the title; a comment made in another version opens that version at the comment's moment on that version's clock.
+- That marks not posted yet hold the playhead is in the unit test (`packages/motion-editor/test/go-to.test.ts`): with marks waiting, undo and redo are theirs.
+
+**Motion: the versions side by side, closed and opened again** (`motion.test.mjs`, "versions and aspect ratios", the "lays every version and aspect ratio side by side…" case, the `motion/bakery` film, Chrome only)
+
+- Twelve boards show, and the ten that play all say `ready` before the case goes on: they load two at a time, and a frame is in the page before its film is. Closed with Escape and opened again, the same ten frames are back and none has loaded again. A board still loading when the grid closes is let go and loads anew, so a list of frames taken earlier names some that do not come back.
 
 **Motion: an export's sound, how far it has come and its cancel** (`motion.test.mjs`, three cases in "band" that render from the audio package itself, and the "says how far the sound has come" case in "current format", Chrome only)
 
@@ -526,6 +555,14 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 **Docs: the More menu's icons** (`docs.test.mjs`, the word count case, Chrome only)
 
 - Every icon in the More menu starts at the same left edge. Before, Show all comments and Version history drew an empty check column before their icons, so those two stood a column to the right of the others.
+
+**Docs: the menus of the toolbar over selected words** (`docs-polish.test.mjs`, four cases, and `docs.test.mjs`, the last three cases of the "cards over the page" group, Chrome only)
+
+- The style menu shows Body and the headings at growing sizes, then Quote and Font styles. Quote puts the words in a quote, saved as `> `; the toolbar then says Quote, and Body takes them out. Quote is off in a callout, and Font styles sets the headings' font.
+- List and Align are rows of 16 px icons. Toggle list makes a toggle and takes it back. The arrow keys go along the row, Enter picks, and Decrease indent is off on a line with no indent.
+- Clear formatting takes off bold, a link and double spacing, says so, and is off when there is nothing to clear.
+- Custom in Text color and Fill color: a typed color is drawn as it is on a light page and saved as `red#c53030`, a pale one is called poor and gets a readable shade, words on a dark fill turn white, the menu opens again on the color in use, and Escape gives the keyboard back to the toolbar. With the system in dark mode, the page draws the nearest standard color.
+- In a table, Custom sets the cell's fill: light text on a dark one is good, a middle gray is poor.
 
 **Docs: spaces around Latin text** (`docs.test.mjs`, the "More adds the spaces missing around Latin text" case, Chrome only)
 
@@ -654,6 +691,10 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 - The fixture dashboard gets two calcs over the signups file, which no filter reloads: one whose `fn` calls `dash.params()` and returns the region with the row count, one that only counts. Each is drawn once and has run once.
 - The page calls `dash.setParams({region: "South"})`: the first calc shows `South:6` and has run twice, the second still shows 6 and has run once. The page's Clear filters button takes the first back to `all:6` on its third run. Before the fix, `dash.params()` did not go through the calculations, so the first calc kept `all:6` whatever the filter.
+
+**Data: a PostgreSQL query in Sources** (`data.test.mjs`, one case, Chrome only; `OA_E2E_SHOTS=<folder>` saves `data-postgres-query`)
+
+- A dashboard with one live query, `payload #>> '{user,name}'` with a filter after it, whose connector does not say which SQL it takes. In Sources, its Query shows the path as a string, the words after it as keywords and the limit as a number, and nothing as a comment. Before, everything from `#>>` to the end of the line had the color of a comment.
 
 **Data: a shared draft of the page alone** (`data.test.mjs`, one case, Chrome only)
 
@@ -847,6 +888,9 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - All comments with nothing in it says how to comment only while comment mode is on.
 - A sheet: a comment on the last whole row shows whole above the window's lower edge and keeps its left and top edges as it is resized; the posted comment's taller card slides up to show whole too. Another sheet has the width but not the **Send to** choice.
 - A whiteboard zoomed in until its pins are out of view has tabs for them at the edges; in a browser with a phone's user agent it has none.
+- A trackpad pinch (Chrome's own gesture, with site isolation off so that it reaches the artifact's frame) over an open comment and over All comments, in design, whiteboard, slides, sheets, docs and motion: the browser's page stays at 1. Over the comment the canvas, slide, cells or text zoom by the same 1.2 (a film does not); over the list they do in design, whiteboard and sheets, where it lies on them, and nothing changes in slides, docs and motion. Safari's gesture events are taken in the same places. An ordinary scroll still scrolls the list (whiteboard). With **Zoom shortcuts enlarge everything** on (whiteboard, sheets, docs) the browser's page takes the pinch.
+- The same pinch over what stands beside the view: the thumbnails, **Properties** and a menu in slides; the picture, the play controls and a menu in motion; **Properties** and a menu in design; the tabs and a menu in docs; a menu in whiteboard and sheets. The browser's page and the editor's zoom both stay. With **Zoom shortcuts enlarge everything** on (whiteboard, docs, sheets) the page enlarges, and so it does over a slide show; on a touch screen Safari's gesture is left alone.
+- A comment on an artboard shown alone in design: in **Fit** a pinch over it zooms that artboard, in **Fill** it does nothing.
 - With `OA_E2E_SHOTS=<folder>` it saves a picture of each step there.
 
 **The Shell's bar in a snapshot view** (`shell-snapshot.test.mjs`, Chrome only)
@@ -890,6 +934,11 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - Drawings: the old painting stays until the next one is ready, another style wipes over the old picture (not with reduced motion), each layer's small picture is 20 px wide and shows its place in the painting, and a drawing that cannot be read is not cropped.
 - The find bar closes an open menu first and stays shut under a dialog; **Replace all** says what it did, with **Undo** until the board changes. With an Android user agent the typing bar leaves room over selected words.
 - What the agent shows, and a comment picked from the list, come into view clear of the panels. A comment on an empty spot, its composer included, shows on the page it was made on alone (also one saved before anchors named their page, by its location); **All comments** lists the comments under their pages, and a press on one turns to its page. Before, its pin showed at the same spot of every page. A timer keeps its size when it is resized with something else; a small box has one handle for a finger.
+
+**A sticker stays on its page of the board** (`whiteboard-paste.test.mjs`, Chrome only)
+
+- On the second page of a board whose first page has an item over the same spot, a sticker dragged out of the picker onto an empty place is saved on the second page, stuck to nothing, and one dropped on a note there is stuck to that note. Opened again, both are on the second page and none is on the first. Before, the first one was stuck to the other page's item, and went to that page the next time the board was opened.
+- A board saved that way opens with the sticker on its own page, and the first edit to anything on the board saves the sticker without the record. Opened again, it is still there.
 
 **A whiteboard shown on another page** (`whiteboard-embed.test.mjs`, Chrome only)
 
@@ -1400,10 +1449,11 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 
 **An idle agent in an Orca terminal, woken by the daemon** (`packages/daemon/test/orca-wake-e2e.test.ts`, in `npm test`; skipped on Windows)
 
-- A real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME` on a free port), started with a stale `ORCA_PANE_KEY`, `ORCA_WORKTREE_ID` and `ORCA_CLI_CWD` and an `ORCA_USER_DATA_PATH`. `OPEN_ARTIFACTS_ORCA` names a stand-in for Orca's command line (a `#!` script) that keeps its arguments, its folder and the `ORCA_*` variables it got, answers `worktree ps --json` with one agent row for the hook's pane (address `term_e2e`) whose state it reads from a file the test writes, and accepts `terminal send`. The agent is a Cursor session: its hooks are `open-artifacts hook <event> --harness cursor` run in its folder with `ORCA_PANE_KEY` set, and it owns a `note` artifact (a static user type). Requests are sent as the Shell's Ask sends them (`artifacts.ask`).
+- A real daemon (`open-artifacts daemon run` from source, in a temporary `OPEN_ARTIFACTS_HOME` on a free port), started with a stale `ORCA_PANE_KEY`, `ORCA_WORKTREE_ID` and `ORCA_CLI_CWD` and an `ORCA_USER_DATA_PATH`. `OPEN_ARTIFACTS_ORCA` names a stand-in for Orca's command line (a `#!` script) that keeps its arguments, its folder and the `ORCA_*` variables it got, answers `worktree ps --json` with one agent row for the hook's pane (address `term_e2e`) whose state it reads from a file the test writes (not before the test removes its hold file, when there is one), and accepts `terminal send`. The agent is a Cursor session: its hooks are `open-artifacts hook <event> --harness cursor` run in its folder with `ORCA_PANE_KEY` set, and it owns a `note` artifact (a static user type). Requests are sent as the Shell's Ask sends them (`artifacts.ask`).
 - (a) `open-artifacts config set orca.wakeIdleAgents on` (macOS has a screen, so `auto` would not type); `config get` reads `on` back, and `orca.wakeLine` is the default line.
 - (b) After `hook sessionStart`, a request lands in the session's inbox. While the agent is `working`, `worktree ps --json --agent-wait --limit 10000` runs and nothing is typed. Once it is `done` (for 5 s, by `stateStartedAt`), `terminal send --terminal term_e2e --text <the default line> --enter --json` runs once, and the log says `orca wake: typed the wake line for cursor:cursor-e2e`. Every run is in the agent's folder, and the only `ORCA_*` variable it got is `ORCA_USER_DATA_PATH`. Eight seconds later Orca is still read and nothing more is typed.
 - (c) `hook postToolUse` hands the agent the request; the daemon logs that the session took its messages, Orca is not read for the next eight seconds, and there is still one line typed.
+- (d) Another request comes, the agent is `done`, and `worktree ps` is held: `hook postToolUse` takes the request meanwhile. Once `worktree ps` answers, nothing is typed, the daemon logs that the session took its messages, and Orca is not read again.
 
 **Where the owner's export goes** (`shell-away-export.test.mjs`, Chrome only)
 
@@ -1432,6 +1482,14 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A deck shared on the added site, then the site turned off through `sites.settings`: its card goes, a "Still shared on Team Share" line stays (Copy link, Stop sharing) and the Share button still counts it; Stop sharing on the line takes the link down.
 - `open-artifacts config set share.enabled false`: an artifact that is not shared has no Share on its row, and opening the card brings no confirmation, Share… or Sign in; the shared one keeps its link, its settings page has Stop and no switches, and Stop still takes the link down.
 - With `OA_E2E_SHOTS=<folder>`, screenshots of the panel at each step go there.
+
+**When a snapshot's link expires** (`shell-share-expiry.test.mjs`, Chrome only)
+
+- A real daemon from source in a temporary home. Its official site is the fake share service with `expiry: { max: 60 days }` and `snapshot.expires` in its discovery document; a second fake, `older`, has neither. Both are signed in through the API.
+- The confirmation has Link expires as one folded line, "Link expires · Never". Unfolded (real mouse), it has Never, 1 hour, 1 day, 7 days, 30 days and Custom, and says when the picked one ends; folded again, the line says the pick. Custom: with the number empty, Share is off, one line says the limits (60 days, the site's) and it does not fold; 36 with Hours is taken, and Enter in the number shares nothing. Shared, the fake ends the share 36 hours from now and the card says when.
+- The settings page, folded at first with the time it ends on the line: 30 days reaches the fake at once; a custom 10 days only with Set, and is let go when folded before that; an update of an edited slide leaves the end as it was; Never takes it away, and the card's line goes.
+- The time runs out at the fake (`runOut`): the card says "The link expired and no longer works.", the Share button's count goes, the link answers 410, and sharing again gives a new link with no end.
+- The older service's confirmation has no Link expires. In Chinese: the folded line, the choices, a custom 45 days, and the card's line.
 
 **The Share panel and a site with both ways of sharing** (`shell-share-live.test.mjs`, Chrome only)
 
@@ -1759,6 +1817,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - After an edit, sending again updates that post: a new title and tags, still a draft, the same address, no file uploaded again.
 - Changed on the blog, it is replaced only with `--force`. Deleted there, the send says so, and `--new --field publish=true` makes a post that is public.
 - An agent is refused until `--agent-may-send on`; then it makes a draft.
+- A site with fields for the original (`format: "url"`), its title and a section: the first two are filled from the line "Original: …" of the text, the section and the tags from properties an agent set, and `Artifact call send` lists them in `filled`. A title given as the link is refused with no file uploaded. After a post the site refuses, the command says how many files are there, and the next send makes the draft without uploading one.
 - A site that does not say whether it keeps drafts (the fake as WordPress is) and refuses the video: the command says to look at the post, and the video's name stands in its place. Published there and retitled here, the post keeps its address.
 - The token is in nothing the commands printed or the daemon logged, and nothing is left in the doc's folder.
 
@@ -1772,6 +1831,7 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - A reload finds the send that runs, and cancelling it makes no draft.
 - **Let agents send here**: an agent's send to Google Docs is refused. Turned on in the target's form on the Export page, the same call makes the Google doc; Settings shows it on, and turned off there the agent is refused again. WeChat's row and form have no such switch, and its draft is the agent's to make all along.
 - A blog over Micropub, set up in Settings: the test in the form names the site and says that it keeps drafts, and leaves nothing there. The form on the Export page asks for tags, the site's own field and **Publish at once**, off; the post is a draft with the four pictures. Sending again picks the update, does not ask to publish and says so. Changed there, the post is replaced only after "Send anyway".
+- A doc with properties and a line that names its original, sent to a blog that asks for both: the form is filled in and says so, but **Publish at once** stays off though a property says `publish`. A title typed as the link is told when the field is left, not while typing, and Send leads back to it with nothing uploaded. When the site refuses the post, the form says that four files are there, and the next send uploads none.
 - A slide deck's Export page has no "Send to", and the page logs no error for having asked.
 - No secret and no token in the pages' markup, in the answers they got or in the daemon's log.
 
@@ -1888,6 +1948,18 @@ line has them). `lib/fake-agent-bin.mjs` runs it as a program and appends its ar
 - The vote button saves in the editable embed and is refused in the view-only one (whose `user.canEdit()` is `false`): one vote is stored.
 - A real mouse click on **Open**, at the right of the whole embed's footer (inside the element's closed shadow root), opens the totals page's Shell in a new tab, without `open_artifacts_embed`.
 - The report itself and a missing id are `blocked` (`self`, `not_found`) and their elements show their own words. Inside an embed, `embedded` is `true` and `render` answers `blocked`; `remove()` takes an embed's page away and shows the element's words again. No problems in the page.
+
+**A type's page that embeds a doc** (`type-embed.test.mjs`, Chrome only)
+
+- A daemon in the test's process, a doc of three tabs, and the synthetic type `fixtures/story-desk`, placed four times: as it is (it declares `embed` and `artifacts`), with `embed` alone (`story-shows`), without a declaration (`story-plain`), and as a type of a project that is not trusted (`story-guest`). A desk's page shows the doc its `content.json` names, in an element as high as the window, beside a list of the doc's tabs with their word counts.
+- A desk goes `live` with the doc open at the tab its link names (`#<tab id>`); the doc scrolls inside the height the desk gave it; a real click in the text and real keys write in it, and the words are in the doc's folder.
+- A chapter picked in the desk's list changes the doc's tab through the embed's input: the doc's window is the same one (a mark left in it stays), its own tab list is left out, and the doc tells the desk the tab it shows.
+- The doc tells the desk the tab's and the doc's length as the person types (Chinese by the character), and that the words are saved; a message holds nothing but those. When the doc changes tab by itself the desk's input follows, so its list can still name the tab it asked for last.
+- With the writing tools asked for, twelve lines typed at the end of a chapter (some through an input method) each stay above the toolbar while the doc's own pane scrolls; bold and undo work by their shortcuts; a chapter left for another is returned to at the same place.
+- A page that declares `artifacts` reads the doc's tabs, their words and revisions without showing it, is refused `not_found` for a link that names nothing, and hears of a write its agent makes at its next look.
+- The type that declares only `embed` shows the doc with its own tab list, and gets `null` from `use('artifacts')`; the type without a declaration gets `null` from `use('embed')`, and its element's own words show.
+- A desk that names itself is `blocked` (`self`); a desk shown inside a page is `blocked` (`nested`) and runs no doc.
+- The untrusted project's desk runs restricted: its embed is `fallback` (`unsupported`, `cause: 'csp'`), no doc runs, the element's own words show, and `use('artifacts')` is `null` though the type declares it.
 
 **A live card and its board, and a page in another page** (`page-embed-keys.test.mjs`, Chrome only)
 

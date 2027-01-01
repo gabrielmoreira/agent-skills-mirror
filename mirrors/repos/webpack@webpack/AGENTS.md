@@ -4,7 +4,7 @@
 
 A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR. Read applicable instructions in full once per conversation; record their paths, content hashes and applicable constraints in the scratch ledger below. Re-read changed or missing sections; compaction alone is not a reason to reload whole documents. Sections without the callout are guidance: use judgement.
 
-**Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short and simple:
+**Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short:
 
 - **Size budget: 40,000 characters**, where Claude Code starts warning about a large instruction file; `yarn lint:agents` (part of `yarn lint`) enforces it. Over budget, move a task-specific section to `docs/<topic>.md`, leaving its heading, its `[!REQUIRED]` callout, one line per rule it enforces and a link.
 - **Keep here** what every task needs: "never" rules, conventions touching every edit, gotchas that look safe but aren't. **Move out** workflows for one kind of task, reference material, tool explanations and maps.
@@ -14,7 +14,7 @@ A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**:
 
 ## Working style
 
-These habits counter the usual coding-agent failures: assuming silently, overbuilding, editing what isn't understood, padding answers. They favor caution over speed; use judgement on a one-line fix. They work when diffs carry only requested changes, code is simple the first time, and questions come before mistakes.
+These habits counter the usual agent failures (assuming silently, overbuilding, editing what isn't understood, padding answers) and favor caution over speed; use judgement on a one-line fix.
 
 ### Plan first
 
@@ -22,7 +22,7 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
 
 **Every task opens with a short plan before the first edit**:
 
-- **Goal as a check**: "add validation" → "tests for invalid inputs fail, then pass"; "fix the bug" → "a test reproduces it, then passes" ([Testing](#testing)); "refactor X" → "tests pass before and after". A checkable goal lets you loop on your own; "make it work" needs constant clarification.
+- **Goal as a check**: "add validation" → "tests for invalid inputs fail, then pass"; "fix the bug" → "a test reproduces it, then passes" ([Testing](#testing)); "refactor X" → "tests pass before and after". A checkable goal lets you loop on your own; "make it work" does not.
 - **Steps**, each with its check: `1. [step] → verify: [check]`.
 - **Assumptions and open questions**: never pick silently between readings that lead to different work. When missing information could waste the work, ask one specific question and wait; otherwise state the assumption, go on and flag it in the report.
 - **Model and effort fit** ([below](#model-and-effort)).
@@ -31,12 +31,13 @@ These habits counter the usual coding-agent failures: assuming silently, overbui
   - **Look for a better route**: at least one real alternative (simpler, more general, cheaper, or fixing the root cause instead of a symptom); compare them on evidence (code read, a quick run), not taste.
   - **Report the verdict** in the plan: the chosen route, each rejected one with a one-line reason. When the requester's approach loses, say so and why before building it; build theirs only once they confirm.
 
-Share the plan in the reply, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
+Share the plan, then continue unless a question in it blocks the work. **Skip the plan for small tasks** (a small bug fix, a regression revert, adding tests, a typo or a short docs change): state the goal in one line and go.
 
 ### Habits
 
 - **Simplicity first.** Write the minimum that solves the ask: no unrequested feature, no abstraction for single-use code, no configurability nobody asked for, no error handling for impossible cases. If 200 lines could be 50, rewrite. Performance outranks size: on a hot path, longer code that measurably saves CPU or memory wins ([Performance and memory](#performance-and-memory)), but weigh the measured gain against the code it costs.
-- **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
+- **Fix the bugs you find** in the same PR, each with a test; leave none open. Ask only if a fix is breaking or unclear. [A dependency's bug](#a-dependencys-bug-is-fixed-in-the-dependency) is fixed there.
+- **Surgical changes.** Every changed line traces to the request or such a bug. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
 **Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Give each task minimal context and one bounded deliverable; never duplicate an investigation across agents. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
@@ -71,11 +72,11 @@ Applies to everything you write: replies, docs, code comments, commit messages a
 - **Lighter is enough** for mechanical work: renames, a known one-line fix, tests for understood behavior, docs wording, lookups, reading a CI log. Suggest a faster model or lower effort.
 - **Heavier pays** for work where one wrong step wastes the rest: cross-cutting design, a bug of unknown cause, parser, minifier or codegen correctness, cache and serialization, performance or memory investigation. Suggest a stronger model or higher effort.
 
-Only a recommendation: keep working unless the requester switches.
+Keep working unless the requester switches.
 
 ## Commands
 
-Use **yarn**, not npm. A fresh checkout has no `node_modules`: if a script fails on a missing module, run `yarn --frozen-lockfile` first, as CI does. Every other repository task is a `package.json` script; the ones whose use isn't obvious from the name:
+Use **yarn**, not npm. A fresh checkout has no `node_modules`: if a script fails on a missing module, run `yarn --frozen-lockfile` first, as CI does. Every other task is a `package.json` script; the less obvious ones:
 
 - `yarn fix` — `fix:code` (ESLint) + `fix:special` + `fmt` (Prettier). Prefer as the final step.
 - `yarn fix:special` — Regenerate `types.d.ts`, declarations, schema validators and generated runtime code.
@@ -87,7 +88,7 @@ Every other script: [TESTING_DOCS.md](./TESTING_DOCS.md#more-scripts).
 
 Never run `yarn jest`/`npx jest`: the required `--experimental-vm-modules` flag lives only in `test:base`, and bare jest crashes the ESM/test262 suites. Running a single case: [TESTING_DOCS.md](./TESTING_DOCS.md).
 
-**CI must come back fully green** ([details](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green)); read the job list from `.github/workflows/`, not memory. Watch two unusual jobs when touching hot paths or large fixtures: the benchmark's memory mode is sensitive to fixture size and to which cases share its process, and the Bun job runs under `--smol` and surfaces OOMs Node doesn't. Every job costing more than a few minutes waits on `lint`, `basic`, `unit`, `spec`, `test262` and `invariants` (needed for merge anyway), so while one is red most of the run reports `skipped`. That includes the benchmarks: on a PR `test.yml` calls `benchmarks.yml` behind those six and `integration` (`benchmarks / benchmark (1/8)`); on `main` nothing gates them (`benchmark (1/8)`) so CodSpeed always has a baseline.
+**CI must come back fully green** ([details](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green)); read the job list from `.github/workflows/`, not memory. Watch two unusual jobs when touching hot paths or large fixtures: the benchmark's memory mode is sensitive to fixture size and to which cases share its process, and the Bun job runs under `--smol` and surfaces OOMs Node doesn't. Every job costing more than a few minutes waits on `lint`, `basic`, `unit`, `spec`, `test262` and `invariants` (needed for merge anyway), so while one is red most of the run reports `skipped`. That includes the benchmarks: on a PR `test.yml` calls `benchmarks.yml` behind those six and `integration-first` (`benchmarks / benchmark (1/8)`); on `main` nothing gates them (`benchmark (1/8)`) so CodSpeed always has a baseline.
 
 ## Architecture
 
@@ -288,7 +289,7 @@ Produced by `yarn fix:special`; never edit by hand:
 - `types.d.ts`, from JSDoc + schemas.
 - `schemas/**/*.check.{js,d.ts}`, precompiled schema validators.
 - Generated runtime code under `lib/` (`tooling/generate-runtime-code.js`).
-- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/{data,typescript-data,syntax-printer-data,parse-error-codes,field-goals}.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser, printer and editor read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how a generator derives its tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
+- `lib/css/data.js`, `lib/html/data.js`, `lib/javascript/{data,jsx-data,typescript-data,syntax-printer-data,parse-error-codes,field-goals}.js`: every lookup table the CSS minifier, HTML parser/minifier and JS parser, printer and editor read, by `tooling/generate-css-data.js`, `generate-html-data.js` and `generate-js-data.js`; `generate-html-data.js` also writes the `// #region html entities` block in `lib/html/syntax-tokenizer.js`. Sources, contents and how generators derive tables and per-construct descriptors: [docs/syntax.md](./docs/syntax.md#generated-tables).
 
 A `syntax-tokenizer.js`, `syntax-parser.js` or `syntax-printer.js` is algorithm only: a new lookup table belongs in the matching generator. Generator-written regions such as `// #region html entities` are the exception; `syntax.js` is a facade, neither.
 

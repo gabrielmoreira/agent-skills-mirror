@@ -29,7 +29,11 @@ target selection to the local proxy attested by `proveLiveProxyOwnedByHome`,
 enforces exact requested-model matching against both the xAI bridge predicate
 and the relay's opt-in `x-opencodex-strict-image-model` contract before any
 billable upstream call, and posts to `/v1/images/generations`. Provider
-credentials and routing stay with the image relay.
+credentials and routing stay with the image relay. An allowed transcription model
+(`src/lib/transcription-models.ts`) adds `transcribe_audio` from
+`src/cli/media-mcp-audio.ts`: it refuses a file that does not start like a
+supported audio format, then posts one file to `/v1/audio/transcriptions` with a configured data-plane key, never a management one.
+Both tools share the config and ownership checks in `src/cli/media-mcp-target.ts`.
 
 ## CLI readiness diagnostics
 
@@ -179,6 +183,11 @@ live and latest durable rows are captured under the same mutation lock as deleti
 
 Pool policy writes, including pool-wide auto-switch and Codex failover, use a supported-field check, one PUT and an independent GET on a pinned target. A Remote Link Child reads Codex threshold status through the Home’s existing `GET /api/codex-auth/active` relay. Pool settings and all threshold writes remain outside the relay allowlist. A numeric `upstreamFailoverThreshold` signals support without extending the closed `supported` enum used by older CLIs. A missing value, wrong identity or mismatch fails confirmation without retry. For list, quota, diagnostics, low-quota-events, pool, failover and auto-switch, structured failures carry `ok`, `error`, `reason`, `hint`, `status` and the existing `code`.
 
+For generic OAuth, `account auto-switch` reports a threshold as configured when the kernel is on,
+the inherited or explicit proactive preference is enabled, and `fill-first` has a positive threshold
+(80% when unset). Account eligibility and measured usage still determine each selection.
+The JSON `enabled` field retains its narrower meaning of `inert: false` and a positive stored value.
+
 `src/cli/account-agy-status.ts` prints the report of `GET /api/antigravity-acp/accounts` for `account agy status` and `list`. When no local proxy can answer, including on a connected client or Remote Link Child, only `list` still answers, with local names and a note on stderr.
 
 `src/cli/account-local-provider.ts` is the shared runner of `ocx account codex-app-server|grok-acp|grok-legacy-oauth|claude-cli|vibe-acp`. Each action sends the management request of its route through `src/cli/runtime-api.ts`, so a connected client and a Remote Link Child refuse it before anything is sent. `--json` prints the answer unchanged. A refusal repeats a server code only when it is in the runner's fixed table and never repeats server prose in JSON. Names and labels are checked against each store's own limit first, and `remove` needs `--yes` and a listed name. tests/cli/cli-provider-accounts-parity.test.ts runs every action against a real proxy in a child process with its own home and compares the requests sent with the declared routes; tests/cli/cli-provider-accounts-output.test.ts covers refusals and output.
@@ -228,8 +237,9 @@ Storage policy flags in `src/cli/storage.ts` preserve omitted enable/settings an
 
 ## Bounded display selections and per-key quota
 
-The shared text renderer in `src/cli/observe.ts` adds `kind=alpha_search` only for the
-[standalone search marker](usage-client-attribution.md). The model and usage fields keep their existing meanings.
+The shared text renderer in `src/cli/observe.ts` shows `kind=alpha_search` for standalone searches
+and `kind=advisor` for internal Advisor consultations. It omits the label for missing or unknown
+[request kinds](usage-client-attribution.md). The model and usage fields keep their existing meanings.
 
 `src/cli/log-history.ts` pages `GET /api/request-history` and reads one canonical row by id. It is distinct from the recent `/api/logs` ring and from `ocx logs explain`. JSON is the management payload; JSONL emits entries and prints `nextCursor` on stderr when `hasMore` is true. Bounds reuse the usage timestamp parser. Invalid options fail before the request.
 

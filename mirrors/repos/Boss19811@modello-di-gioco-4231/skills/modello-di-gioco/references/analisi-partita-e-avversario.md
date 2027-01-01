@@ -112,7 +112,7 @@ week), MD+4 Thursday, MD-2 Friday, MD-1 Saturday.
 
 | Day | What enters | How |
 |---|---|---|
-| Tuesday (MD+2) | Our last match, not the next opponent | Video clips on the highest error; the same error as a simple situation with low opposition; usual rules for players who played > 60′ |
+| Tuesday (MD+2) | Our last match, not the next opponent | Video clips on the highest error; the same error as a simple situation with low opposition; usual rules for players who played at least 60′ |
 | Wednesday (MD+3), 5-session week | The problem at unit and small-group scale | Few players, about 150 m² each; the game corrects without stops |
 | Thursday (MD+4) | The plan for the whole team | Situation of the week in the zone where the problem happens, then a themed match in which one side plays with the next opponent's shape and way of pressing or building |
 | Friday (MD-2) | Pair and individual details | Little opposition, short series; set pieces from the input; game plan 15-20′ |

@@ -1,0 +1,3 @@
+# Notes Helper
+
+> Turns meeting notes into decisions and owners.

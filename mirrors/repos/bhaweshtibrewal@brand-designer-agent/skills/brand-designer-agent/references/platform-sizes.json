@@ -1,5 +1,5 @@
 {
-  "_note": "Copy of platform-sizes.md. Confirm against each platform's help page before a large export. Edit both together.",
+  "_note": "Copy of platform-sizes.md. It says which sizes were read at the source on 31 December 2026. Edit both together.",
   "sizes": {
     "og": [
       1200,
@@ -14,8 +14,8 @@
       396
     ],
     "linkedin-company-cover": [
-      1128,
-      191
+      1512,
+      256
     ],
     "linkedin-post-portrait": [
       1080,

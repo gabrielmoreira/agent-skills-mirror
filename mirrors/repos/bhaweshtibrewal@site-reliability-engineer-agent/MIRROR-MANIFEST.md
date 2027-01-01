@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/site-reliability-engineer-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `bhaweshtibrewal/site-reliability-engineer-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/site-reliability-engineer-agent` — 26 default patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,10 +66,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/site-reliability-engineer-agent/references/deploy-watch.md`](skills/site-reliability-engineer-agent/references/deploy-watch.md) |
 | 6 | ✓ | [`skills/site-reliability-engineer-agent/references/edge-traps.md`](skills/site-reliability-engineer-agent/references/edge-traps.md) |
 | 7 | ✓ | [`skills/site-reliability-engineer-agent/references/incident-response.md`](skills/site-reliability-engineer-agent/references/incident-response.md) |
-| 8 | ✓ | [`skills/site-reliability-engineer-agent/references/runbook-banner.md`](skills/site-reliability-engineer-agent/references/runbook-banner.md) |
-| 9 | ✓ | [`skills/site-reliability-engineer-agent/references/slo-and-alerts.md`](skills/site-reliability-engineer-agent/references/slo-and-alerts.md) |
-| 10 | ✓ | [`skills/site-reliability-engineer-agent/references/worked-example.md`](skills/site-reliability-engineer-agent/references/worked-example.md) |
-| 11 | ✓ | [`skills/site-reliability-engineer-agent/SKILL.md`](skills/site-reliability-engineer-agent/SKILL.md) |
+| 8 | ✓ | [`skills/site-reliability-engineer-agent/references/roll-back.md`](skills/site-reliability-engineer-agent/references/roll-back.md) |
+| 9 | ✓ | [`skills/site-reliability-engineer-agent/references/runbook-banner.md`](skills/site-reliability-engineer-agent/references/runbook-banner.md) |
+| 10 | ✓ | [`skills/site-reliability-engineer-agent/references/slo-and-alerts.md`](skills/site-reliability-engineer-agent/references/slo-and-alerts.md) |
+| 11 | ✓ | [`skills/site-reliability-engineer-agent/references/worked-example.md`](skills/site-reliability-engineer-agent/references/worked-example.md) |
+| 12 | ✓ | [`skills/site-reliability-engineer-agent/scripts/services.csv`](skills/site-reliability-engineer-agent/scripts/services.csv) |
+| 13 | ✓ | [`skills/site-reliability-engineer-agent/scripts/site_check.py`](skills/site-reliability-engineer-agent/scripts/site_check.py) |
+| 14 | ✓ | [`skills/site-reliability-engineer-agent/SKILL.md`](skills/site-reliability-engineer-agent/SKILL.md) |
 
 ---
 

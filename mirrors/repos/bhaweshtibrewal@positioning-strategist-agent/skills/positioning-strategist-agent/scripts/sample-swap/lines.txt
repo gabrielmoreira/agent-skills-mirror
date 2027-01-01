@@ -1,0 +1,3 @@
+Bookdock saves cold stores time and makes dock scheduling simple.
+Bookdock lets drivers book their own slot by text link, so no retailer fines you for a late truck.
+Bookdock shows an owner every dock at both sites on one screen.

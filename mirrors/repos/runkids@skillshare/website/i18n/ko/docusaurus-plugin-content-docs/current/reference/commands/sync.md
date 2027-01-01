@@ -430,7 +430,7 @@ target이 엄선된 subset만 받아야 할 때 사용합니다.
 targets:
   claude:
     path: ~/.claude/skills
-    exclude: [codex-*, *-experimental]
+    exclude: ["codex-*", "*-experimental"]
 ```
 
 `sync` 후, claude는 다음을 받습니다.
@@ -447,7 +447,7 @@ targets:
   cursor:
     path: ~/.cursor/skills
     include: [core-*, codex-*]
-    exclude: [*-experimental]
+    exclude: ["*-experimental"]
 ```
 
 `sync` 후, cursor는 다음을 받습니다.
@@ -650,7 +650,7 @@ extras:
   - name: rules
     targets:
       - path: ~/.claude/rules
-      - path: ~/.cursor/rules
+      - path: ~/shared/rules
         mode: copy
   - name: commands
     targets:
@@ -683,7 +683,7 @@ Source 파일은 `extras/` 하위 디렉터리에 있습니다.
 | `copy` | 파일별 복사 |
 | `symlink` | 전체 source 디렉터리를 target 경로로 symlink |
 
-merge mode에서는 깨진 symlink와 extra의 source를 가리키는 symlink만 pruning되며 — 사용자가 만든 local 파일과 다른 곳을 가리키는 유효한 링크는 보존됩니다.
+merge mode에서는 깨진 symlink와 extra의 source를 가리키는 symlink만 pruning되며 — 사용자가 만든 local 파일과 다른 곳을 가리키는 유효한 링크는 보존됩니다. sync가 제거하기 전에 `--dry-run`은 이러한 링크의 개수를, `skillshare diff`와 대시보드의 Sync 페이지는 그 이름을 보여줍니다.
 
 폴더 extra의 경우, merge mode와 copy mode에서는 동기화할 이름에 있는 사용자의 파일이나 다른 곳을 가리키는 링크도 보존됩니다. sync는 이를 건너뛴 것으로 집계하며, `--force`를 사용하면 대체합니다. 깨진 링크와 extra의 source를 가리키는 링크는 `--force` 없이 대체됩니다. source 파일 자체가 링크이고 사용자의 링크가 같은 파일을 가리키면, merge mode는 그 링크를 그대로 두고 copy mode는 복사본으로 대체합니다. 한 폴더를 쓰는 두 extra에 같은 이름의 파일이 있으면 이미 있는 쪽이 유지되고 다른 쪽은 건너뜁니다. 둘 다 동기화하려면 한쪽을 다른 폴더로 지정하세요.
 
@@ -714,7 +714,7 @@ $ skillshare sync extras
 
 Extras
 ✓ rules     ~/.claude/rules  2 files linked
-✓ rules     ~/.cursor/rules  2 files copied
+✓ rules     ~/shared/rules  2 files copied
 ✓ commands  ~/.claude/commands  1 files linked
 
 ✓ Synced 2 extras to 3 folders · 0.0s

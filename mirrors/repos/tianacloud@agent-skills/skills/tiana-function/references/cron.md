@@ -48,6 +48,6 @@ POST 请求使用 JSON。`name`、`task_id`、`schedule`、`timezone` 是任务�
 ## 排查与清理
 
 - 手动执行等待回执。查看 status、http_status、duration_ms、response_snippet。执行记录保留 7 天，采集延迟时稍后刷新。
-- 412 INSTANCE_DISABLED 先恢复服务，412 FUNCTION_NOT_PUBLISHED 先发布版本。403 CRON_SIGNATURE_INVALID 检查签名路径及原始正文。403 QUOTA_EXCEEDED 检查配额。
+- 412 INSTANCE_DISABLED 先恢复服务，412 FUNCTION_NOT_PUBLISHED 先发布版本。403 CRON_SIGNATURE_INVALID 检查签名路径及原始正文。403 QUOTA_EXCEEDED 按 `tiana` 技能的“空间算力耗尽”指引核对所属空间的用量。
 - 请求开始发送后不会自动重放，故障时可能漏发或重复。超时后按 run_id 核对结果，再决定是否补跑。
 - `tiana cron disable daily` 停用，`tiana cron unbind daily` 保留定义并解绑。删除后端服务会一并删除关联任务。仅在用户确认删除后执行 `tiana cron delete daily --yes`。

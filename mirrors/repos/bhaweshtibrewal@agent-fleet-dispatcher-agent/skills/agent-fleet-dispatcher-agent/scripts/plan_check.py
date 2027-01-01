@@ -13,14 +13,16 @@ Plan file format (one task per line, cells split by "|"):
   T3 | owner: reviewer    | writes: none               | needs: T1, T2 | done: review/findings.md exists
   GATES: <approvals a person must give, or "none">
 Errors: a task without exactly one owner, an unknown or circular "needs", a "done" that is vague or has nothing
-checkable, two tasks that can run at the same time writing the same path (a folder overlaps the files inside it),
-a missing GOAL or GATES line.
+checkable, two tasks that can run at the same time writing the same path (a folder overlaps the files inside it and
+a pattern such as src/*.py overlaps every file it can match), a missing or empty GOAL or GATES line, a line or a cell
+that is not in the format, an id used twice. Exit 0 PASS, 1 FAIL, 2 the plan file could not be read.
 Standard library only.
 """
 import argparse
+import fnmatch
+import posixpath
 import re
 import sys
-from pathlib import PurePosixPath
 
 VAGUE = re.compile(r"\b(looks? (good|fine|right)|works|is done|as needed|properly|when ready|etc)\b", re.I)
 # A done line is checkable when it names a backtick command, a path, a URL, "exit 0" or a number that carries a
@@ -32,6 +34,7 @@ CHECKABLE = re.compile(
     r"|\b\d+(?:\.\d+)?\s*(?:%|ms|s|sec|seconds?|minutes?|kb|mb|gb|bytes?|rows?|lines?|tests?|errors?|warnings?)\b",
     re.I,
 )
+CELLS = ("owner", "writes", "needs", "done")
 TASK = re.compile(r"^\s*([A-Za-z][\w.-]{0,31})\s*\|(.*)$")
 
 
@@ -46,8 +49,8 @@ def size(files=0, areas=1, risky=False, research=False, multi_day=False):
 
 
 def parse(text):
-    plan = {"goal": None, "gates": None, "tasks": {}, "order": []}
-    for raw in text.splitlines():
+    plan = {"goal": None, "gates": None, "tasks": {}, "order": [], "problems": []}
+    for no, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line or line.startswith("#"):
             continue
@@ -59,6 +62,7 @@ def parse(text):
             continue
         m = TASK.match(line)
         if not m:
+            plan["problems"].append(f"line {no} is not a task, GOAL or GATES line: {line[:60]}")
             continue
         cells = {}
         for cell in m.group(2).split("|"):
@@ -66,11 +70,17 @@ def parse(text):
                 k, v = cell.split(":", 1)
                 cells[k.strip().lower()] = v.strip()
         tid = m.group(1)
+        unknown = [c for c in cells if c not in CELLS] + [c.strip()[:30] for c in m.group(2).split("|") if c.strip() and ":" not in c]
+        if unknown:
+            plan["problems"].append(f"{tid}: unknown cell {', '.join(unknown)} (use {', '.join(CELLS)})")
+        if tid in plan["tasks"]:
+            plan["problems"].append(f"{tid}: this id is used twice, so only the last one could be checked")
+            plan["order"].remove(tid)
         plan["tasks"][tid] = {
             "owner": cells.get("owner", ""),
             "writes": [] if cells.get("writes", "").lower() in ("", "none", "-") else
-            [w.strip() for w in cells["writes"].split(",") if w.strip()],
-            "needs": [] if cells.get("needs", "-") in ("", "-", "none") else
+            split_paths(cells["writes"]),
+            "needs": [] if cells.get("needs", "-").lower() in ("", "-", "none") else
             [n.strip() for n in cells["needs"].split(",") if n.strip()],
             "done": cells.get("done", ""),
         }
@@ -78,9 +88,54 @@ def parse(text):
     return plan
 
 
+def split_paths(text):
+    """Paths between commas. A comma inside {a,b} belongs to the pattern, which is written out: x.{js,ts} gives two."""
+    out, todo = [], [w.strip().strip("`\"'") for w in re.split(r",(?![^{}]*\})", text)]
+    while todo:
+        w = todo.pop(0)
+        m = re.search(r"\{([^{}]*,[^{}]*)\}", w)
+        if m:
+            todo = [w[:m.start()] + part.strip() + w[m.end():] for part in m.group(1).split(",")] + todo
+        elif w:
+            out.append(w)
+    return out
+
+
+def segments(path):
+    path = posixpath.normpath(path.replace("\\", "/")).casefold()  # one file on a Mac or on Windows
+    return [] if path == "." else path.split("/")
+
+
+def same_name(a, b):
+    """Can one file or folder name match both? Two patterns are compared by their fixed start and end."""
+    wild = re.compile(r"[*?\[]")
+    if not wild.search(b):
+        return fnmatch.fnmatchcase(b, a)
+    if not wild.search(a):
+        return fnmatch.fnmatchcase(a, b)
+    start = [wild.split(x)[0] for x in (a, b)]
+    end = [re.split(r"[*?\]]", x)[-1] for x in (a, b)]
+    return (start[0].startswith(start[1]) or start[1].startswith(start[0])) and (end[0].endswith(end[1]) or end[1].endswith(end[0]))
+
+
+def meet(a, b):
+    """Two lists of names: can they be the same path, or one a folder that holds the other?"""
+    if not a or not b:
+        return True
+    if a[0] == "**":
+        is_file = len(b) == 1 and re.search(r"\.(?=\w*[a-z])\w{1,6}\Z", b[0])  # nothing can lie below a file
+        return meet(a[1:], b) or (not is_file and meet(a, b[1:]))
+    if b[0] == "**":
+        return meet(b, a)
+    return same_name(a[0], b[0]) and meet(a[1:], b[1:])
+
+
 def overlaps(a, b):
-    pa, pb = PurePosixPath(a.rstrip("/")), PurePosixPath(b.rstrip("/"))
-    return pa == pb or pa in pb.parents or pb in pa.parents
+    """True when two write entries can touch the same file. Files named with only spaces between them count one by one."""
+    def each(text):
+        parts = [p.strip("`\"'") for p in text.split()]
+        return [text] + ([p for p in parts if "/" in p or "." in p] if len(parts) > 1 else [])
+    return any(meet(segments(x), segments(y)) for x in each(a) for y in each(b))
 
 
 def ancestors(tasks, tid, seen=None):
@@ -106,11 +161,11 @@ def waves(tasks):
 
 
 def check(plan):
-    errors, warnings = [], []
+    errors, warnings = list(plan.get("problems", [])), []
     tasks = plan["tasks"]
     if not plan["goal"]:
         errors.append("missing GOAL line")
-    if plan["gates"] is None:
+    if not plan["gates"]:
         errors.append("missing GATES line (write GATES: none if nothing needs a person)")
     if not tasks:
         errors.append("no tasks found")
@@ -167,8 +222,13 @@ def main(argv=None):
         label, how = size(args.files, args.areas, args.risky, args.research, args.multi_day)
         print(f"{label}: {how}")
         return 0
-    with open(args.plan, encoding="utf-8") as fh:
-        plan = parse(fh.read())
+    try:
+        with open(args.plan, "rb") as fh:
+            raw = fh.read()
+        plan = parse(raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"))
+    except (OSError, UnicodeError) as e:
+        print(f"plan_check: nothing was checked: {e}")
+        return 2
     errors, warnings, layers = check(plan)
     for e in errors:
         print("ERROR  " + e)

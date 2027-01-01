@@ -1,13 +1,13 @@
 # Head of Content Agent
 
-> Head of Content Agent: AI content strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs an editorial engine end to end: the content plan and calendar, one brief per piece, a strict edit checklist, the publish steps, corrections and a monthly audit of everything live. Free under Apache-2.0.
+> Head of Content Agent: AI content strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which page of your blog is worth your next hour. Plans only what the writers can carry and edits every draft against a strict checklist. Free under Apache-2.0.
 
 Head of Content Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/head-of-content-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/head-of-content-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/head-of-content-agent.md, detects what it can and asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 

@@ -1,11 +1,11 @@
 # App Frontend Engineer Agent
 
-> App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and fixes the signed-in screens of a web app in React, Next.js or any component framework, one task card at a time. Free under Apache-2.0.
+> App Frontend Engineer Agent: AI frontend engineer for web apps, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See your screen slow, empty, broken and offline before a customer does. A script puts the screen into every state (slow, empty, broken, not allowed, offline) on a phone and a desktop and lists what the user would see. Reuses your components and tokens, writes the words for each state and checks light and dark mode. Free under Apache-2.0.
 
 App Frontend Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/app-frontend-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/app-frontend-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -26,6 +26,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/app-frontend-engine
 - [state-matrix.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/state-matrix.md): reference the skill loads on demand
 - [stop-signs.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/stop-signs.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [screen_check.mjs](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent/blob/main/skills/app-frontend-engineer-agent/scripts/screen_check.mjs): One screen in every state on phone and desktop (needs Playwright)
 
 ## Install
 

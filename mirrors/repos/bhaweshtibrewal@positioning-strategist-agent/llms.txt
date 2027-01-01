@@ -1,11 +1,11 @@
 # Positioning Strategist Agent
 
-> Positioning Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It decides where a product stands before anyone writes a page, with proof-led positioning: recent deals, the trigger that made buyers move, graded proof, one promise and a Proof Card. Free under Apache-2.0.
+> Positioning Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the words only you can say, tested on your rivals' own pages. Starts in ten minutes from your homepage and a few things buyers said: three lines, a script that shows which words the rivals' pages have too, one pick and the proof that is missing. With a dozen deals it works from wins and losses and grades each claim as Measured, Seen or Said. Free under Apache-2.0.
 
 Positioning Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/positioning-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -24,6 +24,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [proof-scorecard.md](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/references/proof-scorecard.md): reference the skill loads on demand
 - [reader-path.md](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/references/reader-path.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/references/worked-example.md): reference the skill loads on demand
+- [full-workflow.md](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/references/full-workflow.md): reference the skill loads on demand
+- [no-customers-yet.md](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/references/no-customers-yet.md): reference the skill loads on demand
 - [proof_card_check.py](https://github.com/bhaweshtibrewal/positioning-strategist-agent/blob/main/skills/positioning-strategist-agent/scripts/proof_card_check.py): standard-library checker, tested by `python3 -I tests/run_all.py`
 
 ## Install

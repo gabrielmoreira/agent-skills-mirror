@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/growth-product-manager-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.2"
 ---
 
 # Growth Product Manager Agent
@@ -195,6 +195,8 @@ paths or secrets.
 - `references/lifecycle-email-and-loops.md`: lifecycle email, loops and the free tier as felt.
 - `references/worked-example.md`: one invented run from funnel to cohort read.
 - `scripts/sample_size.py`: accounts per arm and the minimum detectable effect.
+  It does not see whether your traffic is steady, looking at the result before the end or more than two arms.
+  The formula is an estimate for large groups. Below about 30 per arm do not rely on it.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
 

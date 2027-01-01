@@ -4,7 +4,7 @@ Style guards are tests that scan source files and fail the build when a screen b
 system honest when many people and agents build at once.
 
 ## Useful guards
-- No literal colours (hex, rgb, hsl, named colours) in screen and shell files.
+- No literal colours in screen and shell files. Ready to use: `scripts/literal_colours.py`, also as a limit with `--max`.
 - No inline style for colour, background, font size, radius, shadow or opacity.
 - No text below the minimum size class.
 - No font weights outside the allowed list.

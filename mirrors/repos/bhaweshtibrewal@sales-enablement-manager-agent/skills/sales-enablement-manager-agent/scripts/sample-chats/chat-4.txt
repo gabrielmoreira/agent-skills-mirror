@@ -1,0 +1,3 @@
+[16/10/2026, 11:02:11] Customer 4: Can you send me details?
+[16/10/2026, 11:30:40] Mira: Sure, here is the PDF.
+[20/10/2026, 08:15:00] Mira: Did you have time to read it?

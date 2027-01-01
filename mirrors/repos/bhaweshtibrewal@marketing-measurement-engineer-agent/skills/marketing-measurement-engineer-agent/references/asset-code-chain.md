@@ -14,12 +14,41 @@ Goal: every received lead can be traced to the exact ad asset that brought it.
   automatically: check the platform's current setting).
 - The content tag (`utm_content`) carries the same asset code, so analytics and the ad platform agree.
 
-## 3. On the landing page
+## 3. On the page: `assets/where-from.js`
 
-- A small script reads the asset code and the click id from the URL and keeps them for the visit.
-- It sends both on page view and again on the contact action (form submit, chat button, call button).
-- A chat button prefills the message with a short reference built from the asset code, for example "Ref p2-a1-v2-vid".
-  Never put personal data in the prefill.
+Copy the file next to the site's other scripts and add one line before `</body>` on every page: a script tag with these
+attributes. The whole line stands at the top of `where-from.js`, ready to copy.
+
+```text
+src="/where-from.js" data-consent="wait" defer
+```
+
+| Then | Without any more work |
+|---|---|
+| A form on your own site | has hidden fields `wf_code`, `wf_source`, `wf_medium`, `wf_campaign`, `wf_content`, `wf_click_type`, `wf_click_id`, `wf_from_site`, `wf_landing` |
+| A WhatsApp or mail link | ends its ready text with `Ref: <code>` |
+| Your own code | can ask `whereFrom.data()` and `whereFrom.ref()` |
+
+- `wf_landing` is the first folder of the page, such as `/blog`. The rest of an address can hold a name or a secret code, so it is left out.
+- **A form service** (the form's `action` is another site): add `data-where-from` to the `<form>`. Without it nothing goes there. A form in
+  a frame of another site cannot be filled: use the code in the link to it, or your own form.
+- **A form that your code sends with fetch:** put `...whereFrom.data()` into the body and save the fields in the table of the orders.
+- **Several pages before the form:** the script can only remember with a yes. Call `whereFrom.allow()` where the banner gets its yes and
+  `whereFrom.forget()` where it is taken back. Whether you need the yes for this is a legal question. Without it, link ads to the page
+  that has the form.
+- **Test it:** open `assets/test-page.html` from the folder in a browser, click the first link: 8 of 8 ok. Then open your own page with
+  `?utm_source=test&utm_campaign=test&utm_content=test-1` and send yourself the form and a chat.
+
+**If you use GA4** (not needed for the above). On the thank-you page, or where your code gets the "saved" from the server:
+
+```js
+gtag("event", "generate_lead", { asset_code: whereFrom.ref() });
+```
+
+`generate_lead` is a name Google recommends for a sent form (https://support.google.com/analytics/answer/9267735). `asset_code` is
+invisible in reports until you add it: Admin, Custom definitions, new custom dimension, scope Event, parameter `asset_code`. A standard
+property has 50 of them and the first data shows after 24 to 48 hours (https://support.google.com/analytics/answer/14240153, both read 31
+Dec 2026). Mark `generate_lead` as a key event, never the tap on the chat button.
 
 ## 4. The real conversion
 

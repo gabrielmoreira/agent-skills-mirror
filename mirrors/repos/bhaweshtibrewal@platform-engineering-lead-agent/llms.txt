@@ -1,11 +1,11 @@
 # Platform Engineering Lead Agent
 
-> Platform Engineering Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It breaks a plan line into small task briefs for the backend, database and job engineers, reviews their diffs against a strict checklist, gates every schema change behind a proof and a rollback and keeps platform. Free under Apache-2.0.
+> Platform Engineering Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the line in a database migration that would stop your app, before you run it. Has a script that reads a PostgreSQL migration, names each statement that stops reads or writes and prints an apply sheet. Free under Apache-2.0.
 
 Platform Engineering Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/platform-engineering-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/platform-engineering-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -27,6 +27,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/platform-engineerin
 - [task-brief-template.md](https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/blob/main/skills/platform-engineering-lead-agent/references/task-brief-template.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/blob/main/skills/platform-engineering-lead-agent/references/worked-example.md): reference the skill loads on demand
 - [ports-and-renames.md](https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/blob/main/skills/platform-engineering-lead-agent/references/ports-and-renames.md): reference the skill loads on demand
+- [migration_risk.py](https://github.com/bhaweshtibrewal/platform-engineering-lead-agent/blob/main/skills/platform-engineering-lead-agent/scripts/migration_risk.py): standard-library script the skill runs
 
 ## Install
 

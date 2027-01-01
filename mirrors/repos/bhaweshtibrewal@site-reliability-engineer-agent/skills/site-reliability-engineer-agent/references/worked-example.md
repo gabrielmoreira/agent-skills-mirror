@@ -1,4 +1,31 @@
-# Worked example (invented)
+# Worked example: alone at two in the morning (invented)
+
+Everything is made up. One founder sells a booking app that runs at Render. At 02:08 a customer writes: "Your site is broken."
+
+```text
+$ python3 scripts/site_check.py https://app.shop.example/login --text "Password"
+https://app.shop.example/login
+  YOUR APP: 502 at Render: the host is up and gets no good answer from your app. It crashed, it starts or it is out of memory. Roll back if you deployed today
+  Seen: status 502, 0.4 s, answered by Render, certificate 61 days left
+  Rollback at Render: references/roll-back.md
+```
+
+Domain, certificate and host are out of the question after one line. The last deploy was at 01:52. Did it change the database? "No, only a
+new library." So the way back is safe.
+
+| Time | What |
+|---|---|
+| 02:08 | Customer writes |
+| 02:10 | Check: YOUR APP |
+| 02:14 | Render, Deploys, Rollback on the deploy of 18:20 |
+| 02:19 | Check: FINE FROM HERE. The founder signs in and makes a test booking |
+| 02:25 | Line to the customer: "It works again since 02:19. The night's bookings before 01:52 are all there. Bookings after that did not go through, please make them again." |
+
+Down from 01:52 to 02:19: 27 minutes. In the morning the log shows a missing variable that the new library needs. The founder adds it, turns
+automatic deploys at Render back on (the rollback had switched them off) and pushes again. The one change: the check runs every five
+minutes from outside, so that next time the phone rings before a customer writes.
+
+# Worked example: a small team by day (invented)
 
 Company A runs a booking app. SLOs: availability 99.9% and latency 95% under 500 ms, both over 30 days.
 

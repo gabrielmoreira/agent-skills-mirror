@@ -1,17 +1,17 @@
 ---
 name: review-tips
-description: "Review · 28 tips: PR, code, and plan reviews, bug scoring, skill audits and backtests."
+description: "Review · 29 tips: PR, code, and plan reviews, bug scoring, skill audits and backtests."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Review · 28 tips
+# Review · 29 tips
 
-Copybook's 28 tips on review, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 29 tips on review, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 179 tips.
+- If none fits, say so and suggest copybook, which looks through all 183 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -39,6 +39,7 @@ Copybook's 28 tips on review, most saved first. Each tip's text, where it goes a
 | [State machine check: wrong transitions in red](references/state-machine-check.md) `state-machine-check` | Bugs between a feature's states: every state from UI to server on one HTML page, then a numbered list with file, line and why. |
 | [Claude Code skills not triggering: audit](references/skill-audit-name-only-unused.md) `skill-audit-name-only-unused` | Extra skills cut to bare names: budget raised, descriptions rewritten trigger-first, unused listed; tested on 179 skills. |
 | [AI code review checklist: 5 checks](references/ai-written-code-review-5-checks.md) `ai-written-code-review-5-checks` | An agent's diff can pass its tests and still break things: 5 fresh-session checks, APPROVE or CHANGES; tested on a planted diff. |
+| [Learn to tell when your AI's code is wrong](references/catch-your-ais-wrong-code.md) `catch-your-ais-wrong-code` | Your AI says it works and you can't tell if it does: one small lesson a day on your own app, until you catch what it missed. |
 | [Software estimation prompt for roadmaps](references/divide-by-30-roadmap-rewrite.md) `divide-by-30-roadmap-rewrite` | On a repair shop roadmap, 3/3 runs passed with the prompt and 0/3 without. Divide estimates by 30 on paper to spot blockers. |
 | [Parallel PR checks with claude --cloud](references/parallel-cloud-pr-checks.md) `parallel-cloud-pr-checks` | PRs wait their turn for one machine's checks: each head runs your gate in its own cloud session and gets a PASS or FAIL comment. |
 | [Passing-check rule for bugs that AI tests miss](references/passing-check-rule.md) `passing-check-rule` | 3/3 runs passed with the rule, 0/3 without. Your AI reports each check's command, output and one bug that could still ship. |

@@ -68,7 +68,7 @@ import zlib
 TOOL_NAME = "forge_doctor"
 # The package release (D29). The doctor imports no sibling at start-up (it must report a damaged
 # install), so it carries the constant itself; a test keeps it equal to media_ledger's and forge_core's.
-FORGE_PACKAGE_VERSION = "1.2.1"
+FORGE_PACKAGE_VERSION = "1.2.2"
 TOOL_VERSION = FORGE_PACKAGE_VERSION
 DOCTOR_SCHEMA = "generate2dmedia.doctor.v1"
 PROOFS_SCHEMA = "generate2dmedia.route_proofs.v1"
@@ -153,15 +153,15 @@ ROUTE_LABEL = {"codex-cli": "Codex (local CLI)", "antigravity-cli": "Antigravity
 ROUTE_SIGN_IN = {"antigravity-cli": "to sign in, open agy once in your own terminal"}
 API_LABEL = {"openai": "OpenAI API", "gemini": "Google Gemini API", "xai": "xAI API", "byteplus": "BytePlus ModelArk API",
              "fal": "fal.ai API"}
-API_KINDS = {"openai": ("image",), "gemini": ("image",), "xai": ("image", "video"), "byteplus": ("image", "video"),
+API_KINDS = {"openai": ("image",), "gemini": ("image", "video"), "xai": ("image", "video"), "byteplus": ("image", "video"),
              "fal": ("image", "video")}
-API_ROLE = {"openai": "an image route (GPT Image)", "gemini": "an image route (Gemini image models)",
+API_ROLE = {"openai": "an image route (GPT Image)", "gemini": "an image route (Gemini image models; Omni video only with --route gemini)",
             "xai": "an image and video route (Grok Imagine)", "byteplus": "an image and video route (Seedream, Seedance)",
             "fal": "a reference-edit and video route (Kling, Veo, Luma, MiniMax, Wan, Vidu, LTX)"}
 # The owner's route order (2026-10-06), as route_media.py runs it: per need, the host tool, the API providers
 # in order, the local CLI capabilities in order (codex-cli and antigravity-cli take reference images, so they
 # also edit) and the model slot of each provider (media_config.MODEL_DEFAULTS). fal.ai's image models are
-# reference edits only.
+# reference edits only. Gemini Omni video is not listed: it runs only with --route gemini.
 ROUTE_NEEDS = (
     ("image", "image_gen", ("openai", "gemini", "xai", "byteplus"),
      ("codex-cli:image_gen", "antigravity-cli:image_gen", "grok-cli:image_gen")),

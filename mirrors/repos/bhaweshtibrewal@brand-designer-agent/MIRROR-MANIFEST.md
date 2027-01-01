@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/brand-designer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `bhaweshtibrewal/brand-designer-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/brand-designer-agent` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,16 +61,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/brand-designer-agent/references/asset-checklist.md`](skills/brand-designer-agent/references/asset-checklist.md) |
-| 4 | ✓ | [`skills/brand-designer-agent/references/brand-brief-template.md`](skills/brand-designer-agent/references/brand-brief-template.md) |
-| 5 | ✓ | [`skills/brand-designer-agent/references/carousel-export.md`](skills/brand-designer-agent/references/carousel-export.md) |
-| 6 | ✓ | [`skills/brand-designer-agent/references/house-look-defaults.md`](skills/brand-designer-agent/references/house-look-defaults.md) |
-| 7 | ✓ | [`skills/brand-designer-agent/references/platform-sizes.json`](skills/brand-designer-agent/references/platform-sizes.json) |
-| 8 | ✓ | [`skills/brand-designer-agent/references/platform-sizes.md`](skills/brand-designer-agent/references/platform-sizes.md) |
-| 9 | ✓ | [`skills/brand-designer-agent/references/print-production.md`](skills/brand-designer-agent/references/print-production.md) |
-| 10 | ✓ | [`skills/brand-designer-agent/references/worked-example.md`](skills/brand-designer-agent/references/worked-example.md) |
-| 11 | ✓ | [`skills/brand-designer-agent/scripts/asset_check.py`](skills/brand-designer-agent/scripts/asset_check.py) |
-| 12 | ✓ | [`skills/brand-designer-agent/SKILL.md`](skills/brand-designer-agent/SKILL.md) |
+| 3 | ✓ | [`skills/brand-designer-agent/assets/sample-brand.json`](skills/brand-designer-agent/assets/sample-brand.json) |
+| 4 | ✓ | [`skills/brand-designer-agent/references/asset-checklist.md`](skills/brand-designer-agent/references/asset-checklist.md) |
+| 5 | ✓ | [`skills/brand-designer-agent/references/brand-brief-template.md`](skills/brand-designer-agent/references/brand-brief-template.md) |
+| 6 | ✓ | [`skills/brand-designer-agent/references/carousel-export.md`](skills/brand-designer-agent/references/carousel-export.md) |
+| 7 | ✓ | [`skills/brand-designer-agent/references/house-look-defaults.md`](skills/brand-designer-agent/references/house-look-defaults.md) |
+| 8 | ✓ | [`skills/brand-designer-agent/references/platform-sizes.json`](skills/brand-designer-agent/references/platform-sizes.json) |
+| 9 | ✓ | [`skills/brand-designer-agent/references/platform-sizes.md`](skills/brand-designer-agent/references/platform-sizes.md) |
+| 10 | ✓ | [`skills/brand-designer-agent/references/print-production.md`](skills/brand-designer-agent/references/print-production.md) |
+| 11 | ✓ | [`skills/brand-designer-agent/references/worked-example.md`](skills/brand-designer-agent/references/worked-example.md) |
+| 12 | ✓ | [`skills/brand-designer-agent/scripts/asset_check.py`](skills/brand-designer-agent/scripts/asset_check.py) |
+| 13 | ✓ | [`skills/brand-designer-agent/scripts/make_assets.py`](skills/brand-designer-agent/scripts/make_assets.py) |
+| 14 | ✓ | [`skills/brand-designer-agent/SKILL.md`](skills/brand-designer-agent/SKILL.md) |
 
 ---
 

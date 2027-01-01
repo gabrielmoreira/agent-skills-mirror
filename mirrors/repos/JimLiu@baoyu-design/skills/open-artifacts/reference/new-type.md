@@ -149,6 +149,8 @@ if (!db) return showReadOnly();
 | `permissions` | What the page was granted. | works |
 | `sample` | Asks a model to write, with the model source the person picks; the person allows each page first (`not_granted` until then). `{"images": true}` to send images, `{"webSearch": true}` to let it search the web. | works |
 | `mcp` | Tools of the person's connectors, or of a server an agent app lends (`host:<name>`). Declare every tool: `{"servers": [{"server": "github", "tools": ["search_issues"]}]}`. The person allows each connector per artifact. Not on a site. | works |
+| `embed` | Shows another artifact of the person's live in an element: `embed.render(element, {slug: 'art_…#part'})`. A page artifact has it undeclared; a type declares it. An installed type's page may frame nothing, so its element's own words show. A doc takes `input: {tab, tools: 'writing'}` and tells the page its word counts as the person types. | works |
+| `artifacts` | Reads another artifact of the person's without showing it: `artifacts.info('art_…')` gives its title and type, and a doc's tabs with each one's words and revision; `artifacts.watch(link, fn)` follows changes. The owner's only, on this computer; an installed type gets `null`. | works |
 | `tts`, `paste` | Declared, but they only answer with an error on this computer. | stubbed |
 
 Any other name is an error in `types check`. The `page` type's `reference/capabilities.md` (read with

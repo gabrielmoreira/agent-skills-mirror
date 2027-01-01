@@ -1,0 +1,4 @@
+Accounts assistant, part time
+Harbour Bikes rents and repairs bikes at four piers.
+You will copy each supplier invoice by hand from the PDF into our ledger, about 60 a week.
+Friday is month end for you: you compare the ledger with the orders and call the suppliers whose numbers differ.

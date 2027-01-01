@@ -4,7 +4,7 @@ description: 'Load before you pay down technical debt in a big old codebase, jud
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Remove Technical Debt
@@ -17,7 +17,7 @@ Take a large, aged, tangled codebase that everyone is afraid to touch and pay it
 
 ## Working a Case
 
-When the user describes a situation and asks for an answer, give the finished answer now. The tracker, intake, phases and sign-offs below are only for a user who wants to run the whole journey in their repo. Leave the names of this skill and its phases out of the reply. Work in this order:
+When the user describes a situation and asks for an answer, give the finished answer now. The tracker, intake, phases and sign-offs below are only for a user who wants to run the whole journey in their repo. Work in this order:
 
 1. **Set the length.** Plan the whole reply, tables and drafts included, at about 85% of the user's limit, and each draft at 85% of its own limit. Decide what to leave out before you write.
 2. **Put every date on one calendar.** Include releases, freezes, holidays, contract ends, last working days and each phase of every option, also the option you will reject. For each step, ask whether the people, systems and permissions it needs are still there that day. Name every clash.
@@ -226,3 +226,18 @@ Exit checklist — every box tied to an artifact:
 - [ ] No untracked hacks remain; the debt budget and broken-windows policy are written down (TECH-DEBT.md Debt Budget & Broken-Windows Policy).
 
 Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`, with remaining Next Actions carried into the TECH-DEBT.md Debt Ledger so nothing is lost. Then route forward: when the starting point was a younger prototype and you want the production-readiness variant of this journey, continue with the `improve-code-quality` skill; when code health is restored and the product experience is next, continue with the `improve-app` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052?tag=wondelai00-20) by Michael C. Feathers (phase 1)
+- [*"Refactoring"*](https://www.amazon.com/Refactoring-Improving-Existing-Addison-Wesley-Signature/dp/0134757599?tag=wondelai00-20) by Martin Fowler (phase 2)
+- [*"Clean Code"*](https://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882?tag=wondelai00-20) by Robert C. Martin (phase 3)
+- [*"A Philosophy of Software Design"*](https://www.amazon.com/Philosophy-Software-Design-2nd/dp/173210221X?tag=wondelai00-20) by John Ousterhout (phase 4)
+- [*"Clean Architecture"*](https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164?tag=wondelai00-20) by Robert C. Martin (phase 5)
+- [*"The Pragmatic Programmer"*](https://www.amazon.com/Pragmatic-Programmer-journey-mastery-Anniversary/dp/0135957052?tag=wondelai00-20) by Andrew Hunt and David Thomas (phase 6)
+- [*"Release It!"*](https://www.amazon.com/Release-Design-Deploy-Production-Ready-Software/dp/1680502395?tag=wondelai00-20) by Michael T. Nygard (phase 7)
+- [*"Domain-Driven Design"*](https://www.amazon.com/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215?tag=wondelai00-20) by Eric Evans (phase 8)

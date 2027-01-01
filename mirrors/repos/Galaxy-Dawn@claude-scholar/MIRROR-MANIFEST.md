@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Galaxy-Dawn/claude-scholar` — 26 default patterns, 0 followed patterns, 458 file(s) materialized.
+Mirror of `Galaxy-Dawn/claude-scholar` — 26 default patterns, 0 followed patterns, 460 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Galaxy-Dawn/claude-scholar` — 26 default patterns, 0 followed patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 458 |
+| Files         | 460 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -445,78 +445,80 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 384 | ✓ | [`skills/results-analysis/examples/example-stats-appendix.md`](skills/results-analysis/examples/example-stats-appendix.md) |
 | 385 | ✓ | [`skills/results-analysis/references/analysis-depth.md`](skills/results-analysis/references/analysis-depth.md) |
 | 386 | ✓ | [`skills/results-analysis/references/common-pitfalls.md`](skills/results-analysis/references/common-pitfalls.md) |
-| 387 | ✓ | [`skills/results-analysis/references/figure-interpretation.md`](skills/results-analysis/references/figure-interpretation.md) |
-| 388 | ✓ | [`skills/results-analysis/references/statistical-methods.md`](skills/results-analysis/references/statistical-methods.md) |
-| 389 | ✓ | [`skills/results-analysis/references/statistical-reporting.md`](skills/results-analysis/references/statistical-reporting.md) |
-| 390 | ✓ | [`skills/results-analysis/references/visualization-best-practices.md`](skills/results-analysis/references/visualization-best-practices.md) |
-| 391 | ✓ | [`skills/results-analysis/SKILL.md`](skills/results-analysis/SKILL.md) |
-| 392 | ✓ | [`skills/results-analysis/USAGE.md`](skills/results-analysis/USAGE.md) |
-| 393 | ✓ | [`skills/results-report/examples/example-results-report.md`](skills/results-report/examples/example-results-report.md) |
-| 394 | ✓ | [`skills/results-report/references/decision-oriented-analysis.md`](skills/results-report/references/decision-oriented-analysis.md) |
-| 395 | ✓ | [`skills/results-report/references/EVIDENCE-PROPAGATION.md`](skills/results-report/references/EVIDENCE-PROPAGATION.md) |
-| 396 | ✓ | [`skills/results-report/references/figure-interpretation.md`](skills/results-report/references/figure-interpretation.md) |
-| 397 | ✓ | [`skills/results-report/references/report-naming.md`](skills/results-report/references/report-naming.md) |
-| 398 | ✓ | [`skills/results-report/references/report-structure.md`](skills/results-report/references/report-structure.md) |
-| 399 | ✓ | [`skills/results-report/references/statistical-completeness.md`](skills/results-report/references/statistical-completeness.md) |
-| 400 | ✓ | [`skills/results-report/SKILL.md`](skills/results-report/SKILL.md) |
-| 401 | ✓ | [`skills/review-response/references/rebuttal-templates.md`](skills/review-response/references/rebuttal-templates.md) |
-| 402 | ✓ | [`skills/review-response/references/response-strategies.md`](skills/review-response/references/response-strategies.md) |
-| 403 | ✓ | [`skills/review-response/references/review-classification.md`](skills/review-response/references/review-classification.md) |
-| 404 | ✓ | [`skills/review-response/references/successful-cases.md`](skills/review-response/references/successful-cases.md) |
-| 405 | ✓ | [`skills/review-response/references/tone-guidelines.md`](skills/review-response/references/tone-guidelines.md) |
-| 406 | ✓ | [`skills/review-response/SKILL.md`](skills/review-response/SKILL.md) |
-| 407 | ✓ | [`skills/skill-development/references/checklist.md`](skills/skill-development/references/checklist.md) |
-| 408 | ✓ | [`skills/skill-development/references/integrity-checks.md`](skills/skill-development/references/integrity-checks.md) |
-| 409 | ✓ | [`skills/skill-development/references/skill-creator-original.md`](skills/skill-development/references/skill-creator-original.md) |
-| 410 | ✓ | [`skills/skill-development/SKILL.md`](skills/skill-development/SKILL.md) |
-| 411 | ✓ | [`skills/skill-improver/examples/improvement-plan-example.md`](skills/skill-improver/examples/improvement-plan-example.md) |
-| 412 | ✓ | [`skills/skill-improver/examples/update-report-example.md`](skills/skill-improver/examples/update-report-example.md) |
-| 413 | ✓ | [`skills/skill-improver/references/error-handling.md`](skills/skill-improver/references/error-handling.md) |
-| 414 | ✓ | [`skills/skill-improver/references/merge-strategies.md`](skills/skill-improver/references/merge-strategies.md) |
-| 415 | ✓ | [`skills/skill-improver/references/plan-format.md`](skills/skill-improver/references/plan-format.md) |
-| 416 | ✓ | [`skills/skill-improver/references/supported-updates.md`](skills/skill-improver/references/supported-updates.md) |
-| 417 | ✓ | [`skills/skill-improver/scripts/backup-skill.sh`](skills/skill-improver/scripts/backup-skill.sh) |
-| 418 | ✓ | [`skills/skill-improver/scripts/verify-update.sh`](skills/skill-improver/scripts/verify-update.sh) |
-| 419 | ✓ | [`skills/skill-improver/SKILL.md`](skills/skill-improver/SKILL.md) |
-| 420 | ✓ | [`skills/skill-quality-reviewer/references/batch-review-template.md`](skills/skill-quality-reviewer/references/batch-review-template.md) |
-| 421 | ✓ | [`skills/skill-quality-reviewer/references/examples-bad.md`](skills/skill-quality-reviewer/references/examples-bad.md) |
-| 422 | ✓ | [`skills/skill-quality-reviewer/references/examples-good.md`](skills/skill-quality-reviewer/references/examples-good.md) |
-| 423 | ✓ | [`skills/skill-quality-reviewer/references/scoring-criteria.md`](skills/skill-quality-reviewer/references/scoring-criteria.md) |
-| 424 | ✓ | [`skills/skill-quality-reviewer/scripts/extract-yaml.sh`](skills/skill-quality-reviewer/scripts/extract-yaml.sh) |
-| 425 | ✓ | [`skills/skill-quality-reviewer/scripts/skill-audit.py`](skills/skill-quality-reviewer/scripts/skill-audit.py) |
-| 426 | ✓ | [`skills/skill-quality-reviewer/SKILL.md`](skills/skill-quality-reviewer/SKILL.md) |
-| 427 | ✓ | [`skills/ui-ux-pro-max/data/ui-reasoning.csv`](skills/ui-ux-pro-max/data/ui-reasoning.csv) |
-| 428 | ✓ | [`skills/ui-ux-pro-max/references/USAGE.md`](skills/ui-ux-pro-max/references/USAGE.md) |
-| 429 | ✓ | [`skills/ui-ux-pro-max/scripts/search.py`](skills/ui-ux-pro-max/scripts/search.py) |
-| 430 | ✓ | [`skills/ui-ux-pro-max/SKILL.md`](skills/ui-ux-pro-max/SKILL.md) |
-| 431 | ✓ | [`skills/uv-package-manager/SKILL.md`](skills/uv-package-manager/SKILL.md) |
-| 432 | ✓ | [`skills/verification-loop/examples/example-verification-report.md`](skills/verification-loop/examples/example-verification-report.md) |
-| 433 | ✓ | [`skills/verification-loop/references/REPORT-TEMPLATE.md`](skills/verification-loop/references/REPORT-TEMPLATE.md) |
-| 434 | ✓ | [`skills/verification-loop/references/STACK-DETECTION.md`](skills/verification-loop/references/STACK-DETECTION.md) |
-| 435 | ✓ | [`skills/verification-loop/SKILL.md`](skills/verification-loop/SKILL.md) |
-| 436 | ✓ | [`skills/web-design-reviewer/references/framework-fixes.md`](skills/web-design-reviewer/references/framework-fixes.md) |
-| 437 | ✓ | [`skills/web-design-reviewer/references/visual-checklist.md`](skills/web-design-reviewer/references/visual-checklist.md) |
-| 438 | ✓ | [`skills/web-design-reviewer/SKILL.md`](skills/web-design-reviewer/SKILL.md) |
-| 439 | ✓ | [`skills/webapp-testing/examples/console_logging.py`](skills/webapp-testing/examples/console_logging.py) |
-| 440 | ✓ | [`skills/webapp-testing/examples/element_discovery.py`](skills/webapp-testing/examples/element_discovery.py) |
-| 441 | ✓ | [`skills/webapp-testing/examples/static_html_automation.py`](skills/webapp-testing/examples/static_html_automation.py) |
-| 442 | ✓ | [`skills/webapp-testing/LICENSE.txt`](skills/webapp-testing/LICENSE.txt) |
-| 443 | ✓ | [`skills/webapp-testing/scripts/with_server.py`](skills/webapp-testing/scripts/with_server.py) |
-| 444 | ✓ | [`skills/webapp-testing/SKILL.md`](skills/webapp-testing/SKILL.md) |
-| 445 | ✓ | [`skills/writing-anti-ai/examples/chinese.md`](skills/writing-anti-ai/examples/chinese.md) |
-| 446 | ✓ | [`skills/writing-anti-ai/examples/english.md`](skills/writing-anti-ai/examples/english.md) |
-| 447 | ✓ | [`skills/writing-anti-ai/references/patterns-chinese.md`](skills/writing-anti-ai/references/patterns-chinese.md) |
-| 448 | ✓ | [`skills/writing-anti-ai/references/patterns-english.md`](skills/writing-anti-ai/references/patterns-english.md) |
-| 449 | ✓ | [`skills/writing-anti-ai/references/phrases-to-cut.md`](skills/writing-anti-ai/references/phrases-to-cut.md) |
-| 450 | ✓ | [`skills/writing-anti-ai/references/wikipedia-source.md`](skills/writing-anti-ai/references/wikipedia-source.md) |
-| 451 | ✓ | [`skills/writing-anti-ai/SKILL.md`](skills/writing-anti-ai/SKILL.md) |
-| 452 | ✓ | [`skills/zotero-obsidian-bridge/examples/example-collection-inventory.md`](skills/zotero-obsidian-bridge/examples/example-collection-inventory.md) |
-| 453 | ✓ | [`skills/zotero-obsidian-bridge/references/COLLECTION-INVENTORY-SCHEMA.md`](skills/zotero-obsidian-bridge/references/COLLECTION-INVENTORY-SCHEMA.md) |
-| 454 | ✓ | [`skills/zotero-obsidian-bridge/references/LOCAL-ZOTERO-FALLBACK.md`](skills/zotero-obsidian-bridge/references/LOCAL-ZOTERO-FALLBACK.md) |
-| 455 | ✓ | [`skills/zotero-obsidian-bridge/references/PAPER-NOTE-SCHEMA.md`](skills/zotero-obsidian-bridge/references/PAPER-NOTE-SCHEMA.md) |
-| 456 | ✓ | [`skills/zotero-obsidian-bridge/references/WORKFLOW.md`](skills/zotero-obsidian-bridge/references/WORKFLOW.md) |
-| 457 | ✓ | [`skills/zotero-obsidian-bridge/scripts/verify_paper_notes.py`](skills/zotero-obsidian-bridge/scripts/verify_paper_notes.py) |
-| 458 | ✓ | [`skills/zotero-obsidian-bridge/SKILL.md`](skills/zotero-obsidian-bridge/SKILL.md) |
+| 387 | ✓ | [`skills/results-analysis/references/evidence-changes.md`](skills/results-analysis/references/evidence-changes.md) |
+| 388 | ✓ | [`skills/results-analysis/references/figure-interpretation.md`](skills/results-analysis/references/figure-interpretation.md) |
+| 389 | ✓ | [`skills/results-analysis/references/statistical-methods.md`](skills/results-analysis/references/statistical-methods.md) |
+| 390 | ✓ | [`skills/results-analysis/references/statistical-reporting.md`](skills/results-analysis/references/statistical-reporting.md) |
+| 391 | ✓ | [`skills/results-analysis/references/visualization-best-practices.md`](skills/results-analysis/references/visualization-best-practices.md) |
+| 392 | ✓ | [`skills/results-analysis/scripts/evidence_changes.py`](skills/results-analysis/scripts/evidence_changes.py) |
+| 393 | ✓ | [`skills/results-analysis/SKILL.md`](skills/results-analysis/SKILL.md) |
+| 394 | ✓ | [`skills/results-analysis/USAGE.md`](skills/results-analysis/USAGE.md) |
+| 395 | ✓ | [`skills/results-report/examples/example-results-report.md`](skills/results-report/examples/example-results-report.md) |
+| 396 | ✓ | [`skills/results-report/references/decision-oriented-analysis.md`](skills/results-report/references/decision-oriented-analysis.md) |
+| 397 | ✓ | [`skills/results-report/references/EVIDENCE-PROPAGATION.md`](skills/results-report/references/EVIDENCE-PROPAGATION.md) |
+| 398 | ✓ | [`skills/results-report/references/figure-interpretation.md`](skills/results-report/references/figure-interpretation.md) |
+| 399 | ✓ | [`skills/results-report/references/report-naming.md`](skills/results-report/references/report-naming.md) |
+| 400 | ✓ | [`skills/results-report/references/report-structure.md`](skills/results-report/references/report-structure.md) |
+| 401 | ✓ | [`skills/results-report/references/statistical-completeness.md`](skills/results-report/references/statistical-completeness.md) |
+| 402 | ✓ | [`skills/results-report/SKILL.md`](skills/results-report/SKILL.md) |
+| 403 | ✓ | [`skills/review-response/references/rebuttal-templates.md`](skills/review-response/references/rebuttal-templates.md) |
+| 404 | ✓ | [`skills/review-response/references/response-strategies.md`](skills/review-response/references/response-strategies.md) |
+| 405 | ✓ | [`skills/review-response/references/review-classification.md`](skills/review-response/references/review-classification.md) |
+| 406 | ✓ | [`skills/review-response/references/successful-cases.md`](skills/review-response/references/successful-cases.md) |
+| 407 | ✓ | [`skills/review-response/references/tone-guidelines.md`](skills/review-response/references/tone-guidelines.md) |
+| 408 | ✓ | [`skills/review-response/SKILL.md`](skills/review-response/SKILL.md) |
+| 409 | ✓ | [`skills/skill-development/references/checklist.md`](skills/skill-development/references/checklist.md) |
+| 410 | ✓ | [`skills/skill-development/references/integrity-checks.md`](skills/skill-development/references/integrity-checks.md) |
+| 411 | ✓ | [`skills/skill-development/references/skill-creator-original.md`](skills/skill-development/references/skill-creator-original.md) |
+| 412 | ✓ | [`skills/skill-development/SKILL.md`](skills/skill-development/SKILL.md) |
+| 413 | ✓ | [`skills/skill-improver/examples/improvement-plan-example.md`](skills/skill-improver/examples/improvement-plan-example.md) |
+| 414 | ✓ | [`skills/skill-improver/examples/update-report-example.md`](skills/skill-improver/examples/update-report-example.md) |
+| 415 | ✓ | [`skills/skill-improver/references/error-handling.md`](skills/skill-improver/references/error-handling.md) |
+| 416 | ✓ | [`skills/skill-improver/references/merge-strategies.md`](skills/skill-improver/references/merge-strategies.md) |
+| 417 | ✓ | [`skills/skill-improver/references/plan-format.md`](skills/skill-improver/references/plan-format.md) |
+| 418 | ✓ | [`skills/skill-improver/references/supported-updates.md`](skills/skill-improver/references/supported-updates.md) |
+| 419 | ✓ | [`skills/skill-improver/scripts/backup-skill.sh`](skills/skill-improver/scripts/backup-skill.sh) |
+| 420 | ✓ | [`skills/skill-improver/scripts/verify-update.sh`](skills/skill-improver/scripts/verify-update.sh) |
+| 421 | ✓ | [`skills/skill-improver/SKILL.md`](skills/skill-improver/SKILL.md) |
+| 422 | ✓ | [`skills/skill-quality-reviewer/references/batch-review-template.md`](skills/skill-quality-reviewer/references/batch-review-template.md) |
+| 423 | ✓ | [`skills/skill-quality-reviewer/references/examples-bad.md`](skills/skill-quality-reviewer/references/examples-bad.md) |
+| 424 | ✓ | [`skills/skill-quality-reviewer/references/examples-good.md`](skills/skill-quality-reviewer/references/examples-good.md) |
+| 425 | ✓ | [`skills/skill-quality-reviewer/references/scoring-criteria.md`](skills/skill-quality-reviewer/references/scoring-criteria.md) |
+| 426 | ✓ | [`skills/skill-quality-reviewer/scripts/extract-yaml.sh`](skills/skill-quality-reviewer/scripts/extract-yaml.sh) |
+| 427 | ✓ | [`skills/skill-quality-reviewer/scripts/skill-audit.py`](skills/skill-quality-reviewer/scripts/skill-audit.py) |
+| 428 | ✓ | [`skills/skill-quality-reviewer/SKILL.md`](skills/skill-quality-reviewer/SKILL.md) |
+| 429 | ✓ | [`skills/ui-ux-pro-max/data/ui-reasoning.csv`](skills/ui-ux-pro-max/data/ui-reasoning.csv) |
+| 430 | ✓ | [`skills/ui-ux-pro-max/references/USAGE.md`](skills/ui-ux-pro-max/references/USAGE.md) |
+| 431 | ✓ | [`skills/ui-ux-pro-max/scripts/search.py`](skills/ui-ux-pro-max/scripts/search.py) |
+| 432 | ✓ | [`skills/ui-ux-pro-max/SKILL.md`](skills/ui-ux-pro-max/SKILL.md) |
+| 433 | ✓ | [`skills/uv-package-manager/SKILL.md`](skills/uv-package-manager/SKILL.md) |
+| 434 | ✓ | [`skills/verification-loop/examples/example-verification-report.md`](skills/verification-loop/examples/example-verification-report.md) |
+| 435 | ✓ | [`skills/verification-loop/references/REPORT-TEMPLATE.md`](skills/verification-loop/references/REPORT-TEMPLATE.md) |
+| 436 | ✓ | [`skills/verification-loop/references/STACK-DETECTION.md`](skills/verification-loop/references/STACK-DETECTION.md) |
+| 437 | ✓ | [`skills/verification-loop/SKILL.md`](skills/verification-loop/SKILL.md) |
+| 438 | ✓ | [`skills/web-design-reviewer/references/framework-fixes.md`](skills/web-design-reviewer/references/framework-fixes.md) |
+| 439 | ✓ | [`skills/web-design-reviewer/references/visual-checklist.md`](skills/web-design-reviewer/references/visual-checklist.md) |
+| 440 | ✓ | [`skills/web-design-reviewer/SKILL.md`](skills/web-design-reviewer/SKILL.md) |
+| 441 | ✓ | [`skills/webapp-testing/examples/console_logging.py`](skills/webapp-testing/examples/console_logging.py) |
+| 442 | ✓ | [`skills/webapp-testing/examples/element_discovery.py`](skills/webapp-testing/examples/element_discovery.py) |
+| 443 | ✓ | [`skills/webapp-testing/examples/static_html_automation.py`](skills/webapp-testing/examples/static_html_automation.py) |
+| 444 | ✓ | [`skills/webapp-testing/LICENSE.txt`](skills/webapp-testing/LICENSE.txt) |
+| 445 | ✓ | [`skills/webapp-testing/scripts/with_server.py`](skills/webapp-testing/scripts/with_server.py) |
+| 446 | ✓ | [`skills/webapp-testing/SKILL.md`](skills/webapp-testing/SKILL.md) |
+| 447 | ✓ | [`skills/writing-anti-ai/examples/chinese.md`](skills/writing-anti-ai/examples/chinese.md) |
+| 448 | ✓ | [`skills/writing-anti-ai/examples/english.md`](skills/writing-anti-ai/examples/english.md) |
+| 449 | ✓ | [`skills/writing-anti-ai/references/patterns-chinese.md`](skills/writing-anti-ai/references/patterns-chinese.md) |
+| 450 | ✓ | [`skills/writing-anti-ai/references/patterns-english.md`](skills/writing-anti-ai/references/patterns-english.md) |
+| 451 | ✓ | [`skills/writing-anti-ai/references/phrases-to-cut.md`](skills/writing-anti-ai/references/phrases-to-cut.md) |
+| 452 | ✓ | [`skills/writing-anti-ai/references/wikipedia-source.md`](skills/writing-anti-ai/references/wikipedia-source.md) |
+| 453 | ✓ | [`skills/writing-anti-ai/SKILL.md`](skills/writing-anti-ai/SKILL.md) |
+| 454 | ✓ | [`skills/zotero-obsidian-bridge/examples/example-collection-inventory.md`](skills/zotero-obsidian-bridge/examples/example-collection-inventory.md) |
+| 455 | ✓ | [`skills/zotero-obsidian-bridge/references/COLLECTION-INVENTORY-SCHEMA.md`](skills/zotero-obsidian-bridge/references/COLLECTION-INVENTORY-SCHEMA.md) |
+| 456 | ✓ | [`skills/zotero-obsidian-bridge/references/LOCAL-ZOTERO-FALLBACK.md`](skills/zotero-obsidian-bridge/references/LOCAL-ZOTERO-FALLBACK.md) |
+| 457 | ✓ | [`skills/zotero-obsidian-bridge/references/PAPER-NOTE-SCHEMA.md`](skills/zotero-obsidian-bridge/references/PAPER-NOTE-SCHEMA.md) |
+| 458 | ✓ | [`skills/zotero-obsidian-bridge/references/WORKFLOW.md`](skills/zotero-obsidian-bridge/references/WORKFLOW.md) |
+| 459 | ✓ | [`skills/zotero-obsidian-bridge/scripts/verify_paper_notes.py`](skills/zotero-obsidian-bridge/scripts/verify_paper_notes.py) |
+| 460 | ✓ | [`skills/zotero-obsidian-bridge/SKILL.md`](skills/zotero-obsidian-bridge/SKILL.md) |
 
 ---
 

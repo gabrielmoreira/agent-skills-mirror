@@ -6,8 +6,8 @@ Save the [repository check](../examples/github-discovery-advisory.yml) as
 `.github/workflows/lintlang.yml`. On a pull request, open the
 LintLang run's **Summary** to see file counts by verdict. The workflow keeps
 paths and quoted findings out of the summary and discards scanner diagnostics.
-Run `pipx run --spec lintlang==0.10.0 lintlang scan --discover .` locally to
-see the evidence and any input errors.
+Run `pipx run --spec lintlang==1.0.1 lintlang scan --discover . --min-severity medium --show-all`
+locally to see the evidence and any input errors.
 
 Findings are advisory. A `FAIL` count means an input needs attention.
 The step fails on scanner errors, including an `ERROR` alongside a readable
@@ -69,7 +69,7 @@ description: Use when reviewing queue assignments.
 Compare the requested and recorded queues. Report differences.
 ```
 
-In this checkout, an [unclosed skill header](../samples/fixtures/frontmatter-boundary/queue-review/unclosed.md.in)
+In LintLang 1.0, an [unclosed skill header](../samples/fixtures/frontmatter-boundary/queue-review/unclosed.md.in)
 that starts with a recognized field such as `name` or `description` gives
 an `ERROR`. Close the header with `---` on its own line. A leading
 Markdown divider followed by prose can still start a body-only skill.
@@ -178,9 +178,8 @@ own results. This setting leaves the log and the exit status unchanged.
 
 ## Share a review without the source
 
-From a current source checkout with the development package installed,
-run this example before sharing results from your project. The PyPI
-0.10.0 release predates the review format.
+Run this example from the LintLang repository root with the 1.0 CLI.
+The 0.10.0 CLI predates the review format.
 
 ```bash
 lintlang scan examples/real-world/retry-bounds/fixtures/unbounded/retry-example/SKILL.md --format review
@@ -201,7 +200,7 @@ The command only writes the note locally. It preserves your existing
 ## Check a PASS across languages
 
 Does the agent have a way to stop if every attempt fails? Compare these
-synthetic instructions with the published 0.10.0 scanner. Run the block
+synthetic instructions with the 1.0.0 scanner. Run the block
 in a UTF-8 shell with [uv](https://docs.astral.sh/uv/). It sends each
 example to the local scanner as text. It never runs the instructions.
 
@@ -213,7 +212,7 @@ for instruction in \
   'You are a translator. Translate the user message. After three failures, stop and report the error.'
 do
   printf '%s\n' "$instruction" |
-    uvx --from lintlang==0.10.0 lintlang scan --stdin-filename AGENTS.md -
+    uvx --from lintlang==1.0.1 lintlang scan --stdin-filename AGENTS.md -
 done
 ```
 
@@ -226,12 +225,12 @@ done
 
 The second example needs a stopping condition even though it passes.
 The third adds one. Both French examples score the same because the
-[coverage checks](https://github.com/hermes-labs-ai/lintlang/blob/v0.10.0/src/lintlang/herm.py) look for cues such as
+[coverage checks](https://github.com/hermes-labs-ai/lintlang/blob/v1.0.0/src/lintlang/herm.py) look for cues such as
 `you are` and `user message`. H2 uses separate patterns. A coverage
 percentage cannot tell you how likely a finding is to be correct.
 These four cases do not measure accuracy across languages.
 
-The source checkout's `--format review` note counts low HERM confidence
+In LintLang 1.0, `--format review` counts low HERM confidence
 among PASS inputs when the count is nonzero. For the four inputs above,
 the count is **2 of 3**. A skipped or unreadable file never enters that
 denominator. Inspect the individual reports locally to find the files.
@@ -281,7 +280,7 @@ The [two-file example](../examples/real-world/plain-text-ci/) shows how
 two green scans can cover different files.
 
 For one file, set `path: README.txt`. To check both files with the
-[v0.10.0 Action](#generate-and-verify), replace `path` with `paths`
+[v1.0.0 Action](#generate-and-verify), replace `path` with `paths`
 in the scan step. Omit `fail-on` to keep the check advisory.
 
 ```yaml
@@ -469,21 +468,32 @@ The Action pin in a generated workflow depends on which LintLang you run.
 | Source | Action pin |
 | --- | --- |
 | Published 0.10.0 CLI | v0.9.1 |
-| Initializer in the current source on `main` by default | v0.10.0 |
-| Current source with `--cross-file-preview` | [Unreleased cross-file preview](#check-instructions-across-files) |
-| Current source with `--cross-file-preview --independent-roots` | [Unreleased workspace preview](#check-independent-workspaces) |
+| LintLang 1.0.0 CLI by default | v0.10.0 |
+| LintLang 1.0.0 CLI with `--cross-file-preview` | An unreleased commit from before 1.0.0 |
+| LintLang 1.0.1 CLI, with or without `--cross-file-preview` | v1.0.0 |
 | Maintained [code-scanning example](../examples/github-code-scanning.yml) | v0.10.0 |
 
-If your generated workflow pins v0.9.1, keep your input path and replace only the
-LintLang `uses:` line in the scan job to run the v0.10.0 Action.
+The 1.0.1 CLI pins the v1.0.0 Action because a release cannot contain its own
+commit hash. Both versions use the same detectors.
+
+After upgrading to 1.0.1, `lintlang init --github --check` exits 1 for a workflow
+that an earlier CLI generated. Repeat your original arguments with
+[`--stdout`](#preview-or-check-a-workflow) to see the proposal. Then use
+[`--force`](#idempotence-and-existing-workflows) to replace the file.
+
+To preserve hand edits, compare your workflow with `--stdout` and update the
+LintLang `uses:` line. For an advisory workflow, also add
+`job-summary: "false"` under `with:` if it is missing, to keep findings in the
+job log only. `--check` compares the whole generated file, so intentional
+customizations can still produce exit 1.
 
 ```yaml
-uses: hermes-labs-ai/lintlang@cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9 # v0.10.0
+uses: hermes-labs-ai/lintlang@ae37a92399350e66dcc2110d6d97373264a1a151 # v1.0.0
 ```
 
-Check the [released Action inputs](https://github.com/hermes-labs-ai/lintlang/blob/cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9/action.yml)
-before adapting the step. The example above pins the reviewed v0.10.0 tag by commit.
-In a checkout with the tag, run `git rev-parse 'v0.10.0^{commit}'` to get it.
+Check the [released Action inputs](https://github.com/hermes-labs-ai/lintlang/blob/ae37a92399350e66dcc2110d6d97373264a1a151/action.yml)
+before adapting the step. The example above pins the reviewed v1.0.0 tag by commit.
+In a checkout with the tag, run `git rev-parse 'v1.0.0^{commit}'` to get it.
 When testing local changes, compare the pinned inputs with [this checkout's Action](../action.yml).
 
 ### Automatic path detection
@@ -507,18 +517,18 @@ The Action's `path` input takes one literal path, including any spaces.
 
 ### Generate a workflow for several paths
 
-Use the CLI installed from a **current source checkout**. Older CLIs can
-silently keep only the last `--path`. Choose one of the following commands
+Use the LintLang 1.0 CLI. Older CLIs can silently keep only the last
+`--path`. Choose one of the following commands
 and run it in the repository you want to check, adjusting the file names.
 Quote paths with spaces in the shell, for example `--path "docs/My Rules.md"`.
 
-To scan multiple files with the released v0.10.0 Action, repeat `--path`.
+To scan multiple files with the released v1.0.0 Action, repeat `--path`.
 
 ```bash
 lintlang init --github --path AGENTS.md --path CLAUDE.md
 ```
 
-To compare the files as well, select the [pinned preview](#check-instructions-across-files).
+To compare the files as well, add [`--cross-file-preview`](#check-instructions-across-files).
 This example also requires one escalation rule somewhere in the selected set.
 
 ```bash
@@ -527,14 +537,14 @@ lintlang init --github --cross-file-preview \
   --require-directive 'Always escalate billing disputes to support.'
 ```
 
-The preview enables O1, O2 and O3 together. Repeat `--require-directive`
+This option enables O1, O2 and O3 together. Repeat `--require-directive`
 for additional O4 rules, or omit it for no required wording. Use multiple
 instruction files or a directory containing them for comparisons. The
 initializer checks paths, without inspecting file contents. Each rule goes
 into the workflow and can appear in reports. Use only public-safe text.
 
 The standard workflow preserves SARIF. Its default threshold is `fail`.
-The preview uses `review`, so any MEDIUM or higher finding can block CI.
+The cross-file workflow uses `review`, so any MEDIUM or higher finding can block CI.
 Add `--advisory` to either command for a pull-request workflow without
 a verdict threshold or SARIF upload. Input errors still fail the step.
 
@@ -558,7 +568,7 @@ Scan several roots in one pass with the released CLI. Replace the paths with
 your own.
 
 ```bash
-uvx --from lintlang==0.10.0 \
+uvx --from lintlang==1.0.1 \
   lintlang scan \
   agents .claude/agents \
   skills .claude/skills \
@@ -566,13 +576,16 @@ uvx --from lintlang==0.10.0 \
   --fail-on fail
 ```
 
-To apply the same gate in GitHub Actions and save a SARIF report, use this pinned
-step. In a generated workflow, replace the whole LintLang step with it. List only
-paths that exist in your repository.
+This GitHub Actions step uses the same severity threshold and saves a
+SARIF report. The pinned Action runs 1.0.0. To reproduce CI locally, use the
+Action's scanner version with the same inputs and flags.
+
+In a generated workflow, replace the whole LintLang step with the following
+step. List only paths that exist in your repository.
 
 ```yaml
 - name: Scan agent instructions
-  uses: hermes-labs-ai/lintlang@cdc8a88c1fb212a5384728ab0a2f5e4ca74107c9 # v0.10.0
+  uses: hermes-labs-ai/lintlang@ae37a92399350e66dcc2110d6d97373264a1a151 # v1.0.0
   with:
     paths: |
       agents
@@ -599,15 +612,14 @@ lower-severity findings while still failing only on HIGH or CRITICAL with
 ### Check independent workspaces
 
 Use this step after checkout when each agent loads its own instructions.
-It pins an [unreleased Action](https://github.com/hermes-labs-ai/lintlang/blob/10561e8f45db1058776a17f800025090bf342476/action.yml).
-The v0.10.0 release lacks `workspace-roots` and `also-discover`.
+It needs the v1.0.0 Action or later. The v0.10.0 release lacks `workspace-roots` and `also-discover`.
 Replace the two [sample directories](../samples/fixtures/independent-roots)
 and the rule with your own. The [CI job](../.github/workflows/ci.yml)
 checks this example against both the pinned Action and the current source.
 
 ```yaml
 - name: Check independent workspaces for missing rules
-  uses: hermes-labs-ai/lintlang@10561e8f45db1058776a17f800025090bf342476 # unreleased main preview
+  uses: hermes-labs-ai/lintlang@ae37a92399350e66dcc2110d6d97373264a1a151 # v1.0.0
   with:
     workspace-roots: |-
       samples/fixtures/independent-roots/parcels
@@ -639,8 +651,8 @@ text filenames to normal discovery, one name per line. A name can match
 zero files. Use `required-directives` to check wording in every workspace.
 If another step writes SARIF, choose a different report filename for each step.
 
-With the CLI installed from this source revision, generate a complete workflow
-from your repository root with the same settings.
+With the LintLang 1.0.1 CLI, generate a complete workflow from your
+repository root with the same settings.
 
 ```bash
 lintlang init --github --cross-file-preview --independent-roots \
@@ -656,17 +668,18 @@ workflow without the finding threshold or SARIF upload.
 
 ### Update an existing preview workflow
 
-Both cross-file examples use the same Action revision. Earlier previews
+Both cross-file examples use the v1.0.0 Action. Earlier previews pinned
+unreleased commits. Some of them
 could count text inside a fenced example and miss a rule after it when
 the opening fence contained an HTML comment marker. To update a hand-written
 workflow, copy the matching `uses` line and keep your own paths and rules.
 For a generated preview, add [`--stdout`](#preview-or-check-a-workflow)
-to your original `lintlang init` command using the updated source.
+to your original `lintlang init` command using the LintLang 1.0.1 CLI.
 Compare the proposal with your workflow before deciding what to keep.
 
 For terminal scans, the newer Action adds a job summary by default.
 To keep results in the log only, set `job-summary: "false"` under `with`.
-Generated advisory previews include that setting. Remove it to
+Generated advisory workflows include that setting. Remove it to
 [show counts in the summary](#read-the-action-summary).
 The read-only reusable workflow produces its own summary from SARIF.
 
@@ -677,7 +690,7 @@ A release can copy the same mistake into every bundle. LintLang ships its
 [sync tests](../tests/test_systemic_automation.py) check that the copies
 match and that each still contains two rules about handling private text.
 
-Run this from the LintLang checkout with the CLI installed from source.
+Run this from the LintLang repository root with the 1.0 CLI.
 The v0.10.0 CLI lacks `--independent-roots` and `--require-directive`.
 
 ```bash
@@ -712,14 +725,12 @@ Change the paths to files that exist in your checkout. Replace the sample
 rules with wording your team wants to keep, or omit `required-directives`
 to skip the wording check.
 
-These four inputs are not in any released tag through v0.10.0. The step
-pins an unreleased [Action on main](https://github.com/hermes-labs-ai/lintlang/blob/10561e8f45db1058776a17f800025090bf342476/action.yml).
-It still reports version 0.10.0. An older Action can warn about unknown
-inputs and continue without running the requested checks.
+These four inputs need the v1.0.0 Action or later. An older Action can warn
+about unknown inputs and continue without running the requested checks.
 
 ```yaml
 - name: Check instructions across files
-  uses: hermes-labs-ai/lintlang@10561e8f45db1058776a17f800025090bf342476 # unreleased main preview
+  uses: hermes-labs-ai/lintlang@ae37a92399350e66dcc2110d6d97373264a1a151 # v1.0.0
   with:
     paths: |
       instructions/AGENTS.md
@@ -806,13 +817,13 @@ A repository may ship agent instructions alongside deliberately malformed test
 fixtures. Skip those fixtures on the command line with `--exclude`.
 
 ```bash
-uvx --from lintlang==0.10.0 \
+uvx --from lintlang==1.0.1 \
   lintlang scan skills \
   --exclude "**/scripts/tests/fixtures/**" \
   --fail-on fail
 ```
 
-In GitHub Actions, insert this fragment under the existing `with:` in the v0.10.0
+In GitHub Actions, insert this fragment under the existing `with:` in the v1.0.0
 step under [Scan several roots together](#scan-several-roots-together), at the
 same indentation as `paths`.
 
@@ -830,8 +841,7 @@ entire scan inspects no files, it fails even in advisory mode.
 
 ### Preview or check a workflow
 
-Use the CLI installed from the current source checkout. The published
-0.10.0 CLI lacks these two options. Both validate the scan targets without
+Use the 1.0 CLI for these two options. The 0.10.0 CLI lacks them. Both validate the scan targets without
 running a scan or writing a workflow.
 
 **Review a proposal locally.** Add `--stdout` to the command you would
@@ -861,7 +871,7 @@ reports the workflow path and status without printing either YAML document.
 Custom changes, even comments, count as differences.
 
 Use `--advisory` to select `lintlang-advisory.yml` instead of `lintlang.yml`.
-Both modes support the same explicit paths and cross-file preview options
+Both modes support the same explicit paths and cross-file options
 as generation. Choose only one of `--stdout`, `--check` and `--force`.
 
 ### Idempotence and existing workflows

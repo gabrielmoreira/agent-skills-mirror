@@ -144,10 +144,15 @@ Token helpers for installed design systems (`styleDeclarations`, `styleTag`,
 
 ## Annotation tools
 
-Editors use `watchCanvasPinches` on the common ancestor of the content and its floating tools. The annotation toolbar
-passes along pinches that stay inside its shadow root. Views that zoom by a factor can use `watchTrackpadZoom` to
-handle Safari's scale and accompanying wheels together. Motion sets `fixedPicture` on the toolbar over a film frame
-so a pinch there leaves the timeline alone. Ordinary scrolling, tool presses and typing stay inside the comments layer.
+Editors use `watchCanvasPinches` on the common ancestor of the content and its floating tools. Every comments layer
+(pins, cards, All comments, the annotation toolbar) passes along the pinches that would stay inside its shadow root;
+`overComments(target)` says that one came from there. An editor with a zoom of its own calls `keepPageScale(left)` once,
+while it is open: a pinch that no view took (over a panel, a menu, a dialog, a film's picture) then does nothing, rather
+than enlarge the page with every control on it. It stays the browser's on a touch screen, and while `left()` says so: a
+show fills the window, or the person left pinches to the browser. A type without a zoom does not call it. Views that
+zoom by a factor can use `watchTrackpadZoom` to handle Safari's scale and accompanying wheels together. Motion sets
+`fixedPicture` on the toolbar over a film frame so a pinch there leaves the timeline alone. Ordinary scrolling, tool
+presses and typing stay inside the comments layer.
 
 An editor whose comments adapter has `annotate` gets, in comment mode, a toolbar at the bottom of the surface:
 Comment (pick a place, as before) | Pen | Shapes (line, arrow, rectangle, ellipse, step) | Text, then, with a drawing

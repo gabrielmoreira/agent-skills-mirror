@@ -32,7 +32,9 @@ See `worked-example.md` for an invented week read end to end, with a price sheet
 
 Models do not all obey the configured compaction window. Check it from the logs:
 
-1. For each compaction event, record the model and the context size just before it.
+`why` prints the number of compactions of a run and the largest size before one. In `--json` every size is listed.
+
+1. Run `why --json --top 50` and take the runs with a size under `compactions`.
 2. Compare with the configured window for that model (key `compaction_window`, default 400000 tokens).
 3. Flag any model whose compactions land well past the window (default: more than 10 percent over). One model can fire
    far past the setting while others obey it.

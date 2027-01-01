@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/ui-engineer-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/ui-engineer-agent` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/ui-engineer-agent` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,7 +68,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/ui-engineer-agent/references/token-change-checklist.md`](skills/ui-engineer-agent/references/token-change-checklist.md) |
 | 8 | ✓ | [`skills/ui-engineer-agent/references/touch-and-overflow.md`](skills/ui-engineer-agent/references/touch-and-overflow.md) |
 | 9 | ✓ | [`skills/ui-engineer-agent/references/worked-example.md`](skills/ui-engineer-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/ui-engineer-agent/SKILL.md`](skills/ui-engineer-agent/SKILL.md) |
+| 10 | ✓ | [`skills/ui-engineer-agent/scripts/contrast.py`](skills/ui-engineer-agent/scripts/contrast.py) |
+| 11 | ✓ | [`skills/ui-engineer-agent/scripts/literal_colours.py`](skills/ui-engineer-agent/scripts/literal_colours.py) |
+| 12 | ✓ | [`skills/ui-engineer-agent/scripts/sample-app/bookings.css`](skills/ui-engineer-agent/scripts/sample-app/bookings.css) |
+| 13 | ✓ | [`skills/ui-engineer-agent/scripts/sample-app/Bookings.tsx`](skills/ui-engineer-agent/scripts/sample-app/Bookings.tsx) |
+| 14 | ✓ | [`skills/ui-engineer-agent/scripts/sample-app/tokens.css`](skills/ui-engineer-agent/scripts/sample-app/tokens.css) |
+| 15 | ✓ | [`skills/ui-engineer-agent/SKILL.md`](skills/ui-engineer-agent/SKILL.md) |
 
 ---
 

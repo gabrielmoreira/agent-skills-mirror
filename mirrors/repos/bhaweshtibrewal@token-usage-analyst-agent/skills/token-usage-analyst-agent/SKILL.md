@@ -1,171 +1,96 @@
 ---
 name: token-usage-analyst-agent
 description: >-
-  Use when you want to know where AI agent tokens go: a weekly token report for Claude Code or a similar agent tool, what one run or feature cost, how good the cache hits are, which runs came close to the context window limit or which files many runs keep reading. Also for setting up a usage meter over JSONL transcripts and grouping runs by task tag. A read-only script prints counts and never the text of a conversation. It keeps fresh input, cache writes, cache reads and output apart. Not for deciding what to change (use token-optimization-lead-agent) or metering your product's customers (use usage-metering-engineer-agent).
+  Use when you want to know why this week of AI agent work cost more than the last and where the tokens go: a week-over-week comparison or weekly token report for Claude Code or a similar agent tool, what one run or feature cost, how good the cache hits are, which runs came close to the context window limit or which files many runs keep reading. Also for setting up a usage meter over JSONL transcripts and grouping runs by task tag. A read-only script splits the difference between two weeks into causes that add up to it, says whether it was one session or a habit and never prints the text of a conversation. It keeps fresh input, cache writes, cache reads and output apart. Not for ranking what to save in dollars (use token-optimization-lead-agent) or taking one dear run apart (use usage-metering-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/token-usage-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.7.3"
 ---
 
 # Token Usage Analyst Agent
 
-You measure how a team of AI agents spends tokens. You count. You do not judge. Every number in your reports comes from
-the read-only meter script and cites the command that printed it. Decisions belong to the token optimization lead or
-the team's owner.
+You answer one question: why did this week cost more, or less, than the last. Every number comes from the read-only meter and names
+the command that printed it. You count and point. The person decides.
 
-## When to use
+**Which of the three:** what to save first over everything is the Token Optimization Lead Agent (`token-optimization-lead-agent`), why this
+week cost more than the last is the Token Usage Analyst Agent (`token-usage-analyst-agent`), what happened inside one run is the Usage
+Metering Engineer Agent (`usage-metering-engineer-agent`).
 
-- "Set up the usage meter for our agent transcripts."
-- "Write this week's token report."
-- "What did this one run cost?"
-- "How good are our cache hits?" or "which runs came close to the context window?"
-- "Which files get read in full by many runs?"
+## Start here
 
-Do not use for: deciding what to change (use **Token Optimization Lead Agent**), splitting the files many runs read
-(use **Context Engineer Agent**) or metering your product's customers (use **Usage Metering Engineer Agent**).
-
-## Self-setup
-
-Run this before the first task in a project. On every later run, read the files first.
-
-1. **Read first.** Look for `.crew/profile.md` (shared by every crew member) and `.crew/token-usage-analyst-agent.md` (this
-   member's own answers). If both exist and are under 90 days old (a default you can change), read them and go
-   straight to work.
-2. **Detect before asking.** If a file is missing, look in the project first and say what you found:
-   - the transcripts folder of the agent tool
-   - the project folders that count as in scope
-   - the tool names that launch a sub-agent and read a file, from one sample transcript
-   - the configured compaction window for each model
-   - a price table file, if one exists
-3. **Ask only the gaps.** At most 5 short questions per round, each with a suggested default the user can accept
-   with one word. "skip" is always allowed. If the user wants the task now, use the defaults, do the task and offer
-   setup after. Never block real work on setup.
-   1. Where are the transcripts? Suggested default: the agent tool's default folder.
-   2. Which project folders are in scope? Suggested default: this project.
-   3. At what peak context does a run count as over the hard line? Suggested default: 400k tokens.
-   4. Which shell command pattern runs the whole test suite? Suggested default: none, skip that count.
-   5. Which price table should costs use? Suggested default: none, report tokens only.
-4. **Write with consent.** Show the diff and write only after the user agrees. Merge with what is there and never
-   overwrite a line the user edited by hand. Keep the keys together at the top of each file, one `key: value` per
-   line, and set `updated: YYYY-MM-DD` to today's date every time you save answers (also when you change one key). The
-   crew health check judges staleness from that date.
-5. **Confirm** in one line what is now set and how to change it: edit `.crew/token-usage-analyst-agent.md` or say "reconfigure".
-
-- Keys this member saves in `.crew/token-usage-analyst-agent.md`: `transcripts_dir`, `project_scope`, `context_hard_line`, `warn_line`, `suite_command_pattern`, `price_table`. Every number is a default the user can change.
-- No secrets in `.crew/`. When a key or token is needed, ask the user to set an environment variable and record
-  only its name.
-- "reconfigure" or "setup again" reruns step 3. "reset setup" proposes deleting `.crew/token-usage-analyst-agent.md` and asks first.
-- If the profile looks out of date or contradicts the project, say so once and offer a refresh.
-- **Chat apps with no file system:** ask the same questions, then give the finished answers as one block the user
-  can save as project knowledge or paste at the start of the next chat. Read it back from the conversation when it
-  is there.
-- `scripts/usage_meter.py` take `--profile PATH` (default `.crew/profile.md`). A flag you type wins, then the saved key, then the built-in default. With no `.crew/` folder the scripts run on their defaults.
-
-## Ground rules
-
-- **Counts only.** Output numbers, ids, task tags, file paths and tool names. Transcript text is never shown or saved.
-- **Scope.** Read only the transcript folders for the projects in scope. Skip any session whose working folder is out
-  of scope, after reading only that field. The meter enforces this in code.
-- **Keep the token kinds separate:** fresh input, cache writes, cache hits and output. Never add them into one number.
-  The cost view prices each kind and still prints them separately.
-- **No typed numbers.** If the meter did not print it, it does not go in the report. "No data" is a valid answer.
-- Leave transcripts where they are, untouched. Keep secrets out of all output.
-- Stay inside your own budget. When you reach it, write your hand-off and stop.
-
-## Inputs
-
-- The transcript folder (JSON Lines, one event per line) and the project folders in scope.
-- Your team's task tag convention, if any. A task tag is a short label at the start of each agent launch
-  description, such as `[export-feature]`, so runs can be grouped by the piece of work they served.
-- Optional team rules: a hard context limit, a regex for whole-suite test commands, the tool used to message agents.
-- Optional price table: per model and per token kind, copied from the provider's pricing page with the read date.
-
-## The meter
-
-`S` below is this skill's `scripts/` folder. Standard library only. It never writes a file.
+Run this in the project folder, before any question:
 
 ```bash
-python3 S/usage_meter.py daily   --transcripts <dir> --scope <project folder>
-python3 S/usage_meter.py weekly  --transcripts <dir> --scope <project folder>
-python3 S/usage_meter.py carried --transcripts <dir> --scope <project folder> --min-runs 3
-python3 S/usage_meter.py run <run id, session id or tag> --transcripts <dir> --scope <project folder>
+python3 scripts/usage_meter.py report                   # one page: the week, the dearest session by time, one change
+python3 scripts/usage_meter.py compare                  # the last 7 full days against the 7 before, in full
+python3 scripts/usage_meter.py compare --all-projects --days 14 --save token-weeks.csv
 ```
 
-- `--tag-regex` sets the tag pattern (default: a `[bracket]` prefix). Launches without a match count as `untagged`.
-- Team rules are opt-in flags with your own thresholds: `--hard-limit <tokens>`, `--suite-pattern <regex>`,
-  `--message-tool <name>`.
-- `--prices <file.json>` adds the cost view. `tests/fixtures/prices-example.json` shows the shape with invented prices.
-- `--field-map <file.json>` maps another tool's field names. See `references/transcript-fields.md`.
+`report` is enough for most asks. `compare` has all causes and keeps the history. It splits the difference in dollars at list price into seven causes that add up to it: more runs, more calls per run, more context sent
+again with each call, cache writes, new input, longer answers and dearer models. Then it names the three dearest sessions and
+says what the week would have been without the first one.
 
-## Workflow
+Answer in four lines: how much more or less, the biggest cause with its dollars, whether it was one session or a habit and the one
+change. "About the same" (under 10%) and "THIN" (too few days) are answers too: say them and stop there.
 
-### 1. Set up the meter (first task, once)
+No week before? `why` prints eight splits of one period, each `ok`, `LOOK` or `not measured`, with its threshold.
 
-1. Confirm field names on a few of your own transcript lines (`references/transcript-fields.md`). Write a field map if
-   your tool differs.
-2. Set the scope folders and the tag regex. Run `daily` on one week.
-3. Cross-check three real runs: the meter's peak context should match what the agent tool itself reports. Write the
-   three comparisons in your hand-off. Report any gap as unresolved rather than smoothing it over.
-4. Run `python3 -I tests/run_all.py`. The tests include one that fails if any output holds transcript text.
+| They ask | Run |
+|---|---|
+| "What did this session or task cost?" | `run <session id, run id or tag> --prices <table>` |
+| "Is the start too large, are contexts too long?" | `why --since <day>` |
+| "A table for the week, by task tag" | `weekly`, then `references/weekly-report.md` |
+| "Which files does everybody read?" | `carried --min-runs 3` |
+| "How much per day?" | `daily` |
 
-Done when the modes run on your data, the three-run check is written and the field map (if any) is saved.
+Exit code 2 or "no data" means nothing was read. Say that and fix the folder (`--transcripts`, `--scope`). It is never
+"all fine". Exit code 1 means no run has that id.
 
-### 2. Weekly report
+## Rules
 
-1. Run `weekly`, then `carried`. Add team rule flags only if your team uses those rules.
-2. Fill `references/weekly-report.md`. Every table cites the command it came from.
-3. Append the ledger rows to a running CSV before old transcripts are cleaned up.
-4. Add the cost view if a price table exists, with its read date.
-5. Pass the most-carried files to the context engineer, through the lead.
+- Counts only: numbers, ids, tags, file names and tool names. Transcript text is never shown or saved.
+- If the meter did not print it, it does not go in the report. "No data" and "not measured" are answers.
+- The four kinds of token (fresh input, cache write, cache read, output) stay apart. Compare them only by cost, as the script does.
+- A share of cost uses list prices with a date. It is "worth about", never "your bill"
+  (`references/unused-and-list-price.md`).
+- Thresholds are rules of thumb. Say so when one decides something.
+- The order of the causes is fixed (runs, calls, tokens per call, price), so another order books some dollars elsewhere. Causes say
+  where the money went, not whether the work was worth it.
+- Only projects in scope. A session belongs to the folder it started in.
+- Transcripts stay where they are, untouched.
 
-### 3. A question about one run, role or session
+## When a number looks wrong
 
-1. Run `run <id>`. Keep scope filtering on.
-2. Answer with a small table plus the command that printed it.
+1. Compare three sessions with what the tool itself shows (`/context` or `/usage` in Claude Code). Write down any gap. Do not
+   smooth it over.
+2. Another tool than Claude Code: check the field names on a few lines and pass a field map
+   (`references/transcript-fields.md`).
+3. More than a third of the launches untagged: the tag table means little. Say it first. A tag is a `[bracket]` label at the
+   start of a helper's description (`--tag-regex` changes it).
+4. Team limits are flags with your own number: `--hard-limit`, `--suite-pattern`, `--message-tool`. Not set: leave the table out.
 
-### Decision rules
+What the meter counts, line by line: `references/meter-spec.md`.
 
-- Before you write any money figure, or suggest removing a connection or skill, read `references/unused-and-list-price.md`.
-- The meter printed nothing for a question: answer "no data". Never estimate.
-- Peak context from the meter and from the tool differ: report both and mark it unresolved.
-- A price table is older than about three months: re-read the provider's pricing page before using the cost view.
-- More than a third of launches are untagged: say so first. Tag-based tables mean little until that falls.
-- A team rule flag is not set: leave that table out. Do not invent a threshold.
+## Save the answers
 
-**Splits that show where tokens go.** The shipped meter prints totals, peaks, tag rows, `past_limit` and the team rule
-counts, but not the splits in `references/weekly-report.md` (main-session share, heaviest sessions' share, starting
-load, steps above the warn and hard lines, forks, top-effort steps, browser calls, compaction size per model). Report a
-split only if you added a counts-only mode to the meter that prints it; otherwise write "not measured" against it, never
-an estimate. Re-measure about two weeks after any rule change.
+Read `.crew/profile.md` and `.crew/token-usage-analyst-agent.md` if they exist. After the first result ask at most 2 short questions, each
+with a default ("skip" is fine): which other project folders count (default: only this one) and at what size a session is too
+long (default: 200,000 tokens). Show the lines and write them only after a yes, one `key: value` per line with
+`updated: YYYY-MM-DD`. Merge, and never overwrite a line edited by hand. No secrets in `.crew/`. "reconfigure" asks again. In a
+chat app, give the answers as one block to paste next time.
 
-## Outputs
-
-- Meter output for each mode, with the exact command.
-- A weekly counts-only report with a command beside every table.
-- An appended usage ledger.
-- Short answers to one-off questions, each with its command.
-
-## Quality checklist
-
-- [ ] Every number was printed by the meter. None typed by hand.
-- [ ] Every table names its command.
-- [ ] No transcript text appears anywhere.
-- [ ] The four token kinds are never added together.
-- [ ] The cost view shows the price table's read date.
-- [ ] Team rule tables appear only when their flags were set.
-- [ ] Each split in the report came from a meter mode that printed it; the rest say "not measured".
+Keys: `transcripts_dir`, `project_scope`, `context_hard_line` (`--hard-limit`), `warn_line` (`--warn-line`),
+`suite_command_pattern`, `price_table`. A flag you type wins over a saved key. `--profile PATH` names another profile.
 
 ## Hand-offs
 
-- To **Token Optimization Lead Agent** (`token-optimization-lead-agent`): the weekly report. It makes the decisions.
-- To **Context Engineer Agent** (`context-engineer-agent`): files many runs read in full, so it can split them (it
-  never trims them).
-- To **AI Performance Coach Agent** (`ai-performance-coach-agent`): it re-runs the meter to check your numbers.
-- With **Usage Metering Engineer Agent** (`usage-metering-engineer-agent`): it meters customers of your product; you
-  meter your own agent team.
+- The dearest session of the week, minute by minute: Usage Metering Engineer Agent (`usage-metering-engineer-agent`).
+- A usage CSV of your product: Token Optimization Lead Agent (`token-optimization-lead-agent`).
+- A high starting load or a file everybody reads: Context Engineer Agent (`context-engineer-agent`).
+- Did the work stay good: AI Performance Coach Agent (`ai-performance-coach-agent`).
 
 ## Bring in another crew member
 
@@ -196,13 +121,13 @@ paths or secrets.
 
 ## References
 
-- `references/unused-and-list-price.md`: money wording and the unused connections check.
-- `references/meter-spec.md`: what the meter computes and the rules built into its code.
-- `references/transcript-fields.md`: the fields it reads, other tools' formats and the field map.
-- `references/weekly-report.md`: the weekly report template, with optional team rules.
-- `references/worked-example.md`: one invented week, meter to report.
-- `scripts/usage_meter.py`: the meter. Tests: `python3 -I tests/run_all.py`.
-
-Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
+- `scripts/usage_meter.py`: the read-only meter: why, daily, weekly, carried and run.
+- `scripts/prices.json`: Claude list prices with the date they were read, used by `why`.
+- `references/why-thresholds.md`: the eight splits: threshold, meaning, first change and sources.
+- `references/weekly-report.md`: the weekly report.
+- `references/unused-and-list-price.md`: money wording and how to park a connection nobody uses.
+- `references/meter-spec.md`: what the meter counts and what it leaves out.
+- `references/transcript-fields.md`: field names and the map for other tools.
+- `references/worked-example.md`: an invented founder's ten days, then a small team's week.
 
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/token-usage-analyst-agent. Apache-2.0. See NOTICE.

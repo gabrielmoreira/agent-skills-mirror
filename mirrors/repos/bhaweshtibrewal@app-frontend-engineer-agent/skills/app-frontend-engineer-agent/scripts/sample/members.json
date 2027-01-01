@@ -1,0 +1,8 @@
+{
+  "total": 3,
+  "members": [
+    { "name": "Ana Example", "email": "ana at example.org", "role": "Owner", "lessons": "1,234.50 euros this year" },
+    { "name": "Ben \"Benny\" Sample, junior", "email": "ben at example.org", "role": "Teacher", "lessons": "310.00 euros this year" },
+    { "name": "Chi Placeholder", "email": "chi at example.org", "role": "Teacher", "lessons": "0.00 euros this year" }
+  ]
+}

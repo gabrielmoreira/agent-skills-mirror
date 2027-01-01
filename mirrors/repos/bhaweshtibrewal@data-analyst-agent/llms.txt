@@ -1,11 +1,11 @@
 # Data Analyst Agent
 
-> Data Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes read-only SQL for Postgres, BigQuery or any warehouse, checks the schema first, applies exclusions, builds funnels, cohort and retention tables, reconciles sources, compares periods fairly and fills a weekly KPI. Free under Apache-2.0.
+> Data Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See if a number really moved, where it moved and if you can trust the data. Reads one CSV export or a database, checks if the data is whole, says MOVED or CANNOT TELL with the range and splits a fall by segment. Refuses SQL files with writes. Free under Apache-2.0.
 
 Data Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/data-analyst-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -24,6 +24,8 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [sql-patterns.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/sql-patterns.md): reference the skill loads on demand
 - [weekly-report-template.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/weekly-report-template.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/worked-example.md): reference the skill loads on demand
+- [why_it_moved.py](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/scripts/why_it_moved.py): standard-library script that compares two periods of one CSV
+- [first-look.md](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/references/first-look.md): how to get the file and read the answer
 - [sql_guard.py](https://github.com/bhaweshtibrewal/data-analyst-agent/blob/main/skills/data-analyst-agent/scripts/sql_guard.py): standard-library script the workflow runs
 
 ## Install

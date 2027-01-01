@@ -1,50 +1,41 @@
-# Worked example: one large ask, intake to report
+# Worked example: ten things and one week
 
-Everything here is invented. The leader runs Company A, a small software firm with a team of AI agents.
+Invented people and numbers. A founder pastes a brain dump on Tuesday 10 March 2026. Nothing on it looks impossible.
+She has about 4 hours a day for this work and only 2 on Wednesday. The rows are in `examples/tasks.csv` in the repo.
 
-## 1. The ask and the intake form
+`python3 -I scripts/fits.py tasks.csv --hours 4 --busy 2026-03-11=2 --today 2026-03-10` prints:
 
-```
-ASK: "We need SSO before the big trial."
-1. Outcome wanted: the trial customer's staff sign in with their own identity provider on day one of the trial.
-2. Why it matters: their security team will not approve the trial without it.
-3. What breaks if we skip it: the trial slips a month and may go to another vendor.
-4. Deadline: two weeks from today, the trial kickoff.
-5. Who decides: the leader.
-Size: large (auth is security)    Owner: technology lead
-```
-
-## 2. The lead's plan
-
-```
-PLAN: SSO for trial kickoff
-1. backend engineer | SAML and OIDC sign-in routes | inputs docs/auth.md | output branch sso | done when tests pass on both flows | parallel: yes | after: none
-2. app frontend engineer | sign-in screen option | inputs designs/sso.png | output branch sso-ui | done when screen test passes | parallel: yes | after: none
-3. security engineer | review of task 1 | inputs output of task 1 | output review note | done when no high findings | parallel: no | after: 1
-4. technical writer | admin setup guide | inputs output of task 1 | output docs/sso.md | done when the guide works on a test tenant | parallel: no | after: 1
-NEEDS LEADER: none
+```text
+Your dated work: 7 items, 20h45. Free: 4 hours a working day from Tue 2026-03-10
+BREAKS    Fri 2026-03-13: 16h15 due by then, 14h00 free. 2h15 too much
+MOVE      Newsletter: 2h30, due 2026-03-13, breaks: annoys. Move or drop it today
+TIGHT     then it fits, but if everything takes 1.5 times as long it breaks on Fri 2026-03-13: 20h38 for 14h00. Next to move: Slides for the meetup talk
+TODAY 1   Reply to two trial customers 45 min
+TODAY 2   Proposal for Company B 3h15
+PLAN      Wed 2026-03-11: Proposal for Company B 45 min; Fix the export bug for Company C 1h15
+PLAN      Thu 2026-03-12: Fix the export bug for Company C 3h45; Slides for the meetup talk 15 min
+PLAN      Fri 2026-03-13: Slides for the meetup talk 3h45; VAT return 15 min
+PLAN      Mon 2026-03-16: VAT return 2h45; Read the contract from Company D 1h15
+NO DATE   Update the terms on the site: breaks law and has no day. Work without a day loses to work with one. Set it
+STOP      Try the new note app: nothing breaks and nobody waits. Take it off the list
+1 item(s) belong to somebody else and are not in the sum
 ```
 
-## 3. The plan check catches one failure
+## Check the sum by hand
 
-Tasks 1 and 2 both edit `config/auth.ts`. They cannot run side by side. The plan goes back once. The lead moves the
-config change into task 1 only. The second version passes.
+Due by Friday: proposal 4h, export bug 5h, slides 4h, two replies 45 min, newsletter 2h30. That is 16h15. Free: 4 on
+Tuesday, 2 on Wednesday, 4 on Thursday and 4 on Friday. That is 14h. No single item is the problem. The pile is.
 
-## 4. Dispatch and review
+## What she did on Tuesday morning
 
-Tasks 1 and 2 start together. Task 3 and task 4 start after task 1. The security review finds one medium issue, fixed
-in one round. The lead accepts.
+1. Newsletter: moved to next Tuesday. One line to nobody, because nobody waits for it.
+2. Slides: TIGHT named them next. She asked the organiser the same day for a ten-minute slot instead of thirty, which
+   takes an hour of slides and not four. That frees 3 hours, enough for one estimate to go wrong.
+3. Terms on the site: she gave it a day, 18 March.
+4. The note app: gone.
 
-## 5. The report up
-
+```text
+DRAFT, not sent
+Hi, I said a thirty-minute talk on the 13th. I want to do it well, so I would rather do ten minutes with one example.
+Does that work for your programme? If you need the full slot filled, tell me today so you have time to ask somebody.
 ```
-SSO for trial kickoff: done, behind a switch.
-Proof: both sign-in flows pass on a test tenant; security review note has no open high or medium items.
-Needs you (1): turn the switch on for the trial tenant. (a) now (b) on kickoff day. Pick (b): fewer moving parts
-before kickoff. Default if no answer: (b).
-Open: the admin guide needs screenshots from the live screen (task 4, due before kickoff).
-```
-
-## 6. Journal line
-
-`Day 9 | t-31 SSO | technology lead | done | test tenant run + review note | next: switch on at kickoff`

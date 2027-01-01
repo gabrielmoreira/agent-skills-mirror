@@ -1,0 +1,2 @@
+https://docs.bookwell.example/privacy
+Where your data lives. Bookwell stores booking data in the EU. Support tickets and backups are stored in the United States.

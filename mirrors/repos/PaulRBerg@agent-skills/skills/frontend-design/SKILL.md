@@ -2,6 +2,8 @@
 compatibility:
   Designed for Codex and Claude Code. Prefer the chromium-browser skill for rendered verification when available,
   otherwise the host's DevTools/browser tool.
+metadata:
+  runtime: local
 name: frontend-design
 skill-dependencies:
   - chromium-browser
@@ -13,7 +15,8 @@ description:
 
 # Frontend Design
 
-Create a working frontend with a clear, subject-specific point of view. Then prove it in the rendered UI.
+Create a working frontend with a clear, subject-specific point of view. Use the rendered UI in a desktop browser to
+verify the result.
 
 ## Contract
 
@@ -135,12 +138,16 @@ the brief or a clear function. After the first render, identify other unexamined
 - Use cards for related or repeated objects. Use nested containers only when they communicate a real hierarchy.
 - Give typography deliberate display, body, and utility roles. Use available fonts first. Do not add a font dependency
   solely for novelty. One or two font families can provide these roles.
+- Set the page title, section headings, item titles, and body text together. Make section headings more prominent than
+  item titles and less prominent than the page title. Use consistent styles and alignment for peer headings. Keep counts
+  and actions secondary. Place each heading closer to its content than to the preceding section.
 - Keep body text readable, usually below 80 characters per line. Adjust the measure and line height to the typeface and
   content.
 - Before writing copy, [Select visual cues](#select-visual-cues) for each piece of information.
 - Keep the remaining copy short and write it from the user's side: specific nouns, active verbs, consistent action
   names, and sentence case. A control's label must describe its result. Give empty and error states a visual treatment
   and one clear next action.
+- Render web URLs and Markdown links in page copy as clickable `<a href>` elements with descriptive link text.
 - Use familiar controls and the project's icon library. Give unfamiliar icon-only controls accessible names and visible
   tooltips where appropriate. When a cue replaces visible text, keep that text as the accessible name or in a tooltip.
 - Motion is optional. When using it, concentrate it where it explains hierarchy or gives useful interaction feedback.
@@ -198,6 +205,10 @@ Check the rendered result for content hierarchy, group boundaries, subject speci
 overlap, truncation, contrast, focus, hover, motion, empty/error states, and theme variants in scope. Confirm that each
 item's group and each group's extent remain obvious at the tested widths and in each theme. Compare the result with the
 brief and the art direction.
+
+At normal zoom, compare the page title, a section heading, and its first item in context. Can you distinguish the levels
+and tell which items belong together without reading the words? If levels blur or reverse, compare rendered font sizes,
+weights, line heights, and gaps. Adjust the shared styles and recheck adjacent sections and affected views.
 
 Use the criteria in [Audit the render](references/visual-cues.md#audit-the-render) and the text test in step 3. Preserve
 the caller's required content. Identify each line to replace or remove. After revision, confirm that each cue remains

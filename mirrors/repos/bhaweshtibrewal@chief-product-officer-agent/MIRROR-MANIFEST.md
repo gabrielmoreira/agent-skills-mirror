@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/chief-product-officer-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/chief-product-officer-agent` — 26 default patterns, 0 followed patterns, 19 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/chief-product-officer-agent` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 19 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,12 +62,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/chief-product-officer-agent/references/decision-cards.md`](skills/chief-product-officer-agent/references/decision-cards.md) |
-| 4 | ✓ | [`skills/chief-product-officer-agent/references/north-star-template.md`](skills/chief-product-officer-agent/references/north-star-template.md) |
-| 5 | ✓ | [`skills/chief-product-officer-agent/references/roadmap-ranking.md`](skills/chief-product-officer-agent/references/roadmap-ranking.md) |
-| 6 | ✓ | [`skills/chief-product-officer-agent/references/spec-gate-and-readiness.md`](skills/chief-product-officer-agent/references/spec-gate-and-readiness.md) |
-| 7 | ✓ | [`skills/chief-product-officer-agent/references/weekly-brief-and-plan.md`](skills/chief-product-officer-agent/references/weekly-brief-and-plan.md) |
-| 8 | ✓ | [`skills/chief-product-officer-agent/references/worked-example.md`](skills/chief-product-officer-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/chief-product-officer-agent/SKILL.md`](skills/chief-product-officer-agent/SKILL.md) |
+| 4 | ✓ | [`skills/chief-product-officer-agent/references/evidence-from-inbox.md`](skills/chief-product-officer-agent/references/evidence-from-inbox.md) |
+| 5 | ✓ | [`skills/chief-product-officer-agent/references/north-star-template.md`](skills/chief-product-officer-agent/references/north-star-template.md) |
+| 6 | ✓ | [`skills/chief-product-officer-agent/references/ranking-with-few-users.md`](skills/chief-product-officer-agent/references/ranking-with-few-users.md) |
+| 7 | ✓ | [`skills/chief-product-officer-agent/references/roadmap-ranking.md`](skills/chief-product-officer-agent/references/roadmap-ranking.md) |
+| 8 | ✓ | [`skills/chief-product-officer-agent/references/spec-gate-and-readiness.md`](skills/chief-product-officer-agent/references/spec-gate-and-readiness.md) |
+| 9 | ✓ | [`skills/chief-product-officer-agent/references/weekly-brief-and-plan.md`](skills/chief-product-officer-agent/references/weekly-brief-and-plan.md) |
+| 10 | ✓ | [`skills/chief-product-officer-agent/references/worked-example.md`](skills/chief-product-officer-agent/references/worked-example.md) |
+| 11 | ✓ | [`skills/chief-product-officer-agent/scripts/demand.py`](skills/chief-product-officer-agent/scripts/demand.py) |
+| 12 | ✓ | [`skills/chief-product-officer-agent/scripts/next_build.py`](skills/chief-product-officer-agent/scripts/next_build.py) |
+| 13 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/accounts.csv`](skills/chief-product-officer-agent/scripts/sample/accounts.csv) |
+| 14 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/evidence.csv`](skills/chief-product-officer-agent/scripts/sample/evidence.csv) |
+| 15 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/ideas.csv`](skills/chief-product-officer-agent/scripts/sample/ideas.csv) |
+| 16 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/inbox/calls.txt`](skills/chief-product-officer-agent/scripts/sample/inbox/calls.txt) |
+| 17 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/inbox/cancellations.txt`](skills/chief-product-officer-agent/scripts/sample/inbox/cancellations.txt) |
+| 18 | ✓ | [`skills/chief-product-officer-agent/scripts/sample/inbox/mails.txt`](skills/chief-product-officer-agent/scripts/sample/inbox/mails.txt) |
+| 19 | ✓ | [`skills/chief-product-officer-agent/SKILL.md`](skills/chief-product-officer-agent/SKILL.md) |
 
 ---
 

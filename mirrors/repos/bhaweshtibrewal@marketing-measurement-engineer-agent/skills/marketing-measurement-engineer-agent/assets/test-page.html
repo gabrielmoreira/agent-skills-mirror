@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Test page</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#1c1c1c;background:#fff}td,th{text-align:left;padding:.3rem .8rem .3rem 0;vertical-align:top;word-break:break-all}</style>
+<h1>Does the page know where you came from?</h1>
+<p>Everything here is invented. Nothing is sent. <a id="again" href="?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=spring_cakes&amp;utm_content=reel-3">Come in through an Instagram reel</a>, then look at the table.</p>
+<form id="form"><label>Your question <input name="question" value="Do you bake for 40 people?"></label> <button type="button">Ask</button></form>
+<p><a id="chat" href="https://wa.me/15550100?text=Hello%2C%20I%20have%20a%20question">Chat</a> · <a id="mail" href="mailto:?subject=Cake">Mail</a></p>
+<form id="other" action="https://forms.example/x"></form>
+<table id="out"><tr><th>Check</th><th>Result</th></tr></table>
+<p id="sum"></p>
+<script src="where-from.js" data-consent="wait"></script>
+<script>
+addEventListener("DOMContentLoaded", function () {
+  var val = function (n) { var e = document.querySelector('#form input[name="wf_' + n + '"]'); return e ? e.value : ""; };
+  var tagged = /utm_source=instagram/.test(location.search), ok = 0, rows = !tagged ? [["No tag in the address: open the link above", false]] : [
+    ["The form carries the source (" + val("source") + ")", val("source") === "instagram"],
+    ["The form carries the code (" + val("code") + ")", val("code") === "reel-3"],
+    ["The chat text ends in: " + new URL(chat.href).searchParams.get("text"), /question\n\nRef: reel-3$/.test(new URL(chat.href).searchParams.get("text"))],
+    ["The mail text carries it too", /Ref: reel-3$/.test(new URL(mail.href).searchParams.get("body"))],
+    ["A form that goes to another site got nothing", !document.querySelector("#other input")],
+    ["Nothing was stored before a yes", !sessionStorage.getItem("where-from")]
+  ];
+  if (tagged) { whereFrom.allow(); rows.push(["Kept after a yes", !!sessionStorage.getItem("where-from")]); whereFrom.forget(); rows.push(["Gone after forget", !sessionStorage.getItem("where-from")]); }
+  rows.forEach(function (r) { var tr = out.insertRow(); tr.insertCell().textContent = r[0]; tr.insertCell().textContent = r[1] ? "ok" : "NOT OK"; ok += r[1]; });
+  sum.textContent = ok + " of " + rows.length + " ok";
+});
+</script>
+</html>

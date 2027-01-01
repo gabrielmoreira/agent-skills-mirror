@@ -2,26 +2,29 @@
 
 ## Severity
 
-| Level | Meaning | Example |
-|---|---|---|
-| 1 | Confirmed exposure of customer content, keys or personal data | A tenant read another tenant's data; a leaked admin key was used |
-| 2 | Likely exposure or an attack in progress | Suspicious sign-ins; a vendor's incident notice; a DDoS |
-| 3 | A weakness with no sign of use | A reported vulnerability, fixed |
+One table for both kinds. Take the higher level when both apply.
 
-Levels 1 and 2 start every clock. Level 3 is reported only if your rules say that kind is reportable.
+| Level | Data | Service |
+|---|---|---|
+| 1 | Confirmed: somebody saw or used what is not theirs | Down for everybody, or money is taken wrongly |
+| 2 | Likely, or an attack is going on | One main thing does not work, such as sign-in or paying |
+| 3 | A weakness, no sign of use | Slow, or a small thing broken with a way around |
+
+A level 1 or 2 for data starts every clock below. An outage starts the first two and the updates to users.
+Level 3 is reported only if your rules say that kind is reportable.
 
 ## The clock (from the moment of noticing, T, in UTC)
 
 | When | Step | Who |
 |---|---|---|
-| T + 0 | Open the record: time noticed, by whom, what was seen. Start the clocks table | Whoever notices; SRE opens it |
-| T + 30 min | **Preserve before changing anything.** Export vendor logs before they expire (some keep only an hour) | SRE |
-| T + 1 h | **Contain,** each action timed and on a change card: rotate exposed keys, sign out sessions, block the path | SRE with the human |
-| T + 2 h | **Classify:** what kind, whose data, are you controller or processor, which countries. If in doubt, it is reportable | Security lead with the human |
-| Before the first deadline | **First report** to any regulator whose deadline applies. Some deadlines are a few hours. Leave margin | The named point of contact; SRE drafts the facts |
-| Within the contract window | Notify affected customers with what your agreements require | Legal drafts; the human approves |
-| Within the law's window | Notify data protection authorities where required | Legal |
-| Within 14 days | Review: timeline against each clock, root cause, changes to the plan | SRE writes; all review |
+| T + 0 | Open the record: time noticed, by whom, what was seen. Start the clocks table | You |
+| T + 30 min | **Preserve before changing anything.** Export vendor logs before they expire (some keep only an hour) | You |
+| T + 1 h | **Contain,** each action timed and on a change card: rotate exposed keys, sign out sessions, block the path | You |
+| T + 2 h | **Classify:** what kind, whose data, are you controller or processor, which countries. If in doubt, it is reportable | You, with a professional |
+| Before the first deadline | **First report** to any regulator whose deadline applies. Some deadlines are a few hours. Leave margin | You |
+| Within the contract window | Notify affected customers with what your agreements require | A professional reads it first |
+| Within the law's window | Notify data protection authorities where required | A professional |
+| Within 14 days | Review: timeline against each clock, root cause, changes to the plan | You |
 
 Fill the real deadlines from your own legal and contract duties before you need them.
 

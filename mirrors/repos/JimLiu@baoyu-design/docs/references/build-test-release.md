@@ -482,16 +482,14 @@ The libraries are compiled with `tsc` (`rewriteRelativeImportExtensions`, which 
 
 ### Parallel release checks
 
-For a stable version, each publisher verifies that both tags point at its checkout on `origin/main`.
-`scripts/release-checks.mjs` reads Actions metadata for that SHA. It requires successful `push` runs of
-`ci.yml` and `ci-windows.yml` on `main`. A pull request or manual run cannot substitute for either.
-The npm publisher also requires the Desktop tag's successful candidate download, which follows all three
-native test jobs and both package jobs. Desktop requires the npm tag's uploaded release candidate, the last step
-of that run's `build` job. Both steps precede the wait so neither side waits for the other to publish.
-Each publisher uses only its own files. An npm prerelease uses only its npm tag and both CI checks.
+Both publishers verify that their tag points to the checked-out commit on `origin/main`.
+`scripts/release-checks.mjs` requires successful main push runs of `ci.yml` and `ci-windows.yml` for that commit.
+Stable and prerelease npm packages can ship as soon as those checks pass and the npm candidate is verified.
+Desktop also verifies the npm tag and the npm build's candidate upload. Each publisher uses only its own files.
+To ship npm first, push the npm tag immediately and push the Desktop tag at the same commit after npm succeeds.
 
 The wait polls every 20 seconds for up to one hour. A failed or cancelled prerequisite blocks publication.
-Rerun failed CI jobs on their original push runs, then retry the failed tag runs together with
+Rerun failed CI jobs on their original push runs, then retry each failed tag run with
 `gh run rerun <run-id> --failed`. This preserves successful native candidates. If code changes are needed,
 choose a new version and keep the original tags. For a rehearsal, dispatch `publish-npm.yml` with
 `dry-run=true` and `desktop-release.yml` with `mode=package` on main. These build without the tag barrier

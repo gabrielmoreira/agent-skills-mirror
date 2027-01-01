@@ -4,7 +4,7 @@ description: 'Load before you collect more leads, fix a weak offer, persuade buy
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Grow a Website
@@ -17,7 +17,7 @@ Take a site that already has traffic and under-monetizes it, and turn it into a 
 
 ## Working a Case
 
-When the user brings a real situation with figures, quotes or text to write, answer it directly and in the order they asked. Skip the intake, phases, scores and `docs/` files unless they ask for them, and keep method names out of the reply. The steps and checks below are for your own thinking. Most of them should change a number or a draft, not add a paragraph. Work in this order:
+When the user brings a real situation with figures, quotes or text to write, answer it directly and in the order they asked. Skip the intake, phases, scores and `docs/` files unless they ask for them. The steps and checks below are an order to think in. Most of them should change a number or a draft, not add a paragraph. Work in this order:
 
 1. **Size the reply before writing.** Give each part a word budget, finished texts first. All budgets together come to about 85% of the user's limit, with headings, tables and notes included. Do the same for each piece with its own limit, counting its title, greeting and sign-off. Turn budgets into sentences, which you can count: at 12 words each, a 150-word note holds ten. Decide now what stays out. Of the extra warnings you could give, keep the two or three that could change the decision.
 2. **List what must be dealt with.** Every person, date, absence, contract term, tool limit and odd remark either changes the advice or a draft, or gets a sentence. A worry that someone voiced is answered in the text written to them.
@@ -263,3 +263,18 @@ Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`,
 
 - When the growth loops belong inside the product, continue with the `grow-app` skill.
 - When the site is beyond saving and a rebuild is cheaper, continue with the `create-website` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Making Websites Win"*](https://www.amazon.com/Making-Websites-Win-Customer-Centric-Methodology/dp/1544500513?tag=wondelai00-20) by Dr. Karl Blanks and Ben Jesson (phase 1)
+- [*"Scorecard Marketing"*](https://www.amazon.com/Scorecard-Marketing-four-step-playbook-getting/dp/1781337195?tag=wondelai00-20) by Daniel Priestley and Glen Carlson (phase 2)
+- [*"Building a StoryBrand"*](https://www.amazon.com/Building-StoryBrand-Clarify-Message-Customers/dp/0718033329?tag=wondelai00-20) by Donald Miller (phase 3)
+- [*"Made to Stick"*](https://www.amazon.com/Made-Stick-Ideas-Survive-Others/dp/1400064287?tag=wondelai00-20) by Chip Heath & Dan Heath (phase 4)
+- [*"Influence: The Psychology of Persuasion"*](https://www.amazon.com/Influence-New-Expanded-Psychology-Persuasion/dp/0062937650?tag=wondelai00-20) by Robert B. Cialdini (phase 5)
+- [*"$100M Offers"*](https://www.amazon.com/100M-Offers-People-Stupid-Saying/dp/1737475731?tag=wondelai00-20) by Alex Hormozi (phase 6)
+- [*"Contagious: Why Things Catch On"*](https://www.amazon.com/Contagious-Things-Catch-Jonah-Berger/dp/1451686579?tag=wondelai00-20) by Jonah Berger (phase 7)
+- [*"The 1-Page Marketing Plan"*](https://www.amazon.com/1-Page-Marketing-Plan-Customers-Money/dp/1989025013?tag=wondelai00-20) by Allan Dib (phase 8)

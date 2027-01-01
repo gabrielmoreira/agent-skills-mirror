@@ -4,12 +4,12 @@ description: 'Load before you plan a new website, write its message, design a la
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Create a Website
 
-There are two ways to use this skill. Pick one before you start, and mention the choice only if the user asks.
+There are two ways to use this skill. Pick one before you start.
 
 - **Direct answer.** The user describes a situation and asks for finished things: page text, a form, a file, a decision, a plan. Follow "Working a Case" and deliver everything in one reply. Skip the intake, tracker, phases and sign-offs.
 - **Project run.** The user wants to build a site together over several sessions, in a codebase. Run the ten phases below in order: message, design, conversion, review. Ask before each decision and keep the results in the project's `docs/` folder.
@@ -40,7 +40,7 @@ Checks before sending:
 - **Law.** Check what the visitors' country requires on payment, cancellation, delivery, privacy and company details. If a rule may limit the offer, change the page and button to fit, and say who should confirm it.
 - **Permission.** Someone who refused to be quoted may count in a total, never in a row or a story that points to them.
 - **Loose ends.** If people already heard something the new page contradicts, say whom the owner must correct.
-- **Voice.** Use the user's numbering and plain words. Leave this skill, its phases and its methods out unless the user asks about them. Add no score and no extra section beyond a short list of what to settle before launch.
+- **Voice.** Use the user's numbering and plain words. Add a score only if the user asks for one, and no extra section beyond a short list of what to settle before launch.
 
 ## Journey Map
 
@@ -256,3 +256,20 @@ Exit checklist:
 - [ ] Every scarcity claim, testimonial, and guarantee on the page is true
 
 Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`, with any remaining Next Actions carried into the artifacts as checkboxes. Then route forward: when the site is live and conversion data starts arriving, continue with the `improve-website` skill to turn today's assumptions into tested wins. When the website sells a product that now needs building, continue with the `create-app` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"The 1-Page Marketing Plan"*](https://www.amazon.com/1-Page-Marketing-Plan-Customers-Money/dp/1989025013?tag=wondelai00-20) by Allan Dib (phase 1)
+- [*"Building a StoryBrand"*](https://www.amazon.com/Building-StoryBrand-Clarify-Message-Customers/dp/0718033329?tag=wondelai00-20) by Donald Miller (phase 2)
+- [*"Made to Stick"*](https://www.amazon.com/Made-Stick-Ideas-Survive-Others/dp/1400064287?tag=wondelai00-20) by Chip Heath & Dan Heath (phase 3)
+- [*"Grid Systems in Graphic Design"*](https://www.amazon.com/Grid-Systems-Graphic-Design-Communication/dp/3721201450?tag=wondelai00-20) by Josef Müller-Brockmann (phase 4)
+- [*"On Web Typography"*](https://www.amazon.com/Web-Typography-Jason-Santa-Maria/dp/1937557065?tag=wondelai00-20) by Jason Santa Maria (phase 5)
+- [*"Refactoring UI"*](https://www.refactoringui.com/) by Adam Wathan & Steve Schoger (phase 6)
+- [*"Don't Make Me Think, Revisited"*](https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515?tag=wondelai00-20) by Steve Krug (phase 7)
+- [*"Making Websites Win"*](https://www.amazon.com/Making-Websites-Win-Customer-Centric-Methodology/dp/1544500513?tag=wondelai00-20) by Dr. Karl Blanks and Ben Jesson (phase 8)
+- [*"Scorecard Marketing"*](https://www.amazon.com/Scorecard-Marketing-four-step-playbook-getting/dp/1781337195?tag=wondelai00-20) by Daniel Priestley and Glen Carlson (phase 9)
+- [*"Steve Jobs"*](https://www.amazon.com/Steve-Jobs-Walter-Isaacson/dp/1451648537?tag=wondelai00-20) by Walter Isaacson (phase 10)

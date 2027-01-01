@@ -28,6 +28,28 @@ changes on the other side does not come back.
 
 An update **replaces the whole text** there, with whatever was changed in it by hand.
 
+A field for a link takes a web address only. The form says so as soon as you leave the field, before anything is uploaded.
+
+If a send to WeChat or a blog fails, or you cancel it, the pictures and videos that are there already are used by the next
+one: only what is missing is uploaded. The form says how many there are. They are remembered for a week.
+
+### What is filled in for you
+
+The form starts with what you sent there last time. For the rest it looks at what the doc says of itself, and says **Filled
+in from the doc.** under the field. What you type instead is what is sent.
+
+- **The original of a translation.** A line near the top or at the end that starts with `Original:` (or 原文, 原文链接, 원문,
+  Artigo original) and has a link fills in the original's link and title.
+- **Properties.** A doc can hold tags, a summary, a section and more, each under a name. Ask your agent to set them: *Give
+  this doc the tags notes and tools, and the section Translations.* A Markdown file that you import as a new doc brings its front matter
+  along.
+
+A property goes into the field of the same name, or with the same label: `section` or `Section`. Capitals, spaces, `-` and
+`_` make no difference. A summary is also found under `description` and `excerpt`, tags under `keywords`, the link of the
+original under `source-url`. For a list to choose from, the property is the name of a choice.
+
+A switch is never filled in: no doc can turn on **Publish at once**.
+
 From a terminal:
 
 ```bash
@@ -234,7 +256,7 @@ as Markdown and uses the one it wants.
 | A table of contents, comments, open suggestions, unfinished sections | Not sent |
 
 Your site may clean the HTML and take out more. If a picture cannot be uploaded, the send stops before the post is made.
-Pictures that were uploaded by then stay on the site.
+Pictures that were uploaded by then stay on the site, and the next send uses them.
 
 ## What stays on this computer
 
@@ -244,7 +266,8 @@ Pictures that were uploaded by then stay on the site.
   user account may read these files. Settings shows at most the last four characters of a key.
 - You can write `${NAME}` in place of a key: it is then read from that environment variable and not kept here.
 - **What was sent**, for the next update, is in `send/`: the title, what you filled in and the doc's id at the service. It
-  is not in the artifact's folder, so it does not go along when you share or pack that.
+  is not in the artifact's folder, so it does not go along when you share or pack that. After a send that failed, the
+  addresses of the files it uploaded are there too, for a week.
 - The doc goes straight from this computer to the service (or through your own proxy). No server of ours is in between,
   and nothing about it is counted in the [statistics](statistics.md).
 - **A blog's token** goes to two addresses only: the endpoint you gave, and the one the site says it takes files at. A redirect
@@ -265,6 +288,7 @@ Pictures that were uploaded by then stay on the site.
 | **The Google Drive API is not turned on** | Turn it on in the project of your client, wait a minute, and try again. |
 | **You are not signed in**, or the sign-in has ended | Sign in again in Settings. With Google, every 7 days means that the app is still in testing. |
 | **A cover is needed** (WeChat) | Choose a picture. |
+| **A field has to be a web address** | Put in the whole address, with `https://`, or leave the field empty. |
 | **Too long**, or too large | Shorten it, or send one tab at a time. For a file a blog does not take, raise the site's limit for uploads: PHP's is 2 MB until someone changes it. |
 | **The one from last time is gone** | It was published or deleted. Send a new one. |
 | **It was changed there since** (Google, a blog) | Look at it first. Then replace it all the same, or send a new one. |

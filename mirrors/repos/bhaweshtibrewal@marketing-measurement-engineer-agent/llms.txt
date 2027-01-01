@@ -1,11 +1,11 @@
 # Marketing Measurement Engineer Agent
 
-> Marketing Measurement Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sets up and checks campaign measurement so every lead can be traced to its source and to the exact ad asset. Free under Apache-2.0.
+> Marketing Measurement Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which post, ad or flyer brought each customer, on WhatsApp too. Ships a small script for your site that writes the source into every form and into the ready text of WhatsApp and mail links. It sends nothing, sets no cookie and stores nothing before a yes. Free under Apache-2.0.
 
 Marketing Measurement Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,15 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [where-from.js](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/assets/where-from.js): file the skill gives you
+- [test-page.html](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/assets/test-page.html): file the skill gives you
+- [utm_matrix.py](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py): script the skill runs
+- [asset-code-chain.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/asset-code-chain.md): reference the skill loads on demand
+- [utm-matrix.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/utm-matrix.md): reference the skill loads on demand
+- [tracking-plan-template.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/tracking-plan-template.md): reference the skill loads on demand
+- [audit-checklist.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/audit-checklist.md): reference the skill loads on demand
+- [tracker-allowlist-test.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/tracker-allowlist-test.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/marketing-measurement-engineer-agent/blob/main/skills/marketing-measurement-engineer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

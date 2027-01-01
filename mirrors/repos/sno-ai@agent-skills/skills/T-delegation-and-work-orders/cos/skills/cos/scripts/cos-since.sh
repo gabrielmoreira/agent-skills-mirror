@@ -31,7 +31,33 @@ esac
 SINCE="${1:-}"
 REPO="${2:-$PWD}"
 
-if [[ ! "$SINCE" =~ ^([0-9]{8}|[0-9]{8}T[0-9]{0,6}|[0-9]{8}T[0-9]{6}Z)$ ]]; then
+# Validate before looking up tools or reading the mailbox. A partial time
+# must be a prefix of at least one valid UTC clock reading.
+valid_since() {
+	local stamp=$1 year month day last time
+	[[ $stamp =~ ^([0-9]{8}|[0-9]{8}T[0-9]{0,6}|[0-9]{8}T[0-9]{6}Z)$ ]] || return 1
+	year=$((10#${stamp:0:4}))
+	month=$((10#${stamp:4:2}))
+	day=$((10#${stamp:6:2}))
+	(( year > 0 )) || return 1
+	case $month in
+		2)
+			last=28
+			if (( year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) )); then
+				last=29
+			fi ;;
+		4|6|9|11) last=30 ;;
+		1|3|5|7|8|10|12) last=31 ;;
+		*) return 1 ;;
+	esac
+	(( day >= 1 && day <= last )) || return 1
+
+	# Complete omitted digits with zeros, e.g. T2 means 20:00:00.
+	time=${stamp:9:6}000000
+	(( 10#${time:0:2} < 24 && 10#${time:2:2} < 60 && 10#${time:4:2} < 60 ))
+}
+
+if ! valid_since "$SINCE"; then
 	echo "usage: cos-since.sh <utc-stamp YYYYMMDDTHHMMSSZ> [repo-dir]" >&2
 	exit 2
 fi

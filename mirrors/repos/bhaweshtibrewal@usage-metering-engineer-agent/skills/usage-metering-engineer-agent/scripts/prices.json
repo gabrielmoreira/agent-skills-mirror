@@ -1,0 +1,28 @@
+{
+  "read_date": "2026-12-31",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "unit": "US dollars per million tokens, list price, Claude API",
+  "note": "haiku-5.5 has a higher price for a request whose prompt is over 100,000 tokens. Fast mode is twice the price on the models that offer it. US-only inference is 1.1 times.",
+  "models": {
+    "fable-5.2":  {"input": 8, "write_5m": 10, "write_1h": 16, "read": 0.20, "output": 40},
+    "mythos-5.2": {"input": 8, "write_5m": 10, "write_1h": 16, "read": 0.20, "output": 40},
+    "fable-5.1":  {"input": 10, "write_5m": 12.5, "write_1h": 20, "read": 0.25, "output": 50},
+    "mythos-5.1": {"input": 10, "write_5m": 12.5, "write_1h": 20, "read": 0.25, "output": 50},
+    "fable-5":    {"input": 10, "write_5m": 12.5, "write_1h": 20, "read": 1, "output": 50},
+    "mythos-5":   {"input": 10, "write_5m": 12.5, "write_1h": 20, "read": 1, "output": 50},
+    "opus-5.6":   {"input": 4, "write_5m": 5, "write_1h": 8, "read": 0.20, "output": 20},
+    "opus-5.5":   {"input": 4, "write_5m": 5, "write_1h": 8, "read": 0.20, "output": 20},
+    "opus-5":     {"input": 5, "write_5m": 6.25, "write_1h": 10, "read": 0.50, "output": 25},
+    "opus-4.8":   {"input": 5, "write_5m": 6.25, "write_1h": 10, "read": 0.50, "output": 25},
+    "opus-4.7":   {"input": 5, "write_5m": 6.25, "write_1h": 10, "read": 0.50, "output": 25},
+    "opus-4.6":   {"input": 5, "write_5m": 6.25, "write_1h": 10, "read": 0.50, "output": 25},
+    "opus-4.5":   {"input": 5, "write_5m": 6.25, "write_1h": 10, "read": 0.50, "output": 25},
+    "sonnet-5.6": {"input": 2, "write_5m": 2.5, "write_1h": 4, "read": 0.10, "output": 10},
+    "sonnet-5.5": {"input": 2, "write_5m": 2.5, "write_1h": 4, "read": 0.10, "output": 10},
+    "sonnet-5":   {"input": 2, "write_5m": 2.5, "write_1h": 4, "read": 0.20, "output": 10},
+    "sonnet-4.6": {"input": 3, "write_5m": 3.75, "write_1h": 6, "read": 0.30, "output": 15},
+    "haiku-5.5":  {"input": 0.10, "write_5m": 0.125, "write_1h": 0.20, "read": 0.01, "output": 0.50,
+                   "over_100k": {"input": 0.50, "write_5m": 0.625, "write_1h": 1, "read": 0.05, "output": 2.50}},
+    "haiku-4.5":  {"input": 1, "write_5m": 1.25, "write_1h": 2, "read": 0.10, "output": 5}
+  }
+}

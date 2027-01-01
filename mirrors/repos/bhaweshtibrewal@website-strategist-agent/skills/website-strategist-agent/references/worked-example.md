@@ -1,4 +1,69 @@
-# Worked example: an invented note-taking app
+# Worked example 1: a site of five pages, planned in an hour
+
+Invented: Gripbook is class booking for climbing gyms, made by one person. The site has a home page, a feature page and two articles. All
+four sitemaps are in `examples/sitemaps/`, so you can repeat the run.
+
+```text
+$ python3 rival_pages.py classkit.xml gymdesk-pro.xml rosterly.xml --mine mine.xml --date 2026-12-31
+rival  classkit.example: 13 pages, 1 translations or doubles left out
+rival  gymdeskpro.example: 12 pages
+rival  rosterly.example: 9 pages
+you  gripbook.example: 6 pages
+
+                            classkit.example  gymdeskpro.examp  rosterly.example               YOU
+comparison                                 2                 1                 1                 -
+pricing                                    1                 1                 1                 -
+integrations                               -                 2                 -                 -
+free tools and templates                   1                 -                 3                 -
+for whom                                   3                 1                 2                 -
+customers                                  1                 -                 -                 -
+features                                   -                 3                 -                 1
+help and docs                              -                 1                 -                 -
+news and articles                          2                 -                 1                 2
+safety and trust                           1                 1                 -                 -
+
+With whom they compare themselves:
+  classkit.example: gymdesk-pro, spreadsheets
+  gymdeskpro.example: classkit
+  rosterly.example: classkit-alternative
+
+Where they added or changed pages in 90 days (by their own dates):
+  classkit.example: for whom 3, comparison 2, free tools and templates 1
+  gymdeskpro.example: integrations 2, features 1, comparison 1
+  rosterly.example: free tools and templates 3, for whom 2, comparison 1
+
+Most of them have it and your sitemap does not:
+  comparison: 3 of 3, the smallest has 1 page(s)
+  pricing: 3 of 3, the smallest has 1 page(s)
+  for whom: 3 of 3, the smallest has 1 page(s)
+  free tools and templates: 2 of 3, the smallest has 1 page(s)
+  safety and trust: 2 of 3, the smallest has 1 page(s)
+
+3 of 3 rivals read. A gap is a question, not an order: a page they have may bring them nothing.
+```
+
+**What the agent reads in it.** "No price page, all three have one: people look for it and leave. All three have pages for a kind of gym, and
+only Classkit has one for climbing, three weeks old. Everybody compares himself with Classkit, so that is the name your buyers
+know. Rosterly added three templates in December. I would not copy that yet."
+
+**SITE-PLAN.md, the middle of it:**
+
+| # | Address | For whom, coming from where | Its one job | The one next step | Why |
+|---|---|---|---|---|---|
+| 1 | / | owners of climbing gyms, from a search or a friend | say what it is and show a class filling up | try it with a sample gym | |
+| 2 | /pricing | the same, second visit | the number, and what counts as a gym | try it with a sample gym | 3 of 3 have it |
+| 3 | /climbing-gyms | gyms with courses and open hours | belay checks, waivers, kids' groups | try it with a sample gym | your three customers are all of this kind |
+| 4 | /vs/classkit | who already looked at Classkit | an honest table, also where they win | try it with a sample gym | 2 of 3 rivals compare with that name |
+| 5 | /security | the owner who asks about children's data | where it is, who sees it, how to delete it | write to me | you store birthdays |
+
+**First screen, finished.** Heading: "Full climbing courses. No list on paper." Line: "Class booking for climbing gyms, with waivers and
+belay checks." Button: "Open a sample gym". Beside it: "No sign-up, two minutes."
+
+**Not now:** templates (two have them, wait for the first visitor from a search), integrations (one of three), a second kind of gym.
+
+**Open:** "Proof: none yet. Can I name one of your three gyms? And is the price per gym or per member? I left the number empty."
+
+# Worked example 2: an invented note-taking app, a bigger site
 
 Everything here is invented to show the method. "Notewell" and its rivals do not exist.
 
@@ -33,12 +98,11 @@ Everything here is invented to show the method. "Notewell" and its rivals do not
 
 After 5 seconds a visitor thinks "some AI tool". After 60 seconds they still cannot say who it is for.
 
-## Step 3: lens audit (excerpt)
+## Step 3: decide
 
-- B, who it is for: students who record lectures. Tutors are "also".
-- C, market maturity: a crowded category. Lead with the difference, not the category explanation.
-- J, conflict: the lens wants prices on the homepage. The owner decided prices live on the pricing page. Recorded as a
-  two-sided question; the owner's decision stands.
+- Who it is for: students who record lectures. Tutors are "also".
+- A crowded category: lead with the difference, not with an explanation of note apps.
+- Prices stay on the price page. That is the owner's decision.
 
 ## Step 4: positioning and plan
 
@@ -95,6 +159,5 @@ After the rewrite above it returned `0 finding(s)`.
 
 ## Step 6: hand-offs
 
-- Hero claims and the three wins went to Product Marketing Manager Agent (`product-marketing-manager-agent`).
-- The comparison data files went to Head of Legal Agent (`head-of-legal-agent`) before going live.
+- The owner read every claim about a rival before it went live.
 - The spec and cards went to Website Frontend Engineer Agent (`website-frontend-engineer-agent`).

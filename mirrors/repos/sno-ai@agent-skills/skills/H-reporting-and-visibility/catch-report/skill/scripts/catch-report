@@ -115,6 +115,11 @@ else
   # GNU date reads "2w" as an hour and "7 days" as the future.
   [[ "$SINCE" == *[!$' \t']* && ! "$SINCE" =~ ^[0-9]+([A-Za-z]|\ *(min|minute|hour|day|week|month|year)s?)$ ]] && cutoff="$(utc_at "$SINCE")" || { printf 'catch-report: cannot read --since %s (use 7d, 12h, 30m or a date)\n' "$SINCE" >&2; exit 2; }
   cutoff_day="${cutoff%%T*}"
+  # A cutoff after now leaves an empty window, which would read as "nothing was caught". The cutoff is a
+  # UTC instant, so compare it with the UTC now. Today's local date always passes: east of UTC its
+  # midnight read as UTC can still be ahead.
+  today="$(date +%F)"
+  [[ "$cutoff" == "${today}T00:00:00" || ! "$cutoff" > "$(utc_ago 0 m)" ]] || { printf 'catch-report: --since %s is in the future; today is %s\n' "$SINCE" "$today" >&2; exit 2; }
 fi
 
 # Review records carry local time with its offset; .utc is the same instant in the form of $cutoff. A torn line

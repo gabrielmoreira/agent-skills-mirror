@@ -151,7 +151,7 @@ The relay is the code in [`cloud/`](../cloud/README.md). It stores:
   open; and when), so another device can say "connected on your Mac". The
   credential itself stays on the device that holds it; the relay refuses an
   entry that carries anything named like one. Never a key or a setting.
-- the agent's living Markdown documents (`/v1/me/docs`): `SOUL.md` (body only on mobile so local icon frontmatter stays on the device), `USER.md`, `MEMORY.md` (`GLOBAL.md` on mobile), `IDENTITY.md`, and `AGENTS.md`. The relay returns a list with a name and revision for each document. To change a document, send its revision as `base_rev`. Omitting it or sending `0` only creates a missing document or repeats identical content. A different copy returns `409 doc_conflict` with the current document. The relay accepts up to 256 KiB for `soul` and `memory`, 128 KiB for `agents`, and 64 KiB for `user` and `identity`. It rejects obvious API keys or private keys (`400 no_secrets_in_docs`). When one device saves a change, the Hub broadcasts `{"type": "docs", "rev", "names", "device"}` so other signed-in devices pull it; conflicting `memory` updates merge deterministically by bullet union. Deleting the account deletes all stored documents.
+- the agent's living Markdown documents (`/v1/me/docs`): `SOUL.md` (body only on mobile so local icon frontmatter stays on the device), `USER.md`, `MEMORY.md` (`GLOBAL.md` on mobile), `IDENTITY.md`, and `AGENTS.md`. The relay returns a list with a name and revision for each document. To change a document, send its revision as `base_rev`. Omitting it or sending `0` only creates a missing document or repeats identical content. A different copy returns `409 doc_conflict` with the current document. The relay accepts up to 256 KiB for `soul` and `memory`, 128 KiB for `agents`, and 64 KiB for `user` and `identity`. It rejects obvious API keys or private keys (`400 no_secrets_in_docs`). When one device saves a change, the Hub broadcasts `{"type": "docs", "rev", "names", "device"}` so other signed-in devices pull it; conflicting `memory` updates merge deterministically by bullet union. When the relay repeats a revision the Python runtime already has, any pending local edits stay in place for the next upload. Deleting the account deletes all stored documents.
 - the account's **synced own-key API providers** (`/v1/me/providers`, *Sync API providers between my devices*, on by default under Data controls): API-key-based catalogue vendors and custom OpenAI/Anthropic/Gemini-compatible endpoints (label, protocol, base URL, `append_v1`, API key, model list, capabilities, custom User-Agent, Azure mode, enabled flag). Every payload is encrypted at rest with AES-256-GCM using a domain-separated key bound to the account and provider ID (`aad = "<account_id>:provider:<provider_id>"`); local loopback URLs (`localhost`, `127.0.0.0/8`, `::1`, `0.0.0.0`, `*.localhost`), OAuth/device-code subscriptions, and `nanoMuse Cloud` itself are never synced. Changes broadcast `{"type": "providers", "rev", "ids", "device", "enabled"?}` over the Hub. Turning the switch off, calling `DELETE /v1/me/providers`, or deleting the account immediately deletes every encrypted provider row from the relay while leaving local device configurations intact.
 - since relay 0.19, the **synced conversations** (*Sync conversations between
   my devices*, on by default): the text of the account's chats (each
@@ -543,7 +543,9 @@ once a day ([#713](https://github.com/nano-muse/nanoMuse/issues/713)).
 
 A new device starts with the most recent 300 messages in the selected scope.
 If side chats fill that page and older messages exist, it also requests the
-latest 300 messages from the main chat. Older history stays on the relay.
+latest 300 messages from the main chat, even if the iPhone already has local
+messages. On upgrade, an iPhone that synced side chats checks the recent
+main history once, even if newer messages have arrived. Older history stays on the relay.
 After a disconnect, clients check for missed changes when the hub reconnects.
 A reconnect also checks for changes to the profile and shared documents.
 Clients that sync providers check their catalogues as well.
@@ -562,6 +564,11 @@ conversations' messages are trimmed first (their titles stay) and new side
 conversations past the cap are refused with `conversation_limit`. Turning the switch off on any device tells
 the relay, which deletes everything stored and refuses the other devices with
 `sync_off` until the switch is turned on again; their switches follow.
+While sync is off, the iPhone checks the account switch at sign-in, on return
+to the foreground, on reconnect and once a minute in the foreground.
+If another device turns sync back on, the iPhone pulls pending changes and
+keeps its receipts. A local request to turn sync off that has not been
+confirmed by the relay keeps the phone paused.
 *Delete synced conversations* on the same page empties the store and leaves the
 switch as it is. Nobody but the account's devices can read the store: the
 operator's admin page shows counts only (accounts with it on and off, how many
@@ -608,6 +615,11 @@ and the frame and the state's `working` rows carry both, so the other devices
 see the run move between its start and its end. Request bodies over
 `MAX_REQUEST_BYTES` (16 MiB by default since 0.20) are 413 `too_large` with
 *Request body is N MB; this relay accepts up to M MB*.
+
+If the relay returns HTTP 413 for a sync upload, the iPhone retries smaller
+batches with the same IDs, sending conversations before their messages.
+A message that is still too large on its own stays on the phone. Later
+messages can still sync. An unreadable response leaves the batch pending.
 
 A retry keeps the original `mid`, including when the relay accepted the message but
 its response was lost. The desktop derives new message IDs from the device, local

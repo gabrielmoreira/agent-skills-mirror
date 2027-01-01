@@ -11,15 +11,24 @@ CSV columns (header names, any order):
   events.csv       person_id, event, date          (event = a stage name from params, or "purchased")
   sends.csv        person_id, date, channel, template, status   (status = failed, delivered or read)
   replies.csv      person_id, date, class          (interested, future_need, not_interested, stop, other)
-  suppression.csv  value                           (an email, a person_id or "@domain")
+  suppression.csv  value                           (an email, a person_id or "@domain". Columns named email or
+                   person_id work too. So does a plain list of emails with no header line)
 
-Every number comes from the params JSON. A missing parameter stops the run.
+Every number comes from the params JSON. A missing parameter stops the run. So does a suppression list that is empty or
+has no known column, a date that cannot be read and a class or status that is not in the lists above (any case is fine).
+
+What it does not see: opt-outs that never reached the suppression list or the replies file, the same person under another
+address and subdomains of a listed domain. An outcome on the day of a send is not credited when one of the two has no
+time: the run says how many there were.
+Exit codes: 0 done, 2 stopped, with the reason.
 """
 import argparse
 import csv
 import datetime as dt
+import io
 import json
 import pathlib
+import re
 import sys
 
 REQUIRED = {
@@ -30,6 +39,17 @@ REQUIRED = {
     "credit": ["stages", "active_cutoff_days", "credit_window_days"],
 }
 STOP_CLASSES = {"stop"}
+CLASSES = {"interested", "future_need", "not_interested", "stop", "other"}
+STATUSES = {"failed", "delivered", "read"}
+NO_BASIS = {"", "no", "n", "none", "n/a", "na", "unknown", "false", "0", "-", "?", "tbd"}
+COLUMNS = {"people": ("person_id", "email", "lawful_basis"), "events": ("person_id", "event", "date"),
+           "sends": ("person_id", "date", "template"), "replies": ("person_id", "date", "class")}
+KNOWN = {"person_id", "email", "audience", "lawful_basis", "event", "date", "channel", "template", "status", "class"}
+EMAIL = re.compile(r"[^@\s<>,;:\"'()\[\]]+@[\w-]+(?:\.[\w-]+)+")
+DOMAIN = re.compile(r"(?:\*?@|\*\.)?([\w-]+(?:\.[\w-]+)+)")
+SUPP_EMAIL = {"email", "e mail", "email address", "e mail address", "domain"}
+SUPP_ID = {"value", "person id", "id"}
+INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
 
 
 class ParamError(Exception):
@@ -42,20 +62,165 @@ def need(params, cmd):
         raise ParamError("set these parameters first: " + ", ".join(missing))
 
 
-def read_csv(path):
+def norm(text):
+    return str(text or "").translate(INVISIBLE).strip().lower()
+
+
+def fold(text):
+    """Compare words without case, and with a space, a hyphen and an underscore taken as the same."""
+    return re.sub(r"[\s_-]+", "_", norm(text))
+
+
+def read_text(path):
+    """Text of a file saved as UTF-8 (with or without a mark) or UTF-16 with a mark. Anything else stops the run."""
+    raw = pathlib.Path(path).read_bytes()
+    try:
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+    except UnicodeDecodeError:
+        text = "\0"
+    if "\0" in text:
+        raise ParamError("%s is not UTF-8 text: save it again as CSV UTF-8" % path)
+    return text
+
+
+def read_csv(path, kind):
+    """Rows of one input file, checked: known columns in any case, no shifted cells, every date readable."""
     if not path:
         return []
-    with open(path, newline="", encoding="utf-8") as fh:
-        return [{k.strip(): (v or "").strip() for k, v in row.items()} for row in csv.DictReader(fh)]
+    reader = csv.DictReader(io.StringIO(read_text(path), newline=""))
+    names = {k: fold(k) if fold(k) in KNOWN else k.strip() for k in reader.fieldnames or []}
+    missing = [c for c in COLUMNS[kind] if c not in names.values()]
+    if missing:
+        raise ParamError("%s has no column named %s" % (path, ", ".join(missing)))
+    rows = []
+    for r in reader:
+        if r.get(None):
+            raise ParamError("%s, line %d: more cells than the header" % (path, reader.line_num))
+        row = {names[k]: (v or "").strip() for k, v in r.items()}
+        if not row["person_id"]:
+            raise ParamError("%s, line %d: person_id is blank" % (path, reader.line_num))
+        if kind == "people" and row["email"] and not EMAIL.search(norm(row["email"])):
+            raise ParamError("%s, line %d: %r is not an email, so nobody can look it up in the suppression list. Correct it or leave it blank" % (
+                path, reader.line_num, row["email"]))
+        if kind != "people":
+            try:
+                when(row["date"])
+            except ValueError:
+                raise ParamError("%s, line %d: date %r cannot be read, write it as YYYY-MM-DD" % (
+                    path, reader.line_num, row["date"]))
+        rows.append(row)
+    return rows
+
+
+def entries(cell):
+    """The emails in a cell, or its domain written as "@x.example". Empty when the cell is neither."""
+    found = EMAIL.findall(norm(cell))
+    m = DOMAIN.fullmatch(norm(cell))
+    return found or (["@" + m.group(1)] if m else [])
+
+
+def read_suppression(path):
+    """Every entry of the list as {"value": ...}. Stops on a list it cannot read in full: it protects people."""
+    text = read_text(path)
+    first = text.lstrip().split("\n", 1)[0]
+    delim = next((d for d in ",;\t" if d in first), ",")
+    lines = [(i, [c.strip() for c in r]) for i, r in enumerate(csv.reader(io.StringIO(text, newline=""), delimiter=delim), 1)]
+    lines = [(i, r) for i, r in lines if any(r)]
+    hint = "If nobody has opted out yet, add one line: @nobody.invalid"
+    if not lines:
+        raise ParamError("suppression list %s is empty. %s" % (path, hint))
+    head = None
+    if not any(entries(c) for c in lines[0][1]):
+        head = [fold(c).replace("_", " ") for c in lines[0][1]]
+        cols = [i for i, h in enumerate(head) if h in SUPP_EMAIL | SUPP_ID] or [
+            i for i, h in enumerate(head) if h in ("address", "name")]
+        if not cols:
+            raise ParamError('suppression list %s has no column named "value", "email" or "person_id" (found: %s)' % (
+                path, ", ".join(lines[0][1])))
+        lines = lines[1:]
+    out = []
+    for i, r in lines:
+        cells = [(head[c], r[c]) for c in cols if c < len(r) and r[c]] if head else [
+            ("email", c) for c in r if "@" in c] or [("email", r[0])]
+        if not cells:
+            raise ParamError("suppression list %s, row %d: no email and no person_id" % (path, i))
+        for name, cell in cells:
+            got = entries(cell)
+            if name not in SUPP_ID and not got:
+                raise ParamError("suppression list %s, row %d: %r is not an email or a domain" % (path, i, cell))
+            out += [{"value": v} for v in got + ([norm(cell)] if name in SUPP_ID and norm(cell) not in got else [])]
+    if not out:
+        raise ParamError("suppression list %s has a header and no entries. %s" % (path, hint))
+    return out
 
 
 def when(text, end_of_day=False):
     """Parse a date or datetime. A date alone is taken at the end of the day when end_of_day is set."""
     text = text.strip()
     if "T" in text or " " in text:
-        return dt.datetime.fromisoformat(text.replace(" ", "T"))
+        moment = dt.datetime.fromisoformat(text.replace(" ", "T"))
+        return moment.astimezone(dt.timezone.utc).replace(tzinfo=None) if moment.tzinfo else moment
     d = dt.date.fromisoformat(text)
     return dt.datetime.combine(d, dt.time(23, 59, 59) if end_of_day else dt.time(0, 0))
+
+
+def has_time(text):
+    return "T" in text.strip() or " " in text.strip()
+
+
+def clean_params(params, cmd):
+    """The params with their shapes checked and late stages spelled as in stages."""
+    need(params, cmd)
+    for k in ("stages", "late_stages", "internal_domains"):
+        if k in REQUIRED[cmd] and (not isinstance(params[k], list) or any(not isinstance(v, str) for v in params[k])):
+            raise ParamError("parameter %s must be a list of names" % k)
+    for k in REQUIRED[cmd]:
+        if k.endswith(("_days", "_min")):
+            try:
+                int(params[k])
+            except (TypeError, ValueError):
+                raise ParamError("parameter %s must be a whole number" % k)
+    params = dict(params)
+    if "late_stages" in REQUIRED[cmd]:
+        spelled = {fold(x): x for x in params["stages"]}
+        unknown = [x for x in params["late_stages"] if fold(x) not in spelled]
+        if unknown:
+            raise ParamError("late_stages holds a name that is not in stages: " + ", ".join(unknown))
+        params["late_stages"] = [spelled[fold(x)] for x in params["late_stages"]]
+    return params
+
+
+def spell_events(events, params, outcome="purchased"):
+    """Events with the spelling of the params. An event that is in no list is kept as it is, and unknown_events names it."""
+    spelled = {fold(x): x for x in ["purchased", outcome] + list(params["stages"])}
+    return [dict(e, event=spelled.get(fold(e["event"]), e["event"])) for e in events]
+
+
+def unknown_events(events, params, outcome="purchased"):
+    known = {fold(x) for x in ["purchased", outcome] + list(params["stages"])}
+    out = {}
+    for e in events:
+        if fold(e["event"]) not in known:
+            out[e["event"]] = out.get(e["event"], 0) + 1
+    return out
+
+
+def spell_words(rows, key, known):
+    """Rows with one column in lower case. A word that is not in the list stops the run and is named."""
+    bad = sorted({r.get(key, "") for r in rows if fold(r.get(key, "")) not in known})
+    if bad:
+        raise ParamError("%s holds %s. Use one of: %s" % (
+            key, ", ".join(repr(b) for b in bad), ", ".join(sorted(known))))
+    return [dict(r, **{key: fold(r[key])}) for r in rows]
+
+
+def same_day_unordered(events, sends, outcome):
+    """Outcomes on the day of a send of the same person where one of the two has no time, so nobody can say which was first."""
+    days = {}
+    for s in sends:
+        days.setdefault((s["person_id"], when(s["date"]).date()), []).append(has_time(s["date"]))
+    return sum(1 for e in events if e["event"] == outcome and (e["person_id"], when(e["date"]).date()) in days
+               and not (has_time(e["date"]) and all(days[(e["person_id"], when(e["date"]).date())])))
 
 
 def by_person(rows):
@@ -83,24 +248,33 @@ def head_at(person_events, moment, params):
     return "cold", "", "cold"
 
 
+def addresses(cell):
+    """Every email in a cell of the people file: Name <address> and two emails in one cell are read too."""
+    return EMAIL.findall(norm(cell))
+
+
 def is_internal(email, params):
-    dom = email.rsplit("@", 1)[-1].lower() if "@" in email else ""
-    return dom in {d.lower().lstrip("@") for d in params.get("internal_domains", [])}
+    inside = {d.lower().lstrip("@") for d in params.get("internal_domains", [])}
+    return any(e.rsplit("@", 1)[-1] in inside for e in addresses(email))
 
 
 def suppressed_set(rows):
-    return {r.get("value", "").lower() for r in rows if r.get("value")}
+    out = set()
+    for r in rows:
+        if norm(r.get("value")):
+            out.add(norm(r["value"]))
+            out.update(entries(r["value"]))
+    return out
 
 
 def is_suppressed(person, supp):
-    email = person.get("email", "").lower()
-    dom = "@" + email.rsplit("@", 1)[-1] if "@" in email else None
-    return person["person_id"].lower() in supp or email in supp or (dom in supp if dom else False)
+    return norm(person["person_id"]) in supp or any(
+        e in supp or "@" + e.rsplit("@", 1)[-1] in supp for e in addresses(person.get("email", "")))
 
 
 def segment(events, sends, params):
-    need(params, "segment")
-    ev = by_person(events)
+    params = clean_params(params, "segment")
+    ev = by_person(spell_events(events, params))
     out = []
     for s in sends:
         h, d, j = head_at(ev.get(s["person_id"], []), when(s["date"], end_of_day=True), params)
@@ -109,13 +283,21 @@ def segment(events, sends, params):
 
 
 def build_lists(people, events, sends, replies, supp_rows, params, today):
-    need(params, "lists")
+    params = clean_params(params, "lists")
+    events = spell_events(events, params)
+    sends, replies = spell_words(sends, "status", STATUSES), spell_words(replies, "class", CLASSES)
     now = dt.datetime.combine(today, dt.time(23, 59, 59))
     ev, sd, rp = by_person(events), by_person(sends), by_person(replies)
     supp = suppressed_set(supp_rows)
     for pid, rs in rp.items():  # a stop reply joins suppression at once
         if any(r["class"] in STOP_CLASSES for r in rs):
-            supp.add(pid.lower())
+            supp.add(norm(pid))
+    size = -1
+    while size != len(supp):  # the same person on two rows, by id or by email, is suppressed on both
+        size = len(supp)
+        for p in people:
+            if is_suppressed(p, supp):
+                supp.update([norm(p["person_id"])] + addresses(p.get("email", "")))
     lists = {k: [] for k in ["interested_no_action", "stuck_late_stage", "open_never_messaged", "read_no_reply",
                              "all_failed", "bought_no_message", "future_need_nudge", "never_reached",
                              "not_interested_hold", "needs_basis"]}
@@ -129,7 +311,7 @@ def build_lists(people, events, sends, replies, supp_rows, params, today):
         if is_internal(p.get("email", ""), params):
             counts["internal"] += 1
             continue
-        if not p.get("lawful_basis"):
+        if norm(p.get("lawful_basis")) in NO_BASIS:
             lists["needs_basis"].append(p)
             continue
         pe, ps, pr = ev.get(pid, []), sd.get(pid, []), rp.get(pid, [])
@@ -187,7 +369,8 @@ def credit(events, sends, params, outcome="purchased"):
     credited at most once and every journey holds at most one credited outcome. Outcomes before a person's first
     send are organic and are counted once each, apart from credit.
     """
-    need(params, "credit")
+    params = clean_params(params, "credit")
+    events = spell_events(events, params, outcome)
     window = dt.timedelta(days=int(params["credit_window_days"]))
     seg = segment(events, sends, params)
     ev = by_person(events)
@@ -313,19 +496,52 @@ def main(argv=None):
     if not a.params:
         print("--params is required: every rule number is yours to set", file=sys.stderr)
         return 2
-    params = json.loads(pathlib.Path(a.params).read_text(encoding="utf-8"))
+    note = lambda text: print("note: " + text, file=sys.stderr)
     try:
+        params = json.loads(read_text(a.params))
+        if not isinstance(params, dict):
+            raise ParamError("%s is not a set of parameters" % a.params)
+        if a.cmd != "lists" and not (a.events and a.sends):
+            print("%s needs --events and --sends" % a.cmd, file=sys.stderr)
+            return 2
+        if a.cmd == "lists" and not (a.today and a.out and a.suppression and a.people):
+            print("lists needs --people, --today, --out and --suppression", file=sys.stderr)
+            return 2
+        events, sends = read_csv(a.events, "events"), read_csv(a.sends, "sends")
+        if a.cmd != "lists" and not sends:
+            raise ParamError("%s has no rows: nothing to measure" % a.sends)
+        outcome = a.outcome if a.cmd == "credit" else "purchased"
+        need(params, a.cmd)
+        clean_params(params, a.cmd)
+        odd = unknown_events(events, params, outcome)
+        if odd:
+            note("events that are in no list of the params and count for nothing: " + ", ".join(
+                "%s (%d)" % (k or "blank", odd[k]) for k in sorted(odd)))
         if a.cmd == "segment":
-            for r in segment(read_csv(a.events), read_csv(a.sends), params):
+            for r in segment(events, sends, params):
                 print("\t".join([r["person_id"], r["date"], r["template"], r["head"], r["detail"]]))
+            unordered = same_day_unordered(spell_events(events, params), sends, "purchased")
+            if unordered:
+                note("%d purchase(s) fell on the day of a send and one of the two has no time: counted as before it" % unordered)
         elif a.cmd == "lists":
-            if not (a.today and a.out and a.suppression):
-                print("lists needs --today, --out and --suppression (an empty file is fine)", file=sys.stderr)
-                return 2
-            lists, counts = build_lists(read_csv(a.people), read_csv(a.events), read_csv(a.sends),
-                                        read_csv(a.replies), read_csv(a.suppression), params,
-                                        dt.date.fromisoformat(a.today))
+            people, replies = read_csv(a.people, "people"), read_csv(a.replies, "replies")
+            if not people:
+                raise ParamError("%s has no rows: nobody to put on a list" % a.people)
+            supp = read_suppression(a.suppression)
+            try:
+                today = dt.date.fromisoformat(a.today)
+            except ValueError:
+                raise ParamError("--today %s is not a date like 2027-01-31" % a.today)
+            lists, counts = build_lists(people, events, sends, replies, supp, params, today)
             out = pathlib.Path(a.out)
+            for name in [n + ".csv" for n in lists] + ["counts.txt"]:
+                for p in (a.people, a.events, a.sends, a.replies, a.suppression, a.params):
+                    if p and (out / name).resolve() == pathlib.Path(p).resolve():
+                        raise ParamError("--out would overwrite the input file %s: choose another folder" % p)
+            old = [n for n in [n + ".csv" for n in lists] + ["counts.txt"] if (out / n).exists() or (out / n).is_symlink()]
+            if old:
+                raise ParamError("%s already holds lists (%s) and maybe notes somebody wrote into them. Give a new folder, for example --out %s-%s" % (
+                    a.out, ", ".join(old[:3]), str(out), today))
             out.mkdir(parents=True, exist_ok=True)
             lines = ["removed suppressed: %d" % counts["suppressed"], "removed internal or test: %d" % counts["internal"]]
             for name, rows in lists.items():
@@ -333,12 +549,37 @@ def main(argv=None):
                 lines.append("%s: %d" % (name, len(rows)))
             (out / "counts.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
             print("\n".join(lines))
+            note("read %d people, %d suppression entries, events %s, sends %s, replies %s" % (
+                len(people), len(supp), *("%d" % len(r) if f else "NOT GIVEN" for f, r in (
+                    (a.events, events), (a.sends, sends), (a.replies, replies)))))
+            if not a.replies:
+                note("no --replies file: stop replies were not checked")
+            ids = {norm(p["person_id"]) for p in people}
+            blank = sum(1 for p in people if not norm(p["email"]))
+            if blank:
+                note("%d people have no email: only their person_id was checked against the suppression list" % blank)
+            lost = sorted({s["value"] for s in supp if not entries(s["value"]) and s["value"] not in ids})
+            if lost:
+                note("%d suppression entries are no email, no domain and no person_id in the people file: %s" % (
+                    len(lost), ", ".join(lost[:5])))
+            stopped = {norm(r["person_id"]) for r in replies if fold(r["class"]) in STOP_CLASSES} - ids
+            if stopped:
+                note("%d stop replies belong to nobody in the people file" % len(stopped))
         else:
-            rows, organic = credit(read_csv(a.events), read_csv(a.sends), params, a.outcome)
+            rows, organic = credit(events, sends, params, outcome)
             print(summarise_credit(rows))
             print("organic (outcome before any send, not credited): %d" % organic)
+            spelled = spell_events(events, params, outcome)
+            if not any(e["event"] == outcome for e in spelled):
+                note("no event named %r in %s: every rate above is 0 for that reason" % (outcome, a.events))
+            unordered = same_day_unordered(spelled, sends, outcome)
+            if unordered:
+                print("same day as a send with no time on one of them, order unknown, not credited to that send: %d" % unordered)
     except ParamError as exc:
         print(str(exc), file=sys.stderr)
+        return 2
+    except (OSError, ValueError, csv.Error) as exc:
+        print("stopped, a file could not be read: %s" % exc, file=sys.stderr)
         return 2
     return 0
 

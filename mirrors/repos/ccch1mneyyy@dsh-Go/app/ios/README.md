@@ -1,6 +1,6 @@
 # iOS 工程
 
-Flutter 3.47.7，Xcode 26（CI 用 26.6），最低 iOS 15。依赖走 Swift Package Manager（无 CocoaPods `Podfile`）。原生通道覆盖核对见 [tooling/ios/CHANNEL_COVERAGE.md](../../tooling/ios/CHANNEL_COVERAGE.md)，手机操控契约见 [tooling/ios/phone-control/UI-CONTRACT.md](../../tooling/ios/phone-control/UI-CONTRACT.md)。
+Flutter 3.47.7，Xcode 26（CI 用 26.6；本地 Mac 在线时改用其一次性虚拟机里的 26.5，见 `.github/workflows/local-mac.yml`，发布 IPA 始终用 26.6），最低 iOS 15。依赖走 Swift Package Manager（无 CocoaPods `Podfile`）。原生通道覆盖核对见 [tooling/ios/CHANNEL_COVERAGE.md](../../tooling/ios/CHANNEL_COVERAGE.md)，手机操控契约见 [tooling/ios/phone-control/UI-CONTRACT.md](../../tooling/ios/phone-control/UI-CONTRACT.md)。
 
 ## 在 Mac 上编译
 

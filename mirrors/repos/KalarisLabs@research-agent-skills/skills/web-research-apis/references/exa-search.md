@@ -53,23 +53,12 @@ uv pip install "exa-py>=1.14.0"
 
 ### Authentication
 
-All commands read the API key from the `EXA_API_KEY` environment variable. Get your Exa API key at [dashboard.exa.ai/api-keys](https://dashboard.exa.ai/api-keys).
+The user configures `EXA_API_KEY` outside the conversation. Check only whether the variable is nonempty. Never ask for the key, display it, read a secrets file into chat or put the key in a command.
 
-First, check if a `.env` file exists in the project root and contains `EXA_API_KEY`. If so, load it:
+- **Missing or empty:** Pause before calling Exa. “Please configure `EXA_API_KEY` in your environment and let me know when it’s ready.”
+- **Present:** “The key is set. I can run the requested search within the agreed budget.” Confirm permission before sending sensitive inputs or starting costly work.
 
-```bash
-dotenv -f .env run -- uv run --with exa-py python "$SKILL_PATH/scripts/exa-search/exa_search.py" "your query"
-```
-
-If `dotenv` isn't available, install it: `uv pip install python-dotenv[cli]`.
-
-If there's no `.env`, export the key for the session:
-
-```bash
-export EXA_API_KEY="your-key"
-```
-
-Verify by running any script with `--help` — it will exit cleanly if the key is set and auth-check runs only when a real query is made.
+`--help` lists options even when the key is missing. Only an authenticated request can show whether Exa accepts the key.
 
 ### Tracking header
 

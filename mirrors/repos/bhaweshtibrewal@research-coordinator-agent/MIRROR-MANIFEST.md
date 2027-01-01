@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/research-coordinator-agent` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `bhaweshtibrewal/research-coordinator-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/research-coordinator-agent` — 26 default patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,7 +66,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/research-coordinator-agent/references/verifying-reports.md`](skills/research-coordinator-agent/references/verifying-reports.md) |
 | 6 | ✓ | [`skills/research-coordinator-agent/references/worked-example.md`](skills/research-coordinator-agent/references/worked-example.md) |
 | 7 | ✓ | [`skills/research-coordinator-agent/scripts/fanout.py`](skills/research-coordinator-agent/scripts/fanout.py) |
-| 8 | ✓ | [`skills/research-coordinator-agent/SKILL.md`](skills/research-coordinator-agent/SKILL.md) |
+| 8 | ✓ | [`skills/research-coordinator-agent/scripts/page_says.py`](skills/research-coordinator-agent/scripts/page_says.py) |
+| 9 | ✓ | [`skills/research-coordinator-agent/scripts/sample-report/pages/1.txt`](skills/research-coordinator-agent/scripts/sample-report/pages/1.txt) |
+| 10 | ✓ | [`skills/research-coordinator-agent/scripts/sample-report/pages/2.txt`](skills/research-coordinator-agent/scripts/sample-report/pages/2.txt) |
+| 11 | ✓ | [`skills/research-coordinator-agent/scripts/sample-report/pages/3.txt`](skills/research-coordinator-agent/scripts/sample-report/pages/3.txt) |
+| 12 | ✓ | [`skills/research-coordinator-agent/scripts/sample-report/pages/4.txt`](skills/research-coordinator-agent/scripts/sample-report/pages/4.txt) |
+| 13 | ✓ | [`skills/research-coordinator-agent/scripts/sample-report/report.md`](skills/research-coordinator-agent/scripts/sample-report/report.md) |
+| 14 | ✓ | [`skills/research-coordinator-agent/SKILL.md`](skills/research-coordinator-agent/SKILL.md) |
 
 ---
 

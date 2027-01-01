@@ -1,6 +1,7 @@
 # Event offers, win-back and the reply ladder
 
-Every window and threshold below is a parameter the user sets. A person approves and sends every note.
+Every window below is yours to set. Defaults for a founder are in `founder-mode.md`: `event_offer_days` 7,
+`quiet_after_days` 60, `winback_wait_days` 7, `urgent_days` 7 and `soon_days` 30. A person approves and sends every note.
 
 ## Event-triggered offers
 

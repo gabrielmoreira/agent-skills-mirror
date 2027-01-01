@@ -4,10 +4,19 @@
   python3 limits_guard.py init > limits.json      write an example config (caps left empty on purpose)
   python3 limits_guard.py check limits.json       print every meter with ok, WARN, ALERT or NOT READ
   python3 limits_guard.py check limits.json --json --fail-on alert
+  python3 limits_guard.py check limits.json --run-commands     also run the programs that the file names
 
 Caps are never built in. Fill each one from the provider's own pricing or billing page, read the day you set it.
 Meter kinds: static, command, github-actions-minutes, github-deployments-24h, github-last-run.
 The GitHub kinds call the `gh` CLI, which must already be signed in. Nothing here writes, deletes or sends.
+A command meter runs a program that the config names. Without --run-commands it is shown and NOT READ, because a config that came
+with somebody else's repo could name any program. Read the file first, then add the flag.
+
+Exit codes: 0 fine. 2 when --fail-on is met. 3 when --fail-on is set and a meter was not read or has no cap. Also 3
+when no meter at all could be read, with or without --fail-on. A config that cannot be used is exit 2 with an error line.
+
+It does NOT see: an allowance with no meter in the file, or a unit mix-up between used and cap (MB against GB).
+CI minutes assume one job per run and deploys count GitHub's own records, so treat both as a floor.
 Standard library only.
 """
 from __future__ import annotations
@@ -37,6 +46,13 @@ EXAMPLE = {
 }
 
 
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
 def default_runner(cmd: list[str]) -> str:
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
@@ -49,9 +65,19 @@ def ts(s: str) -> dt.datetime:
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def share_of(v, name: str) -> float:
+    """A share of the cap: 0.7, 70 and 70% all mean 70 percent."""
+    x = float(str(v).strip().rstrip("%"))
+    if x > 1 or "%" in str(v):
+        x /= 100
+    if not 0 < x <= 1:
+        raise ValueError(f"{name} must be a share of the cap such as 0.7 or 70, not {v!r}")
+    return x
+
+
 def level(used: float, cap, warn: float, alert: float) -> str:
     if not cap:
-        return "NO CAP"
+        return "ALERT" if cap == 0 and used > 0 else "NO CAP"
     share = used / cap
     if share >= alert:
         return "ALERT"
@@ -72,6 +98,7 @@ def gh_pages(run, path: str, key: str | None, per_page: int = 100, max_pages: in
         yield from rows
         if len(rows) < per_page:
             return
+    raise RuntimeError(f"more than {per_page * max_pages} rows, so the count would be too low: read the provider's own page")
 
 
 def list_repos(run, meter):
@@ -89,15 +116,15 @@ def actions_minutes(run, meter, now):
     repos = list_repos(run, meter)
     start = dt.datetime(now.year, now.month, 1, tzinfo=dt.timezone.utc)
     per_repo = {}
-    for r in repos:
+    if meter.get("private_only", True) and not any(r.get("private") for r in repos):
+        raise RuntimeError("no private repos visible: check the gh account and token scopes")
+    for r in repos:  # also those without a push for months: a nightly schedule still uses minutes
         if meter.get("private_only", True) and not r.get("private"):
-            continue
-        if r.get("pushed_at") and ts(r["pushed_at"]) < start - dt.timedelta(days=meter.get("active_days", 45)):
             continue
         name = r["full_name"]
         q = f"repos/{name}/actions/runs?created=" + quote(">=" + start.strftime("%Y-%m-%d"))
         total = 0
-        for run_row in gh_pages(run, q, "workflow_runs"):
+        for run_row in gh_pages(run, q, "workflow_runs", max_pages=10):  # GitHub stops at 1,000 rows for this query
             if (run_row.get("conclusion") or "") in FREE_CONCLUSIONS:
                 continue
             began = run_row.get("run_started_at") or run_row.get("created_at")
@@ -105,33 +132,37 @@ def actions_minutes(run, meter, now):
             total += math.ceil(secs / 60)
         if total:
             per_repo[r["name"]] = total
-    if meter.get("private_only", True) and not any(r.get("private") for r in repos):
-        per_repo["(no private repos visible: check the gh account and token scopes)"] = 0
     return sum(per_repo.values()), per_repo
 
 
 def deployments_24h(run, meter, now):
     repos = list_repos(run, meter)
     since = now - dt.timedelta(hours=24)
-    per_repo = {}
+    per_repo, quiet = {}, 0
     for r in repos:
         if r.get("pushed_at") and ts(r["pushed_at"]) < now - dt.timedelta(days=2):
+            quiet += 1
             continue
         name = r["full_name"]
-        n = sum(1 for d in gh_pages(run, f"repos/{name}/deployments", None, max_pages=3)
-                if ts(d["created_at"]) >= since)
+        n = 0
+        for d in gh_pages(run, f"repos/{name}/deployments", None):
+            if ts(d["created_at"]) < since:  # newest first
+                break
+            n += 1
         if n:
             per_repo[r["name"]] = n
+    if quiet:
+        per_repo[f"({quiet} repos without a push in 2 days were not asked)"] = 0
     return sum(per_repo.values()), per_repo
 
 
 def last_run(run, meter, now):
-    q = f"repos/{meter['repo']}/actions/workflows/{meter['workflow']}/runs?per_page=1"
+    q = f"repos/{meter['repo']}/actions/workflows/{meter['workflow']}/runs?status=completed&per_page=1"
     if meter.get("event"):
         q += f"&event={meter['event']}"
     rows = gh_json(run, q).get("workflow_runs", [])
     if not rows:
-        return {"state": "WARN", "detail": "no run found"}
+        return {"state": "NOT READ", "detail": "no finished run found"}
     row = rows[0]
     result = row.get("conclusion") or row.get("status") or "unknown"
     age = (now - ts(row["created_at"])).total_seconds() / 3600
@@ -142,16 +173,28 @@ def last_run(run, meter, now):
     return {"state": state, "detail": detail}
 
 
-def first_number(text: str) -> float:
-    m = re.search(r"-?\d+(?:\.\d+)?", text.replace(",", ""))
-    if not m:
+def usage(v) -> float:
+    x = float(v)
+    if isinstance(v, bool) or not 0 <= x < math.inf:
+        raise ValueError(f"used must be a number of 0 or more, not {v!r}")
+    return x
+
+
+def only_number(text: str) -> float:
+    """The one number a command printed. Two numbers, a percent, 2.9k or 1,5 are refused: picking one would be a guess."""
+    found = re.findall(r"-?\d[\d.,]*\d(?:%|[kKmM]\b)?|-?\d(?:%|[kKmM]\b)?", text)
+    if not found:
         raise ValueError("command printed no number")
-    return float(m.group())
+    if len(found) > 1:
+        raise ValueError(f"command printed {len(found)} numbers ({', '.join(found[:4])}): make it print only the number used")
+    if not re.fullmatch(r"(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?", found[0]):
+        raise ValueError(f"command printed {found[0]!r}: make it print a plain number such as 2950")
+    return float(found[0].replace(",", ""))
 
 
-def check(config: dict, run=default_runner, now: dt.datetime | None = None) -> list[dict]:
+def check(config: dict, run=default_runner, now: dt.datetime | None = None, commands: bool = False) -> list[dict]:
     now = now or dt.datetime.now(tz=dt.timezone.utc)
-    warn, alert = float(config.get("warn", 0.7)), float(config.get("alert", 0.9))
+    warn, alert = share_of(config.get("warn", 0.7), "warn"), share_of(config.get("alert", 0.9), "alert")
     out = []
     for m in config.get("meters", []):
         row = {"name": m.get("name", m.get("kind", "meter")), "kind": m.get("kind")}
@@ -162,9 +205,11 @@ def check(config: dict, run=default_runner, now: dt.datetime | None = None) -> l
                 out.append(row)
                 continue
             if kind == "static":
-                used, parts = float(m["used"]), {}
+                used, parts = usage(m["used"]), {}
+            elif kind == "command" and not commands:
+                raise PermissionError(f"not run: {json.dumps(m['command'])[:90]}. Is that yours? Then add --run-commands")
             elif kind == "command":
-                used, parts = first_number(run(list(m["command"]))), {}
+                used, parts = only_number(run(list(m["command"]))), {}
             elif kind == "github-actions-minutes":
                 used, parts = actions_minutes(run, m, now)
             elif kind == "github-deployments-24h":
@@ -172,20 +217,27 @@ def check(config: dict, run=default_runner, now: dt.datetime | None = None) -> l
             else:
                 raise ValueError(f"unknown kind {kind!r}")
             cap = m.get("cap")
+            if cap is not None:
+                usage(cap)
             row.update(used=used, cap=cap, parts=parts, state=level(used, cap, warn, alert))
-            row["detail"] = f"{used:,.0f} of {cap:,.0f} ({used / cap:.0%})" if cap else f"{used:,.0f} (no cap set)"
+            row["detail"] = f"{used:,.0f} of {cap:,.0f} ({used / cap:.0%})" if cap else f"{used:,.0f} ({'the cap is 0' if cap == 0 else 'no cap set'})"
         except Exception as e:  # never guess a number that was not read
             row.update(state="NOT READ", detail=str(e)[:160])
         out.append(row)
     return out
 
 
+def shown(text) -> str:
+    """A name from the file or from GitHub as one line without hidden characters."""
+    return "".join(c for c in " ".join(str(text).split()) if c.isprintable())[:300]
+
+
 def render(rows: list[dict]) -> str:
     lines = []
     for r in rows:
-        lines.append(f"[{r['state']:>8}] {r['name']}: {r.get('detail', '')}")
+        lines.append(f"[{r['state']:>8}] {shown(r['name'])}: {shown(r.get('detail', ''))}")
         if r.get("parts"):
-            lines.append("           " + ", ".join(f"{k} {v:,.0f}" if v else k for k, v in sorted(r["parts"].items(), key=lambda pair: pair[1], reverse=True)))
+            lines.append("           " + ", ".join(f"{shown(k)} {v:,.0f}" if v else shown(k) for k, v in sorted(r["parts"].items(), key=lambda pair: pair[1], reverse=True)))
     states = {r["state"] for r in rows}
     if "ALERT" in states:
         lines.append("ALERT: a limit is nearly used up. Pause deploying pushes and anything that starts CI until the window resets or the cap is raised.")
@@ -200,7 +252,9 @@ def exit_code(rows, fail_on: str) -> int:
         return 2
     if fail_on == "warn" and states & {"ALERT", "WARN"}:
         return 2
-    return 0
+    if fail_on != "never" and states & {"NOT READ", "NO CAP"}:
+        return 3
+    return 3 if states == {"NOT READ"} else 0
 
 
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
@@ -213,9 +267,11 @@ def _read_crew_keys(path):
     import re as _re
     keys = {}
     try:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError:
+        text = read_text(path)
+    except FileNotFoundError:
+        return keys
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"note: {path} could not be read, so its answers are not used ({e})", file=sys.stderr)
         return keys
     for line in text.splitlines():
         if line.startswith("## "):
@@ -260,12 +316,19 @@ def main(argv=None) -> int:
     c.add_argument("config")
     c.add_argument("--json", action="store_true")
     c.add_argument("--fail-on", choices=("never", "warn", "alert"), default="never")
+    c.add_argument("--run-commands", action="store_true", help="run the programs that command meters name")
     a = p.parse_args(argv)
     if a.cmd == "init":
         print(json.dumps(EXAMPLE, indent=2))
         return 0
-    with open(a.config, encoding="utf-8") as fh:
-        rows = check(json.load(fh))
+    try:
+        config = json.loads(read_text(a.config))
+        if not isinstance(config, dict) or not config.get("meters"):
+            raise ValueError("no meters in the file, so nothing was checked")
+        rows = check(config, commands=a.run_commands)
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        print(f"error: {a.config}: {e}", file=sys.stderr)
+        return 2
     print(json.dumps(rows, indent=2) if a.json else render(rows))
     return exit_code(rows, a.fail_on)
 

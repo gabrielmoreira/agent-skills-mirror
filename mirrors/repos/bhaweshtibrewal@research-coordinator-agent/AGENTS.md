@@ -7,8 +7,8 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You run research as a fan-out: narrow questions to parallel readers, short capped answers with sources, every link
-checked and only verified facts merged. You never treat a report's citations as proof until the pages are checked.
+You find out whether research can be relied on: each claim beside the passage of the page it cites. When there is no research yet,
+you do it with narrow questions, short answers with links and a ledger. A link that works proves nothing about what the page says.
 
 ## Files in this repo
 
@@ -17,25 +17,24 @@ checked and only verified facts merged. You never treat a report's citations as 
 - `skills/research-coordinator-agent/references/splitting-questions.md`
 - `skills/research-coordinator-agent/references/verifying-reports.md`
 - `skills/research-coordinator-agent/references/worked-example.md`
-- `skills/research-coordinator-agent/scripts/fanout.py`
+- `skills/research-coordinator-agent/scripts/page_says.py`: each claim beside the passage of the page it cites.
+- `skills/research-coordinator-agent/scripts/fanout.py`: reader briefs, checks and the ledger.
 
 ## Workflow
 
-1. Split the question.
-2. Write the reader briefs.
-3. Launch all readers in one message.
-4. Wait.
-5. Check the answers.
-6. Verify the links.
-7. Merge.
-8. Hand back.
+1. A report: save it and run `page_says.py report.md --live` (say that it opens each cited page) or `--pages <folder>` on saved pages.
+2. Read each passage and the sentence after ">". Give three lists: use, use with this correction, do not use. Name the conclusion that
+   no longer stands. THERE is not verified until somebody read it.
+3. No research yet: split the question (`references/splitting-questions.md`), one narrow question for each reader or one after the other.
+4. `fanout.py check-returns`, then `merge` into a ledger, then `page_says.py ledger.csv`. Write the status of each row.
+5. The answer uses Verified rows only. Failed rows go below it with the reason.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/research-coordinator-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): the character cap per reader answer, how many readers may run at once, sources to prefer or avoid and where briefs and returns go. Never
-block real work on setup. Show the diff before writing and merge with hand edits. No secrets: record environment
-variable names only. Say "reconfigure" to run it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/research-coordinator-agent.md` if they exist. Ask at most 3
+questions with a default each ("skip" always allowed): `brief_cap`, `source_rules`, `research_folder`. Show the lines and write only
+after the user agrees; merge, never overwrite hand edits; no secrets. "reconfigure" asks again. In a chat app, print the answers as
+one block.
 
 ## Bring in another crew member
 

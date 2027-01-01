@@ -5,7 +5,7 @@ license: CC-BY-NC-ND-4.0
 compatibility: Tactical boards need Python 3 (standard library only) and permission to write files; cards, sessions and weeks work without them.
 metadata:
   author: Andrea Bussone
-  version: "2.0.4"
+  version: "2.0.6"
   language: en
 ---
 
@@ -239,7 +239,7 @@ Filled-in example (an original drill, written to show the format):
    match and speed drill, where the week
    has them (do not repeat cards across days: change a lever instead). Short games, warm-up,
    set pieces and game plan take one line each.
-4. Short rules for load (who played > 60′, who played little).
+4. Short rules for load (who played at least 60′, who played little).
 5. One line on what to check at the next match, then the mandatory closing line (section 8).
 
 Minutes: the total of each session (table and headers) must equal the exact sum of its blocks.

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16 followed patterns, 20 file(s) materialized.
+Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 17 followed patterns, 21 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 16 |
-| Files         | 20 |
+| Followed pats | 17 |
+| Files         | 21 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,6 +54,7 @@ Mirror of `KAN-H/llama-cpp-windows-deployment-skill` — 26 default patterns, 16
 - `references/INDEX.md`
 - `references/sessions/20261024-concurrency-np-kv-unified-report.md`
 - `references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`
+- `references/sessions/20261231-qwen4-100tps-sprint-report.md`
 - `references/sessions/20261130-qwen36-q8-mtp-vision-report.md`
 - `references/sessions/20261204-longctx-oom-commit-report.md`
 - `references/sessions/20261201-launcher-tuning-ui-report.md`
@@ -93,7 +94,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 17 | → | [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](references/sessions/20261130-qwen36-q8-mtp-vision-report.md) |
 | 18 | → | [`references/sessions/20261201-launcher-tuning-ui-report.md`](references/sessions/20261201-launcher-tuning-ui-report.md) |
 | 19 | → | [`references/sessions/20261204-longctx-oom-commit-report.md`](references/sessions/20261204-longctx-oom-commit-report.md) |
-| 20 | → | [`scripts/q6-tuning/README.md`](scripts/q6-tuning/README.md) |
+| 20 | → | [`references/sessions/20261231-qwen4-100tps-sprint-report.md`](references/sessions/20261231-qwen4-100tps-sprint-report.md) |
+| 21 | → | [`scripts/q6-tuning/README.md`](scripts/q6-tuning/README.md) |
 
 ---
 

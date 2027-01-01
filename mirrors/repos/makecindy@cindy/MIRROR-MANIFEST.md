@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `makecindy/cindy` — 26 default patterns, 19 followed patterns, 154 file(s) materialized.
+Mirror of `makecindy/cindy` — 26 default patterns, 20 followed patterns, 155 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `makecindy/cindy` — 26 default patterns, 19 followed patterns, 154 f
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 19 |
-| Files         | 154 |
+| Followed pats | 20 |
+| Files         | 155 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -55,6 +55,7 @@ Mirror of `makecindy/cindy` — 26 default patterns, 19 followed patterns, 154 f
 - `docs/product-rules/core-product-principles.md`
 - `docs/design-rules/DESIGN.md`
 - `docs/dev-rules/architecture-invariants.md`
+- `docs/dev-rules/development-workflow.md`
 - `docs/dev-rules/rule-index.md`
 - `docs/dev-rules/engineering-conventions.md`
 - `README.md`
@@ -174,22 +175,22 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 95 | ✓ | [`docs/dev-rules/credentials-and-local-storage.md`](docs/dev-rules/credentials-and-local-storage.md) |
 | 96 | ✓ | [`docs/dev-rules/database-and-migrations.md`](docs/dev-rules/database-and-migrations.md) |
 | 97 | ✓ | [`docs/dev-rules/desktop-development.md`](docs/dev-rules/desktop-development.md) |
-| 98 | ✓ | [`docs/dev-rules/development-workflow.md`](docs/dev-rules/development-workflow.md) |
-| 99 | ✓ | [`docs/dev-rules/electron-security-and-process-boundaries.md`](docs/dev-rules/electron-security-and-process-boundaries.md) |
-| 100 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
-| 101 | ✓ | [`docs/dev-rules/execution-policy-controller.md`](docs/dev-rules/execution-policy-controller.md) |
-| 102 | ✓ | [`docs/dev-rules/harmony-development.md`](docs/dev-rules/harmony-development.md) |
-| 103 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
-| 104 | ✓ | [`docs/dev-rules/interactive-views.md`](docs/dev-rules/interactive-views.md) |
-| 105 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
-| 106 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
-| 107 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
-| 108 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
-| 109 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
-| 110 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
-| 111 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
-| 112 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
-| 113 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
+| 98 | ✓ | [`docs/dev-rules/electron-security-and-process-boundaries.md`](docs/dev-rules/electron-security-and-process-boundaries.md) |
+| 99 | ✓ | [`docs/dev-rules/environment-setup.md`](docs/dev-rules/environment-setup.md) |
+| 100 | ✓ | [`docs/dev-rules/execution-policy-controller.md`](docs/dev-rules/execution-policy-controller.md) |
+| 101 | ✓ | [`docs/dev-rules/harmony-development.md`](docs/dev-rules/harmony-development.md) |
+| 102 | ✓ | [`docs/dev-rules/im-turn-flow.md`](docs/dev-rules/im-turn-flow.md) |
+| 103 | ✓ | [`docs/dev-rules/interactive-views.md`](docs/dev-rules/interactive-views.md) |
+| 104 | ✓ | [`docs/dev-rules/log-upload-and-redaction.md`](docs/dev-rules/log-upload-and-redaction.md) |
+| 105 | ✓ | [`docs/dev-rules/maker-core-and-agent-behavior.md`](docs/dev-rules/maker-core-and-agent-behavior.md) |
+| 106 | ✓ | [`docs/dev-rules/mobile-development.md`](docs/dev-rules/mobile-development.md) |
+| 107 | ✓ | [`docs/dev-rules/orca-collaboration.md`](docs/dev-rules/orca-collaboration.md) |
+| 108 | ✓ | [`docs/dev-rules/pi-harness.md`](docs/dev-rules/pi-harness.md) |
+| 109 | ✓ | [`docs/dev-rules/plugin-security-and-authoring.md`](docs/dev-rules/plugin-security-and-authoring.md) |
+| 110 | ✓ | [`docs/dev-rules/protocol-compatibility.md`](docs/dev-rules/protocol-compatibility.md) |
+| 111 | ✓ | [`docs/dev-rules/remote-and-mobile-adaptation.md`](docs/dev-rules/remote-and-mobile-adaptation.md) |
+| 112 | ✓ | [`docs/dev-rules/server-channel-review.md`](docs/dev-rules/server-channel-review.md) |
+| 113 | ✓ | [`docs/dev-rules/shared-execution.md`](docs/dev-rules/shared-execution.md) |
 | 114 | ✓ | [`docs/examples/cindy-buddy-workflow/SKILL.md`](docs/examples/cindy-buddy-workflow/SKILL.md) |
 | 115 | ✓ | [`docs/faq.zh-CN.md`](docs/faq.zh-CN.md) |
 | 116 | ✓ | [`docs/legal/notices/README.md`](docs/legal/notices/README.md) |
@@ -219,18 +220,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 140 | → | [`docs/auth-realm-routing.md`](docs/auth-realm-routing.md) |
 | 141 | → | [`docs/design-rules/DESIGN.md`](docs/design-rules/DESIGN.md) |
 | 142 | → | [`docs/dev-rules/architecture-invariants.md`](docs/dev-rules/architecture-invariants.md) |
-| 143 | → | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
-| 144 | → | [`docs/dev-rules/repo-map.md`](docs/dev-rules/repo-map.md) |
-| 145 | → | [`docs/dev-rules/rule-index.md`](docs/dev-rules/rule-index.md) |
-| 146 | → | [`docs/faq.md`](docs/faq.md) |
-| 147 | → | [`docs/linux.md`](docs/linux.md) |
-| 148 | → | [`docs/mcp-apps.md`](docs/mcp-apps.md) |
-| 149 | → | [`docs/offline-buddy-setup.md`](docs/offline-buddy-setup.md) |
-| 150 | → | [`docs/privacy-and-telemetry.md`](docs/privacy-and-telemetry.md) |
-| 151 | → | [`docs/product-rules/core-product-principles.md`](docs/product-rules/core-product-principles.md) |
-| 152 | → | [`README.md`](README.md) |
-| 153 | → | [`SECURITY.en.md`](SECURITY.en.md) |
-| 154 | → | [`SUPPORT.en.md`](SUPPORT.en.md) |
+| 143 | → | [`docs/dev-rules/development-workflow.md`](docs/dev-rules/development-workflow.md) |
+| 144 | → | [`docs/dev-rules/engineering-conventions.md`](docs/dev-rules/engineering-conventions.md) |
+| 145 | → | [`docs/dev-rules/repo-map.md`](docs/dev-rules/repo-map.md) |
+| 146 | → | [`docs/dev-rules/rule-index.md`](docs/dev-rules/rule-index.md) |
+| 147 | → | [`docs/faq.md`](docs/faq.md) |
+| 148 | → | [`docs/linux.md`](docs/linux.md) |
+| 149 | → | [`docs/mcp-apps.md`](docs/mcp-apps.md) |
+| 150 | → | [`docs/offline-buddy-setup.md`](docs/offline-buddy-setup.md) |
+| 151 | → | [`docs/privacy-and-telemetry.md`](docs/privacy-and-telemetry.md) |
+| 152 | → | [`docs/product-rules/core-product-principles.md`](docs/product-rules/core-product-principles.md) |
+| 153 | → | [`README.md`](README.md) |
+| 154 | → | [`SECURITY.en.md`](SECURITY.en.md) |
+| 155 | → | [`SUPPORT.en.md`](SUPPORT.en.md) |
 
 ---
 

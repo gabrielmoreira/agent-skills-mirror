@@ -1,0 +1,11 @@
+item,who,asks,blocks,days,by_hand,lost
+Card payment fails for customers in Canada,paying,2,payment,1,no,no
+Save who changed an invoice and when,nobody,,nothing,1,no,yes
+Invoice in Spanish,trial,1,sale,2,no,no
+"Import from a spreadsheet (dates, tax)",trial,4,use,6,yes,no
+Weekly summary by email,free,3,nothing,3,yes,no
+Reminder text can be edited,paying,3,nothing,1,yes,no
+Link to accounting software,trial,1,sale,12,no,no
+Dark mode,nobody,,nothing,2,no,no
+Phone app,nobody,,nothing,30,no,no
+Team roles,nobody,,nothing,6,no,no

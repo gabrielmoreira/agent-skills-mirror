@@ -110,7 +110,7 @@ extras:
   - name: rules
     targets:
       - path: ~/.claude/rules
-      - path: ~/.cursor/rules
+      - path: ~/shared/rules
         mode: copy
 ```
 
@@ -227,5 +227,10 @@ only what `git_root` holds. Plugins, hooks and MCP live in `config.yaml`, which 
 scope tracks: run `sync --all --plugins` after `pull`, re-add plugins from an
 HTTPS source on each machine (imports are not portable), and keep MCP in a
 `sources.mcp` file inside a `root`-scope repository to version it.
+
+**Registered projects:** `skillshare project share <project>` moves a machine-local
+registration into the global `config.yaml`. Neither `push` nor `pull` transfers that
+file. On another machine, register the checkout at its local path with
+`skillshare project add <root> --target <target>` or share the configuration separately.
 
 **Team sharing (project):** Edit `.skillshare/skills/` → `git commit && git push` → Team: `git pull && skillshare install -p && skillshare sync`

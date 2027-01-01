@@ -1,11 +1,11 @@
 # Chief Product Officer Agent
 
-> Chief Product Officer Agent: AI CPO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It ranks the whole road map with gates and ranking questions, turns open questions into decision cards a founder answers in one line, runs a spec-then-plan gate before any build, judges whether a. Free under Apache-2.0.
+> Chief Product Officer Agent: AI CPO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See who really asked for a feature, with every quote looked up in the original mail. Has a script that finds each customer quote in the original mail and counts accounts, and one that sorts ideas into build, do it by hand first, ask first or drop. Each decision gets two options with a recommendation, each release a ready or not ready verdict. Free under Apache-2.0.
 
 Chief Product Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-product-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -24,7 +24,11 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [roadmap-ranking.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/roadmap-ranking.md): reference the skill loads on demand
 - [spec-gate-and-readiness.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/spec-gate-and-readiness.md): reference the skill loads on demand
 - [weekly-brief-and-plan.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/weekly-brief-and-plan.md): reference the skill loads on demand
+- [evidence-from-inbox.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/evidence-from-inbox.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/worked-example.md): reference the skill loads on demand
+- [demand.py](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/scripts/demand.py): standard-library script the skill runs
+- [next_build.py](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/scripts/next_build.py): standard-library script the skill runs
+- [ranking-with-few-users.md](https://github.com/bhaweshtibrewal/chief-product-officer-agent/blob/main/skills/chief-product-officer-agent/references/ranking-with-few-users.md): reference the skill loads on demand
 
 ## Install
 

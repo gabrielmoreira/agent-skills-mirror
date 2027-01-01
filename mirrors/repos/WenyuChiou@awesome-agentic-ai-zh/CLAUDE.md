@@ -69,7 +69,7 @@ If unsure, ask the user to run `ollama list` and verify.
      a closed `<details markdown="1">` block for code and troubleshooting.
    - Cloud version (雲端版; Anthropic, `<details markdown="1">`, optional cloud-quality comparison)
    - Never call the two versions A and B: readers mix them up with Track A and Track B
-   - Track A (`branches/for-everyday-users`) uses ready-made apps, so it needs neither version
+   - Track A (`tracks/personal/`) uses ready-made apps, so it needs neither version
 4. **Every exercise must mention budget explicitly** — single-run cost + total stage cost.
 5. **Local LLMs must appear in any model recommendation list** — never list cloud-only options.
 
@@ -106,7 +106,7 @@ If unsure, ask the user to run `ollama list` and verify.
 
 | Component | Status |
 |---|---|
-| Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the two pages B and C share (`stages/harness-and-loop`, `stages/review-and-trim`), electives, four role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
+| Public curriculum | Shared foundation (Stage 0–3), Track A (A1–A4), Track B (B1–B5), Track C (C1–C4), the two pages B and C share (`stages/harness-and-loop`, `stages/review-and-trim`), electives, five role pages, walkthrough, Capstone, Glossary, and core resource pages have Traditional Chinese, Simplified Chinese, and English routes. File names predate the station names; `stages/DESIGN.md` maps them. |
 | Reader path | In the Markdown, enrolled pages keep goals, bold core terms, required reading, rated projects/resources, exercise outcomes, and completion checks outside closed `<details>`; setup, long code, alternatives, and troubleshooting may go inside. The site build then opens the first section and shows one row for each later title, with the names of its first exercises. In Stages 0–3, which every track shares, core terms and hands-on exercises start open too. The README keeps every title, its one-line summary, and the table of shared chapters outside the `readme-fold` rows. |
 | Examples | Model-backed teaching folders keep a free local version (Ollama), an optional cloud version (Anthropic), budget guidance, and offline behavior tests unless the exercise is deliberately model-free. |
 | Track B (`tracks/cli`, `stages/05`) | One dinner page runs through B1–B5: plan, rules, tools, workflow, then the shared chapter and the finish. B3 (`stages/05`) separates tools that read from tools that act. The comparison of five mainstream assistants and the 5.1–5.8 reference entrances moved to `resources/coding-agent-reference`; the tool-calling tutor remains the installable meta-example. Git, pull requests and CI are optional in `tracks/cli/shopping-list-lab` and `tracks/cli/github-lab`. |

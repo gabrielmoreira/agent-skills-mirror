@@ -71,7 +71,7 @@ Each entry keeps the commit it started on, so a rerun can begin from the same co
 
 When a new model ships, paste this into a session running it in this repo.
 
-To start the log by hand, save this as IMPOSSIBLE.md in the repo root.
+To start the log by hand, save this as IMPOSSIBLE.md in the repo root:
 
 Run it on your main branch. It counts the commits from the last 30 days whose subject starts with `Revert "`, the subject `git revert` writes by default. A revert whose subject was rewritten is missed. Each revert of an agent's change is a candidate for an IMPOSSIBLE.md entry.
 

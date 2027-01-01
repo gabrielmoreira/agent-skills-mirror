@@ -140,7 +140,7 @@ skill 版本的最新运行时；一个都没有时，第一次运行会下载�
    - **自由页面（`page`）**：写 `<root>/index.html`（一份完整的 HTML 文档，带 `<title>`）和它旁边要用的文件。用 `publish` 的 `capabilities` 参数声明页面可用的能力，创建时或之后都可以：`{"db": true}` 是从此以后的完整集合，`{}` 表示不声明（只剩 `artifact` 和 `permissions`），不传则保留当前声明。只有 page 接受 `capabilities`，其他类型会返回 `invalid_argument`。页面里用 `await window.openArtifacts.use("db")` 获取每个能力（`window.claude` 是同一个对象，为 claude.ai 写的页面可以照常运行）。页面可以发布到运行页面的站点（Node 或 Cloudflare）（不运行页面的站点，也就是旧版站点或单域名站点，会拒绝发布，页面留在本机）；能力声明会跟着同步过去，所有者也可以在站点上修改。页面要请模型写文字，就声明 `sample`（要发图片就写 `{"sample": {"images": true}}`，要让模型搜索网页就写 `{"sample": {"webSearch": true}}`）；要调用用户的连接器，就声明每个连接器和它调用的每个工具（`{"mcp": {"servers": [{"server": "github", "tools": ["search_issues"]}]}}`；Agent 应用借出的服务器写成 `host:<名字>`）。用哪个模型来源、允不允许这个页面，由用户在对话框里决定；你发什么都替代不了这一步，所以页面要能处理调用以 `not_granted` 拒绝的情况（说明需要模型或这个连接器，并给一个再问一次的按钮）。用户想在页面里显示自己的某件作品或它的一部分时，页面用不需要声明的 `embed` 嵌入它（`embed.render(element, {slug: 'art_…#part'})`，在这台电脑上，或在站点上嵌入该站点的作品）：不要照着重画，也不要自己写 `iframe`。所有选项、上限和错误码见 `page` 类型的 `reference/capabilities.md`。
 5. **校验**
    - 对支持校验的类型运行 `Artifact {action: "call", url, name: "check"}`，修复所有报错。
-   - 需要视觉检查且环境支持看图时，可调用 `Artifact {action: "call", url, name: "snapshot"}`（Motion 支持 `stills`）。自由页面和所有页面型类型可以带 `args: {width, height, scheme, scroll, screens, compare_capture, hovers, clicks, wait_ms, after_ms}`（`scheme` 为 `light` 或 `dark`；`scroll` 指定纵向像素或 CSS 选择器；`screens` 逐屏拍摄长页面，最多 12 屏；`compare_capture` 按先前的 `capture` 清单逐屏配对对比；`hovers` / `clicks` 合计最多 10 个选择器，每次操作后多拍一张；`wait_ms` 为稳定等待时间；`after_ms` 延时拍第二张并回报 `motion.changed`），它们的截图只读，`problems` 里还会写出页面没加载出来的文件、console 错误，以及存在 `_agent/capture/capture.json` 时的搬迁守卫告警。从已有网页搬迁时，如果无头 Chrome 被拦（HTTP 403）或需要登录，`capture` 还支持传入 `html_file`（及可选 `collected_file`、`screens_dir`）离线镜像资源与原页截图。保留版本历史的内置类型（Docs 和 Sheets 除外）可以带 `args: {width, height, at}`：带 `at`（`Artifact {action: "history", url}` 列出的版本号）时，截的是那一版留下的页面，不管之后改过什么。
+   - 需要视觉检查且环境支持看图时，可调用 `Artifact {action: "call", url, name: "snapshot"}`（Motion 支持 `stills`）。自由页面和所有页面型类型可以带 `args: {width, height, scheme, scroll, screens, compare_capture, hovers, clicks, wait_ms, after_ms}`（`scheme` 为 `light` 或 `dark`；`scroll` 指定纵向像素或 CSS 选择器；`screens` 逐屏拍摄长页面，最多 12 屏；`compare_capture` 按先前的 `capture` 清单逐屏配对对比；`hovers` / `clicks` 合计最多 10 个选择器，每次操作后多拍一张；`wait_ms` 为稳定等待时间；`after_ms` 延时拍第二张并回报 `motion.changed`），它们的截图只读，`problems` 里还会写出页面没加载出来的文件、console 错误，以及存在 `_agent/capture/capture.json` 时的搬迁守卫告警。从已有网页搬迁时，如果无头 Chrome 被拦（HTTP 403）或需要登录，`capture` 还支持传入 `html_file`（及可选 `collected_file`、`screens_dir`）离线镜像资源与原页截图。保留版本历史的内置类型（Docs 和 Sheets 除外）可以带 `args: {width, height, at}`：带 `at`（`Artifact {action: "history", url}` 列出的版本号）时，截的是那一版留下的页面，不管之后改过什么。幻灯片还可以带 `slide`（第几页，从 1 数，或幻灯片 id）：只截那一页，不带编辑器界面。
 6. **向用户展示页面**
    - 在 Claude Desktop（聊天和 Claude Code 会话）、Codex Desktop 和 GitHub Copilot 桌面应用里，若有 `ShowArtifact` 工具，创建或更新作品后**默认调用 `ShowArtifact {url}`** 展示只读卡片。在 OpenCode Desktop 中启用了预览时，调用 `open_artifacts_ShowArtifact {url}`。附上 `view_url` 供用户编辑和评论。
    - 若创建结果已返回 `open: "after_first_write"`，写入后宿主会自动打开页面。用模板创建时，模板复制进来的初始内容不算写入：你改动内容后页面才打开。
@@ -267,7 +267,7 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
 读取时不会运行用户的程序，也不会导出文档。
 
 1. `Artifact {action: "call", url, name: "send", args: {}}` 返回 `{title, digest?, tabs?, pictures?, targets, note}`。每个目标有
-   `to`（名字）、`provider?`、`label`、`titleMax?`、`fields`（标题以外要填的）、`update`（`replace` 或 `none`）、`leaves`（`draft` 或 `document`）、
+   `to`（名字）、`provider?`、`label`、`titleMax?`、`fields`（标题以外要填的）、`filled?`（你不写时，会按文档自己的信息填什么）、`update`（`replace` 或 `none`）、`leaves`（`draft` 或 `document`）、
    `allowed`（你能不能往那里发）、`ready`、`problem?` 和 `last?`（上次发过去的）。`pictures` 是正文里的上传图片，封面可以用其中一张的
    `ref`。一个目标都没有时，告诉用户去首页的**设置 → 发送目标**添加。
 2. `args: {to, title?, fields?, tab?, mode?, force?}` 发送。只读会话（`modify: false`）可以查看目标，不能发送。
@@ -281,6 +281,10 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
    - 博客或网站（`provider: "micropub"`）的 `fields`：`digest`（摘要）、`tags`（标签，用逗号分开）、`cover`（封面）、`slug`（网址短名）、
      `publish`（直接发布），以及网站自己加的字段。有的网站会少几项。新文章默认是草稿，只有用户要求发布时才写 `publish: true`。
      网站没有说明支不支持草稿时，草稿也可能直接公开，`notes` 会写明：请用户打开看一眼。更新不会改变文章是否公开。
+   - 文档可以存下自己的信息，每次发送都用得上：用 `update` 给 project 打补丁，路径是 `["properties", "<名字>"]`，值是一段文字或一组文字，
+     比如 `tags`、`summary`、`section`、`source-url`。它会填进同名（`name` 或 `label`）的字段，开关除外（见[自动填好的内容](send.zh-CN.md#自动填好的内容)）。
+     译文里“原文：[标题](https://…)”那一行会自动识别，不用另外设。只想用一次的内容写在 `fields` 里。
+   - 带 `format: "url"` 的字段只收网址，填了别的会在上传之前就拒绝。
    - 不写标题就用文档的标题，不写摘要就用正文开头。替换上次那篇时，其他没写的字段保持上次的内容。带 `default: true`
      的字段不写就是打开，要关就写 `false`：公众号的 `comments`（留言）就是这样。
    - 没返回 `tabs` 时省略 `tab`。有多个标签页时，填返回的 id 或名字，默认发第一个。要发整篇文档就填 `"all"`。
@@ -291,7 +295,7 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
 
 失败时返回 `{error: {code, message, fix?, data?}}`。把 `message` 和 `fix` 转告用户：要在微信加白名单的 IP（`ip_not_allowed`）、需要登录
 （`needs_sign_in`）、标题太长（`too_large`，`data.limit` 是上限）。`remote_changed` 表示有人在那边改过（博客上也可能只是发布了它）：先问用户，再用 `force: true` 重发。
-`uncertain` 表示可能已经发到了：请用户先去看一眼。不要自己重发。
+`uncertain` 表示可能已经发到了：请用户先去看一眼。不要自己重发。失败后再发时，已经传到公众号或博客的图片和视频会直接用，不会重传。
 
 发到公众号只会留下草稿，从不发布：要告诉用户。设置、测试和登录目标，在任何权限档位都会拒绝你；也不要索要密钥。通过站点的远程 MCP 调用返回
 `unsupported`：到发布这篇文档的电脑上发送。

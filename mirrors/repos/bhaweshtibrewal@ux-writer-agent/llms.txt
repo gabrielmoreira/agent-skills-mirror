@@ -1,11 +1,11 @@
 # UX Writer Agent
 
-> UX Writer Agent: AI UX writing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read. Free under Apache-2.0.
+> UX Writer Agent: AI UX writing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. The UX writer that reads your code before it writes a word. Checks each line against the code, keeps one word per idea in a glossary and offers options with a pick. Includes a string linter for length, glossary words, stock phrases and placeholders. Free under Apache-2.0.
 
 UX Writer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ux-writer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.4.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/ux-writer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 

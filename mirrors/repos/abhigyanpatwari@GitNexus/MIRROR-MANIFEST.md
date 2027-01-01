@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patterns, 150 file(s) materialized.
+Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patterns, 151 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 28 |
-| Files         | 150 |
+| Files         | 151 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -208,34 +208,35 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 120 | ✓ | [`gitnexus/vendor/tree-sitter-swift/README.md`](gitnexus/vendor/tree-sitter-swift/README.md) |
 | 121 | ✓ | [`gitnexus/vendor/tree-sitter-zig/README.md`](gitnexus/vendor/tree-sitter-zig/README.md) |
 | 122 | ✓ | [`llms.txt`](llms.txt) |
-| 123 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 124 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 125 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 126 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
-| 127 | → | [`docs/deployment.md`](docs/deployment.md) |
-| 128 | → | [`docs/editor-setup.md`](docs/editor-setup.md) |
-| 129 | → | [`docs/languages/objective-c-provider.md`](docs/languages/objective-c-provider.md) |
-| 130 | → | [`docs/languages/r-ingestion-gaps.md`](docs/languages/r-ingestion-gaps.md) |
-| 131 | → | [`docs/languages/r-provider.md`](docs/languages/r-provider.md) |
-| 132 | → | [`docs/languages/README.md`](docs/languages/README.md) |
-| 133 | → | [`docs/languages/receiver-resolution-audit.md`](docs/languages/receiver-resolution-audit.md) |
-| 134 | → | [`docs/mcp-reference.md`](docs/mcp-reference.md) |
-| 135 | → | [`docs/wiki-generation.md`](docs/wiki-generation.md) |
-| 136 | → | [`Documentation/kilo-code-mcp.md`](Documentation/kilo-code-mcp.md) |
-| 137 | → | [`gitnexus/bench/receiver-resolution/BASELINE.md`](gitnexus/bench/receiver-resolution/BASELINE.md) |
-| 138 | → | [`gitnexus/prebuilds/bundled/README.md`](gitnexus/prebuilds/bundled/README.md) |
-| 139 | → | [`gitnexus/src/core/group/DUBBO.md`](gitnexus/src/core/group/DUBBO.md) |
-| 140 | → | [`gitnexus/tools/compiler-conformance/README.md`](gitnexus/tools/compiler-conformance/README.md) |
-| 141 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
-| 142 | → | [`MIGRATION.md`](MIGRATION.md) |
-| 143 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
-| 144 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
-| 145 | → | [`README.md`](README.md) |
-| 146 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 147 | → | [`SECURITY.md`](SECURITY.md) |
-| 148 | → | [`TESTING.md`](TESTING.md) |
-| 149 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
-| 150 | → | [`type-resolution-system.md`](type-resolution-system.md) |
+| 123 | ✓ | [`tools/gitnexus-test-cleanup/SKILL.md`](tools/gitnexus-test-cleanup/SKILL.md) |
+| 124 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 125 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 126 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 127 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
+| 128 | → | [`docs/deployment.md`](docs/deployment.md) |
+| 129 | → | [`docs/editor-setup.md`](docs/editor-setup.md) |
+| 130 | → | [`docs/languages/objective-c-provider.md`](docs/languages/objective-c-provider.md) |
+| 131 | → | [`docs/languages/r-ingestion-gaps.md`](docs/languages/r-ingestion-gaps.md) |
+| 132 | → | [`docs/languages/r-provider.md`](docs/languages/r-provider.md) |
+| 133 | → | [`docs/languages/README.md`](docs/languages/README.md) |
+| 134 | → | [`docs/languages/receiver-resolution-audit.md`](docs/languages/receiver-resolution-audit.md) |
+| 135 | → | [`docs/mcp-reference.md`](docs/mcp-reference.md) |
+| 136 | → | [`docs/wiki-generation.md`](docs/wiki-generation.md) |
+| 137 | → | [`Documentation/kilo-code-mcp.md`](Documentation/kilo-code-mcp.md) |
+| 138 | → | [`gitnexus/bench/receiver-resolution/BASELINE.md`](gitnexus/bench/receiver-resolution/BASELINE.md) |
+| 139 | → | [`gitnexus/prebuilds/bundled/README.md`](gitnexus/prebuilds/bundled/README.md) |
+| 140 | → | [`gitnexus/src/core/group/DUBBO.md`](gitnexus/src/core/group/DUBBO.md) |
+| 141 | → | [`gitnexus/tools/compiler-conformance/README.md`](gitnexus/tools/compiler-conformance/README.md) |
+| 142 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
+| 143 | → | [`MIGRATION.md`](MIGRATION.md) |
+| 144 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
+| 145 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
+| 146 | → | [`README.md`](README.md) |
+| 147 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 148 | → | [`SECURITY.md`](SECURITY.md) |
+| 149 | → | [`TESTING.md`](TESTING.md) |
+| 150 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
+| 151 | → | [`type-resolution-system.md`](type-resolution-system.md) |
 
 ---
 

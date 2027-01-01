@@ -156,9 +156,9 @@ and the source and hashes of the Windows one. It checks any existing assets befo
 It downloads and verifies every draft asset before publishing, then checks anonymous downloads up to four at a time.
 Each phase uses a fresh directory and compares every file by SHA-256. A published release takes no new
 asset, so a failed Windows build stops the macOS release too: fix it and publish the tag again (or a new version).
-The Desktop release leaves GitHub's existing Latest release unchanged. For new stable releases, both publishers
-wait for the two main push checks, npm packaging and the tested Desktop candidates from the same commit.
-Retry failed CI checks on their original runs, then rerun failed jobs in both tag workflows together. Keep the
+The Desktop release leaves GitHub's existing Latest release unchanged. Both publishers require both main push checks
+and npm packaging at the same commit. Only Desktop waits for tested native packages.
+Retry failed CI checks on their original runs, then retry each failed tag workflow. Keep the
 original tags in place. Use a new version for a code change. Manual retries through 0.40.5 retain their original checks.
 
 Existing assets are immutable: retry the failed **publish job** to reuse the same build artifacts. Different bytes

@@ -429,7 +429,7 @@ target が厳選されたサブセットのみを受け取るべき場合に使�
 targets:
   claude:
     path: ~/.claude/skills
-    exclude: [codex-*, *-experimental]
+    exclude: ["codex-*", "*-experimental"]
 ```
 
 `sync` 後、claude は以下を受け取ります。
@@ -446,7 +446,7 @@ targets:
   cursor:
     path: ~/.cursor/skills
     include: [core-*, codex-*]
-    exclude: [*-experimental]
+    exclude: ["*-experimental"]
 ```
 
 `sync` 後、cursor は以下を受け取ります。
@@ -647,7 +647,7 @@ extras:
   - name: rules
     targets:
       - path: ~/.claude/rules
-      - path: ~/.cursor/rules
+      - path: ~/shared/rules
         mode: copy
   - name: commands
     targets:
@@ -680,7 +680,7 @@ Source ファイルは `extras/` サブディレクトリ配下に置かれま�
 | `copy` | ファイルごとのコピー |
 | `symlink` | source ディレクトリ全体が target パスにシンボリックリンクされる |
 
-merge mode では、壊れたシンボリックリンクと extra の source を指すシンボリックリンクのみが削除されます — ユーザー作成のローカルファイルと、別の場所を指す有効なリンクは保持されます。
+merge mode では、壊れたシンボリックリンクと extra の source を指すシンボリックリンクのみが削除されます — ユーザー作成のローカルファイルと、別の場所を指す有効なリンクは保持されます。sync が削除する前に、`--dry-run` はそれらのリンクの数を、`skillshare diff` とダッシュボードの Sync ページはその名前を表示します。
 
 フォルダーの extra では、merge mode と copy mode のとき、sync 対象と同じ名前にある自分のファイルや、別の場所を指すリンクも保持されます。sync はそれをスキップとして数え、`--force` を付けると置き換えます。壊れたリンクと extra の source を指すリンクは、`--force` なしで置き換えられます。source のファイル自体がリンクで、自分のリンクが同じファイルを指す場合、merge mode ではそのリンクを残し、copy mode ではコピーに置き換えます。同じフォルダーを使う 2 つの extras に同じ名前のファイルがある場合は、すでにあるほうが残り、もう一方はスキップされます。両方を sync するには、片方を別のフォルダーにしてください。
 
@@ -711,7 +711,7 @@ $ skillshare sync extras
 
 Extras
 ✓ rules     ~/.claude/rules  2 files linked
-✓ rules     ~/.cursor/rules  2 files copied
+✓ rules     ~/shared/rules  2 files copied
 ✓ commands  ~/.claude/commands  1 files linked
 
 ✓ Synced 2 extras to 3 folders · 0.0s

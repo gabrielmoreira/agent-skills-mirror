@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 35 file(s) materialized.
+Mirror of `coleam00/Archon` — 26 default patterns, 12 followed patterns, 36 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 35 fi
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 11 |
-| Files         | 35 |
+| Followed pats | 12 |
+| Files         | 36 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -57,6 +57,7 @@ Mirror of `coleam00/Archon` — 26 default patterns, 11 followed patterns, 35 fi
 - `.archon/workflows/sdlc-reference/CONSTITUTION.md`
 - `CONTRIBUTING.md`
 - `.github/pull_request_template.md`
+- `packages/docs-web/upgrade-notes/README.md`
 - `.archon/architecture.md`
 - `packages/docs-web/src/content/docs/reference/cli.md`
 - `packages/docs-web/src/content/docs/reference/workflow-language.md`
@@ -104,6 +105,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 33 | → | [`packages/docs-web/src/content/docs/reference/cli.md`](packages/docs-web/src/content/docs/reference/cli.md) |
 | 34 | → | [`packages/docs-web/src/content/docs/reference/environment.md`](packages/docs-web/src/content/docs/reference/environment.md) |
 | 35 | → | [`packages/docs-web/src/content/docs/reference/workflow-language.md`](packages/docs-web/src/content/docs/reference/workflow-language.md) |
+| 36 | → | [`packages/docs-web/upgrade-notes/README.md`](packages/docs-web/upgrade-notes/README.md) |
 
 ---
 

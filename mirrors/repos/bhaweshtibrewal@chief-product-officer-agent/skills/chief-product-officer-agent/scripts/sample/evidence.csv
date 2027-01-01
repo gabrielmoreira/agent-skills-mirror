@@ -1,0 +1,12 @@
+idea,account,date,quote,file,kind,blocks,days,by_hand
+Import a client list,Fernhill Studio,2026-03-03,"typing them in by hand took me an hour for the first twelve",mails.txt,tried,use,6,yes
+Import a client list,Harbour Rentals,2026-03-06,"We cannot start before our old customer list is in there.",calls.txt,tried,sale,,
+Import a client list,Bright Cafe,2026-03-11,"I moved our 60 clients over by hand. I would not do that twice.",calls.txt,tried,use,,
+Dark mode,Oak and Sons,2026-03-05,"Dark mode would be so nice for the evenings.",mails.txt,wish,nothing,2,no
+Dark mode,Oak and Sons,2026-03-09,"Any news on dark mode?",mails.txt,wish,nothing,,
+Phone app,Oak and Sons,2026-03-09,"maybe a phone app one day, haha",mails.txt,wish,nothing,30,no
+Canadian cards,Maple Dental,2026-03-10,"Our card is declined every time",mails.txt,tried,payment,1,no
+Show who changed an invoice,Bright Cafe,2026-03-12,"Someone changed the price on number 88 and nobody knows who.",mails.txt,tried,use,2,no
+Weekly summary,Harbour Rentals,2026-03-06,"Sure, sounds useful.",calls.txt,led,nothing,3,yes
+Invoices in two currencies,Lind Consulting,2026-03-08,"I had to make the pound invoices in my old tool",cancellations.txt,left,use,4,no
+Team roles,Bright Cafe,2026-03-12,"we really need roles and permissions",mails.txt,tried,use,6,no

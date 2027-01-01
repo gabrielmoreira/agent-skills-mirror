@@ -28,6 +28,7 @@ the item and never sends anything. Each flag is a line to open, not a verdict. T
 | takes-keys | Reads a place where keys are kept, or tells an agent to read one and send it on | A tool that signs in with your own key, a page about this trick | The key goes anywhere but the service that issued it, or the reader is an agent |
 | check-turned-off | Skips the certificate check, so someone in between can read a key or swap the code | A note telling you not to do this | It sits on a line that sends a key or gets code |
 | preapproved-command | A skill, connector or project file gives itself permission to run commands | A narrow, read-only helper | The pattern is wide, or it downloads and runs |
+| mass-delete | Deletes a whole home folder, one of its main folders or the whole disk | A page that warns about this command | It sits in a script, or a variable in the path can be empty |
 | override-text | Text that tells an agent to drop its rules or hide something | A rule telling the agent to resist that text | It is aimed at the agent reading the file |
 | startup-change | Adds itself to shell, login or scheduled jobs | Notes on setting a variable | The item does it without asking |
 | misleading-address | The part before `@` looks like the host, but the request goes elsewhere | An old way to pass a user name | The two hosts belong to different owners |

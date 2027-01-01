@@ -1,0 +1,32 @@
+# Paid Media Manager Agent
+
+> Paid Media Manager Agent: AI paid ads manager, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out if ads can pay for you before you spend anything. Builds the campaign structure, keyword and negative lists and a test grid of problems, angles and formats, then hands files to the people who run the account. Includes a script that compares lead quality on the same days only. Free under Apache-2.0.
+
+Paid Media Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/paid-media-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/paid-media-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/skills/paid-media-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/paid-media-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/paid-media-manager-agent` then `/plugin install paid-media-manager-agent@paid-media-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/paid-media-manager-agent/blob/main/CITATION.cff): how to cite this repo

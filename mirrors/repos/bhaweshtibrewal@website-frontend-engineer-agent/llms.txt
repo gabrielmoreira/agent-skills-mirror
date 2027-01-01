@@ -1,11 +1,11 @@
 # Website Frontend Engineer Agent
 
-> Website Frontend Engineer Agent: AI website builder agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds and audits marketing site pages: sections from a component kit, light and dark tones, accessible motion and charts, share images, search metadata and a whole-site finish audit. Free under Apache-2.0.
+> Website Frontend Engineer Agent: AI website builder agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See what your new site would lose before it replaces the live one. Compares the new site with the live one and lists what you would lose: pages, prices, legal text, forms, Google. Builds from your components in light and dark. Free under Apache-2.0.
 
 Website Frontend Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-frontend-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/website-frontend-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 

@@ -2,6 +2,8 @@
 argument-hint: "[paths] [--max-runtime DURATION]"
 compatibility: Requires Git and local command and edit access.
 disable-model-invocation: true
+metadata:
+  runtime: local
 name: fresh-eyes-sweep
 skill-dependencies:
   - cli-gh
@@ -19,9 +21,9 @@ description:
 If a slash or dollar invocation already added these instructions to the conversation, follow them directly. In that
 case, do not invoke this skill again through a skill tool.
 
-Inspect the requested Git scope for mistakes supported by evidence. Fix every safe issue. Account for every mapped file.
-A verified no-op requires that coverage and a full pass that finds nothing new. Leave sound work unchanged. Edits are
-not required to demonstrate a successful sweep.
+Inspect the requested scope in the local Git worktree for mistakes supported by evidence. Fix every safe issue. Account
+for every mapped file. A verified no-op requires that coverage and a full pass that finds nothing new. Leave sound work
+unchanged. Edits are not required to demonstrate a successful sweep.
 
 `--max-runtime DURATION` is optional: it is a positive integer followed by `m` or `h`, such as `45m` or `3h`. Reject an
 invalid duration, unknown option, or ambiguous positional input. When a deadline is supplied, calculate it before
@@ -227,6 +229,9 @@ defects. For each test, identify the required behavior it protects, then:
 - Merge tests that effectively prove the same thing: identical paths differing only in inputs become one table-driven or
   parameterized test. Remove a narrower test when another test's assertions fully cover it. Combine duplicates across
   files into the owning suite.
+
+Check that successful fixtures can come from the real producer. Keep malformed fixtures that verify rejection. Repair an
+unrealistic fixture instead of deleting a useful test.
 
 Before deleting or merging, confirm the protected behavior is obsolete or still covered by a named retained test. When
 the overlap is not obvious, use coverage output or temporarily break the targeted code.

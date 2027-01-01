@@ -1,11 +1,11 @@
 # Site Reliability Lead Agent
 
-> Site Reliability Lead Agent: AI SRE lead, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It keeps production up and recoverable: plans the daily health check and the deploy watch, writes production changes as change cards with before, proof and rollback, runs backups and restore tests, leads. Free under Apache-2.0.
+> Site Reliability Lead Agent: AI SRE lead, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out if your backup would bring your product back, before you need it. Has a check that opens a database backup and says if it is whole, what is missing from it, how many hours you would lose and whether anybody could still sign in, restores it on your own machine and counts again, plus a table of what each host keeps on its free and paid plans. Free under Apache-2.0.
 
 Site Reliability Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/site-reliability-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,13 +19,17 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
-- [backup-and-restore.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/backup-and-restore.md): reference the skill loads on demand
-- [change-card.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/change-card.md): reference the skill loads on demand
-- [health-and-deploy-watch.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/health-and-deploy-watch.md): reference the skill loads on demand
+- [backup_check.py](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/scripts/backup_check.py): script the skill runs
+- [sample-backup.sql](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/scripts/sample-backup.sql): script the skill runs
+- [sample-live.csv](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/scripts/sample-live.csv): script the skill runs
+- [what-your-host-keeps.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/what-your-host-keeps.md): reference the skill loads on demand
+- [restore-test.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/restore-test.md): reference the skill loads on demand
 - [incident-response.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/incident-response.md): reference the skill loads on demand
+- [change-card.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/change-card.md): reference the skill loads on demand
+- [push-to-deploy.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/push-to-deploy.md): reference the skill loads on demand
+- [health-and-deploy-watch.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/health-and-deploy-watch.md): reference the skill loads on demand
 - [slos-and-alerts.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/slos-and-alerts.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/worked-example.md): reference the skill loads on demand
-- [push-to-deploy.md](https://github.com/bhaweshtibrewal/site-reliability-lead-agent/blob/main/skills/site-reliability-lead-agent/references/push-to-deploy.md): reference the skill loads on demand
 
 ## Install
 

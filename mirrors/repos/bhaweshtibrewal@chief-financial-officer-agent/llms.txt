@@ -1,0 +1,40 @@
+# Chief Financial Officer Agent
+
+> Chief Financial Officer Agent: AI CFO agent for startups, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know the day your money runs out and which one change moves it most. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Free under Apache-2.0.
+
+Chief Financial Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-financial-officer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/chief-financial-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/chief-financial-officer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [cost-exposure-check.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/cost-exposure-check.md): reference the skill loads on demand
+- [finance-pack.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/finance-pack.md): reference the skill loads on demand
+- [spend-decision.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/spend-decision.md): reference the skill loads on demand
+- [cash-calendar.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/cash-calendar.md): the plan file, forgotten bills, fees and payout days
+- [cash_out.py](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/scripts/cash_out.py): standard-library script that walks the cash day by day
+- [unit-economics-and-runway.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/unit-economics-and-runway.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/skills/chief-financial-officer-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/chief-financial-officer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-financial-officer-agent` then `/plugin install chief-financial-officer-agent@chief-financial-officer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/chief-financial-officer-agent/blob/main/CITATION.cff): how to cite this repo

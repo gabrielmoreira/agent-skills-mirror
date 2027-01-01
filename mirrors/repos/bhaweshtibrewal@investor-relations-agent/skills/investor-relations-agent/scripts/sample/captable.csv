@@ -1,0 +1,9 @@
+kind,name,amount,cap,discount,cap_type,rate,months
+shares,Founder 1,"4,500,000",,,,,
+shares,Founder 2,"4,500,000",,,,,
+options,Options given out,"600,000",,,,,
+pool,Free options,"400,000",,,,,
+safe,Angel 1 (first cheque),"150,000","3,000,000",,post,,
+safe,Angel group,"400,000","8,000,000",,post,,
+safe,Angel 2 (no cap),"100,000",,20%,,,
+note,Bridge note,"200,000","6,000,000",20%,pre,6,18

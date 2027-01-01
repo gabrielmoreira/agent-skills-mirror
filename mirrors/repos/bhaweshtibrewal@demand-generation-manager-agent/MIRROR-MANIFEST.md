@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/demand-generation-manager-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/demand-generation-manager-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/demand-generation-manager-agent` — 26 default patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,11 +64,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`skills/demand-generation-manager-agent/references/next-lists.md`](skills/demand-generation-manager-agent/references/next-lists.md) |
 | 4 | ✓ | [`skills/demand-generation-manager-agent/references/parameters.md`](skills/demand-generation-manager-agent/references/parameters.md) |
 | 5 | ✓ | [`skills/demand-generation-manager-agent/references/programme-matrix.md`](skills/demand-generation-manager-agent/references/programme-matrix.md) |
-| 6 | ✓ | [`skills/demand-generation-manager-agent/references/readout-and-testing.md`](skills/demand-generation-manager-agent/references/readout-and-testing.md) |
-| 7 | ✓ | [`skills/demand-generation-manager-agent/references/whatsapp-and-sms.md`](skills/demand-generation-manager-agent/references/whatsapp-and-sms.md) |
-| 8 | ✓ | [`skills/demand-generation-manager-agent/references/worked-example.md`](skills/demand-generation-manager-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/demand-generation-manager-agent/scripts/programme.py`](skills/demand-generation-manager-agent/scripts/programme.py) |
-| 10 | ✓ | [`skills/demand-generation-manager-agent/SKILL.md`](skills/demand-generation-manager-agent/SKILL.md) |
+| 6 | ✓ | [`skills/demand-generation-manager-agent/references/programme-mode.md`](skills/demand-generation-manager-agent/references/programme-mode.md) |
+| 7 | ✓ | [`skills/demand-generation-manager-agent/references/readout-and-testing.md`](skills/demand-generation-manager-agent/references/readout-and-testing.md) |
+| 8 | ✓ | [`skills/demand-generation-manager-agent/references/today-messages.md`](skills/demand-generation-manager-agent/references/today-messages.md) |
+| 9 | ✓ | [`skills/demand-generation-manager-agent/references/whatsapp-and-sms.md`](skills/demand-generation-manager-agent/references/whatsapp-and-sms.md) |
+| 10 | ✓ | [`skills/demand-generation-manager-agent/references/worked-example.md`](skills/demand-generation-manager-agent/references/worked-example.md) |
+| 11 | ✓ | [`skills/demand-generation-manager-agent/scripts/programme.py`](skills/demand-generation-manager-agent/scripts/programme.py) |
+| 12 | ✓ | [`skills/demand-generation-manager-agent/scripts/sample-leads.csv`](skills/demand-generation-manager-agent/scripts/sample-leads.csv) |
+| 13 | ✓ | [`skills/demand-generation-manager-agent/scripts/today.py`](skills/demand-generation-manager-agent/scripts/today.py) |
+| 14 | ✓ | [`skills/demand-generation-manager-agent/SKILL.md`](skills/demand-generation-manager-agent/SKILL.md) |
 
 ---
 

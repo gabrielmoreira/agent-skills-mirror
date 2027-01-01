@@ -4,64 +4,130 @@
 Input: a JSONL file, one object per line: {"url": "https://...", "quote": "exact sentence"}.
 Output: one tab-separated row per input line: verdict, http status, url, first 60 characters of the quote.
 Verdicts follow references/evidence-standards.md: FOUND, NOT FOUND, BLOCKED, BROKEN.
-Standard library only. Fetches are paced. Only http and https URLs are fetched.
+Only whole words match. Exit 2 when nothing was checked (no file or no lines), 1 with --strict when a row is not FOUND.
+A page that sends you on to another host shows that host behind the status. One that sends you to an address inside your own
+network is not followed. Standard library only. Fetches are paced. Only http and https URLs are fetched.
 """
 import argparse
 import html
+import http.client
+import ipaddress
 import json
 import re
+import socket
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 UA = "quote-check/0.1 (research script)"
 BLOCK_CODES = {401, 403, 429, 451}
 SUBS = {chr(c): r for c, r in ((0x2018, "'"), (0x2019, "'"), (0x201C, '"'), (0x201D, '"'), (0x2013, "-"), (0x2014, "-"), (0xA0, " "), (0x202F, " "))}
 
 
+INLINE = "a|abbr|b|cite|code|em|font|i|mark|q|s|small|span|strong|sub|sup|u|wbr"
+
+
+def show(text, most=300):
+    """Text from a file or a page, safe on a screen: one line, no control codes, no hidden characters, not endless."""
+    flat = "".join(c for c in " ".join(str(text).split()) if unicodedata.category(c) not in ("Cc", "Cf"))
+    return flat[:most]
+
+
+def without_blocks(text, names):
+    """The page without comments and without these elements. It is read once from start to end, so a page full of
+    openings that never end costs no extra time. One without an end stays in."""
+    out, at, endless = [], 0, set()
+    for m in re.finditer(rf"(?i)<({names})\b|<!--", text):
+        kind = (m.group(1) or "").lower()
+        if m.start() < at or kind in endless:
+            continue
+        end = re.compile(rf"(?i)</{kind}\s*>" if kind else "-->").search(text, m.end())
+        if end:
+            out += [text[at:m.start()], " "]
+            at = end.end()
+        else:
+            endless.add(kind)
+    return "".join(out) + text[at:]
+
+
+def replace_tags(pattern, new, text):
+    """re.sub for tags. Nothing after the last > can be a tag, so that part is not searched."""
+    end = text.rfind(">") + 1
+    return re.sub(pattern, new, text[:end]) + text[end:]
+
+
 def normalise(text: str) -> str:
-    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
-    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    """The text a reader sees. Tags inside a sentence vanish, all other tags become a space."""
+    text = without_blocks(text, "script|style")
+    text = replace_tags(rf"(?is)</?(?:{INLINE})(?:\s[^>]*)?/?>", "", text)
+    text = replace_tags(r"(?s)</?[A-Za-z!?][^>]*>", " ", text)
     text = html.unescape(text)
     for a, b in SUBS.items():
         text = text.replace(a, b)
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 
+def is_private(url):
+    """True when the name leads to an address inside a machine or a network. No address at all: the fetch will say so."""
+    try:
+        found = {i[4][0] for i in socket.getaddrinfo(urlsplit(url).hostname, None)}
+        return any(not ipaddress.ip_address(a.split("%")[0]).is_global for a in found)
+    except (OSError, UnicodeError, ValueError):
+        return False
+
+
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if not newurl.lower().startswith(("http://", "https://")):
             raise urllib.error.URLError("redirect to a non-http scheme refused")
+        if urlsplit(newurl).netloc != urlsplit(req.full_url).netloc and is_private(newurl):
+            raise urllib.error.URLError("redirect to a private address refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def fetch(url: str, timeout: float, max_bytes: int, ua: str = UA):
-    """Return (status, text). Raise urllib errors on failure."""
+    """Return (status, text). The status names the final host when it is another one. Raise urllib errors on failure."""
     opener = urllib.request.build_opener(SafeRedirect)
     req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html,text/plain;q=0.9,*/*;q=0.5"})
     with opener.open(req, timeout=timeout) as resp:
         raw = resp.read(max_bytes + 1)[:max_bytes]
         charset = resp.headers.get_content_charset() or "utf-8"
-        return resp.status, raw.decode(charset, errors="replace")
+        asked, final = ((urlsplit(u).hostname or "").removeprefix("www.") for u in (url, resp.url))
+        status = resp.status if asked == final else f"{resp.status} at {final}"
+        try:
+            return status, raw.decode(charset, errors="replace")
+        except (LookupError, UnicodeError):  # the page names a charset nobody knows
+            return status, raw.decode("utf-8", errors="replace")
+
+
+def has_words(quote: str, body: str) -> bool:
+    """True when the quote is in the text as whole words, so "the" is not found inside "there"."""
+    before = r"(?<!\w)" if re.match(r"\w", quote) else ""
+    after = r"(?!\w)" if re.search(r"\w\Z", quote) else ""
+    return re.search(before + re.escape(quote) + after, body) is not None
 
 
 def check_row(row: dict, fetcher) -> tuple[str, str]:
+    if not isinstance(row, dict):
+        return "BROKEN", "not an object"
     url, quote = row.get("url", ""), row.get("quote", "")
     if not isinstance(url, str) or not url.lower().startswith(("http://", "https://")):
         return "BROKEN", "bad url"
-    if not isinstance(quote, str) or not quote.strip():
+    if not isinstance(quote, str) or not normalise(quote):
         return "BROKEN", "no quote"
     try:
         status, body = fetcher(url)
     except urllib.error.HTTPError as e:
         return ("BLOCKED" if e.code in BLOCK_CODES else "BROKEN"), str(e.code)
-    except (TimeoutError, OSError) as e:
+    except (OSError, ValueError, http.client.HTTPException) as e:
         reason = getattr(e, "reason", e)
         if isinstance(reason, TimeoutError) or "timed out" in str(reason):
             return "BLOCKED", "timeout"
-        return "BROKEN", "unreachable"
-    if normalise(quote) in normalise(body):
+        return "BROKEN", str(reason) if str(reason).startswith("redirect to") else "unreachable"
+    if has_words(normalise(quote), normalise(body)):
         return "FOUND", str(status)
     return "NOT FOUND", str(status)
 
@@ -126,20 +192,30 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     counts = {}
     first = True
-    with open(a.jsonl, encoding="utf-8") as fh:
-        for n, line in enumerate(fh, 1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                row = {}
-            if not first:
-                time.sleep(a.delay)
-            first = False
-            verdict, status = check_row(row, lambda u: fetch(u, a.timeout, a.max_bytes))
-            counts[verdict] = counts.get(verdict, 0) + 1
-            print(f"{verdict}\t{status}\t{row.get('url', '')}\t{str(row.get('quote', ''))[:60]}")
+    try:
+        with open(a.jsonl, "rb") as fh:
+            raw = fh.read()
+        lines = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig").split("\n")
+    except (OSError, UnicodeError) as e:
+        print(f"quote_check: nothing was checked: {e}", file=sys.stderr)
+        return 2
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            row = {}
+        if not first:
+            time.sleep(a.delay)
+        first = False
+        verdict, status = check_row(row, lambda u: fetch(u, a.timeout, a.max_bytes))
+        counts[verdict] = counts.get(verdict, 0) + 1
+        row = row if isinstance(row, dict) else {}
+        print(f"{verdict}\t{show(status)}\t{show(row.get('url', ''), 2000)}\t{show(row.get('quote', ''), 60)}")
+    if not counts:
+        print(f"quote_check: nothing was checked: {a.jsonl} has no lines", file=sys.stderr)
+        return 2
     print("summary: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())), file=sys.stderr)
     return 1 if a.strict and set(counts) - {"FOUND"} else 0
 

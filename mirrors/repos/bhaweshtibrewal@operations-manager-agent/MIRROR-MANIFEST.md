@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/operations-manager-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/operations-manager-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/operations-manager-agent` — 26 default patterns, 0 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,11 +63,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/operations-manager-agent/references/access-review.md`](skills/operations-manager-agent/references/access-review.md) |
 | 4 | ✓ | [`skills/operations-manager-agent/references/accounts-map.md`](skills/operations-manager-agent/references/accounts-map.md) |
-| 5 | ✓ | [`skills/operations-manager-agent/references/health-check.md`](skills/operations-manager-agent/references/health-check.md) |
-| 6 | ✓ | [`skills/operations-manager-agent/references/renewals-and-vendor-intake.md`](skills/operations-manager-agent/references/renewals-and-vendor-intake.md) |
-| 7 | ✓ | [`skills/operations-manager-agent/references/worked-example.md`](skills/operations-manager-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/operations-manager-agent/scripts/renewals.py`](skills/operations-manager-agent/scripts/renewals.py) |
-| 9 | ✓ | [`skills/operations-manager-agent/SKILL.md`](skills/operations-manager-agent/SKILL.md) |
+| 5 | ✓ | [`skills/operations-manager-agent/references/find-every-subscription.md`](skills/operations-manager-agent/references/find-every-subscription.md) |
+| 6 | ✓ | [`skills/operations-manager-agent/references/health-check.md`](skills/operations-manager-agent/references/health-check.md) |
+| 7 | ✓ | [`skills/operations-manager-agent/references/renewals-and-vendor-intake.md`](skills/operations-manager-agent/references/renewals-and-vendor-intake.md) |
+| 8 | ✓ | [`skills/operations-manager-agent/references/worked-example.md`](skills/operations-manager-agent/references/worked-example.md) |
+| 9 | ✓ | [`skills/operations-manager-agent/scripts/find_subscriptions.py`](skills/operations-manager-agent/scripts/find_subscriptions.py) |
+| 10 | ✓ | [`skills/operations-manager-agent/scripts/renewals.py`](skills/operations-manager-agent/scripts/renewals.py) |
+| 11 | ✓ | [`skills/operations-manager-agent/SKILL.md`](skills/operations-manager-agent/SKILL.md) |
 
 ---
 

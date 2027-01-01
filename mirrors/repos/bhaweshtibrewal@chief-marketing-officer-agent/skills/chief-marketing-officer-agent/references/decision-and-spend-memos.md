@@ -43,6 +43,8 @@ Rules:
 
 ## Channel scoring
 
+What earns a 1, 2 or 3 is in `channel-anchors.md`. An example with a firm that has a team:
+
 | Channel | Reach of the right buyer (1-3) | Cost per test (3 = cheap) | Time to signal (3 = fast) | Fit with what ships today (1-3) | Total |
 |---|---|---|---|---|---|
 | Directory listings | 2 | 3 | 2 | 3 | 10 |

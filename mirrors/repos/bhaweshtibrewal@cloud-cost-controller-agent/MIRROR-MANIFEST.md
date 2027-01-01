@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/cloud-cost-controller-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/cloud-cost-controller-agent` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/cloud-cost-controller-agent` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 13 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,8 +67,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`skills/cloud-cost-controller-agent/references/spend-review.md`](skills/cloud-cost-controller-agent/references/spend-review.md) |
 | 7 | ✓ | [`skills/cloud-cost-controller-agent/references/when-it-alerts.md`](skills/cloud-cost-controller-agent/references/when-it-alerts.md) |
 | 8 | ✓ | [`skills/cloud-cost-controller-agent/references/worked-example.md`](skills/cloud-cost-controller-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/cloud-cost-controller-agent/scripts/limits_guard.py`](skills/cloud-cost-controller-agent/scripts/limits_guard.py) |
-| 10 | ✓ | [`skills/cloud-cost-controller-agent/SKILL.md`](skills/cloud-cost-controller-agent/SKILL.md) |
+| 9 | ✓ | [`skills/cloud-cost-controller-agent/scripts/first_wall.py`](skills/cloud-cost-controller-agent/scripts/first_wall.py) |
+| 10 | ✓ | [`skills/cloud-cost-controller-agent/scripts/limits_guard.py`](skills/cloud-cost-controller-agent/scripts/limits_guard.py) |
+| 11 | ✓ | [`skills/cloud-cost-controller-agent/scripts/meters.py`](skills/cloud-cost-controller-agent/scripts/meters.py) |
+| 12 | ✓ | [`skills/cloud-cost-controller-agent/scripts/walls.json`](skills/cloud-cost-controller-agent/scripts/walls.json) |
+| 13 | ✓ | [`skills/cloud-cost-controller-agent/SKILL.md`](skills/cloud-cost-controller-agent/SKILL.md) |
 
 ---
 

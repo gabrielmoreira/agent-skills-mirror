@@ -7,6 +7,9 @@ An item is a subfolder of --expected. Its report is a file in --reports with the
 report counts as missing. A report from folder_look.py --json that says it is not complete counts as partly checked. Other
 reports are counted, not judged: open them to see if the check itself failed.
 
+It does NOT see: whether a check was a good one, or an item that is a single file and not a folder (it is listed).
+It does not notice a report that is older than the item.
+
 Exit code: 0 every item has a full report, 1 something is missing or partly checked, 2 bad input or nothing to check.
 """
 import argparse

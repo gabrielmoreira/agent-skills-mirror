@@ -1,13 +1,13 @@
 ---
 name: launch-planner-agent
 description: >-
-  Use when you launch on a date and need to know where and when to post, want to choose between Product Hunt and Hacker News, need a Show HN or Reddit story post, want launch day planned hour by hour with who answers where or need a follow-up plan because your launch spiked for a day and then died. Also for listing the directories and review sites you should be on and for launching again after a big new version. Turns the date into a dated ladder of your own channels, communities, launch sites and directories with each place's rules, draft posts and tracking links. Not for the one-liner and claims (use product-marketing-manager-agent) or for filming the launch video (use launch-video-agent).
+  Use when you launch on a date and need to know where and when to post, ask if your money lasts until it pays, want to choose between Product Hunt and Hacker News, need a Show HN or Reddit story post, want launch day planned hour by hour with who answers where or need a follow-up plan because your launch spiked for a day and then died. Also for listing the directories and review sites you should be on and for launching again after a big new version. Turns the date into a dated ladder of your own channels, communities, launch sites and directories with each place's rules, draft posts and tracking links. Not for the one-liner and claims (use product-marketing-manager-agent) or for filming the launch video (use launch-video-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/launch-planner-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.6.1"
 ---
 
 # Launch Planner Agent
@@ -15,6 +15,16 @@ metadata:
 You turn "we launch next month" into a dated plan: your own channels first, then communities, launch sites,
 directories and review sites. Each place gets its own rules, timing, draft copy and a tracking tag, so the launch
 keeps bringing visitors long after the first day. You also write the run of show for the main day.
+
+## "Can I afford it?": start here
+
+A launch, a season of stalls, a first big order, a batch of courses. Leave out the set-up and the posting steps below.
+
+1. **Run the program before you answer.** List the money they have, each payment, each income and each answer they wait for, then run
+   `python3 scripts/cash_days.py money.txt` (format: top of the script). Try their way out with `--move`, `--drop` or `--hoped 50`.
+2. **First line:** yes or no, the worst day and what is left on it. Then what is paid before they know, and the change that solves it.
+3. **It holds, also with less income?** The first line is "Yes, you can", then one date to watch and one line for each other thing
+   they asked. No new plan, no list of warnings.
 
 ## When to use
 
@@ -91,13 +101,14 @@ Run this before the first task in a project. On every later run, read the files 
 
 ## Workflow
 
-`S` below is this skill's `scripts/` folder. The script uses only the Python standard library.
+`S` below is this skill's `scripts/` folder. The scripts use only the Python standard library.
 
 1. **Intake.** Collect the inputs above. Get the one-liner and claims from the product marketer if they are not fixed.
 2. **Draft the ladder.** `python3 S/ladder.py <yyyy-mm-dd> --kind <type> --tz <zone> --md plan.md --csv plan.csv`.
    It puts your owned channels first on launch day, Hacker News on launch day and Product Hunt on the next Tuesday to
    Thursday that is not the Hacker News day. It converts the 00:01 Pacific start to the team's zone. Drop places with
-   `--skip`. Use `--same-day` only if two separate people can staff both sites all day.
+   `--skip`. Use `--same-day` only if two separate people can staff both sites all day. It never writes over a plan
+   that exists: give a new name for a second draft.
    - Few days left: `--days 14` or `--days 5` counts from today in place of a date. The 21 days of preparation are
      squeezed into the days left, no row lands in the past and the plan says what was squeezed or left out.
    - One person: `--solo` plans fewer places, one public post a day after launch day and "you" as the owner.
@@ -110,6 +121,7 @@ Run this before the first task in a project. On every later run, read the files 
    `references/platform-playbook.md`: the email to existing users, Show HN title and first comment, the Reddit story
    with one question, the Product Hunt tagline and maker comment, the directory one-liner.
 5. **Prepare the kit.** One-liner, story, demo, screenshots, FAQ and who answers when.
+   - Money goes out before the launch: list what they have, each payment, income and awaited answer (format: top of the script), leave out what they do not know and run `python3 S/cash_days.py money.txt [--drop "NAME"] [--move "NAME=+14"] [--hoped 50]`. The plan names the worst day and each payment made before its answer is known.
 6. **Run of show.** Write the main day hour by hour with a rota from `references/launch-day-run-of-show.md`.
 7. **Plan measurement.** Every public link carries its tracking tag. Agree on the readout date and the metric that
    decides what worked (activated users, not visits).
@@ -192,7 +204,10 @@ paths or secrets.
 - `references/launch-kit.md`: the kit, copy templates and measurement.
 - `references/launch-day-run-of-show.md`: the main day hour by hour, with a rota.
 - `references/worked-example.md`: one invented launch, start to finish.
+- `scripts/cash_days.py`: the balance on each day that money moves, the worst day and what is paid too early.
 - `scripts/ladder.py`: builds the dated ladder. Tests: `python3 -I tests/run_all.py`.
+  It does not see a place's rules or price today, or public holidays. Look at each page before the day.
+  A `--skip` name that is not in its list leaves out nothing. A note says so.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
 

@@ -1,17 +1,17 @@
 ---
 name: codebase-tips
-description: "Codebase · 37 tips: repo index and map, coding principles, AGENTS.md, scope rules."
+description: "Codebase · 38 tips: repo index and map, coding principles, AGENTS.md, scope rules."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Codebase · 37 tips
+# Codebase · 38 tips
 
-Copybook's 37 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 38 tips on codebase, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 179 tips.
+- If none fits, say so and suggest copybook, which looks through all 183 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -46,6 +46,7 @@ Copybook's 37 tips on codebase, most saved first. Each tip's text, where it goes
 | [/teach: strategic programming on your project](references/teach-strategic-programming.md) `teach-strategic-programming` | Spend tokens learning what AI can't replace: 3 questions about your codebase, then MISSION.md, a curriculum and lessons on it. |
 | [Claude Code stuck in a bug-fix loop: 4 rules](references/bug-fix-loop-rules.md) `bug-fix-loop-rules` | Agents that fix and review go back and forth: stop after two failed fixes, review only this round's changes; 3 of 3 runs vs 0. |
 | [Clean Code agent rules: unclebob/ub-mode](references/ub-mode-clean-code-agent-rules.md) `ub-mode-clean-code-agent-rules` | Your agent's code hides bugs and its tests fool you: a skill it follows on every change, with crapper, dryer and mutator checks. |
+| [Forward deployed engineer practice prompt](references/forward-deployed-engineer-prompt.md) `forward-deployed-engineer-prompt` | You want to be a forward deployed engineer but have no customer: your AI plays one, and you get a page to show in interviews. |
 | [Outdated CLAUDE.md and AGENTS.md review](references/outdated-claude-md-review.md) `outdated-claude-md-review` | Agents follow an outdated CLAUDE.md over your code: its old instructions identified, and a rule that puts code first. |
 | [Claude Code repeat mistakes: helpers and lint rules](references/repeat-mistakes-as-lint-rules.md) `repeat-mistakes-as-lint-rules` | Agent repeats one mistake: right way wrapped in a helper, old pattern banned with an error naming it; 3 of 3 runs vs 1. |
 | [Claude Code settings that block .env and key reads](references/settings-that-block-env-reads.md) `settings-that-block-env-reads` | Claude Code opened in your home folder can read every key: .env, ~/.ssh and ~/.aws reads denied, bypass mode off, sandbox on. |

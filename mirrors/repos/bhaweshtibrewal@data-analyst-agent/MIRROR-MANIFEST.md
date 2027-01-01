@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/data-analyst-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/data-analyst-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/data-analyst-agent` — 26 default patterns, 0 follow
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,12 +62,14 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/data-analyst-agent/references/comparing-periods.md`](skills/data-analyst-agent/references/comparing-periods.md) |
-| 4 | ✓ | [`skills/data-analyst-agent/references/reconciliation.md`](skills/data-analyst-agent/references/reconciliation.md) |
-| 5 | ✓ | [`skills/data-analyst-agent/references/sql-patterns.md`](skills/data-analyst-agent/references/sql-patterns.md) |
-| 6 | ✓ | [`skills/data-analyst-agent/references/weekly-report-template.md`](skills/data-analyst-agent/references/weekly-report-template.md) |
-| 7 | ✓ | [`skills/data-analyst-agent/references/worked-example.md`](skills/data-analyst-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/data-analyst-agent/scripts/sql_guard.py`](skills/data-analyst-agent/scripts/sql_guard.py) |
-| 9 | ✓ | [`skills/data-analyst-agent/SKILL.md`](skills/data-analyst-agent/SKILL.md) |
+| 4 | ✓ | [`skills/data-analyst-agent/references/first-look.md`](skills/data-analyst-agent/references/first-look.md) |
+| 5 | ✓ | [`skills/data-analyst-agent/references/reconciliation.md`](skills/data-analyst-agent/references/reconciliation.md) |
+| 6 | ✓ | [`skills/data-analyst-agent/references/sql-patterns.md`](skills/data-analyst-agent/references/sql-patterns.md) |
+| 7 | ✓ | [`skills/data-analyst-agent/references/weekly-report-template.md`](skills/data-analyst-agent/references/weekly-report-template.md) |
+| 8 | ✓ | [`skills/data-analyst-agent/references/worked-example.md`](skills/data-analyst-agent/references/worked-example.md) |
+| 9 | ✓ | [`skills/data-analyst-agent/scripts/sql_guard.py`](skills/data-analyst-agent/scripts/sql_guard.py) |
+| 10 | ✓ | [`skills/data-analyst-agent/scripts/why_it_moved.py`](skills/data-analyst-agent/scripts/why_it_moved.py) |
+| 11 | ✓ | [`skills/data-analyst-agent/SKILL.md`](skills/data-analyst-agent/SKILL.md) |
 
 ---
 

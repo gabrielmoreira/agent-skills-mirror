@@ -3,7 +3,7 @@
 # 🧠 Agent Master Skills
 
 <a href="https://myclaw.ai"><img src="https://img.shields.io/badge/Powered%20by-MyClaw.ai-blue?style=for-the-badge" /></a>
-<img src="https://img.shields.io/badge/Skills-3245%2B-orange?style=for-the-badge" alt="3245+ スキル" />
+<img src="https://img.shields.io/badge/Skills-3253%2B-orange?style=for-the-badge" alt="3253+ スキル" />
 <img src="https://img.shields.io/badge/毎週更新-green?style=for-the-badge" />
 
 **言語:**
@@ -30,6 +30,7 @@ cp -r agent-master-skills/skills/<skill-name> ~/.openclaw/workspace/skills/
 
 
 > 対応 harness と各ディレクトリ: [README.md](README.md#-how-to-install) の表を参照。
+> 更新のたびにセキュリティと互換性の監査（ブロッキングゲート）を実行: [README.md](README.md#%EF%B8%8F-audited-on-every-update) を参照。
 ## 📬 Skillを提出
 
 [Issueを開く](../../issues/new?template=submit-skill.md) か、`skills/` 配下にあなたのskillフォルダを含むPull Requestを送ってください。

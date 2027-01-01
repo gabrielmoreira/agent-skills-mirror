@@ -111,7 +111,8 @@ Never commit, push or open a PR unless asked.
    too) and the cover. Write the three WITH step 3's copies, then show the page so the person can watch the slides
    arrive: with the Artifact tool, as the create result says; standalone, `reference/cli.md`, Opening the page.
 5. Follow `order`, three slides per message. Write independent files in parallel when possible.
-   Run `open-artifacts check <root>`. Fix errors, warnings, dropped styles and `layout:` findings.
+   Run `open-artifacts check <root>`. Fix errors, warnings, dropped styles and `layout:` findings. It reads the files
+   and draws nothing: it cannot see text that shrank to fit its box (`data-fit`, `reference/layout.md`).
    Share the folder, link, brief summary and assumptions.
 6. Preview the deck when you can: `reference/deck-files.md`, Reviewing a deck.
 

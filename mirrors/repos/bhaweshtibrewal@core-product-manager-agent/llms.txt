@@ -1,11 +1,11 @@
 # Core Product Manager Agent
 
-> Core Product Manager Agent: AI product manager, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes feature specs with acceptance criteria and a runnable success test, walks each feature through every user seat (admin, member, viewer, API key), checks it against the product's. Free under Apache-2.0.
+> Core Product Manager Agent: AI product manager, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find what breaks your feature before your customers do, in the spec and after. Writes a one-page spec one developer or a coding agent can build from. Has 32 questions on what breaks and a script that puts 20 hard rows through your import and export and says what changed. Free under Apache-2.0.
 
 Core Product Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/core-product-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -23,7 +23,10 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [actor-walkthrough-and-invariants.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/actor-walkthrough-and-invariants.md): reference the skill loads on demand
 - [release-switches.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/release-switches.md): reference the skill loads on demand
 - [spec-template.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/spec-template.md): reference the skill loads on demand
+- [what-breaks.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/what-breaks.md): reference the skill loads on demand
+- [one-page-spec.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/one-page-spec.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [hard_rows.py](https://github.com/bhaweshtibrewal/core-product-manager-agent/blob/main/skills/core-product-manager-agent/scripts/hard_rows.py): standard-library script the skill runs
 
 ## Install
 

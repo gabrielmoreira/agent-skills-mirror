@@ -1,0 +1,7 @@
+[19/10/2026, 12:00:05] Customer 5: Do you also do the stock list?
+[19/10/2026, 12:20:00] Mira: Hello, yes. Which till do you use?
+[19/10/2026, 12:24:00] Customer 5: The old one. And how long does it take?
+[19/10/2026, 12:50:00] Mira: One day in your shop. Shall I hold Monday for you?
+[19/10/2026, 12:58:00] Customer 5: Yes, Monday. What is the price?
+[19/10/2026, 13:04:00] Mira: 300, paid when it works. I will send you the time today.
+[19/10/2026, 13:10:00] Customer 5: Perfect

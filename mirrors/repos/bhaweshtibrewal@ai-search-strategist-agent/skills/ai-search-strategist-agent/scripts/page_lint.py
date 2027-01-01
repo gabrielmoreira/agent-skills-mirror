@@ -18,11 +18,12 @@ Per page:
 Across pages:
     overlap             word-shingle overlap between every pair; pairs above --overlap are near twins
 Output: text by default, or one JSON object with --json (for CI).
-Exit code 1 when any page has a FAIL.
+A page that cannot be read or has no text is a FAIL. Exit code 1 when any page has a FAIL, 2 when no page could be read.
 """
 from __future__ import annotations
 
 import argparse
+import html
 import itertools
 import json
 import re
@@ -34,6 +35,29 @@ FILLER = ("in today's", "when it comes to", "in the world of", "it's no secret",
 QUESTION_START = re.compile(r"^(what|how|why|who|which|when|where|can|does|do|is|are|should|will)\b", re.I)
 
 
+def read_text(path) -> str:
+    """UTF-8 with or without a byte order mark, or UTF-16 with one."""
+    raw = Path(path).read_bytes()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+
+
+def opening(text: str) -> str:
+    """How an answer starts, in lower case, with one kind of apostrophe and without bold or quote marks."""
+    return text.replace(chr(0x2019), "'").lower().lstrip("*_>\"' " + chr(0x201C))
+
+
+def share(text: str) -> float:
+    """0.6, 60% and 60 all mean 60%."""
+    try:
+        value = float(text.strip().rstrip("%"))
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a number") from None
+    value = value / 100 if "%" in text or value > 1 else value
+    if not 0 <= value <= 1:
+        raise argparse.ArgumentTypeError(f"{text!r} is not between 0 and 1 (or 0% and 100%)")
+    return value
+
+
 def to_blocks(text: str) -> list[tuple[str, str]]:
     """Return a flat list of (kind, text) with kind in h1, h2, h3, p. HTML is reduced to the same shape."""
     if re.search(r"<(h[1-6]|p)\b", text, re.I):
@@ -41,7 +65,7 @@ def to_blocks(text: str) -> list[tuple[str, str]]:
         out = []
         for m in re.finditer(r"(?is)<(h[1-6]|p|li)\b[^>]*>(.*?)</\1>", text):
             tag = m.group(1).lower()
-            body = " ".join(re.sub(r"<[^>]+>", " ", m.group(2)).split())
+            body = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).split())
             out.append(("p" if tag in ("p", "li") else ("h1" if tag == "h1" else "h2"), body))
         return out
     out, para = [], []
@@ -70,13 +94,15 @@ PAGE_TYPES = {
 }
 
 
-def schema_types(text: str) -> set:
-    """Collect every @type value found in JSON-LD script blocks. Bad JSON is skipped."""
+def schema_types(text: str, broken: list | None = None) -> set:
+    """Collect every @type value found in JSON-LD script blocks. Blocks that do not parse go to broken."""
     found = set()
     for m in re.finditer(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', text):
         try:
             data = json.loads(m.group(1))
         except ValueError:
+            if broken is not None:
+                broken.append(m.group(1))
             continue
         stack = [data]
         while stack:
@@ -94,7 +120,10 @@ def schema_types(text: str) -> set:
 
 def check_schema(text: str, page_type: str) -> list[tuple[str, str]]:
     want = PAGE_TYPES[page_type]
-    have = schema_types(text)
+    broken: list = []
+    have = schema_types(text, broken)
+    if broken:
+        return [("WARN", f"{len(broken)} JSON-LD block(s) do not parse, so engines skip them")]
     if not have:
         return [("WARN", f"no JSON-LD found; a {page_type} page usually carries {', '.join(sorted(want))}")]
     if not have & want:
@@ -126,7 +155,7 @@ def lint_page(text: str, product_links: list[str], product: bool) -> list[tuple[
         n = len(words(nxt[1]))
         if not 15 <= n <= 90:
             found.append(("WARN", f"answer to {body!r} is {n} words; aim for a self-contained 15 to 90"))
-        if nxt[1].lower().startswith(FILLER):
+        if opening(nxt[1]).startswith(FILLER):
             found.append(("FAIL", f"answer to {body!r} opens with filler; lead with the answer"))
     if questions == 0:
         found.append(("WARN", "no question headings; add the real questions readers ask"))
@@ -163,15 +192,20 @@ def main(argv=None) -> int:
     ap.add_argument("pages", nargs="+")
     ap.add_argument("--product-links", nargs="*", default=[], help="paths that count as funnel links, e.g. /pricing")
     ap.add_argument("--product", action="store_true", help="treat every page as a product page")
-    ap.add_argument("--overlap", type=float, default=0.6, help="near-twin threshold for page pairs (default 0.6)")
+    ap.add_argument("--overlap", type=share, default=0.6, help="near-twin threshold for page pairs, 0.6 or 60 (default 0.6)")
     ap.add_argument("--page-type", choices=sorted(PAGE_TYPES), help="check JSON-LD @type against this page type")
     ap.add_argument("--json", action="store_true", help="print one JSON object instead of text")
     a = ap.parse_args(argv)
-    fails, sh, report = 0, {}, {"pages": [], "twins": []}
+    fails, unread, sh, report = 0, 0, {}, {"pages": [], "twins": []}
     for page in a.pages:
-        text = Path(page).read_text(encoding="utf-8", errors="replace")
-        found = lint_page(text, a.product_links, a.product)
-        if a.page_type:
+        try:
+            text = read_text(page)
+            why = "" if words(" ".join(b for _, b in to_blocks(text))) else "the page has no text"
+        except OSError as e:
+            text, why = "", f"cannot be read: {e.strerror or e}"
+        unread += bool(why)
+        found = [("FAIL", f"nothing was checked: {why}")] if why else lint_page(text, a.product_links, a.product)
+        if a.page_type and not why:
             found += check_schema(text, a.page_type)
         sh[page] = shingles(text)
         report["pages"].append({"page": page, "findings": [{"level": lv, "message": m} for lv, m in found]})
@@ -189,7 +223,7 @@ def main(argv=None) -> int:
     report["fails"] = fails
     if a.json:
         print(json.dumps(report, indent=2))
-    return 1 if fails else 0
+    return 2 if unread == len(a.pages) else 1 if fails else 0
 
 
 if __name__ == "__main__":

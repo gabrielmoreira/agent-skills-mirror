@@ -1,13 +1,13 @@
 # Chief of Staff Agent
 
-> Chief of Staff Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It turns vague asks into owned work with a why-cascade intake form, routes each ask to the lead that owns it, checks plans before dispatch, writes the one-screen morning brief and the weekly exec review, keeps the work. Free under Apache-2.0.
+> Chief of Staff Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the day your week breaks while there is still time to move something. A small script adds up the work due by each date, compares it with your free hours, names the first day it breaks and the cheapest item to move, then gives at most three things for today and a stop list. Drafts the message that asks for a new date. Free under Apache-2.0.
 
 Chief of Staff Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-of-staff-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/chief-of-staff-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/chief-of-staff-agent.md, uses defaults, does the task and offers to save the answers after; "reconfigure" asks again.
 ## Use it with
 
 - Claude Code, the Claude apps and the Claude API: load `skills/chief-of-staff-agent/SKILL.md` (Agent Skills format)

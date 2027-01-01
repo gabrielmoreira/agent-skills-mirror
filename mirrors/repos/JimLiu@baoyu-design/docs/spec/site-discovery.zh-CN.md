@@ -64,6 +64,7 @@ GET https://artifacts.example.com/.well-known/open-artifacts
 | `roles` | 链接可以给的角色：`viewer`、`commenter`、`editor`。至少一个。Open Artifacts 主机列出到 `OA_LINK_MAX_ROLE` 为止的角色；逐个点名的人在那里仍然可以是任何角色。 |
 | `people` | 可以按名字分享给哪几类人：`email`、`domain`、`group`。没有或为空：不能。Open Artifacts 主机列出 `OA_SHARE_PEOPLE` 允许的那几类（默认三类都有），一类都不允许时不写 `people`。 |
 | `copy` | 仅 `snapshot`：所有者可以让人做副本。 |
+| `expires` | 仅 `snapshot`：链接可以在所有者选定的时间后自动失效（[自动到期](share-service.zh-CN.md#自动到期)）。`max`：最长多少秒，至少 3600（没有：3650 天）。只写 `true` 等同于 `{}`。没有：站点不会让链接自动失效，界面上也没有这一项。 |
 | `guests` | 仅 `live`：`false` 表示链接只对登录了这个站点的人有效，没有人能填个名字就进来。没有：链接也让访客进来。面板这时写“登录后凭链接”。 |
 | `folders` | 可以在这里分享作品库文件夹。`max`：一个账号在这里最多能有多少个文件夹（没有：不设上限）。`sign_in: true`：文件夹的链接只对登录了这个站点的人有效；没有时，`snapshot` 让知道链接的任何人进来，`live` 按它的 `guests`。只写 `true` 等同于 `{}`。没有：这里不能分享文件夹。对 `live`，站点还会在 `link.hello` 里声明 `features.folders`，并接受 Link API 的文件夹调用。Open Artifacts 主机给出 `{"max": 1000}`，设了 `OA_GUESTS=false` 时带 `sign_in: true`。 |
 

@@ -1,11 +1,11 @@
 # Code Reviewer Agent
 
-> Code Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs one independent, read-only code review of a diff or pull request. Findings are FILE:LINE with Critical, Major or Minor severity and a fix. Free under Apache-2.0.
+> Code Reviewer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Your coding agent says it is done. See what the change quietly took away. Has a script that lists what a change quietly took away: tests that are gone, skipped or now expect less, checks and limits removed, errors swallowed, rules switched off, code that acts differently in a test and packages that are new. Findings carry file, line, severity, fix and proof. Free under Apache-2.0.
 
 Code Reviewer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/code-reviewer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,12 +19,15 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [what_went_missing.py](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/scripts/what_went_missing.py): script the skill runs
+- [review_tools.py](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/scripts/review_tools.py): script the skill runs
+- [sample-change.diff](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/scripts/sample-change.diff): script the skill runs
 - [findings-format.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/findings-format.md): reference the skill loads on demand
 - [review-checklist.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/review-checklist.md): reference the skill loads on demand
-- [reviewer-brief.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/reviewer-brief.md): reference the skill loads on demand
 - [trigger-table.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/trigger-table.md): reference the skill loads on demand
+- [reviewer-brief.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/reviewer-brief.md): reference the skill loads on demand
+- [review-timing.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/review-timing.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/references/worked-example.md): reference the skill loads on demand
-- [review_tools.py](https://github.com/bhaweshtibrewal/code-reviewer-agent/blob/main/skills/code-reviewer-agent/scripts/review_tools.py): standard-library script the workflow runs
 
 ## Install
 

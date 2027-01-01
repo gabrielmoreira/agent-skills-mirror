@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/platform-engineering-lead-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/platform-engineering-lead-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/platform-engineering-lead-agent` — 26 default patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -67,7 +67,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 6 | ✓ | [`skills/platform-engineering-lead-agent/references/ports-and-renames.md`](skills/platform-engineering-lead-agent/references/ports-and-renames.md) |
 | 7 | ✓ | [`skills/platform-engineering-lead-agent/references/task-brief-template.md`](skills/platform-engineering-lead-agent/references/task-brief-template.md) |
 | 8 | ✓ | [`skills/platform-engineering-lead-agent/references/worked-example.md`](skills/platform-engineering-lead-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/platform-engineering-lead-agent/SKILL.md`](skills/platform-engineering-lead-agent/SKILL.md) |
+| 9 | ✓ | [`skills/platform-engineering-lead-agent/scripts/migration_risk.py`](skills/platform-engineering-lead-agent/scripts/migration_risk.py) |
+| 10 | ✓ | [`skills/platform-engineering-lead-agent/scripts/sample/031_orders_safe.sql`](skills/platform-engineering-lead-agent/scripts/sample/031_orders_safe.sql) |
+| 11 | ✓ | [`skills/platform-engineering-lead-agent/scripts/sample/031_orders.sql`](skills/platform-engineering-lead-agent/scripts/sample/031_orders.sql) |
+| 12 | ✓ | [`skills/platform-engineering-lead-agent/SKILL.md`](skills/platform-engineering-lead-agent/SKILL.md) |
 
 ---
 

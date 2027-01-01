@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 16px; font: 16px/1.5 system-ui, sans-serif; }
+table { border-collapse: collapse; } td, th { text-align: left; padding: 8px 12px; white-space: nowrap; }
+input { font-size: 16px; height: 44px; } button { height: 44px; min-width: 44px; }
+@media (max-width: 600px) { tr { display: block; padding: 8px 0; } td { display: block; padding: 0; white-space: normal; } }
+</style>
+</head>
+<body>
+<h1>Team</h1>
+<label>Find <input type="search"></label>
+<div id="list" style="min-height: 180px"></div>
+<script>
+const list = document.getElementById('list');
+const say = (text, button) => {
+  list.setAttribute('aria-busy', 'false');
+  list.innerHTML = '';
+  list.append(Object.assign(document.createElement('p'), { textContent: text }));
+  if (button) list.append(Object.assign(document.createElement('button'), { textContent: button, onclick: load }));
+};
+async function load() {
+  list.setAttribute('aria-busy', 'true');
+  list.textContent = 'Loading your team';
+  let r;
+  try { r = await fetch('/api/members'); } catch { return say('No connection. Your team is still there.', 'Try again'); }
+  if (r.status === 403) return say('Only the owner can see the team. Ask the person who invited you.');
+  if (!r.ok) return say('The team did not load. Nothing is lost.', 'Try again');
+  const { members } = await r.json();
+  if (!members.length) return say('Only you so far.', 'Invite a teacher');
+  list.setAttribute('aria-busy', 'false');
+  list.innerHTML = '<table></table>';
+  for (const m of members) {
+    const row = list.firstChild.insertRow();
+    for (const v of [m.name, m.email, m.role, m.lessons]) row.insertCell().textContent = v;
+    row.insertCell().append(Object.assign(document.createElement('button'), { textContent: 'Remove', ariaLabel: `Remove ${m.name}` }));
+  }
+}
+addEventListener('offline', () => document.body.prepend(Object.assign(document.createElement('p'), { textContent: 'You are offline. This list may be old.' })));
+load();
+</script>
+</body>
+</html>

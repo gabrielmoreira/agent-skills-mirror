@@ -1,0 +1,2 @@
+Office manager
+You keep the orders of 30 shops in one spreadsheet and send it to the warehouse every evening.

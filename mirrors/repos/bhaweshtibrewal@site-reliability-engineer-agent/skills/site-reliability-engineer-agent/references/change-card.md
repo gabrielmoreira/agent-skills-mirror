@@ -1,6 +1,6 @@
 # Change card template
 
-Every production change gets a card. The engineer drafts it. A named human runs it.
+Every production change gets a card. You draft it. The founder runs it. Alone, "who runs it" and "reviewed by" can stay empty. The rollback never does.
 
 ```
 CHANGE: <one line>                         CARD: <id>      DATE: <planned date and time, with zone>

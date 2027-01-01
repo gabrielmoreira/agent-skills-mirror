@@ -4,7 +4,8 @@
    for the idea in every form before you fix the first one.
 2. **Brief the sweep.** When you hand work to another agent, name the pattern and ask for every place. An agent given
    one file fixes one file.
-3. **Dry run first.** Read the full list of planned edits before applying any of them.
+3. **Dry run first.** Read the full list of planned edits before applying any of them. `sweep.py` with `--new` shows the
+   diff and changes nothing until you add `--apply`. Each `--old` has its own `--new`, so two facts can go in one run. It swaps whole values only. A doubtful hit is yours to decide.
 4. **Touch each line once.** If two stale facts share a line, fix both in the same edit.
 5. **History stays.** Never rewrite logs, snapshots or transcripts to make the past agree with today.
 6. **Generators before output.** Fix the source, rebuild, then check the output.

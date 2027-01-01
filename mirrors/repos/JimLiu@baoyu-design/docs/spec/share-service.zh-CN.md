@@ -24,11 +24,11 @@
 | `webshare.signout` | `{ endpoint? }` | `{ endpoint, signedOut, revoked }`：服务有回应就在那边吊销，本机无论如何都会忘掉。 |
 | `webshare.status` | `GET ?id=` | `WebShareStatusView`：本机保存的 `share`（或 `null`；知道时，它的 `preview` 说明上线版本有没有预览图）、正在进行或最近一次上传的 `progress`、`auto`（`on`、`next_at`、`last_error`、`code`）。 |
 | `webshare.facts` | `GET ?id=` | `WebShareFacts`：会发送的文件数和字节数、`left_out`（历史、评论、agent、隐藏、无法提供）、`can_share` 及 `refusal`、`viewer`、`limits`、`terms_url`、`privacy_url`；要连同类型页面作为网页发出时有 `flattened`（类型的 id 和标题、它的 `files` 和 `bytes`、盖过了作品自己多少个文件 `shadowed`、类型页面声明的 `capabilities`、它的 `network`），用模板做的作品有 `template`。确认界面显示的就是这些。 |
-| `webshare.start` | `{ id, allow_copy?, title?, template? }` | 第一个版本提交后的 `WebShareStatusView`。如果作品的分享被下架、之后又被服务恢复，新版本会发到那个分享上（`POST /shares/<id>/contents`），所以链接不变：恢复成 `pending`（文件已经没了）时，它随这个版本上线；恢复成 `live`（文件还在）时，先像 `webshare.refresh` 那样把分享收回来，这次是它的一个新版本（给了 `allow_copy` 就一并发给它）。 |
+| `webshare.start` | `{ id, allow_copy?, expires_in?, title?, template? }` | 第一个版本提交后的 `WebShareStatusView`。如果作品的分享被下架、之后又被服务恢复，新版本会发到那个分享上（`POST /shares/<id>/contents`），所以链接不变：恢复成 `pending`（文件已经没了）时，它随这个版本上线；恢复成 `live`（文件还在）时，先像 `webshare.refresh` 那样把分享收回来，这次是它的一个新版本（给了 `allow_copy` 就一并发给它；到期时间改成这次要求的，没有要求就是不过期）。`expires_in` 见[自动到期](#自动到期)。 |
 | `webshare.update` | `{ id }` | 新版本提交后的 `WebShareStatusView`。 |
 | `webshare.stop` | `{ id }` | `share: null` 的 `WebShareStatusView`。 |
-| `webshare.settings` | `{ id, auto?, allow_copy?, title?, template? }` | `WebShareStatusView`。`auto` 和 `template` 保存在本机（`template` 从分享的下次更新起生效，在那之前分享是 `behind`）；`allow_copy` 和 `title` 发给服务。 |
-| `webshare.refresh` | `{ id }` | 带 `remote`（服务那边的分享）的 `WebShareStatusView`。在那边已停止或被移除的分享，本机会忘掉，`ended` 说明它是怎么结束的。对被下架的分享（`ended.status: "removed"`），会再问一次服务：服务在文件没了之后恢复它时，`remote.status` 是 `pending`。本机还记着、服务却答复 `pending` 的分享（这边没有询问时被下架、又在文件没了之后被恢复），在本机也这样结束：`share` 为 `null`，`ended.status` 为 `removed`，`remote.status` 为 `pending`，`webshare.start` 会把文件发到那个分享上。文件还在、恢复成 `live` 时，会把它收回来：按服务的答复重新记下 `share`（链接、版本、标题、复制设置、`visibility`、`live_url`；还是这台电脑最后发的版本时保留那个版本的摘要，否则 `behind` 为 true），`ended` 为 `null`，原来开着的自动更新重新启用。服务说上线版本没有预览图（`content.preview: false`）的分享，会收到这台电脑的预览图（见[预览图](#预览图)）。 |
+| `webshare.settings` | `{ id, auto?, allow_copy?, expires_in?, title?, template? }` | `WebShareStatusView`。`auto` 和 `template` 保存在本机（`template` 从分享的下次更新起生效，在那之前分享是 `behind`）；`allow_copy`、`expires_in` 和 `title` 发给服务。 |
+| `webshare.refresh` | `{ id }` | 带 `remote`（服务那边的分享）的 `WebShareStatusView`。在那边已停止或被移除的分享，本机会忘掉，`ended` 说明它是怎么结束的（到期的是 `expired`）。对被下架的分享（`ended.status: "removed"`），会再问一次服务：服务在文件没了之后恢复它时，`remote.status` 是 `pending`。本机还记着、服务却答复 `pending` 的分享（这边没有询问时被下架、又在文件没了之后被恢复），在本机也这样结束：`share` 为 `null`，`ended.status` 为 `removed`，`remote.status` 为 `pending`，`webshare.start` 会把文件发到那个分享上。文件还在、恢复成 `live` 时，会把它收回来：按服务的答复重新记下 `share`（链接、版本、标题、复制设置、`visibility`、`live_url`；还是这台电脑最后发的版本时保留那个版本的摘要，否则 `behind` 为 true），`ended` 为 `null`，原来开着的自动更新重新启用。服务说上线版本没有预览图（`content.preview: false`）的分享，会收到这台电脑的预览图（见[预览图](#预览图)）。 |
 | `webshare.list` | `GET [?all=1&endpoint=]` | `{ endpoint, shares }`：用户的分享，每个带 `artifact`（本机对应的作品，或 `null`）。 |
 
 `id` 是作品 id 或它的 URL。`start`、`update` 和 `stop` 在工作完成后才回答；运行期间的进度以事件发出。
@@ -42,13 +42,13 @@
 | `{ type: "webshare/progress", id, progress }` | 上传的每个阶段（`listing`、`uploading`、`committing`、`done`、`failed`），以及发送文件的过程中。 |
 | `{ type: "webshare/account" }` | 登录或退出了：重新读取 `webshare.account`。 |
 
-作品的视图（`ArtifactView.webShare`）带 `{ url, updated_at, auto, allow_copy }` 或 `null`。`url` 是读者能打开它的地址：分享自己的链接，通过共享文件夹分享的（`visibility: "folder"`）也一样。
+作品的视图（`ArtifactView.webShare`）带 `{ url, updated_at, auto, allow_copy, expires_at? }` 或 `null`。`url` 是读者能打开它的地址：分享自己的链接，通过共享文件夹分享的（`visibility: "folder"`）也一样。
 
 ### 保存的内容
 
 | 位置 | 内容 |
 | --- | --- |
-| 作品的记录（`share`） | `ArtifactWebShare`：`id`、`url`、`endpoint`、`content_id`、`updated_at`、`allow_copy`、`auto`；连同类型页面作为网页发出的分享有 `flattened`（类型 id），本人不注明模板时有 `template: false`。 |
+| 作品的记录（`share`） | `ArtifactWebShare`：`id`、`url`、`endpoint`、`content_id`、`updated_at`、`allow_copy`、`auto`；服务会让它自动到期时有 `expires_at`；连同类型页面作为网页发出的分享有 `flattened`（类型 id），本人不注明模板时有 `template: false`。 |
 | `share-accounts.json`（权限 `0600`） | 按 endpoint：令牌、用户、设备、登录时间。 |
 | `share-pending.json` | 还没提交的首次分享：daemon 启动时会在服务那边删除它们。 |
 | `share-ended.json`（权限 `0600`） | 按作品记录不是由这台电脑停止的分享（`WebShareStatusView.ended`，加上端点和分享 id；被下架（`removed`）的还记着当时记录里的分享，服务把它恢复上线时用来收回，以及当时因此不再放它的快照文件夹，分享收回后它们重新放进它），直到作品再次分享、停止分享，或分享被收回。 |
@@ -63,15 +63,24 @@
 | `POST /device/start` | 设备批准：`device_code`、`user_code`、`verification_uri(_complete)`、`expires_in`、`interval`。 |
 | `POST /device/token` | 轮询：`200` 带令牌，`428` 等待中，`410` 已过期，`403` 被拒绝。 |
 | `GET /me`、`POST /device/revoke` | 账号的限额和用量；让这台电脑退出登录。 |
-| `POST /shares` | 新分享及其第一份内容：`201 { share, content }`，包括内容的 `upload_url` 和还需要的文件。 |
+| `POST /shares` | 新分享及其第一份内容（`expires_in` 见[下文](#自动到期)）：`201 { share, content }`，包括内容的 `upload_url` 和还需要的文件。 |
 | `POST /shares/<id>/contents` | 新版本。sha256 和当前版本相同的文件由服务复制，不再上传。 |
 | `PUT <upload_url>/<path>` | 一个文件，带 `x-oa-sha256`。最多同时 6 个；连接断开、服务器失败、`rate_limited`（按 `retry-after` 等待）、`checksum_mismatch` 和超时都会重试。 |
 | `PUT …/contents/<content id>/preview` | 不超过 1 MiB 的 PNG 或 JPEG，发给提交前的新版本，或分享的上线版本（只在作品有这两种格式之一的最新缩略图时发送；见[预览图](#预览图)）。 |
 | `POST …/commit` | 让这个版本上线。`incomplete` 会列出 `missing` 的文件，补发后再提交一次。 |
-| `GET`、`PATCH`、`DELETE /shares/<id>`；`GET /shares[?all=1]` | 读取、修改（`title`、`allow_copy`、`live_url`、`visibility`）、停止、列出。分享的 `content` 带 `preview: true` 或 `false`（较早的服务没有这个字段：不知道）。 |
+| `GET`、`PATCH`、`DELETE /shares/<id>`；`GET /shares[?all=1]` | 读取、修改（`title`、`allow_copy`、`expires_in`、`live_url`、`visibility`）、停止、列出。分享的 `content` 带 `preview: true` 或 `false`（较早的服务没有这个字段：不知道）。 |
 | `POST /folders`、`GET /folders[?all=1]`、`GET`、`PATCH`、`DELETE /folders/<id>`、`PUT /folders/<id>/items` | 共享文件夹：见[共享文件夹](#共享文件夹)。 |
 
 用户在同一站点上把快照换成实时作品、快照页面应跳转过去时，客户端发送 `live_url`（站点实时源上的地址）；换回快照时发送 `null`。早于这个字段的服务回答 `400 invalid_request`：客户端让分享保持原样，并说明它的链接仍显示快照。服务返回的 `live_url` 会和分享一起保存在本机。
+
+### 自动到期
+
+站点在[发现文档](site-discovery.zh-CN.md#snapshot-和-live-说什么)（或账号的 `capabilities`）里用 `snapshot.expires` 说明它能让链接自动失效。对其他站点，客户端不发 `expires_in`，而是重新读一次站点后以 `unsupported` 拒绝：早于这个字段的服务会忽略它，链接就永远不会失效。
+
+- `POST /shares` 和 `PATCH /shares/<id>` 里的 `expires_in`：从请求时算起的整数秒，最少 3600，最多是站点的 `max`（没写就是 3650 天）；`null` 表示永不过期。在 `PATCH` 里它替换原来的到期时间，不带则保持不变。客户端发的是时长而不是日期，所以本机时钟准不准都没关系。超出范围是 `400 invalid_request`。新版本从不改变到期时间。
+- 服务返回的每个分享都有 `expires_at`：ISO 时间，或 `null`。客户端会核对：发了 `expires_in` 而答复里没有到期时间时，首次分享会在上传任何文件之前被删除，调用方得到 `unsupported`。
+- 到了那一秒，分享就结束了，和所有者停止它一样：页面回答 `410` 并说明链接已过期，`copy.json` 回答 `410` `expired`，文件被删除，文件夹不再放它，也不再计入任何限额。读到的是 `status: "revoked"`，带 `expired: true` 和它的 `expires_at`。要修改它的调用得到 `409 conflict`，带 `status` 和 `expired`；`DELETE` 仍按已完成回答。它不会恢复：再次分享会新建一个。
+- daemon 在 `expires_at` 过后不久重新读取这个分享，服务连不上时隔一阵再试。只有服务的答复才会让它在本机结束（`ended.status: "expired"`）。
 
 ### 预览图
 
@@ -97,7 +106,7 @@
 这台电脑作品库里的文件夹，可以作为一个链接、连同里面的一切，分享到接收文件夹的服务（它的发现文档声明 `snapshot.folders`；这时 `GET /me` 带 `limits.folders` 和 `usage.folders`）（`folders.share*`，见 [Harness API](harness-api.zh-CN.md#分享文件夹)）。客户端：
 
 1. 把结构里在那里还没有分享的每个作品，用带 `visibility: "folder"` 的 `POST /shares` 上传：它通过所在的文件夹分享（离开最后一个这样的文件夹时结束），和其他上线的分享一样有自己的页面、复制链接和播放器。已经在那里分享过的作品原样沿用（上线版本缺预览图的会补发，见[预览图](#预览图)）。作品记录把这个分享存为它的 `share`，带 `visibility: "folder"`，所以更新它和自动更新都和普通分享一样。
-2. 发送结构：第一次用 `POST /folders`（`WebFolderCreate`：`title`、`description`、`home`（一个分享 id）、`folders`（每个子文件夹的 `key`，即库文件夹 id，它的 `name` 和父文件夹的 `key`）、`items`（每个作品的 `share` 和它所在文件夹的 `key`）），之后用 `PATCH /folders/<id>`（`title`、`description`、`home`）和 `PUT /folders/<id>/items`（整个结构）。服务已经没有的文件夹（`not_found`，或者不是 live 时的 `conflict`）会重新建。
+2. 发送结构：第一次用 `POST /folders`（`WebFolderCreate`：`title`、`description`、`home`（一个分享 id）、`folders`（每个子文件夹的 `key`，即库文件夹 id，它的 `name` 和父文件夹的 `key`）、`items`（每个作品的 `share` 和它所在文件夹的 `key`）），之后用 `PATCH /folders/<id>`（`title`、`description`、`home`）和 `PUT /folders/<id>/items`（整个结构）。服务已经没有的文件夹（`not_found`，或者不是 live 时的 `conflict`）会重新建。拒绝里点名了结构中的某个 `share`（`conflict` 或 `not_found`）时，客户端会重新读取这个分享：服务说它已经结束，就去掉它再发一次，以后的发送也不再带它。
 3. 忘掉服务结束的东西：`PUT …/items` 和 `DELETE /folders/<id>` 回答 `{ folder, revoked }`，即通过文件夹分享（`visibility: "folder"`）、又不再在任何 live 文件夹里的分享；客户端把它们从作品记录里清掉。
 
 文件夹的链接是 `<share origin>/f/<id>`，里面的作品是 `<share origin>/f/<id>/<share id>`。保存的是 `folders.json` 里文件夹的记录（`FolderRecord.shares[<site>]`：服务上的文件夹 id 和 URL、`members`（作品 id → 分享 id）、`folders`（key → 名字）、`excluded`、`sent`（上次发送的内容）、`auto`、`allow_copy`）。`visibility` 说明分享为什么分享，而不是有没有页面：每个上线的分享都有自己的页面（`/a/<id>`）。`link`（默认）是单独分享的，它的文件夹停止分享后仍保留；`folder` 是通过共享文件夹分享的，随最后一个文件夹结束。作品的分享被停掉后（`shares.stop` 不再有 `keepInFolders`：停止就是在那个站点上全部停止），此后那个服务上的文件夹分享都不再放它（`excluded`）。`shares.settings` 也不再接受 `visibility`：两者都会被 `invalid_argument` 拒绝。
@@ -113,7 +122,7 @@
   "content": "https://<content id>.openartifacts.net", "manifest": "https://<content id>.openartifacts.net/_share/manifest.json" }
 ```
 
-或者一个失败：`not_found`（`404`：没有这个分享，或它不在上线状态）、`removed`（`410`：被服务下架）、`copy_not_allowed`（`403`：所有者关闭了复制）。
+或者一个失败：`not_found`（`404`：没有这个分享，或它不在上线状态）、`removed`（`410`：被服务下架）、`expired`（`410`：已到期）、`copy_not_allowed`（`403`：所有者关闭了复制）。
 
 客户端做的事（`fetchSharedCopy`；`parseWebShareCopyLink` 解析链接）：
 

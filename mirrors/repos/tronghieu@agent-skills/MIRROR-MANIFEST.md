@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tronghieu/agent-skills` — 26 default patterns, 3 followed patterns, 312 file(s) materialized.
+Mirror of `tronghieu/agent-skills` — 26 default patterns, 3 followed patterns, 313 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tronghieu/agent-skills` — 26 default patterns, 3 followed patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 312 |
+| Files         | 313 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -334,45 +334,46 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 271 | ✓ | [`skills/strategy-board/checklists/pre-mortem.md`](skills/strategy-board/checklists/pre-mortem.md) |
 | 272 | ✓ | [`skills/strategy-board/checklists/recommendation-quality.md`](skills/strategy-board/checklists/recommendation-quality.md) |
 | 273 | ✓ | [`skills/strategy-board/README.md`](skills/strategy-board/README.md) |
-| 274 | ✓ | [`skills/strategy-board/README.vi.md`](skills/strategy-board/README.vi.md) |
-| 275 | ✓ | [`skills/strategy-board/README.zh.md`](skills/strategy-board/README.zh.md) |
-| 276 | ✓ | [`skills/strategy-board/references/agents/christensen.md`](skills/strategy-board/references/agents/christensen.md) |
-| 277 | ✓ | [`skills/strategy-board/references/agents/drucker.md`](skills/strategy-board/references/agents/drucker.md) |
-| 278 | ✓ | [`skills/strategy-board/references/agents/graham.md`](skills/strategy-board/references/agents/graham.md) |
-| 279 | ✓ | [`skills/strategy-board/references/agents/grove.md`](skills/strategy-board/references/agents/grove.md) |
-| 280 | ✓ | [`skills/strategy-board/references/agents/minto.md`](skills/strategy-board/references/agents/minto.md) |
-| 281 | ✓ | [`skills/strategy-board/references/agents/porter.md`](skills/strategy-board/references/agents/porter.md) |
-| 282 | ✓ | [`skills/strategy-board/references/agents/taleb.md`](skills/strategy-board/references/agents/taleb.md) |
-| 283 | ✓ | [`skills/strategy-board/references/agents/wack.md`](skills/strategy-board/references/agents/wack.md) |
-| 284 | ✓ | [`skills/strategy-board/references/boardroom.md`](skills/strategy-board/references/boardroom.md) |
-| 285 | ✓ | [`skills/strategy-board/references/frameworks/execution-org.md`](skills/strategy-board/references/frameworks/execution-org.md) |
-| 286 | ✓ | [`skills/strategy-board/references/frameworks/finance-value.md`](skills/strategy-board/references/frameworks/finance-value.md) |
-| 287 | ✓ | [`skills/strategy-board/references/frameworks/innovation-disruption.md`](skills/strategy-board/references/frameworks/innovation-disruption.md) |
-| 288 | ✓ | [`skills/strategy-board/references/frameworks/market-competition.md`](skills/strategy-board/references/frameworks/market-competition.md) |
-| 289 | ✓ | [`skills/strategy-board/references/frameworks/risk.md`](skills/strategy-board/references/frameworks/risk.md) |
-| 290 | ✓ | [`skills/strategy-board/references/frameworks/scenarios.md`](skills/strategy-board/references/frameworks/scenarios.md) |
-| 291 | ✓ | [`skills/strategy-board/references/frameworks/strategy-palette.md`](skills/strategy-board/references/frameworks/strategy-palette.md) |
-| 292 | ✓ | [`skills/strategy-board/references/frameworks/synthesis.md`](skills/strategy-board/references/frameworks/synthesis.md) |
-| 293 | ✓ | [`skills/strategy-board/references/workflow.md`](skills/strategy-board/references/workflow.md) |
-| 294 | ✓ | [`skills/strategy-board/scripts/board_check.py`](skills/strategy-board/scripts/board_check.py) |
-| 295 | ✓ | [`skills/strategy-board/SKILL.md`](skills/strategy-board/SKILL.md) |
-| 296 | ✓ | [`skills/strategy-board/templates/boardroom-minutes.md`](skills/strategy-board/templates/boardroom-minutes.md) |
-| 297 | ✓ | [`skills/strategy-board/templates/engagement-brief.md`](skills/strategy-board/templates/engagement-brief.md) |
-| 298 | ✓ | [`skills/strategy-board/templates/fact-base.md`](skills/strategy-board/templates/fact-base.md) |
-| 299 | ✓ | [`skills/strategy-board/templates/options-analysis.md`](skills/strategy-board/templates/options-analysis.md) |
-| 300 | ✓ | [`skills/strategy-board/templates/recommendation.md`](skills/strategy-board/templates/recommendation.md) |
-| 301 | ✓ | [`skills/strategy-board/templates/roadmap.md`](skills/strategy-board/templates/roadmap.md) |
-| 302 | ✓ | [`skills/system-prompt-creator.zip`](skills/system-prompt-creator.zip) |
-| 303 | ✓ | [`skills/system-prompt-creator/README.md`](skills/system-prompt-creator/README.md) |
-| 304 | ✓ | [`skills/system-prompt-creator/README.vi.md`](skills/system-prompt-creator/README.vi.md) |
-| 305 | ✓ | [`skills/system-prompt-creator/README.zh.md`](skills/system-prompt-creator/README.zh.md) |
-| 306 | ✓ | [`skills/system-prompt-creator/references/model-specific.md`](skills/system-prompt-creator/references/model-specific.md) |
-| 307 | ✓ | [`skills/system-prompt-creator/references/principles.md`](skills/system-prompt-creator/references/principles.md) |
-| 308 | ✓ | [`skills/system-prompt-creator/references/templates.md`](skills/system-prompt-creator/references/templates.md) |
-| 309 | ✓ | [`skills/system-prompt-creator/SKILL.md`](skills/system-prompt-creator/SKILL.md) |
-| 310 | → | [`README.md`](README.md) |
-| 311 | → | [`README.vi.md`](README.vi.md) |
-| 312 | → | [`README.zh.md`](README.zh.md) |
+| 274 | ✓ | [`skills/strategy-board/README.pt.md`](skills/strategy-board/README.pt.md) |
+| 275 | ✓ | [`skills/strategy-board/README.vi.md`](skills/strategy-board/README.vi.md) |
+| 276 | ✓ | [`skills/strategy-board/README.zh.md`](skills/strategy-board/README.zh.md) |
+| 277 | ✓ | [`skills/strategy-board/references/agents/christensen.md`](skills/strategy-board/references/agents/christensen.md) |
+| 278 | ✓ | [`skills/strategy-board/references/agents/drucker.md`](skills/strategy-board/references/agents/drucker.md) |
+| 279 | ✓ | [`skills/strategy-board/references/agents/graham.md`](skills/strategy-board/references/agents/graham.md) |
+| 280 | ✓ | [`skills/strategy-board/references/agents/grove.md`](skills/strategy-board/references/agents/grove.md) |
+| 281 | ✓ | [`skills/strategy-board/references/agents/minto.md`](skills/strategy-board/references/agents/minto.md) |
+| 282 | ✓ | [`skills/strategy-board/references/agents/porter.md`](skills/strategy-board/references/agents/porter.md) |
+| 283 | ✓ | [`skills/strategy-board/references/agents/taleb.md`](skills/strategy-board/references/agents/taleb.md) |
+| 284 | ✓ | [`skills/strategy-board/references/agents/wack.md`](skills/strategy-board/references/agents/wack.md) |
+| 285 | ✓ | [`skills/strategy-board/references/boardroom.md`](skills/strategy-board/references/boardroom.md) |
+| 286 | ✓ | [`skills/strategy-board/references/frameworks/execution-org.md`](skills/strategy-board/references/frameworks/execution-org.md) |
+| 287 | ✓ | [`skills/strategy-board/references/frameworks/finance-value.md`](skills/strategy-board/references/frameworks/finance-value.md) |
+| 288 | ✓ | [`skills/strategy-board/references/frameworks/innovation-disruption.md`](skills/strategy-board/references/frameworks/innovation-disruption.md) |
+| 289 | ✓ | [`skills/strategy-board/references/frameworks/market-competition.md`](skills/strategy-board/references/frameworks/market-competition.md) |
+| 290 | ✓ | [`skills/strategy-board/references/frameworks/risk.md`](skills/strategy-board/references/frameworks/risk.md) |
+| 291 | ✓ | [`skills/strategy-board/references/frameworks/scenarios.md`](skills/strategy-board/references/frameworks/scenarios.md) |
+| 292 | ✓ | [`skills/strategy-board/references/frameworks/strategy-palette.md`](skills/strategy-board/references/frameworks/strategy-palette.md) |
+| 293 | ✓ | [`skills/strategy-board/references/frameworks/synthesis.md`](skills/strategy-board/references/frameworks/synthesis.md) |
+| 294 | ✓ | [`skills/strategy-board/references/workflow.md`](skills/strategy-board/references/workflow.md) |
+| 295 | ✓ | [`skills/strategy-board/scripts/board_check.py`](skills/strategy-board/scripts/board_check.py) |
+| 296 | ✓ | [`skills/strategy-board/SKILL.md`](skills/strategy-board/SKILL.md) |
+| 297 | ✓ | [`skills/strategy-board/templates/boardroom-minutes.md`](skills/strategy-board/templates/boardroom-minutes.md) |
+| 298 | ✓ | [`skills/strategy-board/templates/engagement-brief.md`](skills/strategy-board/templates/engagement-brief.md) |
+| 299 | ✓ | [`skills/strategy-board/templates/fact-base.md`](skills/strategy-board/templates/fact-base.md) |
+| 300 | ✓ | [`skills/strategy-board/templates/options-analysis.md`](skills/strategy-board/templates/options-analysis.md) |
+| 301 | ✓ | [`skills/strategy-board/templates/recommendation.md`](skills/strategy-board/templates/recommendation.md) |
+| 302 | ✓ | [`skills/strategy-board/templates/roadmap.md`](skills/strategy-board/templates/roadmap.md) |
+| 303 | ✓ | [`skills/system-prompt-creator.zip`](skills/system-prompt-creator.zip) |
+| 304 | ✓ | [`skills/system-prompt-creator/README.md`](skills/system-prompt-creator/README.md) |
+| 305 | ✓ | [`skills/system-prompt-creator/README.vi.md`](skills/system-prompt-creator/README.vi.md) |
+| 306 | ✓ | [`skills/system-prompt-creator/README.zh.md`](skills/system-prompt-creator/README.zh.md) |
+| 307 | ✓ | [`skills/system-prompt-creator/references/model-specific.md`](skills/system-prompt-creator/references/model-specific.md) |
+| 308 | ✓ | [`skills/system-prompt-creator/references/principles.md`](skills/system-prompt-creator/references/principles.md) |
+| 309 | ✓ | [`skills/system-prompt-creator/references/templates.md`](skills/system-prompt-creator/references/templates.md) |
+| 310 | ✓ | [`skills/system-prompt-creator/SKILL.md`](skills/system-prompt-creator/SKILL.md) |
+| 311 | → | [`README.md`](README.md) |
+| 312 | → | [`README.vi.md`](README.vi.md) |
+| 313 | → | [`README.zh.md`](README.zh.md) |
 
 ---
 

@@ -6,7 +6,7 @@ Reply with the same numbers, one line each, in the form "<number> | <translation
 Do not skip, merge or reorder lines. Do not add notes.
 Keep these terms exactly as written: <TERM 1>, <TERM 2>.
 Translate every other word, including short labels such as "Next", "Close" and "Total".
-Placeholders in curly braces, like {name}, stay unchanged.
+Placeholders in curly braces, like {name}, stay unchanged. So does every \n (a line break).
 Tone: plain and friendly. Use the form of "you" that a shop would use with a customer.
 
 1 | Start your free check

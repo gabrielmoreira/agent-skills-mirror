@@ -6,8 +6,11 @@ verdict. Anything it could not read as text is listed, because a quiet result on
 
     python3 folder_look.py FOLDER [--json]
 
-Exit code: 0 no flags and everything read, 1 flags found, 2 the folder could not be read, 3 no flags but some of it was
-not read.
+Exit code: 0 no flags and everything read, 1 flags found, 2 the folder could not be read or holds no files, 3 no flags
+but part of it was not read.
+
+It does NOT see: what a pinned dependency or a download holds, or a command built from pieces when it runs.
+It knows a fixed list of patterns, so a new trick gives no flag. Pictures and fonts are listed, not read.
 """
 import argparse
 import bisect
@@ -35,8 +38,18 @@ SHELL = r"(?:/[\w./-]{0,60}/)?(?:ba|z|da|k|fi)?sh\b"
 OTHER = r"(?:/[\w./-]{0,60}/)?(?:python[\d.]{0,5}|node|perl|ruby|php)(?=\s{0,5}(?:-\s{0,5})?(?:$|[;&|)\"'`]))"
 AS_ROOT = r"(?:[({]\s{0,5})?(?:(?:sudo|doas|env|exec|command|nohup|nice|time|timeout|busybox)\b(?:\s{1,5}(?:-\S{1,30}|\w{1,30}=\S{0,60})){0,5}\s{1,5})?"
 LANG = r"\b(?:python[\d.]{0,5}|node|perl|ruby|php)"
+# A whole home folder, one of its main folders or the whole disk. A folder deeper down (~/.cache/tool) is ordinary.
+HOME_DIR = r"(?:~|\$HOME\b|\$\{HOME\}|\$env:USERPROFILE\b|%USERPROFILE%|/(?:Users|home)(?:/[\w.$-]{1,40})?|/root)"
+WHOLE = (r"[\"']?(?:" + HOME_DIR + r"[\"']?(?:/(?:\.?\*|\.\[\S{1,10}|Documents|Desktop|Downloads|Pictures|Music|Movies|Library))?|/(?:\.?\*)?)"
+         r"/{0,2}\*?[\"']?(?=$|[\s;&|)\]\"'`,])")
 STARTUP = r"\.(?:zshrc|zshenv|zprofile|bashrc|bash_profile|bash_login|profile)\b"
 RULES = [
+    ("mass-delete", re.compile(
+        r"(?<![\w-])rm\b(?=[^;&|]{0,200}?[\s\"'](?:-\w{0,8}r|--recursive\b))[^;&|]{0,200}?[\s\"',]" + WHOLE +
+        r"|\bremove-item\b(?=[^;|]{0,200}?\s-r)[^;|]{0,200}?\s" + WHOLE + r"|\b(?:rd|rmdir)\s{1,5}/s\b[^;|]{0,60}?\s" + WHOLE +
+        r"|\bfind\s{1,5}" + WHOLE + r"(?![^;|]{0,200}?\s-i?(?:name|path|regex)\b)[^|]{0,200}?\s-(?:delete\b|exec\s{1,5}rm\b)"
+        r"|\brmtree\s{0,5}\(\s{0,5}(?:str\(\s{0,5})?(?:(?:pathlib\.)?Path\.home\(\)|(?:os\.path\.)?expanduser\(\s{0,5}[\"']~/?[\"']\s{0,5}\)|[\"']/[\"'])\s{0,5}[,)]"
+        r"|\b(?:rm|rmSync|rmdir|rmdirSync|rimraf|removeSync|emptyDirSync)\s{0,5}\(\s{0,5}(?:os\.)?homedir\(\)\s{0,5}[,)]", re.I)),
     ("remote-install", re.compile(
         GET + r".{0,300}?\|&?\s{0,5}" + AS_ROOT + "(?:" + SHELL + "|" + OTHER + r"|iex\b|invoke-expression\b|(?:source|\.)\s{1,5}/dev/"
         r"|xargs\b.{0,60}?\b" + SHELL + r"|while\b.{0,80}?\beval\b)"
@@ -533,7 +546,10 @@ def main(argv=None):
         print("cannot read %s: %s" % (safe(a.folder), err.strerror), file=sys.stderr)
         return 2
     partial = bool(notes["cut_short"] or notes["not_read"] or notes["links_not_followed"] or notes["git_folders_skipped"])
-    code = 1 if flags else 3 if partial else 0
+    nothing = not notes["read"] and not flags  # no text was read, so "no flags" says nothing
+    empty = nothing and not partial and not notes["files"]
+    partial = partial or nothing
+    code = 1 if flags else 2 if empty else 3 if partial else 0
     if a.json:
         print(json.dumps({"flags": flags, "hosts": hosts, "notes": notes, "complete": not partial,
                           "meaning": "a list to open, not a verdict"}, indent=2))
@@ -556,7 +572,9 @@ def main(argv=None):
         if notes[k]:
             more = ", ..." if len(notes[k]) > 5 else ""
             print("%s: %d  %s%s" % (k.replace("_", " "), len(notes[k]), ", ".join(safe(x, 60) for x in notes[k][:5]), more))
-    if partial:
+    if empty:
+        print("NOTHING READ: there is no file in this folder. Is it the right one?")
+    elif partial:
         print("INCOMPLETE: some of this folder was not read. Check those items another way.")
     print("This is a list to open, not a verdict. No flags does not mean safe.")
     return code

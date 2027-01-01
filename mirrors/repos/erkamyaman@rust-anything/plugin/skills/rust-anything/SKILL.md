@@ -454,9 +454,18 @@ rust-anything gate <crate>
 ```
 
 A whole app ported by hand into a crate at `rust/` (no `rust-anything.json`, recorded cases in
-`rust/app-cases`) is gated with `rust-anything gate <repo> --build "<command>"`: the Rust checks,
-every recorded case replayed against that build, and `obligations --check` when the repository
-keeps obligations.
+`rust/app-cases`) is gated with `rust-anything gate <repo>`: the Rust checks, every recorded case
+replayed against the program it builds from the code as it is (`--build "<command>"` names another
+one), and `obligations --check` when the repository keeps obligations. Once it passes, leave the
+check to whoever changes the port next, person or agent: put this first in `rust/DECISIONS.md`, and
+tell the user it is there.
+
+```markdown
+## How to check a change
+After any change to `rust/` or to the original, run `rust-anything gate .` in the root of the
+repository. It replays the recorded runs of the original in `rust/app-cases` against the code as it
+is. The change is done when it passes.
+```
 
 After a pass, tell the user what the first line says was not shown. For an `error cases` warning,
 record an input that gets there; waiving it is the user's decision. For a `side effects` warning,

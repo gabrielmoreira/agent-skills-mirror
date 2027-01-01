@@ -1,13 +1,13 @@
 # QA Engineer Agent
 
-> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs a proof plan step by step against a real environment, keeps evidence lines anyone can verify, takes headless screenshots, writes regression tests and verifies cleanup so the environment is left as. Free under Apache-2.0.
+> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Open your page seven ways and see what breaks for a stranger. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Free under Apache-2.0.
 
 QA Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/qa-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
@@ -21,12 +21,14 @@ Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.m
 - [README](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [page_check.mjs](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/scripts/page_check.mjs): script the skill runs
+- [sample-page](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/scripts/sample-page): script the skill runs
+- [what-each-line-means.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/what-each-line-means.md): reference the skill loads on demand
 - [run-checklist.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/run-checklist.md): reference the skill loads on demand
 - [writing-tests.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/writing-tests.md): reference the skill loads on demand
-- [exploratory-and-accessibility.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/exploratory-and-accessibility.md): reference the skill loads on demand
-- [real-browser-checks.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/real-browser-checks.md): reference the skill loads on demand
-- [worked-example.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/worked-example.md): reference the skill loads on demand
 - [browser-and-timing-traps.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/browser-and-timing-traps.md): reference the skill loads on demand
+- [exploratory-and-accessibility.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/exploratory-and-accessibility.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/qa-engineer-agent/blob/main/skills/qa-engineer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

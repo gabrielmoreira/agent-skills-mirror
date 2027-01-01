@@ -2,17 +2,19 @@
 name: a-stock-data
 description: 当任务需要写代码实际获取A股及相关市场数据时使用——行情/K线/逐笔(腾讯日周月前后复权+分钟线+当日逐笔、通达信官网全市场盘后包、百度、全市场实时快照、同花顺K线含北交所)、研报(东财+新浪+同花顺+iwencai)、信号(热点/北向/龙虎榜/解禁/行业/板块资金流)、资金面(融资融券/大宗/股东户数/分红/资金流/ETF份额/ETF申赎清单)、新闻(财联社/东财/华尔街见闻/新闻联播)、财务三表/F10/估值历史/ST名单/停复牌、公告(巨潮)、打板(涨停池/连板/炸板率/监控池/异动)、ETF期权、舆情互动(互动易/上证e互动/热榜)、筹码分布、复权因子、申万行业变迁、宏观与利率(社融/PMI/中债收益率曲线/回购定盘利率/LPR/全球宏观日历/CPI·PPI·GDP·M2等统计局数据/人民币中间价/Shibor)、指数成分/权重/估值/官方日线/交易日历、期货与大宗商品(五家期货交易所日行情/商品与股指期权/持仓排名/期货日K含大商所/实时期货/A50/上海金)、事件驱动(业绩预告/机构调研/增减持/回购/股权质押/新股申购)、可转债、公募基金(净值/重仓股/排行)等真实数据。十六层·106端点(含12备胎)·37个来源·内嵌全部可运行代码，自包含零外部文件；优先用腾讯/交易所官方等不封IP源，东财接口已内置限流防封，主源被封可查「备用源速查」降级。仅在需要调用数据接口取数时使用：A股概念解释、投资观点讨论、策略问答等无需取数的话题不要加载本skill。
 origin: custom
-version: 3.11.3
+version: 3.11.4
 ---
 
 > 📦 项目主页：https://github.com/simonlin1212/a-stock-data — 更新、反馈、支持作者
 > 
 > 作者：Simon 林 · X [@linsizhen](https://x.com/linsizhen) · 邮箱：simonlin0423@gmail.com
 
-# A股全栈数据工具包 V3.11.3
+# A股全栈数据工具包 V3.11.4
 
 十六层数据架构，106 个能力端点（94 主端点 + 12 备胎）、37 个来源。V3.11 新增的 19 个入口于 2026-12-14 实测，V3.10 新增的 2 个入口于 2026-09-22 实测，V3.9 新增的 25 个入口于 2026-09-20 实测；旧端点的验证日期见各章节。覆盖主板/创业板/科创板/ST，北交所覆盖依端点而异；已有备胎的数据可按「备用源速查」降级。
 
+> **V3.11.4（2027-01-01）：** §3.6 `lockup_expiry()` 的 `shares` 改为解除限售总量、`able_shares` 改为其中实际可流通的、`ratio` 改为后者占总股本；§3.5 `dragon_tiger_board()` 机构净额把每个席位的买卖两边都算上，最近上榜那天的几个原因分开放进新增的 `boards`，`seats` 和 `institution` 优先取单日口径；§4.4 `dividend_history()` 的 `bonus_rmb` 改为真正的每股派息（原来大 10 倍），转增不再恒为 0；§4.3 股东户数返回多期和户均持股；巨潮公告日期、财联社快讯、同花顺首次涨停、互动易提问的时间固定按北京时间；§6.7 `sw_industry_as_of()` 按最近的生效日取，传入倒序的历史也能取对。
+>
 > **V3.11.3（2026-12-26）：** 修 §3.6 `lockup_expiry()` 查过去的日期时「历史解禁」混进之后的批次；§4.6 筹码成本区间的端点改取累计占比首次达到相应分位的价位；`full_valuation()` 在当年 EPS 为正、下一年预测持平或降到零时给出 0 / -100 的增速；pandas 3 下 `etf_pcf()` 的未知替代规则保留 `None`；安装命令补上 `lxml`。
 >
 > **V3.11.2（2026-12-18）：** 修 §1.6 `apply_adjust()` 遇到 `20220112` 这种 8 位日期会套上未来的复权因子；日期只认 `YYYY-MM-DD` 开头或 8 位 `YYYYMMDD`，其他写法报错并写明是 K 线还是因子、第几行。
@@ -184,8 +186,8 @@ version: 3.11.3
 资金面 / 筹码层
 ├── 融资融券明细   → 日级融资余额/买入/偿还 + 融券 (datacenter-web)
 ├── 大宗交易       → 成交价/量 + 买卖方营业部 (datacenter-web)
-├── 股东户数变化   → 季度股东户数 + 环比变化 (datacenter-web)
-├── 分红送转       → 历史每股派息/送股/转增 (datacenter-web)
+├── 股东户数变化   → 逐期股东户数 + 环比变化 + 户均持股 (datacenter-web)
+├── 分红送转       → 历史每股派息、每10股送股和转增 (datacenter-web)
 ├── 个股资金流120日 → 主力/大单/中单/小单 日级净流入 (push2his)
 ├── 筹码分布 CYQ   → 获利比例/平均成本/90-70成本区间/筹码峰 (本地计算，V3.7 新增)
 ├── ETF 份额       → 上交所按日归档 / 深交所当前快照，万份 (V3.9 新增)
@@ -468,7 +470,7 @@ ETF期权层 (V3.3 新增)
 - 用户要看**融资融券 / 两融数据**（融资余额 + 融券余额）
 - 用户要看**大宗交易**（成交价/量 + 买卖方营业部）
 - 用户要看**股东户数变化**（筹码集中度）
-- 用户要看**分红送转历史**（每股派息 + 送股 + 转增）
+- 用户要看**分红送转历史**（每股派息 + 每10股送股和转增）
 - 用户要看**指数/ETF行情**（上证指数 / 沪深300 / 创业板指 / ETF）
 - 用户要看**涨停 / 打板情绪**（涨停池 / 连板梯队 / 炸板率 / 跌停 / 涨停原因题材）
 - 用户要看**ETF 期权**（T型报价 / 希腊字母 Delta·Gamma·Theta·Vega / 隐含波动率 IV）
@@ -3131,7 +3133,9 @@ if realtime:
 直连东财 datacenter API，不依赖第三方封装。
 
 ```python
+import re
 import requests
+from collections import Counter
 from datetime import datetime, timedelta
 
 def dragon_tiger_board(code: str, trade_date: str, look_back: int = 30) -> dict:
@@ -3139,7 +3143,8 @@ def dragon_tiger_board(code: str, trade_date: str, look_back: int = 30) -> dict:
     龙虎榜数据聚合。
     trade_date: YYYY-MM-DD
     look_back: 回看天数
-    返回: {records: [...], seats: {buy: [...], sell: [...]}, institution: {...}}
+    返回: {records: [...], seats: {buy: [...], sell: [...]}, institution: {buy_amt, sell_amt, net_amt}, boards: [...]}
+    金额单位 万元。seats / institution 是最近一次上榜的；当天有多个上榜原因时优先取单日口径那套，每个原因各自的都在 boards 里。
     """
     start = datetime.strptime(trade_date, "%Y-%m-%d") - timedelta(days=look_back)
     start_str = start.strftime("%Y-%m-%d")
@@ -3160,58 +3165,48 @@ def dragon_tiger_board(code: str, trade_date: str, look_back: int = 30) -> dict:
             "turnover": round(float(row.get("TURNOVERRATE") or 0), 2),
         })
 
-    # 2. 最近上榜的买卖席位
-    # ⚠️ buy_data/sell_data 必须在 if 之前初始化：第 3 步无条件遍历它们，
-    # 而回看窗口内无上榜记录（大市值 / 低换手率标的的常态）时 if 分支不执行，
-    # 变量从未绑定 → UnboundLocalError，调用方拿到的是崩溃而不是"空结果"（#45）。
-    buy_data, sell_data = [], []
-    seats = {"buy": [], "sell": []}
+    # 2. 最近一次上榜的买卖席位和机构净额
+    # 同一天可能因几个原因上榜，各有一套席位，统计区间也不同（单日 / 连续三日），混在一起会重复计算，
+    # 所以按 TRADE_ID 分开放进 boards；seats / institution 取其中一套，优先单日口径。
+    # 回看窗口内没上榜是常态（大市值 / 低换手率），这时 boards 为空、席位为空表（#45）。
+    def seat(row):
+        return {"name": row.get("OPERATEDEPT_NAME", ""),
+                "buy_amt": round((row.get("BUY") or 0) / 10000, 1),
+                "sell_amt": round((row.get("SELL") or 0) / 10000, 1),
+                "net": round((row.get("NET") or 0) / 10000, 1)}
+
+    def institution_net(buys, sells):
+        # OPERATEDEPT_CODE="0" 是机构专用席位。买入榜、卖出榜每一行都同时带买入额和卖出额，两个都要算；
+        # 同一席位两张榜都上时只算一次。机构席位不显示名称，只能按买卖额辨认，同一张榜里金额相同的算不同席位。
+        on_buy, on_sell = (Counter((r.get("BUY") or 0, r.get("SELL") or 0) for r in rows
+                                   if str(r.get("OPERATEDEPT_CODE", "")) == "0") for rows in (buys, sells))
+        amounts = list((on_buy | on_sell).elements())
+        buy, sell = sum(x[0] for x in amounts), sum(x[1] for x in amounts)
+        return {"buy_amt": round(buy / 10000, 1), "sell_amt": round(sell / 10000, 1),
+                "net_amt": round((buy - sell) / 10000, 1)}
+
+    boards = []
     if records:
         latest_date = records[0]["date"]
-        # 买入席位
-        buy_data = eastmoney_datacenter(
-            "RPT_BILLBOARD_DAILYDETAILSBUY",
-            filter_str=f"(TRADE_DATE='{latest_date}')(SECURITY_CODE=\"{code}\")",
-            page_size=10,
-            sort_columns="BUY", sort_types="-1",
-        )
-        for row in buy_data[:5]:
-            seats["buy"].append({
-                "name": row.get("OPERATEDEPT_NAME", ""),
-                "buy_amt": round((row.get("BUY") or 0) / 10000, 1),
-                "sell_amt": round((row.get("SELL") or 0) / 10000, 1),
-                "net": round((row.get("NET") or 0) / 10000, 1),
-            })
-        # 卖出席位
-        sell_data = eastmoney_datacenter(
-            "RPT_BILLBOARD_DAILYDETAILSSELL",
-            filter_str=f"(TRADE_DATE='{latest_date}')(SECURITY_CODE=\"{code}\")",
-            page_size=10,
-            sort_columns="SELL", sort_types="-1",
-        )
-        for row in sell_data[:5]:
-            seats["sell"].append({
-                "name": row.get("OPERATEDEPT_NAME", ""),
-                "buy_amt": round((row.get("BUY") or 0) / 10000, 1),
-                "sell_amt": round((row.get("SELL") or 0) / 10000, 1),
-                "net": round((row.get("NET") or 0) / 10000, 1),
-            })
+        # 每个上榜原因买、卖各 5 席，实测同一天最多 3 个原因
+        buy_data, sell_data = (eastmoney_datacenter(
+            report, filter_str=f"(TRADE_DATE='{latest_date}')(SECURITY_CODE=\"{code}\")",
+            page_size=50, sort_columns=side, sort_types="-1",
+        ) for report, side in (("RPT_BILLBOARD_DAILYDETAILSBUY", "BUY"), ("RPT_BILLBOARD_DAILYDETAILSSELL", "SELL")))
+        for row in data:
+            if str(row.get("TRADE_DATE", ""))[:10] != latest_date:
+                continue
+            buys, sells = ([r for r in rows if str(r.get("TRADE_ID")) == str(row.get("TRADE_ID"))]
+                           for rows in (buy_data, sell_data))
+            boards.append({"reason": row.get("EXPLANATION", ""),
+                           "seats": {"buy": [seat(r) for r in buys[:5]], "sell": [seat(r) for r in sells[:5]]},
+                           "institution": institution_net(buys, sells)})
 
-    # 3. 机构买卖统计（从买卖席位明细中筛选 OPERATEDEPT_CODE="0" 即机构专用席位）
-    institution = {"buy_amt": 0, "sell_amt": 0, "net_amt": 0}
-    for detail_data, side in [(buy_data, "buy"), (sell_data, "sell")]:
-        for row in detail_data:
-            if str(row.get("OPERATEDEPT_CODE", "")) == "0":
-                amt = (row.get("BUY") or 0) if side == "buy" else (row.get("SELL") or 0)
-                if side == "buy":
-                    institution["buy_amt"] += amt
-                else:
-                    institution["sell_amt"] += amt
-    institution["buy_amt"] = round(institution["buy_amt"] / 10000, 1)
-    institution["sell_amt"] = round(institution["sell_amt"] / 10000, 1)
-    institution["net_amt"] = round(institution["buy_amt"] - institution["sell_amt"], 1)
-
-    return {"records": records, "seats": seats, "institution": institution}
+    # 多日口径的原因都写着「连续」或「累计」
+    single_day = [b for b in boards if not re.search("连续|累计", b["reason"] or "")]
+    main = (single_day or boards or [{"seats": {"buy": [], "sell": []},
+                                      "institution": {"buy_amt": 0, "sell_amt": 0, "net_amt": 0}}])[0]
+    return {"records": records, "seats": main["seats"], "institution": main["institution"], "boards": boards}
 
 # 用法
 data = dragon_tiger_board("002475", "2026-05-17")
@@ -3235,6 +3230,7 @@ def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
     """
     限售解禁日历。history 只含 trade_date 之前的解禁，upcoming 从 trade_date 当天起算。
     返回: {history: [...], upcoming: [...]}
+    每批: {date, type, shares(解除限售总量,万股), able_shares(其中实际可流通,万股), ratio(able_shares 占总股本,小数)}；东财没给的为 None
     """
     start = datetime.strptime(trade_date, "%Y-%m-%d").date()
     # 1. 在取最近 15 条之前限定日期，避免待解禁批次挤掉历史记录。
@@ -3250,9 +3246,9 @@ def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
         history.append({
             "date": str(row.get("FREE_DATE", ""))[:10],
             "type": row.get("FREE_SHARES_TYPE", ""),        # 解禁类型(东财2026改列名, 旧LIMITED_STOCK_TYPE已废)
-            "shares": row.get("FREE_SHARES", 0),             # 本次解禁股数(万股)
-            "able_shares": row.get("ABLE_FREE_SHARES", 0),   # 实际可流通股数(万股, 更贴近真实抛压)
-            "ratio": row.get("FREE_RATIO", 0),               # 占总股本比(小数, ×100 得百分比)
+            "shares": row.get("ABLE_FREE_SHARES"),           # 本次解除限售的总股数(万股)，含暂时还不能卖的；FREE_SHARES 是解禁后的流通股总数，别用
+            "able_shares": row.get("CURRENT_FREE_SHARES"),   # 其中实际可上市流通的股数(万股, 更贴近真实抛压)，可能为 0
+            "ratio": row.get("TOTAL_RATIO"),                 # able_shares 占总股本比(小数, ×100 得百分比)；FREE_RATIO 是占流通股
         })
 
     # 2. 未来待解禁
@@ -3268,9 +3264,9 @@ def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
         upcoming.append({
             "date": str(row.get("FREE_DATE", ""))[:10],
             "type": row.get("FREE_SHARES_TYPE", ""),        # 解禁类型(东财2026改列名, 旧LIMITED_STOCK_TYPE已废)
-            "shares": row.get("FREE_SHARES", 0),             # 本次解禁股数(万股)
-            "able_shares": row.get("ABLE_FREE_SHARES", 0),   # 实际可流通股数(万股, 更贴近真实抛压)
-            "ratio": row.get("FREE_RATIO", 0),               # 占总股本比(小数, ×100 得百分比)
+            "shares": row.get("ABLE_FREE_SHARES"),           # 本次解除限售的总股数(万股)，含暂时还不能卖的；FREE_SHARES 是解禁后的流通股总数，别用
+            "able_shares": row.get("CURRENT_FREE_SHARES"),   # 其中实际可上市流通的股数(万股, 更贴近真实抛压)，可能为 0
+            "ratio": row.get("TOTAL_RATIO"),                 # able_shares 占总股本比(小数, ×100 得百分比)；FREE_RATIO 是占流通股
         })
 
     return {"history": history, "upcoming": upcoming}
@@ -3279,7 +3275,7 @@ def lockup_expiry(code: str, trade_date: str, forward_days: int = 90) -> dict:
 data = lockup_expiry("002475", "2026-05-17")
 print(f"历史解禁 {len(data['history'])} 批")
 for h in data["history"][:5]:
-    print(f"  {h['date']}: {h['type']} 数量={h['shares']}")
+    print(f"  {h['date']}: {h['type']} 解除限售{h['shares']}万股，实际可流通{h['able_shares']}万股")
 if data["upcoming"]:
     print(f"未来90天待解禁 {len(data['upcoming'])} 批")
 else:
@@ -3623,11 +3619,11 @@ for d in data[:5]:
 ```python
 def holder_num_change(code: str, page_size: int = 10) -> list[dict]:
     """
-    股东户数变化（季度级）。
+    按截止日期倒序返回最近 page_size 期股东户数，可能包含非季末披露。
     返回: [{date, holder_num, change_num, change_ratio, avg_shares}]
     """
     data = eastmoney_datacenter(
-        "RPT_HOLDERNUMLATEST",
+        "RPT_HOLDERNUM_DET",
         filter_str=f'(SECURITY_CODE="{code}")',
         page_size=page_size,
         sort_columns="END_DATE", sort_types="-1",
@@ -3639,7 +3635,7 @@ def holder_num_change(code: str, page_size: int = 10) -> list[dict]:
             "holder_num": row.get("HOLDER_NUM", 0),
             "change_num": row.get("HOLDER_NUM_CHANGE", 0),
             "change_ratio": row.get("HOLDER_NUM_RATIO", 0),  # 环比%
-            "avg_shares": row.get("AVG_FREE_SHARES", 0),     # 户均持股
+            "avg_shares": row.get("AVG_HOLD_NUM"),           # 户均持股
         })
     return rows
 
@@ -3656,7 +3652,7 @@ for d in data[:5]:
 def dividend_history(code: str, page_size: int = 20) -> list[dict]:
     """
     分红送转历史。
-    返回: [{date, bonus_rmb(每股派息), transfer_ratio(转增比例), bonus_ratio(送股比例)}]
+    返回: [{date, bonus_rmb(每股税前派息，元), transfer_ratio(每10股转增), bonus_ratio(每10股送股)}]
     """
     data = eastmoney_datacenter(
         "RPT_SHAREBONUS_DET",
@@ -3666,11 +3662,12 @@ def dividend_history(code: str, page_size: int = 20) -> list[dict]:
     )
     rows = []
     for row in data:
+        cash_per_ten = row.get("PRETAX_BONUS_RMB", 0)  # 东财按每10股披露，接口返回每股金额
         rows.append({
-            "date": str(row.get("EX_DIVIDEND_DATE", ""))[:10],
-            "bonus_rmb": row.get("PRETAX_BONUS_RMB", 0),    # 每股派息(税前)
-            "transfer_ratio": row.get("TRANSFER_RATIO", 0),  # 每10股转增
-            "bonus_ratio": row.get("BONUS_RATIO", 0),        # 每10股送股
+            "date": (row.get("EX_DIVIDEND_DATE") or "")[:10] or None,  # 除权除息日；预案还没定日期时为 None
+            "bonus_rmb": cash_per_ten / 10 if cash_per_ten is not None else None,
+            "transfer_ratio": row.get("IT_RATIO") or 0,  # 每10股转增
+            "bonus_ratio": row.get("BONUS_RATIO") or 0,      # 每10股送股
             "plan": row.get("ASSIGN_PROGRESS", ""),           # 进度
         })
     return rows
@@ -3678,7 +3675,7 @@ def dividend_history(code: str, page_size: int = 20) -> list[dict]:
 # 用法
 data = dividend_history("600519")
 for d in data[:5]:
-    print(f"{d['date']}: 每股派息={d['bonus_rmb']}元 转增={d['transfer_ratio']} 送={d['bonus_ratio']}")
+    print(f"{d['date']}: 每股派息={d['bonus_rmb']}元 每10股转增={d['transfer_ratio']} 每10股送={d['bonus_ratio']}")
 ```
 
 ### 4.5 个股资金流（120日，日级）
@@ -4192,12 +4189,14 @@ for n in news[:5]:
 ```python
 import requests
 import hashlib
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+_CN_TZ = timezone(timedelta(hours=8))
 
 def cls_telegraph(page_size: int = 50) -> list[dict]:
     """
     财联社电报（全市场实时快讯）。v1 API + 本地签名，零 key。
-    返回: [{title, content, time}]  time 已转为 'YYYY-MM-DD HH:MM:SS'
+    返回: [{title, content, time}]  time 为北京时间 'YYYY-MM-DD HH:MM:SS'
     """
     params = {"appName": "CailianpressWeb", "os": "web", "sv": "7.7.5",
               "last_time": "", "refresh_type": "1", "rn": str(page_size)}
@@ -4212,7 +4211,7 @@ def cls_telegraph(page_size: int = 50) -> list[dict]:
     rows = []
     for item in (d.get("data") or {}).get("roll_data") or []:   # #46 同因
         ts = item.get("ctime")
-        t = datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S") if ts else ""
+        t = datetime.fromtimestamp(ts, _CN_TZ).strftime("%Y-%m-%d %H:%M:%S") if ts else ""
         rows.append({
             "title": item.get("title", "") or item.get("brief", ""),
             "content": item.get("content", "") or item.get("brief", ""),
@@ -4711,7 +4710,8 @@ def sw_industry_as_of(df: pd.DataFrame, code: str, as_of: str) -> Optional[dict]
     sub = df[(df["code"] == code) & (df["start_date"] <= pd.Timestamp(as_of))]
     if sub.empty:
         return None                  # 该日尚未上市 / 无归属记录
-    row = sub.iloc[-1]
+    # 缓存或拼接后的记录未必按日期升序排列；同一生效日仍取最后一条。
+    row = sub[sub["start_date"] == sub["start_date"].max()].iloc[-1]
     return {"code": code, "as_of": as_of,
             "industry_code": row["industry_code"],
             "l1_code": row["l1_code"], "l2_code": row["l2_code"],
@@ -4912,12 +4912,14 @@ past = suspension_list("2026-12-01")             # 过去某天
 
 ```python
 import requests
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+_CN_TZ = timezone(timedelta(hours=8))
 
 def _cninfo_ts_to_date(ts):
-    """巨潮 announcementTime 返回 Unix 毫秒整数，需转换为日期字符串。"""
+    """巨潮 announcementTime 返回 Unix 毫秒整数，按北京时间取公告日期。"""
     if isinstance(ts, (int, float)):
-        return datetime.fromtimestamp(ts / 1000).strftime("%Y-%m-%d")
+        return datetime.fromtimestamp(ts / 1000, _CN_TZ).strftime("%Y-%m-%d")
     return str(ts)[:10] if ts else ""
 
 # 巨潮 股票→orgId 映射（模块级缓存，首次调用时拉取一次，全程复用）
@@ -5098,13 +5100,15 @@ for s in zt[:3]:
 ### 8.2 同花顺涨停揭秘 — 涨停原因题材 + 封板成功率 + 板型
 
 ```python
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+_CN_TZ = timezone(timedelta(hours=8))
 
 def ths_limit_up_pool(date: str) -> list[dict]:
     """同花顺涨停揭秘（涨停原因 + 封板质量增强源）。date=YYYYMMDD。
     返回每只: code/name/price/pct/reason(涨停原因题材)/board_type(换手板/一字板/T字板)/
     seal_rate(封板成功率,0~1)/break_times(炸板次数)/seal_amount(封单额,元)/
-    high_days(几天几板)/first_time(首次涨停时间)/is_again(是否回封 0/1)"""
+    high_days(几天几板)/first_time(首次涨停时间，北京时间)/is_again(是否回封 0/1)"""
     url = "https://data.10jqka.com.cn/dataapi/limit_up/limit_up_pool"
     params = {"page": 1, "limit": 200,
               "field": "199112,10,9001,330323,330324,330325,9002,330329,133971,133970,1968584,3475914,9003,9004",
@@ -5123,7 +5127,7 @@ def ths_limit_up_pool(date: str) -> list[dict]:
             "reason": it.get("reason_type", ""), "board_type": it.get("limit_up_type", ""),
             "seal_rate": it.get("limit_up_suc_rate"), "break_times": it.get("open_num") or 0,
             "seal_amount": it.get("order_amount"), "high_days": it.get("high_days", ""),
-            "first_time": datetime.fromtimestamp(int(ft)).strftime("%H:%M:%S") if ft else "",
+            "first_time": datetime.fromtimestamp(int(ft), _CN_TZ).strftime("%H:%M:%S") if ft else "",
             "is_again": it.get("is_again_limit")})
     return out
 
@@ -5416,12 +5420,14 @@ print(f"  Delta={g['delta']} Gamma={g['gamma']} Theta={g['theta']} Vega={g['vega
 
 ```python
 import requests
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+
+_CN_TZ = timezone(timedelta(hours=8))
 
 def cninfo_irm(code: str, page_size: int = 30, page_num: int = 1) -> list[dict]:
     """互动易问答（巨潮，深市公司）。code: 6位代码。沪市公司实测返回 0 条，请用 §10.3 sse_e_interaction()。
     返回每条: code/company/question(投资者提问)/answer(公司回复,None=未回复)/
-    answerer(回答方)/ask_time。"""
+    answerer(回答方)/ask_time(北京时间)。"""
     try:
         r1 = requests.post("https://irm.cninfo.com.cn/newircs/index/queryKeyboardInfo",
             data={"keyWord": code}, headers={"User-Agent": UA}, timeout=10)
@@ -5444,7 +5450,7 @@ def cninfo_irm(code: str, page_size: int = 30, page_num: int = 1) -> list[dict]:
         out.append({"code": it.get("stockCode"), "company": it.get("companyShortName"),
             "question": it.get("mainContent"), "answer": it.get("attachedContent"),
             "answerer": it.get("attachedAuthor"),
-            "ask_time": datetime.fromtimestamp(pd / 1000).strftime("%Y-%m-%d %H:%M") if pd else ""})
+            "ask_time": datetime.fromtimestamp(pd / 1000, _CN_TZ).strftime("%Y-%m-%d %H:%M") if pd else ""})
     return out
 
 # 用法: 看公司怎么回应投资者关切

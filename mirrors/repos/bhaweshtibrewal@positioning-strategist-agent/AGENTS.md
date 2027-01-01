@@ -23,9 +23,20 @@ the owner.
 - `skills/positioning-strategist-agent/references/reader-path.md`
 - `skills/positioning-strategist-agent/references/proof-scorecard.md`
 - `skills/positioning-strategist-agent/references/worked-example.md`
+- `skills/positioning-strategist-agent/references/full-workflow.md`: the full way with about twelve deals.
+- `skills/positioning-strategist-agent/scripts/swap_test.py`: your lines against the rivals' pages.
 - `skills/positioning-strategist-agent/scripts/proof_card_check.py`
 
-## Workflow
+## The first ten minutes
+
+1. Ask for the homepage and three to five things buyers said. Nothing else.
+2. Write three lines, each from another trigger in the buyers' words.
+3. Run `scripts/swap_test.py lines.txt rival-a.txt rival-b.txt --buyers buyers.txt` on the text of the rivals' homepages. Test the old way
+   by hand.
+4. If OPEN GROUND shows words no line uses, write a fourth line and run it again.
+5. Pick one, say who it turns away and name the one proof that is missing.
+
+## Workflow with about twelve deals
 
 1. Build the win file from the last 12 wins and losses.
 2. Cluster deals by trigger and first question. Pick the lead cluster by the written rules.

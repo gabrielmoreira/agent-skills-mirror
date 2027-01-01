@@ -224,7 +224,11 @@ editing its acknowledgement, then converges on one status comment containing
 both `clawsweeper-command-ack:<source-comment-id>` and a version-specific
 `clawsweeper-command-status` marker. Retries may repeat GitHub reads and writes,
 but they must reuse the command receipt and must not enqueue the same comment
-version twice. Editing an accepted command keeps the original review and status
+version twice. A new re-review also removes up to 20
+of the item's older finished re-review status comments, found among its first
+500 comments; running and failed ones stay. This cleanup is best effort. The
+status comment links to the latest published review.
+Editing an accepted command keeps the original review and status
 marker when the reviewer gets the same focus. Text before the command and notes
 from authors without write access do not supply focus. Changing the authorized
 focus or posting a new command creates a separate request with its own receipt.
@@ -349,7 +353,8 @@ merge, and why not yet" in this order:
    pending choice waits, but a separate upgrade request still needs evidence.
    Handoff means stop iterating, not approval.
    When author policy waives a proof gap, the comment omits the reviewer's
-   bottom line because it can still ask for that proof. A PR
+   bottom line because it can still ask for that proof. The handoff's next action
+   requires current passing checks without asking for the waived proof. A PR
    whose only open hold is that decision reads
    `⏳ Ready, awaiting maintainer decision` with no remaining items: the
    decision is the owner's work, not a defect in the PR.
@@ -796,11 +801,22 @@ that repository through report serialization and both close and keep-open
 comments; dependency files never inherit the target's main SHA or public docs
 mapping.
 
+Before saving a review, target-repository file citations are checked against their
+pinned Git commits using a normalized lookup view. Valid and already-unlinkable
+entries keep their original stored fields. Only linkable target-repository entries
+rejected by Git use a normalized, unlinked fallback.
+Unavailable commit/path pairs and non-commit object IDs remain
+plain text rather than acquiring a source link. The fallback preserves whether the
+original file and SHA fields were supplied; link availability does not change
+close eligibility for new or existing records. Inline filenames only inherit an
+entry's source identity when they name that entry's file;
+unrelated example filenames stay plain text.
+
 Older reports without an explicit repository retain same-repository behavior,
 but canonical GitHub blob and commit destinations preserve their own repository
 and full SHA instead of being reconstructed from display labels. Conflicting
 identities and unresolved sibling, absolute, or traversal paths remain unlinked.
-This changes evidence rendering only, not the observer API or OpenClaw Bay.
+This does not change the observer API or OpenClaw Bay.
 
 ## PR Introduction Evidence
 

@@ -979,7 +979,7 @@ alternate screen while Chat remains home. It provides five Places (`[1] Inbox`,
 `40 × 10` cells (refusing to open or returning to Chat with a muted notice when
 smaller), uses a single pane below 100 columns and split master/detail at 100
 columns or wider, and preserves the composer draft, caret, attachments, queue,
-and approvals across navigation. `Ctrl+S` ranks active
+and approvals across navigation. `Ctrl+S` and a bare `/places` rank active
 failure/watch signals, then waiting/review signals, then unread Inbox runs,
 falling back to the last Place or `bots` on first open; `places_chip`
 (`src/tui/watch_pulse.py`) renders one quiet info-line chip only when watch,
@@ -988,6 +988,21 @@ Inbox read). Nothing reads for the signal and Inbox counts while Places is
 closed, so an event that may have made one wrong takes it off the chip, and
 without live events neither count outlives the hub. A watch that needs action
 counts as a watch only, not as a signal too.
+
+The [Places screen contract](places-screen-contract.md) describes the ranked
+Needs you list over these tabs. Enter selects the named signal or unread run.
+A refresh that removed the item cannot open a different one in its place.
+The Inbox groups runs by profile and job. Search and folding are local.
+The explicit `c` shortcut copies one sanitized line through the existing TUI
+copy path. On a signal or artifact, `t` reads a bounded transcript only for
+a visible session in the same local store. The response must still match the
+active scope, snapshot, selected row and session. Neither shortcut marks a
+run read or submits a message.
+
+A visit records the last displayed snapshot time per Place in
+`<OMH_HOME>/tui/places-preferences/.<profile>.visits.json`. No row content
+is stored there. A confirmed `z` snoozes a signal locally for 24 hours,
+including repeats, and `u` can wake it early.
 
 - **Optional gateway RPCs and native events (`src/tui/gateway_contract.py`)**:
   `PLACES_METHODS` (part of `OPTIONAL_METHODS`, validated by `call_problem`)
@@ -1047,7 +1062,7 @@ counts as a watch only, not as a signal too.
   previews are inert sanitized text with no HTML/JS execution and no Kitty image
   sequences. Artifacts and Board are read-only inside Places (Kanban ticket
   actions stay in `/kanban`), and Inbox continuation is unavailable in the TUI
-  under stock Hermes. Every Hub action requires an explicit `y` confirmation
+  under stock Hermes. Every state-changing Hub action requires an explicit `y` confirmation
   and revalidates the current snapshot, canonical root, draft identity/version,
   and caret (`Esc`, resize, focus loss, selection change, or Place switch
   disarms). A refresh that leaves the item as it was keeps the question open;
@@ -1058,14 +1073,19 @@ counts as a watch only, not as a signal too.
   notice names the Inbox run (keeping any unsent draft); `s` stages an inert reference in the
   composer without sending (confirming before replacing a live draft and
   keeping the replaced draft in history); `p` promotes an active verified
-  signal with a structured diagnosis to a `ztd` Kanban triage worktree ticket
+  signal with a structured diagnosis to a Kanban triage ticket on the
+  current board (named in the question; refused when no board is usable; a
+  worktree ticket where the board has a repository, plain where it has none)
   via the existing guarded `KanbanClient` with a `durable_card_key`-derived
   idempotency key (refused when fenced); `d` dismisses this
   occurrence of an active signal locally, so a later one of the same incident,
   job or run shows again; and `u` mutes an active signal's profile-scoped rule
   locally while keeping underlying reports readable. Each muted rule that hides
   something is one `Muted:` row at the end of Signals, where `u` takes the mute
-  back. Places adds
+  back. A `Dismissed:` row offers `u` to restore that occurrence, leaving newer
+  dismissals alone. The Signals worker reads the board for the prompt and the
+  promotion worker rechecks it before creating a ticket. The shortcut list
+  (`?`) blocks actions on hidden rows until closed with `?` or Esc. Places adds
   zero Hermes-core edits, zero lifecycle-hook edits (`kanban_lifecycle.py`,
   `hooks/ecosystem_hooks.py`), and zero new `PROCESS_SPAWN_ALLOWLIST` or
   `NETWORK_CLIENT_BRIDGES` entries.

@@ -1,0 +1,56 @@
+# Launch Video Producer Agent
+
+> Launch Video Producer Agent: launch video planner, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Give it your product and get a launch video planned second by second. Runs intake, recommends a format from a catalogue of 46 video constructions, writes a second-by-second beat sheet, a shot list and an asset list, maps production to the tools you have (Remotion or HyperFrames code, After Effects, Premiere, CapCut, Screen Studio, AI video models or a phone and a laptop), runs a QA pass and drafts five repost variants. Free under Apache-2.0.
+
+Launch Video Producer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/launch-video-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 2.3.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/launch-video-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/README.md): what it does, a real beat sheet, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/SKILL.md): the full seven-step workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [formats.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/formats.md): the catalogue of 46 video constructions
+- [evidence.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/evidence.md): the study of 354 launch videos, its method and its numbers
+- [hooks.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/hooks.md): how the first two seconds are built
+- [pacing.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/pacing.md): scene changes, cuts and words per beat
+- [qa-checklist.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/qa-checklist.md): the QA pass for hook, readability, pacing, sound, truth, rights, brand and export
+- [legal-and-ethics.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/legal-and-ethics.md): claims, rights and disclosure
+- [camera-and-framing.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/camera-and-framing.md): reference the skill loads on demand
+- [colour-and-light.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/colour-and-light.md): reference the skill loads on demand
+- [endings-and-loops.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/endings-and-loops.md): reference the skill loads on demand
+- [motion-design.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/motion-design.md): reference the skill loads on demand
+- [production-pipelines.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/production-pipelines.md): reference the skill loads on demand
+- [repurposing.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/repurposing.md): reference the skill loads on demand
+- [sound-design.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/sound-design.md): reference the skill loads on demand
+- [structures.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/structures.md): reference the skill loads on demand
+- [transitions.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/transitions.md): reference the skill loads on demand
+- [typography.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/typography.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/skills/launch-video-agent/references/worked-example.md): reference the skill loads on demand
+- [All 16 reference files](https://github.com/bhaweshtibrewal/launch-video-agent/tree/main/skills/launch-video-agent/references): camera, colour, endings, motion, sound, structures, transitions, typography and more
+
+## Examples
+
+- [examples/acme-notes](https://github.com/bhaweshtibrewal/launch-video-agent/tree/main/examples/acme-notes): one complete run for a fictional product, from brief to repost variants
+- [beat-sheet.md](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/examples/acme-notes/beat-sheet.md): a filled second-by-second beat sheet
+- [remotion-starter](https://github.com/bhaweshtibrewal/launch-video-agent/tree/main/remotion-starter): a minimal Remotion project that renders a beat-sheet JSON as a rough cut
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/launch-video-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/launch-video-agent` then `/plugin install launch-video-agent@launch-video-agent`
+
+## Optional
+
+- [LICENSE](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/LICENSE): Apache License 2.0
+- [NOTICE](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/NOTICE): copyright and trademark notice
+- [CITATION.cff](https://github.com/bhaweshtibrewal/launch-video-agent/blob/main/CITATION.cff): how to cite this repo

@@ -6,6 +6,10 @@
 
 `n` prints accounts needed per arm (and months of traffic when --monthly gives accounts per month reaching the
 step, split evenly over two arms). `mde` prints the smallest target rate the test can tell from the base.
+Rates are written as 0.40, not 40. Exit code 2 on bad input. A verdict is exit 0: read the text.
+
+It does NOT see: whether your traffic is steady, looking at the result before the end or more than two arms.
+The formula is an estimate for large groups. Below about 30 per arm do not rely on it.
 """
 import argparse
 import math
@@ -14,6 +18,8 @@ from statistics import NormalDist
 
 
 def z_values(alpha: float, power: float) -> tuple[float, float]:
+    if not (0 < alpha < 1 and 0 < power < 1):
+        raise ValueError("--alpha and --power must be between 0 and 1, for example 0.05 and 0.80")
     nd = NormalDist()
     return nd.inv_cdf(1 - alpha / 2), nd.inv_cdf(power)
 
@@ -52,9 +58,11 @@ def _read_crew_keys(path):
     import re as _re
     keys = {}
     try:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError:
+        text = read_text(path)
+    except FileNotFoundError:
+        return keys
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"note: {path} could not be read, so its answers are not used ({e})", file=sys.stderr)
         return keys
     for line in text.splitlines():
         if line.startswith("## "):
@@ -91,6 +99,13 @@ def _with_crew_profile(argv):
     return rest
 
 
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
 def main(argv=None) -> int:
     argv = _with_crew_profile(sys.argv[1:] if argv is None else list(argv))
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -108,9 +123,14 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     try:
         if a.cmd == "n":
+            if a.monthly is not None and not 0 <= a.monthly < math.inf:
+                raise ValueError("--monthly must be 0 or more")
             n = per_arm(a.base, a.target, a.alpha, a.power)
             print(f"per arm: {n} (total {2 * n})")
-            if a.monthly:
+            if a.monthly == 0:
+                print("months of traffic: never, no account reaches the step")
+                print("VERDICT: too little traffic for an A/B test. Use the small-traffic method.")
+            elif a.monthly:
                 months = 2 * n / a.monthly
                 print(f"months of traffic: {months:.1f}")
                 if months > 3:

@@ -1,6 +1,6 @@
-# Design · 55 tips
+# Design · 56 tips
 
-Copybook's 55 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 56 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -58,4 +58,5 @@ Copybook's 55 tips on design. The order is by saves, not by fit: read the whole 
 | title-over-a-spinning-planet | A glowing planet turns behind your name while the letters stay still. |
 | two-words-on-flipping-tiles | A wave of flipping tiles replaces your first word with the second. |
 | words-for-what-you-explain | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
+| your-2026-wrapped | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
 | your-desk-as-a-3d-game | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

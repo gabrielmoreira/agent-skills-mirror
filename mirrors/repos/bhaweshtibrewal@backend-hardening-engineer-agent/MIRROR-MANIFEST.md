@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/backend-hardening-engineer-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `bhaweshtibrewal/backend-hardening-engineer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/backend-hardening-engineer-agent` — 26 default patt
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,7 +69,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`skills/backend-hardening-engineer-agent/references/worked-example.md`](skills/backend-hardening-engineer-agent/references/worked-example.md) |
 | 9 | ✓ | [`skills/backend-hardening-engineer-agent/scripts/checklist.py`](skills/backend-hardening-engineer-agent/scripts/checklist.py) |
 | 10 | ✓ | [`skills/backend-hardening-engineer-agent/scripts/checks.json`](skills/backend-hardening-engineer-agent/scripts/checks.json) |
-| 11 | ✓ | [`skills/backend-hardening-engineer-agent/SKILL.md`](skills/backend-hardening-engineer-agent/SKILL.md) |
+| 11 | ✓ | [`skills/backend-hardening-engineer-agent/scripts/prove.py`](skills/backend-hardening-engineer-agent/scripts/prove.py) |
+| 12 | ✓ | [`skills/backend-hardening-engineer-agent/SKILL.md`](skills/backend-hardening-engineer-agent/SKILL.md) |
 
 ---
 

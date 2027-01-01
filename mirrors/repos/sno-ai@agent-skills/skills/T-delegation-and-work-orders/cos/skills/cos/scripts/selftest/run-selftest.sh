@@ -55,7 +55,9 @@ if [[ $status != 2 || -n "$out" ||
     exit 1
 fi
 
-for bad_stamp in yesterday 2026-12-28 2026122 20261228Z 20261228T08Z; do
+for bad_stamp in yesterday 2026-12-28 2026122 20261228Z 20261228T08Z \
+    20261228T930 20261328 28122026 00000101 20260001 20260100 20260431 20260229 19000229 \
+    20261228T24 20261228T0960 20261228T093060Z 20261228T236 20261228T23596; do
     status=0
     out="$(PATH="$tmp" "$BASH" "$since" "$bad_stamp" 2>"$tmp/stderr")" || status=$?
     if [[ $status != 2 || -n "$out" ||
@@ -66,7 +68,8 @@ for bad_stamp in yesterday 2026-12-28 2026122 20261228Z 20261228T08Z; do
     fi
 done
 
-for good_prefix in 20261228 20261228T08; do
+for good_prefix in 20261228 20261228T08 20261228T0930 20261228T093000Z 20261228T235959 \
+    20000229 20240229 20261228T 20261228T2 20261228T235 20261228T23595; do
     status=0
     out="$(PATH="$tmp" "$BASH" "$since" "$good_prefix" 2>"$tmp/stderr")" || status=$?
     if [[ $status != 2 || -n "$out" ||

@@ -2,6 +2,39 @@
 
 Everything here is made up: the company, the people and every number.
 
+## Day one: 14 rows, one founder
+
+A founder sells a booking tool to studios and keeps leads in one sheet (`scripts/sample-leads.csv`). She asks: "Who do I write to
+today?" The first run comes before any question:
+
+```text
+$ python3 scripts/today.py scripts/sample-leads.csv --today 2026-12-31
+LEADS on 2026-12-31: 14 rows, 13 people
+WRITE TO THESE 7 TODAY
+ 1. Mira Holt (row 2): you owe an answer: they wrote 7 days ago, you have not since. Message 1
+ 2. Ana Reis (row 4): your own date to come back was 2026-12-29. Message 2
+ 3. Studio Nord (row 5): new and never written to. Message 3
+ 4. Ben Okafor (row 3): has your price, silent for 9 days. Message 4
+ 5. Omar Said (row 12): tried it or saw it, silent for 8 days. Message 5
+ 6. Paolo Neri (row 8): never answered, your message is 12 days old. Message 7
+ 7. Kim Larsen (row 11): was close, silent for 90 days: one honest last question. Message 8
+```
+
+Shortened. The sum: 7 today, 5 not today, 1 by hand, together 13 people. Ines Duarte stands in rows 9 and 10, once as a customer
+and once as a cold lead. She is counted once, as a customer. Lea Brandt wrote "no more emails" into an answer that the founder only
+kept as a note: she is in no list.
+
+The surprise is number 1. Mira asked a question a week ago. The sheet said "Demo done", so it looked as if Mira had gone quiet.
+Message 1, filled from the note:
+
+> Hi Mira, sorry for the slow answer. You asked if two teachers can share a login. They cannot, each teacher gets their own and
+> the second one costs nothing extra. Does that settle it, or is there something else in the way?
+
+The answer in the middle came from the founder, who was asked for it. The largest deal in the sheet (Kim, 3,600) comes last: 90 days of
+silence weigh more than the amount.
+
+# A year later: the same company with a long list
+
 ## The ask
 
 A small company sells a booking tool to studios. Its marketing lead writes: "We send newsletters to everyone. Sales

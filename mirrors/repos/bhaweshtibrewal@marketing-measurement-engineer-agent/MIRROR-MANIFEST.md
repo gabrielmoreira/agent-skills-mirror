@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/marketing-measurement-engineer-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/marketing-measurement-engineer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/marketing-measurement-engineer-agent` — 26 default 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,14 +61,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/marketing-measurement-engineer-agent/references/asset-code-chain.md`](skills/marketing-measurement-engineer-agent/references/asset-code-chain.md) |
-| 4 | ✓ | [`skills/marketing-measurement-engineer-agent/references/audit-checklist.md`](skills/marketing-measurement-engineer-agent/references/audit-checklist.md) |
-| 5 | ✓ | [`skills/marketing-measurement-engineer-agent/references/tracker-allowlist-test.md`](skills/marketing-measurement-engineer-agent/references/tracker-allowlist-test.md) |
-| 6 | ✓ | [`skills/marketing-measurement-engineer-agent/references/tracking-plan-template.md`](skills/marketing-measurement-engineer-agent/references/tracking-plan-template.md) |
-| 7 | ✓ | [`skills/marketing-measurement-engineer-agent/references/utm-matrix.md`](skills/marketing-measurement-engineer-agent/references/utm-matrix.md) |
-| 8 | ✓ | [`skills/marketing-measurement-engineer-agent/references/worked-example.md`](skills/marketing-measurement-engineer-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py`](skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py) |
-| 10 | ✓ | [`skills/marketing-measurement-engineer-agent/SKILL.md`](skills/marketing-measurement-engineer-agent/SKILL.md) |
+| 3 | ✓ | [`skills/marketing-measurement-engineer-agent/assets/test-page.html`](skills/marketing-measurement-engineer-agent/assets/test-page.html) |
+| 4 | ✓ | [`skills/marketing-measurement-engineer-agent/assets/where-from.js`](skills/marketing-measurement-engineer-agent/assets/where-from.js) |
+| 5 | ✓ | [`skills/marketing-measurement-engineer-agent/references/asset-code-chain.md`](skills/marketing-measurement-engineer-agent/references/asset-code-chain.md) |
+| 6 | ✓ | [`skills/marketing-measurement-engineer-agent/references/audit-checklist.md`](skills/marketing-measurement-engineer-agent/references/audit-checklist.md) |
+| 7 | ✓ | [`skills/marketing-measurement-engineer-agent/references/tracker-allowlist-test.md`](skills/marketing-measurement-engineer-agent/references/tracker-allowlist-test.md) |
+| 8 | ✓ | [`skills/marketing-measurement-engineer-agent/references/tracking-plan-template.md`](skills/marketing-measurement-engineer-agent/references/tracking-plan-template.md) |
+| 9 | ✓ | [`skills/marketing-measurement-engineer-agent/references/utm-matrix.md`](skills/marketing-measurement-engineer-agent/references/utm-matrix.md) |
+| 10 | ✓ | [`skills/marketing-measurement-engineer-agent/references/worked-example.md`](skills/marketing-measurement-engineer-agent/references/worked-example.md) |
+| 11 | ✓ | [`skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py`](skills/marketing-measurement-engineer-agent/scripts/utm_matrix.py) |
+| 12 | ✓ | [`skills/marketing-measurement-engineer-agent/SKILL.md`](skills/marketing-measurement-engineer-agent/SKILL.md) |
 
 ---
 

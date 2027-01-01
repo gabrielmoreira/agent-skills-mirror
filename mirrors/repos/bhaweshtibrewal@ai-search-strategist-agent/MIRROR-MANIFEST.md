@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/ai-search-strategist-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/ai-search-strategist-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/ai-search-strategist-agent` — 26 default patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,13 +62,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/ai-search-strategist-agent/references/citation-assets.md`](skills/ai-search-strategist-agent/references/citation-assets.md) |
-| 4 | ✓ | [`skills/ai-search-strategist-agent/references/page-blueprints.md`](skills/ai-search-strategist-agent/references/page-blueprints.md) |
-| 5 | ✓ | [`skills/ai-search-strategist-agent/references/page-brief-template.md`](skills/ai-search-strategist-agent/references/page-brief-template.md) |
-| 6 | ✓ | [`skills/ai-search-strategist-agent/references/scale-quality-gate.md`](skills/ai-search-strategist-agent/references/scale-quality-gate.md) |
-| 7 | ✓ | [`skills/ai-search-strategist-agent/references/third-party-placement-check.md`](skills/ai-search-strategist-agent/references/third-party-placement-check.md) |
-| 8 | ✓ | [`skills/ai-search-strategist-agent/references/worked-example.md`](skills/ai-search-strategist-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/ai-search-strategist-agent/scripts/page_lint.py`](skills/ai-search-strategist-agent/scripts/page_lint.py) |
-| 10 | ✓ | [`skills/ai-search-strategist-agent/SKILL.md`](skills/ai-search-strategist-agent/SKILL.md) |
+| 4 | ✓ | [`skills/ai-search-strategist-agent/references/first-hour.md`](skills/ai-search-strategist-agent/references/first-hour.md) |
+| 5 | ✓ | [`skills/ai-search-strategist-agent/references/page-blueprints.md`](skills/ai-search-strategist-agent/references/page-blueprints.md) |
+| 6 | ✓ | [`skills/ai-search-strategist-agent/references/page-brief-template.md`](skills/ai-search-strategist-agent/references/page-brief-template.md) |
+| 7 | ✓ | [`skills/ai-search-strategist-agent/references/scale-quality-gate.md`](skills/ai-search-strategist-agent/references/scale-quality-gate.md) |
+| 8 | ✓ | [`skills/ai-search-strategist-agent/references/source-routes.md`](skills/ai-search-strategist-agent/references/source-routes.md) |
+| 9 | ✓ | [`skills/ai-search-strategist-agent/references/worked-example.md`](skills/ai-search-strategist-agent/references/worked-example.md) |
+| 10 | ✓ | [`skills/ai-search-strategist-agent/scripts/answer_sources.py`](skills/ai-search-strategist-agent/scripts/answer_sources.py) |
+| 11 | ✓ | [`skills/ai-search-strategist-agent/scripts/page_lint.py`](skills/ai-search-strategist-agent/scripts/page_lint.py) |
+| 12 | ✓ | [`skills/ai-search-strategist-agent/SKILL.md`](skills/ai-search-strategist-agent/SKILL.md) |
 
 ---
 

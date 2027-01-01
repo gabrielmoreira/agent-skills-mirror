@@ -7,7 +7,7 @@
 3. **Runs in the last day:** counts by task and status. Anything outside completed, cancelled or queued is red unless
    already explained.
 4. **Machine endpoints:** the public API and any MCP endpoint answer 200.
-5. **Backups:** last success time within its window.
+5. **Backups:** the newest copy is from today, and its size did not drop.
 6. **Weekly:** cost per task over 30 days.
 
 Write one line:

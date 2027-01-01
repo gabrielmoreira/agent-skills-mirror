@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `HBAI-Ltd/Toonflow-app` — 26 default patterns, 3 followed patterns, 11 file(s) materialized.
+Mirror of `HBAI-Ltd/Toonflow-app` — 26 default patterns, 3 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `HBAI-Ltd/Toonflow-app` — 26 default patterns, 3 followed patterns, 
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 3 |
-| Files         | 11 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,9 +51,9 @@ Mirror of `HBAI-Ltd/Toonflow-app` — 26 default patterns, 3 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-- `.agent/multiTenantContext.md`
 - `.agent/multiTenant.md`
-- `packages/i18n/readme.md`
+- `packages/multiTenantScaffold/readme.md`
+- `packages/file/readme.md`
 
 ## File Index
 
@@ -62,16 +62,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | ✓ | [`packages/i18n/regression.md`](packages/i18n/regression.md) |
-| 3 | ✓ | [`packages/mcp/skills/toonflow/SKILL.md`](packages/mcp/skills/toonflow/SKILL.md) |
-| 4 | ✓ | [`packages/skills/canvas/SKILL.md`](packages/skills/canvas/SKILL.md) |
-| 5 | ✓ | [`packages/skills/v118workflow/SKILL.md`](packages/skills/v118workflow/SKILL.md) |
-| 6 | ✓ | [`packages/skills/workflow/old/SKILL.md`](packages/skills/workflow/old/SKILL.md) |
-| 7 | ✓ | [`packages/skills/workflow/SKILL.md`](packages/skills/workflow/SKILL.md) |
-| 8 | ✓ | [`packages/teams/storyboardTeam/skills/storyboard/SKILL.md`](packages/teams/storyboardTeam/skills/storyboard/SKILL.md) |
-| 9 | → | [`.agent/multiTenant.md`](.agent/multiTenant.md) |
-| 10 | → | [`.agent/multiTenantContext.md`](.agent/multiTenantContext.md) |
-| 11 | → | [`packages/i18n/readme.md`](packages/i18n/readme.md) |
+| 2 | ✓ | [`packages/mcp/skills/toonflow/SKILL.md`](packages/mcp/skills/toonflow/SKILL.md) |
+| 3 | ✓ | [`packages/skills/canvas/SKILL.md`](packages/skills/canvas/SKILL.md) |
+| 4 | ✓ | [`packages/skills/v118workflow/SKILL.md`](packages/skills/v118workflow/SKILL.md) |
+| 5 | ✓ | [`packages/skills/workflow/old/SKILL.md`](packages/skills/workflow/old/SKILL.md) |
+| 6 | ✓ | [`packages/skills/workflow/SKILL.md`](packages/skills/workflow/SKILL.md) |
+| 7 | ✓ | [`packages/teams/storyboardTeam/skills/storyboard/SKILL.md`](packages/teams/storyboardTeam/skills/storyboard/SKILL.md) |
+| 8 | → | [`.agent/multiTenant.md`](.agent/multiTenant.md) |
+| 9 | → | [`packages/file/readme.md`](packages/file/readme.md) |
+| 10 | → | [`packages/multiTenantScaffold/readme.md`](packages/multiTenantScaffold/readme.md) |
 
 ---
 

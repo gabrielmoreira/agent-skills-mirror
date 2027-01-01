@@ -7,7 +7,7 @@ user-invocable: true
 
 # llama.cpp Windows 多模型部署与优化集成技能
 
-> **版本**: v3.17.7 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b13267（实测 v1.1.1-dev / build 13220–13267） | **更新**: 2026-12-20 速调中心补齐 **17 个可调项**（Qwen4 engram 三参数 + 5 个普通整数 + 2 个视觉 token + 2 个主机提交预算；`tunable_hint()` 统一提示、`options` 字段、unset 归属、Qwen4 告警与审计）；2026-12-17 完整双语界面（服务端文案经 `lib/msg.js` + `server-en.json` 455 条翻译，`x-llamacpp-lang` 请求语言作用域，切换即时刷新）；发布加固（推理冒烟 URL 校验、下载流错误处理、`--accept-new` 二阶确认、IPv6 主机方括号、非 ASCII 部署路径、参数新鲜度内容哈希）；DSH 0.3.0-rc.3 干净 VM 验收 + npm 三包 0.1.1 发布；README 功能全景刷新（亮点/近期更新/已知边界/界面动图，中英同步）。前序：DSH 插件套件 + 独立 Web UI（向导从零安装/源码构建、载荷部署、参数速调、作业、指标与对比、内置技能注册）；冷启动可用性 + 参数写入并发安全（双哈希 `--param-restore`）；engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载
+> **版本**: v3.18.0 | **基准硬件**: RTX 5060 Ti 16GB + Intel U7 270K / CPU-only (48GB DDR5) | **平台**: Windows 10/11 + WSL2 | **llama.cpp 版本**: b10056 – b13810（实测 v1.1.1-dev / build 13220–13810） | **更新**: 2026-12-31 Qwen4-35B UD3.5 100 t/s 冲刺（b13810）：冠军 n-cpu-moe 32 + MTP n-max 4 + threads 24 = **100.7@8K（单针）/ 92.1@45K / 85.6@190K**；moe-cache 四重死刑；engram 精度 A/B（Q8_0 锁定）；preset→ini 覆盖机制；HDD 直跑模型 IO 假死。前序：2026-12-20 速调中心补齐 **17 个可调项**（Qwen4 engram 三参数 + 5 个普通整数 + 2 个视觉 token + 2 个主机提交预算；`tunable_hint()` 统一提示、`options` 字段、unset 归属、Qwen4 告警与审计）；2026-12-17 完整双语界面（服务端文案经 `lib/msg.js` + `server-en.json` 455 条翻译，`x-llamacpp-lang` 请求语言作用域，切换即时刷新）；发布加固（推理冒烟 URL 校验、下载流错误处理、`--accept-new` 二阶确认、IPv6 主机方括号、非 ASCII 部署路径、参数新鲜度内容哈希）；DSH 0.3.0-rc.3 干净 VM 验收 + npm 三包 0.1.1 发布；README 功能全景刷新（亮点/近期更新/已知边界/界面动图，中英同步）。前序：DSH 插件套件 + 独立 Web UI（向导从零安装/源码构建、载荷部署、参数速调、作业、指标与对比、内置技能注册）；冷启动可用性 + 参数写入并发安全（双哈希 `--param-restore`）；engram "删 shard2" 会打断共用同一主模型的 Auto 档；fit `abort` ≠ 不加载
 >
 > 📚 **references 导航**：先看 [`./references/INDEX.md`](./references/INDEX.md) —— 目录结构、每份文档的用途，以及**权威代码路径表**（历史文档中的旧路径一律以该表为准）。
 
@@ -38,6 +38,8 @@ user-invocable: true
 | 视觉 OCR / 整本 PDF | "PDF", "OCR", "GLM-OCR", "扫描件", "图片识别", "413", "100 MiB", "Unable to connect to server", "上下文超限" → [`references/sessions/20261104-glmocr-pdf-100mib-webui-report.md`](./references/sessions/20261104-glmocr-pdf-100mib-webui-report.md) |
 | 图片尺寸 / 视觉 OOM | "能发多大的图", "image-max-tokens", "image-min-tokens", "图片 token", "发图就崩", "cuMemSetAccess", "2048", "手机照片", "分辨率" → §3I ｜ [`vision_probe.py`](./scripts/vision_probe.py) |
 | 内置 MTP 调参（n-max / 草稿批） | "spec-draft-n-ubatch", "draft-n-ubatch", "草稿批", "n-max 取几", "MTP 不加速", "免费显存", "接受率低" → §3I ｜ §六 |
+| decode 提速 / 100 t/s / 长会话衰减 | "decode 慢", "100 t/s", "掉到 60", "越用越慢", "长会话衰减", "驱逐风暴" → §3B ｜ [`sessions/20261231-qwen4-100tps-sprint-report.md`](./references/sessions/20261231-qwen4-100tps-sprint-report.md) |
+| engram 精度 A/B / preset 覆盖 | "engram 精度", "Q5 engram", "Q8_0 engram", "preset 覆盖", "ini 被覆盖", "同步启动器" → §3B ｜ guide `qwen4-35b-a3b-tuning.md` §3.7 |
 | 纯文本 / 无视觉变体 | "不要视觉", "省显存", "no_mmproj", "文本版", "同一份权重两档", "RAM 太紧" → §3I ｜ [`references/sessions/20261130-qwen36-q8-mtp-vision-report.md`](./references/sessions/20261130-qwen36-q8-mtp-vision-report.md) |
 | 空闲卸载 / 内存吃紧 | "sleep-idle-seconds", "内存占满", "空闲卸载", "唤醒慢", "工作集", "提交内存" → §3I ｜ §6C |
 | 长会话 OOM / 提交 | "长会话崩了", "跑几小时就崩", "ggml_cuda_copy_tensor_n", "显存还有却 out of memory", "-1073740791", "0xC0000409", "cache-ram", "ctx-checkpoints", "swa-checkpoints", "上下文检查点", "提交上限", "commit", "cudaStreamSynchronize" → §5.8 ｜ [`scripts/commit_probe.py`](./scripts/commit_probe.py) ｜ [`references/sessions/20261204-longctx-oom-commit-report.md`](./references/sessions/20261204-longctx-oom-commit-report.md) |
@@ -267,8 +269,8 @@ pause
   但提交 33 → **49.8 GiB**。47 GiB 物理内存的机器默认仍用 `mmap`，整机专用时再切。
 - **MTP 内嵌**：`blk.40.nextn.*`，`--spec-type draft-mtp`，**没有** `-md` 草稿文件。
 - **`parallel 1` 是硬约束**：`draft-mtp` n-max≥2 + `parallel≥2` 会 CUDA illegal memory access
-  （上游 #33673）；n-max 2 在本机比 1 快 16%，n-max 3 与 2 打平（接受率掉到 0.42）。
-- **n-cpu-moe 用 34**：262K 下 n32=14,040 MiB 只剩 2.3GB，视觉请求会撞墙；n34=12,916 MiB（余 3.4GB）。
+  （上游 #33673）；n-max 2 在本机比 1 快 16%。**n-max 深度（12-31 b13810 新判词）**：mtp3 +7.2%@45K（85.3 vs n34+mtp2 79.6），**mtp4 再 +5%（92.1）且 190K +12.2**（85.6 vs n34+mtp3 73.4；S5 n32+mtp3@190K 未测，归因为 n32×mtp4 组合）。12-05「n-max 3 与 2 打平（接受率 0.42）」是 16.5K 短上下文工况，被推翻。**MoE 内嵌 MTP 取 4**。
+- **n-cpu-moe 用 32（12-31 冠军）**：n32+mtp3 = 87.7 > n34+mtp3 = 85.3，n31+mtp3 = 84.9 < n32（41 层专家字节非均匀，甜点别外推）。262K 下 n32=14,058 MiB（余 1,993）；n34=12,932 MiB（余 3,119，**视觉 OOM 回退线**——n32 只留 ~1.9 GiB，图片请求撞墙就回 34）。12-05 旧判词 n34（12,916/余 3.4GB）是"视觉安全优先"工作点。
   `-ngl 99` 仍要写（与 n-cpu-moe 并存），但 Auto 档不能写 ngl，否则 `--fit` 不跑。
 - **Auto 档不能带 `-ot`**：`-ot per_layer_token_embd=CPU` 与 `--fit` 互斥（FND-066），
   实测会把 23GB 权重全塞进 16GB 卡（VRAM 16,016 / 余 295 / **5.3 t/s**）；去掉后
@@ -282,14 +284,14 @@ pause
   `--reasoning-format deepseek --reasoning-effort high`。
 - **视觉**：`--image-min-tokens 1024 --image-max-tokens 1024`；升级后先跑一张图
   （旧 build 有 #30307：qwen4exp + MTP + mmproj 图像 abort）。
-- 实测（16.5K prompt，b1024/ub1024）：262K / ncmoe34 / MTP2 → **decode 72.6 t/s、
-  prefill 967 t/s、VRAM 13.7 GB、提交 33 GiB**。
-- **decode 在本机这个工作点上就是 ~72 t/s**：专家卸载 34→26 层只从 72.6 到 84.6，20 层时显存打满
-  反而 77.9；`-t 8` 更慢。瓶颈是 CPU 侧专家的内存带宽。同 build 的 **RTX 5090 32GB** 在 44K prompt
-  也只有 decode 62.8。**但不要据此断言"16GB 不可能 100+"**：`--moe-cache-mib` 在 64K 上重测仍是
-  −14%~−30%（见指南 §3.6），Unsloth 给的"16GB ≈ 127 t/s"本机未复现、条件未公开；网上 130–160 t/s 的
+- **12-31 冠军（b13810，45K/190K 同语料探针）**：262K / ncmoe**32** / MTP**4** / threads 24 → **decode 100.71@8K（单针）/ 92.1@45K / 85.63@190K**，prefill 1,247@45K，VRAM **14,058 MiB（余 1,993）**，提交 ~28.6 GiB；LoRA scale 1 常驻。
+- **12-05 历史锚点（b12977，16.5K prompt）**：ncmoe34 / MTP2 → decode 72.6 / prefill 967，VRAM 13.7 GB、提交 33 GiB。专家卸载 34→26 层只从 72.6 到 84.6（n26 是 12-05 上限），`-t 8` 更慢；threads 20→24 零增益（12-31）。瓶颈是 CPU 侧专家内存带宽 + 反量化 ALU。同 build 的 **RTX 5090 32GB** 在 44K prompt
+  也只有 decode 62.8。
+- **moe-cache 四重死刑（12-31）**：1536 MiB = **-49%**、512 MiB = **-58%**（UD3.5），加 12-05 的 2000=-42%、11-15 的 256-1024=-31~-41% —— 四次独立实测全负，`moe-cache-fit` 不必再试。Unsloth 给的"16GB ≈ 127 t/s"本机未复现、条件未公开；网上 130–160 t/s 的
   截图来自 **Strata + 另一规模的模型**（专家集约 72 GiB、需 32GB 卡），**不能当 Qwen4-35B 的对照**。
-  结论只能写到"本工作点实测值"，换工况必须重测。
+- **engram 精度 A/B（12-31，Q5 对照实测）**：**Q8_0 锁定**（反量化≈免费，越大越快，直到页缓存装不下——20.27 GB < free_phys 24-26 GiB 甜点）；Q5_K_XL engram = 60.8@45K（**-29%**，反量化算力 bound）/ 73.7@190K 中性；Q5 全家桶 = **19.0@45K** 反量化地狱。190K 时 KV 注意力带宽接管，engram 量化无差别。见指南 §3.7。
+- **长会话衰减（「掉到 60」根因，12-31）**：上下文增长（45K→100K -13%）+ 缓存驱逐风暴（3.4 GiB prompt-cache 条目挤爆 cache-ram 4096，wall 400-500s）+ MTP 长上下文失效（mtp3 190K 零增益，mtp4 击穿）。冠军 190K 85.6 vs 用户观察 ~60 = **+43%**。见指南 §3.8。
+  结论只能写到"本工作点实测值"，换工况必须重测。全上下文稳 100 需换硬件（24 GB+ 显存让 engram 上卡）。
 - **换量化（Q4→Q5/Q6/Q8）先算三条硬约束**：本机只有 C:/D: 是 NVMe（E:/F: 机械盘，engram 不能放）；
   内存要装得下"权重 + engram 缓存"；MTP 头随量化长大（0.59→0.71→0.92→1.72 GB）且常驻显存。
   用 `n-cpu-moe` 阶梯推：每层 **562 MiB**、吞吐 ≈ `1/(CPU层数×每层专家字节)`。
@@ -483,7 +485,7 @@ VRAM_MiB ≈ 6689 + 13.24×(ctx/1024)×kv_scale + (40−n)×816
 | `-ctk/-ctv` | q8_0 / q8_0 | 262K 长文质量优先；换 q4_0 只省 0.9 GiB |
 | `-b/-ub` | 1024 / 1024 | **551 → 944 t/s 不是单变量对照**：551 来自「64K ctx + 512/512 + 无 MTP」，944 来自「262K + 1024/1024 + **无 MTP**」；同 262K 下加 MTP2 是 897。**别上 2048**（`ub×ctx` 撞第三方 5.4e8 崩溃边界） |
 | `--spec-type` | `draft-mtp` | 内置头；**不传 `--model-draft`** |
-| `--spec-draft-n-max` | **2** | 曲线 1→53.1 / **2→57.4** / 3→56.1 / 4→55.4。**MoE 带宽受限时 n-max 2 最优**（每多验一个草稿 token 就多一次 CPU 专家前向） |
+| `--spec-draft-n-max` | **2**（Qwen3.6 Q8_K_XL 工作点；**Qwen4 UD3.5 取 4**，见 §3B/§六） | 曲线 1→53.1 / **2→57.4** / 3→56.1 / 4→55.4（Qwen3.6 8K 短 ctx）。**MoE 带宽受限时 n-max 2 最优**（每多验一个草稿 token 就多一次 CPU 专家前向）；12-31 Qwen4 b13810 @45K/190K 推翻：mtp3 +7.2% / mtp4 再 +5% 且 190K +12.2 |
 | **`--spec-draft-n-ubatch`** | **64** | **本卡唯一「免费显存」**：默认(=主 ubatch 1024) 15,532 → 64 时 **14,976（−556 MiB）**，decode/接受率一字不差；32 只再省 18 |
 | `--image-max-tokens` / `-min-tokens` | 1024 / 1024 | 见下；不设 = 2048² 直接 OOM |
 | `--reasoning-budget` | 1024 + `deepseek` | 本 build 思考很长，**客户端 `max_tokens` 必须 ≥ 预算**，否则只出推理链、正文为空 |
@@ -781,6 +783,9 @@ Qwen4 的 engram（10.73 GiB `per_layer_token_embd`）必须 `mmap + lazy-mode o
 | 30 | Gemma4-26B-A4B | 65536 | 36.0 |
 | 34 | Qwen3.6-35B-A3B (Q4_K_P + MTP) | 262144 | 55.6 |
 | 36 | Qwen3.6-35B-A3B (Q4_K_P + MTP) | 262144 | 58.2 |
+| 32 | Qwen4-35B-A3B UD3.5 (MTP4, Q8_0 engram) | 45465 | **92.1** |
+| 34 | Qwen4-35B-A3B UD3.5 (MTP3, Q8_0 engram) | 45465 | 85.3 |
+| 31 | Qwen4-35B-A3B UD3.5 (MTP3, Q8_0 engram) | 45465 | 84.9 |
 
 ⇒ 同模型同 ctx 下，**卸载层数越多越慢**（Q5：n=20 → 68.8 vs n=27 → 62.0）
 ⇒ 卸载量应**贴住显存判据下限**，而不是「越保守越好」。
@@ -793,8 +798,12 @@ Qwen4 的 engram（10.73 GiB `per_layer_token_embd`）必须 `mmap + lazy-mode o
 ### 5.6 ⚠️ 两条路径必须同步（FND-064 会复发）
 
 菜单启动器（`.bat`）与 Router（`models-config.ini`）是**两套独立生成路径**。
+
+**preset→ini 生成机制（2026-12-31 实锤）**：`models-config.ini` 由 `update_launchers.py` 从 `preset-overrides.json` 渲染（L2655 render / L2620 preset entry / L3418 DEC-001 新模型确认门）。面板「同步启动器」= 重渲染 → **手改 ini 必被覆盖**（12-31 实锤：mtp3/t24/n32 被刷回 n34/mtp2）。改参数的正确姿势：preset `params`（或 hub `--param-set <dir> <key> <value> --yes`），实测值进 `tuning.measured_realctx`（append-only）；derive「existing values preserved」，preset 对齐后同步不回退。
 **手动改了 override 后必须跑一次更新器**，否则 `.bat` 侧仍是旧值 ——
 不走 Router 直接双击启动器 = **再次 OOM**。（本会话断言上线后立刻抓到此复发。）
+
+**note_en 字段（2026-12-31，DSH 面板全英文界面）**：`preset-overrides.json` 的模型条目（含 `variants[]`）可选写英文 `note_en`（与 `note` 同 `|` 分段结构）。`llama_hub --params-preview --json` 据此输出 `noteUserEn/noteDevEn`（`_split_note` 拆用户层 ≤3 句 / 开发台账层）；面板英文界面用 `noteUserEn`，缺失诚实兜底中文 `noteUser`。英文用户层关键词：red line / max_tokens / parallel / recommended / must / floor / never enable / never add / fallback / OOM / hard rule；ini 注释里 `用户:` 开头的段 = 显式用户层（中英通用，最高优先）。
 
 **补充（2026-11-15）：Router 的 CLI 参数会覆盖 preset。** 源码 `tools/server/server-models.cpp`：
 
@@ -825,7 +834,8 @@ for (auto & [name, preset] : final_presets) { preset.merge(base_preset); }
 
 262K 上下文**放不下**（真实富余仅 204 MiB）：这是"不做该实验"的原因，不是"没测出来"。
 ⇒ **本类配置保持 `--moe-cache-mib 0`**；上游 2.2× 的前提是 93.7 GiB 模型 + 18.6 GiB 缓存 + RTX 5090，与本机无关。
-详见 [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](./references/sessions/20261115-v1-upgrade-moe-cache-report.md)。
+**⚠️ 2026-12-31 四重死刑（Qwen4-35B UD3.5，b13810）**：`1536 MiB = -49%`（40.6 vs 81.5@45K）、`512 MiB = -58%`（36.0 vs 85.3@45K）；加上面两组（11-15 的 -31~-41%、12-05 的 -42%），**四次独立实测全负**。机理：256 专家 × 每 token 8 routed，命中率必然低；miss 开销 + PCIe 搬运 + 显存挤压（余量 3,119→463 MiB）三重打击。`moe-cache-fit` 不必再试（同一机理）。
+详见 [`references/sessions/20261115-v1-upgrade-moe-cache-report.md`](./references/sessions/20261115-v1-upgrade-moe-cache-report.md) 与 [`references/sessions/20261231-qwen4-100tps-sprint-report.md`](./references/sessions/20261231-qwen4-100tps-sprint-report.md)。
 
 ### 5.8 ★★★ 主机提交（commit）：`--cache-ram` / `--ctx-checkpoints` ⭐ 2026-12-04 实测
 
@@ -912,12 +922,12 @@ python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会�
 
 | 要点 | 说明 |
 |------|------|
-| 启动参数 | ✅ `--spec-type draft-mtp --spec-draft-n-max 2`；❌ **不要传 `--model-draft`** |
+| 启动参数 | ✅ `--spec-type draft-mtp --spec-draft-n-max 2`（Qwen3.6 内置 head 工作点；**Qwen4 UD3.5 取 4**，见下方 Qwen4 行）；❌ **不要传 `--model-draft`** |
 | 输出形态 | 不是**独立的** draft 模型；head 是权重的**第 41 层** |
 | 显存代价 | **≈头权重字节 × 3**（实测 0.49 GiB 权重 → 1,652 MiB）；原因是 `blk.40` 专家**不被 `--n-cpu-moe` 覆盖** + draft 自己的 KV / compute / graph |
 | **显存可调** | ⭐ **`--spec-draft-n-ubatch 64`**：草稿上下文的物理批默认 = 主 ubatch，但 MTP 每步只要 `n-max+1` 个 token ⇒ 调小直接省显存。实测 Q8_K_XL：默认(1024) 15,532 → **64 时 14,976（−556 MiB）**，decode/接受率不变；32 只再省 18（地板）。**这是 16GB 卡上唯一「免费」的显存来源** |
-| **n-max 不是越大越好** | MoE 带宽受限时曲线是 **1→53.1 / 2→57.4 / 3→56.1 / 4→55.4**：每多验一个草稿 token 就多一次 CPU 专家前向。**MoE 取 2；dense（qwen35 27B 等）才取 3–4** |
-| **Qwen4 内嵌 MTP（qwen4exp）** | `blk.40` 是**一整块** MoE（0.55 GiB），不是普通 nextn 小头；64K 下 MTP1 比无 MTP 只多 **332 MiB**，不适用「×3」估算。实测 262K（ub1024）：n-max 1→2 是 **+16%**，n-max 2→3 打平（接受率 0.52→0.42），所以取 2。⚠️ **n-max≥2 时 `--parallel` 必须 1**（#33673：双槽 + 深度≥2 → CUDA illegal memory access） |
+| **n-max 不是越大越好（Qwen3.6 Q8_K_XL 8K 工作点）** | MoE 带宽受限时曲线是 **1→53.1 / 2→57.4 / 3→56.1 / 4→55.4**：每多验一个草稿 token 就多一次 CPU 专家前向。**MoE 取 2；dense（qwen35 27B 等）才取 3–4**。⚠️ **Qwen4 UD3.5 例外（12-31 b13810）**：@45K/190K mtp3 +7.2% / mtp4 再 +5% 且 190K +12.2 → **取 4**（见下方 Qwen4 行） |
+| **Qwen4 内嵌 MTP（qwen4exp）** | `blk.40` 是**一整块** MoE（0.55 GiB），不是普通 nextn 小头；64K 下 MTP1 比无 MTP 只多 **332 MiB**，不适用「×3」估算。实测 262K（ub1024）：n-max 1→2 是 **+16%**。**12-31 b13810 新判词（45K/190K 同语料）**：mtp3 +7.2%@45K（85.3 vs n34+mtp2 79.6），**mtp4 再 +5%（92.1）且 190K +12.2**（85.6 vs n34+mtp3 73.4；S5 n32+mtp3@190K 未测，归因为 n32×mtp4 组合）→ **取 4**。12-05「2→3 打平（接受率 0.52→0.42）取 2」是 16.5K 短上下文工况。⚠️ **n-max≥2 时 `--parallel` 必须 1**（#33673：双槽 + 深度≥2 → CUDA illegal memory access） |
 | 社区微调版无 head？” | ✅ **可以嫁接** → [`./references/guides/mtp-head-grafting.md`](./references/guides/mtp-head-grafting.md)（含两个 bug、四个陷阱、验证协议） |
 
 > ⚠️ **“模型能加载” ≠ “投机在跑”** —— 缺少 `nextn_predict_layers` 时模型照样加载成功，
@@ -1010,7 +1020,7 @@ python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会�
 | 发图后服务直接消失，日志 `CUDA error: out of memory ... cuMemSetAccess` | 视觉模型没设 `--image-max-tokens`：图片 token = (宽/32)×(高/32)，一张 12MP 手机照片 ≈ 11,700 token | 设 `--image-max-tokens 1024 --image-min-tokens 1024`（Qwen-VL 最低要求就是 1024），任意分辨率都安全。量法见 [`scripts/vision_probe.py`](./scripts/vision_probe.py) / §3I |
 | 视觉请求后显存余量突然少 ~250 MiB 且不释放 | 视觉图的 CUDA graph 缓存 | 预算按「视觉塔 1,108 MiB（权重 860 + 图缓存 248）」留，别按权重算 |
 | `--spec-draft-n-ubatch` 调小没再省显存 | 已到地板（实测 64 → 14,976、32 → 14,958，差 18 MiB） | 停在 64；剩下只能减 ctx / 降 KV / 加 `n-cpu-moe` |
-| MTP 开了但 decode 不快，甚至不如 n-max 小 | MoE 带宽受限时每多验一个草稿 token 就多一次 CPU 专家前向 | **MoE 取 `n-max 2`**（实测 1→53.1 / 2→57.4 / 3→56.1 / 4→55.4）；dense 才 3–4 |
+| MTP 开了但 decode 不快，甚至不如 n-max 小 | MoE 带宽受限时每多验一个草稿 token 就多一次 CPU 专家前向（Qwen3.6 Q8_K_XL 8K 工作点：1→53.1 / 2→57.4 / 3→56.1 / 4→55.4） | **Qwen3.6 MoE 取 `n-max 2`**、dense 3–4；**Qwen4 UD3.5 取 4**（12-31 b13810：mtp3 +7.2%@45K、mtp4 再 +5% 且 190K +12.2） |
 | 配了 `--spec-type draft-dspark` 报缺草稿 / 完全不生效 | DSpark / DFlash / DFlash2 / Eagle3 / LiliCorr **都要配套 sidecar 草稿模型**；只有 `draft-mtp` 用模型自带预测头 | 查本地有没有配套草稿文件；没有就用 `draft-mtp`（§3I） |
 | 空闲一段时间后第一个请求要等 20 多秒 | `--sleep-idle-seconds N` 到点卸载了子实例 | 正常（重载 ≈24 s）；不想等就调大 N 或设 `-1`，代价是常驻 RAM |
 | 换 `--load-mode mmap` 后首字延迟暴涨 | mmap + `-ot`(n-cpu-moe) 会掉 **-73% prefill**（实测 897 → 242 t/s） | 只在极度缺内存时用；否则 `--load-mode none` + sleep-idle |
@@ -1018,6 +1028,8 @@ python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会�
 | 换新 build / 新驱动后「没变快」 | 2.2× 的前提是"显存能空出十几 GiB 专家缓存"，16GB 卡不成立；版本差实测 0–6.5% | 先做 §5.1 余量体检；别用加缓存/加并发去凑 |
 | 长会话跑一段时间后**子实例直接消失**，日志 `CUDA error: out of memory` + `in function ggml_cuda_copy_tensor_n ... cudaStreamSynchronize`，Router 报 `exited with status -1073740791` | **不是显存不够，是主机提交（commit）越线**。llama.cpp 保存 slot 状态用钉住的主机页，走的是提交；默认预算 `--cache-ram 8192` + `--ctx-checkpoints 32×68 MiB ≈ 10.1 GiB`，远大于实际余量。`-1073740791`(0xC0000409) = fail-fast abort，**Router 不会自动重拉** | 先跑 [`scripts/commit_probe.py`](./scripts/commit_probe.py) 看提交余量；把 `--cache-ram 1024` + `--ctx-checkpoints 8`（预算降到 1.55 GiB）。**别去降 `n-cpu-moe`**（卸载专家反而更吃提交）。见 §5.8 |
 | 显存明明还剩 1 GiB 多，服务却 OOM | 同上：OOM 的错误位置决定了它是不是显存问题 —— `ggml_cuda_copy_tensor_n` / `cudaStreamSynchronize` 是主机提交，`cuMemSetAccess` / `failed to allocate` 才是显存 | 按错误函数分流排查（§5.8 四条不变量第 4 条） |
+| Qwen4 长会话衰减到 ~60 t/s | ① 上下文增长（45K→100K -13%）+ 缓存驱逐风暴（cache-ram 4096 被 3.4 GiB 条目挤爆，wall 400-500s）+ MTP 长上下文失效（mtp3 190K 零增益） | 冠军 n32+mtp4 = 85.6@190K（+43%）；定期 /compact；cache-ram 8192（治 TTFT，未实测）→ 指南 §3.8 |
+| ini 手改后被「同步启动器」覆盖 | `models-config.ini` 是 `preset-overrides.json` 的生成物（update_launchers.py render），面板同步重渲染 | 改参数走 preset `params` + `tuning.measured_realctx` append（derive 保留现值）；用 `router_args_probe.ps1` 核实渲染结果 → §5.6 |
 | `--cache-ram` 设成 0 后提交确实降了，但每轮都要等很久 | 0 = 关闭 prompt cache，同前缀下一步**整段重算**（实测 64,088 token × 76 s） | 回到 1024；长会话一条状态 ≈ 862 MiB，1024 刚好装得下 |
 | `--ctx-checkpoints` 和 `--swa-checkpoints` 到底哪个生效 | **同一个选项的别名**（`-ctxcp, --ctx-checkpoints, --swa-checkpoints N`），Router 渲染时会选最后一个别名 | 两个都能写；ini 里看到哪个都等价，不用两处都改 |
 | 有一堆小模型也报「主机侧预算偏大」 | 它们没设 `cache-ram`/检查点，吃的是**默认 8192/32 = 10.1 GiB** | 逐个设 1024/8（小模型一条会话状态只有几十 MiB，1024 绰绰有余）；用 `commit_probe.py --budget` 复核 |
@@ -1099,6 +1111,9 @@ python scripts\commit_probe.py --sample 120 --interval 0.5         # 跑长会�
        `LICENSE`、`references/`、`scripts/`（见 `references/INDEX.md` §7「发布边界」）
 - [ ] 4. **同步插件随包载荷**：把改动过的载荷文件复制到 `plugin/packages/llamacpp/skill/`（逐字节一致），
        在 `plugin/` 下运行 `node tools/check-workspace.mjs`（W010 无本机绝对路径 + W012 逐字节校验）
+   （2026-12-31 注：本仓库（dsh-llamacpp 私有融合版）无 `plugin/` 子树；第 4/5/7 步在公开仓库
+   `<plugin-repo>/plugin/packages/llamacpp/skill/` 执行（`<plugin-repo>` = 公开技能仓库根，见 INDEX §5B）。
+   载荷共四份副本：公开仓库根 / 公开仓库 plugin/skill / `dsh-llamacpp\skill` / `.agents`，须逐字节一致）
 - [ ] 5. **验证插件侧**：`pnpm -r test`、`node tools/cleanroom-smoke.mjs`；需要发布时
        `node tools/pack-release.mjs --out <dir>` 生成三包 tarball 与 `release-manifest.json`；
        版本矩阵见 `plugin/packages/llamacpp/README.md`（`skillVersion` 取本文件头部）

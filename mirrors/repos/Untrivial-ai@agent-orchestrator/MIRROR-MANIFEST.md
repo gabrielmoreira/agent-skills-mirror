@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 20 followed patterns, 100 file(s) materialized.
+Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 21 followed patterns, 101 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 20 followed
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 20 |
-| Files         | 100 |
+| Followed pats | 21 |
+| Files         | 101 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,6 +62,7 @@ Mirror of `Untrivial-ai/agent-orchestrator` — 26 default patterns, 20 followed
 - `README.md`
 - `docs/development.md`
 - `.github/pull_request_template.md`
+- `CODE_OF_CONDUCT.md`
 - `translations/README.zh-CN.md`
 - `translations/README.ja.md`
 - `translations/README.ko.md`
@@ -159,25 +160,26 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 79 | ✓ | [`packages/product-ui/README.md`](packages/product-ui/README.md) |
 | 80 | ✓ | [`test/cli/README.md`](test/cli/README.md) |
 | 81 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 82 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 83 | → | [`DESIGN.md`](DESIGN.md) |
-| 84 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 85 | → | [`docs/backend-code-structure.md`](docs/backend-code-structure.md) |
-| 86 | → | [`docs/cli/README.md`](docs/cli/README.md) |
-| 87 | → | [`docs/development.md`](docs/development.md) |
-| 88 | → | [`docs/documentation-map.md`](docs/documentation-map.md) |
-| 89 | → | [`docs/README.md`](docs/README.md) |
-| 90 | → | [`docs/self-hosted-remote.md`](docs/self-hosted-remote.md) |
-| 91 | → | [`docs/STATUS.md`](docs/STATUS.md) |
-| 92 | → | [`docs/telemetry.md`](docs/telemetry.md) |
-| 93 | → | [`README.md`](README.md) |
-| 94 | → | [`translations/README.de.md`](translations/README.de.md) |
-| 95 | → | [`translations/README.es.md`](translations/README.es.md) |
-| 96 | → | [`translations/README.fr.md`](translations/README.fr.md) |
-| 97 | → | [`translations/README.ja.md`](translations/README.ja.md) |
-| 98 | → | [`translations/README.ko.md`](translations/README.ko.md) |
-| 99 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
-| 100 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
+| 82 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 83 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 84 | → | [`DESIGN.md`](DESIGN.md) |
+| 85 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 86 | → | [`docs/backend-code-structure.md`](docs/backend-code-structure.md) |
+| 87 | → | [`docs/cli/README.md`](docs/cli/README.md) |
+| 88 | → | [`docs/development.md`](docs/development.md) |
+| 89 | → | [`docs/documentation-map.md`](docs/documentation-map.md) |
+| 90 | → | [`docs/README.md`](docs/README.md) |
+| 91 | → | [`docs/self-hosted-remote.md`](docs/self-hosted-remote.md) |
+| 92 | → | [`docs/STATUS.md`](docs/STATUS.md) |
+| 93 | → | [`docs/telemetry.md`](docs/telemetry.md) |
+| 94 | → | [`README.md`](README.md) |
+| 95 | → | [`translations/README.de.md`](translations/README.de.md) |
+| 96 | → | [`translations/README.es.md`](translations/README.es.md) |
+| 97 | → | [`translations/README.fr.md`](translations/README.fr.md) |
+| 98 | → | [`translations/README.ja.md`](translations/README.ja.md) |
+| 99 | → | [`translations/README.ko.md`](translations/README.ko.md) |
+| 100 | → | [`translations/README.pt-BR.md`](translations/README.pt-BR.md) |
+| 101 | → | [`translations/README.zh-CN.md`](translations/README.zh-CN.md) |
 
 ---
 

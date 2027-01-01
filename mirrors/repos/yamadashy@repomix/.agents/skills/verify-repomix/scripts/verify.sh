@@ -114,6 +114,13 @@ function makeView() { return class extends Base {
   item = 1;
 } }
 { class Local { left; } } { class Local { right; } }
+export function* ids(): Generator<number> { yield 42; }
+export class Page
+  extends Base
+  implements OnInit,
+    OnDestroy {
+  run() {}
+}
 const double = function (n: number) { return n * 2; };
 export default (n: number) => double(n);
 EOF
@@ -500,11 +507,18 @@ cmd_doctor() {
 }
 
 # One CLI case: name, expected exit code, stdin file ('-' for none), then repomix args.
-# Writes <name>.out (packed output), <name>.log (stdout+stderr) and <name>.exit.
+# Writes <name>.out (packed output), <name>.log (diagnostics) and <name>.exit.
 run_case() {
   local name="$1" want="$2" stdin="$3"; shift 3
   local out="$EVID/$name.out" code=0
-  if [ "$name" = split-output ]; then
+  if [ "$name" = stdout-warnings ]; then
+    (cd "$VERIFY_RUN/sample" && node "$ROOT/bin/repomix.cjs" "$@") >"$out" 2>"$EVID/$name.log" </dev/null || code=$?
+  elif [[ "$name" = quiet-* ]]; then
+    (cd "$VERIFY_RUN/sample" && node "$ROOT/bin/repomix.cjs" "$@" -o "$out") >"$EVID/$name.stdout" 2>"$EVID/$name.log" </dev/null || code=$?
+    if [[ "$label" = head || "$name" = quiet-warnings ]] && [ -s "$EVID/$name.stdout" ]; then
+      echo "  CHECK FAILED $name wrote to stdout"; FAILS=$((FAILS + 1))
+    fi
+  elif [ "$name" = split-output ]; then
     # #1921: write inside a fresh input directory with a part left over from a previous pack.
     local split
     split="$(mktemp -d "$TMPDIR/split.XXXXXX")"
@@ -557,15 +571,59 @@ cmd_cli() {
   rm -rf "$EVID" && mkdir -p "$EVID"
   printf 'src/app.ts\nREADME.md\n' >"$VERIFY_RUN/stdin-paths.txt"
   printf 'literal/{a,b}.ts\nliteral/q?.ts\nliteral/x[1]\n' >"$VERIFY_RUN/stdin-literal.txt"
+  # Processor shells cannot see node(). Expand the quoted variable in the
+  # shell that runs the processor so spaces in the resolved path are safe.
+  export VERIFY_NODE="$NODE"
+  local nodeRef
+  nodeRef="$(node -p 'process.platform === "win32" ? "%VERIFY_NODE%" : "$VERIFY_NODE"')"
   # Config file kept outside the sample so the other cases run with no config at all.
-  printf '{"output":{"style":"markdown","headerText":"verify-marker: config"},"ignore":{"customPatterns":["docs/**"]}}\n' \
-    >"$VERIFY_RUN/verify.config.json"
+  cat >"$VERIFY_RUN/verify.config.json" <<EOF
+{
+  "input":{"processors":[{"pattern":"README.md","command":"\"$nodeRef\" ../verify-processor.cjs {file} https://verify-user@example.invalid/x?token=verify-value"}]},
+  "output":{"style":"markdown","headerText":"verify-marker: config"},
+  "ignore":{"customPatterns":["docs/**"]}
+}
+EOF
+  # Only the logs should mask the argument. The processor gets the original URL.
+  cat >"$VERIFY_RUN/verify-processor.cjs" <<'EOF'
+if (process.argv[3] !== 'https://verify-user@example.invalid/x?token=verify-value') process.exit(3);
+process.stdout.write(require('node:fs').readFileSync(process.argv[2]));
+EOF
   run_case xml              0 - --style xml
   run_case markdown         0 - --style markdown
   run_case json             0 - --style json
   run_case plain            0 - --style plain
   run_case parsable-lines   0 - --style xml --parsable-style --output-show-line-numbers
   run_case split-output     0 - --split-output 1mb
+  # Echo the input to stderr before failing. Only the pack should contain the source.
+  cat >"$VERIFY_RUN/processor.config.json" <<EOF
+{"input":{"processors":[{"pattern":"src/app.ts","onError":"skip","command":"\"$nodeRef\" -e \"process.stderr.write(require('fs').readFileSync(process.argv[1])); process.exitCode = 3\" {file}"}]}}
+EOF
+  # A missing grammar forces a real worker warning. The two fake keys trigger the CLI count.
+  REPOMIX_WASM_DIR="$VERIFY_RUN/missing-wasm" run_case stdout-warnings 0 - \
+    --stdout --style json --compress --include 'src/app.ts,config/**' -c "$VERIFY_RUN/processor.config.json"
+  REPOMIX_WASM_DIR="$VERIFY_RUN/missing-wasm" run_case quiet-warnings 0 - \
+    --quiet --style json --compress --include 'src/app.ts,config/**' -c "$VERIFY_RUN/processor.config.json"
+  local name
+  for name in stdout-warnings quiet-warnings; do
+    expect "$name" has 'this.count += 1'
+    if [ "$label" = head ]; then
+      expect "$name" once 'File processor for "src/app.ts" failed (exit code 3), using original content' log
+      expect "$name" lacks 'process.exitCode' log
+      expect "$name" lacks 'this.count += 1' log
+      expect "$name" once 'Failed to compress src/app.ts, using uncompressed content' log
+      expect "$name" once '2 suspicious file(s) were excluded from the output.' log
+    fi
+  done
+  # An unanswered question still renders and fails, even with quiet logging.
+  run_case quiet-init       1 - --quiet --init
+  run_case quiet-skill      1 - --quiet --skill-generate
+  if [ "$label" = head ]; then
+    expect quiet-init has 'Welcome to Repomix' log
+    expect quiet-init has 'Input ended before you answered' log
+    expect quiet-skill has 'Personal Skills' log
+    expect quiet-skill has 'Input ended before you answered' log
+  fi
   run_case compress         0 - --compress
   run_case flow-stripped    0 - --include src/flow.js --remove-comments --compress
   run_case remove-comments  0 - --remove-comments --remove-empty-lines
@@ -583,7 +641,7 @@ cmd_cli() {
   run_case git-logs-diffs   0 - --include-logs --include-logs-count 5 --include-diffs
   run_case git-large-diff   0 - ../large-diff --include small.txt --include-diffs
   run_case no-security      0 - --no-security-check
-  run_case config           0 - -c "$VERIFY_RUN/verify.config.json"
+  run_case config           0 - --verbose -c "$VERIFY_RUN/verify.config.json"
   run_case token-budget     1 - --token-budget 10
   # A relative config stops remote mode after the options trace and before any clone.
   run_case remote-redact    1 - --verbose --remote 'https://example.invalid/o/r?%74oken=verify-value&ref=main' -c relative.json
@@ -660,11 +718,13 @@ cmd_cli() {
     run_case remote 0 - --remote https://github.com/octocat/Hello-World --style markdown
     expect remote has '## File: README'
   fi
-  if node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$EVID/json.out" 2>/dev/null; then
-    echo "  check json             parses as JSON"
-  else
-    echo "  CHECK FAILED json      does not parse as JSON"; FAILS=$((FAILS + 1))
-  fi
+  for name in json stdout-warnings quiet-warnings; do
+    if node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$EVID/$name.out" 2>/dev/null; then
+      echo "  check $name parses as JSON"
+    else
+      echo "  CHECK FAILED $name does not parse as JSON"; FAILS=$((FAILS + 1))
+    fi
+  done
   expect xml             has   '<file path="src/app.ts">'
   expect markdown        has   '## File: src/app.ts'
   expect xml             lacks 'ignored by .gitignore'
@@ -709,6 +769,10 @@ cmd_cli() {
     expect compress        has   'firstId = 1'
     expect compress        has   'function makeView()'
     expect compress        twice 'class Local'
+    expect compress        once  'export function* ids(): Generator<number>'
+    expect compress        lacks 'yield 42;'
+    expect compress        once  'implements OnInit,'
+    expect compress        once  'OnDestroy'
     expect compress        has   'exports["x-y"] = function(x)'
     expect compress        has   '[Symbol.iterator]()'
     expect compress        has   "'test implements'()"
@@ -789,6 +853,12 @@ cmd_cli() {
   expect config          has   'verify-marker: config'
   expect config          has   '## File: src/app.ts'
   expect config          lacks 'verify-marker: guide'
+  expect config          has   'verify-marker: second commit'
+  if [ "$label" = head ]; then
+    expect config has "README.md → \"$nodeRef\" ../verify-processor.cjs {file} https://***@example.invalid/x?token=***" log
+    expect config lacks 'verify-user' log
+    expect config lacks 'verify-value' log
+  fi
   expect xml             lacks 'verify-marker: npm-debug'
   expect xml             lacks 'verify-marker: old-output'
   expect xml             lacks 'verify-marker: nested-draft'

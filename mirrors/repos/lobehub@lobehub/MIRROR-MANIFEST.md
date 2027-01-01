@@ -7,7 +7,7 @@ ref: canary
 
 # Mirror Manifest
 
-Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 528 file(s) materialized.
+Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 527 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `lobehub/lobehub` — 26 default patterns, 4 followed patterns, 528 fi
 | Ref           | `canary` |
 | Default pats  | 26 |
 | Followed pats | 4 |
-| Files         | 528 |
+| Files         | 527 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -535,61 +535,60 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 471 | ✓ | [`apps/desktop/README.zh-CN.md`](apps/desktop/README.zh-CN.md) |
 | 472 | ✓ | [`apps/desktop/scripts/core-ota-test/README.md`](apps/desktop/scripts/core-ota-test/README.md) |
 | 473 | ✓ | [`apps/desktop/scripts/update-test/README.md`](apps/desktop/scripts/update-test/README.md) |
-| 474 | ✓ | [`apps/remote-control-win/README.md`](apps/remote-control-win/README.md) |
-| 475 | ✓ | [`apps/server/src/routers/lambda/__tests__/integration/README.md`](apps/server/src/routers/lambda/__tests__/integration/README.md) |
-| 476 | ✓ | [`apps/server/src/services/agentEvalDatasetPackage/README.md`](apps/server/src/services/agentEvalDatasetPackage/README.md) |
-| 477 | ✓ | [`apps/server/src/services/agentEvalMemory/README.md`](apps/server/src/services/agentEvalMemory/README.md) |
-| 478 | ✓ | [`apps/server/src/services/email/README.md`](apps/server/src/services/email/README.md) |
-| 479 | ✓ | [`apps/server/src/services/goal/supervisor/README.md`](apps/server/src/services/goal/supervisor/README.md) |
-| 480 | ✓ | [`apps/server/src/services/redis/README.md`](apps/server/src/services/redis/README.md) |
-| 481 | ✓ | [`apps/stream-mac/README.md`](apps/stream-mac/README.md) |
-| 482 | ✓ | [`e2e/CLAUDE.md`](e2e/CLAUDE.md) |
-| 483 | ✓ | [`e2e/fixtures/mcpApps/README.md`](e2e/fixtures/mcpApps/README.md) |
-| 484 | ✓ | [`e2e/README.md`](e2e/README.md) |
-| 485 | ✓ | [`e2e/src/features/page/README.md`](e2e/src/features/page/README.md) |
-| 486 | ✓ | [`GEMINI.md`](GEMINI.md) |
-| 487 | ✓ | [`go/internal/agentgateway/README.md`](go/internal/agentgateway/README.md) |
-| 488 | ✓ | [`go/internal/agentruntime/README.md`](go/internal/agentruntime/README.md) |
-| 489 | ✓ | [`go/internal/parity/README.md`](go/internal/parity/README.md) |
-| 490 | ✓ | [`go/README.md`](go/README.md) |
-| 491 | ✓ | [`packages/achaos/README.md`](packages/achaos/README.md) |
-| 492 | ✓ | [`packages/agent-mock/README.md`](packages/agent-mock/README.md) |
-| 493 | ✓ | [`packages/agent-signal/README.md`](packages/agent-signal/README.md) |
-| 494 | ✓ | [`packages/alint/README.md`](packages/alint/README.md) |
-| 495 | ✓ | [`packages/builtin-agents/src/agents/page-agent/README.md`](packages/builtin-agents/src/agents/page-agent/README.md) |
-| 496 | ✓ | [`packages/builtin-tool-auv/README.md`](packages/builtin-tool-auv/README.md) |
-| 497 | ✓ | [`packages/database/src/repositories/ftsSearchDocument/migration/README.md`](packages/database/src/repositories/ftsSearchDocument/migration/README.md) |
-| 498 | ✓ | [`packages/electron-client-ipc/README.md`](packages/electron-client-ipc/README.md) |
-| 499 | ✓ | [`packages/electron-client-ipc/README.zh-CN.md`](packages/electron-client-ipc/README.zh-CN.md) |
-| 500 | ✓ | [`packages/electron-mac-keychain/README.md`](packages/electron-mac-keychain/README.md) |
-| 501 | ✓ | [`packages/electron-mac-notifications/README.md`](packages/electron-mac-notifications/README.md) |
-| 502 | ✓ | [`packages/electron-mac-permission-guide/README.md`](packages/electron-mac-permission-guide/README.md) |
-| 503 | ✓ | [`packages/electron-mac-sidebar-glass/README.md`](packages/electron-mac-sidebar-glass/README.md) |
-| 504 | ✓ | [`packages/electron-mac-stream/README.md`](packages/electron-mac-stream/README.md) |
-| 505 | ✓ | [`packages/electron-server-ipc/README.md`](packages/electron-server-ipc/README.md) |
-| 506 | ✓ | [`packages/electron-server-ipc/README.zh-CN.md`](packages/electron-server-ipc/README.zh-CN.md) |
-| 507 | ✓ | [`packages/electron-win-stream/README.md`](packages/electron-win-stream/README.md) |
-| 508 | ✓ | [`packages/file-loaders/README.md`](packages/file-loaders/README.md) |
-| 509 | ✓ | [`packages/file-loaders/README.zh-CN.md`](packages/file-loaders/README.zh-CN.md) |
-| 510 | ✓ | [`packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md`](packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md) |
-| 511 | ✓ | [`packages/i18n-extractor/README.md`](packages/i18n-extractor/README.md) |
-| 512 | ✓ | [`packages/mac-media/README.md`](packages/mac-media/README.md) |
-| 513 | ✓ | [`packages/mcp-elicitation/README.md`](packages/mcp-elicitation/README.md) |
-| 514 | ✓ | [`packages/memory-user-memory/benchmarks/locomo/README.md`](packages/memory-user-memory/benchmarks/locomo/README.md) |
-| 515 | ✓ | [`packages/openapi/README.md`](packages/openapi/README.md) |
-| 516 | ✓ | [`packages/prompts/README.md`](packages/prompts/README.md) |
-| 517 | ✓ | [`packages/sdk/examples/README.md`](packages/sdk/examples/README.md) |
-| 518 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
-| 519 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
-| 520 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
-| 521 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
-| 522 | ✓ | [`python/lobehub/README.md`](python/lobehub/README.md) |
-| 523 | ✓ | [`scripts/a2ui-inline-eval/README.md`](scripts/a2ui-inline-eval/README.md) |
-| 524 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
-| 525 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
-| 526 | → | [`DESIGN.md`](DESIGN.md) |
-| 527 | → | [`README.md`](README.md) |
-| 528 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 474 | ✓ | [`apps/server/src/routers/lambda/__tests__/integration/README.md`](apps/server/src/routers/lambda/__tests__/integration/README.md) |
+| 475 | ✓ | [`apps/server/src/services/agentEvalDatasetPackage/README.md`](apps/server/src/services/agentEvalDatasetPackage/README.md) |
+| 476 | ✓ | [`apps/server/src/services/agentEvalMemory/README.md`](apps/server/src/services/agentEvalMemory/README.md) |
+| 477 | ✓ | [`apps/server/src/services/email/README.md`](apps/server/src/services/email/README.md) |
+| 478 | ✓ | [`apps/server/src/services/goal/supervisor/README.md`](apps/server/src/services/goal/supervisor/README.md) |
+| 479 | ✓ | [`apps/server/src/services/redis/README.md`](apps/server/src/services/redis/README.md) |
+| 480 | ✓ | [`apps/stream-mac/README.md`](apps/stream-mac/README.md) |
+| 481 | ✓ | [`e2e/CLAUDE.md`](e2e/CLAUDE.md) |
+| 482 | ✓ | [`e2e/fixtures/mcpApps/README.md`](e2e/fixtures/mcpApps/README.md) |
+| 483 | ✓ | [`e2e/README.md`](e2e/README.md) |
+| 484 | ✓ | [`e2e/src/features/page/README.md`](e2e/src/features/page/README.md) |
+| 485 | ✓ | [`GEMINI.md`](GEMINI.md) |
+| 486 | ✓ | [`go/internal/agentgateway/README.md`](go/internal/agentgateway/README.md) |
+| 487 | ✓ | [`go/internal/agentruntime/README.md`](go/internal/agentruntime/README.md) |
+| 488 | ✓ | [`go/internal/parity/README.md`](go/internal/parity/README.md) |
+| 489 | ✓ | [`go/README.md`](go/README.md) |
+| 490 | ✓ | [`packages/achaos/README.md`](packages/achaos/README.md) |
+| 491 | ✓ | [`packages/agent-mock/README.md`](packages/agent-mock/README.md) |
+| 492 | ✓ | [`packages/agent-signal/README.md`](packages/agent-signal/README.md) |
+| 493 | ✓ | [`packages/alint/README.md`](packages/alint/README.md) |
+| 494 | ✓ | [`packages/builtin-agents/src/agents/page-agent/README.md`](packages/builtin-agents/src/agents/page-agent/README.md) |
+| 495 | ✓ | [`packages/builtin-tool-auv/README.md`](packages/builtin-tool-auv/README.md) |
+| 496 | ✓ | [`packages/database/src/repositories/ftsSearchDocument/migration/README.md`](packages/database/src/repositories/ftsSearchDocument/migration/README.md) |
+| 497 | ✓ | [`packages/electron-client-ipc/README.md`](packages/electron-client-ipc/README.md) |
+| 498 | ✓ | [`packages/electron-client-ipc/README.zh-CN.md`](packages/electron-client-ipc/README.zh-CN.md) |
+| 499 | ✓ | [`packages/electron-mac-keychain/README.md`](packages/electron-mac-keychain/README.md) |
+| 500 | ✓ | [`packages/electron-mac-notifications/README.md`](packages/electron-mac-notifications/README.md) |
+| 501 | ✓ | [`packages/electron-mac-permission-guide/README.md`](packages/electron-mac-permission-guide/README.md) |
+| 502 | ✓ | [`packages/electron-mac-sidebar-glass/README.md`](packages/electron-mac-sidebar-glass/README.md) |
+| 503 | ✓ | [`packages/electron-mac-stream/README.md`](packages/electron-mac-stream/README.md) |
+| 504 | ✓ | [`packages/electron-server-ipc/README.md`](packages/electron-server-ipc/README.md) |
+| 505 | ✓ | [`packages/electron-server-ipc/README.zh-CN.md`](packages/electron-server-ipc/README.zh-CN.md) |
+| 506 | ✓ | [`packages/electron-win-stream/README.md`](packages/electron-win-stream/README.md) |
+| 507 | ✓ | [`packages/file-loaders/README.md`](packages/file-loaders/README.md) |
+| 508 | ✓ | [`packages/file-loaders/README.zh-CN.md`](packages/file-loaders/README.zh-CN.md) |
+| 509 | ✓ | [`packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md`](packages/heterogeneous-agents/src/adapters/codex/appServer/protocol/README.md) |
+| 510 | ✓ | [`packages/i18n-extractor/README.md`](packages/i18n-extractor/README.md) |
+| 511 | ✓ | [`packages/mac-media/README.md`](packages/mac-media/README.md) |
+| 512 | ✓ | [`packages/mcp-elicitation/README.md`](packages/mcp-elicitation/README.md) |
+| 513 | ✓ | [`packages/memory-user-memory/benchmarks/locomo/README.md`](packages/memory-user-memory/benchmarks/locomo/README.md) |
+| 514 | ✓ | [`packages/openapi/README.md`](packages/openapi/README.md) |
+| 515 | ✓ | [`packages/prompts/README.md`](packages/prompts/README.md) |
+| 516 | ✓ | [`packages/sdk/examples/README.md`](packages/sdk/examples/README.md) |
+| 517 | ✓ | [`packages/sdk/README.md`](packages/sdk/README.md) |
+| 518 | ✓ | [`packages/secret-channel/README.md`](packages/secret-channel/README.md) |
+| 519 | ✓ | [`packages/web-crawler/README.md`](packages/web-crawler/README.md) |
+| 520 | ✓ | [`packages/web-crawler/README.zh-CN.md`](packages/web-crawler/README.zh-CN.md) |
+| 521 | ✓ | [`python/lobehub/README.md`](python/lobehub/README.md) |
+| 522 | ✓ | [`scripts/a2ui-inline-eval/README.md`](scripts/a2ui-inline-eval/README.md) |
+| 523 | ✓ | [`src/features/CommandMenu/README.md`](src/features/CommandMenu/README.md) |
+| 524 | → | [`DESIGN.dark.md`](DESIGN.dark.md) |
+| 525 | → | [`DESIGN.md`](DESIGN.md) |
+| 526 | → | [`README.md`](README.md) |
+| 527 | → | [`README.zh-CN.md`](README.zh-CN.md) |
 
 ---
 

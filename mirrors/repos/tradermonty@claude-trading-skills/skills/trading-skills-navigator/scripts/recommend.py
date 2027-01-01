@@ -25,7 +25,7 @@ import argparse
 import json
 import re
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -499,6 +499,7 @@ class Persona:
     rationale: str = ""
     require_groups: tuple[tuple[str, ...], ...] = ()
     exclude_terms: tuple[str, ...] = ()
+    standalone_skill: str | None = None
 
     def matches(self, q: str, raw: str | None = None) -> bool:
         if self.name == "dividend-long-term-investor" and "my portfolio" in q:
@@ -520,6 +521,84 @@ class Persona:
         if any(term in q for term in self.exclude_terms):
             return False
         return True
+
+
+_SHADOW_MONITORING_TERMS = (
+    "research-shadow-monitoring",
+    "shadow monitoring",
+    "shadow observation",
+    "forward test monitoring",
+    "forward-test monitoring",
+    "monitor my forward test",
+    "monitor a forward test",
+    "シャドー観測",
+    "シャドウ観測",
+    "フォワードテストの観測",
+    "フォワードテストの監視",
+)
+
+_SEQUENCE_TERMS = (
+    "research-sequence-runner",
+    "research sequence",
+    "resume a research",
+    "resume my research",
+    "resume an overnight study",
+    "resume my overnight study",
+    "resume a strategy study",
+    "resume interrupted research",
+    "研究シーケンス",
+    "戦略研究を再開",
+    "中断した研究を再開",
+    "検証を途中から再開",
+    "夜間の戦略検証を再開",
+)
+
+_AI_JUDGMENT_TERMS = (
+    "ai-judgment-backtester",
+    "ai judgment backtester",
+    "backtest ai judgment",
+    "backtest jev judgment",
+    "ai判定をバックテスト",
+    "ai判定のバックテスト",
+    "jevの判定をバックテスト",
+    "jev判定をバックテスト",
+    "jev判定のバックテスト",
+)
+
+_GENETIC_SEARCH_TERMS = (
+    "genetic-strategy-search",
+    "genetic strategy search",
+    "genetic search",
+    "genetic algorithm",
+    "genetic and random search",
+    "genetic vs random search",
+    "genetic vs. random search",
+    "genetic versus random search",
+    "rule evolution",
+    "evolving rules",
+    "evolve trading rules",
+    "evolve daily rules",
+    "遺伝的アルゴリズム",
+    "遺伝的探索",
+)
+
+_TRADE_MONITOR_TERMS = (
+    "trade-signal-monitor",
+    "trade signal monitor",
+    "intraday watchlist changes",
+    "監視銘柄の候補の変化",
+    "監視リストで候補の変化",
+    "日中の候補の期限切れ",
+)
+
+_SIGNAL_LIBRARY_TERMS = (
+    "strategy-signal-library",
+    "strategy signal library",
+    "point-in-time signal",
+    "point in time signal",
+    "判断時点のシグナル",
+    "日足のシグナルを検証",
+)
 
 
 PERSONAS: tuple[Persona, ...] = (
@@ -559,6 +638,12 @@ PERSONAS: tuple[Persona, ...] = (
     Persona(
         name="strategy-researcher",
         any_terms=(
+            *_SHADOW_MONITORING_TERMS,
+            *_SEQUENCE_TERMS,
+            *_AI_JUDGMENT_TERMS,
+            *_GENETIC_SEARCH_TERMS,
+            *_TRADE_MONITOR_TERMS,
+            *_SIGNAL_LIBRARY_TERMS,
             "backtest",
             "back-test",
             "back test",
@@ -1791,6 +1876,15 @@ def _build_sizing_gap(
     return suggested, note
 
 
+def _gap_skillset(
+    matched: Persona | None, category: str, skillsets: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    # The research bundle serves a different workflow.
+    if matched is not None and matched.standalone_skill:
+        return _skillset(category, frozenset(), {})
+    return _skillset(category, frozenset(skillsets), skillsets)
+
+
 def _build_honest_gap_suggestions(
     matched: Persona | None,
     gap_category: str,
@@ -1801,6 +1895,40 @@ def _build_honest_gap_suggestions(
 ) -> tuple[list[dict[str, str]], str]:
     if matched is not None and matched.name == "position-sizing-calculator":
         return _build_sizing_gap(norm, skills_by_id, rationale)
+    if matched is not None and matched.standalone_skill:
+        skill = skills_by_id.get(matched.standalone_skill)
+        if not skill or skill["status"] == "deprecated":
+            return [], f"{matched.standalone_skill} is unavailable in the loaded metadata."
+        if matched.standalone_skill == "research-sequence-runner":
+            return [_skill_suggestion(skill)], (
+                "Use research-sequence-runner with the backtesting bundle and an existing "
+                "research journal. Check status before resuming. Final holdout access requires "
+                "explicit release of one frozen request. No observation or trading starts."
+            )
+        if matched.standalone_skill == "trade-signal-monitor":
+            return [_skill_suggestion(skill)], (
+                "Use trade-signal-monitor with intraday snapshots and ranked or rules-only "
+                "decisions. It tracks arrivals and expiry offline for human review. "
+                "It sends no live alerts or orders."
+            )
+        if matched.standalone_skill == "ai-judgment-backtester":
+            return [_skill_suggestion(skill)], (
+                "Use ai-judgment-backtester offline to compare recorded AI judgments with "
+                "the original rules and a feature-only ranking. Keep costs, capital and "
+                "execution rules fixed. Report missing observations separately."
+            )
+        if matched.standalone_skill == "genetic-strategy-search":
+            return [_skill_suggestion(skill)], (
+                "Use genetic-strategy-search to compare rule evolution with random search "
+                "on the same trial budget. Install strategy-signal-library alongside it for "
+                "planning. Supply daily conditions, costs, dates, seeds and limits. Keep the "
+                "final holdout outside this offline search."
+            )
+        return [_skill_suggestion(skill)], (
+            "Use strategy-signal-library directly for offline research. Supply blueprint "
+            "features, daily OHLCV, a session calendar, decision times and conditions. "
+            "It explains historical observations without an API key and does not execute a backtest."
+        )
     suggested = sorted(
         (
             _skill_suggestion(s)
@@ -1853,6 +1981,68 @@ def _wants_saved_positions_input(norm: str) -> bool:
     return any(re.search(pat, text) for pat in _JSON_SOURCE_PATTERNS)
 
 
+def _research_goal(persona: Persona, norm: str) -> tuple[Persona, str | None]:
+    """Prioritize forward observation, then rule search, then signal checks."""
+    if any(term in norm for term in _SHADOW_MONITORING_TERMS):
+        return replace(
+            persona,
+            primary="research-shadow-monitoring",
+            rationale="compare recorded sessions with a registered forward test plan",
+        ), (
+            "Formal observation requires SHADOW_REVIEW_CANDIDATE with no blockers, "
+            "prior human approval and a registered plan. Run scripts/research_shadow.py "
+            "from the repository. This offline review never places or authorizes orders."
+        )
+    if any(term in norm for term in _SEQUENCE_TERMS):
+        return replace(
+            persona,
+            primary=None,
+            gap_category="strategy-research",
+            standalone_skill="research-sequence-runner",
+            rationale="resume offline research with a single final holdout release",
+        ), None
+    if any(term in norm for term in _AI_JUDGMENT_TERMS):
+        return replace(
+            persona,
+            primary=None,
+            gap_category="strategy-research",
+            standalone_skill="ai-judgment-backtester",
+            rationale="compare recorded AI judgments with paired intraday baselines after costs",
+        ), None
+    if any(term in norm for term in _GENETIC_SEARCH_TERMS):
+        return replace(
+            persona,
+            primary=None,
+            gap_category="strategy-research",
+            standalone_skill="genetic-strategy-search",
+            rationale="compare genetic and random searches for daily rules on equal budgets",
+        ), None
+    if any(term in norm for term in _TRADE_MONITOR_TERMS):
+        return replace(
+            persona,
+            primary=None,
+            gap_category="strategy-research",
+            standalone_skill="trade-signal-monitor",
+            rationale="track changes and expiry for intraday review candidates",
+        ), None
+    if any(term in norm for term in _SIGNAL_LIBRARY_TERMS):
+        return replace(
+            persona,
+            primary=None,
+            gap_category="strategy-research",
+            standalone_skill="strategy-signal-library",
+            rationale="evaluate historical conditions at the decision time with a standalone skill",
+        ), None
+    if any(term in norm for term in ("backtest", "back-test", "back test", "バックテスト")):
+        return persona, (
+            "This workflow does not execute a backtest. It evaluates metrics "
+            "computed by a separate backtest tool using historical data. "
+            "No-API path describes this workflow only; it does not verify "
+            "the separate tool's dependencies or data."
+        )
+    return persona, None
+
+
 def recommend(
     query: str,
     metadata: dict[str, Any],
@@ -1890,6 +2080,8 @@ def recommend(
             routing_diagnostics["explanation"] = (
                 f"No-API intent is a constraint; selected goal persona '{substantive.name}'."
             )
+    if matched is not None and matched.name == "strategy-researcher":
+        matched, note = _research_goal(matched, norm)
     local_portfolio_input = (
         matched is not None
         and matched.primary == "core-portfolio-weekly"
@@ -1913,15 +2105,6 @@ def recommend(
         rationale.append(f"matched persona: {matched.name} — {matched.rationale}")
         if matched.no_api:
             no_api = True
-        if matched.name == "strategy-researcher" and any(
-            term in norm for term in ("backtest", "back-test", "back test", "バックテスト")
-        ):
-            note = (
-                "This workflow does not execute a backtest. It evaluates metrics "
-                "computed by a separate backtest tool using historical data. "
-                "No-API path describes this workflow only; it does not verify "
-                "the separate tool's dependencies or data."
-            )
         if matched.gap_category is not None:
             honest_gap = True
             gap_category = matched.gap_category
@@ -1961,7 +2144,7 @@ def recommend(
         suggested, note = _build_honest_gap_suggestions(
             matched, gap_category, norm, metadata, skills_by_id, rationale
         )
-        gap_skillset = _skillset(gap_category, skillset_ids, skillsets_by_id)
+        gap_skillset = _gap_skillset(matched, gap_category, skillsets_by_id)
         operational_roles = _operational_role_map(
             [skill["id"] for skill in suggested], skills_by_id
         )

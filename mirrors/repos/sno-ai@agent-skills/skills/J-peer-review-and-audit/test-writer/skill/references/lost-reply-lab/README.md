@@ -26,6 +26,8 @@ A fourth case verifies existing evidence is not overwritten.
 python3 ack_loss.py effects.jsonl -- python3 your_client.py
 ```
 
+If your client uses an HTTP proxy, include `127.0.0.1` in its `NO_PROXY` list (for example, `NO_PROXY=127.0.0.1`) so requests reach the local fixture directly.
+
 Use the provided ACK_LOSS_URL environment variable as the POST destination, and a fresh ledger filename per run. The server accepts POST /effect with a Content-Length header and a body up to 1 MiB. It persists an effect record and flushes it with fsync before deliberately closing the first connection without sending an HTTP response. Subsequent requests record another effect and receive a generic JSON HTTP 200 acknowledgement. After the child exits, the fixture reads the ledger back, emits ACK_LOSS_RECEIPT (effect count, child exit and ledger path), and returns the child exit status. The ledger records effect ordinals and request body digests, not request contents.
 
 Declare the expected effect and client outcome before running. For a non-idempotent operation with uncertain completion, one observed write plus explicit uncertainty can distinguish correct handling from automatic replay. Zero writes plus exit zero is not evidence of execution. For an idempotent operation, use a destination that implements the real idempotency contract.

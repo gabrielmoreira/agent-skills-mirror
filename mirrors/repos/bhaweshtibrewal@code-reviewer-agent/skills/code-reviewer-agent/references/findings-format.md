@@ -4,6 +4,25 @@
 FILE:LINE | severity | problem | fix
 ```
 
+## Proof
+
+A Critical or a Major carries a fifth part: what shows it. `lint --proof` refuses one without it. An agent that cannot write the
+proof has a question, not a finding.
+
+```text
+src/api/orders.ts:42 | Critical | any customer reads any order | load it with the owner in the query | proof: GET /orders/2 signed in as customer 1 gives 200
+src/jobs/retry.ts:88 | Major | a retried job charges again | pass the job id as the repeat key | proof: the test "same job twice, one charge" fails with 2 charges
+```
+
+| Kind of bug | What counts as proof |
+|---|---|
+| Missing owner check | The request, who sends it and the answer |
+| Double charge or double write | A test that runs it twice, with the count |
+| Race | A test with two calls at once, with the count |
+| Unsafe input | The exact input and where it comes out |
+| Silent fallback | The step that fails and what the user sees |
+| Unsafe migration | The rows or the running code that it breaks |
+
 ## Severity
 
 | Severity | Meaning | Merge rule |

@@ -1,13 +1,13 @@
 # Agent Runtime Engineer Agent
 
-> Agent Runtime Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It makes background jobs, queues, cron jobs, webhooks and always-on AI agent runs wake on the right event, run exactly once, post the right result and stay observable. Free under Apache-2.0.
+> Agent Runtime Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out if a restart makes your customer pay twice, before it happens. Has a kill test that cuts your worker off at every outside call and counts what was posted and charged twice, plus a table of which services accept a repeat key and for how long. Free under Apache-2.0.
 
 Agent Runtime Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engineer-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
@@ -21,14 +21,18 @@ Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engin
 - [README](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [kill_test.py](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/scripts/kill_test.py): script the skill runs
+- [once_worker.py](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/scripts/once_worker.py): script the skill runs
+- [naive_worker.py](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/scripts/naive_worker.py): script the skill runs
+- [who-accepts-a-key.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/who-accepts-a-key.md): reference the skill loads on demand
 - [diagnose-table.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/diagnose-table.md): reference the skill loads on demand
-- [operations-checklist.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/operations-checklist.md): reference the skill loads on demand
 - [run-lifecycle.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/run-lifecycle.md): reference the skill loads on demand
 - [test-matrix.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/test-matrix.md): reference the skill loads on demand
-- [worked-example.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [operations-checklist.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/operations-checklist.md): reference the skill loads on demand
 - [service-mode.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/service-mode.md): reference the skill loads on demand
 - [sandbox-untrusted-code.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/sandbox-untrusted-code.md): reference the skill loads on demand
 - [act-time-checks.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/act-time-checks.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent/blob/main/skills/agent-runtime-engineer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

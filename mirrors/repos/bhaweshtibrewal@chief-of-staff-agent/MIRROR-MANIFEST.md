@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/chief-of-staff-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/chief-of-staff-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/chief-of-staff-agent` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,14 +61,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/chief-of-staff-agent/references/journal-and-handoff.md`](skills/chief-of-staff-agent/references/journal-and-handoff.md) |
-| 4 | ✓ | [`skills/chief-of-staff-agent/references/plan-check-and-brief.md`](skills/chief-of-staff-agent/references/plan-check-and-brief.md) |
-| 5 | ✓ | [`skills/chief-of-staff-agent/references/request-intake.md`](skills/chief-of-staff-agent/references/request-intake.md) |
-| 6 | ✓ | [`skills/chief-of-staff-agent/references/sizing-and-routing.md`](skills/chief-of-staff-agent/references/sizing-and-routing.md) |
-| 7 | ✓ | [`skills/chief-of-staff-agent/references/troubleshooting.md`](skills/chief-of-staff-agent/references/troubleshooting.md) |
-| 8 | ✓ | [`skills/chief-of-staff-agent/references/weekly-exec-review.md`](skills/chief-of-staff-agent/references/weekly-exec-review.md) |
-| 9 | ✓ | [`skills/chief-of-staff-agent/references/worked-example.md`](skills/chief-of-staff-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/chief-of-staff-agent/SKILL.md`](skills/chief-of-staff-agent/SKILL.md) |
+| 3 | ✓ | [`skills/chief-of-staff-agent/references/fit-the-week.md`](skills/chief-of-staff-agent/references/fit-the-week.md) |
+| 4 | ✓ | [`skills/chief-of-staff-agent/references/journal-and-handoff.md`](skills/chief-of-staff-agent/references/journal-and-handoff.md) |
+| 5 | ✓ | [`skills/chief-of-staff-agent/references/plan-check-and-brief.md`](skills/chief-of-staff-agent/references/plan-check-and-brief.md) |
+| 6 | ✓ | [`skills/chief-of-staff-agent/references/request-intake.md`](skills/chief-of-staff-agent/references/request-intake.md) |
+| 7 | ✓ | [`skills/chief-of-staff-agent/references/running-a-team.md`](skills/chief-of-staff-agent/references/running-a-team.md) |
+| 8 | ✓ | [`skills/chief-of-staff-agent/references/sizing-and-routing.md`](skills/chief-of-staff-agent/references/sizing-and-routing.md) |
+| 9 | ✓ | [`skills/chief-of-staff-agent/references/troubleshooting.md`](skills/chief-of-staff-agent/references/troubleshooting.md) |
+| 10 | ✓ | [`skills/chief-of-staff-agent/references/weekly-exec-review.md`](skills/chief-of-staff-agent/references/weekly-exec-review.md) |
+| 11 | ✓ | [`skills/chief-of-staff-agent/references/worked-example-team.md`](skills/chief-of-staff-agent/references/worked-example-team.md) |
+| 12 | ✓ | [`skills/chief-of-staff-agent/references/worked-example.md`](skills/chief-of-staff-agent/references/worked-example.md) |
+| 13 | ✓ | [`skills/chief-of-staff-agent/scripts/fits.py`](skills/chief-of-staff-agent/scripts/fits.py) |
+| 14 | ✓ | [`skills/chief-of-staff-agent/SKILL.md`](skills/chief-of-staff-agent/SKILL.md) |
 
 ---
 

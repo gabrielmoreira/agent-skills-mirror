@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import vm from "node:vm";
 import { FORMATS, PAPER, boxOf, detailedPlan, fitAspect, focusCrop, layerTable, pagesOf, relax, sheetHtml } from "./print-sheet.mjs";
 import { captureScript } from "./print.mjs";
 
@@ -118,7 +119,8 @@ test("Letter paper changes the page size and unknown formats throw", () => {
 
 test("captureScript is one expression that carries the part selectors", () => {
   const script = captureScript({ parts: [{ id: "pump", name: "Pump", select: '[data-name^="pump"]' }, { id: "x", name: "X" }], strip: [".glow"] });
-  assert.doesNotThrow(() => new Function(`return ${script}`));
+  // Compile only, never run: proves the capture script parses as one expression.
+  assert.doesNotThrow(() => new vm.Script(`(${script})`));
   assert.ok(script.includes('[data-name^=\\"pump\\"]'));
   assert.ok(script.includes(".glow"));
   assert.ok(!script.includes('"id":"x"'));

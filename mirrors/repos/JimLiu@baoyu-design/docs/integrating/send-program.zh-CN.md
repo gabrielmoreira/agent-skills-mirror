@@ -64,7 +64,7 @@ daemon 运行目标的 `command`（一个列表：程序和它的参数），在
 | --- | --- |
 | `label` | 列表里显示的名字，最多 80 个字符；用户自己起的名字优先 |
 | `format` | 你要的文件：`markdown`（不写就是它）、`docx`、`pdf`、`html`、`text` 或 `article`（[见下文](#图片article)）。用户可以给目标另选一种。文档的类型能导出这种格式，才能发到这个目标 |
-| `fields` | 每次发送时表单要问的内容，最多 40 项：`[{name, label, type, required?, maxLength?, help?, choices?, newOnly?}]`。`type` 是 `text`、`textarea`、`picture`、`switch` 或 `choice`（带 `choices: [{id, label}]`）。`newOnly: true` 表示只在新建时有用：更新时不显示，也不传。标题总会问，不用写在这里 |
+| `fields` | 每次发送时表单要问的内容，最多 40 项：`[{name, label, type, format?, required?, maxLength?, help?, choices?, newOnly?}]`。`type` 是 `text`、`textarea`、`picture`、`switch` 或 `choice`（带 `choices: [{id, label}]`）。`format: "url"` 表示这个 `text` 必须是网址，填了别的，不会运行你的程序。字段和文档的某个属性同名时，会[自动填好](../send.zh-CN.md#自动填好的内容)。`newOnly: true` 表示只在新建时有用：更新时不显示，也不传。标题总会问，不用写在这里 |
 | `titleMax` | 标题最多几个字符 |
 | `update` | 能替换上次发送的那篇就写 `replace`；`none`（不写就是它）表示每次都新建 |
 | `leaves` | 发送后在那边留下什么：`document`（不写就是它）或 `draft`（草稿） |

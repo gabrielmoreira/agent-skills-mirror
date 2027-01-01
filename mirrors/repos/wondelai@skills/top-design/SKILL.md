@@ -4,7 +4,7 @@ description: 'Load before you design, fix or review a showpiece website or portf
 license: MIT
 metadata:
   author: wondelai
-  version: "1.8.0"
+  version: "1.8.2"
 ---
 
 # Top-Design: Award-Winning Digital Experiences
@@ -43,7 +43,7 @@ Before sending, check:
 
 ## Scoring
 
-**Goal: 10/10.** Rate any digital experience 0-10 using the rubric below -- a 10/10 would be featured on Awwwards. The [Quick Diagnostic](#quick-diagnostic) count sets the band; the weighted category total below picks the number inside that band. When the user asked for a score, a rating or an audit, state that one score and the specific improvements needed to reach 10/10, in plain words. For any other request, use the score to check your own work and leave it out of the reply.
+**Goal: 10/10.** Rate any digital experience 0-10 using the rubric below -- a 10/10 would be featured on Awwwards. The [Quick Diagnostic](#quick-diagnostic) count sets the band; the weighted category total below picks the number inside that band. When the user asked for a score, a rating or an audit, state that one score and the specific improvements needed to reach 10/10, in plain words. For any other request, use the score to check your own work.
 
 ### Scoring Rubric
 
@@ -296,8 +296,10 @@ Score 1 point per row answered "yes", then map the count to the Scoring Rubric b
 
 ## Further Reading
 
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
 - [Designing with Type](https://www.amazon.com/Designing-Type-Essential-Typography/dp/0823014134?tag=wondelai00-20) by James Craig -- foundational text on typographic principles and hierarchy
-- [Grid Systems in Graphic Design](https://www.amazon.com/Grid-Systems-Graphic-Design-Communication/dp/3721201450?tag=wondelai00-20) by Josef Muller-Brockmann -- the definitive work on grid-based composition
+- [Grid Systems in Graphic Design](https://www.amazon.com/Grid-Systems-Graphic-Design-Communication/dp/3721201450?tag=wondelai00-20) by Josef Müller-Brockmann -- the definitive work on grid-based composition
 - [The Elements of Typographic Style](https://www.amazon.com/Elements-Typographic-Style-Version-4-0/dp/0881792128?tag=wondelai00-20) by Robert Bringhurst -- the typographer's bible on rhythm, proportion, and craft
 - [Interaction of Color](https://www.amazon.com/Interaction-Color-50th-Anniversary-Edition/dp/0300179359?tag=wondelai00-20) by Josef Albers -- essential reading on color perception and contrast
 - [Layout Essentials: 100 Design Principles for Using Grids](https://www.amazon.com/Layout-Essentials-Design-Principles-Using/dp/1592537073?tag=wondelai00-20) by Beth Tondreau -- practical grid-based layout principles

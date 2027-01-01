@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/website-strategist-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/website-strategist-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/website-strategist-agent` — 26 default patterns, 0 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,12 +62,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/website-strategist-agent/references/comparison-pages.md`](skills/website-strategist-agent/references/comparison-pages.md) |
-| 4 | ✓ | [`skills/website-strategist-agent/references/expert-lens-audit.md`](skills/website-strategist-agent/references/expert-lens-audit.md) |
-| 5 | ✓ | [`skills/website-strategist-agent/references/page-structure.md`](skills/website-strategist-agent/references/page-structure.md) |
-| 6 | ✓ | [`skills/website-strategist-agent/references/research-prompt.md`](skills/website-strategist-agent/references/research-prompt.md) |
+| 4 | ✓ | [`skills/website-strategist-agent/references/page-structure.md`](skills/website-strategist-agent/references/page-structure.md) |
+| 5 | ✓ | [`skills/website-strategist-agent/references/research-prompt.md`](skills/website-strategist-agent/references/research-prompt.md) |
+| 6 | ✓ | [`skills/website-strategist-agent/references/small-site.md`](skills/website-strategist-agent/references/small-site.md) |
 | 7 | ✓ | [`skills/website-strategist-agent/references/worked-example.md`](skills/website-strategist-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/website-strategist-agent/scripts/site_plan_check.py`](skills/website-strategist-agent/scripts/site_plan_check.py) |
-| 9 | ✓ | [`skills/website-strategist-agent/SKILL.md`](skills/website-strategist-agent/SKILL.md) |
+| 8 | ✓ | [`skills/website-strategist-agent/scripts/rival_pages.py`](skills/website-strategist-agent/scripts/rival_pages.py) |
+| 9 | ✓ | [`skills/website-strategist-agent/scripts/site_plan_check.py`](skills/website-strategist-agent/scripts/site_plan_check.py) |
+| 10 | ✓ | [`skills/website-strategist-agent/SKILL.md`](skills/website-strategist-agent/SKILL.md) |
 
 ---
 

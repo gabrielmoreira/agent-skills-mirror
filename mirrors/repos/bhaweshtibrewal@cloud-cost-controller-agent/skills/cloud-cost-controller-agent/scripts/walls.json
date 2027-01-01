@@ -1,0 +1,409 @@
+{
+ "read": "2026-12-31",
+ "services": [
+  {
+   "id": "netlify",
+   "name": "Netlify Free",
+   "files": [
+    "netlify.toml"
+   ],
+   "deps": [
+    "@netlify/functions"
+   ],
+   "env": [
+    "NETLIFY_"
+   ],
+   "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/",
+   "meters": [
+    {
+     "what": "credits (deploys, traffic and requests together)",
+     "cap": 300,
+     "unit": "credits",
+     "window": "month",
+     "uses": {
+      "deploys": 15,
+      "gb": 20,
+      "requests": 0.0002
+     },
+     "at": "STOPS",
+     "quote": "all of your web projects (sites/apps) are paused and visitors to your web projects will find a `Site not available` page",
+     "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/"
+    }
+   ],
+   "traps": [
+    "Each successful production deploy costs 15 of the 300 credits, so 20 deploys in a month use all of them with no visitor at all. Server compute costs credits too and is not in this sum."
+   ]
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel Hobby",
+   "files": [
+    "vercel.json",
+    ".vercel"
+   ],
+   "deps": [
+    "@vercel/analytics",
+    "@vercel/functions"
+   ],
+   "env": [
+    "VERCEL_"
+   ],
+   "url": "https://vercel.com/docs/plans/hobby",
+   "meters": [
+    {
+     "what": "traffic to visitors",
+     "cap": 100,
+     "unit": "GB",
+     "window": "month",
+     "uses": {
+      "gb": 1
+     },
+     "at": "STOPS",
+     "quote": "you will have to wait until 30 days have passed before you can use the feature again",
+     "url": "https://vercel.com/docs/plans/hobby"
+    },
+    {
+     "what": "CDN requests",
+     "cap": 1000000,
+     "unit": "requests",
+     "window": "month",
+     "uses": {
+      "requests": 1
+     },
+     "at": "STOPS",
+     "quote": "you will have to wait until 30 days have passed before you can use the feature again",
+     "url": "https://vercel.com/docs/plans/hobby"
+    },
+    {
+     "what": "function calls",
+     "cap": 1000000,
+     "unit": "calls",
+     "window": "month",
+     "uses": {
+      "calls": 1
+     },
+     "at": "STOPS",
+     "quote": "you will have to wait until 30 days have passed before you can use the feature again",
+     "url": "https://vercel.com/docs/plans/hobby"
+    },
+    {
+     "what": "deployments",
+     "cap": 100,
+     "unit": "deploys",
+     "window": "day",
+     "uses": {
+      "deploys": 1
+     },
+     "at": "STOPS",
+     "quote": "Deployments per day | 100",
+     "url": "https://vercel.com/docs/plans/hobby"
+    }
+   ],
+   "traps": [
+    "A paused Hobby team does not come back by itself after the 30 days (https://vercel.com/docs/limits/fair-use-guidelines). 4 hours of active CPU a month are a wall of their own and not in this sum.",
+    "Not confirmed on the pages read: whether a business may run on Hobby at all. Read Vercel's terms before you take money there."
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare Workers Free",
+   "files": [
+    "wrangler.toml",
+    "wrangler.jsonc",
+    "wrangler.json"
+   ],
+   "deps": [
+    "wrangler",
+    "@opennextjs/cloudflare"
+   ],
+   "env": [
+    "CLOUDFLARE_"
+   ],
+   "url": "https://developers.cloudflare.com/workers/platform/limits/",
+   "meters": [
+    {
+     "what": "Worker requests",
+     "cap": 100000,
+     "unit": "requests",
+     "window": "day",
+     "uses": {
+      "calls": 1
+     },
+     "at": "STOPS",
+     "quote": "When a Worker exceeds this limit, Cloudflare returns Error 1027",
+     "url": "https://developers.cloudflare.com/workers/platform/limits/"
+    }
+   ],
+   "traps": [
+    "Files served as static assets are free and unlimited (https://developers.cloudflare.com/workers/platform/pricing/). Only server calls count here. Each request has 10 ms of CPU time on the free plan: a page rendered on the server can be over that with one visitor.",
+    "D1: 5 million rows read a day. A query with no index reads the whole table each time (https://developers.cloudflare.com/d1/platform/pricing/)."
+   ]
+  },
+  {
+   "id": "render",
+   "name": "Render Free",
+   "files": [
+    "render.yaml"
+   ],
+   "deps": [],
+   "env": [
+    "RENDER_"
+   ],
+   "url": "https://render.com/docs/free",
+   "meters": [
+    {
+     "what": "traffic to visitors",
+     "cap": 5,
+     "unit": "GB",
+     "window": "month",
+     "uses": {
+      "gb": 1
+     },
+     "at": "BILLS",
+     "quote": "Render bills you for a supplementary amount. If you haven't added a payment method, Render instead suspends all of your Free services for the remainder of the month",
+     "url": "https://render.com/docs/free"
+    },
+    {
+     "what": "build minutes",
+     "cap": 500,
+     "unit": "minutes",
+     "window": "month",
+     "uses": {
+      "build_minutes": 1
+     },
+     "at": "BILLS",
+     "quote": "Render bills you for a supplementary amount",
+     "url": "https://render.com/docs/free"
+    }
+   ],
+   "traps": [
+    "A free database EXPIRES 30 days after you make it. 14 days later Render deletes it with all its data.",
+    "A free web service sleeps after 15 minutes without a visitor. Two services awake all month need more than the 750 free hours."
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub Actions, private repo",
+   "files": [
+    ".github/workflows"
+   ],
+   "deps": [],
+   "env": [],
+   "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+   "meters": [
+    {
+     "what": "CI on Linux 2-core at 0.006 USD a minute",
+     "cap": 12,
+     "unit": "USD",
+     "window": "month",
+     "uses": {
+      "ci_minutes": 0.006
+     },
+     "at": "STOPS",
+     "quote": "usage is blocked once you consume the included compute usage",
+     "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+    }
+   ],
+   "traps": [
+    "The allowance is money now, 12 USD a month on GitHub Free, not a number of minutes. That is 2,000 minutes on Linux 2-core, 1,200 on Windows and 193 on macOS (https://docs.github.com/en/billing/reference/actions-runner-pricing). Each job is rounded up to a whole minute, so ten jobs of 10 seconds cost ten minutes.",
+    "With a payment method on file it may bill in place of stopping. Public repos are free on standard runners."
+   ]
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase Free",
+   "files": [
+    "supabase/config.toml"
+   ],
+   "deps": [
+    "@supabase/supabase-js",
+    "supabase"
+   ],
+   "env": [
+    "SUPABASE_"
+   ],
+   "url": "https://supabase.com/pricing",
+   "meters": [
+    {
+     "what": "data sent out",
+     "cap": 5,
+     "unit": "GB",
+     "window": "month",
+     "uses": {
+      "api_gb": 1
+     },
+     "at": "NOT SAID",
+     "quote": "5 GB",
+     "url": "https://supabase.com/pricing"
+    }
+   ],
+   "traps": [
+    "A free project is PAUSED after 1 week without activity. Database 500 MB, files 1 GB, 50,000 users a month, two active projects.",
+    "What happens over the free amount was not on the pages read."
+   ]
+  },
+  {
+   "id": "neon",
+   "name": "Neon Free",
+   "files": [],
+   "deps": [
+    "@neondatabase/serverless"
+   ],
+   "env": [
+    "NEON_"
+   ],
+   "url": "https://neon.com/docs/introduction/plans",
+   "meters": [
+    {
+     "what": "data sent out",
+     "cap": 5,
+     "unit": "GB",
+     "window": "month",
+     "uses": {
+      "api_gb": 1
+     },
+     "at": "STOPS",
+     "quote": "its compute is suspended and HTTP requests return HTTP 402",
+     "url": "https://neon.com/docs/introduction/plans"
+    }
+   ],
+   "traps": [
+    "100 CU-hours a project a month are about 400 hours awake at the smallest size. A month has 730. A job that wakes the database every 5 minutes keeps it awake all month and it stops around day 17. Storage 1 GB a project."
+   ]
+  },
+  {
+   "id": "upstash",
+   "name": "Upstash Redis Free",
+   "files": [],
+   "deps": [
+    "@upstash/redis",
+    "@upstash/ratelimit"
+   ],
+   "env": [
+    "UPSTASH_"
+   ],
+   "url": "https://upstash.com/docs/redis/overall/pricing",
+   "meters": [
+    {
+     "what": "commands, counted as 3 for each server call",
+     "cap": 500000,
+     "unit": "commands",
+     "window": "month",
+     "uses": {
+      "calls": 3
+     },
+     "at": "NOT SAID",
+     "quote": "Free tier includes 250MB data size and 500K commands per month",
+     "url": "https://upstash.com/docs/redis/overall/pricing"
+    }
+   ],
+   "traps": [
+    "3 commands a server call is a guess for a rate limit plus one cache read. Count yours."
+   ]
+  },
+  {
+   "id": "resend",
+   "name": "Resend Free",
+   "files": [],
+   "deps": [
+    "resend"
+   ],
+   "env": [
+    "RESEND_"
+   ],
+   "url": "https://resend.com/docs/knowledge-base/account-quotas-and-limits",
+   "meters": [
+    {
+     "what": "emails",
+     "cap": 100,
+     "unit": "emails",
+     "window": "day",
+     "uses": {
+      "mails": 1
+     },
+     "at": "STOPS",
+     "quote": "the API returns a `429` error with `daily_quota_exceeded`",
+     "url": "https://resend.com/docs/knowledge-base/account-quotas-and-limits"
+    },
+    {
+     "what": "emails",
+     "cap": 3000,
+     "unit": "emails",
+     "window": "month",
+     "uses": {
+      "mails": 1
+     },
+     "at": "STOPS",
+     "quote": "the API returns a `429` error with `monthly_quota_exceeded`",
+     "url": "https://resend.com/docs/knowledge-base/account-quotas-and-limits"
+    }
+   ],
+   "traps": [
+    "Emails over the limit are not queued: sign-in links and receipts are lost. Received mail and each address in CC and BCC count too. Midnight is UTC."
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Cloudflare R2",
+   "files": [],
+   "deps": [],
+   "env": [
+    "R2_"
+   ],
+   "url": "https://developers.cloudflare.com/r2/pricing/",
+   "meters": [],
+   "traps": [
+    "10 GB stored, 1 million writes and 10 million reads a month are free, sending out is free. What happens above was not said on the page; its examples charge for the rest."
+   ]
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI API",
+   "files": [],
+   "deps": [
+    "openai"
+   ],
+   "env": [
+    "OPENAI_"
+   ],
+   "url": "https://developers.openai.com/api/reference/resources/organization/subresources/audit_logs/subresources/usage",
+   "meters": [],
+   "traps": [
+    "No free amount to count: the wall is your budget. Meter: meters.py openai."
+   ]
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic API",
+   "files": [],
+   "deps": [
+    "@anthropic-ai/sdk",
+    "anthropic"
+   ],
+   "env": [
+    "ANTHROPIC_"
+   ],
+   "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api",
+   "meters": [],
+   "traps": [
+    "No free amount to count: the wall is your budget. Meter: meters.py anthropic (needs an organisation and an admin key)."
+   ]
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "files": [],
+   "deps": [
+    "@openrouter/ai-sdk-provider"
+   ],
+   "env": [
+    "OPENROUTER_"
+   ],
+   "url": "https://openrouter.ai/docs/api-reference/limits",
+   "meters": [],
+   "traps": [
+    "Free models: 50 requests a day, 1,000 a day after 10 credits were bought. A limit can be set on each key. Meter: meters.py openrouter."
+   ]
+  }
+ ]
+}

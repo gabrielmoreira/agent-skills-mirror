@@ -208,7 +208,8 @@ milliseconds, and takes up to 6 s when a type server is slow to finish. Stop onl
 another app's daemon already ran, `spawn` was never called and there is nothing to stop. On Windows `kill()` ends the
 process at once, as quitting does. Files left behind are replaced by the next daemon that starts, also when the
 process id written in `daemon.lock` now belongs to another program: the lock counts as held only while that process
-listens where `daemon.json` says, or, with no `daemon.json` of its own yet, for a minute while it starts. When several apps start a daemon at the same
+listens where `daemon.json` says (another home's daemon that answers there does not count), or, with no `daemon.json`
+of its own yet, for a minute while it starts. When several apps start a daemon at the same
 moment, as they do once the one they shared is gone, one gets the lock. The other processes exit, and `ensureDaemon`
 waits for the daemon that runs and answers with it. [`examples/harness-electron`](../../examples/harness-electron/src/daemon-spawn.mjs) does this
 (`stopDaemonUtilityProcess`; checked with Electron 42 on macOS, with and without the stop).
@@ -355,9 +356,11 @@ server's first start, which has 10 minutes in MiniMax Code) has downloaded the r
 
 From your app, `harness.daemon.restart()` does the same for the person (a "Restart" button) and connects to the new
 daemon; the kit's `restartDaemon(options)` is the call without a connection. Only a daemon that answers its health
-check is stopped, so a process that merely reuses an old pid is never signalled. Every open page and connected app
-reconnects, and the kit takes your top-level views back; open one again (`oa.view(url)`) only when `onViewEnded` says it
-ended.
+check is stopped, and the answer names its process, so a process that merely reuses an old pid is never signalled. A
+daemon that runs but does not answer in time (it is busy, or held) is left alone too: the call fails with
+`daemon_failed`, whose message names its pid; `findDaemon(home)` tells such a daemon (`answers: false`) from none
+(`null`). Every open page and connected app reconnects, and the kit takes your top-level views back; open one again
+(`oa.view(url)`) only when `onViewEnded` says it ended.
 
 `harness.daemon.stop()` is the person's "Stop": it stops the daemon the same way and waits for its process to exit,
 and from then on your harness does not start it again by itself: it does not reconnect, and calls that would connect

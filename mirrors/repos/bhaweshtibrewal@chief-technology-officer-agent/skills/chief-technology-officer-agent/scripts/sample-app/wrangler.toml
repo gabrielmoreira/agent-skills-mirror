@@ -1,0 +1,5 @@
+name = "nightly"
+main = "worker/renew.ts"
+
+[vars]
+CHARGING_ON = "false"

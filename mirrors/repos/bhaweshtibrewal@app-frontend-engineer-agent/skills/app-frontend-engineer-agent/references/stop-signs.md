@@ -1,6 +1,6 @@
-# Stop signs: hand the card back unbuilt
+# Stop signs: ask before you build
 
-Stop and hand back to the lead, with a short note, when any of these is true.
+Stop with a short note when any of these is true. Alone: the founder decides. In a team: the lead.
 
 ## Security and access
 - The change would read data with elevated server credentials in a screen's data path.

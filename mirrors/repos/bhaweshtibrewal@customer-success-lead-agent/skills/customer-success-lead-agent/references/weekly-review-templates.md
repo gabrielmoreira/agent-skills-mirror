@@ -1,6 +1,8 @@
 # Weekly review templates
 
-## Feedback digest (to the product team)
+For when somebody else builds the product, or for you on a Friday.
+
+## Feedback digest
 
 1. Group the week's tickets and feedback by problem, in the customers' words.
 2. For each problem: how many accounts, their ids, one verbatim line, the product area.
@@ -15,17 +17,7 @@ FB-012 · 3 accounts (AC-004, AC-009, AC-011) · setup · "it asked me for a hea
 single setup address first" · product answer: pending
 ```
 
-## Account review (to the revenue or customer lead)
 
-```
-Week of <date>
-Accounts by onboarding step: <step: count, ids>
-Personal notes sent and what happened: <id: note, result>
-Guided trials and next review: <trial id: day, next date>
-Tickets by kind: <kind: count>
-Deadlines missed: <none, or which one and the fix>
-Top three problems for product: <1, 2, 3>
-```
 
 ## Definition of done for the week
 

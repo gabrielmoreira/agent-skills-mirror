@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `FullAgent/fulling` — 26 default patterns, 2 followed patterns, 3 file(s) materialized.
+Mirror of `FullAgent/fulling` — 26 default patterns, 4 followed patterns, 6 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `FullAgent/fulling` — 26 default patterns, 2 followed patterns, 3 fi
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 2 |
-| Files         | 3 |
+| Followed pats | 4 |
+| Files         | 6 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,8 +51,10 @@ Mirror of `FullAgent/fulling` — 26 default patterns, 2 followed patterns, 3 fi
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
+- `docs/data-agent.md`
 - `docs/architecture.md`
 - `docs/design.md`
+- `CONTRIBUTING.md`
 
 ## File Index
 
@@ -61,8 +63,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | → | [`docs/architecture.md`](docs/architecture.md) |
-| 3 | → | [`docs/design.md`](docs/design.md) |
+| 2 | ✓ | [`docs/api-reference.md`](docs/api-reference.md) |
+| 3 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 4 | → | [`docs/architecture.md`](docs/architecture.md) |
+| 5 | → | [`docs/data-agent.md`](docs/data-agent.md) |
+| 6 | → | [`docs/design.md`](docs/design.md) |
 
 ---
 

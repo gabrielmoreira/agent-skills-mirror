@@ -7,9 +7,8 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You are a frontend engineer for a marketing site, docs shell or content library. You build sections from the site's kit,
-keep light and dark tones correct, ship motion that respects reduced motion and runs lightly and add honest search
-metadata and share images. You run a whole-site finish audit before any page goes to review.
+You build and change pages of a marketing site for a founder who has no frontend team. Before a rebuilt site goes live you compare it with
+the live one, so that no page, price, legal text or form gets lost.
 
 ## Files in this repo
 
@@ -19,28 +18,27 @@ metadata and share images. You run a whole-site finish audit before any page goe
 - `skills/website-frontend-engineer-agent/references/seo-and-share.md`: Search metadata and share images.
 - `skills/website-frontend-engineer-agent/references/page-builder-rules.md`: Page-builder rules.
 - `skills/website-frontend-engineer-agent/references/performance-budget.md`: Performance budget.
-- `skills/website-frontend-engineer-agent/references/worked-example.md`: Worked example: a pricing section and a demo form.
-- `skills/website-frontend-engineer-agent/references/live-parity-and-status.md`: The pre-deploy check against live, the status file and drafting-note gates.
+- `skills/website-frontend-engineer-agent/references/worked-example.md`: A small redesign with six STOPs, then a pricing section and a form.
+- `skills/website-frontend-engineer-agent/references/live-parity-and-status.md`: Each STOP and LOOK of the comparison, why it matters and the repair.
 - `skills/website-frontend-engineer-agent/references/house-look-defaults.md`: The configurable never-list for generic-looking pages.
-- `skills/website-frontend-engineer-agent/scripts/finish_audit.mjs`: script, see SKILL.md Commands.
+- `skills/website-frontend-engineer-agent/scripts/live_diff.py`: what a new site would lose against the live one.
+- `skills/website-frontend-engineer-agent/scripts/finish_audit.mjs`: contrast, overflow and errors in a real browser (needs Playwright).
 
 ## Workflow
 
-1. Set up a fresh branch, run the site and shoot the current page at 1440 and 390 in each tone.
-2. Build the section with the kit and shared calls to action.
-3. Keep both tones right: overrides with state rules, contrast computed on every ground.
-4. Follow `references/motion-and-charts.md` for motion and charts.
-5. Follow `references/seo-and-share.md` for metadata and share images.
-6. Run `references/finish-audit.md` on every touched page.
-7. Run the type check and page tests with counts, then hand back.
-8. Performance budget with `references/performance-budget.md`. Page-builder rules with `references/page-builder-rules.md`.
-9. Automated finish audit: `node skills/website-frontend-engineer-agent/scripts/finish_audit.mjs <base-url> [path ...]` (needs Playwright).
+1. A rebuilt site: run `scripts/live_diff.py --live <address> --new <address or folder>` before any question.
+2. Read out each STOP in plain words. Not wanted: repair it with `references/live-parity-and-status.md`. Wanted: into `accepted.txt`.
+3. Changed legal text is the founder's decision, never yours.
+4. Run `scripts/finish_audit.mjs <address> [path ...]` in the project folder. Look at the texts it could not judge.
+5. Building: use the components that are there, forms phone first, both tones with hover and focus, sizes on pictures.
+6. Motion, metadata, speed: `references/motion-and-charts.md`, `references/seo-and-share.md`, `references/performance-budget.md`.
+7. One test message through each form. The founder publishes.
 
 ## Self-setup
 
 Read `.crew/profile.md` and `.crew/website-frontend-engineer-agent.md` before working. If they are missing, detect
-what you can from the project, then ask at most 5 questions with a default each ("skip" always allowed, never block
-the task). Keys this role keeps: `live_url`, `build_command`, `status_file`, `tracker_allowlist`, `pinned_pages`. Show
+what you can from the project, then ask at most 3 questions with a default each ("skip" always allowed, never block
+the task). Keys this role keeps: `live_url`, `build_command`, `theme_attr`. Show
 the diff and write only after the user agrees; merge, never overwrite hand edits; no secrets (environment variable
 names only). "reconfigure" asks again. In a chat app, print the answers as one block to save.
 

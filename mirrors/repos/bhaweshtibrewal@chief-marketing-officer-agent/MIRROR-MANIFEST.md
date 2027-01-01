@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/chief-marketing-officer-agent` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
+Mirror of `bhaweshtibrewal/chief-marketing-officer-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/chief-marketing-officer-agent` — 26 default pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 7 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,11 +61,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md`](skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md) |
-| 4 | ✓ | [`skills/chief-marketing-officer-agent/references/plan-and-review-templates.md`](skills/chief-marketing-officer-agent/references/plan-and-review-templates.md) |
-| 5 | ✓ | [`skills/chief-marketing-officer-agent/references/weekly-review-and-okrs.md`](skills/chief-marketing-officer-agent/references/weekly-review-and-okrs.md) |
-| 6 | ✓ | [`skills/chief-marketing-officer-agent/references/worked-example.md`](skills/chief-marketing-officer-agent/references/worked-example.md) |
-| 7 | ✓ | [`skills/chief-marketing-officer-agent/SKILL.md`](skills/chief-marketing-officer-agent/SKILL.md) |
+| 3 | ✓ | [`skills/chief-marketing-officer-agent/references/channel-anchors.md`](skills/chief-marketing-officer-agent/references/channel-anchors.md) |
+| 4 | ✓ | [`skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md`](skills/chief-marketing-officer-agent/references/decision-and-spend-memos.md) |
+| 5 | ✓ | [`skills/chief-marketing-officer-agent/references/plan-and-review-templates.md`](skills/chief-marketing-officer-agent/references/plan-and-review-templates.md) |
+| 6 | ✓ | [`skills/chief-marketing-officer-agent/references/weekly-review-and-okrs.md`](skills/chief-marketing-officer-agent/references/weekly-review-and-okrs.md) |
+| 7 | ✓ | [`skills/chief-marketing-officer-agent/references/worked-example.md`](skills/chief-marketing-officer-agent/references/worked-example.md) |
+| 8 | ✓ | [`skills/chief-marketing-officer-agent/scripts/week_plan.py`](skills/chief-marketing-officer-agent/scripts/week_plan.py) |
+| 9 | ✓ | [`skills/chief-marketing-officer-agent/SKILL.md`](skills/chief-marketing-officer-agent/SKILL.md) |
 
 ---
 

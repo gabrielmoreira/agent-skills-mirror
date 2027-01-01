@@ -25,8 +25,16 @@ Primary sources for the standard documents:
 | Information rights | What reports the company must send an investor and how often. |
 | Vesting and cliff | Shares earned over time. A cliff means nothing vests until a set date, often one year. |
 
-## Quick dilution check
+## What does it cost us?
 
-Ownership after a round = new money / post-money. Example with invented numbers: 500,000 raised at 4,500,000
-pre-money gives a post-money of 5,000,000 and the investor owns 10 percent. Every existing holder's share drops by a
-tenth of what it was.
+New money divided by the value after the money is only the new investor's part. SAFEs, notes and a larger pool come on top and are paid
+by those who hold shares today. `scripts/dilution.py` adds all of them up for three valuations. Its results match the three worked
+examples in the SAFE user guide of Y Combinator (https://www.ycombinator.com/documents, read 31 Dec 2026).
+
+Three things to look for in each paper:
+
+| Look for | Why |
+|---|---|
+| "Post-Money Valuation Cap" on the first page, or an older form | Post-money: the share is fixed at amount divided by cap. 200,000 at 4 million is 5 percent before the round. Older form: it depends on what else converts |
+| Cap and discount together | The holder takes the better one, not both |
+| A right to buy more in the next round (pro rata) | It takes a part of the new money, not of your shares. The script does not count it |

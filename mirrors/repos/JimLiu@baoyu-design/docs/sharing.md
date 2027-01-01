@@ -91,16 +91,16 @@ Open Artifacts icon for the official site. Other sites can supply their own icon
 3. **Share.** On a card not shared yet where this computer is signed in, opening the card (or **Share** on its row) goes
    straight to the confirmation, and so does finishing the sign-in: there is no second **Share** to press first.
    **Cancel** takes it away and leaves one sentence and **Share…** to bring it back. The confirmation says what goes (for a snapshot: how many files, how much, what is left out, whether
-   viewers may copy it; for live: that this computer keeps a copy that syncs with the site, and when only people signed in can open its links),
+   viewers may copy it, and **Link expires** where the site can end a link by itself ([below](#when-a-link-expires)); for live: that this computer keeps a copy that syncs with the site, and when only people signed in can open its links),
    with the site's terms and privacy policy. When the site cannot take it (too large, a type it does not show yet, out of
    quota) it says why and offers no Share button.
 4. **Shared.** The people, the general access with the role picker and one **Copy link** for the roles the site has
    for that way ([above](#sending-an-address-or-an-invitation)); the ⋯ beside it also has **Open**, which opens it on
-   the site. Under it, one line of how it keeps up: for a snapshot when it was updated, with **Update now**; for live,
+   the site. Under it, one line of how it keeps up: for a snapshot when it was updated, with **Update now**, and when its link expires; for live,
    how the sync stands, and **On this computer**: whether you work on a [local copy](#a-local-copy-on-your-computer) or
    live on the site.
 5. **The card's settings.** An open site card has a gear in its row. It opens the card's settings in the panel, with
-   Back: for a snapshot **Update automatically** and **Allow copies**, who is signed in there (for each
+   Back: for a snapshot **Update automatically**, **Allow copies** and **Link expires**, who is signed in there (for each
    way, when they differ) with **Manage all shares** and Sign out, and
    **Stop sharing** (it asks first, then goes back to the card). This network's card has no gear: its **Stop sharing**
    stays at its foot.
@@ -264,11 +264,12 @@ become one site.
 
 ```bash
 open-artifacts share <id|url> --site <site> [--sync snapshot|live] [--access link|restricted|public]
-                    [--role viewer|commenter|editor] [--no-copy] [--template on|off] [--with-type] [--data] [--yes]
+                    [--role viewer|commenter|editor] [--no-copy] [--expires <n>h|<n>d|never] [--template on|off]
+                    [--with-type] [--data] [--yes]
 open-artifacts share <id|url> --update [--site <site>]     # a new revision now (snapshot), or sync now (live)
 open-artifacts share <id|url> --status [--site <site>]     # every site this artifact is, or can be, shared on (or that one)
 open-artifacts share <id|url> --refresh [--site <site>]    # read it again from the site
-open-artifacts share <id|url> --site <site> --auto on|off | --copy | --no-copy | --template on|off   # a snapshot's settings
+open-artifacts share <id|url> --site <site> --auto on|off | --copy | --no-copy | --expires <n>h|<n>d|never | --template on|off   # a snapshot's settings
 open-artifacts share <id|url> --stop [--site <site>]
 open-artifacts share list --site <site> [--json]           # what this computer shared on that site
 ```
@@ -284,13 +285,14 @@ is `link` on a snapshot and this network, and the site's own default on a live s
 | `--sync snapshot` / `--sync live` | How the content is kept in step ([above](#two-ways-content-is-kept-in-step)). |
 | `--access`, `--role` | The general access and the role you want the invitation to grant, within the site's limits. |
 | `--no-copy` / `--copy` | Snapshot: whether viewers may copy it. On a snapshot already shared there, only this changes. |
+| `--expires <n>h` / `<n>d` / `never` | Snapshot: when its link ends by itself, counted from now ([When a link expires](#when-a-link-expires)). On a snapshot already shared there, only this changes. |
 | `--auto on` / `--auto off` | Snapshot: [automatic updates](#share). On a snapshot already shared there, only this changes. |
 | `--template on` / `--template off` | Snapshot of an artifact made with a template: whether the share names it ([below](#the-template-an-artifact-was-made-with)). On a snapshot already shared there, only this changes, from its next update. |
 | `--with-type` | Live: send the artifact's type with it when the site does not have it (a type that is not built in). |
 | `--data` | Live, a dashboard with live queries: its data goes too, to everyone who can open it. An agent needs full access and an explicit request to include the rows. |
 
 `--site local` shares on this network, with no question. `--update`, `--stop`, `--status` and `--refresh` take none of
-`--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--auto`, `--template`, `--with-type` and `--data`. `share <id> --status` lists the
+`--sync`, `--access`, `--role`, `--no-copy`, `--copy`, `--expires`, `--auto`, `--template`, `--with-type` and `--data`. `share <id> --status` lists the
 artifact on each site that is on, in the fixed order, with the way, the link, the access and the state (`shared`,
 `working` or `failed` with why), and the sites where it is not shared with what it could be (or why it cannot); with
 `--site` it lists that site only. A `--stop` ends the share there: a snapshot's link stops working at once, and a live
@@ -478,7 +480,7 @@ The commands from before sites still work and do what they did. Each has a newer
 | `open-artifacts account login` / `logout` / `status` | `site login official` / `site logout official` / `site status official` |
 | `open-artifacts share <id>` (no `--site`) | `share <id> --site <site> --sync snapshot`. The older form always makes a snapshot, at the default site when that takes snapshots, else the official site. |
 | `open-artifacts share <id> --update` / `--stop` / `--status` / `--refresh` | The same with `--site <site>` |
-| `open-artifacts share <id> --auto on\|off`, `--copy` / `--no-copy`, `--template on\|off` | The same with `--site <site>` |
+| `open-artifacts share <id> --auto on\|off`, `--copy` / `--no-copy`, `--expires …`, `--template on\|off` | The same with `--site <site>` |
 | `share list [--all]` | No newer spelling yet: use the older form. |
 | `open-artifacts remote add <name> <url>` | `site add <url> --name <name>` |
 | `open-artifacts remote list` / `status` / `remove <name>` | `site list` / `site status` / `site remove <site>` |
@@ -586,6 +588,7 @@ and the command ends with the link.
 | Option | Means |
 | --- | --- |
 | `--no-copy` / `--copy` | Whether viewers may copy it into their own Open Artifacts ([Make a copy](#making-a-copy-of-a-shared-artifact) on its page). |
+| `--expires <n>h` / `<n>d` / `never` | When the link ends by itself, counted from now ([below](#when-a-link-expires)). `never` by default; on a share already made, only this changes. |
 | `--auto on` / `--auto off` | Update the share by itself 30 seconds after you stop changing the artifact or its title, at most once a minute. Off by default. |
 | `--template on` / `--template off` | For an artifact made with a template: whether the share names it ([below](#the-template-an-artifact-was-made-with)). On by default; on a share already made, from its next update. |
 | `--update` | Send a new revision now. Only files that changed are uploaded; the service keeps the rest. |
@@ -607,6 +610,32 @@ service says there were too many updates (`rate_limited`), the next try waits at
 this shows in `--status` and the Share panel, with when the next try is, only when it happens several times in a row
 (a manual Update now shows it at once). When the daemon starts again, a share whose files or title changed while it
 was off is updated.
+
+### When a link expires
+
+A snapshot's link works until you stop sharing it. You can also give it a time, on a site that ends links by itself (the
+card offers it only there; the command says when a site cannot):
+
+```bash
+open-artifacts share <id> --expires 7d      # at the first share, or on one already shared: 7 days from now
+open-artifacts share <id> --expires 36h     # any whole number of hours or days, from 1 hour to 3650 days
+open-artifacts share <id> --expires never   # take the time away again
+```
+
+In the Share panel, **Link expires** is in the confirmation before the first share and on the card's settings page (the
+gear in its row), as one folded line that says what holds now. Click it for **Never**, **1 hour**, **1 day**, **7 days**,
+**30 days**, or **Custom**, any whole number of hours or days. The card, `share <id> --status` and `share list` say when the link ends.
+
+- **It is counted from when you choose it.** Choosing a time again starts from then, so it makes the link last longer or
+  shorter. Sending a new revision, also with automatic updates, never moves it.
+- **When the time is over, the share ends as with Stop sharing.** The link stops working at once and says that it has
+  expired; the copy at the service is deleted; it leaves the folders shared there. The artifact on your computer stays as
+  it is, and so do the copies people made. It cannot be brought back: sharing again gives a new link, with no time unless
+  you set one.
+- **The service keeps the time**, so it holds while your computer is off. A site may allow less than 3650 days; the panel
+  and the command say how much.
+- **Snapshots only.** A live share's links and a shared folder have no time of their own: turn the link off, or stop
+  sharing. A snapshot shared through a folder can have one; it then leaves the folder's page when it ends.
 
 ### A type the share service does not show
 
@@ -656,7 +685,7 @@ again. The service keeps the shared files for a while (90 days on the official s
   and restored.
 
 If the service has not restored it, sharing it again makes a new link. A share stopped elsewhere (at the service's site
-or from another computer) always gets a new link.
+or from another computer) or whose [time ran out](#when-a-link-expires) always gets a new link.
 
 An artifact in a snapshot folder shared to that service is left out of the folder's share there once it is found taken
 down (the folder's card lists it as **Not shared with the folder**). Taken back after a restore with its files, it is

@@ -24,11 +24,13 @@ product's own setup path.
 | Seats bought but unused | teammates lack a reason or a way in | a forwardable note for the owner: why it helps and how to join |
 | Usage falling three weeks running | a workaround, a change of priority or a broken step | a note asking what changed |
 | Champion left | nobody inside owns the product now | a note to the account owner asking who takes over |
-| Support tickets rising | a recurring blocker | a summary to the lead and support, then one note to the customer |
+| Support tickets rising | a recurring blocker | the fix or an honest date first, then one note |
 | Renewal in 60 days | decision time is close | the 60-day check in `renewal-and-qbr.md` |
 
 Examples of product-specific signals you can add: "invited, nobody joined" or "a busy account hit a usage cap" (a
 good sign worth a thank-you).
+
+The numbered, ready text for each signal is in `founder-mode.md`.
 
 ## The personal note
 

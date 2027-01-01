@@ -1,8 +1,9 @@
 # Daily health check (read-only)
 
-Run in this order. Save each output with secrets stripped.
+`scripts/site_check.py --file services.csv` does the rows on endpoints. The others need a look at the host. Alone, do the first and the
+backup row daily and the rest once a week. Save each output with secrets stripped.
 
-| Check | Green | Red, hand to the lead |
+| Check | Green | Red |
 |---|---|---|
 | Production deployments | The newest one's commit matches main. Status ready | A newer main and no newer deployment; a failed or stuck build |
 | Worker deployments | The newest one carries the latest job code | Job code changed on main and no new worker deployment appeared |
@@ -35,4 +36,4 @@ Use your host's and job runner's CLIs for deployments, schedules and runs. Never
 - A payment or API provider can rotate a signing secret on its side and announce it only by email. Checkout or
   callbacks then fail with no error on your side.
 - Run a daily synthetic signature check against each signing provider's verify endpoint (the list lives in
-  `signed_providers`), and route provider notice mail to a named owner, not a shared inbox nobody reads.
+  `signed_providers`), and route provider notice mail to an inbox that somebody reads.

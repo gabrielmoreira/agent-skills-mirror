@@ -135,3 +135,11 @@ for a human's clicks or uploads; they will tell you. An optional stop hook can e
 - Builders can be cut mid-way by usage windows or machine restarts, so each builder commits work in progress per
   item. Every wait has a timer fallback. Time stamps in notes come from the clock inside the command, never typed by
   hand.
+
+## How many agents one person can answer
+
+- Count how often a running agent needs you in an hour (a question, a yes, a blocked step) and how long one answer takes.
+- Agents you can feed = minutes you give per hour / minutes per answer / questions per agent per hour.
+- Example: 15 minutes an hour, 2 minutes per answer, 2 questions an hour each: 15 / 2 / 2 is about 3 agents. One round of
+  collected questions per hour in place of two lifts it to about 7.
+- Raise it with fuller briefs and decisions made in advance, not with more attention.

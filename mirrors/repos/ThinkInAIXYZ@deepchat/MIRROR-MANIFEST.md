@@ -7,7 +7,7 @@ ref: dev
 
 # Mirror Manifest
 
-Mirror of `ThinkInAIXYZ/deepchat` — 26 default patterns, 0 followed patterns, 40 file(s) materialized.
+Mirror of `ThinkInAIXYZ/deepchat` — 26 default patterns, 1 followed patterns, 41 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `ThinkInAIXYZ/deepchat` — 26 default patterns, 0 followed patterns, 
 | Ref Type      | `branch` |
 | Ref           | `dev` |
 | Default pats  | 26 |
-| Followed pats | 0 |
-| Files         | 40 |
+| Followed pats | 1 |
+| Files         | 41 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -51,7 +51,7 @@ Mirror of `ThinkInAIXYZ/deepchat` — 26 default patterns, 0 followed patterns, 
 
 ## Followed Sparse Patterns  *(discovered via markdown refs)*
 
-_None._
+- `CHANGELOG.md`
 
 ## File Index
 
@@ -99,6 +99,7 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`resources/skills/pptx/SKILL.md`](resources/skills/pptx/SKILL.md) |
 | 39 | ✓ | [`resources/skills/skill-creator/SKILL.md`](resources/skills/skill-creator/SKILL.md) |
 | 40 | ✓ | [`resources/skills/xlsx/SKILL.md`](resources/skills/xlsx/SKILL.md) |
+| 41 | → | [`CHANGELOG.md`](CHANGELOG.md) |
 
 ---
 

@@ -12,17 +12,17 @@ case study with verified results or transparent pricing. Others quote it, and no
 - Links to primary sources: the original study, the official docs, the standard.
 - A named human author with a profile page.
 
-## How strong is the research behind this advice?
+## How strong is the research behind this?
 
-Lab studies of generative engines have found that pages with statistics, quotations and cited sources are picked
-more often. Other tests on live engines found smaller or no effects, and every effect depends on the page being
-retrieved in the first place. Vendor reports that link brand mentions to AI visibility show correlation, not cause.
-So add evidence for the reader's sake, since it earns trust. Never promise a lift from it.
+One study is quoted everywhere: [GEO](https://arxiv.org/abs/2311.09735) (first version November 2023, read on 31 December 2026). In its own
+test set, changes such as adding figures, quotations and sources "can boost visibility by up to 40%" in an answer. The effect differed by
+field. "Up to", in a test, before today's engines. And a page has to be found first. So add evidence because it helps the
+reader. Never promise a rise from it.
 
-## Mentions elsewhere outweigh your own page
+## Other people's pages count
 
-Engines lean on what other sites say. Plan for the brand to appear where the category is discussed: comparison
-articles, directories, community threads, podcasts and "best tools for X" lists. Earn these honestly. Never buy them.
+An answer often rests on comparisons, threads and reviews. `scripts/answer_sources.py` shows which ones in your field, and
+`references/source-routes.md` how to get onto them honestly.
 
 ## Do not waste time on
 

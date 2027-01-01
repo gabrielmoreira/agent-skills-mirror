@@ -6,7 +6,10 @@
   python3 checklist.py report answers.json        a pass/fail report; exit 1 if any Critical or High item fails
                                                   (or the file has problems), exit 3 NOT REVIEWED if any Critical
                                                   or High item is still unknown, else exit 0
-  python3 checklist.py hints [PATH]                grep-level hints that point at checks to verify
+  python3 checklist.py hints [PATH]                grep-level hints that point at checks to verify; exit 2 when
+                                                  no code file was read
+It does NOT see your app: the report is only as true as the answers typed in. Hints match single lines of code: a call
+split over two lines gives no hint and neither does a language with no pattern. 0 hints is not a pass.
 Standard library only. The checks live in checks.json next to this script.
 """
 from __future__ import annotations
@@ -20,6 +23,13 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 STATES = ("pass", "fail", "n/a", "unknown")
 ORDER = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+
+
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
 
 
 def load_checks(path=HERE / "checks.json"):
@@ -43,13 +53,18 @@ def cmd_template(checks, out):
 
 def build_report(checks, answers):
     rows, problems = [], []
+    if not isinstance(answers, dict):
+        return [(c, "unknown", "") for c in checks], ["the answers file must be one object with check ids, as `template` prints it"]
     known = {c["id"] for c in checks}
     for k in answers:
         if k not in known:
             problems.append(f"unknown check id in answers: {k}")
     for c in checks:
         a = answers.get(c["id"], {})
-        state = str(a.get("state", "unknown")).lower()
+        if not isinstance(a, dict):
+            problems.append(f"{c['id']}: the answer must look like {{\"state\": \"pass\", \"note\": \"\"}}, not {a!r}")
+            a = {}
+        state = str(a.get("state", "unknown")).strip().lower()
         if state not in STATES:
             problems.append(f"{c['id']}: state '{state}' is not one of {', '.join(STATES)}")
             state = "unknown"
@@ -61,7 +76,11 @@ def build_report(checks, answers):
 
 
 def cmd_report(checks, answers_path, out):
-    answers = json.loads(pathlib.Path(answers_path).read_text(encoding="utf-8"))
+    try:
+        answers = json.loads(read_text(answers_path))
+    except (OSError, ValueError) as e:
+        print(f"error: {answers_path}: {e}", file=sys.stderr)
+        return 2
     rows, problems = build_report(checks, answers)
     print("| Id | Check | Severity | State | Note |\n|---|---|---|---|---|", file=out)
     for c, state, note in rows:
@@ -100,16 +119,27 @@ CODE_EXT = {".py", ".js", ".ts", ".tsx", ".jsx", ".mjs", ".cjs", ".go", ".rb", "
 SKIP = {".git", "node_modules", ".venv", "venv", "dist", "build", "__pycache__", "vendor"}
 
 
-def hint_scan(root):
+def hint_scan(root, seen=None):
+    """Yield (file, line, check, message). `seen` collects how many files were read, not code or not readable."""
     root = pathlib.Path(root)
+    seen = {} if seen is None else seen
+    seen.update(read=0, other=0, skipped=0, failed=[])
+    base = root.parent if root.is_file() else root
     files = [root] if root.is_file() else [f for f in root.rglob("*") if f.is_file()]
     for f in files:
-        if SKIP.intersection(f.parts) or (f.suffix not in CODE_EXT and not f.name.startswith(".env")):
+        if SKIP.intersection(f.relative_to(base).parts[:-1]):  # folders below the start, never the ones above it
+            seen["skipped"] += 1
+            continue
+        if f.suffix.lower() not in CODE_EXT and not f.name.startswith(".env"):
+            seen["other"] += 1
             continue
         try:
-            text = f.read_text(encoding="utf-8", errors="replace")
-        except OSError:
+            raw = f.read_bytes()
+        except OSError as e:
+            seen["failed"].append(f"{f}: {e.strerror}")
             continue
+        text = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
+        seen["read"] += 1
         for no, line in enumerate(text.splitlines(), 1):
             for cid, msg, rx in HINTS:
                 if rx.search(line):
@@ -122,12 +152,22 @@ def add_extra(sub):
 
 
 def run_extra(args, out):
-    n = 0
-    for f, no, cid, msg in hint_scan(args.root):
+    n, seen = 0, {}
+    if not pathlib.Path(args.root).exists():
+        print(f"error: {args.root} does not exist, so nothing was read", file=sys.stderr)
+        return 2
+    for f, no, cid, msg in hint_scan(args.root, seen):
         n += 1
         print(f"{f}:{no} | {cid} | {msg}", file=out)
+    for line in seen["failed"]:
+        print(f"NOT READ {line}", file=out)
+    if not seen["read"]:
+        print(f"error: no code file was read in {args.root} ({seen['other']} other file(s), {seen['skipped']} in skipped folders)", file=sys.stderr)
+        return 2
+    if pathlib.Path(args.root).is_dir():
+        print(f"read {seen['read']} code file(s); left out {seen['other']} other file(s) and {seen['skipped']} in folders such as node_modules and build", file=out)
     print(f"{n} hint(s). Hints are leads, not findings: verify each by hand.", file=out)
-    return 0
+    return 2 if seen["failed"] else 0
 
 
 def main(argv=None, out=sys.stdout) -> int:

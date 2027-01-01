@@ -3,6 +3,25 @@
 每次更新的详细发布说明。
 
 
+## v0.22.21 — 2027-01-01
+
+### 🚀 日更：新增 8 个 Skills，总计 3253
+
+来源：头部技能仓库（obra/superpowers、addyosmani/agent-skills、wshobson/agents 等），按质量规则筛选（SKILL.md 800B-30KB、完整 YAML 元数据、有效 description）。
+
+#### 部分新增亮点（前 30 个）
+- `data-broker-removal` — Use when a person wants their own listing taken off data broker or people-search sites (Spokeo, Whitepages, 192.com, Rat
+- `rds-pg14-audit` — Use when the user asks what Amazon RDS or Aurora PostgreSQL 14 will cost after standard support ends on 28 February 2027
+- `new-hire-onboarding` — Use when someone new is joining a team and the first day, first week or first 90 days need to go right: a 30/60/90-day o
+- `metric-contracts` — Use when two dashboards or teams report different numbers for the same metric (revenue, active users, churn, MRR), when 
+- `hook-doctor` — Use when a Claude Code hook does not fire, fires on the wrong tool, or its output is ignored: checks every settings.json
+- `log-distill` — Use when a test run, build or CI job failed and its log is too long to read or paste (pytest, jest, vitest, go test, car
+- `agents-md-audit` — Use when an agent follows a CLAUDE.md, AGENTS.md or GEMINI.md instruction that no longer works (a moved path, a renamed 
+- `test-impact` — Use before running tests on a change, or when the full suite is too slow to run after every edit: picks the test files t
+
+---
+
+
 ## v0.22.20 — 2026-12-24
 
 ### 🚀 日更：新增 1 个 Skills，总计 3245

@@ -1,4 +1,6 @@
-# Worked example (invented)
+# Worked example: a quarter with a team (invented)
+
+Alone with one homepage? Read `one-sitting-rewrite.md` first. It shows the same company before and after.
 
 Company A sells an invoicing tool to freelancers. Everything below is invented.
 

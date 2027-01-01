@@ -1,13 +1,16 @@
 # AI visibility levers, in order
 
-Use this to rank work. Re-check the sources each quarter. Search engines change their guidance often.
+Use this to rank work. "Google" below is its [guide to generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), read on 31 December 2026. Rows without
+a link are our own rule of thumb. Re-check each quarter.
 
 ## 1. Be readable at all
 
 - Pages return 200 to real crawlers, render their main text on the server and are in the sitemap.
 - The site is verified in Google Search Console and Bing Webmaster Tools, and pages are indexed in both.
-- Google's own guidance says there are no extra technical requirements for AI Overviews beyond normal indexing.
-- Several AI assistants ground answers on Bing's index. Being missing from Bing hides you from them.
+- Google: a page "must be indexed and eligible to be shown in Google Search with a snippet" to appear in its AI features. Nothing
+  more is asked.
+- Copilot answers from Bing's index. Which index other assistants use is mostly not published: treat a claim about it as opinion.
+- Check: `scripts/ai_doors.py` finds the setting that shuts an assistant out.
 - Check: a firewall or bot protection that challenges good crawlers can silently block you. Test with the engines' own
   URL inspection tools, never by spoofing a crawler.
 
@@ -26,8 +29,8 @@ Use this to rank work. Re-check the sources each quarter. Search engines change 
 - Independent articles, comparisons and reviews.
 - Video. Walk-throughs on video platforms are often cited.
 - Communities, where a real person posts in their own voice.
-- Studies of AI answers have linked brand mentions more strongly than backlinks with being named. Treat that as
-  measured correlation, not proof.
+- Bought or fake mentions do not help. Google: "seeking inauthentic 'mentions' across the web isn't as helpful as it might seem."
+- Whether honest mentions make an assistant name you is not said by any engine we read. Opinion, worth doing for buyers anyway.
 
 ## 4. Say the same thing everywhere
 
@@ -37,13 +40,13 @@ Use this to rank work. Re-check the sources each quarter. Search engines change 
 
 ## Not levers on their own
 
-| Tactic | Why not the plan | Keep it? |
+| Tactic | What the source says | Keep it? |
 |---|---|---|
-| llms.txt | No major engine has said it uses it for ranking | Yes if cheap and true |
-| Schema markup | Helps rich results and clarity; little measured effect on AI answers | Yes where valid |
-| FAQ and HowTo markup | Most rich results for these were removed | Only if already there |
-| Keyword stuffing | Hurts readability; engines ignore or penalise it | No |
-| Publishing many thin pages | Spam risk; dilutes the site | No |
+| llms.txt | Google: "Google Search ignores them." No harm, no help there. Other services may read it | If cheap and true |
+| Schema markup for AI answers | Google: "Structured data isn't required for generative AI search". It still helps with rich results | Where valid |
+| Cutting text into tiny pieces for AI | Google: "There's no requirement to break your content into tiny pieces for AI to better understand it." | No |
+| Rewriting for AI, a page for each phrasing | Google: "You don't need to write in a specific way just for generative AI search." | No |
+| Many thin pages | Spam risk, and it hides the good ones. Our rule of thumb | No |
 
 ## Speed
 

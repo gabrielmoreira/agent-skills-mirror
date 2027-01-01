@@ -8,11 +8,12 @@ insert, update, delete, merge, upsert, drop, alter, create, truncate, grant, rev
 "into" is there because "select ... into new_table" creates a table. "select ... for update" also fails: it takes row
 locks on a live database. Every statement must also start like a query (select, with, values, show, explain, describe) or be
 one of the safe wrappers: begin, start transaction, commit, rollback, end, "set transaction read only" and a timeout or
-time zone setting. A file whose quotes or comments cannot be read with certainty fails too.
+time zone setting. A file whose quotes or comments cannot be read with certainty fails too, and so does a backslash command
+(psql runs \\gexec, \\copy and \\! itself). In MySQL "--" starts a comment only when a space follows: write "-- like this".
 This is a text check, not a sandbox: a function called inside a select can still write. Always connect with a read-only role.
-Exit 0 when every file is read-only, 1 when one is not, 2 on bad input.
+It does NOT see what a function, a view or your database's settings do. It does not check that the query is right.
+Exit 0 when every file is read-only, 1 when one is not, 2 when a file could not be read or holds no query.
 """
-import pathlib
 import re
 import sys
 
@@ -26,6 +27,18 @@ WRAPPER = re.compile(
     r"(begin|start\s+transaction|commit|rollback|end)(\s+(work|transaction))?(\s+read\s+only)?\s*$"
     r"|set\s+(local\s+|session\s+)?transaction\s+(isolation\s+level\s+[a-z ]+?,?\s*)?read\s+only\s*$"
     r"|set\s+(local\s+|session\s+)?(statement_timeout|lock_timeout|timezone|time\s+zone)\b", re.I)
+
+
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
+def odd_quotes(text):
+    """True when the text opens a quote or a comment that it does not close."""
+    return any(text.count(q) % 2 for q in "'\"`") or text.count("/*") > text.count("*/") or "$$" in text
 
 
 def strip(sql: str, doubts=None) -> str:
@@ -43,11 +56,16 @@ def strip(sql: str, doubts=None) -> str:
         if two == "--":
             j = sql.find("\n", i)
             j = n if j < 0 else j
+            rest = sql[i + 2:j]
+            if rest[:1].strip() and (re.search(r"[;'\"`]|/\*", rest) or WORD.search(rest)):
+                doubt(i, "MySQL reads '--' with no space after it as code, not as a comment")
             out.append(" " * (j - i)); i = j
         elif two == "/*":
             j = sql.find("*/", i + 2)
             if j < 0:
                 doubt(i, "a comment is never closed")
+            if j >= 0 and "/*" in sql[i + 2:j]:
+                doubt(i, "a comment inside a comment ends in different places in different databases")
             if sql[i + 2:i + 3] in ("!", "M") and re.match(r"/\*M?!", sql[i:]):
                 doubt(i, "MySQL runs the text inside a /*! comment")
             j = n if j < 0 else j + 2
@@ -75,6 +93,13 @@ def strip(sql: str, doubts=None) -> str:
             j = n if j < 0 else j + len(tag)
             out.append(re.sub(r"[^\n]", " ", sql[i:j])); i = j
         else:
+            line = sql[i:].split("\n", 1)[0] if sql[i] in "#[" else ""
+            if sql[i] == "\\":
+                doubt(i, "a backslash command is run by psql, not by the database")
+            elif sql[i] == "#" and odd_quotes(line):
+                doubt(i, "MySQL reads '#' as the start of a comment")
+            elif sql[i] == "[" and odd_quotes(line.split("]")[0]):
+                doubt(i, "SQL Server reads [text] as a name, quotes and all")
             out.append(sql[i]); i += 1
     return "".join(out)
 
@@ -106,19 +131,23 @@ def main(argv=None):
     if not files:
         print(__doc__, file=sys.stderr)
         return 2
-    bad = 0
+    bad = unread = 0
     for f in files:
         try:
-            problems = check(pathlib.Path(f).read_text(encoding="utf-8"))
-        except OSError as e:
+            sql = read_text(f)
+            problems = check(sql)
+            if not problems and not strip(sql).strip(" \t\r\n;()"):
+                raise ValueError("no query in the file, so nothing was checked")
+        except (OSError, ValueError) as e:
             print(f"{f}: error: {e}", file=sys.stderr)
-            return 2
+            unread += 1
+            continue
         for p in problems:
             print(f"{f}: {p}")
         bad += bool(problems)
         if not problems:
             print(f"{f}: read-only")
-    return 1 if bad else 0
+    return 2 if unread else 1 if bad else 0
 
 
 if __name__ == "__main__":

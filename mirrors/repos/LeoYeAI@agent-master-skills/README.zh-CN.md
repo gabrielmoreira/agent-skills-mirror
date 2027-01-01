@@ -5,8 +5,9 @@
 <a href="https://myclaw.ai">
   <img src="https://img.shields.io/badge/Powered%20by-MyClaw.ai-blue?style=for-the-badge" alt="Powered by MyClaw.ai" />
 </a>
-<img src="https://img.shields.io/badge/Skills-3245%2B-orange?style=for-the-badge" alt="3245+ Skills" />
+<img src="https://img.shields.io/badge/Skills-3253%2B-orange?style=for-the-badge" alt="3253+ Skills" />
 <img src="https://img.shields.io/badge/Updated-Daily-green?style=for-the-badge" alt="Daily Updates" />
+<img src="https://img.shields.io/badge/Audited-Every%20Release-brightgreen?style=for-the-badge" alt="Audited Every Release" />
 
 **语言：**
 [English](README.md) · [中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [Italiano](README.it.md) · [Español](README.es.md)
@@ -26,7 +27,7 @@
 ## 🚀 安装方式
 
 这是一个 **harness 无关** 的技能集合：每个技能都是纯 `SKILL.md` 文件夹，遵循 Agent
-Skills 规范，任何能读这个格式的 agent 运行时都能用。
+Skills 规范，任何能读这个格式的 agent 运行时都能用。这句话是被审计过的，不是假设——见下文「每次更新都过审计」。
 
 ### 安装整个集合（ClawHub）
 
@@ -66,6 +67,62 @@ cp -r agent-master-skills/skills/<skill-name> ~/.openclaw/workspace/skills/
 | **Pi** | `.pi/skills/` | `~/.pi/agent/skills/` |
 | **OpenCode** | `.opencode/skills/` | — |
 | **GitHub Copilot** | `.github/skills/` | — |
+
+## 🛡️ 每次更新都过审计
+
+这里的每个 skill 都是从上游仓库重新托管的，所以本集合把一次导入当作**未受信任**处理，直到它通过审计。整套门禁在**每一次**每日更新上都会跑，跑在推送 GitHub 和发布 ClawHub 之前；`--publish-only` 续跑时也会再跑一遍，中途恢复不能跳过审计。
+
+### 硬门禁 —— 任何一条失败就阻断发布
+
+| 门禁 | 拦什么 |
+|---|---|
+| `check-frontmatter.py` | 真实 YAML 解析器读不了的 frontmatter（非法 UTF-8、BOM、未闭合块、未加引号的 `: `、脚手架占位文案） |
+| `check-malware.py` | 木马分发模式：已知 IOC、密码压缩包 + 可执行文件、base64 管道进 shell、裸 IP 的 `curl \| bash` |
+| `check-syntax.py` | 随包发布的 `.py` / `.sh` 语法错误，对所有用户都会失败 |
+| `check-exec-bits.py` | 以 `./x` 调用的脚本缺可执行位 |
+| `check-line-endings.py` | CRLF shebang —— 内核解析成 `/bin/sh\r`（ENOENT） |
+| `check-changelog.py` | 版本历史漂移：版本号重复、总数错、条目乱序 |
+| `check-readme-table.py` | 索引表损坏：空行、裸 YAML 指示符、未转义的竖线 |
+| `build-index.py --check` | `skill_index.md` 与它描述的目录树不一致 |
+| `check-harness-compat.py --check` | 兼容性报告与当前 skills 不一致 |
+
+### 只报告不阻断的门禁 —— 每次运行写日志，发布前分诊
+
+| 门禁 | 报什么 |
+|---|---|
+| `check-secrets.py` | 随包代码和配置文件里硬编码的凭据（只打印指纹，不打印明文） |
+| `check-references.py` | 指令指向一个从未随包发布的文件 |
+| `check-case-collisions.py` | 在大小写不敏感文件系统（macOS / Windows）上撞车的路径 |
+| `check-abs-paths.py` | 原作者机器上的硬编码 home 目录 |
+| `check-data-files.py` | skill 自身代码运行时读取的 JSON / YAML 配置格式损坏 |
+| `check-spec-conformance.py` | 偏离 Agent Skills 规范：name 与目录不一致、name 重复、name 超过 64 字符 |
+| `check-license.py` | 没有逐 skill 许可证声明的 skill |
+
+这些故意保持只报告：每一条修法都要改写别人的 skill，或者替对方判断许可证含义，猜错就破坏已经发布的内容。v0.22.19 移除过 6 个已发布数月的木马 skill，靠的是上面那条硬门禁链路，现在导入期另有 `scripts/blocklist.txt` 拦截。
+
+### Harness 兼容性
+
+「harness 无关」是一个值得度量的声明，所以就去度量。每个 skill 按自身文本分级：是否点名某个 harness 专属的工具或路径（Claude Code 工具名、`$ARGUMENTS`、`allowed-tools`、`copilot-instructions`、`sessions_spawn`……），以及是否随包携带可执行代码。
+
+<!-- harness-tiers:start -->
+| Tier | Skills | Share | Meaning |
+|---|---|---|---|
+| `universal` | 1637 | 50% | no harness-specific signal, no bundled code |
+| `host-tools` | 1032 | 31% | ships scripts — needs a host that can execute files |
+| `harness-bound` | 584 | 17% | names a harness-specific tool, path or field |
+
+Of 3253 skills scanned, `harness-bound` breaks down as: claude-code 479, cursor 5, copilot 68, openclaw 169, gemini 1.
+<!-- harness-tiers:end -->
+
+这个分级是**不兼容性的下界**，不是可移植性的保证：只写「运行这个脚本」而不点名工具的 skill，静态扫描看不到。逐个 skill 的清单在 [`HARNESS_COMPAT.md`](HARNESS_COMPAT.md)。
+
+### 自己跑审计
+
+```bash
+python3 scripts/check-frontmatter.py
+python3 scripts/check-malware.py
+python3 scripts/check-harness-compat.py
+```
 
 ## 📦 技能索引 (388 个精选技能)
 

@@ -7,7 +7,7 @@ ref: master
 
 # Mirror Manifest
 
-Mirror of `logancyang/obsidian-copilot` — 26 default patterns, 9 followed patterns, 58 file(s) materialized.
+Mirror of `logancyang/obsidian-copilot` — 26 default patterns, 9 followed patterns, 59 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `logancyang/obsidian-copilot` — 26 default patterns, 9 followed patt
 | Ref           | `master` |
 | Default pats  | 26 |
 | Followed pats | 9 |
-| Files         | 58 |
+| Files         | 59 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -107,24 +107,25 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 38 | ✓ | [`internal-docs/feature-map/new-teammate-dialog.md`](internal-docs/feature-map/new-teammate-dialog.md) |
 | 39 | ✓ | [`internal-docs/feature-map/permission-requests.md`](internal-docs/feature-map/permission-requests.md) |
 | 40 | ✓ | [`internal-docs/feature-map/plan-proposals.md`](internal-docs/feature-map/plan-proposals.md) |
-| 41 | ✓ | [`internal-docs/feature-map/projects.md`](internal-docs/feature-map/projects.md) |
-| 42 | ✓ | [`internal-docs/feature-map/queued-messages.md`](internal-docs/feature-map/queued-messages.md) |
-| 43 | ✓ | [`internal-docs/feature-map/relevant-notes.md`](internal-docs/feature-map/relevant-notes.md) |
-| 44 | ✓ | [`internal-docs/feature-map/replies.md`](internal-docs/feature-map/replies.md) |
-| 45 | ✓ | [`internal-docs/feature-map/report-issue.md`](internal-docs/feature-map/report-issue.md) |
-| 46 | ✓ | [`internal-docs/feature-map/status-and-error-cards.md`](internal-docs/feature-map/status-and-error-cards.md) |
-| 47 | ✓ | [`internal-docs/feature-map/teammate-profile.md`](internal-docs/feature-map/teammate-profile.md) |
-| 48 | ✓ | [`internal-docs/feature-map/turn-diffs.md`](internal-docs/feature-map/turn-diffs.md) |
-| 49 | ✓ | [`internal-docs/GALLERY_REVIEW_COVERAGE.md`](internal-docs/GALLERY_REVIEW_COVERAGE.md) |
-| 50 | → | [`internal-docs/DOCS_GUIDE.md`](internal-docs/DOCS_GUIDE.md) |
-| 51 | → | [`internal-docs/FEATURE_MAP_GUIDE.md`](internal-docs/FEATURE_MAP_GUIDE.md) |
-| 52 | → | [`internal-docs/feature-map/README.md`](internal-docs/feature-map/README.md) |
-| 53 | → | [`internal-docs/NOMENCLATURE.md`](internal-docs/NOMENCLATURE.md) |
-| 54 | → | [`internal-docs/OBSIDIAN_COMMUNITY_REVIEW.md`](internal-docs/OBSIDIAN_COMMUNITY_REVIEW.md) |
-| 55 | → | [`internal-docs/PLUGIN_DEV_GUIDE.md`](internal-docs/PLUGIN_DEV_GUIDE.md) |
-| 56 | → | [`internal-docs/PROCESS_GUIDE.md`](internal-docs/PROCESS_GUIDE.md) |
-| 57 | → | [`internal-docs/STYLE_GUIDE.md`](internal-docs/STYLE_GUIDE.md) |
-| 58 | → | [`internal-docs/TESTING_GUIDE.md`](internal-docs/TESTING_GUIDE.md) |
+| 41 | ✓ | [`internal-docs/feature-map/plus-tab.md`](internal-docs/feature-map/plus-tab.md) |
+| 42 | ✓ | [`internal-docs/feature-map/projects.md`](internal-docs/feature-map/projects.md) |
+| 43 | ✓ | [`internal-docs/feature-map/queued-messages.md`](internal-docs/feature-map/queued-messages.md) |
+| 44 | ✓ | [`internal-docs/feature-map/relevant-notes.md`](internal-docs/feature-map/relevant-notes.md) |
+| 45 | ✓ | [`internal-docs/feature-map/replies.md`](internal-docs/feature-map/replies.md) |
+| 46 | ✓ | [`internal-docs/feature-map/report-issue.md`](internal-docs/feature-map/report-issue.md) |
+| 47 | ✓ | [`internal-docs/feature-map/status-and-error-cards.md`](internal-docs/feature-map/status-and-error-cards.md) |
+| 48 | ✓ | [`internal-docs/feature-map/teammate-profile.md`](internal-docs/feature-map/teammate-profile.md) |
+| 49 | ✓ | [`internal-docs/feature-map/turn-diffs.md`](internal-docs/feature-map/turn-diffs.md) |
+| 50 | ✓ | [`internal-docs/GALLERY_REVIEW_COVERAGE.md`](internal-docs/GALLERY_REVIEW_COVERAGE.md) |
+| 51 | → | [`internal-docs/DOCS_GUIDE.md`](internal-docs/DOCS_GUIDE.md) |
+| 52 | → | [`internal-docs/FEATURE_MAP_GUIDE.md`](internal-docs/FEATURE_MAP_GUIDE.md) |
+| 53 | → | [`internal-docs/feature-map/README.md`](internal-docs/feature-map/README.md) |
+| 54 | → | [`internal-docs/NOMENCLATURE.md`](internal-docs/NOMENCLATURE.md) |
+| 55 | → | [`internal-docs/OBSIDIAN_COMMUNITY_REVIEW.md`](internal-docs/OBSIDIAN_COMMUNITY_REVIEW.md) |
+| 56 | → | [`internal-docs/PLUGIN_DEV_GUIDE.md`](internal-docs/PLUGIN_DEV_GUIDE.md) |
+| 57 | → | [`internal-docs/PROCESS_GUIDE.md`](internal-docs/PROCESS_GUIDE.md) |
+| 58 | → | [`internal-docs/STYLE_GUIDE.md`](internal-docs/STYLE_GUIDE.md) |
+| 59 | → | [`internal-docs/TESTING_GUIDE.md`](internal-docs/TESTING_GUIDE.md) |
 
 ---
 

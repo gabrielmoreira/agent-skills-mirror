@@ -39,6 +39,9 @@ skillshare plugin update demo -g --no-tui
 skillshare plugin update --all -g --no-tui
 ```
 
+Before updating, tell the user what `addedComponents` in the `check` or `update --dry-run`
+JSON lists: components the installed version did not have, such as hooks.
+
 For a marketplace, pass the discovered candidate with `--plugin NAME` on both
 preview and apply. Repeat `--target` to select several supported clients. Use
 `--source-ref REF` on discover/add/update for a branch, tag or commit; it is
@@ -141,7 +144,7 @@ skillshare sync --all
 
 Select each kind with one of `--skills`/`--mcp` (include list; new upstream items are not
 added), `--exclude-skills`/`--exclude-mcp`, `--all-skills`/`--all-mcp` (later additions
-arrive on update) or `--no-skills`/`--no-mcp`. `--target` limits where the servers go
+arrive on update; a new server waits for `--yes`) or `--no-skills`/`--no-mcp`. `--target` limits where the servers go
 (`none` for no Agent); `--into DIR` namespaces the skills (a `DIR` that is, or sits inside, a skill or a
 tracked repo is refused, also with `--force` and `--dry-run`); `--name` and `--plugin` name
 the record and pick one plugin from a multi-plugin source. The record lives under
@@ -149,8 +152,8 @@ the record and pick one plugin from a multi-plugin source. The record lives unde
 
 A same-named skill or server the plugin does not own stops `unpack` unless `--force`,
 which trashes a replaced skill. `update` skips skills and servers edited since the plugin
-wrote them (`--force` overwrites; the edited skill goes to the trash) and stops when a
-server's command, args or URL changes until `--yes`. A skill audit finding at or above
+wrote them (`--force` overwrites; the edited skill goes to the trash) and stops until
+`--yes` when it adds a server or changes a server's command, args, URL, env, headers or token. A skill audit finding at or above
 the threshold blocks the whole run: `--accept-audit` records it as accepted,
 `--skip-audit` skips the scan, `--audit-threshold` sets the level. `plugin remove`
 trashes the skills and removes the servers; edited ones are kept. If a native plugin shares
@@ -343,7 +346,7 @@ user the list first: without a terminal, prune does not ask. Copies OMP still li
   Windows installer (`%LOCALAPPDATA%\Programs\OpenAI\Codex\bin`)
   and the CLI shipped in the Codex desktop app (macOS `ChatGPT.app`, or `Codex.app` from an older install, Windows
   `%LOCALAPPDATA%\OpenAI\Codex\bin\<version>`). The machine-local env var
-  `SKILLSHARE_CODEX_CLI` overrides the search; prefer it over a path in a shared config.
+  `SKILLSHARE_CODEX_CLI` overrides the search, also for `skillshare run`; prefer it over a path in a shared config.
   The missing-CLI error lists every place searched.
 - `codex timed out or was cancelled`: `codex plugin list` downloads Codex's whole catalog when its cache is over three
   hours old. `plugin list`, `plugin inspect`, the dashboard's Plugins page, and any operation on a plugin from
@@ -352,7 +355,7 @@ user the list first: without a terminal, prune does not ask. Copies OMP still li
 - OpenCode without `cli:`: `opencode` on PATH, then the `opencode-cli` that OpenCode Desktop
   bundles (stable, then Beta and Dev; macOS app `Contents/Resources`, Windows
   `%LOCALAPPDATA%\Programs\ai.opencode.desktop*\resources`, Linux `/opt/OpenCode*/resources`, plus
-  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks use the same one.
+  earlier Electron/Tauri folders). `SKILLSHARE_OPENCODE_CLI` overrides the search; hooks and `skillshare run` use the same one.
 - Local directory plugins cannot import unowned folders or marketplace installs.
   Pi 0.99.2 or later can import supported filtered entries without changing
   native settings. Preview shows retained keys; raw entries stay in private state

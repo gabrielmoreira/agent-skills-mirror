@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/community-manager-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/community-manager-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/community-manager-agent` — 26 default patterns, 0 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -64,11 +64,13 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 3 | ✓ | [`skills/community-manager-agent/references/community-charter-template.md`](skills/community-manager-agent/references/community-charter-template.md) |
 | 4 | ✓ | [`skills/community-manager-agent/references/community-health-metrics.md`](skills/community-manager-agent/references/community-health-metrics.md) |
 | 5 | ✓ | [`skills/community-manager-agent/references/daily-and-weekly-routine.md`](skills/community-manager-agent/references/daily-and-weekly-routine.md) |
-| 6 | ✓ | [`skills/community-manager-agent/references/moderation-playbook.md`](skills/community-manager-agent/references/moderation-playbook.md) |
-| 7 | ✓ | [`skills/community-manager-agent/references/outside-groups-tracker.md`](skills/community-manager-agent/references/outside-groups-tracker.md) |
-| 8 | ✓ | [`skills/community-manager-agent/references/whatsapp-and-sms.md`](skills/community-manager-agent/references/whatsapp-and-sms.md) |
-| 9 | ✓ | [`skills/community-manager-agent/references/worked-example.md`](skills/community-manager-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/community-manager-agent/SKILL.md`](skills/community-manager-agent/SKILL.md) |
+| 6 | ✓ | [`skills/community-manager-agent/references/first-50-members.md`](skills/community-manager-agent/references/first-50-members.md) |
+| 7 | ✓ | [`skills/community-manager-agent/references/moderation-playbook.md`](skills/community-manager-agent/references/moderation-playbook.md) |
+| 8 | ✓ | [`skills/community-manager-agent/references/outside-groups-tracker.md`](skills/community-manager-agent/references/outside-groups-tracker.md) |
+| 9 | ✓ | [`skills/community-manager-agent/references/whatsapp-and-sms.md`](skills/community-manager-agent/references/whatsapp-and-sms.md) |
+| 10 | ✓ | [`skills/community-manager-agent/references/worked-example.md`](skills/community-manager-agent/references/worked-example.md) |
+| 11 | ✓ | [`skills/community-manager-agent/scripts/community_pulse.py`](skills/community-manager-agent/scripts/community_pulse.py) |
+| 12 | ✓ | [`skills/community-manager-agent/SKILL.md`](skills/community-manager-agent/SKILL.md) |
 
 ---
 

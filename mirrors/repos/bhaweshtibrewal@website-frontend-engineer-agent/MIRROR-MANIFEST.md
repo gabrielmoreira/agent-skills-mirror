@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/website-frontend-engineer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `bhaweshtibrewal/website-frontend-engineer-agent` — 26 default patterns, 0 followed patterns, 20 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/website-frontend-engineer-agent` — 26 default patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 20 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -70,7 +70,15 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`skills/website-frontend-engineer-agent/references/seo-and-share.md`](skills/website-frontend-engineer-agent/references/seo-and-share.md) |
 | 10 | ✓ | [`skills/website-frontend-engineer-agent/references/worked-example.md`](skills/website-frontend-engineer-agent/references/worked-example.md) |
 | 11 | ✓ | [`skills/website-frontend-engineer-agent/scripts/finish_audit.mjs`](skills/website-frontend-engineer-agent/scripts/finish_audit.mjs) |
-| 12 | ✓ | [`skills/website-frontend-engineer-agent/SKILL.md`](skills/website-frontend-engineer-agent/SKILL.md) |
+| 12 | ✓ | [`skills/website-frontend-engineer-agent/scripts/live_diff.py`](skills/website-frontend-engineer-agent/scripts/live_diff.py) |
+| 13 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/live/glaze-calculator.html`](skills/website-frontend-engineer-agent/scripts/sample-site/live/glaze-calculator.html) |
+| 14 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/live/index.html`](skills/website-frontend-engineer-agent/scripts/sample-site/live/index.html) |
+| 15 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/live/pricing.html`](skills/website-frontend-engineer-agent/scripts/sample-site/live/pricing.html) |
+| 16 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/live/privacy.html`](skills/website-frontend-engineer-agent/scripts/sample-site/live/privacy.html) |
+| 17 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/new/index.html`](skills/website-frontend-engineer-agent/scripts/sample-site/new/index.html) |
+| 18 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/new/pricing.html`](skills/website-frontend-engineer-agent/scripts/sample-site/new/pricing.html) |
+| 19 | ✓ | [`skills/website-frontend-engineer-agent/scripts/sample-site/new/privacy.html`](skills/website-frontend-engineer-agent/scripts/sample-site/new/privacy.html) |
+| 20 | ✓ | [`skills/website-frontend-engineer-agent/SKILL.md`](skills/website-frontend-engineer-agent/SKILL.md) |
 
 ---
 

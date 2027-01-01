@@ -1,0 +1,37 @@
+# Communications Manager Agent
+
+> Communications Manager Agent: AI writer for company announcements, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. A price rise, an outage, a layoff: the note that says the news and sounds like you. Checks every figure against its source. Includes a linter for sales phrases, overclaims, words that hide bad news and parts that are missing. Free under Apache-2.0.
+
+Communications Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/communications-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/communications-manager-agent.md, detects what it can and asks at most 3 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/communications-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/skills/communications-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [thought-leadership-programme.md](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/skills/communications-manager-agent/references/thought-leadership-programme.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/skills/communications-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [hard-messages.md](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/skills/communications-manager-agent/references/hard-messages.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/communications-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/communications-manager-agent` then `/plugin install communications-manager-agent@communications-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/communications-manager-agent/blob/main/CITATION.cff): how to cite this repo

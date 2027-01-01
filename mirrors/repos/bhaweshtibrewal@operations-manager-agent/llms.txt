@@ -1,13 +1,13 @@
 # Operations Manager Agent
 
-> Operations Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It confirms the daily reliability check and backup ran, keeps an accounts map current, lists renewals with a small script that can write a calendar file, runs a monthly access review with same-day offboarding and runs. Free under Apache-2.0.
+> Operations Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find every subscription you pay for from one bank export, before the next one renews. Point it at a bank or card export: a script finds each repeating charge, the next date, a price that rose, two charges from one vendor and a yearly plan seen once, then drafts the accounts list with the evidence. Turns every money item into one decision and can write a calendar file. Free under Apache-2.0.
 
 Operations Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/operations-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.7.0. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/operations-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: on first use it reads .crew/profile.md and .crew/operations-manager-agent.md, uses defaults, does the task and offers to save the answers after; "reconfigure" asks again.
 ## Use it with
 
 - Claude Code, the Claude apps and the Claude API: load `skills/operations-manager-agent/SKILL.md` (Agent Skills format)

@@ -239,6 +239,7 @@ asks: it rewinds everyone's edits since, not just yours.
 | `reference/charts.md` | creating, updating or suggesting an embedded visual, uploading data or checking a screenshot |
 | `reference/chart-definition.md` | choosing axes, marks, series or data for a chart, stat, table or sparkline |
 | `reference/diagram.md` | drawing a diagram with editable SVG labels and comment targets |
+| `reference/live-artifacts.md` | showing another artifact (a deck, a board) live in the doc |
 | `reference/model.md` | helping someone use the page’s model tools, Review or Catch me up |
 | `reference/tabs.md` | a second tab, nesting, renaming the doc or a tab, moving tabs, dropdown lists, the lock |
 | `reference/files.md` | importing or exporting a file; writing from captions (`read-captions`, `coverage`); sending it (WeChat, Feishu, Google Docs, a blog) |

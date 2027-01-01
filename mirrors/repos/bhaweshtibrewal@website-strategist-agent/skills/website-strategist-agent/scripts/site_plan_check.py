@@ -154,9 +154,9 @@ def main(argv: list[str]) -> int:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     try:
-        with open(args[0], encoding="utf-8") as fh:
+        with open(args[0], encoding="utf-8-sig") as fh:
             plan = json.load(fh)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"cannot read plan: {exc}", file=sys.stderr)
         return 2
     if not isinstance(plan, dict):

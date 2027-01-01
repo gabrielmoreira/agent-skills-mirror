@@ -16,35 +16,20 @@ curl -s -o /dev/null -w '%{http_code}\n' -X DELETE https://staging.example.test/
 
 Pass: both B calls return 403 or 404, and A can still read the note.
 
-## BH-07 atomic writes: two identical requests at once
+## BH-07, BH-08 and BH-04: `scripts/prove.py`
 
-```bash
-seq 2 | xargs -P 2 -I{} curl -s -X POST https://staging.example.test/api/seats/claim \
-  -H "Authorization: Bearer $TOKEN_A" -d '{"team":"t1"}'
-```
+| Question | Command | Repair when it says FAIL |
+|---|---|---|
+| Does a retry pay twice? | `prove.py twice URL --data '{...}' --count-url LIST` | Unique index on (user, key). Save the key in the same transaction as the record. On a clash give back the first record |
+| Does a plain double click make two? | the same with `--no-key` | The page makes the key once, when the form opens, not on each click |
+| Does the last seat sell twice? | `prove.py race URL --data '{...}' --allowed 1 --n 10` | One statement: `UPDATE ... SET remaining = remaining - 1 WHERE id = $1 AND remaining > 0 RETURNING remaining`. No row back means sold out |
+| Can one free voucher be used ten times? | `prove.py race URL --allowed 1 --n 10 --count-url LIST` | Unique index on (voucher, user) or the same one statement |
+| Can one user run up the bill? | `prove.py limit URL --data '{...}' --n 30` | A counter per user, not per address, before the paid call |
 
-Python, standard library:
-
-```python
-import concurrent.futures, urllib.request
-def hit(_):
-    req = urllib.request.Request("https://staging.example.test/api/seats/claim", data=b'{"team":"t1"}',
-                                 headers={"Authorization": "Bearer TOKEN_A", "Content-Type": "application/json"})
-    return urllib.request.urlopen(req).status
-with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-    print(list(ex.map(hit, range(10))))
-```
-
-Pass: the counter or balance moved exactly once per allowed claim. Read it from the database after the run.
-
-## BH-08 idempotency: same key twice
-
-```bash
-for i in 1 2; do curl -s -X POST https://staging.example.test/api/charges -H "Idempotency-Key: test-key-001" \
-  -H "Authorization: Bearer $TOKEN_A" -d '{"amount":500}'; echo; done
-```
-
-Pass: one record in the database and an identical response body both times.
+- Set the scene first: one seat left, one voucher, an account with credit for one.
+- Run `race` three times, with the scene set again each time. NOT SEEN three times is good news, not proof.
+- Payment service: test keys only. Look in its own test dashboard too, because your count shows your rows and not its charges.
+- `limit` on a door that calls a paid model costs money. Start with `--n` a little above your own limit.
 
 ## BH-09 uploads: renamed script and oversize file
 

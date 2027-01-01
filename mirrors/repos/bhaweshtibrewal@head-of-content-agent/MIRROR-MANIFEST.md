@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/head-of-content-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/head-of-content-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/head-of-content-agent` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,7 +68,8 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/head-of-content-agent/references/publish-corrections-audit.md`](skills/head-of-content-agent/references/publish-corrections-audit.md) |
 | 8 | ✓ | [`skills/head-of-content-agent/references/style-guide-starter.md`](skills/head-of-content-agent/references/style-guide-starter.md) |
 | 9 | ✓ | [`skills/head-of-content-agent/references/worked-example.md`](skills/head-of-content-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/head-of-content-agent/SKILL.md`](skills/head-of-content-agent/SKILL.md) |
+| 10 | ✓ | [`skills/head-of-content-agent/scripts/content_audit.py`](skills/head-of-content-agent/scripts/content_audit.py) |
+| 11 | ✓ | [`skills/head-of-content-agent/SKILL.md`](skills/head-of-content-agent/SKILL.md) |
 
 ---
 

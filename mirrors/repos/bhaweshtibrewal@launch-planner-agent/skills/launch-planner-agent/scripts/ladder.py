@@ -22,6 +22,8 @@ the next Tuesday to Thursday if that would be the Hacker News day, so one team i
 December 2026. The others say "check the price on the site".
 Preparation starts 21 days before launch. With fewer days left it is squeezed into them, and the plan says so. No row
 is ever dated before today.
+It does NOT see: a place's rules or price today, or public holidays. A --skip name that is no place in the list is said
+in a note and leaves out nothing.
 Every row is for a person to do on the product's own accounts. Check each site's current rules and any fees first.
 """
 from __future__ import annotations
@@ -29,6 +31,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import os
 import sys
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -129,7 +132,11 @@ def plan(launch: dt.date, kind: str, tz: str, skip: list[str], same_day: bool = 
     if ph == launch and not same_day:  # Hacker News is on the launch day: keep the two apart
         ph = product_hunt_day(launch + dt.timedelta(days=1))
     ph_start = dt.datetime.combine(ph, dt.time(0, 1), ZoneInfo("America/Los_Angeles")).astimezone(zone)
-    skipped = {s.lower() for s in skip}
+    skipped = {" ".join(s.lower().split()) for s in skip}
+    places = {place.lower(): place for _, place, *_ in PLACES}
+    for s in skip:
+        if " ".join(s.lower().split()) not in places:
+            notes.append(f"--skip {s!r} is not a place in the list, so nothing was left out for it. The places are: {', '.join(places.values())}.")
     left = (launch - today).days if today else 10 ** 6
     if left < 0:
         notes.append(f"The launch day was {-left} days ago. Only the rows from today on are listed: use them as the follow-up.")
@@ -201,6 +208,13 @@ def to_markdown(rows: list[dict], launch: dt.date, kind: str, notes: list[str] |
     return "\n".join(out) + "\n"
 
 
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark, as Excel does) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
+
+
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
 CREW_SLUG = "launch-planner-agent"
 CREW_KEYS = {'timezone': ('--tz', None), 'product_kind': ('--kind', None), 'launch_team': ('--team', None), 'launch_budget': ('--budget', None)}
@@ -211,9 +225,11 @@ def _read_crew_keys(path):
     import re as _re
     keys = {}
     try:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError:
+        text = read_text(path)
+    except FileNotFoundError:
+        return keys
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"note: {path} could not be read, so its answers are not used ({e})", file=sys.stderr)
         return keys
     for line in text.splitlines():
         if line.startswith("## "):
@@ -264,8 +280,8 @@ def main(argv=None) -> int:
     ap.add_argument("--tz", default="UTC", help="your time zone, for example Asia/Kolkata (default UTC)")
     ap.add_argument("--skip", action="append", default=[], help="a place to leave out (repeatable)")
     ap.add_argument("--same-day", action="store_true", help="allow Hacker News and Product Hunt on the same day")
-    ap.add_argument("--md", help="write the plan as Markdown here")
-    ap.add_argument("--csv", help="write the plan as CSV here (import into any sheet)")
+    ap.add_argument("--md", help="write the plan as Markdown here (a new file, never over one that exists)")
+    ap.add_argument("--csv", help="write the plan as CSV here, a new file (import into any sheet)")
     a = ap.parse_args(argv)
     try:
         today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(ZoneInfo(a.tz)).date()
@@ -282,6 +298,10 @@ def main(argv=None) -> int:
     except Exception as err:
         print(f"bad input: {err}", file=sys.stderr)
         return 2
+    for path in filter(None, (a.md, a.csv)):
+        if os.path.lexists(path) or a.md == a.csv:
+            print(f"{path} exists or is named twice. Give a new name: people mark their progress in the plan", file=sys.stderr)
+            return 2
     notes: list[str] = []
     rows = plan(launch, a.kind, a.tz, a.skip, a.same_day, today, a.team == "solo", a.budget == "none", notes)
     if not rows:
@@ -291,10 +311,10 @@ def main(argv=None) -> int:
         print("note: " + n, file=sys.stderr)
     text = to_markdown(rows, launch, a.kind, notes)
     if a.md:
-        with open(a.md, "w", encoding="utf-8") as fh:
+        with open(a.md, "x", encoding="utf-8") as fh:
             fh.write(text)
     if a.csv:
-        with open(a.csv, "w", newline="", encoding="utf-8") as fh:
+        with open(a.csv, "x", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
             w.writeheader()
             w.writerows(rows)

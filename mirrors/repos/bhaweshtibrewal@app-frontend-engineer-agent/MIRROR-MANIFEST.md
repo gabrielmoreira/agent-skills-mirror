@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/app-frontend-engineer-agent` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `bhaweshtibrewal/app-frontend-engineer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/app-frontend-engineer-agent` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,7 +66,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/app-frontend-engineer-agent/references/state-matrix.md`](skills/app-frontend-engineer-agent/references/state-matrix.md) |
 | 6 | ✓ | [`skills/app-frontend-engineer-agent/references/stop-signs.md`](skills/app-frontend-engineer-agent/references/stop-signs.md) |
 | 7 | ✓ | [`skills/app-frontend-engineer-agent/references/worked-example.md`](skills/app-frontend-engineer-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/app-frontend-engineer-agent/SKILL.md`](skills/app-frontend-engineer-agent/SKILL.md) |
+| 8 | ✓ | [`skills/app-frontend-engineer-agent/scripts/sample/members-fixed.html`](skills/app-frontend-engineer-agent/scripts/sample/members-fixed.html) |
+| 9 | ✓ | [`skills/app-frontend-engineer-agent/scripts/sample/members.html`](skills/app-frontend-engineer-agent/scripts/sample/members.html) |
+| 10 | ✓ | [`skills/app-frontend-engineer-agent/scripts/sample/members.json`](skills/app-frontend-engineer-agent/scripts/sample/members.json) |
+| 11 | ✓ | [`skills/app-frontend-engineer-agent/scripts/screen_check.mjs`](skills/app-frontend-engineer-agent/scripts/screen_check.mjs) |
+| 12 | ✓ | [`skills/app-frontend-engineer-agent/SKILL.md`](skills/app-frontend-engineer-agent/SKILL.md) |
 
 ---
 

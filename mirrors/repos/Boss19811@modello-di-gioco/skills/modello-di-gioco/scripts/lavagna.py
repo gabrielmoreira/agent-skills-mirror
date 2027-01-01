@@ -411,7 +411,7 @@ UI = {
            "teams": {"red": "Squadra rossa", "blue": "Squadra blu", "yellow": "Squadra gialla",
                      "green": "Squadra verde", "white": "Squadra bianca", "orange": "Squadra arancio",
                      "black": "Squadra nera"},
-           "cbwarn": "Rosso contro verde: circa 1 uomo su 12 non distingue bene questi colori. "
+           "cbwarn": "Rosso contro verde: in Europa circa 1 uomo su 12 non distingue bene questi colori. "
                      "Meglio giallo e blu.",
            "samewarn": "Due squadre con lo stesso colore.",
            "arrows": "Frecce sì/no", "png": "⬇ Salva PNG", "svg": "⬇ Salva SVG", "print": "🖨 Stampa",
@@ -426,7 +426,7 @@ UI = {
            "teams": {"red": "Red team", "blue": "Blue team", "yellow": "Yellow team",
                      "green": "Green team", "white": "White team", "orange": "Orange team",
                      "black": "Black team"},
-           "cbwarn": "Red against green: about 1 man in 12 cannot tell these colours apart well. "
+           "cbwarn": "Red against green: in Europe about 1 man in 12 cannot tell these colours apart well. "
                      "Yellow and blue are safer.",
            "samewarn": "Two teams have the same colour.",
            "arrows": "Arrows on/off", "png": "⬇ Save PNG", "svg": "⬇ Save SVG", "print": "🖨 Print",

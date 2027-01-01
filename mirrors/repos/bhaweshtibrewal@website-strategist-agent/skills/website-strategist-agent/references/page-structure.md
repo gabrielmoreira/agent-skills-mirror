@@ -1,5 +1,7 @@
 # Page plan format and the simple-but-deep standard
 
+For more than ten pages, several builders or many comparisons. Below that `small-site.md` is enough.
+
 ## Positioning first
 
 Before any page, write and agree six lines. The hero words come from them.

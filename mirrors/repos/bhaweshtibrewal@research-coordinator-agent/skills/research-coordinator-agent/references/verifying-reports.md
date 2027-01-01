@@ -1,15 +1,14 @@
-# Verifying an AI deep-research report
+# Several AI reports on one question
 
-AI research tools can cite pages that do not exist or that say something else. Check before use.
+AI research tools can cite pages that do not exist or that say something else.
 
-1. **Links in the body vs the sources list.** `fanout.py cite-check report.md` lists links used inline but missing
-   from the sources list, listed links never used and duplicates. Escaped `https\://` and trailing footnote markers
-   such as `[3]` are cleaned first.
-2. **Are the links alive?** Add `--live`. A 404 settles the row. Some sites block scripts, so a refusal is "check by
-   hand", not "fake".
-3. **Do the pages say it?** Split the key claims into small batches and give each batch to a verifier reader who
-   opens the primary pages. A faster model is fine for this.
-4. **Pick the base.** When you have several reports on one question, build on the one with the best verified share.
-5. **Record.** Keep failed rows with their status out of the evidence but in the file.
+1. **Run each report through `scripts/page_says.py`.** Count THERE after you read the passages. That share, not the length or the tone,
+   says which report to build on.
+2. **Links in the body and the list of sources.** `fanout.py cite-check report.md` lists links used inline but missing from the list,
+   listed links never used and duplicates. Reports that disagree with their own list need more care.
+3. **Where two reports disagree, look first.** The maker's own page settles it, never two against one: they may have read the same
+   wrong blog.
+4. **A page nobody can open is not a source.** Some sites refuse scripts, so a refusal is "check by hand", not "fake".
+5. **Keep the failed rows** with their reason, out of the answer but in the file. The next report will bring them back.
 
 Never let a headline number through on the strength of the report alone.

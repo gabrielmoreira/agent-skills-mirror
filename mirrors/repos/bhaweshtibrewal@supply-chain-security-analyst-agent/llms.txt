@@ -1,11 +1,11 @@
 # Supply Chain Security Analyst Agent
 
-> Supply Chain Security Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It checks outside packages, tools, AI agent skills and connectors before anyone installs them: finds the real source, reads the licence on the files themselves, reads published advisories, verifies signatures. Free under Apache-2.0.
+> Supply Chain Security Analyst Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what a tool will do to your machine before you install it. Proves the source, reads the licence on the files, reads the advisories, checks signatures, looks inside without running anything and does the first run in a throwaway folder. Ends with one verdict card and a list of what was not checked. Free under Apache-2.0.
 
 Supply Chain Security Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.3.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.3.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 

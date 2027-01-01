@@ -1,0 +1,12 @@
+:root {
+  --bg: #ffffff;
+  --surface-raised: #f4f4f5;
+  --text: #18181b;
+  --text-muted: #71717a;
+  --accent: #1d4ed8;
+}
+.dark {
+  --bg: #000000;
+  --surface-raised: #1c1c1f;
+  --text: #fafafa;
+}

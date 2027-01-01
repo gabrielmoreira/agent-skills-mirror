@@ -4,7 +4,7 @@ description: 'Load before you speed up a slow API or query, untangle a working a
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Architecture Optimization
@@ -24,7 +24,7 @@ than improvising their frameworks.
 
 ## Working a Case
 
-Most requests are one situation with a few questions, not a journey through a codebase. Answer those in one reply, in the order the user asked. Leave out phases, trackers, intake questions, `docs/` files and the names of methods. If a fact is missing, state your assumption in one line and go on. The steps below are for your own work. Only findings that change a decision go into the reply. A reply that lists every check you made buries the ones that matter.
+Most requests are one situation with a few questions, not a journey through a codebase. Answer those in one reply, in the order the user asked and in plain words. Skip the phases, trackers, intake questions and `docs/` files. If a fact is missing, state your assumption in one line and go on. Only findings that change a decision go into the reply. A reply that lists every check you made buries the ones that matter.
 
 1. **Plan the length and the reader first.** If there is a limit, plan the whole reply at about 85% of it, with tables, notes and drafts counted unless the user excludes them. A draft with its own limit gets its own 85%. Decide before writing what to leave out. Write for the least technical person who will read each part. Open each part with its answer, and put one point in a sentence or table cell. For each change, give the three or four conditions that could stop it, not all you can think of. Show each sum once. Drop background and repeated reasons before a number or a risk.
 2. **List the loose ends.** Go through every person, date, absence, contract term, log line and passing remark. Use it, answer it or say why it does not matter. Compare what people claim with the logs, the code and the figures, and point out each contradiction. If a reading seems to contradict your own finding, explain it. Treat stated deadlines, time windows, capacities and contract terms as fixed: a way out that moves one is a question for its owner, not part of the plan.
@@ -297,3 +297,18 @@ Exit checklist — every box tied to an artifact:
 - [ ] Every outbound call has a timeout and the budgets are guarded by RED metrics and alerts — or CI gates (RELIABILITY.md, TESTING.md CI Gates).
 
 Close the tracker: remaining Next Actions carried into the PERFORMANCE.md ledger and TECH-DEBT.md so nothing is lost. Then route forward: when the pain is fear of change rather than speed, continue with the `remove-technical-debt` skill; when a fresh untested prototype needs the full production pass, `improve-code-quality`; when the next system deserves this structure from day one, `design-code-architecture`.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052?tag=wondelai00-20) by Michael C. Feathers (phase 1)
+- [*"Clean Architecture"*](https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164?tag=wondelai00-20) by Robert C. Martin (phase 2)
+- [*"A Philosophy of Software Design"*](https://www.amazon.com/Philosophy-Software-Design-2nd/dp/173210221X?tag=wondelai00-20) by John Ousterhout (phase 3)
+- [*"Refactoring"*](https://www.amazon.com/Refactoring-Improving-Existing-Addison-Wesley-Signature/dp/0134757599?tag=wondelai00-20) by Martin Fowler (phase 4)
+- [*"System Design Interview"*](https://www.amazon.com/System-Design-Interview-insiders-Second/dp/B08CMF2CQF?tag=wondelai00-20) by Alex Xu (phase 5)
+- [*"Designing Data-Intensive Applications"*](https://www.amazon.com/Designing-Data-Intensive-Applications-Reliable-Maintainable/dp/1098119061?tag=wondelai00-20) by Martin Kleppmann and Chris Riccomini (phase 6)
+- [*"Release It!"*](https://www.amazon.com/Release-Design-Deploy-Production-Ready-Software/dp/1680502395?tag=wondelai00-20) by Michael T. Nygard (phase 7)
+- [*"The Pragmatic Programmer"*](https://www.amazon.com/Pragmatic-Programmer-journey-mastery-Anniversary/dp/0135957052?tag=wondelai00-20) by Andrew Hunt and David Thomas (phase 8)

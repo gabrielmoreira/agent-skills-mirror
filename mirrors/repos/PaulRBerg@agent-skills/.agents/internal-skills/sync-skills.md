@@ -60,7 +60,17 @@ Files:
 - `skills/orchestration/references/native-codex.md`
 - `skills/orchestration/references/claude-to-codex.md`
 - `skills/orchestration/references/codex-to-claude.md`
+- `skills/orchestration/references/direct-handoffs.md`
 - `skills/orchestration/references/jev-routing.md`
+
+#### Direct calls
+
+Check `SKILL.md`, `direct-handoffs.md`, and both CLI adapter entrypoints together. Verify explicit Fable advice from
+Codex and explicit or implied raster generation and editing from Claude Code. Preserve native Codex image generation,
+user choices, host restrictions, and parent coordination. Check result evidence, cancellation, and failure handling.
+Direct calls skip plans, manifests, Jev, schemas, and worker scripts.
+
+#### General delegation
 
 `SKILL.md` owns the shared contract. Adapters contain only runtime-specific mechanics. Review them against the shared
 contract instead of maintaining duplicate entrypoints.
@@ -105,7 +115,7 @@ Wherever a consumer declares an ai-skillet minimum version, keep it at `1.0.0+`.
 ai-skillet subcommand directly:
 
 - `skill-harmonization` uses `map`, plus optional `doctor` evidence.
-- `agents-brain create-skill` uses `doctor`.
+- `agents-brain create-skill` uses `map` for user-requested creation and `doctor` for local validation.
 - `agents-brain maintain` uses `map` as optional evidence, with explicit `--root` and `--skill` filters. When the CLI is
   unavailable, it uses bounded repository searches.
 

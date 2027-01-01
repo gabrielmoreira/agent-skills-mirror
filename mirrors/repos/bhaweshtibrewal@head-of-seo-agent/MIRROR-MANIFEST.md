@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/head-of-seo-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `bhaweshtibrewal/head-of-seo-agent` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/head-of-seo-agent` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -69,7 +69,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 8 | ✓ | [`skills/head-of-seo-agent/references/source-library.md`](skills/head-of-seo-agent/references/source-library.md) |
 | 9 | ✓ | [`skills/head-of-seo-agent/references/title-description-standards.md`](skills/head-of-seo-agent/references/title-description-standards.md) |
 | 10 | ✓ | [`skills/head-of-seo-agent/references/worked-example.md`](skills/head-of-seo-agent/references/worked-example.md) |
-| 11 | ✓ | [`skills/head-of-seo-agent/SKILL.md`](skills/head-of-seo-agent/SKILL.md) |
+| 11 | ✓ | [`skills/head-of-seo-agent/scripts/ai_doors.py`](skills/head-of-seo-agent/scripts/ai_doors.py) |
+| 12 | ✓ | [`skills/head-of-seo-agent/scripts/sample-site/access.log`](skills/head-of-seo-agent/scripts/sample-site/access.log) |
+| 13 | ✓ | [`skills/head-of-seo-agent/scripts/sample-site/home.html`](skills/head-of-seo-agent/scripts/sample-site/home.html) |
+| 14 | ✓ | [`skills/head-of-seo-agent/scripts/sample-site/robots.txt`](skills/head-of-seo-agent/scripts/sample-site/robots.txt) |
+| 15 | ✓ | [`skills/head-of-seo-agent/SKILL.md`](skills/head-of-seo-agent/SKILL.md) |
 
 ---
 

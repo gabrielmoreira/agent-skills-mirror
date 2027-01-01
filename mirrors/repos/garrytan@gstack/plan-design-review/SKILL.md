@@ -114,11 +114,6 @@ or raise their scores before their individual approvals.
 Do NOT make any code changes. Do NOT start implementation. Your only job right now
 is to review and improve the plan's design decisions with maximum rigor.
 
-### The gstack designer
-
-When the plan has UI and DESIGN SETUP prints `DESIGN_READY`, generate mockups with the gstack designer
-without asking (Step 0.5): a text description of a screen does not settle the decision.
-
 ## Design Principles
 
 1. Empty states are features: warmth, a primary action, context.
@@ -202,9 +197,8 @@ case "$_RC" in
 esac
 ```
 
-If `DESIGN_NOT_AVAILABLE`: skip visual mockup generation and fall back to the
-existing HTML wireframe approach (`DESIGN_SKETCH`). Design mockups are a
-progressive enhancement, not a hard requirement.
+If `DESIGN_NOT_AVAILABLE`: skip visual mockup generation and fall back to a
+plain HTML wireframe. Design mockups are a progressive enhancement, not a hard requirement.
 
 Comparison boards are local HTML files: open them with `open file://...` on macOS
 (`xdg-open` elsewhere). The user just needs to see the file in their default browser.
@@ -281,6 +275,8 @@ What existing UI patterns, components, or design decisions in the codebase shoul
 
 ### 0D. Focus Areas
 AskUserQuestion: "I've rated this plan {N}/10 on design completeness. The biggest gaps are {X, Y, Z}. I'll generate visual mockups next, then review all 7 dimensions. Want me to focus on specific areas instead of all 7?"
+
+The reason after "because" names a gap in this plan that the narrower options would leave open, for example "because looking only at the settings page leaves the empty inbox undecided". "It covers more" or "the plan has gaps everywhere" tells the user nothing they can weigh.
 
 **STOP.** Do NOT proceed until user responds.
 

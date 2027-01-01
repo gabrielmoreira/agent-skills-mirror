@@ -4,7 +4,6 @@ description: Debug DashClaw errors, signal issues, and misconfigurations
 license: MIT
 metadata:
   author: ucsandman
-  version: "1.0.0"
   category: debugging
 ---
 
@@ -95,7 +94,7 @@ DashClaw computes 17 signal types (`computeSignals` in `app/lib/signals.ts`). Th
 
 ### 4. Stale Open Loops
 **Trigger:** Unresolved dependencies >48 hours old
-**Fix:** Resolve or cancel open loops: `claw.resolveOpenLoop(loopId, 'resolved', 'Fixed')`.
+**Fix:** Loops come from older clients. No current SDK opens or resolves one.
 
 ### 5. Assumption Drift
 **Trigger:** ≥2 invalidated assumptions in 7 days
@@ -103,7 +102,7 @@ DashClaw computes 17 signal types (`computeSignals` in `app/lib/signals.ts`). Th
 
 ### 6. Stale Assumptions
 **Trigger:** Unvalidated assumptions >14 days old
-**Fix:** Validate or invalidate old assumptions: `claw.validateAssumption(id, true/false, reason)`.
+**Fix:** Validate or invalidate old assumptions: `PATCH /api/assumptions/:id` with `{ "validated": true }`, or with `{ "validated": false, "invalidated_reason": "..." }`.
 
 ### 7. Stale Running Actions
 **Trigger:** Actions with status `running` for >1 hour
@@ -116,13 +115,13 @@ DashClaw computes 17 signal types (`computeSignals` in `app/lib/signals.ts`). Th
    # Apply (status='completed' with "Auto-closed" summary; preserves error_message → 'failed')
    node scripts/_run-with-env.mjs scripts/repair-stale-running-actions.mjs --older-than-hours 1
    ```
-2. **Prevent re-accumulation** — install `dashclaw_stop.py` (Stop hook). At turn end it queries each open action and PATCHes `status='completed'` only when the action is still `running`. Terminal statuses written by PostToolUse are preserved. See `setup-dashclaw` skill.
+2. **Prevent re-accumulation** — install `dashclaw_stop.py` (Stop hook). At turn end it closes each action that is still `running`: completed or failed when the transcript shows the result, unknown when it does not. Terminal statuses written by PostToolUse and PostToolUseFailure are preserved. See `setup-dashclaw` skill.
 
 For ad-hoc closure of a single action: `claw.updateOutcome(actionId, { status: 'failed', output_summary: 'Timed out' })`.
 
 ### 8. Agent Silent
 **Trigger:** Agent heartbeat lost >10 minutes
-**Fix:** Ensure agent sends heartbeats: `claw.heartbeat({ status: 'online' })`.
+**Fix:** Heartbeats come from older clients. No current SDK sends one, so look at the last action of the agent on `/fleet` instead.
 
 ## Diagnostic Tools
 
@@ -166,13 +165,13 @@ Boots Next.js, hits the critical routes, and reports which (if any) fail to resp
 
 ### Pretool not firing
 - Verify `.claude/settings.json` has PreToolUse hook configured
-- Check matcher pattern: `Bash|Edit|Write|MultiEdit`
+- Check matcher pattern: `Bash|PowerShell|Edit|Write|MultiEdit`
 - Verify Python is available: `python --version`
 - Check hook script path is correct relative to project root
 
 ### Pretool allows everything
 - Check `DASHCLAW_HOOK_MODE` — if set to `observe`, it logs but never blocks
-- Check `DASHCLAW_RISK_THRESHOLD` — default is 60, lower it to catch more
+- Check the `risk_threshold` policy on `/policies`: a lower threshold catches more
 - Verify policies exist: `curl -H "x-api-key: $KEY" $URL/api/policies`
 
 ### Pretool blocks everything

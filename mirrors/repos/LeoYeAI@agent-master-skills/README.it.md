@@ -3,7 +3,7 @@
 # 🧠 Agent Master Skills
 
 <a href="https://myclaw.ai"><img src="https://img.shields.io/badge/Powered%20by-MyClaw.ai-blue?style=for-the-badge" /></a>
-<img src="https://img.shields.io/badge/Skills-3245%2B-orange?style=for-the-badge" alt="3245+ Competenze" />
+<img src="https://img.shields.io/badge/Skills-3253%2B-orange?style=for-the-badge" alt="3253+ Competenze" />
 <img src="https://img.shields.io/badge/Aggiornato%20settimanalmente-green?style=for-the-badge" />
 
 **Lingue:**
@@ -30,6 +30,7 @@ cp -r agent-master-skills/skills/<skill-name> ~/.openclaw/workspace/skills/
 
 
 > Tutti gli harness supportati e le loro cartelle: vedi la tabella in [README.md](README.md#-how-to-install).
+> Audit di sicurezza e compatibilità a ogni aggiornamento (gate bloccanti): vedi [README.md](README.md#%EF%B8%8F-audited-on-every-update).
 ## 📬 Invia una Skill
 
 [Apri una Issue](../../issues/new?template=submit-skill.md) o una Pull Request con la tua cartella skill in `skills/`.

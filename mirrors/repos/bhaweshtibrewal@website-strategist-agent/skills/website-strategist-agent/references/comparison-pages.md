@@ -34,7 +34,8 @@ that rival would make. Never put superlatives in the title.
 - Cell values: Yes, Partly, No, Not stated, Coming.
 - Measured numbers are added only after we test them, with the method and the date.
 - Content before design: one data file per page (`compare/<rival>.json`), then a template renders it.
-- Every named claim is legal-adjacent. The data files go to a human with authority before anything goes live.
+- Naming a rival has legal rules that differ by country. General information: the user reads every named claim before it goes live and asks
+  a professional when unsure.
 
 ## Data file shape
 

@@ -1,6 +1,30 @@
-# Worked example: no plan given for a new invite form
+# Worked example: a plant shop before its launch, then a new invite form
 
-Invented product, ids and times.
+Invented products, ids and times.
+
+## A page a founder calls finished
+
+One founder sells plants by the month. "Looks good on my laptop, I launch at noon." The page is
+`scripts/sample-page/index.html`. This is the real output, shortened, of
+`node scripts/page_check.mjs http://127.0.0.1:8797/ --shots shots-today`:
+
+```text
+  FAIL  phone     page scrolls sideways: div "Large, 36 a month" (490 px on a 390 px screen)
+  FAIL  phone     text is cut off: p.badge "Free delivery on Tuesdays"
+  FAIL  phone     field without a label: input "Your email"
+  FAIL  phone     picture does not load: img (fern.jpg)
+  FAIL  phone     dead links: /a (404); /b (404)
+  FAIL  laptop    covered, cannot be pressed: [...] button.buy "Start my box" (under div.cookie "We use cookies.")
+  FAIL  no script 158 of 342 characters of text can be read (46%). Hidden: "How it works"
+  LOOK  data fails the page reads the same (100%): does it tell the visitor that something is missing?
+1 page, 12 FAIL, 2 LOOK.
+```
+
+What the founder fixes before noon: on a small laptop the cookie bar lies on top of "Start my box", so nobody can order. Then the
+prices, because the large box is off the screen on a phone. Then the prices again: they fade in by script, and
+without it they are not there. Label, picture and links take ten minutes. The rest waits.
+
+## No plan given for a new invite form
 
 ## 1. Request
 
@@ -21,7 +45,7 @@ Data created: one invite, one member. Kept data: team "Fixture Team".
 Cleanup: remove member qa-guest-07, delete invite.
 ```
 
-The requester said "go". The plan went to QA Lead Agent after the run for judgement.
+The requester said "go".
 
 ## 3. Record (shortened)
 
@@ -47,7 +71,7 @@ Keyboard only: all controls reachable. Focus ring missing on "Send invite". Logg
 
 ## 7. Regression test
 
-`test_repeat_invite_is_refused` fails on commit 8d21f0a, as expected. Handed to the owning engineer with the record.
+`test_repeat_invite_is_refused` fails on commit 8d21f0a, as expected. It goes into the suite together with the fix.
 
 ## 8. Cleanup proof
 

@@ -4,7 +4,7 @@
 
 ```
 Page: <target URL>                Page type: <hub / guide / glossary / integration / use case / product / pricing>
-Owner: <role>                     Re-ask date: <one month after publish>
+Re-ask date: <one month after publish>
 Title: <the phrase people search> | <brand>
 H1: <plain sentence, 70 characters or fewer>
 First question (H2): <the main intent, as the reader asks it>
@@ -30,5 +30,6 @@ Fix the questions before you publish. Re-ask the same prompts each month so resu
   - **named and linked**: the brand appears with a link to its page.
   - **wrong fact**: the brand appears with a false statement. Quote it.
   - **absent**: the brand does not appear.
-- AI Visibility Analyst Agent (`ai-visibility-analyst-agent`) runs the prompts and records labels. This member reads the change and re-ranks the plan.
+- Run `answer_sources.py` on the new answers and lay both counts side by side. For a scored monthly run over many engines there is AI Visibility Analyst Agent
+  (`ai-visibility-analyst-agent`).
 - Never claim a lift from one month. Report counts per label and the change.

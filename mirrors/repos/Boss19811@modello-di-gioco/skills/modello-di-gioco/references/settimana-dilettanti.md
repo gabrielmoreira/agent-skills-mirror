@@ -67,7 +67,7 @@ fatigue has not gone yet. Before starting, every player rates how he feels on th
 | FIFA 11+ | 20′ | — |
 | Short games | 15′ | 3 v 3 or 4 v 4 with goals, about 150 m² per player, short series played for real, long rests (2′30″-3′) |
 | Simple situation | 15′ | The highest error of the match becomes a situation of its moment, low opposition, one individual intention and its "how" (position, timing, direction, speed). Leave it out when you have the pitch for only an hour: the error goes into the video and into one break question ("What did you want to do?") |
-| Tension block | 15′ | About 150 m² per player (GKs included), short intense efforts, long rests. Players who played > 60′ do only the first half, then cool-down and mobility |
+| Tension block | 15′ | About 150 m² per player (GKs included), short intense efforts, long rests. Players who played at least 60′ do only the first half, then cool-down and mobility |
 | Changeovers, water, explanations | 10-15′ | Every session needs this time: plan it |
 
 Do not: full-pitch games, new drills, high loads.
@@ -103,7 +103,7 @@ Do not: high loads, new drills, long matches.
 
 ## Load management
 
-- **Played > 60′**: on Tuesday, half of the tension block, then cool-down.
+- **Played at least 60′**: on Tuesday, half of the tension block, then cool-down.
 - **Played little or nothing**: on Tuesday, right after the 11+ while fresh, a short series of
   maximal actions with full recovery; then the full tension block.
 - Players who report poor recovery on the RPE scale do fewer series or skip the block.
@@ -165,7 +165,7 @@ crosses the next one: approached with few players (tension), consolidated with t
 - Ask the age group. Shorten sessions and reduce numbers and spaces to the age, keeping
   goals, direction and the four moments.
 - Avoid maximal loads and tension blocks that are too long; prefer play-based formats.
-- Load rules: "played > 60′" becomes "played more than about two-thirds of the match";
+- Load rules: "played at least 60′" becomes "played at least about two-thirds of the match";
   players who played little get extra play-based minutes, not maximal actions.
 - Do not teach the tactical foul.
 - For growth, injuries or return to play, refer to qualified staff.

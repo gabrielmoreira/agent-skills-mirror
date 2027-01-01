@@ -160,8 +160,9 @@ is sent. Until then the published policy says that nothing is.
    warning; the publish workflow fetches full history, so it checks it), commit, and push the commit to `main`.
 5. Immediately tag that same commit twice, `vx.y.z` and `desktop-vx.y.z`, and run
    `git push --atomic origin vx.y.z desktop-vx.y.z` while main CI runs. The tag workflows build in parallel.
-   `scripts/release-checks.mjs` blocks each publisher until both main push checks and both candidates are ready
-   for that SHA. Retry failed CI runs on their original push, then rerun both failed tag runs together.
+   npm requires its own tag, verified candidate and both main push checks. It can ship without a Desktop tag.
+   For npm first, push the npm tag immediately and push the Desktop tag at the same SHA after npm succeeds.
+   Desktop also requires the npm candidate. Retry only failed jobs on their original runs.
    If a source fix is needed, use a fresh version and tags. Confirm both releases before calling the release done.
    `gh run list --workflow publish-npm.yml -L 1` and `gh run list --workflow desktop-release.yml -L 1` show `success` for
    the two tags, and `gh release view desktop-vx.y.z` lists the DMG and the `-win32-x64-setup.exe`. When Desktop release

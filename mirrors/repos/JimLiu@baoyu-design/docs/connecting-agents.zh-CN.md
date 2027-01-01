@@ -39,7 +39,8 @@
 会启动一个，端口取自它的 `settings.json`（`serverPort`，默认 4800，被占用时用下一个空闲端口）。daemon 启动时日志里有
 `daemon <version> listening at …`，自己停下时有 `daemon <version> stopped (<原因>)`：`SIGTERM`（`open-artifacts daemon stop`
 发的就是它）、`SIGINT`、`SIGHUP`、`idle`，或 `leaving for runtime <version>`。日志结尾没有这一行，说明那个 daemon 是被
-强行结束的。想**不碰你自己的 Open Artifacts** 试一个站点，就在第一条命令之前，给这次试用单独的文件夹和端口：
+强行结束的。`open-artifacts daemon status` 显示这个文件夹的 daemon：`running`，以及在它运行着但没有及时回答（正忙，或被挂起）
+时的 `answering: false`。`daemon stop` 不会停掉这样的 daemon，而是报错并给出它的进程号。想**不碰你自己的 Open Artifacts** 试一个站点，就在第一条命令之前，给这次试用单独的文件夹和端口：
 
 ```bash
 export OPEN_ARTIFACTS_HOME=/tmp/oa-try
@@ -698,7 +699,7 @@ HTTP 的 MCP）。它以批准它的那个人的身份、带着那个人的角�
 `mcp add --transport http`），见应用自己的文档。
 
 能做和不能做的：站点上不生成图片。`Artifact {action: "call", name: "snapshot"}` 返回一个 5 分钟内有效的只读页面地址
-（`page_url`，1440×900），给能自己打开页面的客户端用。不论用户是什么角色，那里的页面都是只读的：在上面做什么都不会保存，没有人
+（`page_url`，1440×900），给能自己打开页面的客户端用。对幻灯片可以带 `args: {slide}`（第几页，从 1 数，或幻灯片 id），地址会直接打开到那一页。不论用户是什么角色，那里的页面都是只读的：在上面做什么都不会保存，没有人
 看得到 Agent 在场，别的网站也不能嵌入它。
 
 `page` 作品和发布到站点的类型也有这种地址。它们的 `snapshot` 接受 `width`、`height` 和 `scheme`（`light` 或 `dark`），并原样

@@ -1,11 +1,11 @@
 # Community Manager Agent
 
-> Community Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs the daily life of an online community (Slack, Discord or a forum): the join funnel, channel pins and topics, the weekly discussion question, ship notes, moderation by severity tier, routing questions to the right. Free under Apache-2.0.
+> Community Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See who is left in your community when you take your own posts out. Includes a script that takes the host out of the log and shows if members talk to each other. Drafts in the host's voice and leaves approvals and removals to a person. Free under Apache-2.0.
 
 Community Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/community-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -25,6 +25,7 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [community-health-metrics.md](https://github.com/bhaweshtibrewal/community-manager-agent/blob/main/skills/community-manager-agent/references/community-health-metrics.md): five weekly health numbers and how to count them
 - [outside-groups-tracker.md](https://github.com/bhaweshtibrewal/community-manager-agent/blob/main/skills/community-manager-agent/references/outside-groups-tracker.md): tracker for other communities and their posting rules
 - [worked-example.md](https://github.com/bhaweshtibrewal/community-manager-agent/blob/main/skills/community-manager-agent/references/worked-example.md): one invented month for a new community
+- [first-50-members.md](https://github.com/bhaweshtibrewal/community-manager-agent/blob/main/skills/community-manager-agent/references/first-50-members.md): reference the skill loads on demand
 
 ## Install
 

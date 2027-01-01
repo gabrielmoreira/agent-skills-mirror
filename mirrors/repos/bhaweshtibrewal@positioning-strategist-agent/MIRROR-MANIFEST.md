@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/positioning-strategist-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/positioning-strategist-agent` — 26 default patterns, 0 followed patterns, 16 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/positioning-strategist-agent` — 26 default patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 16 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,14 +61,20 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/positioning-strategist-agent/references/no-customers-yet.md`](skills/positioning-strategist-agent/references/no-customers-yet.md) |
-| 4 | ✓ | [`skills/positioning-strategist-agent/references/proof-card.md`](skills/positioning-strategist-agent/references/proof-card.md) |
-| 5 | ✓ | [`skills/positioning-strategist-agent/references/proof-scorecard.md`](skills/positioning-strategist-agent/references/proof-scorecard.md) |
-| 6 | ✓ | [`skills/positioning-strategist-agent/references/reader-path.md`](skills/positioning-strategist-agent/references/reader-path.md) |
-| 7 | ✓ | [`skills/positioning-strategist-agent/references/shelf-and-depth.md`](skills/positioning-strategist-agent/references/shelf-and-depth.md) |
-| 8 | ✓ | [`skills/positioning-strategist-agent/references/worked-example.md`](skills/positioning-strategist-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/positioning-strategist-agent/scripts/proof_card_check.py`](skills/positioning-strategist-agent/scripts/proof_card_check.py) |
-| 10 | ✓ | [`skills/positioning-strategist-agent/SKILL.md`](skills/positioning-strategist-agent/SKILL.md) |
+| 3 | ✓ | [`skills/positioning-strategist-agent/references/full-workflow.md`](skills/positioning-strategist-agent/references/full-workflow.md) |
+| 4 | ✓ | [`skills/positioning-strategist-agent/references/no-customers-yet.md`](skills/positioning-strategist-agent/references/no-customers-yet.md) |
+| 5 | ✓ | [`skills/positioning-strategist-agent/references/proof-card.md`](skills/positioning-strategist-agent/references/proof-card.md) |
+| 6 | ✓ | [`skills/positioning-strategist-agent/references/proof-scorecard.md`](skills/positioning-strategist-agent/references/proof-scorecard.md) |
+| 7 | ✓ | [`skills/positioning-strategist-agent/references/reader-path.md`](skills/positioning-strategist-agent/references/reader-path.md) |
+| 8 | ✓ | [`skills/positioning-strategist-agent/references/shelf-and-depth.md`](skills/positioning-strategist-agent/references/shelf-and-depth.md) |
+| 9 | ✓ | [`skills/positioning-strategist-agent/references/worked-example.md`](skills/positioning-strategist-agent/references/worked-example.md) |
+| 10 | ✓ | [`skills/positioning-strategist-agent/scripts/proof_card_check.py`](skills/positioning-strategist-agent/scripts/proof_card_check.py) |
+| 11 | ✓ | [`skills/positioning-strategist-agent/scripts/sample-swap/buyers.txt`](skills/positioning-strategist-agent/scripts/sample-swap/buyers.txt) |
+| 12 | ✓ | [`skills/positioning-strategist-agent/scripts/sample-swap/lines.txt`](skills/positioning-strategist-agent/scripts/sample-swap/lines.txt) |
+| 13 | ✓ | [`skills/positioning-strategist-agent/scripts/sample-swap/rival-harbour.txt`](skills/positioning-strategist-agent/scripts/sample-swap/rival-harbour.txt) |
+| 14 | ✓ | [`skills/positioning-strategist-agent/scripts/sample-swap/rival-north.txt`](skills/positioning-strategist-agent/scripts/sample-swap/rival-north.txt) |
+| 15 | ✓ | [`skills/positioning-strategist-agent/scripts/swap_test.py`](skills/positioning-strategist-agent/scripts/swap_test.py) |
+| 16 | ✓ | [`skills/positioning-strategist-agent/SKILL.md`](skills/positioning-strategist-agent/SKILL.md) |
 
 ---
 

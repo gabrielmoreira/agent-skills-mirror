@@ -436,7 +436,7 @@ Dùng cách này khi một target chỉ nên nhận một tập con được ch�
 targets:
   claude:
     path: ~/.claude/skills
-    exclude: [codex-*, *-experimental]
+    exclude: ["codex-*", "*-experimental"]
 ```
 
 Sau `sync`, claude nhận:
@@ -453,7 +453,7 @@ targets:
   cursor:
     path: ~/.cursor/skills
     include: [core-*, codex-*]
-    exclude: [*-experimental]
+    exclude: ["*-experimental"]
 ```
 
 Sau `sync`, cursor nhận:
@@ -671,7 +671,7 @@ extras:
   - name: rules
     targets:
       - path: ~/.claude/rules
-      - path: ~/.cursor/rules
+      - path: ~/shared/rules
         mode: copy
   - name: commands
     targets:
@@ -704,7 +704,7 @@ File source nằm dưới thư mục con `extras/`:
 | `copy` | Sao chép theo từng file |
 | `symlink` | Toàn bộ thư mục source được tạo symlink tới đường dẫn target |
 
-Ở chế độ `merge`, chỉ symlink hỏng và symlink trỏ vào source của extra mới bị cắt tỉa — file cục bộ do người dùng tạo và liên kết còn sống tới vị trí khác được giữ nguyên.
+Ở chế độ `merge`, chỉ symlink hỏng và symlink trỏ vào source của extra mới bị cắt tỉa — file cục bộ do người dùng tạo và liên kết còn sống tới vị trí khác được giữ nguyên. Trước khi sync xóa các liên kết đó, `--dry-run` cho biết số lượng, còn `skillshare diff` và trang Sync của dashboard liệt kê tên của chúng.
 
 Đối với một extra là thư mục, ở chế độ `merge` và `copy`, một file của riêng bạn dưới một tên được sync, hoặc một liên kết ở đó dẫn tới nơi khác, cũng được giữ: sync tính nó là bị bỏ qua, và `--force` thay thế nó. Liên kết hỏng và liên kết trỏ vào source của extra bị thay thế mà không cần `--force`. Nếu chính file source là một liên kết và liên kết của bạn dẫn tới cùng file, chế độ `merge` để yên liên kết của bạn và chế độ `copy` thay nó bằng một bản sao. Khi hai extras trong một thư mục có file cùng tên, file đã ở đó ở lại và file kia bị bỏ qua; hãy cho một trong hai một thư mục khác để sync cả hai.
 
@@ -735,7 +735,7 @@ $ skillshare sync extras
 
 Extras
 ✓ rules     ~/.claude/rules  2 files linked
-✓ rules     ~/.cursor/rules  2 files copied
+✓ rules     ~/shared/rules  2 files copied
 ✓ commands  ~/.claude/commands  1 files linked
 
 ✓ Synced 2 extras to 3 folders · 0.0s

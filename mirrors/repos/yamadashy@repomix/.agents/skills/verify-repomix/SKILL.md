@@ -108,6 +108,9 @@ a fresh directory. An unexpected exit code or failed content check fails the run
 | markdown / json / plain | `--style <s>` | Markdown includes `src/app.ts`, JSON parses, plain is nonempty |
 | parsable-lines | `--style xml --parsable-style --output-show-line-numbers` | first text in `indented.txt` on line 3 with four spaces of indentation |
 | split-output | `--split-output 1mb -o pack.xml` | `pack.1.xml` includes `keep.txt` and omits the old `pack.2.xml` contents |
+| stdout-warnings | `--stdout --style json --compress --include 'src/app.ts,config/**'` with a failing processor and a missing grammar | stdout parses as JSON with the uncompressed method body. stderr reports the processor exit code, compression fallback and two excluded files once each, without the processor command or input |
+| quiet-warnings | `--quiet --style json --compress --include 'src/app.ts,config/**'` with a failing processor and a missing grammar | stdout is empty. The file contains valid JSON with the uncompressed method body. stderr reports the processor exit code, compression fallback and two excluded files once each, without the processor command or input |
+| quiet-init / quiet-skill | `--quiet --init` / `--quiet --skill-generate` with empty stdin | Exit 1 with empty stdout. stderr includes the welcome line or skill options and the unanswered question error |
 | compress | `--compress` | `⋮----`, imports, signatures and CSS selectors kept, bodies dropped. Extra annotation, JS/TS and C/C++ checks on head |
 | flow-stripped | `--include src/flow.js --remove-comments --compress` | keeps the `RecordId` type and the `lookup` signature, drops the `lookup` body |
 | remove-comments | `--remove-comments --remove-empty-lines` | TS, Python, Go, shell and CSS comments gone, Go `//go:build linux`, shell `${name##*/}` / `$#` and CSS `url(http://…)` intact |
@@ -124,7 +127,7 @@ a fresh directory. An unexpected exit code or failed content check fails the run
 | git-large-diff | `../large-diff --include small.txt --include-diffs` | last line of an uncommitted diff above 1 MiB |
 | git-over-limit | `"$repos/over-limit" --include small.txt --include-diffs` | head warns once and omits the staged diff above 64 MiB while keeping the worktree diff |
 | no-security | `--no-security-check` | fake RSA key and GCP service account JSON included |
-| config | `-c "$VERIFY_RUN/verify.config.json"` | config header and Markdown heading for `src/app.ts` present, guide absent |
+| config | `--verbose -c "$VERIFY_RUN/verify.config.json"` | config header and Markdown heading for `src/app.ts` present, guide absent. The README processor receives the original URL. On head, the startup list and config traces mask its credentials |
 | token-budget | `--token-budget 10` | exit 1 and the budget error in the log |
 | remote-redact | `--verbose --remote 'https://example.invalid/o/r?%74oken=verify-value&ref=main' -c relative.json` | exit 1, log contains `%74oken=***&ref=main` and omits `verify-value` |
 | remote-tag | `--remote https://example.invalid/o/r/-/tags/release%2Fv1 --include README.md` | offline tag has the original README without the second commit marker or an ignored-page warning |
@@ -174,7 +177,7 @@ When the change needs a new permanent case, add a `run_case` line and an `expect
 
 Everything lands in `$VERIFY_RUN/evidence/`:
 
-- `head/<case>.out` packed output, `<case>.log` stdout+stderr (run path rewritten to `$RUN`),
+- `head/<case>.out` packed output, `<case>.log` stdout+stderr (stderr only for `stdout-warnings` and `quiet-*`, run path rewritten to `$RUN`), `quiet-*.stdout` empty stdout,
   `<case>.exit` exit code, `COMPLETE` build id; same under `base/`.
 - `base-vs-head.diff` from `compare`.
 - `mcp-head.json`, `mcp-head-sandbox.json`: each MCP check with `ok` and the observed value.

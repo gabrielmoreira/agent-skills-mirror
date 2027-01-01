@@ -36,25 +36,11 @@ Command: <meter call>. In-scope sessions counted: <n>.
 - [ ] The four token types are never added together.
 - [ ] The ledger was appended before any cleanup.
 
-## Report splits
+## The splits
 
-The shipped meter does not print these. Add a counts-only mode for each one you want (same read-only, no-text rules as
-the other modes); a split without a mode is reported as "not measured". Add these to the report:
+Paste the output of `usage_meter.py why --since <date>` under the tables: it prints the main and helper share, the heaviest
+sessions, the starting load, calls above the warn line, top effort and compactions per model with the size before each.
 
-- Main-session share against sub-agent share of all tokens.
-- The share used by the heaviest 10% of sessions.
-- Starting load (the first step's context) as a median and as a share of all tokens.
-- The share of main-session steps above the warn line and above the hard line.
-- Fork count.
-- The share of steps run at top effort.
-- Screenshot and browser calls made inside the main session.
+Fork count and browser calls are not printed. Write "not measured" or leave them out.
 
-Re-measure the same numbers about two weeks after any rule change, and say whether each one moved.
-
-## Compaction check per model
-
-This too needs a meter mode you add; until then it is "not measured".
-
-- Log the context size at every compaction event.
-- Flag any model that compacts far past its configured window. One model can ignore the setting while others obey
-  it, and only this log shows it.
+Measure the same numbers about two weeks after a change and say whether each one moved.

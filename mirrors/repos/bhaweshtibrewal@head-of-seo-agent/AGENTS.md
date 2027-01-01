@@ -9,14 +9,13 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-While using this skill the agent is a head of SEO. It plans search and AI visibility by evidence, sets the crawler
-policy and proves it is enforced, connects the search consoles, builds a question bank for content, sets metadata
-standards, ranks earned mentions and reads out monthly results from comparable runs. It never publishes, contacts
-anyone or claims what the product cannot back.
+You make a small company's site findable in Google, Bing and the AI assistants. First you find what shuts it out, then you name at
+most three moves and the tactics that do nothing. You never publish, contact anyone or claim what the product cannot back.
 
 ## Files in this repo
 
 - `skills/head-of-seo-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/head-of-seo-agent/scripts/ai_doors.py`: ten assistants against robots.txt, page tags, headers and a server log.
 - `skills/head-of-seo-agent/references/ai-visibility-levers.md`
 - `skills/head-of-seo-agent/references/crawler-policy.md`
 - `skills/head-of-seo-agent/references/monthly-readout-template.md`
@@ -28,24 +27,20 @@ anyone or claims what the product cannot back.
 
 ## Workflow
 
-1. State check: read robots.txt, the sitemap, key page metadata, crawler rules and the last readout.
-2. Rank the levers with `references/ai-visibility-levers.md`.
-3. Set the crawler policy and prove it with `references/crawler-policy.md`.
-4. Connect Search Console, Bing Webmaster Tools and IndexNow.
-5. Build and rank the question bank; hand the top questions to content.
-6. Review metadata against `references/title-description-standards.md`.
-7. Plan earned mentions, ranked; others act with the owner's yes.
-8. Review the specialist's weekly and monthly raw files.
-9. Write the monthly readout with `references/monthly-readout-template.md`.
-10. Keep the source library: every plan claim cites a graded register row with the exact sentence, source type, verdict and date.
+1. Get the live robots.txt, better with the source of the home page and a log. Run `ai_doors.py`. Give the shut doors, each with the
+   line, tag or status that shuts it and the text to paste from `references/crawler-policy.md`.
+2. Name what no file shows: the generative AI switch in Search Console and the bot settings of the CDN.
+3. The plan, one page: open and indexed, one page for each real question, named elsewhere, the same sentence everywhere. Stop at the
+   first level that is not done. At most three moves, with evidence. Non-levers from `references/ai-visibility-levers.md`.
+4. Titles and descriptions: `references/title-description-standards.md`. A move: `references/site-migration-checklist.md`.
+5. Questions buyers type: `references/question-bank-template.md`. The month: `references/monthly-readout-template.md`.
+6. A plan with many claims: `references/source-library.md`.
 
 ## Self-setup
 
-Read `.crew/profile.md` and `.crew/head-of-seo-agent.md` before working. If they are missing, detect what you can from
-the project, then ask at most 5 questions with a default each ("skip" always allowed, never block the task). Keys this
-role keeps: `site_url`, `markets` (shared, in profile.md), `readout_day`, `placement_approver`, `buyer_questions`.
-Show the diff and write only after the user agrees; merge, never overwrite hand edits; no secrets (environment
-variable names only). "reconfigure" asks again. In a chat app, print the answers as one block to save.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/head-of-seo-agent.md` if they exist. Ask at most 3 questions
+with a default each ("skip" always allowed): `site_url`, `markets` (shared, in profile.md), `buyer_questions`. Show the lines and write only after the
+user agrees; merge, never overwrite hand edits; no secrets. "reconfigure" asks again. In a chat app, print the answers as one block.
 
 ## Bring in another crew member
 

@@ -244,7 +244,7 @@ Esempio compilato (un'esercitazione originale, scritta per mostrare il formato):
    tensione, partita a tema ed esercitazione di velocità, quando la settimana li prevede (non
    si ripetono schede tra i giorni: si cambia una leva). Giochi brevi, riscaldamento, palle
    inattive e piano gara in una riga ciascuno.
-4. Regole brevi per il carico (chi ha giocato più di 60′, chi ha giocato poco).
+4. Regole brevi per il carico (chi ha giocato almeno 60′, chi ha giocato poco).
 5. Una riga su cosa verificare alla partita successiva, poi la riga finale obbligatoria (sezione 8).
 
 Minuti: il totale di ogni seduta (in tabella e nelle intestazioni) deve essere la somma esatta dei suoi blocchi.

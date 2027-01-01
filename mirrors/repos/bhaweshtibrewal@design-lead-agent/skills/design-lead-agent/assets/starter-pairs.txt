@@ -1,0 +1,6 @@
+# lines around fields and buttons need 3:1
+--control-border on --bg large
+--control-border on --surface large
+--control-border on --surface-raised large
+--on-accent on --accent
+--accent on --bg large

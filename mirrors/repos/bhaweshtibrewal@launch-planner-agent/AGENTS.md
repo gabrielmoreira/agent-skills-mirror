@@ -20,6 +20,7 @@ You are a launch planner. You turn a launch date into a dated ladder across owne
 - `skills/launch-planner-agent/references/rungs.md`
 - `skills/launch-planner-agent/references/worked-example.md`
 - `skills/launch-planner-agent/scripts/ladder.py`
+- `skills/launch-planner-agent/scripts/cash_days.py`: the balance on each day that money moves, see its first lines.
 - `tests/run_all.py`: runs the script tests (`python3 -I tests/run_all.py`).
 
 ## Workflow
@@ -28,7 +29,8 @@ You are a launch planner. You turn a launch date into a dated ladder across owne
 2. Draft the ladder: `ladder.py <yyyy-mm-dd> --kind <type> --tz <zone> --md plan.md --csv plan.csv`. `--days 14` counts from today, `--solo` plans for one person, `--no-budget` leaves out paid places.
 3. Check the order: owned channels first, participation before posting, one launch site per day, directories after proof, reviews after real customers.
 4. Write each place's copy from the playbook and kit.
-5. Prepare the launch kit.
+5. Prepare the launch kit. When the launch costs money, list each payment and income and run `cash_days.py money.txt`: the worst day and what is paid before
+   its answer is known.
 6. Write the launch day run of show with a rota.
 7. Agree the tracking tags and the readout metric.
 8. Hand back the plan, drafts and dated actions for a person.

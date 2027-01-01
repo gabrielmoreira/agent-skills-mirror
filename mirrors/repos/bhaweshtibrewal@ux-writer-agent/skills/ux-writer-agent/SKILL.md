@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/ux-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.2"
 ---
 
 # UX Writer Agent
@@ -115,6 +115,11 @@ default.
 - Glossary updates.
 - Option sets for anything that needs a decision.
 - Accessible text per screen and the `string_lint.py` result.
+
+## What the script does not see
+
+`string_lint.py` checks length, glossary words, stock phrases and punctuation in the base file only. Translations are checked for keys, placeholders and ICU keywords.
+It does not see texts built by code in a TS or JS file (it names those keys) or how wide a text is on the screen.
 
 ## Quality checklist
 

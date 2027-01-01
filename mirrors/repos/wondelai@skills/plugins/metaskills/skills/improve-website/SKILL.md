@@ -4,7 +4,7 @@ description: 'Load before you find out why a live website underperforms or loads
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Improve a Website
@@ -24,7 +24,7 @@ In a full journey, the constituent skills carry the method. Invoke them rather t
 
 ## Working a Case
 
-Use this section when the user describes a situation and wants an answer or finished work. The journey, intake, tracker and `docs/` files apply only if they ask for a full audit or already have a tracker. Open with the answer. Leave this skill and its phases out of the reply unless the user asks, but do say what you could not check. Deliver the parts they asked for, in their order, and add no others except the urgent corrections in step 7. Give one version unless they asked for options.
+Use this section when the user describes a situation and wants an answer or finished work. The journey, intake, tracker and `docs/` files apply only if they ask for a full audit or already have a tracker. Open with the answer, and say what you could not check. Deliver the parts they asked for, in their order, and add no others except the urgent corrections in step 7. Give one version unless they asked for options.
 
 1. **Plan the length.** Give each part a word budget. Together they add up to about 85% of any limit, tables and drafts included. The checks below suggest more points than fit, so let each one you use replace a weaker point. Drop whole minor points, not the reasons behind major ones. Under a limit, finish by deleting the weakest line of every part. If a part has its own cap, plan to stay under that too, and decide beforehand which fact each sentence carries.
 2. **List the loose ends.** Note every person, date, quote, limit and odd remark in the material. Each one changes the answer, gets a line, or is left out on purpose. When you compare a page with its source, list what the page leaves out as well as what it gets wrong.
@@ -307,3 +307,16 @@ them from `## Experiment Backlog` to `## Experiment Cards`, and close the tracke
 
 Forward routing: when the page is clear, usable, and fast, and the next lever is lead capture, the offer, or referrals, continue with the `grow-website` skill.
 When the friction lives in the product, not the marketing site, continue with the `improve-app` skill.
+
+## Further Reading
+
+The books behind the phases:
+
+- [*"Making Websites Win"*](https://www.amazon.com/Making-Websites-Win-Customer-Centric-Methodology/dp/1544500513) by Dr. Karl Blanks and Ben Jesson (phase 1)
+- [*"Don't Make Me Think, Revisited"*](https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515) by Steve Krug (phase 2)
+- [*"Refactoring UI"*](https://www.refactoringui.com/) by Adam Wathan & Steve Schoger (phase 3)
+- [*"On Web Typography"*](https://www.amazon.com/Web-Typography-Jason-Santa-Maria/dp/1937557065) by Jason Santa Maria (phase 4)
+- [*"Building a StoryBrand"*](https://www.amazon.com/Building-StoryBrand-Clarify-Message-Customers/dp/0718033329) by Donald Miller (phase 5)
+- [*"High Performance Browser Networking"*](https://www.amazon.com/High-Performance-Browser-Networking-performance/dp/1449344763) by Ilya Grigorik (phase 6)
+- [*"Made to Stick"*](https://www.amazon.com/Made-Stick-Ideas-Survive-Others/dp/1400064287) by Chip Heath & Dan Heath (phase 7)
+- [*"The Design of Everyday Things"*](https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654) by Don Norman (phase 8)

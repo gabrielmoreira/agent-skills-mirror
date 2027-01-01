@@ -495,8 +495,8 @@ portable ZIP and a Squirrel.Windows installer (`windows-distribution.ts`, unsign
 `--squirrel-*` starts (shortcuts made or removed, then quit) before anything else (`src/squirrel.ts`). Desktop and
 runtime versions agree. `ci-windows.yml` checks selected Desktop release regressions on pull requests and main.
 The two stable tag builds overlap with main CI. `scripts/release-checks.mjs` reads Actions metadata for the exact
-commit. Each publisher requires both main push workflows and the other tag's successful preparation step before
-writing externally. The npm run builds without rights and publishes without dependencies
+commit. Both publishers require both main push checks. npm verifies its own tag and package only.
+Desktop also checks the npm tag and candidate upload. The npm run builds without rights and publishes without dependencies
 ([what can publish](build-test-release.md#what-can-publish)). Native candidates stay within their original run. See [release checks](build-test-release.md#releasing).
 In `desktop-release.yml`, `plan` checks the selected commit against `origin/main` and passes its SHA to each job.
 The macOS arm64 and Windows x64 development tests run in parallel with the native package builds and their
@@ -762,7 +762,7 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
     open `view_url` plus a checked fragment through `DaemonOptions.browse`, never for the web connector (`chatgpt`).
     Local Chromium renders preview images. The page has `data-frame-capture` on its root from before it starts
     (`snapshotPreview`), and each editor's styles leave its bars, panels and selection out under it. The type server resolves slide numbers
-    in presentation order (`packages/type-server/src/preview-slides.ts`) and the pages of the other types in
+    in presentation order (`packages/type-server/src/preview-slides.ts`; its `deckSlide` finds the one a `snapshot {slide}` names, pictured the same way) and the pages of the other types in
     `preview-pages.ts` (`previewPlaces`: a design's canvas and artboards in reading order, a whiteboard's pages, a film's
     scenes at their middle, tabs), each with the fragment that opens the editor there; a doc with one tab, a design system
     and a page go by the screen (`SnapshotRequest.screen`, at most `PREVIEW_SCREENS`). `since` is the stamp of an earlier
@@ -1312,7 +1312,10 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
   (docs-editor's `topbar/drawn-export.ts`). The daemon delivers: `SendService` (`send/service.ts`) fills in what was left out, runs the export
   (`Tools.sendSource`, up to 5 minutes, into a temporary folder it checks and removes; inside the artifact's `exports/`
   when the artifact is confined to a workspace), hands the file to a `SendProvider` (`send/provider.ts`) and keeps a
-  record for the next update. One send runs per artifact and target, for 10 minutes at most; a cancel, a time limit and a
+  record for the next update. What was left out comes from the caller's last send, else from the doc (`sendFieldFrom` in the protocol, used by the form
+  too: `facts.properties` are the doc's `properties` in `doc.json` and the original its text names, docs-core's `properties.ts`;
+  never a switch), else from the field's default. `sendFieldsProblem` then checks every field, also in the form (`format: "url"`), before anything
+  is converted or uploaded; a site's provider checks again with what the site says at that moment. One send runs per artifact and target, for 10 minutes at most; a cancel, a time limit and a
   connection that broke after the request went out (`uncertain`) are told apart, and nothing is sent again by itself.
   - Providers are `send/providers/` (WeChat, Feishu, Google Docs, and `micropub` for a blog or website; `index.ts` lists
     them, `SEND_PROVIDERS` in the protocol describes them) and `send/command.ts`, a program of the person's ([protocol](../integrating/send-program.md)), run by
@@ -1328,6 +1331,11 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
     changed), `send-tokens.json` (`send/tokens.ts`: one refresh at a time, new tokens on disk before they are used) and
     `send/<artifact id>.json` (`send/records.ts`) are in the home folder, mode `0600`. Records outlive a move to the trash.
     They go with their target, and at the daemon's start when the artifact is in neither place (`prune`).
+  - A record also holds `left`: files that a send put at WeChat or a site, by their fingerprint, written as each arrives
+    (`SendContext.left`) and kept for 7 days. The next send of that artifact there uses them, after a look whether each is
+    still there (`isThere`: `HEAD` without the token, no redirect). They are dropped when a send ends well (the post's own
+    record has them then) or `uncertain`, and when the target's address or account changes. An address with a secret in it is
+    not written.
     `SendScrubber` (`send/scrub.ts`) takes the keys and tokens out of answers, events and the log.
   - Sign-in (`send/signin.ts`) is OAuth with PKCE. `send.callback` is another site sending the browser back, so it is the
     one route without the origin check: its `state` works once, for ten minutes, on this computer's own address only. It
@@ -1923,7 +1931,8 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
   that does not know it), finds each pane's row (`paneKey`, else the same UUID leaf; `rowOf`) or chat's (`address`, `paneKey` or `orcaSessionId`; `chatRowOf`), forgets a session whose row shows another kind of agent
   (`agentType`, mapped by `rowHarness` to a harness with a profile, not the session's; not for `orca` sessions), and
   types only when the session's
-  inbox still holds messages (`Inbox.count`; empty: forgotten), wakes came since the last line, the row is `done` with
+  inbox still holds messages (`Inbox.count`, before the read and again just before the line, since its hook may take them
+  while Orca answers; empty: forgotten, or `empty` for `session.wake`), wakes came since the last line, the row is `done` with
   an `address` (a pane's), `hasLivePty` is not false, `agentWait` is null or absent, and it has been done 1.5 s (`stateStartedAt`,
   else when the waker first saw it). It runs `orca terminal send --terminal <address> --text <line> --enter --json`, or
   for a chat `orca agent send --id orca_session_id:<chat> --text <line> --json` (`terminal send` takes only terminals,
@@ -2109,6 +2118,11 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
 - **Restarts**: `open-artifacts daemon restart` (requires full access in an agent's session, `personOnly` `daemon-restart`) and the
   kit's `restartDaemon` / `Harness.daemon.restart()` stop a daemon that answers its health check (`replaceDaemon`),
   wait for its process and start another (`ensureDaemon`); `HarnessClient.across` holds the kit's reconnects meanwhile.
+  The answer names the daemon's process (`pid`): where it is not the one in `daemon.json`, that file was left behind and
+  its process id is another program's, so no daemon runs there and nothing is signalled. A daemon that takes the
+  connection and does not answer in time runs (`findDaemon`, `answers: false`): `stopDaemon`, `restartDaemon` and
+  `ensureDaemon` fail with `daemon_failed`, `daemon stop` ends with an error, `daemon status` says `answering: false`
+  and `doctor` warns; none of them says that no daemon runs, and none signals it.
   `Harness.daemon.stop()` (the kit's `stopDaemon`, also under `restartDaemon`) stops it the same way and then
   `HarnessClient.halt` keeps that harness from starting it again (no reconnect; a call that would connect fails with
   `disconnected`; the state is `stopped`) until `daemon.start()`, `daemon.restart()` or `ready()`; its answer lists the
@@ -2464,7 +2478,27 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
   gets no such layout: `page/print-pass.ts`, in every page, keeps window heights, drawings and scroll places through it, and the
   print rules of both shells (`shell.css`, `shell/src/styles.css`) show the page's frame alone, as tall as the page says it is
   (`__frame_page_height`, passed up as `page_height`). Tests: `frame-print.test.ts`, `e2e/page-print.test.mjs`.
-- **Embeds in a page** (`use('embed')`, on this computer and on a site): the runtime (`frame/client/runtime.ts`) asks `embed.resolve`
+- **A doc written in from a page**: the docs editor in an embed keeps the embed's input from the start
+  (`keepEmbedInput` in `main.tsx`) and reads it in `app/host.ts`: `tab` (the tab to show; another id changes tab in
+  place, `start.ts`, and the doc's own tab list is left out, `PageCards.tsx`) and `tools: 'writing'` (the foot
+  toolbar, the mode and the save state stay in sight with the bar's room, `FootBar.tsx`, `TabsFrame.tsx`; the caret
+  keeps clear of the toolbar, `editor/caret-room.ts`; each tab's place is kept for the visit, `tab-scroll.ts`).
+  `app/host-tell.ts` emits `{doc: {tab, words, documentWords, rev, saved, state}}` through `shell.embedEmit`, at most
+  every 200 ms. The lengths are `docs-core`'s `countWords` (`word-count.ts`: text with Han or kana by the character,
+  punctuation included, the rest by `Intl.Segmenter`'s words), the same function the More menu's third line, the docs
+  type server (`type-server/src/docs/word-count.ts`, `read project` with `{kind: 'count'}`) and the agent's `read`
+  use; the page adds the server's count of the other tabs to its own of the tabs it holds (`app/doc-words.ts`).
+  Tests: `docs-core/test/word-count.test.ts`, `docs-editor/test/host.test.ts` and `caret-room.test.ts`,
+  `type-server/test/docs-word-count.test.ts`, `e2e/type-embed.test.mjs`.
+- **Artifacts read without showing them** (`use('artifacts')`): a declared capability (`FRAME_BACKED_CAPABILITIES`,
+  the owner's only, never in a copied page or a restricted type's page), granted where `FrameEnv.artifacts` is
+  present, which is this computer. `artifacts.info` goes to the daemon's Type API `artifact.outline`
+  (`packages/daemon/src/artifact-outline.ts`), which finds the artifact as `artifact.info` does and, for a doc, asks
+  its type server for the count (`ArtifactOutline`: `id`, `type`, `title`, `version`, `updated`, `words`, `parts`);
+  `artifacts.watch` is the runtime asking again every few seconds while the page is in sight. Tests:
+  `server-sdk/test/frame-artifacts.test.ts`, `daemon/test/artifact-outline.test.ts`, `e2e/type-embed.test.mjs`.
+- **Embeds in a page** (`use('embed')`, on this computer and on a site; granted to every page artifact undeclared, and to
+  the page of a type people make when the type's declaration names `embed`, `FrameCore.applyDeclaration`): the runtime (`frame/client/runtime.ts`) asks `embed.resolve`
   through the inner shell, which answers `snapshot`, `nested` (its own address has `open_artifacts_embed=1`) and
   `unsupported` (no outer Shell it speaks to) itself and hands the rest to the frame core: `FrameEnv.embeds` (on this
   computer from the daemon's Type API `artifactInfo`, which now gives the target's `id`) turns the link into `{id, type, title,
@@ -2676,7 +2710,10 @@ one per artifact where the adapter names it (`sendChoiceOf`, Sheets). Only the b
   `artifact.sync()` reads the current version and file list together without advancing the announced version.
   A restricted page whose origin is one the inner shell uses is refused at mount (`same_origin`). `local.ts` is
   frame-host's environment (`localFrameEnv`: loopback admission, the owner as every viewer, the type folder,
-  `CLIENT_DIR`, `fs.watch`) and its Node HTTP adapter (`FrameSite`, `mountFrameSite`); `core.ts` imports no Node-only
+  `CLIENT_DIR`, `fs.watch`) and its Node HTTP adapter (`FrameSite`, `mountFrameSite`). The system can drop what
+  `fs.watch` should tell, and never tells of a write made while it sets the watch up, so `FolderChanges`
+  (`folder-changes.ts`) also compares the artifact folder's files by size, times and file number 0.3 s and 1.5 s after
+  the start and then every 3 s (less often in a folder of very many files). `core.ts` imports no Node-only
   module (`test/frame-env.test.ts` walks its import graph). `FrameEnv.originsFor(req)` gives one request's shell and
   page origins: frame-host reached by name (`<label>.type.localhost:<port>`, `<id>.frame.localhost:<port>`, any port,
   from the daemon's forward) answers with that pair, and the core trusts only that request's pair for its session,
@@ -2857,7 +2894,7 @@ them (`Artifact import` only reads a share, below). Cross-origin requests are re
 | `web-share-flatten.ts` | What a revision carries beyond the folder's own files. `snapshotPlan`: an artifact of a type whose page frame-host runs as it is (`isSiteKindType`, the type it was made with) sent to a service whose `meta.types` have `page` but not that type goes as a `page` (`flattensFor`); `snapshotListing` then adds the type's `index.html` and `artifact-type/` (no dot file, no link; sha256s cached apart, by type folder) over the artifact's own files at those paths. `_artifact.json` (`WEB_SHARE_ORIGIN_PATH`, an in-memory `SharedFile.data`) is the marker without its id, sent only when there is something to say: `flattenedFrom` with the declared capabilities, and the record's `template` unless the share leaves it out. A copy reads it (`copyPlan`, `copyTypeFinder`): that type's artifact again where a type of that uid is here, else a page with the safe capabilities and notes; `keptOrigin` puts `flattenedFrom` and `template` back after the folder is added. |
 | `web-share-pictures.ts` | The PNGs a revision carries beside the folder's files (`_pictures/<key>.png`): `sharePictures` asks the type's own `export` action for them (`format: "article"` with `pictures.made`; a type without it has none), in `<home>/cache/pictures`, or the artifact's `_agent/pictures` when its server may write nowhere else, kept by key and pruned after a month unused. At most a minute; a failure is logged and the revision goes without them. `listingDigest` and `copyPlan` pass them over. |
 | `thumbnails.ts` | `Thumbnails`: the card pictures in `<home>/thumbnails/`. `<id>.picked.jpg` (Edit thumbnail) wins; else `<id>.jpg`, the first captured picture that shows the artifact, which then stays: a later capture is dropped. A host that saw the artifact drawn says so (`artifacts.thumbnail` with `drawn=1`: the library page's store, whose hosts wait for `shownScript`); without it, a picture that is almost empty for its size (`almostEmptyPicture`) or of an artifact whose files are under 640 bytes is no thumbnail, also one an older version kept. The store (`library-page/src/store.ts`) takes one of an artifact that has none, unchanged for a minute, and of one with `thumbnailWanted`: another cover chosen in the editor (a design's `cover`, `db/film/cover.json`), which replaces the kept one, or a web share with no picture of the current content, kept beside it as `<id>.now.jpg` for the share's preview only |
-| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix); a live revision's missing preview (`ArtifactWebShare.preview`, the service's `content.preview`): `previewSoon(id)` (1.5 s later, coalesced, one at a time; called after the library's `artifacts.thumbnail` and `artifacts.thumbnail.pick`, a folder send for the shares it reuses, and a `refresh` that reads `content.preview: false`) runs `sendPreview`, which PUTs the current picture to the live content only while the share is not behind, once per revision per run, asking the service first for a share kept without `preview`; a refusal (an older service's `conflict`) is logged once. A share goes on the way it started (`ArtifactWebShare.flattened`: as a page, through `typeOf`, `type_missing` once the type is gone); `facts` says so (`flattened`) and names the `template`, which `settings` turns off and on from the next update (`ArtifactWebShare.template: false`). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
+| `web-share.ts` | `WebShareHub`: tokens (`share-accounts.json`, 0600, forgotten on a 401), sign-in polling, first share, update (only what changed is uploaded; restarted once if the folder changes meanwhile), stop, settings, refresh, list; `share-pending.json` (uncommitted first shares, deleted at start); `share-ended.json` (how a share ended without this computer stopping it, kept across restarts, with the share as the record kept it when it was removed; a removed share the service restored `pending` gets the next share's revision, so its link stays (a share kept on the record that the service answers `pending`, taken down and restored while nothing here asked, is ended as `removed` by `refresh` first); one restored `live` is taken back by the next refresh or share: kept on the record again from the service's answer, the ending forgotten, automatic updates armed again, and the snapshot folders that left it out when it was removed (the ending's `folders`, from `shareEnded`) told through `shareBack`; `recheckLeftOut(folder, site)` asks the service about those of one folder); auto-update (`fs.watch`, 30 s quiet, at most one start a minute per artifact, one at a time, backoff to 30 min, `rate_limited` waits for `retry-after` and shows only after three in a row, stops on failures waiting cannot fix); a live revision's missing preview (`ArtifactWebShare.preview`, the service's `content.preview`): `previewSoon(id)` (1.5 s later, coalesced, one at a time; called after the library's `artifacts.thumbnail` and `artifacts.thumbnail.pick`, a folder send for the shares it reuses, and a `refresh` that reads `content.preview: false`) runs `sendPreview`, which PUTs the current picture to the live content only while the share is not behind, once per revision per run, asking the service first for a share kept without `preview`; a refusal (an older service's `conflict`) is logged once. A share goes on the way it started (`ArtifactWebShare.flattened`: as a page, through `typeOf`, `type_missing` once the type is gone); `facts` says so (`flattened`) and names the `template`, which `settings` turns off and on from the next update (`ArtifactWebShare.template: false`). When a link ends by itself (`expires_in`, `ArtifactWebShare.expires_at`; lengths, limits and words in `packages/protocol/src/share-expiry.ts`): sent only to a site whose caps say `snapshot.expires` (`SitesHub.snapshotExpiry` reads the site once more before a refusal), and held to in the answer (`endsAsAsked`: a first share without an end is deleted before any upload); one timer (`watchExpiry`) reads a share again 5 s after its `expires_at`, at least hourly while one waits, 1 min doubling to 12 h while the service does not answer or still has it, and only the service's word ends it (`ended.status: 'expired'`). Events `webshare/progress` and `webshare/account` go to the Shell and the home page only. |
 
 The record keeps `share` (`ArtifactWebShare`, with the listing digest of the last revision sent, so a restart tells
 what changed while the daemon was off); `ArtifactView.webShare` shows it (the Share button and the library page mark
@@ -2907,7 +2944,7 @@ Each change leaves an `audit:` line in `daemon.log`. No answer carries a token.
 | Routes | |
 | --- | --- |
 | `sites` (GET, `fresh=1` reads each site again), `sites.probe`, `sites.add`, `sites.add.wait`, `sites.add.cancel`, `sites.signin`, `sites.signout`, `sites.remove`, `sites.default`, `sites.settings` | The list (`SitesView`), what a site at an address offers before it is added, adding and signing in (a device approval, waited for in a loop), forgetting a sign-in, removing a site, the default site, and a site's switches (`enabled`, `stopShares`, `agentMayPublish`) or sharing as a whole (`enabled`, `autoShare`, `sync`, `syncEvery`). |
-| `shares` (GET `id`), `shares.facts`, `shares.start`, `shares.update`, `shares.settings`, `shares.stop`, `shares.refresh`, `shares.list` | An artifact's shares on every site that is on, plus the ones that linger on sites turned off (`SharesView`); what the first-share question says; start, update (a new revision, or sync now), settings (`auto`, `allow_copy`, a dashboard's `data`, and for `local` the general access and links), stop, read again (a snapshot the service took down too: on the site it was on, unless one is named, and taken back when the service restored it live), and every artifact of this computer shared anywhere or on one site. |
+| `shares` (GET `id`), `shares.facts`, `shares.start`, `shares.update`, `shares.settings`, `shares.stop`, `shares.refresh`, `shares.list` | An artifact's shares on every site that is on, plus the ones that linger on sites turned off (`SharesView`); what the first-share question says; start, update (a new revision, or sync now), settings (`auto`, `allow_copy`, `expires_in`, a dashboard's `data`, and for `local` the general access and links), stop, read again (a snapshot the service took down too: on the site it was on, unless one is named, and taken back when the service restored it live), and every artifact of this computer shared anywhere or on one site. |
 
 A site turned off (`sharing.sites.<name>.enabled: false`) answers 403 `site_disabled` to everything but `shares`,
 `shares.stop` and `shares.refresh`, so what was shared before can always be seen and stopped; an unknown site is 404

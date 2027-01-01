@@ -1,4 +1,32 @@
-# Worked example (invented)
+# Worked examples (invented)
+
+## One founder, four hours a month
+
+Chairside sells booking software to dental clinics. The founder writes alone and has four hours a month for content. The
+company and the numbers are invented. Both files are in the repo's `examples/` folder.
+
+**Minutes 1 to 3.** `content_audit.py Pages.csv` on the export: 9 pages, 3 to work on.
+
+**Minute 4.** The agent asks for a list of posts with a yes or no for "still true". With `--log posts.csv`:
+
+| # | Page | Mark | Why | Extra clicks |
+|---|---|---|---|---|
+| 1 | /blog/text-reminders | Fix | the feature was removed | |
+| 2 | /blog/reduce-no-shows | Title | 0.5% against 3.0% on similar pages | up to 113 |
+| 3 | /blog/cost-of-a-missed-appointment | Push | position 11.3 | up to 69 |
+| 4 | /blog/dental-cancellation-policy-template | Merge | two addresses for one template | |
+| 5 | /blog/online-booking-tips | Retire | no impression, 345 days old | |
+
+An eye would have missed two things: /blog/reduce-no-shows was split over two rows in the export (one with `#reminders`)
+and the cancellation template exists twice.
+
+**The month.** Facts 30 minutes, title and opening 60, the missed appointment page 90, merge and redirect 40. That is 3 hours
+40 minutes. No new post this month: nothing new would bring 113 clicks that fast. /blog/online-booking-tips waits.
+
+**The new title.** Before: "Reducing no-shows: a guide". After: "How to cut no-shows at a dental clinic: 5 messages to copy". First
+line: the message to send 24 hours before. In 28 days the same export is read again.
+
+## A small team
 
 Company A sells booking software to small dental clinics. Everything below is invented to show the method.
 

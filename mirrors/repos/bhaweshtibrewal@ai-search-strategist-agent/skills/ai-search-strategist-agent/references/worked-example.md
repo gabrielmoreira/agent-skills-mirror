@@ -1,60 +1,71 @@
-# Worked example: from buyer questions to one page brief
+# Worked example: seven answers, five moves
 
-Everything here is invented. Company B sells a small tool that turns spreadsheets into shared dashboards.
+Everything is invented: Company A sells booking software to dental practices with one chair. The answers are in `examples/answers/`
+of the repo, so you can run it again.
 
-## 1. Buyer questions (from support tickets and sales notes)
+## 1. The count
 
-1. How do I share a spreadsheet as a dashboard?
-2. Can I turn a spreadsheet into a live dashboard?
-3. What is a spreadsheet dashboard?
-4. Best way to show team metrics without a BI tool?
-5. Does a dashboard update when the sheet changes?
-6. How much does a dashboard tool cost for a small team?
-7. Spreadsheet dashboard vs BI tool for a team of ten?
-8. Can viewers see the formulas?
+```text
+$ python3 ../skills/ai-search-strategist-agent/scripts/answer_sources.py answers --brand "Company A" --domain company-a.example --rival rival-desk.example
+7 answer(s) to 5 question(s) from 2 engine(s)
+  best booking tool for a small dental practice: named in 1 of 2, linked in 0, 4 page(s) used
+  how do I stop patients from missing appointments: named in 0 of 2, linked in 0, 3 page(s) used
+  is Company A any good: named in 1 of 1, linked in 0, 1 page(s) used
+  Rival Desk or Tool C for one chair: named in 0 of 1, linked in 0, 1 page(s) used
+  what does a dental booking tool cost: named in 0 of 1, linked in 0, 0 page(s) used
+PAGES THE ANSWERS REST ON
+  3 question(s), 2 engine(s)  article       practice-weekly.example/best-booking-tools
+  2 question(s), 1 engine(s)  forum         reddit.com/r/Dentistry/comments/abc123/booking
+  1 question(s), 2 engine(s)  rival         rival-desk.example/blog/no-shows
+  1 question(s), 1 engine(s)  reviews       g2.com/categories/dental-scheduling
+  1 question(s), 1 engine(s)  article       practice-weekly.example/deposits
+  1 question(s), 1 engine(s)  article       practice-weekly.example/new-tools-2026
+YOUR NEXT FIVE
+  1. practice-weekly.example/best-booking-tools
+     Open it. Are you missing or wrongly described? Send the author the short note with one fact they can check
+  2. reddit.com/r/Dentistry/comments/abc123/booking
+     Read the thread. Answer the question in full, say that you make the product, once. No links dropped elsewhere
+  3. rival-desk.example/blog/no-shows
+     A rival's own page answers this. Write yours for the same question, with a number only you have
+  4. g2.com/categories/dental-scheduling
+     Claim the free profile. Ask every customer of the last 90 days for a review, not only the happy ones
+  5. practice-weekly.example/deposits
+     Open it. Are you missing or wrongly described? Send the author the short note with one fact they can check
+Named without a link, so not counted: g2.com
+NO LINK in 1 answer(s): 07-chatgpt.txt. Written from memory, or saved without its sources
+```
 
-## 2. Question map (3 page types)
+## 2. What the founder did with it
 
-| Questions | Intent | Page type | Target URL |
-|---|---|---|---|
-| 1, 2, 5, 8 | Do the job | Guide | /guides/spreadsheet-to-dashboard |
-| 3 | Learn the term | Glossary entry | /glossary/spreadsheet-dashboard |
-| 4, 6, 7 | Choose a tool | Use case plus pricing | /use-cases/team-metrics and /pricing |
+| Order | Move | Why here |
+|---|---|---|
+| 1 | The comparison says that Company A has no text message reminders. It has had them since May. The short note goes to the author, with the help page as proof | A wrong fact, on the page behind three of the five questions |
+| 2 | An answer in the thread: what a reminder two days before did in the own practice data, "I make one of these tools" | Two questions rest on it |
+| 3 | An own page: "How do I stop patients from missing appointments?" | Both engines take the rival's page |
+| 4 | The free profile on the review site and a mail to all customers of the last 90 days | One question, and it helps the "is it any good" question later |
+| later | "What does it cost": the answer had no source at all. A page with the full price list can become one | Nobody holds that place |
 
-## 3. Ranked plan (distance to being named)
+The comparison was one page of six. Without the count the founder would have started with ten blog posts.
 
-| Rank | Item | Distance | Owner |
-|---|---|---|---|
-| 1 | Answers say viewers can edit formulas. False. Fix the docs and the help page. | Wrong fact | Content writer |
-| 2 | Named for question 2 but never linked. Write the guide. | Named, not linked | Content writer |
-| 3 | Absent on question 4. Get listed in two category round-ups. | Missing on category | Head of SEO |
-| 4 | Absent on question 7. Publish first-party data: median setup time across 300 trial teams. | Missing on problem | Product analyst |
-
-## 4. One full page brief
+## 3. The brief for the one own page
 
 ```
-Page: /guides/spreadsheet-to-dashboard      Page type: guide
-Owner: content writer                       Re-ask date: one month after publish
-Title: Turn a spreadsheet into a live dashboard | Company B
-H1: Turn a spreadsheet into a live dashboard in about five minutes
-First question (H2): How do I turn a spreadsheet into a live dashboard?
-Answer: Connect the sheet, pick the columns to chart and share the link. The dashboard refreshes each time the
-  sheet changes. Viewers see charts, never formulas.
-Sections:
-  1. What you need before you start
-  2. Connect the sheet (steps with screenshots in plain HTML)
-  3. Does the dashboard update when the sheet changes?
-  4. Can viewers see the formulas?
-  5. Limits: not a BI tool, no joins across many sources
+Page: /guides/missed-appointments           Page type: guide
+Title: How to stop patients from missing appointments | Company A
+H1: How to stop patients from missing appointments
+First question (H2): How do I stop patients from missing appointments?
+Answer: Send a reminder two days before and ask for a yes. Free the slot when no answer comes by noon the day before. In
+  our data that cut missed visits from 11 to 6 of 100.
 Facts with sources:
-  - Refresh within 60 seconds of a sheet edit | first-party: product docs, refresh section
-  - Median setup 5 minutes | first-party: 300 trial teams, method on the data page
-Schema: Article with BreadcrumbList
-Funnel links: /product and /pricing
-Not for: joining many data sources or row-level permissions
+  - 11 to 6 of 100 | first-party: 40 practices, March to May, method on the page
+  - deposit rules | the dental chamber's page, with the date it was read
+Sections: the two-day message word for word, what to do with no answer, deposits and when not, limits
+Schema: Article, matching the visible text
+Links: /product and /pricing
+Not for: practices that take walk-ins only
 ```
 
-## 5. Lint and measurement
+## 4. The draft, checked
 
-The draft ran through `page_lint.py --page-type guide --product-links /pricing /product`. One FAIL (an answer opened
-with "When it comes to") was fixed. Measurement note: questions 1, 2 and 5 re-asked monthly with one variant each.
+`page_lint.py draft.md --page-type guide --product-links /pricing /product` found one FAIL: the answer opened with "When it comes to". It
+was cut. In four weeks the same seven questions are asked again and both counts are laid side by side.

@@ -5,8 +5,9 @@
 <a href="https://myclaw.ai">
   <img src="https://img.shields.io/badge/Powered%20by-MyClaw.ai-blue?style=for-the-badge" alt="Powered by MyClaw.ai" />
 </a>
-<img src="https://img.shields.io/badge/Skills-3245%2B-orange?style=for-the-badge" alt="3245+ Skills" />
+<img src="https://img.shields.io/badge/Skills-3253%2B-orange?style=for-the-badge" alt="3253+ Skills" />
 <img src="https://img.shields.io/badge/Updated-Daily-green?style=for-the-badge" alt="Daily Updates" />
+<img src="https://img.shields.io/badge/Audited-Every%20Release-brightgreen?style=for-the-badge" alt="Audited Every Release" />
 
 **Languages:**
 [English](README.md) · [中文](README.zh-CN.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [Italiano](README.it.md) · [Español](README.es.md)
@@ -27,7 +28,8 @@
 
 This is a **harness-agnostic** collection: every skill is a plain `SKILL.md`
 folder following the Agent Skills spec, so it runs in any agent runtime that
-reads that format. Pick your tool below.
+reads that format. Pick your tool below. That claim is audited, not assumed —
+see **Audited on every update** below.
 
 ### Install the whole collection (ClawHub)
 
@@ -74,6 +76,76 @@ your home directory.
 > Folder names follow what those projects use in their own repositories. Any
 > runtime that reads a `skills/<name>/SKILL.md` tree can consume this
 > collection.
+
+## 🛡️ Audited on every update
+
+Every skill here is re-hosted from an upstream repository, so the collection
+treats an import as untrusted until it passes the audit. The full gate list runs
+on **every** daily update, before anything is pushed to GitHub or published to
+ClawHub — and again on a `--publish-only` resume, so an interrupted run cannot
+skip it.
+
+### Hard gates — a failure blocks the release
+
+| Gate | What it catches |
+|---|---|
+| `check-frontmatter.py` | frontmatter that no real YAML parser accepts (invalid UTF-8, BOM, unclosed block, unquoted `: `, scaffold placeholder text) |
+| `check-malware.py` | trojan delivery patterns: known IOCs, password-protected archive + binary, base64 blob piped to a shell, raw-IP `curl \| bash` |
+| `check-syntax.py` | shipped `.py` / `.sh` files that cannot be parsed and would fail for every user |
+| `check-exec-bits.py` | scripts invoked as `./x` that ship without the executable bit |
+| `check-line-endings.py` | a CRLF shebang, which the kernel resolves as `/bin/sh\r` (ENOENT) |
+| `check-changelog.py` | version-history drift: duplicate versions, wrong totals, entries out of order |
+| `check-readme-table.py` | broken index tables — empty rows, bare YAML indicators, unescaped pipes |
+| `build-index.py --check` | a `skill_index.md` that disagrees with the tree it describes |
+| `check-harness-compat.py --check` | a compatibility report that no longer matches the skills |
+
+### Report-only gates — logged every run, triaged before publish
+
+| Gate | What it surfaces |
+|---|---|
+| `check-secrets.py` | credentials hardcoded in shipped code and config files (values never printed) |
+| `check-references.py` | instructions naming a bundled file that was never shipped |
+| `check-case-collisions.py` | paths that collide on a case-insensitive filesystem (macOS / Windows) |
+| `check-abs-paths.py` | hardcoded home directories from the original author's machine |
+| `check-data-files.py` | malformed JSON / YAML config a skill's own code reads at runtime |
+| `check-spec-conformance.py` | deviations from the Agent Skills spec: name ≠ directory, duplicate names, names over 64 chars |
+| `check-license.py` | skills with no per-skill license statement |
+
+These stay report-only on purpose: each fix means rewriting someone else's
+skill or deciding what their license meant, and guessing wrong breaks content
+that ships. Six trojan skills that had shipped for months were removed by the
+hard gates above (v0.22.19) and are now also blocked at import time by
+`scripts/blocklist.txt`.
+
+### Harness compatibility
+
+"Harness-agnostic" is a claim worth measuring, so it is measured. Each skill is
+classified from its own text: whether it names a harness-specific tool or path
+(Claude Code tool names, `$ARGUMENTS`, `allowed-tools`, `copilot-instructions`,
+`sessions_spawn`, …) and whether it ships executable code.
+
+<!-- harness-tiers:start -->
+| Tier | Skills | Share | Meaning |
+|---|---|---|---|
+| `universal` | 1637 | 50% | no harness-specific signal, no bundled code |
+| `host-tools` | 1032 | 31% | ships scripts — needs a host that can execute files |
+| `harness-bound` | 584 | 17% | names a harness-specific tool, path or field |
+
+Of 3253 skills scanned, `harness-bound` breaks down as: claude-code 479, cursor 5, copilot 68, openclaw 169, gemini 1.
+<!-- harness-tiers:end -->
+
+The tier is a **lower bound** on incompatibility, not a guarantee of
+portability: a skill that says "run the script" without naming a tool is
+invisible to a static scan. The per-skill breakdown lives in
+[`HARNESS_COMPAT.md`](HARNESS_COMPAT.md).
+
+### Run the audit yourself
+
+```bash
+python3 scripts/check-frontmatter.py
+python3 scripts/check-malware.py
+python3 scripts/check-harness-compat.py
+```
 
 ## 📦 Skill Index (388 curated skills)
 

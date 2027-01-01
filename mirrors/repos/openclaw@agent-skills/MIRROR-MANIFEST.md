@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `openclaw/agent-skills` — 26 default patterns, 0 followed patterns, 117 file(s) materialized.
+Mirror of `openclaw/agent-skills` — 26 default patterns, 0 followed patterns, 108 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `openclaw/agent-skills` — 26 default patterns, 0 followed patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 117 |
+| Files         | 108 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -119,63 +119,54 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 58 | ✓ | [`skills/behavior-validator/references/contract-template.md`](skills/behavior-validator/references/contract-template.md) |
 | 59 | ✓ | [`skills/behavior-validator/references/report-schema.md`](skills/behavior-validator/references/report-schema.md) |
 | 60 | ✓ | [`skills/behavior-validator/SKILL.md`](skills/behavior-validator/SKILL.md) |
-| 61 | ✓ | [`skills/crabbox/agents/openai.yaml`](skills/crabbox/agents/openai.yaml) |
-| 62 | ✓ | [`skills/crabbox/assets/icon.png`](skills/crabbox/assets/icon.png) |
-| 63 | ✓ | [`skills/crabbox/assets/openclaw.png`](skills/crabbox/assets/openclaw.png) |
-| 64 | ✓ | [`skills/crabbox/LICENSE`](skills/crabbox/LICENSE) |
-| 65 | ✓ | [`skills/crabbox/references/blacksmith-downloads.md`](skills/crabbox/references/blacksmith-downloads.md) |
-| 66 | ✓ | [`skills/crabbox/references/diagnostics-and-e2e.md`](skills/crabbox/references/diagnostics-and-e2e.md) |
-| 67 | ✓ | [`skills/crabbox/references/lease-lifetime.md`](skills/crabbox/references/lease-lifetime.md) |
-| 68 | ✓ | [`skills/crabbox/references/providers-and-desktop.md`](skills/crabbox/references/providers-and-desktop.md) |
-| 69 | ✓ | [`skills/crabbox/references/untrusted-aws.md`](skills/crabbox/references/untrusted-aws.md) |
-| 70 | ✓ | [`skills/crabbox/SKILL.md`](skills/crabbox/SKILL.md) |
-| 71 | ✓ | [`skills/handoff/agents/openai.yaml`](skills/handoff/agents/openai.yaml) |
-| 72 | ✓ | [`skills/handoff/assets/icon.png`](skills/handoff/assets/icon.png) |
-| 73 | ✓ | [`skills/handoff/assets/openclaw.png`](skills/handoff/assets/openclaw.png) |
-| 74 | ✓ | [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md) |
-| 75 | ✓ | [`skills/proof-video/agents/openai.yaml`](skills/proof-video/agents/openai.yaml) |
-| 76 | ✓ | [`skills/proof-video/assets/icon.png`](skills/proof-video/assets/icon.png) |
-| 77 | ✓ | [`skills/proof-video/assets/openclaw.png`](skills/proof-video/assets/openclaw.png) |
-| 78 | ✓ | [`skills/proof-video/references/annotations.md`](skills/proof-video/references/annotations.md) |
-| 79 | ✓ | [`skills/proof-video/references/native-captures.md`](skills/proof-video/references/native-captures.md) |
-| 80 | ✓ | [`skills/proof-video/references/recording.md`](skills/proof-video/references/recording.md) |
-| 81 | ✓ | [`skills/proof-video/references/rendering.md`](skills/proof-video/references/rendering.md) |
-| 82 | ✓ | [`skills/proof-video/SKILL.md`](skills/proof-video/SKILL.md) |
-| 83 | ✓ | [`skills/readme-standard/agents/openai.yaml`](skills/readme-standard/agents/openai.yaml) |
-| 84 | ✓ | [`skills/readme-standard/assets/icon.png`](skills/readme-standard/assets/icon.png) |
-| 85 | ✓ | [`skills/readme-standard/assets/openclaw.png`](skills/readme-standard/assets/openclaw.png) |
-| 86 | ✓ | [`skills/readme-standard/SKILL.md`](skills/readme-standard/SKILL.md) |
-| 87 | ✓ | [`skills/session-viewer/agents/openai.yaml`](skills/session-viewer/agents/openai.yaml) |
-| 88 | ✓ | [`skills/session-viewer/assets/icon.png`](skills/session-viewer/assets/icon.png) |
-| 89 | ✓ | [`skills/session-viewer/assets/openclaw.png`](skills/session-viewer/assets/openclaw.png) |
-| 90 | ✓ | [`skills/session-viewer/package.json`](skills/session-viewer/package.json) |
-| 91 | ✓ | [`skills/session-viewer/scripts/core/detect.ts`](skills/session-viewer/scripts/core/detect.ts) |
-| 92 | ✓ | [`skills/session-viewer/scripts/core/jsonl.ts`](skills/session-viewer/scripts/core/jsonl.ts) |
-| 93 | ✓ | [`skills/session-viewer/scripts/core/types.ts`](skills/session-viewer/scripts/core/types.ts) |
-| 94 | ✓ | [`skills/session-viewer/scripts/html.ts`](skills/session-viewer/scripts/html.ts) |
-| 95 | ✓ | [`skills/session-viewer/scripts/importers/claude.ts`](skills/session-viewer/scripts/importers/claude.ts) |
-| 96 | ✓ | [`skills/session-viewer/scripts/importers/codex.ts`](skills/session-viewer/scripts/importers/codex.ts) |
-| 97 | ✓ | [`skills/session-viewer/scripts/importers/pi-openclaw.ts`](skills/session-viewer/scripts/importers/pi-openclaw.ts) |
-| 98 | ✓ | [`skills/session-viewer/scripts/open-browser.ts`](skills/session-viewer/scripts/open-browser.ts) |
-| 99 | ✓ | [`skills/session-viewer/scripts/read-session.ts`](skills/session-viewer/scripts/read-session.ts) |
-| 100 | ✓ | [`skills/session-viewer/scripts/session-viewer.test.ts`](skills/session-viewer/scripts/session-viewer.test.ts) |
-| 101 | ✓ | [`skills/session-viewer/scripts/session-viewer.ts`](skills/session-viewer/scripts/session-viewer.ts) |
-| 102 | ✓ | [`skills/session-viewer/scripts/styles.ts`](skills/session-viewer/scripts/styles.ts) |
-| 103 | ✓ | [`skills/session-viewer/SKILL.md`](skills/session-viewer/SKILL.md) |
-| 104 | ✓ | [`skills/session-viewer/tsconfig.json`](skills/session-viewer/tsconfig.json) |
-| 105 | ✓ | [`skills/team-handoff/agents/openai.yaml`](skills/team-handoff/agents/openai.yaml) |
-| 106 | ✓ | [`skills/team-handoff/assets/icon.png`](skills/team-handoff/assets/icon.png) |
-| 107 | ✓ | [`skills/team-handoff/assets/openclaw.png`](skills/team-handoff/assets/openclaw.png) |
-| 108 | ✓ | [`skills/team-handoff/CODEC-NOTICES.txt`](skills/team-handoff/CODEC-NOTICES.txt) |
-| 109 | ✓ | [`skills/team-handoff/scripts/big5-index.bin`](skills/team-handoff/scripts/big5-index.bin) |
-| 110 | ✓ | [`skills/team-handoff/scripts/big5.mjs`](skills/team-handoff/scripts/big5.mjs) |
-| 111 | ✓ | [`skills/team-handoff/scripts/big5hkscs-index.bin`](skills/team-handoff/scripts/big5hkscs-index.bin) |
-| 112 | ✓ | [`skills/team-handoff/scripts/file-codec.mjs`](skills/team-handoff/scripts/file-codec.mjs) |
-| 113 | ✓ | [`skills/team-handoff/scripts/file-codecs.bin`](skills/team-handoff/scripts/file-codecs.bin) |
-| 114 | ✓ | [`skills/team-handoff/scripts/file-codecs.json`](skills/team-handoff/scripts/file-codecs.json) |
-| 115 | ✓ | [`skills/team-handoff/scripts/team-handoff.mjs`](skills/team-handoff/scripts/team-handoff.mjs) |
-| 116 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
-| 117 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
+| 61 | ✓ | [`skills/crabbox/README.md`](skills/crabbox/README.md) |
+| 62 | ✓ | [`skills/handoff/agents/openai.yaml`](skills/handoff/agents/openai.yaml) |
+| 63 | ✓ | [`skills/handoff/assets/icon.png`](skills/handoff/assets/icon.png) |
+| 64 | ✓ | [`skills/handoff/assets/openclaw.png`](skills/handoff/assets/openclaw.png) |
+| 65 | ✓ | [`skills/handoff/SKILL.md`](skills/handoff/SKILL.md) |
+| 66 | ✓ | [`skills/proof-video/agents/openai.yaml`](skills/proof-video/agents/openai.yaml) |
+| 67 | ✓ | [`skills/proof-video/assets/icon.png`](skills/proof-video/assets/icon.png) |
+| 68 | ✓ | [`skills/proof-video/assets/openclaw.png`](skills/proof-video/assets/openclaw.png) |
+| 69 | ✓ | [`skills/proof-video/references/annotations.md`](skills/proof-video/references/annotations.md) |
+| 70 | ✓ | [`skills/proof-video/references/native-captures.md`](skills/proof-video/references/native-captures.md) |
+| 71 | ✓ | [`skills/proof-video/references/recording.md`](skills/proof-video/references/recording.md) |
+| 72 | ✓ | [`skills/proof-video/references/rendering.md`](skills/proof-video/references/rendering.md) |
+| 73 | ✓ | [`skills/proof-video/SKILL.md`](skills/proof-video/SKILL.md) |
+| 74 | ✓ | [`skills/readme-standard/agents/openai.yaml`](skills/readme-standard/agents/openai.yaml) |
+| 75 | ✓ | [`skills/readme-standard/assets/icon.png`](skills/readme-standard/assets/icon.png) |
+| 76 | ✓ | [`skills/readme-standard/assets/openclaw.png`](skills/readme-standard/assets/openclaw.png) |
+| 77 | ✓ | [`skills/readme-standard/SKILL.md`](skills/readme-standard/SKILL.md) |
+| 78 | ✓ | [`skills/session-viewer/agents/openai.yaml`](skills/session-viewer/agents/openai.yaml) |
+| 79 | ✓ | [`skills/session-viewer/assets/icon.png`](skills/session-viewer/assets/icon.png) |
+| 80 | ✓ | [`skills/session-viewer/assets/openclaw.png`](skills/session-viewer/assets/openclaw.png) |
+| 81 | ✓ | [`skills/session-viewer/package.json`](skills/session-viewer/package.json) |
+| 82 | ✓ | [`skills/session-viewer/scripts/core/detect.ts`](skills/session-viewer/scripts/core/detect.ts) |
+| 83 | ✓ | [`skills/session-viewer/scripts/core/jsonl.ts`](skills/session-viewer/scripts/core/jsonl.ts) |
+| 84 | ✓ | [`skills/session-viewer/scripts/core/types.ts`](skills/session-viewer/scripts/core/types.ts) |
+| 85 | ✓ | [`skills/session-viewer/scripts/html.ts`](skills/session-viewer/scripts/html.ts) |
+| 86 | ✓ | [`skills/session-viewer/scripts/importers/claude.ts`](skills/session-viewer/scripts/importers/claude.ts) |
+| 87 | ✓ | [`skills/session-viewer/scripts/importers/codex.ts`](skills/session-viewer/scripts/importers/codex.ts) |
+| 88 | ✓ | [`skills/session-viewer/scripts/importers/pi-openclaw.ts`](skills/session-viewer/scripts/importers/pi-openclaw.ts) |
+| 89 | ✓ | [`skills/session-viewer/scripts/open-browser.ts`](skills/session-viewer/scripts/open-browser.ts) |
+| 90 | ✓ | [`skills/session-viewer/scripts/read-session.ts`](skills/session-viewer/scripts/read-session.ts) |
+| 91 | ✓ | [`skills/session-viewer/scripts/session-viewer.test.ts`](skills/session-viewer/scripts/session-viewer.test.ts) |
+| 92 | ✓ | [`skills/session-viewer/scripts/session-viewer.ts`](skills/session-viewer/scripts/session-viewer.ts) |
+| 93 | ✓ | [`skills/session-viewer/scripts/styles.ts`](skills/session-viewer/scripts/styles.ts) |
+| 94 | ✓ | [`skills/session-viewer/SKILL.md`](skills/session-viewer/SKILL.md) |
+| 95 | ✓ | [`skills/session-viewer/tsconfig.json`](skills/session-viewer/tsconfig.json) |
+| 96 | ✓ | [`skills/team-handoff/agents/openai.yaml`](skills/team-handoff/agents/openai.yaml) |
+| 97 | ✓ | [`skills/team-handoff/assets/icon.png`](skills/team-handoff/assets/icon.png) |
+| 98 | ✓ | [`skills/team-handoff/assets/openclaw.png`](skills/team-handoff/assets/openclaw.png) |
+| 99 | ✓ | [`skills/team-handoff/CODEC-NOTICES.txt`](skills/team-handoff/CODEC-NOTICES.txt) |
+| 100 | ✓ | [`skills/team-handoff/scripts/big5-index.bin`](skills/team-handoff/scripts/big5-index.bin) |
+| 101 | ✓ | [`skills/team-handoff/scripts/big5.mjs`](skills/team-handoff/scripts/big5.mjs) |
+| 102 | ✓ | [`skills/team-handoff/scripts/big5hkscs-index.bin`](skills/team-handoff/scripts/big5hkscs-index.bin) |
+| 103 | ✓ | [`skills/team-handoff/scripts/file-codec.mjs`](skills/team-handoff/scripts/file-codec.mjs) |
+| 104 | ✓ | [`skills/team-handoff/scripts/file-codecs.bin`](skills/team-handoff/scripts/file-codecs.bin) |
+| 105 | ✓ | [`skills/team-handoff/scripts/file-codecs.json`](skills/team-handoff/scripts/file-codecs.json) |
+| 106 | ✓ | [`skills/team-handoff/scripts/team-handoff.mjs`](skills/team-handoff/scripts/team-handoff.mjs) |
+| 107 | ✓ | [`skills/team-handoff/scripts/team-handoff.sh`](skills/team-handoff/scripts/team-handoff.sh) |
+| 108 | ✓ | [`skills/team-handoff/SKILL.md`](skills/team-handoff/SKILL.md) |
 
 ---
 

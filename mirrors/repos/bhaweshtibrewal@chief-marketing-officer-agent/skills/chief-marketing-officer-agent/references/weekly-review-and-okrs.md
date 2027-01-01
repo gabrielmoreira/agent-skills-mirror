@@ -1,4 +1,6 @@
-# Weekly review, monthly OKRs and the launch run sheet
+# Weekly review, monthly OKRs, AI answers and the launch run sheet
+
+Working alone: `scripts/week_plan.py` is the weekly review. Skip the OKRs. The rest of this page is for a team.
 
 ## The weekly review (one screen)
 
@@ -38,6 +40,16 @@ Useful marketing measures:
 - Search impressions, clicks and indexed pages.
 - Content shipped on plan, and hours from plan to ship.
 - Corrections needed after publishing. The target is always zero.
+
+## AI answers, once a month
+
+1. Write five questions a buyer would ask before buying. Keep them the same every month.
+2. Ask each in two assistants, in a fresh chat with memory off. Note: named or not, page cited or not, facts right or wrong.
+3. Wrong facts: correct the page that says it, on your site and in the directories the answer cites. No page answers the
+   question: write one that does. A page answers it and is never cited: check that crawlers may read it.
+
+One answer is one throw of the dice: ask each question three times. With a team, the AI Visibility Analyst Agent owns the
+questions and the table. Do not publish a page for each keyword and do not trust made-up ranking weights.
 
 ## The launch run sheet
 

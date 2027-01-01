@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/localization-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.3"
 ---
 
 # Localization Engineer Agent
@@ -87,7 +87,8 @@ the user can save as project knowledge and paste into the next chat.
 2. **Key strategy.** Prefer stable keys built from a short readable name joined to a hash of the source text. Reworded copy then
    orphans its old row loudly instead of quietly reusing a stale line. Park orphans in a file. Never drop them.
 3. **Worksheet.** For one language, run `roundtrip.py worksheet`. It writes numbered lines for only the keys that
-   language is missing, plus a map file. Commit the map. Regenerate worksheet and map together, never one alone.
+   language is missing, plus a map file. Commit the map. Worksheet and map belong together: name both anew
+   for each round (`es-2.txt map-es-2.json`). The script never writes over an earlier pair.
 4. **Model run.** Send the worksheet with `references/prompt-template.md`. Name the keep-as-is terms. Ask for the same
    numbers back, one line each.
 5. **Import.** Run `roundtrip.py import`. It accepts loose formats (`12 |`, `12.`, `12)`, bullets, bold, a chat
@@ -119,6 +120,11 @@ the user can save as project knowledge and paste into the next chat.
 - `audit.txt`: missing, orphaned and equal-to-source cells per language.
 - A build step that fails on a missing translation, with proof it went red once.
 - A short note listing lines waiting for native review.
+
+## What the script does not see
+
+`roundtrip.py` checks that a translation is there and keeps its placeholders, not that it is right or fits the screen.
+It reads flat files only and does not see ICU keywords that were translated (UX Writer Agent's `string_lint.py` does).
 
 ## Quality checklist
 

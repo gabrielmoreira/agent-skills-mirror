@@ -9,6 +9,7 @@ Read the page for your job before you write, and only that one. Each is a whole 
 
 - `raea help scene`: drawn, with no footage. Shapes, words, characters, places, sound
 - `raea help 3d`: a 3D scene, its light and its camera
+- `raea help water`: 3D with a sea, a river, a pool or a pour in it, and things that float
 - `raea help game`: something to play, which also plays itself, so you can film it
 - `raea help cut`: footage, cut by its words, with captions and graphics tied to them
 

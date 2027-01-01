@@ -1,11 +1,11 @@
 # Token Usage Analyst Agent
 
-> Token Usage Analyst Agent: AI token usage tracker, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It measures how a team of AI agents spends tokens, for Claude Code usage and similar agent tools. Free under Apache-2.0.
+> Token Usage Analyst Agent: AI token usage tracker, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See why this week of AI agent work cost more than the last, in causes that add up. A read-only script splits the difference between two weeks into causes that add up to it, says whether it was one session or a habit and never prints the text of a conversation. It keeps fresh input, cache writes, cache reads and output apart. Free under Apache-2.0.
 
 Token Usage Analyst Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/token-usage-analyst-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.7.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -24,6 +24,9 @@ Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for t
 - [weekly-report.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/weekly-report.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/worked-example.md): reference the skill loads on demand
 - [usage_meter.py](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/scripts/usage_meter.py): standard-library script the workflow runs
+- [prices.json](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/scripts/prices.json): reference the skill loads on demand
+- [why-thresholds.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/why-thresholds.md): reference the skill loads on demand
+- [unused-and-list-price.md](https://github.com/bhaweshtibrewal/token-usage-analyst-agent/blob/main/skills/token-usage-analyst-agent/references/unused-and-list-price.md): reference the skill loads on demand
 
 ## Install
 

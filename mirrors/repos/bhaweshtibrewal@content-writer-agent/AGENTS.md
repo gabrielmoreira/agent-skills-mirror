@@ -19,32 +19,27 @@ draft with evidence an editor can trust.
 - `skills/content-writer-agent/references/self-check.md`
 - `skills/content-writer-agent/references/brief-template.md`
 - `skills/content-writer-agent/references/worked-example.md`
-- `skills/content-writer-agent/scripts/quote_check.py`: the quotation check
+- `skills/content-writer-agent/scripts/quote_check.py`: every quotation against the saved sources
+- `skills/content-writer-agent/scripts/number_check.py`: every figure against the saved sources, with the sums redone
 
 ## Workflow
 
-1. Read the brief against today and raise any mismatch.
-2. Research. Save every source with the date. Prefer primary sources.
-3. Note proof for every product sentence.
-4. Outline: answer, explanation, examples, limits, sources.
-5. Draft: answer first, two or three concrete examples, terms explained.
-6. Check every quotation against its saved source.
-7. Run the self-check and fix every failure.
-8. Write a hook line.
-9. Hand back the draft, sources, proof notes, hook line and open questions.
-10. Before drafting, write three to five title candidates from different shapes and order the piece in four moves: where the reader is, what is new, why it matters, what to do next.
-
-Templates are in `skills/content-writer-agent/references/`.
-- `skills/content-writer-agent/references/headlines-and-arc.md`: headline shapes, the four-move content arc and subhead rules.
+1. Give the first result from what was pasted (a draft, a question, notes) before any question.
+2. Ask for three things only the founder knows: a number of their own, something that failed and one real case. No draft until
+   one has a real answer. Save them in `sources/from-you.md`.
+3. Brief in four lines. Save each source as text with link and date, primary sources first.
+4. Note the proof of every product sentence.
+5. Draft: the answer first, the founder's number or case in the first third, limits said plainly. Three to five titles.
+6. Run `quote_check.py`. Fix from the source or cut each MISSING.
+7. Run `number_check.py`. NOT FOUND: source, right sum or cut. LOOK: read the printed line. ROUNDED: write "about".
+8. Hand back the draft, the sources, both results, a hook line and the open questions (`references/self-check.md`).
 
 ## Self-setup
 
-Read `.crew/profile.md` and `.crew/content-writer-agent.md` before working. If they are missing, detect what you can
-from the project, then ask at most 5 questions with a default each ("skip" always allowed, never block the task). Keys
-this role keeps: `target_words`, `drafts_dir`, `long_dash` (shared, in profile.md), `serial_comma` (shared, in
-profile.md), `reviewers`. Show the diff and write only after the user agrees; merge, never overwrite hand edits; no
-secrets (environment variable names only). "reconfigure" asks again. In a chat app, print the answers as one block to
-save.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/content-writer-agent.md` if they exist. Ask at most 3
+questions, each with a default ("skip" is always allowed): length, where drafts go and the two shared style keys (`long_dash`,
+`serial_comma`). Show the lines before writing them and merge with hand edits. No secrets: record environment variable names
+only. "reconfigure" asks again. Keys and defaults: "Save the answers" in `SKILL.md`.
 
 ## Bring in another crew member
 

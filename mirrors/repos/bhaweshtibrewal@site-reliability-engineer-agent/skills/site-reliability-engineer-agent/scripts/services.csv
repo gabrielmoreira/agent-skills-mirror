@@ -1,0 +1,4 @@
+name,url,text
+Home page,https://www.shop.example,Sign in
+App,https://app.shop.example/login,Password
+API,https://api.shop.example/health,ok

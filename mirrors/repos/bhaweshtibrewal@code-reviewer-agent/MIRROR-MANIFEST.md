@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/code-reviewer-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/code-reviewer-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/code-reviewer-agent` — 26 default patterns, 0 follo
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,7 +68,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/code-reviewer-agent/references/trigger-table.md`](skills/code-reviewer-agent/references/trigger-table.md) |
 | 8 | ✓ | [`skills/code-reviewer-agent/references/worked-example.md`](skills/code-reviewer-agent/references/worked-example.md) |
 | 9 | ✓ | [`skills/code-reviewer-agent/scripts/review_tools.py`](skills/code-reviewer-agent/scripts/review_tools.py) |
-| 10 | ✓ | [`skills/code-reviewer-agent/SKILL.md`](skills/code-reviewer-agent/SKILL.md) |
+| 10 | ✓ | [`skills/code-reviewer-agent/scripts/sample-change.diff`](skills/code-reviewer-agent/scripts/sample-change.diff) |
+| 11 | ✓ | [`skills/code-reviewer-agent/scripts/what_went_missing.py`](skills/code-reviewer-agent/scripts/what_went_missing.py) |
+| 12 | ✓ | [`skills/code-reviewer-agent/SKILL.md`](skills/code-reviewer-agent/SKILL.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/usage-metering-engineer-agent` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `bhaweshtibrewal/usage-metering-engineer-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/usage-metering-engineer-agent` — 26 default pattern
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,8 +65,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/usage-metering-engineer-agent/references/reading-the-report.md`](skills/usage-metering-engineer-agent/references/reading-the-report.md) |
 | 5 | ✓ | [`skills/usage-metering-engineer-agent/references/task-tags.md`](skills/usage-metering-engineer-agent/references/task-tags.md) |
 | 6 | ✓ | [`skills/usage-metering-engineer-agent/references/worked-example.md`](skills/usage-metering-engineer-agent/references/worked-example.md) |
-| 7 | ✓ | [`skills/usage-metering-engineer-agent/scripts/token_meter.py`](skills/usage-metering-engineer-agent/scripts/token_meter.py) |
-| 8 | ✓ | [`skills/usage-metering-engineer-agent/SKILL.md`](skills/usage-metering-engineer-agent/SKILL.md) |
+| 7 | ✓ | [`skills/usage-metering-engineer-agent/scripts/prices.json`](skills/usage-metering-engineer-agent/scripts/prices.json) |
+| 8 | ✓ | [`skills/usage-metering-engineer-agent/scripts/token_meter.py`](skills/usage-metering-engineer-agent/scripts/token_meter.py) |
+| 9 | ✓ | [`skills/usage-metering-engineer-agent/SKILL.md`](skills/usage-metering-engineer-agent/SKILL.md) |
 
 ---
 

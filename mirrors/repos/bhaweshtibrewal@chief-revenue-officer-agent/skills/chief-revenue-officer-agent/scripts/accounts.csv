@@ -1,0 +1,12 @@
+id,came_to_us,has_problem,trigger,trigger_on,pays_alone,warm_route,may_contact,contacted_on,replied,site,problem_seen,trigger_seen,pays_seen
+AG-01,yes,yes,opened a second office,2026-03-20,yes,no,yes,,,ag-one.example,https://ag-one.example/jobs/reporting,https://ag-one.example/news,call 2026-03-30
+AG-02,no,yes,hired a first analyst,2026-03-25,yes,yes,yes,,,ag-two.example,their mail 2026-03-26,https://ag-two.example/team,https://ag-two.example/about
+AG-03,yes,yes,,,unknown,no,yes,,,ag-three.example,their sign-up form 2026-03-29,,
+AG-04,no,yes,"new website, new owner",2026-01-20,yes,no,ask,,,ag-four.example,https://ag-four.example/services,https://ag-four.example/news,https://ag-four.example/about
+AG-05,no,yes,their report person left,2026-03-10,unknown,unknown,ask,,,ag-five.example,https://ag-five.example/jobs,https://ag-five.example/team,
+AG-06,no,yes,,,no,no,ask,,,ag-six.example,https://ag-six.example/jobs,,
+AG-07,no,unknown,raised their prices,2026-03-28,yes,yes,yes,,,ag-seven.example,,https://ag-seven.example/pricing,https://ag-seven.example/about
+AG-08,no,no,hiring,2026-03-30,yes,yes,yes,,,ag-eight.example,,https://ag-eight.example/jobs,https://ag-eight.example/about
+AG-09,yes,yes,asked for a demo,2026-02-20,yes,no,no,,,ag-nine.example,their mail 2026-02-20,their mail 2026-02-20,https://ag-nine.example/about
+AG-10,yes,yes,signed up,2026-03-24,yes,no,yes,2026-03-27,yes,ag-ten.example,their sign-up form 2026-03-24,their sign-up form 2026-03-24,https://ag-ten.example/about
+AG-11,no,yes,,,yes,yes,yes,,,ag-eleven.example,,,https://ag-eleven.example/about

@@ -47,14 +47,14 @@ Both services are paid and send your query to a third party. Search results are 
 
 | Fact | Where to check | How | facts.yaml key |
 |---|---|---|---|
-| Credentials present (not their values) | environment | the tool's auth-status command per the reference | - |
+| Credentials present (not their values) | environment | Check for a nonempty `EXA_API_KEY` or use `parallel-cli` auth status | - |
 | exa py: latest | https://pypi.org/pypi/exa-py/json | re-open the source; recorded value `2.31.0 (2026-12-18)` (verified 2026-12-22) | `web_research_apis.exa_py.latest` |
 | parallel web: latest | https://pypi.org/pypi/parallel-web/json | re-open the source; recorded value `1.10.0 (2026-12-18)` (verified 2026-12-22) | `web_research_apis.parallel_web.latest` |
 
 ## Procedure
 1. Ask: question, freshness need, allowed domains, budget, whether any input is sensitive.
 2. Choose the tool; read its reference.
-3. Confirm credentials without printing them (`--help` or `parallel-cli` auth status per reference).
+3. For Exa, pause if `EXA_API_KEY` is missing or empty so the user can configure it outside chat. For Parallel, check the CLI auth status.
 4. Run one small query; inspect results and URLs.
 5. Scale only if the first results are relevant; run the gate.
 

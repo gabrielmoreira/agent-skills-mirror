@@ -99,13 +99,16 @@ A line item can have a work category **and** a failure_type (e.g. Maintenance + 
 
 ## Cost model
 
-Measured tokens come from Claude Code transcripts (`~/.claude/projects/**/*.jsonl`, assistant replies deduped on `(message.id, requestId)`); Codex transcripts are read the same way. Prices are OpenRouter public list prices per million tokens, fetched at run time and saved with the report.
+Measured tokens come from Claude Code transcripts (`~/.claude/projects/**/*.jsonl`, assistant replies deduped on `(message.id, requestId)`); Codex transcripts are read the same way, archived sessions included. Codex can compress a transcript to `.jsonl.zst`; the collector can't read those, so it prints how many it left out: tell the report owner. Prices are OpenRouter public list prices per million tokens, fetched at run time and saved with the report.
 
 ```
 agent_cost_i (per reply, micro-dollars) =
       input × price.input + output × price.output
     + cache_write_5m × price.cache_write + cache_write_1h × price.cache_write_1h
     + cache_read × price.cache_read                    # cache_write_1h = listed rate, else 2 × input
+                                                       # a reply whose prompt (input + cache) is over a listed threshold,
+                                                       # such as Haiku 5.5 over 100,000 tokens, uses that higher price list;
+                                                       # Codex rows can span several requests and use the base prices
 
 agent_estimated_usd        = Σ agent_cost_i over every reply in the window (matched or not)   # ESTIMATED, the headline
 extrapolated_unmeasured    = observer tokens of sessions with no transcript here × (measured $ per observer token)
@@ -113,7 +116,8 @@ extrapolated_unmeasured    = observer tokens of sessions with no transcript here
 observer_note_taker_est    = note-taker (observer) tokens, deduped per reply, × its input list price
                            # priced separately, never agent cost, never in the headline
 mistakes_estimated_usd     = Σ agent_cost_i over the same-session union of wasted turns, each turn once   # low figure
-cost_per_completed_outcome = Σ attributed $ for status ∈ {shipped, completed} / count(those work items)
+cost_per_completed_outcome = Σ attributed $ for status ∈ {shipped, completed} / count(those work items), over the items whose cost is known
+                           # an unpriced or unmeasured item is left out, never averaged in as $0
 waste_rate                 = Σ wasted_cost / Σ attributed $     recovery_share = Σ recovery_cost / Σ attributed $
 ```
 
@@ -181,7 +185,7 @@ Each row in `line-items.csv` / `report.json.line_items`:
 
 ### Manager-facing HTML sections (required order)
 
-1. **Hero** — dollars with its tag (ESTIMATE / MEASURED), the basis sentence, "N things finished, about $X each", the extrapolated line, "Measured provider spend: unavailable" when it is, and the story sentence (computed, never hand-written)
+1. **Hero** — dollars with its tag (ESTIMATE / MEASURED), the basis sentence, "N things finished, about $X each" (with "K of N with a known cost" when some have none, or "cost unmeasured" when none has one), the extrapolated line, "Measured provider spend: unavailable" when it is, and the story sentence (computed, never hand-written)
 2. **Wins vs mistakes** — the cost-of-mistakes line (low figure), wins shipped (merged PRs, published versions, praise; cost "unmeasured" until sessions are linked to PRs), and two timelines on one PT-day axis
 3. **Cost ribbon** — every piece of work as a block sized by cost, waste hatched, in-progress striped
 4. **Where the money went** (donut by kind of work) · **Day by day** (stacked bars, empty days say "no agent work") · **How much was useful** (the ring, the behavior strip with at most four tiles)

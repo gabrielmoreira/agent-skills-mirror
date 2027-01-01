@@ -46,6 +46,8 @@
 - 应用升级启动时，遇到无法识别的旧 Skill 目录会完整保留原文件并继续启动，不阻断主流程；受管历史软链由 `skill-platform-symlink-startup.ts` 与 `skill-platform-symlink-reconciliation.ts` 按规范化目录去重协调修复。Antigravity CLI 历史 `~/.gemini/antigravity-cli/skills` 下受管 Skill 由 `antigravity-cli-skills-v1` 幂等迁移至与 Antigravity 桌面端共享的 `~/.gemini/config/skills`（同 ID 去重、冲突 fail-closed、非托管用户 Skill 原样保留并通过只读发现兼容可见）；Kimi Code 2.x 主写入与扫描遵循 `$KIMI_CODE_HOME/skills`（默认 `~/.kimi-code/skills`，环境变量命中软链时安全回退），同时经 `skill-installer-agent-discovery.ts` 与 `skill-installer-platform.ts` 对 Kimi CLI 1.x 历史 `~/.kimi/skills` 保持只读发现与非空实质安装识别，绝不静默丢弃、误删旧目录或在空目录误报已安装；仅当 `~/.kimi/skills` 与当前生效写入根不同时才按只读兼容目录发现，显式将 `KIMI_CODE_HOME` 指向 `~/.kimi` 时视为主写入根。
 - **项目级 `.git/info/exclude` 零 Git 污染**：`packages/core/src/skills/git-exclude.ts` 在项目级分发（兼容标准 `.git` 与 Git worktree `.git` 指针/`commondir`）时通过独立受管标记块维护 `.git/info/exclude`，不触碰项目 `.gitignore`，卸载时自动清理受管块并保留用户手工规则。
 - **外部同名 Skill 双向裁决**：`getSkillMdInstallStatusDetailsForSkill` 在检测到外部非托管同名目录时附带 `sameNameConflict`（含双侧路径、更新时间、文件数与摘要）；用户经 `skill:resolveSameNameConflict` 可选择 `keep_agent`（保留原件跳过）或 `use_library`（先完整备份 Agent 原件至 `backups/skill-conflicts/` 再替换为库版）。
+  - 详情页和快速安装使用同一冲突弹窗。单个 Agent 直接对比并选择版本。多个 Agent 默认只勾选打开时的 Agent，点击对比不会更改选择。可全选、清空或只选当前对比项。提交时按勾选范围逐项执行，未选中的 Agent 不发起裁决。
+  - 多个 Agent 的处理结果分别保留在弹窗中。失败不影响后续目标，重试只对勾选的失败项重复各自上次的决定。成功项锁定，每批只用新增成功项刷新状态，刷新失败保留弹窗并提示，不会重做备份或替换。失败回执只显示已知平台错误码对应的本地化原因或通用提示，不回显原始异常。保留原件仅跳过本次下发，不改变今后的默认策略。
 - **外部删源 Dangling 断链阻断与清理**：当本地源目录被外部删除或目标软链失效时，状态标为 `dangling` 并以 `source-dangling` 错误码阻止继续分发；用户可通过 `skill:cleanupDangling` 清理失效软链、激活记录与孤立源绑定。
 
 ### 3.4 四合一零后端市场底座与上游聚合
@@ -83,6 +85,8 @@
 - **非核心展示与文本预检**：
   - Skill 仓库单文件分类与读取由 `packages/core/src/skills/repo-file-content.ts` 统一实现，供 Desktop（`skill-installer-repo.ts`）与 CLI（`cli/skill/paths.ts`）共享，遵循四层判定顺序：① `PREVIEW_MIME_TYPES`（`.svg`、图片、音视频、`.pdf`，单文件 5 MiB 内返回 `data-url`、超限返回 `[file too large]`，批量遍历返回 `[binary file]`）→ ② `KNOWN_BINARY_EXTENSIONS`（归档/可执行/字体/Office/数据库/模型权重等明确二进制直接返回 `[binary file]`）→ ③ `TEXT_EXTENSIONS` + `TEXT_BASENAMES`（含 `.csv`/`.tsv`/`.tsx`/`Makefile`/`Dockerfile`/`LICENSE`/`.env` 等常见文本与点文件，1 MiB 内经严格 UTF-8 与无 NUL 校验返回正文，含坏字节安全回落 `[binary file]`，超 1 MiB 返回 `[file too large]`）→ ④ 未知扩展名内容嗅探（≤ 1 MiB 全量做无 NUL、无不可打印控制字节与严格 UTF-8 校验；> 1 MiB 仅受控读取前 8 KiB 并裁剪截断边界上的不完整多字节 UTF-8 尾字节，避免将中文大文本误判为二进制）。桌面端 `SkillFileEditor` 对 `encoding === "placeholder"`（含 `[binary file]` 与 `[file too large]`）保持只读不可编辑。
   - IPC diff 预览（单文件 1 MiB / 累计 8 MiB）与静态文本安全扫描（`readSkillTextEntriesForSafetyScan`，单文件 2 MiB / 累计 16 MiB）遇到超大文件、二进制素材或配额耗尽时按需跳过正文或截断预览，绝不阻断本地添加、托管、编辑或分发。
+  - 扫描优先读取根目录的 `SKILL.md`。桌面端与 CLI 只在文档链接、规则引用或脚本命令明确指向本次跳过的包内文件时提示，按相对路径去重，只记录目标路径和首处来源行号。跨行链接按起始行定位，命令只检查实际执行目标（含 `./` 直接执行），仅 `bun`、`deno` 跳过 `run` 子命令。普通输入参数、否定指令、插图、同名异目录文件、已忽略文件、外部链接和无法解析的动态路径不触发提示。扫描不执行命令，也不为提示重读文件。
+  - 更新预览只依据待安装版本的快照提示无法预览的引用，不依赖安全扫描结果，不改变更新确认流程。AI 辅助扫描保留本地读取器确认的提示，忽略模型自行生成的跳过条目。保留模型明确提供的摘要，自动摘要按合并去重后的结果计算。静态高危发现和跳过提示各保留前 100 条，报告逐项展示对应的引用位置。
 - **URL 协议白名单**：Skill 的 `source_url`、`content_url` 仅允许 `http:` / `https:`；`icon_url` 仅允许 `http:` / `https:`、相对应用资源或受支持的 `data:image/*;base64`；Markdown 相对链接解析拒绝 `javascript:` / `file:`。
 - **无损快照能力协商**：含完整多文件 Skill 包的同步快照携带 `SKILL_SNAPSHOT_CAPABILITY` 能力标识，防止旧版或不具备无损读写能力的客户端静默丢弃嵌套文件。
 - **请求归属竞态保护**：切换 Skill 查看平台安装状态时，异步读取结果按请求序号与当前 Skill ID 校对，过期响应与旧错误不得覆盖当前视图。

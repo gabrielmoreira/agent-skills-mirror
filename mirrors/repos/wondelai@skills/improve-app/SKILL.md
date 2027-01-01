@@ -4,7 +4,7 @@ description: 'Load before you fix a screen, button, message or flow in a live ap
 license: MIT
 metadata:
   author: wondelai
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Improve an App
@@ -21,7 +21,7 @@ screen on a confusing flow loses users at the same rate — the order of the pha
 
 ## Working a Case
 
-When the user describes a situation and lists what they want back, answer that in one reply. No tracker, intake questions, phases or severity scores. Unless asked, leave this skill and its steps out of the reply.
+When the user describes a situation and lists what they want back, answer that in one reply. No tracker, intake questions, phases or severity scores.
 
 1. **List before writing.** Note every item asked for, limit, fixed rule, date, person, quote and odd remark. Each one is dealt with in the reply or left out on purpose.
 2. **Plan the length.** Aim for about 85% of the limit, tables and screen texts included, and decide first what to leave out. A message with its own limit gets the same margin: for 200 words, write about 165, greeting and sign-off included. Cut any prose that repeats a table.
@@ -256,3 +256,19 @@ Forward routing: when the experience holds up and the goal shifts to habit, rete
 continue with the `grow-app` skill. When the audits keep hitting code-level causes (slow queries, crashes, untestable
 modules), continue with the `improve-code-quality` or `remove-technical-debt` skill. When the marketing site is the
 next weakest surface, continue with the `improve-website` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Competing Against Luck"*](https://www.amazon.com/Competing-Against-Luck-Innovation-Customer/dp/0062435612?tag=wondelai00-20) by Clayton M. Christensen, Taddy Hall, Karen Dillon, and David S. Duncan (phase 1)
+- [*"Don't Make Me Think, Revisited"*](https://www.amazon.com/Dont-Make-Think-Revisited-Usability/dp/0321965515?tag=wondelai00-20) by Steve Krug (phase 2)
+- [*"The Design of Everyday Things"*](https://www.amazon.com/Design-Everyday-Things-Revised-Expanded/dp/0465050654?tag=wondelai00-20) by Don Norman (phase 3)
+- [*"Refactoring UI"*](https://www.refactoringui.com/) by Adam Wathan & Steve Schoger (phase 4)
+- [*"Microinteractions: Designing with Details"*](https://www.amazon.com/Microinteractions-Full-Color-Designing-Details/dp/1491945923?tag=wondelai00-20) by Dan Saffer (phase 5)
+- [*"Made to Stick"*](https://www.amazon.com/Made-Stick-Ideas-Survive-Others/dp/1400064287?tag=wondelai00-20) by Chip Heath & Dan Heath (phase 6)
+- [*"Influence: The Psychology of Persuasion"*](https://www.amazon.com/Influence-New-Expanded-Psychology-Persuasion/dp/0062937650?tag=wondelai00-20) by Robert B. Cialdini (phase 7)
+- [*"High Performance Browser Networking"*](https://www.amazon.com/High-Performance-Browser-Networking-performance/dp/1449344763?tag=wondelai00-20) by Ilya Grigorik (phase 8)
+- [*"Steve Jobs"*](https://www.amazon.com/Steve-Jobs-Walter-Isaacson/dp/1451648537?tag=wondelai00-20) by Walter Isaacson (phase 9)

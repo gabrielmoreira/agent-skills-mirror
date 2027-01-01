@@ -1,11 +1,11 @@
 # AI Search Strategist Agent
 
-> AI Search Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans content that gets a brand quoted and linked by AI answer engines: a buyer question map, answer-first page briefs, first-party facts, page types with matching schema, a quality gate for pages at scale and. Free under Apache-2.0.
+> AI Search Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the pages that AI answers rest on in your field and an honest way onto each. A script counts the sources in saved answers and names your next five moves. Includes a page linter for answers, evidence, schema and near-twin pages. Free under Apache-2.0.
 
 AI Search Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ai-search-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/ai-search-strategist-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -26,8 +26,10 @@ Self-setup: on first use it reads .crew/profile.md and .crew/ai-search-strategis
 - [page-brief-template.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/page-brief-template.md): reference the skill loads on demand
 - [scale-quality-gate.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/scale-quality-gate.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/worked-example.md): reference the skill loads on demand
-- [third-party-placement-check.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/third-party-placement-check.md): reference the skill loads on demand
 - [page_lint.py](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/scripts/page_lint.py): the standard-library draft linter
+- [first-hour.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/first-hour.md): reference the skill loads on demand
+- [source-routes.md](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/references/source-routes.md): reference the skill loads on demand
+- [answer_sources.py](https://github.com/bhaweshtibrewal/ai-search-strategist-agent/blob/main/skills/ai-search-strategist-agent/scripts/answer_sources.py): standard-library script the skill runs
 
 ## Install
 

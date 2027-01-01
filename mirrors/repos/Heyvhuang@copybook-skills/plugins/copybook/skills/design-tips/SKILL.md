@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 55 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 56 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 55 tips
+# Design · 56 tips
 
-Copybook's 55 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 56 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 179 tips.
+- If none fits, say so and suggest copybook, which looks through all 183 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -69,4 +69,5 @@ Copybook's 55 tips on design, most saved first. Each tip's text, where it goes a
 | [Title over a spinning planet](references/title-over-a-spinning-planet.md) `title-over-a-spinning-planet` | A glowing planet turns behind your name while the letters stay still. |
 | [Two words on flipping tiles](references/two-words-on-flipping-tiles.md) `two-words-on-flipping-tiles` | A wave of flipping tiles replaces your first word with the second. |
 | [Page of words for what you keep explaining](references/words-for-what-you-explain.md) `words-for-what-you-explain` | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
+| [Your 2026 Wrapped from Claude Code](references/your-2026-wrapped.md) `your-2026-wrapped` | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
 | [Run around your own desk, one inch tall](references/your-desk-as-a-3d-game.md) `your-desk-as-a-3d-game` | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

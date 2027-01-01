@@ -401,6 +401,7 @@ Android `dsh/pet_overlay` 的 `setTapAsk` 和 `setAppShortcuts` 只写入本机�
 | **通用 CI 与准入** | `ci.yml`、`pr-gate.yml`、`goldens.yml` | PR 按路径筛选 / `main` 全量验证（含文档卫生门禁，看 `CI OK`）、自动关闭外部 PR、手动渲染 golden |
 | **Android 运行时与发布** | `runtime.yml`、`tawcroot-compat.yml`、`release-apk.yml`、`phone-delay-benchmark.yml` | rootfs 运行时构建、tawcroot 兼容检查、手动发版 APK、手机操控延迟基准 |
 | **iOS 验证** | `ios-compile.yml`、`ios-guest.yml`、`ios-ui-tour.yml` | 模拟器/未签名 IPA 与嵌入式引擎回归、iSH guest 策略与构建、iOS UI 巡检 |
+| **本地 Mac 执行机** | `local-mac.yml` | 本地 Mac 在线时把 iOS、Flutter 慢套件、Dart、Android 等任务交给其一次性虚拟机；15 分钟没报到即自动改用 GitHub 执行机 |
 | **HarmonyOS 构建** | `ohos-compile.yml`、`ohos-hap.yml`、`ohos-release-dispatch.yml` | macOS 编译 Dart AOT（与本地构建同传 `DSH_OHOS_BUILD=true`），组装公开未签名 HAP。手动构建可指定同仓可信版本与包摘要，选择复用完整 Linux 组件。校验 `pkgContextInfo.json` 与标准化 OHMUrl 字节码记录，发版派发 |
 | **macOS 桌面端构建** | `desktop-macos.yml` | macos-26 上打两种芯片的 `.dmg`，安装 Apple 芯片那份并走查（主机启动、红绿灯、全屏、关窗与退出），截图存产物；推 `macos/**` 分支也会触发 |
 | **桌面端构建** | `desktop-linux.yml` | Ubuntu 22.04（glibc 2.35 基线）构建与验收 Linux x64 单文件 AppImage 与便携 `tar.gz`（含 Node 22.24.0、随包插件库、`AppRun`、`dsh-go.desktop`、`install-linux.sh`） |

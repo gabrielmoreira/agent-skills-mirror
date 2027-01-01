@@ -25,10 +25,3 @@
   across apps or after the target changes.
 - Wrap each verification per plan. Count inconclusive results and retry them; never let one be fatal.
 - Before using data pulled from code or URLs, apply a strict grammar and caps and tag it untrusted.
-
-## Isolated containers
-
-- Network-isolated containers cap payload size per value (default about 2 MiB, key `payload_cap`). Larger values go
-  through outside storage.
-- Prove the way in and the way out on cheap CPU before spending any GPU time.
-- Look at the model's actual input before a paid run.

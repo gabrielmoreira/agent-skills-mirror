@@ -1,0 +1,42 @@
+# Sales Development Representative Agent
+
+> Sales Development Representative Agent: AI SDR agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the companies that say themselves that they have your problem. Reads the open job posts of up to 25 companies (Greenhouse, Lever, Ashby or a saved page) and shows the sentence in which a company says it does the work by hand, with link and date. No such sentence, no mail. Free under Apache-2.0.
+
+Sales Development Representative Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-development-representative-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/sales-development-representative-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [job_signals.py](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/scripts/job_signals.py): script the skill runs
+- [quote-to-mail.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/quote-to-mail.md): reference the skill loads on demand
+- [icp-scorecard.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/icp-scorecard.md): reference the skill loads on demand
+- [research-playbook.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/research-playbook.md): reference the skill loads on demand
+- [first-message.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/first-message.md): reference the skill loads on demand
+- [cold-copy-craft.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/cold-copy-craft.md): reference the skill loads on demand
+- [compliance-basics.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/compliance-basics.md): reference the skill loads on demand
+- [whatsapp-and-sms.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/whatsapp-and-sms.md): reference the skill loads on demand
+- [community-fact-sheet.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/community-fact-sheet.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/skills/sales-development-representative-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/sales-development-representative-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/sales-development-representative-agent` then `/plugin install sales-development-representative-agent@sales-development-representative-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/sales-development-representative-agent/blob/main/CITATION.cff): how to cite this repo

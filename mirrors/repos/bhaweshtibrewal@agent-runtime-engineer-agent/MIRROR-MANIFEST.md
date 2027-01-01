@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/agent-runtime-engineer-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `bhaweshtibrewal/agent-runtime-engineer-agent` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/agent-runtime-engineer-agent` — 26 default patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,8 +68,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/agent-runtime-engineer-agent/references/sandbox-untrusted-code.md`](skills/agent-runtime-engineer-agent/references/sandbox-untrusted-code.md) |
 | 8 | ✓ | [`skills/agent-runtime-engineer-agent/references/service-mode.md`](skills/agent-runtime-engineer-agent/references/service-mode.md) |
 | 9 | ✓ | [`skills/agent-runtime-engineer-agent/references/test-matrix.md`](skills/agent-runtime-engineer-agent/references/test-matrix.md) |
-| 10 | ✓ | [`skills/agent-runtime-engineer-agent/references/worked-example.md`](skills/agent-runtime-engineer-agent/references/worked-example.md) |
-| 11 | ✓ | [`skills/agent-runtime-engineer-agent/SKILL.md`](skills/agent-runtime-engineer-agent/SKILL.md) |
+| 10 | ✓ | [`skills/agent-runtime-engineer-agent/references/who-accepts-a-key.md`](skills/agent-runtime-engineer-agent/references/who-accepts-a-key.md) |
+| 11 | ✓ | [`skills/agent-runtime-engineer-agent/references/worked-example.md`](skills/agent-runtime-engineer-agent/references/worked-example.md) |
+| 12 | ✓ | [`skills/agent-runtime-engineer-agent/scripts/kill_test.py`](skills/agent-runtime-engineer-agent/scripts/kill_test.py) |
+| 13 | ✓ | [`skills/agent-runtime-engineer-agent/scripts/naive_worker.py`](skills/agent-runtime-engineer-agent/scripts/naive_worker.py) |
+| 14 | ✓ | [`skills/agent-runtime-engineer-agent/scripts/once_worker.py`](skills/agent-runtime-engineer-agent/scripts/once_worker.py) |
+| 15 | ✓ | [`skills/agent-runtime-engineer-agent/SKILL.md`](skills/agent-runtime-engineer-agent/SKILL.md) |
 
 ---
 

@@ -1,13 +1,13 @@
 <!--
 AI-RULEZ :: GENERATED FILE — DO NOT EDIT
-Content-Hash: blake3:4ce6a97d8cb4abdb25b35abc746834a31a2208f7230073b2667c3daff6ff0655
-Source-Hash: blake3:e28224e5e6a6e437ba8a07c9e533ed0ae35d05f146cd16fc3da68656ad6d04ae
+Content-Hash: blake3:2b433357f65fe39d4b92815a7872432c7d6dc3aeee2d14225a1dc7df1aaef838
+Source-Hash: blake3:8553caaf49575eb1bb6fe0211338e73f5858bf1a433063ffb8625d7cda4d53ea
 Schema-Version: v1
 -->
 
 # Supported Formats Reference
 
-Xberg supports 136 formats across 167 unique file extensions and accepts 68 compatibility MIME aliases. The tables below summarize the current extension families; `xberg formats` and the [generated format reference](https://docs.xberg.io/reference/formats/) are authoritative for individual MIME mappings and feature-gated availability.
+The Xberg engine registry lists 141 formats across 172 unique file extensions and accepts 71 compatibility MIME aliases. The tables below summarize the current extension families; `xberg formats` and the [generated format reference](https://docs.xberg.io/reference/formats/) are authoritative for individual MIME mappings and feature-gated availability.
 
 ## Office Documents
 
@@ -79,6 +79,7 @@ Xberg supports 136 formats across 167 unique file extensions and accepts 68 comp
 | STEP                 | `.stp`, `.step`              | `model/step`                     | Header, product names and entity counts                           |
 | SQLite               | `.sqlite`, `.sqlite3`, `.db` | `application/vnd.sqlite3`        | Bounded table extraction and schema metadata                      |
 | GeoPackage           | `.gpkg`, `.gpkx`             | `application/geopackage+sqlite3` | SQLite table extraction with application-ID detection             |
+| Parquet              | `.parquet`                   | `application/vnd.apache.parquet` | Rows of top-level scalar columns; nested columns are left out     |
 
 ### Hangul
 
@@ -164,12 +165,12 @@ Xberg supports 136 formats across 167 unique file extensions and accepts 68 comp
 
 ## Audio & Video
 
-| Category         | Extensions                                                        | Capabilities              |
-| ---------------- | ----------------------------------------------------------------- | ------------------------- |
-| Audio            | `.mp3`, `.mpga`, `.m4a`, `.wav`, `.ogg`, `.oga`, `.opus`, `.webm` | Whisper transcription     |
-| MP4 audio track  | `.mp4`, `.mpg4`, `.mp4v`, `.m4v`                                  | Audio-track transcription |
-| MPEG audio track | `.mpeg`, `.mpg`, `.mpe`                                           | Audio-track transcription |
-| WebM audio track | `.webm`                                                           | Audio-track transcription |
+| Category         | Extensions                                                                 | Capabilities                                                 |
+| ---------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Audio            | `.mp3`, `.mpga`, `.m4a`, `.wav`, `.flac`, `.ogg`, `.oga`, `.opus`, `.webm` | Whisper transcription when native transcription is available |
+| MP4 audio track  | `.mp4`, `.mpg4`, `.mp4v`, `.m4v`                                           | Audio-track transcription                                    |
+| MPEG audio track | `.mpeg`, `.mpg`, `.mpe`                                                    | Audio-track transcription                                    |
+| WebM audio track | `.webm`                                                                    | Audio-track transcription                                    |
 
 ## Email & Archives
 

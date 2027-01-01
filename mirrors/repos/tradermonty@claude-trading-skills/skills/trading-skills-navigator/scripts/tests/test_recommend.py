@@ -216,6 +216,208 @@ def test_research_request_without_backtest_execution_has_no_capability_note(
 @pytest.mark.parametrize(
     "query",
     [
+        "ai-judgment-backtester",
+        "Use AI Judgment Backtester without an API key",
+        "Backtest Jev judgments against a feature-only ranking",
+        "Can I backtest AI judgments on point-in-time signals?",
+        "AI判定をバックテストして費用控除後の結果を比較したい",
+        "Jevの判定をバックテストしたい",
+        "Jev判定をバックテストして、元のルールと比較して",
+    ],
+)
+def test_ai_judgment_backtester_is_offline_standalone_research(
+    repo_metadata: dict[str, Any], bundled_metadata: dict[str, Any], query: str
+) -> None:
+    result = recommend(query, repo_metadata)
+    assert result == recommend(query, bundled_metadata)
+    assert result["primary_workflow"] is None
+    assert result["honest_gap"] is True
+    assert not any(result["setup_bundle"].values())
+    assert [s["id"] for s in result["suggested_skills"]] == ["ai-judgment-backtester"]
+    assert result["operational_roles"] == {"ai-judgment-backtester": {"type": "research_only"}}
+    assert "offline" in result["note"]
+    assert "feature-only" in result["note"]
+
+
+def test_ai_judgment_backtester_respects_forward_observation_and_missing_metadata(
+    repo_metadata: dict[str, Any],
+) -> None:
+    query = "Monitor my forward test after AI Judgment Backtester"
+    assert recommend(query, repo_metadata)["primary_workflow"]["id"] == "research-shadow-monitoring"
+    skills = [s for s in repo_metadata["skills"] if s["id"] != "ai-judgment-backtester"]
+    result = recommend("ai-judgment-backtester", {**repo_metadata, "skills": skills})
+    assert result["suggested_skills"] == []
+    assert "unavailable" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "research-sequence-runner",
+        "Resume an overnight study without reusing the holdout",
+        "Resume my research after a genetic search",
+        "中断した戦略研究を再開したい",
+        "夜間の戦略検証を再開",
+    ],
+)
+def test_research_sequence_route(repo_metadata, bundled_metadata, query):
+    result = recommend(query, repo_metadata)
+    assert result == recommend(query, bundled_metadata)
+    assert result["primary_workflow"] is None
+    assert result["operational_roles"] == {"research-sequence-runner": {"type": "research_only"}}
+    assert [s["id"] for s in result["suggested_skills"]] == ["research-sequence-runner"]
+    assert "explicit release" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "genetic-strategy-search",
+        "Genetic Strategy Search using point-in-time signals",
+        "Compare genetic search with random search on a fixed trial budget",
+        "Compare genetic and random searches for daily trading rules",
+        "Genetic vs. random search on daily indicators",
+        "Does evolving rules find better candidates than sampling them at random?",
+        "Evolve trading rules and backtest them without API keys",
+        "遺伝的アルゴリズムとランダム探索で戦略を比較したい",
+        "遺伝的探索で日足のシグナルを検証したい",
+    ],
+)
+def test_genetic_search_routes_to_standalone_research_only(
+    repo_metadata: dict[str, Any], bundled_metadata: dict[str, Any], query: str
+) -> None:
+    result = recommend(query, repo_metadata)
+    assert result == recommend(query, bundled_metadata)
+    assert result["primary_workflow"] is None
+    assert result["honest_gap"] is True
+    assert result["goal_match"]["runnability"] == "unshipped"
+    assert result["skillset"]["id"] == "strategy-research"
+    assert result["skillset"]["manifest"] is None
+    assert not any(result["setup_bundle"].values())
+    assert [s["id"] for s in result["suggested_skills"]] == ["genetic-strategy-search"]
+    assert result["operational_roles"] == {"genetic-strategy-search": {"type": "research_only"}}
+    assert "strategy-signal-library" in result["note"]
+    assert "random search" in result["note"]
+    assert "genetic-strategy-search" in render_text(result)
+
+
+def test_genetic_search_missing_from_snapshot_does_not_fall_back_to_signal_checks(
+    repo_metadata: dict[str, Any],
+) -> None:
+    skills = [s for s in repo_metadata["skills"] if s["id"] != "genetic-strategy-search"]
+    result = recommend("genetic-strategy-search", {**repo_metadata, "skills": skills})
+    assert result["suggested_skills"] == []
+    assert "unavailable" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "trade-signal-monitor",
+        "Use Trade Signal Monitor without an API key",
+        "Track intraday watchlist changes by strategy",
+        "監視銘柄の候補の変化を追いたい",
+        "日中の候補の期限切れを確認したい",
+    ],
+)
+def test_trade_monitor_routes_to_standalone_review(
+    repo_metadata: dict[str, Any], bundled_metadata: dict[str, Any], query: str
+) -> None:
+    result = recommend(query, repo_metadata)
+    assert result == recommend(query, bundled_metadata)
+    assert result["primary_workflow"] is None
+    assert result["honest_gap"] is True
+    assert not any(result["setup_bundle"].values())
+    assert [s["id"] for s in result["suggested_skills"]] == ["trade-signal-monitor"]
+    assert result["operational_roles"] == {"trade-signal-monitor": {"type": "research_only"}}
+    assert "rules-only" in result["note"]
+    assert "live alerts" in result["note"]
+
+
+def test_trade_monitor_respects_forward_observation_and_missing_metadata(
+    repo_metadata: dict[str, Any],
+) -> None:
+    query = "Research shadow monitoring after Trade Signal Monitor"
+    assert recommend(query, repo_metadata)["primary_workflow"]["id"] == "research-shadow-monitoring"
+    skills = [s for s in repo_metadata["skills"] if s["id"] != "trade-signal-monitor"]
+    result = recommend("trade-signal-monitor", {**repo_metadata, "skills": skills})
+    assert result["suggested_skills"] == []
+    assert "unavailable" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "strategy-signal-library",
+        "Strategy Signal Library for my backtest",
+        "Can I evaluate point-in-time signals from daily OHLCV without API keys?",
+        "判断時点のシグナルを日足から検証したい",
+        "日足のシグナルを検証したい",
+    ],
+)
+def test_signal_library_routes_to_standalone_research_only(
+    repo_metadata: dict[str, Any], bundled_metadata: dict[str, Any], query: str
+) -> None:
+    result = recommend(query, repo_metadata)
+    assert result == recommend(query, bundled_metadata)
+    assert result["primary_workflow"] is None
+    assert result["honest_gap"] is True
+    assert result["goal_match"]["runnability"] == "unshipped"
+    assert result["skillset"]["id"] == "strategy-research"
+    assert result["skillset"]["manifest"] is None
+    assert not any(result["setup_bundle"].values())
+    assert [s["id"] for s in result["suggested_skills"]] == ["strategy-signal-library"]
+    assert result["suggested_skills"][0]["status"] == "experimental"
+    assert result["operational_roles"] == {"strategy-signal-library": {"type": "research_only"}}
+    assert "OHLCV" in result["note"]
+    assert "strategy-signal-library" in render_text(result)
+
+
+def test_signal_library_missing_from_snapshot_does_not_suggest_other_skills(
+    repo_metadata: dict[str, Any],
+) -> None:
+    skills = [s for s in repo_metadata["skills"] if s["id"] != "strategy-signal-library"]
+    result = recommend("strategy-signal-library", {**repo_metadata, "skills": skills})
+    assert result["suggested_skills"] == []
+    assert "unavailable" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "research-shadow-monitoring",
+        "Monitor my forward test after a backtest",
+        "Monitor my forward test after a genetic strategy search",
+        "バックテスト後のシャドー観測を確認したい",
+        "フォワードテストの観測記録を照合したい",
+    ],
+)
+def test_shadow_monitoring_uses_only_forward_observation_skills(
+    repo_metadata: dict[str, Any], bundled_metadata: dict[str, Any], query: str
+) -> None:
+    result = recommend(query, repo_metadata, no_api=True)
+    assert result == recommend(query, bundled_metadata, no_api=True)
+    assert result["primary_workflow"]["id"] == "research-shadow-monitoring"
+    assert result["goal_match"]["workflow"] == result["primary_workflow"]
+    assert result["no_api_path"] is True
+    assert result["setup_bundle"] == {
+        "required": [
+            "trading-strategy-auditor",
+            "strategy-research-journal",
+            "forward-test-designer",
+        ],
+        "recommended": [],
+        "optional": [],
+        "sources": ["workflow:research-shadow-monitoring"],
+    }
+    assert "SHADOW_REVIEW_CANDIDATE" in result["note"]
+    assert "prior human approval" in result["note"]
+    assert "never places or authorizes orders" in result["note"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
         "post-trade coaching",
         "post-trade coach",
         "trade coach",

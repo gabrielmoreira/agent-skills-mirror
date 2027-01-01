@@ -4,7 +4,7 @@ description: 使用 Tiana Git 管理 Git 实例和原生仓库，关联项目远
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.50"
+  version: "1.0.51"
   parent: tiana
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana-git
 ---
@@ -27,6 +27,10 @@ CLI 与 Skills 各自独立比较本包的 npm 最新正式版。下面的版本
 实际发起检查命令后才记录已尝试，保留检查结果或执行错误，以及两个包的安装与核验结果。各 Tiana 技能共享这份记录；后续轮次、重复加载或切换技能复用记录，每个包失败后本会话不自动重试。上下文压缩或任务交接时保留记录，新会话重新检查。仅运行 `tiana version` 只完成第 1 步。
 
 CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理 `should_notify`、用户选择和安装核验；未升级时，当前 CLI 满足基线且所需技能可加载即可继续原任务。
+
+## 空间配额受限
+
+遇到 `QUOTA_EXCEEDED` 或 `TENANT_QUOTA_EXCEEDED` 时，按 `tiana` 技能的“空间算力耗尽”指引核对所属空间。确认算力耗尽后，暂停受影响的操作，明确告知用户算力已耗尽，并给出 [前往 Tiana 官网查看用量](https://console.tianacloud.com/console/usage) 的链接。补充算力或等待额度刷新后再继续，不自动重放写入。
 
 ## 实例与仓库
 

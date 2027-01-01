@@ -1,25 +1,25 @@
 # Platform sizes and safe areas
 
-Platforms change their sizes. Treat this table as a starting point and confirm against the platform's own help page
-before a large export. Record the date you checked in your hand-back.
+"Read" means we saw the number on the platform's own page on 31 December 2026. "Not read" means the page did not open for us or gives no
+number: common practice, so confirm it before a large export. What covers what is seen in the apps, not written by the platforms.
 
-| Asset | Size (px) | Safe area and crop notes |
-|---|---|---|
-| Link preview (Open Graph) | 1200 x 630 | Shown small and sometimes cropped to a square. Keep words big and central |
-| X / Twitter link card | 1200 x 628 | Same as Open Graph; one image can serve both |
-| LinkedIn personal banner | 1584 x 396 | The profile photo covers the lower left on desktop and more on phones. Keep words right of about x 460 |
-| LinkedIn company page cover | 1128 x 191 | The logo box sits lower left. Keep words right and centred vertically |
-| LinkedIn post, portrait | 1080 x 1350 | Feed shows the full 4:5 frame |
-| LinkedIn post, square | 1200 x 1200 | Safe everywhere |
-| X header | 1500 x 500 | The avatar covers the lower left; phones crop top and bottom |
-| X post image | 1600 x 900 | The feed may crop to 16:9; keep the subject central |
-| Instagram post, portrait | 1080 x 1350 | The profile grid crops to the centre 3:4. Keep words inside it |
-| Instagram story or reel cover | 1080 x 1920 | Keep words out of the top 250 px and bottom 340 px |
-| YouTube channel banner | 2560 x 1440 | Only the centre 1546 x 423 shows on every device. Put all words and marks there |
-| YouTube thumbnail | 1280 x 720 | The time stamp covers the lower right corner |
-| Profile picture | 400 x 400 (export 800 x 800 too) | Shown as a circle. Keep the mark inside the inscribed circle with a margin |
-| Favicon and app icons | 16, 32, 48, 180, 192, 512 | Simplify the mark for 16 and 32; test it on light and dark tabs |
-| Article cover (wide) | 2400 x 1260 | Retina-ready 1.9:1. Title box in a fixed band, art clear of it |
+| Asset | Size (px) | Read? | What gets covered or cut |
+|---|---|---|---|
+| Link preview (Open Graph) | 1200 x 630 | LinkedIn asks for at least 1200 x 627: [read](https://www.linkedin.com/help/linkedin/answer/a521928) | Shown small, sometimes cut to a square. Few words |
+| X link card | 1200 x 628 | Not read | One image can serve both |
+| LinkedIn personal banner | 1584 x 396 | [Read](https://www.linkedin.com/help/linkedin/answer/a568217), under 8 MB | The photo covers the lower left, more on phones. Words right of about x 460 |
+| LinkedIn company page cover | 1512 x 256 | [Read](https://www.linkedin.com/help/linkedin/answer/a563309), PNG or JPEG, at most 3 MB | The logo sits lower left. Words to the right |
+| LinkedIn post, portrait | 1080 x 1350 | Not read | The feed shows the full 4:5 |
+| LinkedIn post, square | 1200 x 1200 | 1:1 from 360 to 4320 px: read, same page as the link preview | Nothing |
+| X header | 1500 x 500 | Not read | The photo covers the lower left, phones cut top and bottom |
+| X post image | 1600 x 900 | Not read | Keep the subject in the middle |
+| Instagram post, portrait | 1080 x 1350 | Not read | The profile grid cuts the sides. Words in the middle |
+| Instagram story or reel cover | 1080 x 1920 | Not read | Words out of the top 250 px and the bottom 340 px |
+| YouTube banner | 2560 x 1440 | [Read](https://support.google.com/youtube/answer/10456525), at most 6 MB | Safe part 1235 x 338 of 2048 x 1152, which is 1544 x 422 here |
+| YouTube thumbnail | 1280 x 720 | YouTube now recommends 3840 x 2160 with at least 640 px of width: [read](https://support.google.com/youtube/answer/72431). 1280 x 720 is above the minimum | The time covers the lower right corner |
+| Profile picture | 400 x 400 and 800 x 800 | LinkedIn page logo 400 x 400: read, same page as the cover | A circle. Keep the mark inside it |
+| Favicon and app icons | 16, 32, 48, 180, 192, 512 | Not read | Simplify the mark for 16 and 32 |
+| Article cover | 2400 x 1260 | Your own site decides | Title in one fixed band |
 
 ## How to check a size from the file
 

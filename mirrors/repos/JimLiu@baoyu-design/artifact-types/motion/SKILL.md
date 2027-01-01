@@ -91,7 +91,8 @@ A film consisting only of newly added clips or photos can serve as your first cu
 `reference/rough-cut.md` describes.
 
 1. **Decide what to ask.** Read `reference/questions.md`, `reference/their-work.md` and
-   `reference/drawing.md` together. Read `reference/voice.md` first for supplied sound, narration,
+   `reference/drawing.md` together; with no tool that shows a form, skip `drawing.md` and ask only for a
+   missing subject (`questions.md`, "Without such a tool"). Read `reference/voice.md` first for supplied sound, narration,
    recording or a script for the person to read. Resolve any refusal first. Use what the person gave
    you. If a meaningful choice remains, combine the relevant options and any candidate sources in one
    form. Skip it when the brief settles everything or the person already answered. Continue with their
@@ -108,7 +109,7 @@ A film consisting only of newly added clips or photos can serve as your first cu
    that fits the subject, start from it as `finalize.md` §1 says. Keep product screenshots intact except for details
    allowed in `motion.md` (a reel follows `sizzle.md`). **With a design system in play, read the system now, before
    writing anything,** as `design-systems.md` says. Next, once the brief and story are settled in thought
-   (`finalize.md` §1), send one batch before anything is drawn: `film/meta`, then `modules/scenes.json` carrying
+   (`finalize.md` §1), send one batch before anything is drawn: `film/meta` (an `update`), then `modules/scenes.json` carrying
    `"stage": "rough"` and `"prompt": "2"`, a few lines of `modules/base.css` and, last, `film/script`. Use short,
    distinct scene names so people can find each shot on the timeline. The film then plays, with a plain card for each
    scene to come. With a voiceover, `voice.md` says whether its clips go into this batch or follow it. **Show the page
@@ -177,7 +178,7 @@ Standalone, `reference/cli.md` does.
 | `reference/rough-cut.md` | the first batch; a scene module; any document or limit |
 | `reference/finalize.md` | making the film, brief to close |
 | `reference/paint.md` | painting a scene |
-| `reference/moves.md` | staging an action, an entrance or a camera move; changes over time and effects |
+| `reference/moves.md` | a product demo directed as one camera move with `kit.move`, or editing a `kit.move` scene; never for illustrated scenes, reels or shaders |
 | `reference/people.md` | drawing and animating an original person; `reference/people-more.md` for mobility aids, passengers, small children and poses in bed, `reference/animals.md` for an animal cast and its gaits |
 | `reference/controls.md` | while planning, when they want controls or animation keyframes, or a shot would benefit from adjustable parameters (keep those parameters editable); a rig or a `tuned.json` record |
 | `reference/motion.md` | drawing a finished scene: the craft |

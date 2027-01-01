@@ -1,6 +1,29 @@
 # Worked example: double replies at Company A
 
-Invented company, invented numbers. It shows one bug from symptom to hand-back.
+Invented company, invented numbers. First the kill test on day one, then one bug from symptom to hand-back.
+
+## Day one: cut it off and count
+
+Company A is one founder. The job posts a reply on a help desk that takes no repeat key and then charges 200 cents. The
+stand-in plays both services. This is the real output of `scripts/kill_test.py` on `scripts/naive_worker.py`:
+
+```text
+$ python3 scripts/kill_test.py --worker "python3 scripts/naive_worker.py" --no-key /messages
+Undisturbed: /charges x1, /messages x1
+  before write 1 /messages      ok
+  after  write 1 /messages      DOUBLE /messages x2 (should be 1)
+  lost   write 1 /messages      DOUBLE /messages x2 (should be 1)
+  before write 2 /charges       DOUBLE /messages x2 (should be 1)
+  after  write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+  lost   write 2 /charges       DOUBLE /charges x2 (should be 1); DOUBLE /messages x2 (should be 1)
+6 cuts, 5 went wrong.
+```
+
+What the founder reads: a retry is only safe before the first write. In 2 of the 6 places the customer pays twice. With
+the shape of `scripts/once_worker.py` (a row before each write, a key from the run, a look before a second message) the
+same six cuts give `6 cuts, 0 went wrong`. Keys alone do not
+save it: with a key on both calls the charge is safe, but five cuts still double the message, because this help desk
+ignores keys.
 
 ## Symptom
 
@@ -44,6 +67,6 @@ queue, no second post). Both failed before the fix and pass after.
 Change: keyed post and charge, new dedupe key, timeout 60 s, checkpoint after post
 Outcome tests: 8 of 8 pass
 Deploy check: worker on commit 4f2a91c, 6 env names present, none empty
-Refunds: 9 double charges listed for the finance owner (run ids attached)
-Review: platform engineering lead; security engineer for the charge change
+Refunds: 9 double charges listed for the owner to refund (run ids attached)
+Review: one independent look at the charge change, before it went live
 ```

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/customer-success-manager-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
+Mirror of `bhaweshtibrewal/customer-success-manager-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/customer-success-manager-agent` — 26 default patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 11 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,15 +61,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/customer-success-manager-agent/references/guided-trial-playbook.md`](skills/customer-success-manager-agent/references/guided-trial-playbook.md) |
-| 4 | ✓ | [`skills/customer-success-manager-agent/references/health-score.md`](skills/customer-success-manager-agent/references/health-score.md) |
-| 5 | ✓ | [`skills/customer-success-manager-agent/references/health-signals.md`](skills/customer-success-manager-agent/references/health-signals.md) |
-| 6 | ✓ | [`skills/customer-success-manager-agent/references/offers-winback-ladder.md`](skills/customer-success-manager-agent/references/offers-winback-ladder.md) |
-| 7 | ✓ | [`skills/customer-success-manager-agent/references/renewal-and-qbr.md`](skills/customer-success-manager-agent/references/renewal-and-qbr.md) |
-| 8 | ✓ | [`skills/customer-success-manager-agent/references/stop-and-expansion.md`](skills/customer-success-manager-agent/references/stop-and-expansion.md) |
-| 9 | ✓ | [`skills/customer-success-manager-agent/references/whatsapp-and-sms.md`](skills/customer-success-manager-agent/references/whatsapp-and-sms.md) |
-| 10 | ✓ | [`skills/customer-success-manager-agent/references/worked-example.md`](skills/customer-success-manager-agent/references/worked-example.md) |
-| 11 | ✓ | [`skills/customer-success-manager-agent/SKILL.md`](skills/customer-success-manager-agent/SKILL.md) |
+| 3 | ✓ | [`skills/customer-success-manager-agent/references/founder-mode.md`](skills/customer-success-manager-agent/references/founder-mode.md) |
+| 4 | ✓ | [`skills/customer-success-manager-agent/references/guided-trial-playbook.md`](skills/customer-success-manager-agent/references/guided-trial-playbook.md) |
+| 5 | ✓ | [`skills/customer-success-manager-agent/references/health-score.md`](skills/customer-success-manager-agent/references/health-score.md) |
+| 6 | ✓ | [`skills/customer-success-manager-agent/references/health-signals.md`](skills/customer-success-manager-agent/references/health-signals.md) |
+| 7 | ✓ | [`skills/customer-success-manager-agent/references/offers-winback-ladder.md`](skills/customer-success-manager-agent/references/offers-winback-ladder.md) |
+| 8 | ✓ | [`skills/customer-success-manager-agent/references/renewal-and-qbr.md`](skills/customer-success-manager-agent/references/renewal-and-qbr.md) |
+| 9 | ✓ | [`skills/customer-success-manager-agent/references/stop-and-expansion.md`](skills/customer-success-manager-agent/references/stop-and-expansion.md) |
+| 10 | ✓ | [`skills/customer-success-manager-agent/references/whatsapp-and-sms.md`](skills/customer-success-manager-agent/references/whatsapp-and-sms.md) |
+| 11 | ✓ | [`skills/customer-success-manager-agent/references/worked-example.md`](skills/customer-success-manager-agent/references/worked-example.md) |
+| 12 | ✓ | [`skills/customer-success-manager-agent/scripts/accounts.csv`](skills/customer-success-manager-agent/scripts/accounts.csv) |
+| 13 | ✓ | [`skills/customer-success-manager-agent/scripts/week.py`](skills/customer-success-manager-agent/scripts/week.py) |
+| 14 | ✓ | [`skills/customer-success-manager-agent/SKILL.md`](skills/customer-success-manager-agent/SKILL.md) |
 
 ---
 

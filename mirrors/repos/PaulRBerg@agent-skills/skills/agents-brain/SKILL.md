@@ -6,13 +6,15 @@ compatibility:
   Requires curl and a writable user cache directory. Network access populates or refreshes the official Anthropic and
   OpenAI prompting guides and the agentskills.io specification. Script authoring also requires uv and the relevant
   language tools listed in references/script-standards.md.
+metadata:
+  runtime: local
 name: agents-brain
 skill-dependencies:
   - commit
 description:
-  Maintain README.md, AGENTS.md/CLAUDE.md, skills, and repo context. Create, scaffold, or initialize AGENTS.md files and
-  project-local agent skills. Use task evidence to delete obsolete skills, merge overlapping skills, and capture
-  recurring workflows.
+  Maintain README.md, AGENTS.md/CLAUDE.md, skills, and repo context. Check for reuse when the user requests a new skill.
+  Create, scaffold, or initialize AGENTS.md files and project-local agent skills. Use task evidence to delete obsolete
+  skills, merge overlapping skills, and capture recurring workflows.
 ---
 
 # Agents Brain
@@ -32,15 +34,16 @@ silently.
 
 - `maintain [path] [target ...] [flags]`: Maintain context and apply task-backed skill lifecycle changes. Use this route
   by default for context maintenance or inspection. Read [references/maintain.md](references/maintain.md).
-- `create-skill [skill-name]`: Create a project-local skill from an explicit request. Read
-  [references/create-skill.md](references/create-skill.md). Apply its repository catalog guard before scaffolding.
-  Explicit creation does not require recurring-use evidence.
+- `create-skill [skill-name]`: Use this route whenever the user requests a new skill. Read
+  [references/create-skill.md](references/create-skill.md). Review existing skills before local scaffolding or a
+  repository catalog handoff. Explicit creation does not require recurring-use evidence.
 - `create-agents-md [path] [--root-only] [--dry-run] [--force]`: Initialize AGENTS.md files for a scope from an explicit
   request. Create the scope-root file and judge each subtree for a nested file. Read
   [references/create-agents-md.md](references/create-agents-md.md).
 
-Choose the route before discovery or writes. All routes use the prompting and STE requirements below. The maintenance
-sections govern `maintain`. Each creation reference owns its route's scope, workflow, validation, and report.
+Choose the route from the user's requested outcome before local discovery or writes. Use the selected route's repository
+checks to establish the allowed scope. All routes use the prompting and STE requirements below. The maintenance sections
+govern `maintain`. Each creation reference owns its route's scope, workflow, validation, and report.
 
 ## Git Commits
 
@@ -154,7 +157,7 @@ Read `references/create-docs.md` only when creating or regenerating context. Rea
 for skill lifecycle decisions or establishing continuous maintenance. These references support the workflow. They are
 not separate modes.
 
-For skill creation, use this skill's `references/create-skill.md` after applying the maintenance evidence gate. Follow
+For agent-initiated creation, apply the maintenance evidence gate before using `references/create-skill.md`. Follow
 applicable source-catalog lifecycle instructions when defined. Installation and skill management outside this repository
 belong to a dedicated workflow. For inspection-only or unclear intent, use `maintain --dry-run` and report the smallest
 useful planned change set.

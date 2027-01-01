@@ -1,45 +1,72 @@
 # Worked example (invented)
 
-Brief: the filled example in `brief-template.md` (time tracking for small teams).
+Company A sells bicycle bags. One founder, no editor. The question: "How do I get fewer returns?" All files are in
+`examples/shop/` of the repo.
 
-## Outline
+## 1. Three things only the founder knows
+
+| Asked | First answer | After one more question |
+|---|---|---|
+| A number of your own | "Returns went down a lot" | 66 return parcels in October, 38 in November, counted in the order list |
+| Something that failed | "The size chart did nothing" | 90 euros for a picture, returns stayed at 65 |
+| One real case | "People buy the wrong strap" | One rider sent the same bag back twice because of a wide frame |
+
+Saved as `sources/from-you.md` with the date. The carrier's price list is saved next to it.
+
+## 2. The first draft, checked
 
 ```text
-TITLE: How small teams track time without micromanaging
-DESCRIPTION: A weekly, outcome-first way for team leads to track time.
-1. The answer: track outcomes weekly by project; skip minute-level logs.
-2. Why daily logs fail for small teams (survey figure, sourced)
-3. The weekly method in four steps
-4. Two examples (labelled as illustrations)
-5. Limits: billing by the hour still needs exact logs
-6. Sources
+$ python3 ../../skills/content-writer-agent/scripts/number_check.py draft.md --sources sources/
+NOT FOUND   58%  (line 4)  change from 66 to 38 = -42.4%; 38 of 66 = 57.6%
+            you wrote: Returns fell from 66 parcels in October to 38 in November, a drop of 58%
+NOT FOUND   140  (line 8)
+            you wrote: A return parcel costs us 4.90 euros, so the change saves about 140 euros a month
+NOT FOUND   72%  (line 9)
+            you wrote: In a survey 72% of riders said that they measure their frame
+WORKED OUT  15%  (line 6)  change from 412 to 474 (and 412 of 474 = 86.9%)
+            you wrote: They grew from 412 to 474, up 15%
+OK          66  (line 3)  from-you.md:6
+OK          38  (line 3)  from-you.md:6
+OK          412  (line 6)  from-you.md:5
+OK          474  (line 6)  from-you.md:5
+OK          4.90  (line 8)  carrier-prices.txt:2
+OK          90  (line 8)  from-you.md:7
+10 figure(s) in draft.md: 3 not found, 1 worked out, 6 ok
 ```
 
-## Proof notes
+What each line led to:
 
-| Sentence | Proof |
-|---|---|
-| "The tool sends a weekly summary by project." | help page weekly-summaries, saved 2026-11-02 |
-| "Most teams in the survey track time weekly." | sources/survey-2026.txt, line 14 |
+- **58%** is what is left, not the drop. The sum gives 42%.
+- **140 euros a month** was worked out in the head: 28 parcels at 4.90 euros are 137.20. The sentence was cut to what the price
+  list says, because one month proves no monthly saving.
+- **72% of riders** came from nowhere. Cut.
 
-## Quotation check
+## 3. After the fix
 
 ```text
-$ python3 scripts/quote_check.py draft.md --sources sources/ --normalise
-ok      "most teams track time weekly, not daily"  (sources/survey-2026.txt)
-MISSING "teams that log daily lose two hours a week"
-2 quotation(s), 1 not found in sources/
+WORKED OUT  28  (line 4)  66 - 38
+            you wrote: Returns fell from 66 parcels in October to 38 in November: 28 fewer, a drop of 42%
+WORKED OUT  42%  (line 4)  change from 66 to 38
+            you wrote: Returns fell from 66 parcels in October to 38 in November: 28 fewer, a drop of 42%
+WORKED OUT  15%  (line 6)  change from 412 to 474 (and 412 of 474 = 86.9%)
+            you wrote: They grew from 412 to 474, up 15%
+OK          66  (line 3)  from-you.md:6
+OK          38  (line 3)  from-you.md:6
+OK          412  (line 6)  from-you.md:5
+OK          474  (line 6)  from-you.md:5
+OK          4.90  (line 8)  carrier-prices.txt:2
+OK          90  (line 8)  from-you.md:7
+9 figure(s) in fixed.md: 3 worked out, 6 ok
 ```
 
-The second line was a paraphrase in quote marks. It became an unquoted paraphrase with a citation. A second run
-exits 0.
+The run exits 0. Three figures are sums, so the founder reads those lines once more.
 
-## Hand-back note
+## 4. Hand-back note
 
 ```text
-Draft: drafts/time-tracking-small-teams.md
-Sources: sources/ (3 files, all saved with dates)
-Proof notes: 2 sentences, each with its proof
-Hook line: Daily timesheets tell you who typed; weekly outcomes tell you what shipped.
-Open questions: the survey figure is from one vendor survey; Fact Checker Agent to verify before publish.
+Draft: examples/shop/fixed.md
+Sources: 2, saved 2026-12-28
+Figures: 9 traced (6 in a source, 3 worked out). Quotations: none in this piece
+Hook line: We paid 90 euros for a size chart. One question worked better.
+Open questions: two months are a short time. Count December before you call it a trend.
 ```

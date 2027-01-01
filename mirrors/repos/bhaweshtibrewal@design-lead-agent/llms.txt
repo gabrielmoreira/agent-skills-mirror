@@ -1,11 +1,11 @@
 # Design Lead Agent
 
-> Design Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the look and design system of a product (tokens, components, patterns and the quality bar), turns design questions into rendered options and reviews every screen before it ships. Free under Apache-2.0.
+> Design Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the text nobody can read in dark mode, with the colour that fixes it. Finds the surface a dark theme forgot, prints the nearest colour that passes and brings a starter tokens file (light and dark, type sizes, spacing) that already does. Free under Apache-2.0.
 
 Design Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/design-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/design-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -26,6 +26,8 @@ Self-setup: on first use it reads .crew/profile.md and .crew/design-lead-agent.m
 - [design-system-document.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/design-system-document.md): reference the skill loads on demand
 - [review-checklist.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/review-checklist.md): reference the skill loads on demand
 - [house-look-defaults.md](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/references/house-look-defaults.md): reference the skill loads on demand
+- [starter-tokens.css](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/assets/starter-tokens.css): A first design system in light and dark that passes the contrast check
+- [starter-pairs.txt](https://github.com/bhaweshtibrewal/design-lead-agent/blob/main/skills/design-lead-agent/assets/starter-pairs.txt): The button and field border pairs of the starter file
 
 ## Install
 

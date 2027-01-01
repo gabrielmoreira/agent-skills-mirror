@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fern and Pot</title>
+<style>
+body{font:16px/1.5 system-ui;margin:0;padding:16px}h1{font-size:28px}section{margin:32px 0}
+.reveal{opacity:0;transition:opacity .3s}.reveal.on{opacity:1}
+.prices{display:grid;grid-template-columns:repeat(3,150px);gap:12px}.prices div{border:1px solid #bbb;padding:8px}
+.badge{width:90px;overflow:hidden;white-space:nowrap}
+.icons a{display:inline-block;width:16px;height:16px;background:#ccc;margin:2px}
+input{font-size:14px;padding:6px}
+.cookie{position:fixed;left:0;right:0;bottom:0;height:120px;background:#eee;padding:16px}
+.buy{position:absolute;top:630px;left:auto;right:16px}
+</style></head><body>
+<h1>Plants that forgive you</h1>
+<p>Three plants a month for people who forget to water. Cancel when you like.</p>
+<p class="badge">Free delivery on Tuesdays</p>
+<section class="reveal"><h2>How it works</h2><p>Pick a room, tell us how much light it gets and we send plants that live there. Each box has a card with one rule.</p></section>
+<section class="reveal"><h2>Prices</h2><div class="prices"><div>Small, 12 a month</div><div>Medium, 24 a month</div><div>Large, 36 a month</div></div></section>
+<section><h2>Order</h2><form><input name="email" placeholder="Your email"> <button type="button">Send</button></form>
+<div class="icons"><a href="/a"></a><a href="/b" aria-label="Photos"></a></div><img src="fern.jpg" alt="A fern"></section>
+<button class="buy" type="button">Start my box</button>
+<div class="cookie">We use cookies.</div>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")));
+document.querySelectorAll(".reveal").forEach((e) => io.observe(e));
+fetch("/api/stock").then((r) => r.json());
+</script></body></html>

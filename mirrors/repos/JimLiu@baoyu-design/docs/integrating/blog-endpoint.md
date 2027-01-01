@@ -138,6 +138,10 @@ Location: https://example.com/media/0b7c9a1e-6f0d-4a52-9c55-5a3f3c1d2e90.png
 Files come one after the other. A file that did not change is not sent again for an update, so keep its address working.
 `202` is taken like `201`.
 
+When a send fails after its files went up, the next one uses them. It asks for each address with `HEAD`, without the token, and
+sends the file again unless the answer is a `200` with the file's `Content-Type`. The address has to be at the host of your
+endpoint or of your media endpoint, or a public one with `https`.
+
 A framework that refuses form posts from another origin (a CSRF check) refuses this request too: it has no `Origin` header.
 Exempt this route; the token protects it. Look at your host's limit for the size of a request as well, which can be a few
 megabytes, and put what really fits into `maxBytes`.
@@ -304,13 +308,21 @@ optional. A part that is wrong is left out, and the rest counts.
 | `properties` | Which of `summary`, `category`, `featured`, `mp-slug` and `post-status` you use. The form shows only those. Without `post-status` in the list, you say that you [keep no drafts](#drafts) | The form shows all, and drafts are uncertain |
 | `update` | `none`: you take no updates, so every send makes a new post | `replace` |
 | `idempotency` | `true`: you honour [`Idempotency-Key`](#a-post-sent-twice) | `false` |
-| `fields` | What else the form asks, up to 40 fields: `[{name, label, type, required?, maxLength?, help?, choices?, newOnly?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). `newOnly: true` marks a field that counts only for a new post: an update neither shows nor sends it | No fields of your own |
+| `fields` | What else the form asks, up to 40 fields: `[{name, label, type, format?, required?, maxLength?, help?, choices?, newOnly?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). `format: "url"` marks a `text` that has to be a web address. `newOnly: true` marks a field that counts only for a new post: an update neither shows nor sends it | No fields of your own |
 
 A field of yours comes in `properties` under its `name`, in an array like every other: a text, a choice's `id`, `true` or
 `false` for a switch, the address of the uploaded file for a picture. Its name starts with a letter and has letters, digits,
 `-` and `_`, up to 40. It cannot be a name that is taken: `type`, `name`, `content`, `summary`, `category`, `featured`,
 `published`, `updated`, `url`, `uid`, `photo`, `video`, `audio`, `post-status`, `h`, `q`, `action`, `access_token`, one that
 starts with `mp-`, or a field the form has already: `title`, `digest`, `tags`, `cover`, `slug`, `publish`, `destination`.
+
+**Say what you check.** A post you refuse is refused after its files went up. What the description says is checked before: `titleMax`,
+`maxLength`, `required`, and `format: "url"` for a field like the link of the original.
+
+**Name fields as docs do**, and they fill themselves in: a doc's own properties go into the fields of the same name or label
+([what is filled in](../send.md#what-is-filled-in-for-you)). Call the link and the title of an original `source-url` and
+`source-title`: those are also taken from a line of the text such as `Original: [the title](https://…)`. A `switch` is never
+filled in.
 
 The description says how a form looks and what fits. It can ask for nothing else, and is kept for 10 minutes; **Test** asks
 again.

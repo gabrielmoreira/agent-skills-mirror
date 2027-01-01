@@ -19,7 +19,7 @@ Linux, install Hermes Agent and OMH first and run `omh setup`. The downloads
 include SHA256 checksums. The Windows installer is unsigned. See the
 [desktop guide](../apps/omh-desktop/DESKTOP.md) for setup and feature availability.
 
-**Mac builds through 0.1.25** use ad hoc signing without Apple notarization.
+**Mac builds through 0.1.27** use ad hoc signing without Apple notarization.
 macOS may block the app from opening. The release workflow requires Developer ID
 signing and Apple notarization by default for subsequent Mac releases.
 
@@ -2311,9 +2311,17 @@ switch Places, `j` / `k` or `↑` / `↓` (plus `Space` / `b`, `PageUp` /
 refresh, and `q` (or `Esc` at the top level) to return to Chat. A terminal
 under 100 columns shows a single-pane list or detail view; 100 columns or wider
 shows a split master/detail view; below `40 × 10` it refuses to open (or
-returns to Chat on resize) with a muted size notice. `Ctrl+S` lands on the most
+returns to Chat on resize) with a muted size notice. `Ctrl+S` and a bare
+`/places` land on the most
 urgent active failure/watch signal, then a waiting/review signal, then an
-unread Inbox run, otherwise the last visited Place or Bots on first open. When
+unread Inbox run, otherwise the last visited Place or Bots on first open.
+When attention is needed, the **Needs you** list opens over the tabs.
+Press Enter to go to the listed item and `0` to return. Use `/` to search,
+`e` to expand a job’s earlier runs, `c` to copy the selected path or ID and
+`t` to read an available local source transcript. A `new` marker compares
+against the last displayed snapshot without marking anything read.
+Confirm `z` to snooze a signal locally for a day and `u` to wake it.
+See the [Places screen contract](places-screen-contract.md) for details. When
 any count is positive, the info line shows one quiet chip (`watch`, `signal`,
 and unread Inbox counts with `Ctrl+S`; warning styling only when a watch needs
 action; zero/unavailable counts take no space). Navigating through Places keeps
@@ -2329,14 +2337,16 @@ is unavailable in the TUI under stock Hermes; the actions available inside
 Places (`m` to mark an eligible live Inbox run read, `n` to start a new empty
 chat when idle, with a notice naming the Inbox run, `s` to stage a reference into the composer
 without sending, `p` to promote an active verified signal with a structured
-diagnosis to a `ztd` triage ticket, `d` to dismiss an active signal locally
+diagnosis to a triage ticket on the current Kanban board, `d` to dismiss an active signal locally
 until it happens again, and `u` to mute an active signal's profile rule locally
 while keeping underlying reports readable, persisted off the render thread under
 `<OMH_HOME>/tui/places-preferences/<profile>.json`) each require an explicit
 `y` confirmation and disarm on `Esc`, resize, focus loss, selection change,
 Place switch, or a refresh that changed the item. A muted rule that hides
 something stays as one `Muted:` row at the end of Signals; `u` there takes the
-mute back. TUIs open side by side share these choices. The footer lists the
+mute back. On a `Dismissed:` row, `u` restores that occurrence. TUIs open
+side by side share these choices. Press `?` to open the shortcut list and
+`?` or Esc to return to the selected row. The footer lists the
 keys that act on the selected row, and says why when one cannot.
 
 The standalone bot board (`/bots` or `/watches`; `Space b` / `Space w` in Vim
@@ -3855,6 +3865,41 @@ delegated Claude lane on a session whose provider cannot serve it is pinned
 to the plugin. `omh model-chains show` lists it as
 `claude-subscription-directsdk-experimental (plugin)`.
 
+In chat, ask “Reconnect my Claude subscriptions and tell me how many are
+signed in.” Specify the Hermes profile if it differs from the active one.
+The agent checks that profile’s pool before suggesting a new login. The
+following commands are for agents and operators using a DirectSDK version
+that supports multiple logins.
+
+```sh
+hermes auth list claude-subscription-directsdk-experimental
+hermes auth status claude-subscription-directsdk-experimental
+hermes auth list claude-subscription-directsdk-experimental
+```
+
+A stale signed-out entry may return to rotation when `status` rechecks
+Claude Code. This check may query usage. Keep the output private. Count
+signed-in accounts separately from accounts waiting for a limit to reset.
+A single plugin entry in `omh model-chains show` can serve multiple logins.
+
+For a directory still signed out, sign in again in the same directory
+using Claude Code on your own machine. For a missing account, use a
+separate directory and add it once through the Hermes prompt. For example,
+on macOS or Linux, to add a new work account, run these commands locally
+and enter `~/.claude-work` at the second prompt.
+
+```sh
+CLAUDE_CONFIG_DIR=~/.claude-work claude auth login
+hermes auth add claude-subscription-directsdk-experimental --label work
+```
+
+A nonempty pool replaces the usual Claude Code login for this profile.
+Include the usual login in the pool if you want to keep using it.
+Recheck status and the pool, then use `/model --refresh` in the session.
+A restored login alone normally needs no restart. If updated plugin code
+still needs loading, wait for work to finish before restarting the affected
+gateway with permission. Reconnect and check the same profile again.
+
 When another provider you hold also serves Claude — a Hermes Anthropic
 login, an `ANTHROPIC_API_KEY`, a recorded `ccapi` — the automatic pin keeps
 choosing that provider, as it did before the plugin was installed: OMH does
@@ -5257,7 +5302,9 @@ chats, but not Hermes' own terminal chat (`hermes`).
   branch or a tag, worktrees and submodules), `gh pr merge` and `gh pr checkout`
   in the project's folder, and adding, removing or syncing packages with
   npm, pnpm, yarn, bun, uv, poetry or cargo, also behind `cd`, `env`, `sudo` and
-  `sh -c`. Reading a project and running its tests stay in the chat. It misses what
+  `sh -c`. Reading a project and running its tests stay in the chat. So do
+  `git push` and `omh_status`, so you can deliver a branch a worker finished and
+  read whether the PR delivery grant is on; Hermes' approvals apply. It misses what
   a script or another program writes: `python fix.py`, `python - <<EOF`, `make`, a
   formatter, `find -delete`, `xargs`, a download, a path held in a variable, and
   whatever comes after the first 50,000 characters of a command. This
@@ -5266,10 +5313,18 @@ chats, but not Hermes' own terminal chat (`hermes`).
   and on a `/goal`, `/loop` or `/heartbeat` you set. Board news, a worker's
   report, another bot, or a message that only mentions the bot or quotes something,
   or on Slack only forwards something, with or without a file, sends and changes
-  nothing, whatever the channel's history above it says: no screen,
-  no browser, no shell. The chat is not offered those tools then, and a call is
+  nothing, whatever the channel's history above it says: no screen and
+  no browser. The chat is not offered those tools then, and a call is
   refused. When OMH itself fails and cannot tell who wrote, it holds them back too;
   what you type in the app or the terminal goes on as usual.
+- **The terminal, tool search, Hindsight's reads and the skill list stay on every
+  turn**, and the lookup limit does not count them. On a turn nobody started the
+  terminal runs only a short list of local reads in the foreground, such as `ls`,
+  `cat`, `rg` and `git status`. Anything it cannot read as one of those does not
+  run, and `hindsight_retain` is refused. `tool_call` holds the tool it names to
+  the same rules.
+- A reply you write with Reply or quote in Hermes' Desktop app counts as yours.
+  The quoted lines never do.
   What a forwarded message says about its own end counts for nothing. Words Hermes
   puts below a forward in the same message are not seen as yours; send them again.
   Other platforms do not mark a forwarded message, so there it reads as your own
@@ -5283,6 +5338,15 @@ chats, but not Hermes' own terminal chat (`hermes`).
   `kanban.max_spawn` is `0`, no profile may take the card, or the chat has no board
   tools. Then every turn has all its tools, also one that a bot, a mail, a worker's
   report or a forwarded message started, as in Hermes without OMH.
+- Ask for DAG or subagent work by name (`delegate_task`, `omh_dag`, `dag-ulw`,
+  "use subagents") and that run stays in this chat, with its plan and its edits.
+  Only your own message does that: not a question about these tools, a bot, a
+  schedule or board news. It holds while children or DAG nodes are still out,
+  then ends, and your next request is a task again. "Send it to the board" ends
+  it early. It counts for that chat only. Before the chat edits or delegates in a
+  folder where a running card works, it names the card IDs and waits for your
+  go-ahead. A reply about another card does not authorize the edit. A child
+  result can continue the work only if its delegation ID belongs to this run.
 - The task has a goal, constraints, a "done when" with a command, evidence and
   known facts. The command has to fail before the work starts and to pass on the
   final commit ([the card's contract](AGENT-BOARD.md#hold-a-card-to-its-own-contract)).
@@ -5308,8 +5372,15 @@ chats, but not Hermes' own terminal chat (`hermes`).
   question, so a new block between that check and resume can still race it.
 - What one go cannot settle stays open: "keep the docs in step with the code", "get
   the site ready by Friday". It is one task on the board with a line `Stays open:`,
-  and workers come back to it, also after a restart or a day without Hermes. A
-  schedule named `omh-goals` looks at all of them every 30 minutes without a
+  and workers can come back to it after a restart. To schedule those checks,
+  set `open_goals_cron: on` beside `main_session: free` and open a personal
+  chat, or [allowlist the goals job](TURN-EVIDENCE.md#cron-policy-gate).
+  Setting it to `off` prevents new registration and preserves an existing
+  job. The chat checks for the active local job before filing an open goal,
+  turning a task into one, or proposing an Outcome. If the job is missing or
+  paused, the chat leaves the board unchanged and explains how to enable or
+  resume it. Ordinary one-time tasks do not need a schedule.
+  The `omh-goals` schedule looks at all goals every 30 minutes without a
   model and writes one line for each: started, busy, nothing to do yet, waiting
   for you, over the limit of 6 runs in 24 hours, or failed. The lines are kept
   with the schedule's runs (`hermes cron`).

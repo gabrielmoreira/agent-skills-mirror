@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 197 file(s) materialized.
+Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 198 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `sgl-project/sglang` — 26 default patterns, 12 followed patterns, 19
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 12 |
-| Files         | 197 |
+| Files         | 198 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -255,18 +255,19 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 183 | ✓ | [`python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md`](python/sglang/multimodal_gen/.agents/skills/sglang-diffusion-performance/SKILL.md) |
 | 184 | ✓ | [`python/sglang/multimodal_gen/.claude/CLAUDE.md`](python/sglang/multimodal_gen/.claude/CLAUDE.md) |
 | 185 | ✓ | [`python/sglang/multimodal_gen/AGENTS.md`](python/sglang/multimodal_gen/AGENTS.md) |
-| 186 | → | [`.claude/rules/comment-style.md`](.claude/rules/comment-style.md) |
-| 187 | → | [`.claude/rules/cookbook-first.md`](.claude/rules/cookbook-first.md) |
-| 188 | → | [`.claude/rules/forward-batch-init-new-purity.md`](.claude/rules/forward-batch-init-new-purity.md) |
-| 189 | → | [`.claude/rules/general-code-style.md`](.claude/rules/general-code-style.md) |
-| 190 | → | [`.claude/rules/kernel-benchmark.md`](.claude/rules/kernel-benchmark.md) |
-| 191 | → | [`.claude/rules/modify-component-must-read.md`](.claude/rules/modify-component-must-read.md) |
-| 192 | → | [`.claude/rules/no-dataclasses.md`](.claude/rules/no-dataclasses.md) |
-| 193 | → | [`.claude/rules/no-getattr-defensive.md`](.claude/rules/no-getattr-defensive.md) |
-| 194 | → | [`.claude/rules/prefer-sgl-eval.md`](.claude/rules/prefer-sgl-eval.md) |
-| 195 | → | [`.claude/rules/schedule-batch-out-of-place-mutation.md`](.claude/rules/schedule-batch-out-of-place-mutation.md) |
-| 196 | → | [`.claude/rules/scripted-runtime.md`](.claude/rules/scripted-runtime.md) |
-| 197 | → | [`.claude/rules/unit-test-admission.md`](.claude/rules/unit-test-admission.md) |
+| 186 | ✓ | [`tools/sglang-live-update/AGENTS.md`](tools/sglang-live-update/AGENTS.md) |
+| 187 | → | [`.claude/rules/comment-style.md`](.claude/rules/comment-style.md) |
+| 188 | → | [`.claude/rules/cookbook-first.md`](.claude/rules/cookbook-first.md) |
+| 189 | → | [`.claude/rules/forward-batch-init-new-purity.md`](.claude/rules/forward-batch-init-new-purity.md) |
+| 190 | → | [`.claude/rules/general-code-style.md`](.claude/rules/general-code-style.md) |
+| 191 | → | [`.claude/rules/kernel-benchmark.md`](.claude/rules/kernel-benchmark.md) |
+| 192 | → | [`.claude/rules/modify-component-must-read.md`](.claude/rules/modify-component-must-read.md) |
+| 193 | → | [`.claude/rules/no-dataclasses.md`](.claude/rules/no-dataclasses.md) |
+| 194 | → | [`.claude/rules/no-getattr-defensive.md`](.claude/rules/no-getattr-defensive.md) |
+| 195 | → | [`.claude/rules/prefer-sgl-eval.md`](.claude/rules/prefer-sgl-eval.md) |
+| 196 | → | [`.claude/rules/schedule-batch-out-of-place-mutation.md`](.claude/rules/schedule-batch-out-of-place-mutation.md) |
+| 197 | → | [`.claude/rules/scripted-runtime.md`](.claude/rules/scripted-runtime.md) |
+| 198 | → | [`.claude/rules/unit-test-admission.md`](.claude/rules/unit-test-admission.md) |
 
 ---
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/design-lead-agent` — 26 default patterns, 0 followed patterns, 13 file(s) materialized.
+Mirror of `bhaweshtibrewal/design-lead-agent` — 26 default patterns, 0 followed patterns, 15 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/design-lead-agent` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 13 |
+| Files         | 15 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,16 +62,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
 | 3 | ✓ | [`skills/design-lead-agent/assets/decision-page.html`](skills/design-lead-agent/assets/decision-page.html) |
-| 4 | ✓ | [`skills/design-lead-agent/references/decision-pages.md`](skills/design-lead-agent/references/decision-pages.md) |
-| 5 | ✓ | [`skills/design-lead-agent/references/design-briefs.md`](skills/design-lead-agent/references/design-briefs.md) |
-| 6 | ✓ | [`skills/design-lead-agent/references/design-debt.md`](skills/design-lead-agent/references/design-debt.md) |
-| 7 | ✓ | [`skills/design-lead-agent/references/design-system-document.md`](skills/design-lead-agent/references/design-system-document.md) |
-| 8 | ✓ | [`skills/design-lead-agent/references/house-look-defaults.md`](skills/design-lead-agent/references/house-look-defaults.md) |
-| 9 | ✓ | [`skills/design-lead-agent/references/reference-brands.md`](skills/design-lead-agent/references/reference-brands.md) |
-| 10 | ✓ | [`skills/design-lead-agent/references/review-checklist.md`](skills/design-lead-agent/references/review-checklist.md) |
-| 11 | ✓ | [`skills/design-lead-agent/references/worked-example.md`](skills/design-lead-agent/references/worked-example.md) |
-| 12 | ✓ | [`skills/design-lead-agent/scripts/contrast.py`](skills/design-lead-agent/scripts/contrast.py) |
-| 13 | ✓ | [`skills/design-lead-agent/SKILL.md`](skills/design-lead-agent/SKILL.md) |
+| 4 | ✓ | [`skills/design-lead-agent/assets/starter-pairs.txt`](skills/design-lead-agent/assets/starter-pairs.txt) |
+| 5 | ✓ | [`skills/design-lead-agent/assets/starter-tokens.css`](skills/design-lead-agent/assets/starter-tokens.css) |
+| 6 | ✓ | [`skills/design-lead-agent/references/decision-pages.md`](skills/design-lead-agent/references/decision-pages.md) |
+| 7 | ✓ | [`skills/design-lead-agent/references/design-briefs.md`](skills/design-lead-agent/references/design-briefs.md) |
+| 8 | ✓ | [`skills/design-lead-agent/references/design-debt.md`](skills/design-lead-agent/references/design-debt.md) |
+| 9 | ✓ | [`skills/design-lead-agent/references/design-system-document.md`](skills/design-lead-agent/references/design-system-document.md) |
+| 10 | ✓ | [`skills/design-lead-agent/references/house-look-defaults.md`](skills/design-lead-agent/references/house-look-defaults.md) |
+| 11 | ✓ | [`skills/design-lead-agent/references/reference-brands.md`](skills/design-lead-agent/references/reference-brands.md) |
+| 12 | ✓ | [`skills/design-lead-agent/references/review-checklist.md`](skills/design-lead-agent/references/review-checklist.md) |
+| 13 | ✓ | [`skills/design-lead-agent/references/worked-example.md`](skills/design-lead-agent/references/worked-example.md) |
+| 14 | ✓ | [`skills/design-lead-agent/scripts/contrast.py`](skills/design-lead-agent/scripts/contrast.py) |
+| 15 | ✓ | [`skills/design-lead-agent/SKILL.md`](skills/design-lead-agent/SKILL.md) |
 
 ---
 

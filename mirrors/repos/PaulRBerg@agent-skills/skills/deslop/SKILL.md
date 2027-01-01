@@ -1,6 +1,8 @@
 ---
 argument-hint: "[path ...] [--dry-run]"
 disable-model-invocation: true
+metadata:
+  runtime: local
 name: deslop
 description:
   Remove unnecessary code, files, and prose, consolidate related logic and guidance, and retire obsolete behavior with
@@ -36,8 +38,9 @@ yourself. Do not add a default approval checkpoint after planning.
 
 ## 1. Understand the Selected System
 
-Inspect authors' sources with bounded searches. Exclude dependency, build, cache, vendor, and generated directories from
-broad discovery. Follow relevant consumers and execution paths beyond the first search hit.
+Use bounded searches to inspect the authors' sources in the selected local repositories. Exclude dependency, build,
+cache, vendor, and generated directories from broad discovery. Follow relevant consumers and execution paths beyond the
+first search hit.
 
 Build a compact system map from entry points, code, tests, documentation, agent guidance, manifests, scripts, and
 configuration:
@@ -149,7 +152,17 @@ unchanged and report the exact gap while continuing independent cleanup.
 ### Tests
 
 Identify the behavior each affected test protects. Remove tautologies that cannot detect a plausible implementation
-defect. Remove obsolete implementation-only assertions when no supported requirement depends on them.
+defect. Common tautologies have these shapes:
+
+- An assertion checks the configured value of a mock or fixture.
+- The expected value comes from the code under test or a copy of its logic.
+- An assertion compares a constant, type, or literal with itself.
+- A test only restates language, framework, or dependency behavior.
+
+For a quick check, mentally break the implementation. If no plausible defect makes the test fail, the test is a
+tautology.
+
+Remove obsolete implementation-only assertions when no supported requirement depends on them.
 
 Inspect which checks each test runner invokes. If a runner repeats enforcement that its own tests already provide,
 consolidate the checks by contract and coverage. For source-text assertions, name the invariant and a plausible failure.
@@ -163,7 +176,11 @@ useful integration tests.
 
 Before deleting a test, prove that its behavior is obsolete or identify the retained test that covers it. Merge
 equivalent cases into the owning suite only while preserving distinct behavioral assertions, input cases, and
-diagnosable failures. Use coverage or a focused defect experiment when overlap remains unclear.
+diagnosable failures. Use coverage or a focused defect experiment when overlap remains unclear. Keep regression tests
+for fixed bugs unless another retained test demonstrably covers the same case.
+
+Before removing or merging tests, run the affected suites to establish a baseline. Run the same suites after the edits.
+Report the test-count delta.
 
 Never remove a failing or flaky test merely to make checks pass. Add proportionate regression coverage for meaningful
 changed behavior. Do not add tautological content tests for reversible prose edits.

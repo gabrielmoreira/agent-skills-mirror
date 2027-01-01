@@ -1,11 +1,11 @@
 # Website Strategist Agent
 
-> Website Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans a website before anyone designs it: competitor research, an expert-lens audit, a page-by-page structure with one next step per page, comparison pages in a set format, then a build spec and a simple-but-deep. Free under Apache-2.0.
+> Website Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Count the pages your rivals built, then get a one-page plan for your own site. Counts from public sitemaps which pages your rivals have and you do not, whom they compare themselves with and where they add pages now, then writes one page of plan: six lines, the finished first screen, at most five pages with a reason each and what waits. Free under Apache-2.0.
 
 Website Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,13 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [rival_pages.py](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/scripts/rival_pages.py): script the skill runs
+- [site_plan_check.py](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/scripts/site_plan_check.py): script the skill runs
+- [small-site.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/small-site.md): reference the skill loads on demand
+- [comparison-pages.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/comparison-pages.md): reference the skill loads on demand
+- [page-structure.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/page-structure.md): reference the skill loads on demand
+- [research-prompt.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/research-prompt.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/website-strategist-agent/blob/main/skills/website-strategist-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

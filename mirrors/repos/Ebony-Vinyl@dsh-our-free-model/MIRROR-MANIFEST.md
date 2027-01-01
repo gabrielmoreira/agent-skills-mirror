@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `Ebony-Vinyl/dsh-our-free-model` — 26 default patterns, 7 followed patterns, 8 file(s) materialized.
+Mirror of `Ebony-Vinyl/dsh-our-free-model` — 26 default patterns, 7 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `Ebony-Vinyl/dsh-our-free-model` — 26 default patterns, 7 followed p
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 7 |
-| Files         | 8 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,14 +65,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 
 | # | S | File |
 |---|---|------|
-| 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 2 | → | [`docs/architecture-governance/README.md`](docs/architecture-governance/README.md) |
-| 3 | → | [`docs/architecture-governance/TASK_POOL.md`](docs/architecture-governance/TASK_POOL.md) |
-| 4 | → | [`docs/local-hub/eac-capabilities.md`](docs/local-hub/eac-capabilities.md) |
-| 5 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
-| 6 | → | [`NEXT_MODEL_PROMPT.md`](NEXT_MODEL_PROMPT.md) |
-| 7 | → | [`PROJECT_STATE.md`](PROJECT_STATE.md) |
-| 8 | → | [`START_NEXT_SESSION.md`](START_NEXT_SESSION.md) |
+| 1 | ✓ | [`.agents/skills/ofm-workspace/SKILL.md`](.agents/skills/ofm-workspace/SKILL.md) |
+| 2 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 3 | ✓ | [`evals/fleet/baseline/AGENTS.md`](evals/fleet/baseline/AGENTS.md) |
+| 4 | → | [`docs/architecture-governance/README.md`](docs/architecture-governance/README.md) |
+| 5 | → | [`docs/architecture-governance/TASK_POOL.md`](docs/architecture-governance/TASK_POOL.md) |
+| 6 | → | [`docs/local-hub/eac-capabilities.md`](docs/local-hub/eac-capabilities.md) |
+| 7 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
+| 8 | → | [`NEXT_MODEL_PROMPT.md`](NEXT_MODEL_PROMPT.md) |
+| 9 | → | [`PROJECT_STATE.md`](PROJECT_STATE.md) |
+| 10 | → | [`START_NEXT_SESSION.md`](START_NEXT_SESSION.md) |
 
 ---
 

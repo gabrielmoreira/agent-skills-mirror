@@ -1,0 +1,17 @@
+# Invented site. The first block came with a CDN setting, the rest is the founder's.
+User-agent: GPTBot
+User-agent: Google-Extended
+User-agent: CCBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

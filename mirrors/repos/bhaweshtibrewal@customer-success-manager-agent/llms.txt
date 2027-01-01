@@ -1,11 +1,11 @@
 # Customer Success Manager Agent
 
-> Customer Success Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It covers onboarding, account health with a sourced green, amber and red rubric, churn risk signals, one personal note per stuck step, guided trials with mid-point and final reviews, renewal checks at points you. Free under Apache-2.0.
+> Customer Success Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know who gets a note this week and who must be left alone. Picks one note per account, keeps you from chasing anybody twice and scores health from signals you can source. A person sends every note. Free under Apache-2.0.
 
 Customer Success Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-success-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -25,6 +25,10 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [health-score.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/health-score.md): reference the skill loads on demand
 - [renewal-and-qbr.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/renewal-and-qbr.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [founder-mode.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/founder-mode.md): reference the skill loads on demand
+- [offers-winback-ladder.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/offers-winback-ladder.md): reference the skill loads on demand
+- [whatsapp-and-sms.md](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/references/whatsapp-and-sms.md): reference the skill loads on demand
+- [week.py](https://github.com/bhaweshtibrewal/customer-success-manager-agent/blob/main/skills/customer-success-manager-agent/scripts/week.py): standard-library script the skill runs
 
 ## Install
 

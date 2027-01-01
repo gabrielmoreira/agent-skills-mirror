@@ -25,4 +25,4 @@ When another team, a partner or an invited company asks for an account of its ow
 1. Check whether the product sends its own email at this moment. Never send a personal note on top of it, or on the
    same day.
 2. Add a CRM row for the new company as an owner, with "came from: <trial or account id>".
-3. Hand it to the head of sales. Sales decides whether it gets a guided trial of its own.
+3. Decide whether it gets a guided trial of its own. With a sales person, that is their call.

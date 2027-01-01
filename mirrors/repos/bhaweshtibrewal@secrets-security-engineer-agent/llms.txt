@@ -1,0 +1,37 @@
+# Secrets Security Engineer Agent
+
+> Secrets Security Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the leaked key in your repo without the scan printing the key itself. Scans for secret-shaped strings and shows only where they are, never the value. Compares two secrets by hash and prints MATCH or DIFFER. Free under Apache-2.0.
+
+Secrets Security Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/secrets-security-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.3. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/secrets-security-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [secret_gate.py](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/scripts/secret_gate.py): the standard-library gate script
+- [handling-patterns.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/references/handling-patterns.md): reference the skill loads on demand
+- [leak-response.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/references/leak-response.md): reference the skill loads on demand
+- [rule-table.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/references/rule-table.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/skills/secrets-security-engineer-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/secrets-security-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/secrets-security-engineer-agent` then `/plugin install secrets-security-engineer-agent@secrets-security-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/secrets-security-engineer-agent/blob/main/CITATION.cff): how to cite this repo

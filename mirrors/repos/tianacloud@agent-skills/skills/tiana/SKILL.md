@@ -4,7 +4,7 @@ description: 使用 Tiana Cloud 管理实例、安装 CLI、登录和恢复账�
 license: Apache-2.0
 metadata:
   author: Tiana Cloud
-  version: "1.0.50"
+  version: "1.0.51"
   source: https://github.com/tianacloud/agent-skills/tree/main/skills/tiana
 ---
 
@@ -26,6 +26,16 @@ CLI 与 Skills 各自独立比较本包的 npm 最新正式版。下面的版本
 实际发起检查命令后才记录已尝试，保留检查结果或执行错误，以及两个包的安装与核验结果。各 Tiana 技能共享这份记录；后续轮次、重复加载或切换技能复用记录，每个包失败后本会话不自动重试。上下文压缩或任务交接时保留记录，新会话重新检查。仅运行 `tiana version` 只完成第 1 步。
 
 CLI 管理检查缓存和共同的 24 小时提醒额度。按更新流程处理 `should_notify`、用户选择和安装核验；未升级时，当前 CLI 满足基线且所需技能可加载即可继续原任务。
+
+## 空间算力耗尽
+
+当 CLI 明确提示算力耗尽，或 `tiana status --json` 的 `data.quota.blocked` 为 true 且 `reason` 为 `compute` 或 `compute_and_storage` 时，暂停受影响的操作，直接向用户展示可点击的链接，例如：
+
+> 当前空间算力已耗尽。请前往 [Tiana 官网查看用量](https://console.tianacloud.com/console/usage)，确认剩余算力和下次刷新时间。补充算力或等待额度刷新后即可继续。
+
+同时超出存储额度时，提醒用户还需释放存储。保留原请求和任务信息，结果未知的写入先核实，不自动重放。
+
+如果只收到 `QUOTA_EXCEEDED` 或 `TENANT_QUOTA_EXCEEDED`，在能确认资源属于当前空间时用 `tiana status --json` 核对。查询成功也可能已受限。无法确认时请用户在官网用量页核对资源所属空间的算力和存储。仅存储超限、实例名额不足、普通 403 或套餐用完但算力包仍有余额时，不报告算力耗尽。
 
 ## 选择工作流程
 

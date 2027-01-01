@@ -12,7 +12,7 @@
 - [ ] Accent and status tokens keep the single meaning the design doc gives them.
 
 ## Contrast
-Compute contrast for the token against every surface it can sit on, in each theme. Example table:
+Run `python3 scripts/contrast.py <tokens file> --suggest`. It checks the token on every surface in each theme. For the hand-back:
 
 | Token | Theme | Surface | Ratio | Pass |
 |---|---|---|---|---|

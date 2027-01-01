@@ -1,0 +1,20 @@
+kind,where,stage,amount,unit,what,rule,source,read_on
+any,,first reply,1,work days,say when you will write again,your own promise,,
+urgent,,first reply,4,work hours,say you have it and when you write again,your own promise,,
+data-request,eu,done,1,months,do it or write why not. Two more months only if you say so inside the first,"GDPR Art. 12(3)",https://gdpr-info.eu/art-12-gdpr/,2026-12-31
+data-request,california,first reply,10,business days,confirm you have it and how you handle it,"11 CCR 7021(a), if the CCPA covers you",https://www.law.cornell.edu/regulations/california/11-CCR-7021,2026-12-31
+data-request,california,done,45,days,do it. 45 more only if you write why,"11 CCR 7021(b), if the CCPA covers you",https://www.law.cornell.edu/regulations/california/11-CCR-7021,2026-12-31
+data-request,uk,done,1,months,do it or write why not,UK data protection law as gov.uk explains it: one month at most,https://www.gov.uk/respond-data-protection-request,2026-12-31
+data-request,india,done,90,days,do it or write why not,"DPDP Rules 2025. The 18 months to get ready began on 14 November 2025, so it may not bind you yet",https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190655,2026-12-31
+do-not-sell,california,done,15,business days,stop selling or sharing their data,"11 CCR 7026(f), if the CCPA covers you",https://www.law.cornell.edu/regulations/california/11-CCR-7026,2026-12-31
+unsubscribe,us,done,10,business days,no more marketing mail to them,15 USC 7704(a)(4),https://www.law.cornell.edu/uscode/text/15/7704,2026-12-31
+data-leak,eu,done,72,hours,tell your data protection authority unless a risk to people is unlikely,GDPR Art. 33,https://gdpr-info.eu/art-33-gdpr/,2026-12-31
+data-leak,uk,done,72,hours,tell the ICO unless a risk to people is unlikely,UK GDPR as gov.uk explains it,https://www.gov.uk/government/publications/model-action-plan-for-responding-to-significant-data-breaches/model-action-plan-for-responding-to-significant-data-breaches-html,2026-12-31
+data-leak,india,done,6,hours,report it to CERT-In,"CERT-In Directions of 28 April 2022, (ii), if your company or servers are in India",https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf,2026-12-31
+withdrawal,eu,done,14,days,pay a consumer back who cancelled inside the 14 day right,EU distance selling rules,https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_en.htm,2026-12-31
+withdrawal,uk,done,14,days,pay a consumer back who cancelled an online order. For goods it runs from the day you have them back,UK distance selling rules as gov.uk explains them,https://www.gov.uk/accepting-returns-and-giving-refunds,2026-12-31
+intimate-image,us,done,48,hours,take it down with every copy,"47 USC 223a, if people post content on your site",https://www.law.cornell.edu/uscode/text/47/223a,2026-12-31
+copyright-counter-notice,us,done,14,business days,put it back between business day 10 and 14 unless the other side sued,17 USC 512,https://www.copyright.gov/512/,2026-12-31
+exploited-hole,eu,first reply,24,hours,send the early warning,"Cyber Resilience Act reporting since 11 September 2026, if it covers your product",https://digital-strategy.ec.europa.eu/en/policies/cra-reporting,2026-12-31
+exploited-hole,eu,done,72,hours,send the full notification,"Cyber Resilience Act reporting since 11 September 2026, if it covers your product",https://digital-strategy.ec.europa.eu/en/policies/cra-reporting,2026-12-31
+card-dispute,,done,7,days,send your evidence. 7 is the shortest. The date in your dashboard wins,Stripe: usually 7 to 21 days,https://docs.stripe.com/disputes/how-disputes-work,2026-12-31

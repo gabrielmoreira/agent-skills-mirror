@@ -1,0 +1,39 @@
+# Sales Enablement Manager Agent
+
+> Sales Enablement Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See after which answer your customers go silent and send a better one. Writes one sample for approval first and checks written material for customer names without consent, greetings with a personal name and unfilled placeholders. Free under Apache-2.0.
+
+Sales Enablement Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-enablement-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/sales-enablement-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [leave-behind-template.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/leave-behind-template.md): reference the skill loads on demand
+- [meeting-window.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/meeting-window.md): reference the skill loads on demand
+- [rep-interview.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/rep-interview.md): reference the skill loads on demand
+- [reply-template-library.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/reply-template-library.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [count_questions.py](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/scripts/count_questions.py): standard-library script the skill runs
+- [name_guard.py](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/skills/sales-enablement-manager-agent/scripts/name_guard.py): standard-library script the skill runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/sales-enablement-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/sales-enablement-manager-agent` then `/plugin install sales-enablement-manager-agent@sales-enablement-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/sales-enablement-manager-agent/blob/main/CITATION.cff): how to cite this repo

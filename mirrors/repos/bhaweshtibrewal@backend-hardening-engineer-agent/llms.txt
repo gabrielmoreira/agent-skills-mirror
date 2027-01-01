@@ -1,11 +1,11 @@
 # Backend Hardening Engineer Agent
 
-> Backend Hardening Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It walks a backend through twelve production hardening checks such as cache expiry, server-only keys, per-user rate limits, spend caps, object ownership, atomic writes, idempotency and safe uploads. Free under Apache-2.0.
+> Backend Hardening Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out whether one click can charge twice before a customer does. A script sends one order twice at the same moment, or ten claims for the last seat, to your own staging copy, counts the records and says PASS or FAIL. Then twelve hardening checks: cache expiry, server-only keys, spend caps, ownership, atomic writes, safe uploads, timeouts and parsers, plus untrusted input. Free under Apache-2.0.
 
 Backend Hardening Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -19,6 +19,15 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [README](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [prove.py](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/scripts/prove.py): script the skill runs
+- [checklist.py](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/scripts/checklist.py): script the skill runs
+- [checks.json](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/scripts/checks.json): script the skill runs
+- [proof-kits.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/proof-kits.md): reference the skill loads on demand
+- [fix-patterns.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/fix-patterns.md): reference the skill loads on demand
+- [production-readiness.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/production-readiness.md): reference the skill loads on demand
+- [untrusted-input-patterns.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/untrusted-input-patterns.md): reference the skill loads on demand
+- [claims-and-evidence.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/claims-and-evidence.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent/blob/main/skills/backend-hardening-engineer-agent/references/worked-example.md): reference the skill loads on demand
 
 ## Install
 

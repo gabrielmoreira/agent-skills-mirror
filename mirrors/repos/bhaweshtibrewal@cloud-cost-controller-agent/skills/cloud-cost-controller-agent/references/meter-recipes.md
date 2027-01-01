@@ -14,36 +14,35 @@ Update `used` when you look. A stale static meter is worse than none, so add a `
 
 ## command
 
-Any command that prints a number. The first number in its output is used. Commas are ignored. The command runs
-without a shell, so pipes and `$VARS` do not expand. Wrap them in a small script if you need them.
+Any command that prints one number, such as `2950` or `sent: 2,950`. Output with two numbers, a percent or `2.9k` is
+NOT READ, because picking one would be a guess. The command runs without a shell, so pipes and `$VARS` do not expand. Wrap them in a small script if you need them.
 
 ```json
 {"name": "Rows in the free database", "kind": "command", "command": ["./scripts/count_rows.sh"], "cap": 500000}
 ```
 
-The command must only read. Never point a meter at something that writes, sends or charges.
+A command runs only with `--run-commands`. Without it the meter shows the command and is NOT READ. Read a `limits.json` that you did not
+write before you add the flag. The command must only read. Never point a meter at something that writes, sends or charges.
 
-## More `command` recipes (read only)
+## Ready meters: `scripts/meters.py`
 
-Each provider's command changes over time. Check the provider docs today before you rely on one. Wrap pipes in a
-small script, since meters run without a shell.
+One number, read only. The key stays in an environment variable. An error is NOT READ, never 0.
 
-```json
-{"name": "Other CI host minutes this month", "kind": "command", "command": ["./meters/ci_minutes.sh"], "cap": null,
- "note": "script calls the CI host's usage API with a read-only token; cap from the plan page"}
-{"name": "Host deploys today", "kind": "command", "command": ["./meters/deploys_today.sh"], "cap": null,
- "note": "counts today's deployments from the host CLI list command"}
-{"name": "Email sends today", "kind": "command", "command": ["./meters/email_sends.sh"], "cap": null,
- "note": "reads the email provider's usage endpoint"}
-{"name": "AI provider spend to date (USD)", "kind": "command", "command": ["./meters/ai_spend.sh"], "cap": null,
- "note": "reads the provider's usage or cost endpoint with an admin read-only key"}
-```
+| Command | Reads | Needs | Source, read 31 Dec 2026 |
+|---|---|---|---|
+| `meters.py openrouter` | USD this UTC month for one key | `OPENROUTER_API_KEY`, the normal key | https://openrouter.ai/docs/api-reference/limits |
+| `meters.py openai` | USD this month | `OPENAI_ADMIN_KEY`, an admin key | https://developers.openai.com/api/reference/resources/organization/subresources/audit_logs/subresources/usage |
+| `meters.py anthropic` | USD this month up to yesterday | `ANTHROPIC_ADMIN_KEY`, an admin key of an organisation | https://platform.claude.com/docs/en/manage-claude/usage-cost-api |
+| `meters.py postgres` | database size in MB | `DATABASE_URL` and `psql` | your own database |
 
-The script prints one number and nothing that spends, sends or writes.
+The three provider meters were tested with invented answers in the documented shape, not with a live account. Compare the first
+number with the dashboard. Anthropic calls that endpoint its older one and has a newer one in beta.
+
+For anything else write a small script that prints one number and only reads.
 
 ## Trend
 
-Keep each run: `python3 scripts/limits_guard.py check limits.json --json > history/$(date +%F).json`. With two or more
+Keep each run: `python3 scripts/limits_guard.py check limits.json --run-commands --json > history/$(date +%F).json`. With two or more
 files, burn rate = (used now minus used at the first file) divided by days between them. Days left = (cap minus used
 now) divided by burn rate. Report it as "at this pace the cap is hit on day 23 of the window". Reset the history at
 the start of each billing window.
@@ -54,10 +53,14 @@ Adds up CI minutes this calendar month across the signed-in account's own repos 
 count, because public repos usually run free. Set `"private_only": false` if your plan counts both.
 
 - Each run counts as its length in minutes, rounded up, since per-job billing usually rounds that way.
+- GitHub Free gives 12 USD a month, not minutes (read 31 Dec 2026). At 0.006 USD for a Linux 2-core minute that is 2,000 minutes, the cap
+  to use here. Windows costs 0.010 and macOS 0.062 a minute: https://docs.github.com/en/billing/reference/actions-runner-pricing
 - It assumes one job per run. A workflow with a matrix of five jobs bills about five times what this shows. If you
   use matrices, lower the cap or treat the number as a floor.
 - Runs that were skipped or waited for approval are not counted.
-- Repos with no push in the last `active_days` (default 45) are skipped to save API calls.
+- Every private repo is asked, also one without a push for months, because a schedule there still uses minutes. Deploys: repos without a
+  push in 2 days are not asked and the line says how many.
+- No private repo visible is NOT READ, never 0.
 - Larger runners and other operating systems often bill at a multiple. Check your plan page.
 
 ## github-deployments-24h
@@ -68,7 +71,7 @@ this as a lower bound.
 
 ## github-last-run
 
-Not a count. It reports the newest run of one workflow (for example a nightly test run) and flags it when it failed
+Not a count. It reports the newest finished run of one workflow (for example a nightly test run) and flags it when it failed
 or when no run happened inside `max_age_hours`.
 
 ```json
@@ -77,5 +80,5 @@ or when no run happened inside `max_age_hours`.
 
 ## Thresholds
 
-`warn` and `alert` at the top of the file are shares of the cap. The defaults are 0.7 and 0.9. A meter with no cap shows
+`warn` and `alert` at the top of the file are shares of the cap (0.7, 70 and 70% mean the same). The defaults are 0.7 and 0.9. A meter with no cap shows
 `NO CAP` so you notice it is not protecting you yet.

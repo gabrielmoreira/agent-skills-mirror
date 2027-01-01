@@ -652,6 +652,7 @@ class Pipeline:
             "set_sha256": self._sha256(set_path) if set_path is not None else None,
             "execution": {
                 "common": self.common,
+                "symbols": self._round1_symbols(),
                 "gates": self.gates,
                 "round2_reference": self.ref,
                 "round3": self.r3,
@@ -912,12 +913,13 @@ class Pipeline:
                     "failed_param": target,
                     "per_param": per_param,
                 }
-            improvement = ((new_profit or 0) - (best_profit or 0)) if new_profit is not None else 0
-            if (
-                best_val is not None
-                and new_profit is not None
-                and new_profit >= (best_profit or float("-inf"))
-            ):
+            improvement = (
+                new_profit - (best_profit if best_profit is not None else 0)
+                if new_profit is not None
+                else 0
+            )
+            best_baseline = best_profit if best_profit is not None else float("-inf")
+            if best_val is not None and new_profit is not None and new_profit >= best_baseline:
                 values[target] = best_val
                 best_profit = new_profit
             self.learn.record_param_optimization(target, improvement)

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/finance-manager-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/finance-manager-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/finance-manager-agent` — 26 default patterns, 0 fol
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,13 +61,16 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/finance-manager-agent/references/ledger-template.csv`](skills/finance-manager-agent/references/ledger-template.csv) |
-| 4 | ✓ | [`skills/finance-manager-agent/references/ledger-template.md`](skills/finance-manager-agent/references/ledger-template.md) |
-| 5 | ✓ | [`skills/finance-manager-agent/references/usage-and-close.md`](skills/finance-manager-agent/references/usage-and-close.md) |
-| 6 | ✓ | [`skills/finance-manager-agent/references/vendor-limits-checklist.md`](skills/finance-manager-agent/references/vendor-limits-checklist.md) |
-| 7 | ✓ | [`skills/finance-manager-agent/references/worked-example.md`](skills/finance-manager-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/finance-manager-agent/scripts/ledger_check.py`](skills/finance-manager-agent/scripts/ledger_check.py) |
-| 9 | ✓ | [`skills/finance-manager-agent/SKILL.md`](skills/finance-manager-agent/SKILL.md) |
+| 3 | ✓ | [`skills/finance-manager-agent/references/get-paid.md`](skills/finance-manager-agent/references/get-paid.md) |
+| 4 | ✓ | [`skills/finance-manager-agent/references/late-payment-rates.csv`](skills/finance-manager-agent/references/late-payment-rates.csv) |
+| 5 | ✓ | [`skills/finance-manager-agent/references/ledger-template.csv`](skills/finance-manager-agent/references/ledger-template.csv) |
+| 6 | ✓ | [`skills/finance-manager-agent/references/ledger-template.md`](skills/finance-manager-agent/references/ledger-template.md) |
+| 7 | ✓ | [`skills/finance-manager-agent/references/usage-and-close.md`](skills/finance-manager-agent/references/usage-and-close.md) |
+| 8 | ✓ | [`skills/finance-manager-agent/references/vendor-limits-checklist.md`](skills/finance-manager-agent/references/vendor-limits-checklist.md) |
+| 9 | ✓ | [`skills/finance-manager-agent/references/worked-example.md`](skills/finance-manager-agent/references/worked-example.md) |
+| 10 | ✓ | [`skills/finance-manager-agent/scripts/ledger_check.py`](skills/finance-manager-agent/scripts/ledger_check.py) |
+| 11 | ✓ | [`skills/finance-manager-agent/scripts/who_owes_me.py`](skills/finance-manager-agent/scripts/who_owes_me.py) |
+| 12 | ✓ | [`skills/finance-manager-agent/SKILL.md`](skills/finance-manager-agent/SKILL.md) |
 
 ---
 

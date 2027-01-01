@@ -69,6 +69,7 @@
 | [`20261201`](./sessions/20261201-launcher-tuning-ui-report.md) | **给「参数调优中心」加旋钮**（图片 token / Router 级参数）+ 9 个真 bug | **参数先分清「preset / Router / 客户端」三层生效范围**；Router 级参数写 ini 静默无效；改 .bat 要按字节（EOL/续行符/单次出现/注释标记全断言）；「写文件 ≠ 改了状态」 | 给界面加新参数、写启动器生成器、参数生效位置搞不清 |
 | [`20261204`](./sessions/20261204-longctx-oom-commit-report.md) | **长会话 OOM 归因：主机提交（commit）不是显存**（专题报告体） | **`ggml_cuda_copy_tensor_n` + `-1073740791` ⇒ 查提交**；默认 `--cache-ram 8192` + `--ctx-checkpoints 32×68 ≈ 10.1 GiB` 远超实际余量（2.2 GiB）；`1024/8 = 1.55 GiB` 够用且不掉速；`--cache-ram 0` 会丢前缀缓存 | 长会话跑几小时就崩、显存还有却 OOM、要给视觉/长上下文模型定 `cache-ram` |
 | [`20261205`](./sessions/20261205-qwen4-35b-a3b-tuning-report.md) | **Qwen4-35B-A3B（qwen4exp）落地 + 新架构接入流程**（专题报告体） | **shard 2 是 engram（`per_layer_token_embd`），不是第二个模型**；CLI `--load-mode` 压过所有段；`[*] n-gpu-layers` 杀死 `--fit`；邻居 profile 是新架构所有怪现象的起点；262K/ncmoe34/MTP2 = **60.2 t/s / 13.2 GB / 提交 33 GiB** | 接新架构模型、Qwen4 参数、生成器改参数 |
+| [`20261231`](./sessions/20261231-qwen4-100tps-sprint-report.md) | **Qwen4-35B UD3.5 100 t/s 冲刺：13 态全实测 + 冠军配置**（专题报告体） | **冠军 n32+MTP4+t24 = 100.7@8K（单针）/ 92.1@45K / 85.6@190K（vs 长会话 ~60 为 +43%）**；moe-cache 四重死刑（-49%/-58%）；engram Q8_0 锁定（Q5 engram -29%@45K、Q5 全家桶 19 t/s）；preset→ini 覆盖机制；HDD 直跑模型 IO 假死 | Qwen4 提速、长会话衰减、engram 精度选择、ini 被同步覆盖 |
 
 > 原始数据（Q6 批次）：[`_q6_results.json`](./sessions/_q6_results.json)（18 条实测记录）
 > ＋[`_q6_metadata.json`](./sessions/_q6_metadata.json)（GGUF 元数据基线；入库时脱敏的**快照**）—— 由
@@ -84,7 +85,7 @@
 | [`mtp-head-grafting.md`](./guides/mtp-head-grafting.md) | 给**没有 MTP head 的微调模型**嫁接官方 head | 实测 **+34.6% 解码**（64.28 → 86.51 t/s，acceptance 0.736）；四个陷阱；**显存代价 = 权重字节 × 3** |
 | [`20260913-moe-offload-community-research.md`](./guides/20260913-moe-offload-community-research.md) | MoE 卸载的**社区现状**调研 | 社区**无最优共识、无可用自动脚本**；但有两个可直接抄的杠杆（`-ub 2048`、`--load-mode none`） |
 | [`qwen38-gsqrco-27b-tuning.md`](./guides/qwen38-gsqrco-27b-tuning.md) | **GSQ-RCO 非均匀量化 + 内置 MTP** 的 16GB 实机调优档案（Qwen3.8-27B） | **CPU 参与断崖**：dense+MTP 下卸 3 层 CPU = -48%（与 MoE 完全相反）；MTP@45K +31.5%/代价 1,536 MiB；GSQ-RCO IQ3_S 任务无损 |
-| [`qwen4-35b-a3b-tuning.md`](./guides/qwen4-35b-a3b-tuning.md) | **Qwen4-35B-A3B（qwen4exp）** 16GB 实机档案：engram、内嵌 MTP、262K | **engram 是 shard 2（10.73 GiB），必须 mmap+lazy+`-ot per_layer_token_embd=CPU`**；262K/ncmoe34/MTP2 = 60.2 t/s、686 prefill、13.2 GB、提交 33 GiB；**n-max≥2 必须 parallel 1（#33673）** |
+| [`qwen4-35b-a3b-tuning.md`](./guides/qwen4-35b-a3b-tuning.md) | **Qwen4-35B-A3B（qwen4exp）** 16GB 实机档案：engram、内嵌 MTP、262K | **engram 是 shard 2（10.73 GiB），必须 mmap+lazy+`-ot per_layer_token_embd=CPU`**；**12-31 冠军 n32+MTP4+t24 = 92.1@45K / 85.6@190K / 100.7@8K（单针）**（12-05 历史锚点 n34/MTP2 = 60.2-72.6）；moe-cache 四重死刑；engram Q8_0 锁定（§3.7）；**n-max≥2 必须 parallel 1（#33673）** |
 | [`version-upgrade-and-vram-budget.md`](./guides/version-upgrade-and-vram-budget.md) | **换 build / 换驱动 / 想开专家缓存**时的判定与验收 | **先量余量再谈参数**：`will leave X >= 2129 MiB` 里 `X−2129` 就是真实富余；<200 MiB = 红线，什么都别加；升级只换二进制、一次只动一个变量 |
 
 ---
@@ -147,6 +148,8 @@
 | [`scripts/commit_probe.py`](../scripts/commit_probe.py) | **主机提交（commit）探针**（纯 stdlib、只读）：打印提交账本（物理 / 页面文件 / 上限 / 已用 / 余量）+ 各 `llama-server` 私有提交（psapi `PrivateUsage`）；`--budget --cache-ram N --ctx-checkpoints N` 直接判配置能不能活；`--sample SECONDS` 抓长会话期间的提交峰值；`--json` 给面板。**长会话 OOM 的第一件工具** |
 | [`scripts/qwen4-tuning/moecache_ab.py`](../scripts/qwen4-tuning/moecache_ab.py) | **`--moe-cache-mib` A/B 探针**（纯 stdlib）：同一 prompt、只改缓存大小，逐轮记录 decode / prefill / 显存峰值；`--configs c0:0,c3000:3000` 可自定义站点，**逆序再跑一遍**以剥离顺序效应。Qwen4 16GB 实测 −14%~−30% decode 就是它出的 |
 | [`scripts/qwen4-tuning/moecache-ab-2026-12-05.json`](../scripts/qwen4-tuning/moecache-ab-2026-12-05.json) | 上面那次的原始数据（两轮逆序、6 个点，路径已占位符化） |
+| [`scripts/qwen4-tuning/decode_sweep.py`](../scripts/qwen4-tuning/decode_sweep.py) | **多状态 decode 扫描驱动**（纯 stdlib）：状态表 JSON 参数化（n-cpu-moe / MTP n-max / threads / moe-cache / engram 分片），ini 改写 + Router 重启 + 45K/190K 同语料探针 + jsonl 台账；12-31 的 13 态冲刺就是它出的 |
+| [`scripts/qwen4-tuning/sweep_results_20261231.json`](../scripts/qwen4-tuning/sweep_results_20261231.json) | 12-31 冲刺 13 态原始数据快照（路径已占位符化） |
 | [`scripts/tests/test_scan_shards.py`](../scripts/tests/test_scan_shards.py) | **分片识别 + profile 解析闸门**：`-00002-of-00002.gguf` 必须只算 shard、不能变成第二个模型；`arch` 硬门必须挡掉同族不同架构的 profile；bundle 里的 profile 在没有本地副本时也必须可读 |
 | [`scripts/auth_diag_proxy.py`](../scripts/auth_diag_proxy.py) | **401 来源定位**（纯 stdlib）：`--scan` 回放日志里的 unauthorized 时间线；`--port` 起反向代理，401 打印来源 IP / 归属（本机 / 局域网 / 外网）/ UA / key 指纹对比，退出时按来源汇总。路径全可覆盖：`--root` / `--key-file` / `--log-file` |
 | [`scripts/rotate_api_key.py`](../scripts/rotate_api_key.py) | **API key 轮换 / 体检**：`--show` 看来源、`--check` 只扫描（有 live 字面量返回 1，并报「继承 ACL 未收紧」「env 与文件不一致」）、`--harden` 只修权限、`--scope all` 连 history 副本一起清；写盘后用 `icacls` 去继承到「本人 + SYSTEM」（Windows 上 `chmod 0600` 是空操作）；`--launcher-dir` / `--root` / `--key-file` / `--no-regen` 全部可覆盖 |
@@ -325,7 +328,8 @@
 - 只对维护者本机/本项目开发有意义 ⇒ **留在本地**，连公开仓库也不进
 
 **两副本（公开仓库 payload ↔ `.agents`）应当逐字节一致。** 新增文档一律用占位符
-（`<llama-cpp-dir>` / `<models-dir>` / `C:\llama.cpp` / `C:\models\chat`），
+（`<llama-cpp-dir>` / `<models-dir>` / `C:\llama.cpp` / `C:\models\chat`；2026-12-31 增登记
+`<models-hdd>`（机械盘仓库根）/ `<plugin-repo>`（插件仓库根）），
 **不得写入本机绝对路径**。
 
 > ⚠️ **不存在「推送时脱敏」环节。** 载荷文件**在写入时就用占位符成型**（唯一版本），

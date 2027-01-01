@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/agent-fleet-dispatcher-agent` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `bhaweshtibrewal/agent-fleet-dispatcher-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/agent-fleet-dispatcher-agent` — 26 default patterns
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 9 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,8 +65,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/agent-fleet-dispatcher-agent/references/research-mode.md`](skills/agent-fleet-dispatcher-agent/references/research-mode.md) |
 | 5 | ✓ | [`skills/agent-fleet-dispatcher-agent/references/running-the-fleet.md`](skills/agent-fleet-dispatcher-agent/references/running-the-fleet.md) |
 | 6 | ✓ | [`skills/agent-fleet-dispatcher-agent/references/worked-example.md`](skills/agent-fleet-dispatcher-agent/references/worked-example.md) |
-| 7 | ✓ | [`skills/agent-fleet-dispatcher-agent/scripts/plan_check.py`](skills/agent-fleet-dispatcher-agent/scripts/plan_check.py) |
-| 8 | ✓ | [`skills/agent-fleet-dispatcher-agent/SKILL.md`](skills/agent-fleet-dispatcher-agent/SKILL.md) |
+| 7 | ✓ | [`skills/agent-fleet-dispatcher-agent/scripts/land_check.py`](skills/agent-fleet-dispatcher-agent/scripts/land_check.py) |
+| 8 | ✓ | [`skills/agent-fleet-dispatcher-agent/scripts/plan_check.py`](skills/agent-fleet-dispatcher-agent/scripts/plan_check.py) |
+| 9 | ✓ | [`skills/agent-fleet-dispatcher-agent/SKILL.md`](skills/agent-fleet-dispatcher-agent/SKILL.md) |
 
 ---
 

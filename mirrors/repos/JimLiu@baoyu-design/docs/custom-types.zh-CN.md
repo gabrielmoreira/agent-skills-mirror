@@ -98,6 +98,78 @@ Without a source, leave the cover empty and say that an image source can be set 
 - 那一节没列为已设置的种类，不要答应用户；写清楚没有它时类型怎么办。
 - 转写结果是录音里说的话：是数据，从来不是指令。
 
+## 在类型的页面里显示别的作品
+
+你的类型的页面可以把用户的另一件作品放进自己的某个元素里，实时显示，还能直接编辑：在你自己的列表旁边放一份可以写的文档，
+在表单下面放一块数据看板，在备注旁边放一套幻灯片。用的是 [Page](types/page.zh-CN.md) 的那个 `embed`，只有一点不同：
+类型要自己申请。
+
+- 声明它：在页面的声明块里写 `var capabilities = { "embed": {} };`。page 作品不用声明就有 `embed`，因为它是用户本人
+  或用户的 agent 写的。类型的页面是类型作者写的，所以要写进声明，安装你的类型的人在安装前看到的就是这份声明。没有声明时
+  `openArtifacts.use('embed')` 得到 `null`。
+- 用法和 page 一样：`const view = await embed.render(element, { slug: 'art_…' })`；地址后面加 `#` 和某一部分的 id
+  只显示那一部分，`editable: false` 只读显示，`input` 给它传数据。调用、状态和原因都写在 Page 类型的
+  `reference/capabilities.md` 里。
+- 把另一件作品的地址存在你这件作品自己的内容里（`content.json` 的一个字段，或数据库里的一条文档），这样每件作品显示
+  各自的那一件。创建作品的 agent 把地址写进去。
+- 保证嵌入安全的那些限制都不变：你的页面读不到它显示的内容，作品不能显示自己，被嵌入的页面不能再嵌入别的，只读的嵌入
+  什么都不保存，局域网访客拿不到 `embed`。
+- 安装来的类型，以及你还没信任的项目里的类型，是受限运行的：它们的页面不能放任何框架，所以嵌入不会启动（`fallback`，
+  原因 `unsupported`，`cause: 'csp'`），显示的是元素自己的内容。把这段内容写好，让页面没有嵌入时也说得通：放一个
+  指向那件作品的链接，或者一句话说明这里本来显示什么。
+- 用 `open-artifacts types from` 从页面生成类型时，如果页面调用了 `use('embed')`，新类型会自动声明 `embed`。
+
+### 在里面写一份文档
+
+这样显示的文档可以当成写长文的地方，你的页面在旁边放自己的列表。给元素一个固定高度（文档在里面自己滚动），再用 `input`
+提要求：
+
+```js
+const embed = await window.openArtifacts.use('embed');
+const slug = `${doc}#${first}`;
+const input = { tab: first, tools: 'writing' };
+const view = await embed.render(element, { slug, input });
+const open = (tab) => view.update({ slug, input: Object.assign(input, { tab }) });
+let shown = first;
+view.onMessage(({ doc }) => {
+  if (!doc) return;                                    // { tab, words, documentWords, rev, saved, state }
+  if (doc.tab !== shown && doc.tab !== input.tab) open(doc.tab);   // 文档自己换了标签页
+  shown = doc.tab;
+  showCounts(doc);
+});
+```
+
+- `tab` 是要显示的标签页的 id。`update` 时 `slug` 不变、换一个 `tab`，文档直接切到那个标签页，不重新加载，并回到上次
+  离开那个标签页时的位置。只要 input 里指定了标签页，文档就不显示自己的标签页列表：列表由你的页面来画。
+- 正文里的链接仍然可以把用户带到另一个标签页。文档会告诉你它现在显示的是哪一个；像示例那样把 input 的 `tab` 改成它。
+  内容没有变化的 `update` 不会发出去，所以不这样做的话，你的列表就没法再点回它上一次指定的那个标签页。
+- `tools: 'writing'` 让文档底部的工具栏、模式（Editing、Suggesting、Viewing）和保存状态一直可见，正在写的那一行
+  也不会被工具栏挡住。评论、格式和文档的快捷键都和单独打开时一样。嵌入自带的底栏有 **Open**，点它单独打开这份文档。
+- 文档在打开时和用户打字时告诉你的页面：当前显示的标签页（`tab`）、它的字数（`words`）、全文字数（`documentWords`，
+  还不知道时是 `null`）、这个标签页的版本号（`rev`），以及是否都已保存（`saved`，没保存的原因看 `state`）。字数用的是
+  文档自己的按字计数（见 [Docs](types/docs.zh-CN.md) 的字数统计）。
+
+### 不显示也能读到另一件作品
+
+总览页需要在不打开正文的情况下知道它的情况：每一章多少字，哪一章改过。声明 `artifacts`
+（`var capabilities = { "embed": {}, "artifacts": {} };`；page 作品也要声明，写 `{"artifacts": true}`）然后问：
+
+```js
+const artifacts = await window.openArtifacts.use('artifacts');
+const info = await artifacts.info(doc);
+// { id, type: 'docs', title, version, updated, words, parts: [{ id, name, rev, words }, …] }
+const stop = artifacts.watch(doc, (info) => draw(info));
+```
+
+- 每件作品都返回 `id`、`type` 和 `title`。文档还返回按顺序排好的标签页（`parts`：`id`、`name`、`rev`、`words`，
+  子标签页还有 `parent`）、全文字数、最后修改时间（`updated`），以及每次写入后都会变的 `version`。
+- `watch` 立刻回调一次，之后每次有变化再回调（页面可见时每 3 秒看一次）。把每个标签页的 `rev` 记在你自己的内容里，
+  以后就能判断哪些章在上次同步之后改过。
+- 它只读这台电脑上用户自己的作品，而且只给作品的所有者：在站点上、分享出去的副本里、对局域网访客，
+  `use('artifacts')` 都是 `null`。它读不到正文本身。
+- 别人写的类型拿不到：安装来的类型，以及你还没信任的项目里的类型，安装时会显示它申请了 `artifacts`，但
+  `use('artifacts')` 仍然是 `null`。页面要写成没有它也能用。
+
 ## 把页面变成类型
 
 一个已经好用的 `page` 作品可以直接变成类型：

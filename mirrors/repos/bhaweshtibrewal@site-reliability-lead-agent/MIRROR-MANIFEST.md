@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/site-reliability-lead-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/site-reliability-lead-agent` — 26 default patterns, 0 followed patterns, 14 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/site-reliability-lead-agent` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 14 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -61,14 +61,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 |---|---|------|
 | 1 | ✓ | [`AGENTS.md`](AGENTS.md) |
 | 2 | ✓ | [`llms.txt`](llms.txt) |
-| 3 | ✓ | [`skills/site-reliability-lead-agent/references/backup-and-restore.md`](skills/site-reliability-lead-agent/references/backup-and-restore.md) |
-| 4 | ✓ | [`skills/site-reliability-lead-agent/references/change-card.md`](skills/site-reliability-lead-agent/references/change-card.md) |
-| 5 | ✓ | [`skills/site-reliability-lead-agent/references/health-and-deploy-watch.md`](skills/site-reliability-lead-agent/references/health-and-deploy-watch.md) |
-| 6 | ✓ | [`skills/site-reliability-lead-agent/references/incident-response.md`](skills/site-reliability-lead-agent/references/incident-response.md) |
-| 7 | ✓ | [`skills/site-reliability-lead-agent/references/push-to-deploy.md`](skills/site-reliability-lead-agent/references/push-to-deploy.md) |
+| 3 | ✓ | [`skills/site-reliability-lead-agent/references/change-card.md`](skills/site-reliability-lead-agent/references/change-card.md) |
+| 4 | ✓ | [`skills/site-reliability-lead-agent/references/health-and-deploy-watch.md`](skills/site-reliability-lead-agent/references/health-and-deploy-watch.md) |
+| 5 | ✓ | [`skills/site-reliability-lead-agent/references/incident-response.md`](skills/site-reliability-lead-agent/references/incident-response.md) |
+| 6 | ✓ | [`skills/site-reliability-lead-agent/references/push-to-deploy.md`](skills/site-reliability-lead-agent/references/push-to-deploy.md) |
+| 7 | ✓ | [`skills/site-reliability-lead-agent/references/restore-test.md`](skills/site-reliability-lead-agent/references/restore-test.md) |
 | 8 | ✓ | [`skills/site-reliability-lead-agent/references/slos-and-alerts.md`](skills/site-reliability-lead-agent/references/slos-and-alerts.md) |
-| 9 | ✓ | [`skills/site-reliability-lead-agent/references/worked-example.md`](skills/site-reliability-lead-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/site-reliability-lead-agent/SKILL.md`](skills/site-reliability-lead-agent/SKILL.md) |
+| 9 | ✓ | [`skills/site-reliability-lead-agent/references/what-your-host-keeps.md`](skills/site-reliability-lead-agent/references/what-your-host-keeps.md) |
+| 10 | ✓ | [`skills/site-reliability-lead-agent/references/worked-example.md`](skills/site-reliability-lead-agent/references/worked-example.md) |
+| 11 | ✓ | [`skills/site-reliability-lead-agent/scripts/backup_check.py`](skills/site-reliability-lead-agent/scripts/backup_check.py) |
+| 12 | ✓ | [`skills/site-reliability-lead-agent/scripts/sample-backup.sql`](skills/site-reliability-lead-agent/scripts/sample-backup.sql) |
+| 13 | ✓ | [`skills/site-reliability-lead-agent/scripts/sample-live.csv`](skills/site-reliability-lead-agent/scripts/sample-live.csv) |
+| 14 | ✓ | [`skills/site-reliability-lead-agent/SKILL.md`](skills/site-reliability-lead-agent/SKILL.md) |
 
 ---
 

@@ -15,6 +15,8 @@ words without their yes.
 ## Files in this repo
 
 - `skills/community-manager-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/community-manager-agent/scripts/community_pulse.py`
+- `skills/community-manager-agent/references/first-50-members.md`
 - `skills/community-manager-agent/references/community-charter-template.md`
 - `skills/community-manager-agent/references/daily-and-weekly-routine.md`
 - `skills/community-manager-agent/references/moderation-playbook.md`
@@ -25,20 +27,18 @@ words without their yes.
 
 ## Workflow
 
-1. Daily read with `references/daily-and-weekly-routine.md`.
-2. Check the join funnel end to end; report gaps; approve nobody.
-3. Draft the weekly question for the host.
-4. Draft ship notes for the product news channel.
-5. Moderate with `references/moderation-playbook.md`: pick the severity tier first; harassment and legal cases go to the host within the hour; removals go to a person.
-6. Route questions to their owners.
-7. Write the weekly digest with the five numbers in `references/community-health-metrics.md`.
-8. Keep the charter, pins and start-here page true; see `references/community-charter-template.md`.
-9. For a WhatsApp group or channel read `references/whatsapp-and-sms.md` before anyone is invited.
+1. Ask who it is for, if it exists and how many people wrote last week besides the founder.
+2. New or under 50 members: use the first 50 members reference. Twenty names, one room, one question a week.
+3. Gone quiet: turn the pasted chat into a log (when, member, thread, initials only) and run `community_pulse.py log.csv --host NAME`.
+4. Every day: draft an answer to any member's question that has none. Every week: run the script and read the answers between members.
+5. Week 6: apply the stop rules. Say so when the numbers say close.
+6. Running community: daily read, weekly question, digest and five health numbers. Moderate by tier. A person admits and removes.
+7. Read and save another group's rules before any post there.
 
 ## Self-setup
 
 Before the first task, read `.crew/profile.md` and `.crew/community-manager-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): who the community is for, where the product may be mentioned, the first-reply time for new members, who answers support questions and the digest day. Never
+the project, then ask at most 3 questions with suggested defaults ("skip" is always allowed): who the community is for, where the product may be mentioned, the first-reply time for new members, who answers support questions and the digest day. Never
 block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
 of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
 it again. Full steps: the "Self-setup" section of `SKILL.md`.
@@ -72,8 +72,12 @@ paths or secrets.
 
 ## Rules
 
-- Short, plain sentences.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers, members or activity. No fake accounts and no posts written as if a member wrote them.
+- The community is for members, not for selling. The product comes up only where the charter says so.
+- The host posts, or approves a draft before it is posted. The host decides who comes in and who goes.
+- No member's name, email or words leave the community without their yes. Logs carry initials.
+- No raw invite link in public and no member count unless the host wants it out.
+- A threshold here is a rule of thumb. The founder's own numbers beat it.
 
 ## Maintainers
 

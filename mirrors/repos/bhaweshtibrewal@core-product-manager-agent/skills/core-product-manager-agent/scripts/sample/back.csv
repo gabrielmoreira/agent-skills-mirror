@@ -1,0 +1,20 @@
+Client,E-mail,Phone,Balance,Since,Notes
+Plain Control,h01@example.com,5550100,10.00,20/05/2026,plain
+"Anna ""Ann"" Lee, Ltd",h02@example.com,5550100,10.00,20/05/2026,plain
+Test Row,h03@example.com,5550100,10.00,20/05/2026,"first line
+second line"
+Zoë Müller 北京 محمد,h04@example.com,5550100,10.00,20/05/2026,plain
+{name of row 05},h05@example.com,5550100,10.00,20/05/2026,plain
+Test Row,h07@example.com,5550123,10.00,20/05/2026,plain
+Test Row,h08@example.com,5550100,10.00,20/05/2026,1234567812345678987
+Test Row,h09@example.com,5550100,1234.50,20/05/2026,plain
+Test Row,h10@example.com,5550100,,20/05/2026,plain
+Test Row,h11@example.com,5550100,10.00,04/03/2026,plain
+Test Row,h12@example.com,5550100,10.00,29/02/2028,plain
+=1+1,h13@example.com,5550100,10.00,20/05/2026,plain
+Test Row,h14@example.com,5550100,10.00,20/05/2026,@home and -5 degrees
+Test Row,h15@example.com,5550100,10.00,20/05/2026,5 & 6
+Tom Space,h16@example.com,5550100,10.00,20/05/2026,plain
+Test Row,h17@example.com,5550100,10.00,20/05/2026,long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long 
+O'Brien,h18@example.com,5550100,10.00,20/05/2026,plain
+Same Person,h19@example.com,5550100,10.00,20/05/2026,plain

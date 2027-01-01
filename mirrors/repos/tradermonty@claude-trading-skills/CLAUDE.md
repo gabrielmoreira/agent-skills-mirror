@@ -239,6 +239,8 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 
 | Skill | FMP API | FINVIZ Elite | Alpaca | Notes |
 |-------|---------|--------------|--------|-------|
+| **AI Judgment Backtester** | ❌ Not used | ❌ Not used | ❌ Not used | Offline comparison of recorded decisions and subsequent execution observations |
+| **AI Trade Opportunity Ranker** | ❌ Not used | ❌ Not used | ❌ Not used | Offline replay by default. Optional Jev inference uses TYPESAFE_API_KEY only with --jev |
 | **Backtest Expert** | ❌ Not used | ❌ Not used | ❌ Not used | User provides strategy parameters |
 | **Blind Backtest Replication** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Frozen study plan, reviewer and author files, submission records |
 | **Breadth Chart Analyst** | ❌ Not used | ❌ Not used | ❌ Not used | Chart screenshot input |
@@ -249,7 +251,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Contrarian Setup Gate** | ❌ Not used | ❌ Not used | ❌ Not used | Reads the three upstream contrarian-pipeline report JSONs; works offline |
 | **Cross-Sectional Edge Miner** | ❌ Not used | ❌ Not used | ❌ Not used | Checked research_panel 1.0 snapshot with market close and market capitalization |
 | **Crypto Regime Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Free public API, no key; universe, price history, BTC dominance; Public futures endpoint for perp funding; component skipped if unreachable; Offline snapshot path (--input-json); schema in references |
-| **Data Quality Checker** | ❌ Not used | ❌ Not used | ❌ Not used | Local markdown validation; works offline; Research panel manifest and CSV structural checks; no network, no provider verification |
+| **Data Quality Checker** | ❌ Not used | ❌ Not used | ❌ Not used | Local Markdown validation, structural checks and cross-provider comparisons of research panel files. No network access or direct provider verification. |
 | **Dividend Growth Pullback Screener** | ✅ Required | 🟡 Optional (Recommended) | ❌ Not used | Financial Modeling Prep API; FMP-only mode needs a plan that includes the stock screener, otherwise use FINVIZ |
 | **Dividend Growth Ranker** | ❌ Not used | ❌ Not used | ❌ Not used | Dated universe, split-consistent prices, and regular-dividend events in a local JSON snapshot; Deterministic standard-library Python engine; no network or API key required; Optional external FMP MCP acquisition for snapshot preparation; the engine does not call the provider |
 | **Downtrend Duration Analyzer** | ✅ Required | ❌ Not used | ❌ Not used | FMP stock universe and historical prices; the company screener needs a paid FMP plan (HTTP 402/403 on a Basic key) |
@@ -275,8 +277,10 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Finviz Screener** | ❌ Not used | 🟡 Optional | ❌ Not used | FINVIZ Elite API |
 | **Forward Test Designer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Forward test design with effect, spread, signal frequency and clustering, and recorded signals for a review |
 | **Futures Position Sizer** | ❌ Not used | ❌ Not used | ❌ Not used | Pure calculation; consumes contrarian-setup-gate's READY_FOR_PLAN report or explicit direction/entry/stop flags; works offline |
+| **Genetic Strategy Search** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library and Strategy Signal Library for planning; Signal study, permitted conditions, costs, date ranges, seeds and search limits |
 | **IBD Distribution Day Monitor** | ✅ Required | ❌ Not used | ❌ Not used | Financial Modeling Prep API; SPY works on a Basic key, but QQQ history can be refused (HTTP 402/403) and needs a paid FMP plan |
 | **Institutional Flow Tracker** | ✅ Required | ❌ Not used | ❌ Not used | Financial Modeling Prep API; 13F institutional-ownership data needs a paid FMP plan and is empty on a Basic key |
+| **Intraday Market State Builder** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Ordered watchlist, session schedule, cutoff and timestamped observations |
 | **Japan Trader Tax Guide** | ❌ Not used | ❌ Not used | ❌ Not used | Educational Japan tax workflow guidance; no API key required |
 | **Kanchi Dividend Review Monitor** | 🟡 Optional (Recommended) | ❌ Not used | ❌ Not used | Dividend / price monitoring via FMP |
 | **Kanchi Dividend SOP** | 🟡 Optional (Recommended) | ❌ Not used | ❌ Not used | US dividend stock data via FMP |
@@ -293,12 +297,15 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **PEAD Screener** | ✅ Required | ❌ Not used | ❌ Not used | Financial Modeling Prep API |
 | **Pair Trade Screener** | ✅ Required | ❌ Not used | ❌ Not used | Financial Modeling Prep API |
 | **Parabolic Short Trade Planner** | ✅ Required | ❌ Not used | 🟡 Optional | Financial Modeling Prep API; some symbol quote and history requests are refused on a Basic key (HTTP 402/403), so a paid FMP plan may be needed |
+| **Portfolio Complement Search** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library with strategy-portfolio-analyzer installed alongside this skill; Base portfolio, dated net series, candidate pool, funding rules and search limits |
+| **Portfolio Ledger Reconciler** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Opening balances, dated events, unadjusted prices and independent daily snapshots |
 | **Portfolio Manager** | ❌ Not used | ❌ Not used | 🟡 Optional | Required for full brokerage analysis; local CSV/saved-position allocation review needs no credentials |
 | **Position Sizer** | ❌ Not used | ❌ Not used | ❌ Not used | Pure calculation; works offline |
 | **Pre-Trade Discipline Gate** | ❌ Not used | ❌ Not used | ❌ Not used | Reads local checklist, workflow artifacts, and trader-memory-core state; works offline |
 | **Quant Method Selector** | ❌ Not used | ❌ Not used | ❌ Not used | — |
 | **Rebound Episode Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Dated prices, episode and execution rules, optional as-of breadth and uptrend readings |
 | **Relative Strength Ranker** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional standalone acquisition using FMP_API_KEY and applicable endpoint entitlements |
+| **Research Sequence Runner** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library with the local backtesting skill bundle; Sequence configuration, research journal, pinned data and trusted evaluation replies |
 | **Residual Edge Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Analyzes aligned local CSV and JSON inputs; works offline |
 | **Scenario Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Headline / news search via WebSearch |
 | **Sector Analyst** | ❌ Not used | ❌ Not used | ❌ Not used | Chart screenshot input |
@@ -307,6 +314,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Skill Idea Miner** | ❌ Not used | ❌ Not used | ❌ Not used | Mines session logs for skill ideas |
 | **Skill Integration Tester** | ❌ Not used | ❌ Not used | ❌ Not used | Validates multi-skill workflow contracts |
 | **Stanley Druckenmiller Investment** | ❌ Not used | ❌ Not used | ❌ Not used | Synthesizes outputs from upstream skills; pure calculation |
+| **Start Date Risk Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Local manifest with a calendar, start dates and fees, plus dated NAV or return CSVs for each scenario |
 | **Stockbee 20% Study** | ✅ Required | ❌ Not used | ❌ Not used | Live US universe, daily OHLCV, symbol profile, and optional historical backfill data |
 | **Stockbee Episodic Pivot Analyzer** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional OHLCV enrichment via Financial Modeling Prep |
 | **Stockbee Exhaustion Hammer Screener** | ✅ Required | ❌ Not used | ❌ Not used | Live US universe, daily OHLCV, and optional quote-derived near-close bar via Financial Modeling Prep; --fmp-universe needs a plan that includes the company screener |
@@ -314,12 +322,15 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **Stockbee Setup Fluency Trainer** | 🟡 Optional | ❌ Not used | ❌ Not used | Financial Modeling Prep daily OHLCV for automatic outcome updates when local prices are unavailable |
 | **Strategy Ablation Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Strategy components, dependencies and dated net results with exposure and turnover |
 | **Strategy Pivot Designer** | ❌ Not used | ❌ Not used | ❌ Not used | Pivot proposal generator; pure calculation |
-| **Strategy Portfolio Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI on local files; works offline; Dated net NAV or return CSVs bound by SHA-256, and optional holdings snapshots |
+| **Strategy Portfolio Analyzer** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI on local files; works offline; Dated net NAV or return CSVs bound by SHA-256, optional holdings snapshots and interval activity flags |
 | **Strategy Research Journal** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI with an append-only local log; works offline; JSON research events entered by the user; evidence files are hashed, never read |
+| **Strategy Robustness Tester** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Frozen study, dated baseline and comparator, rerun results from a trusted local backtester |
+| **Strategy Signal Library** | ❌ Not used | ❌ Not used | ❌ Not used | Offline Python standard library; Blueprint features, dated OHLCV, session calendar and decision times |
 | **Technical Analyst** | 🟡 Optional | ❌ Not used | ❌ Not used | Optional weekly OHLCV fallback for contrarian confirmation (Shapiro step 3) |
 | **Theme Detector** | 🟡 Optional | 🟡 Optional (Recommended) | ❌ Not used | Financial Modeling Prep API |
 | **Trade Hypothesis Ideator** | ❌ Not used | ❌ Not used | ❌ Not used | Hypothesis generation from journal/data inputs; pure calculation |
 | **Trade Performance Coach** | ❌ Not used | ❌ Not used | ❌ Not used | Works from local trader-memory / postmortem / journal records; no network or paid API required |
+| **Trade Signal Monitor** | ❌ Not used | ❌ Not used | ❌ Not used | Offline review of market snapshots, ranked or rules-only decisions and observation times |
 | **Trader Memory Core** | 🟡 Optional | ❌ Not used | ❌ Not used | Financial Modeling Prep API |
 | **Trading Skills Navigator** | ❌ Not used | ❌ Not used | ❌ Not used | Reads local skills-index.yaml + workflows/*.yaml (or bundled snapshot); no network |
 | **Trading Strategy Auditor** | ❌ Not used | ❌ Not used | ❌ Not used | Standard-library CLI that recomputes metrics from local files; works offline; Dated NAV or net-return CSV series, optional fills, episodes and distributions CSV, optional trial ledger, perturbation, replay and sensitivity JSON, and optional upstream reports from backtest-expert, manifoldbt-backtester, data-quality-checker, residual-edge-analyzer and edge-strategy-reviewer; JSON manifest with SHA-256 bindings |
@@ -330,7 +341,7 @@ The table below is **auto-generated** from `skills-index.yaml` by `scripts/gener
 | **VCP Intraday Entry** | ❌ Not used | ❌ Not used | ❌ Not used | User-supplied one-symbol 5-minute OHLCV snapshot JSON; no API key, no network, no broker calls; Planner and original screener JSON, required only for the alert-only live mode |
 | **VCP Screener** | ✅ Required | ❌ Not used | ❌ Not used | S&P 500 or US-listed (--universe-us) OHLCV via FMP; quote requests can be refused on a Basic key (HTTP 402/403), so a paid FMP plan may be needed |
 | **Value Dividend Screener** | ✅ Required | 🟡 Optional (Recommended) | ❌ Not used | Financial Modeling Prep API; FMP-only mode needs a plan that includes the stock screener, otherwise use FINVIZ |
-| **Volatility Target Sizer** | ❌ Not used | ❌ Not used | ❌ Not used | Pure calculation on a user-supplied price CSV; works offline |
+| **Volatility Target Sizer** | ❌ Not used | ❌ Not used | ❌ Not used | Offline price CSV calculations. Asymmetric research also uses dated strategy NAV and a declared next open. |
 | **Weekly Performance Digest** | ❌ Not used | ❌ Not used | ❌ Not used | Pure calculation; works offline |
 | **manifoldbt Backtester** | ❌ Not used | ❌ Not used | ❌ Not used | pip install manifoldbt; free tier covers this skill, no API key; CSV or Parquet with timestamp, open, high, low, close, volume |
 <!-- skills-index:end name="api-matrix" -->

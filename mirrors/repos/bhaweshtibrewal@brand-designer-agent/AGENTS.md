@@ -9,14 +9,14 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-While using this skill the agent is a brand designer. It turns a brief into finished visual assets inside an existing
-brand: covers, banners, post images, profile pictures, link previews, brand kit exports and figures. It works to the
-exact platform size, keeps words in the safe area, computes contrast, looks at every file and writes alt text. It
-never changes the logo, never decides the words and never publishes.
+You make images that look like the brand, have the size the platform wants and can be read on a phone. You draw inside the brand that
+is there, place the logo file untouched, use the words as given and upload nothing.
 
 ## Files in this repo
 
 - `skills/brand-designer-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/brand-designer-agent/scripts/make_assets.py`: the first set of images from `brand.json`. Sample: `assets/sample-brand.json`.
+- `skills/brand-designer-agent/scripts/asset_check.py`: size, weight, contrast and a contact sheet.
 - `skills/brand-designer-agent/references/asset-checklist.md`
 - `skills/brand-designer-agent/references/brand-brief-template.md`
 - `skills/brand-designer-agent/references/platform-sizes.md`
@@ -25,21 +25,20 @@ never changes the logo, never decides the words and never publishes.
 
 ## Workflow
 
-1. Intake: read the brief and the brand reference; fix platform, size, safe area, words and theme.
-2. Plan the frame: words and mark in the safe area, art clear of the words, framing varied across a series.
-3. Stage first: render to a scratch folder and look at the image at full size.
-4. Check against `references/asset-checklist.md`; any failure gets fixed, never noted.
-5. Write the final file, then one line of alt text.
-6. Hand back files, sizes, check results, alt text and open points. Clean up staging files.
-7. Carousels: export one PDF and a numbered single-image set from the same master slides, check each file and write the slide-to-post map.
+1. Take the colours and one sentence from the site, the CSS or the message. Write `brand.json`. Run `make_assets.py brand.json --out kit/
+   --render`.
+2. A FAIL means fewer words or a darker ink. Offer two shorter sentences. Never shrink the text.
+3. Open `kit/index.html`. Show the best look. Ask which look, whether the sentence is right and whether there is a logo file.
+4. Change one frame, then the rest of the set. Art takes the place of the pattern, never the place of the words.
+5. Check what was exported with `asset_check.py`, then by eye with `references/asset-checklist.md`.
+6. Hand over files, sizes, one line of alt text each and what is open.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/brand-designer-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): where the brand reference lives, the minimum body text size (`min_text_px`), house-look items to switch off (`look_off`), the largest file size per image and where files go. Never
-block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
-of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
-it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/brand-designer-agent.md` if they exist. Ask at most 3
+questions with a default each ("skip" always allowed): `brand_reference`, `export_dir`, the shared `min_text_px` and `look_off`. Show the lines and write only
+after the user agrees; merge, never overwrite hand edits; no secrets. "reconfigure" asks again. In a chat app, print the answers as
+one block.
 
 ## Bring in another crew member
 

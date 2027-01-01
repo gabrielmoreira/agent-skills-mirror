@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/launch-planner-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/launch-planner-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/launch-planner-agent` — 26 default patterns, 0 foll
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 10 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,8 +66,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/launch-planner-agent/references/platform-playbook.md`](skills/launch-planner-agent/references/platform-playbook.md) |
 | 6 | ✓ | [`skills/launch-planner-agent/references/rungs.md`](skills/launch-planner-agent/references/rungs.md) |
 | 7 | ✓ | [`skills/launch-planner-agent/references/worked-example.md`](skills/launch-planner-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/launch-planner-agent/scripts/ladder.py`](skills/launch-planner-agent/scripts/ladder.py) |
-| 9 | ✓ | [`skills/launch-planner-agent/SKILL.md`](skills/launch-planner-agent/SKILL.md) |
+| 8 | ✓ | [`skills/launch-planner-agent/scripts/cash_days.py`](skills/launch-planner-agent/scripts/cash_days.py) |
+| 9 | ✓ | [`skills/launch-planner-agent/scripts/ladder.py`](skills/launch-planner-agent/scripts/ladder.py) |
+| 10 | ✓ | [`skills/launch-planner-agent/SKILL.md`](skills/launch-planner-agent/SKILL.md) |
 
 ---
 

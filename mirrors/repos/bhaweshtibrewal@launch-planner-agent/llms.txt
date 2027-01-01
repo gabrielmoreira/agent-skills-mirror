@@ -1,11 +1,11 @@
 # Launch Planner Agent
 
-> Launch Planner Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans a software launch as a dated ladder across your own channels, communities, launch sites, directories and review sites, with each site's rules, timing, draft posts and tracking links. Free under Apache-2.0.
+> Launch Planner Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Plan a launch where Hacker News and Product Hunt never land on the same day. Turns the date into a dated ladder of your own channels, communities, launch sites and directories with each place's rules, draft posts and tracking links. Free under Apache-2.0.
 
 Launch Planner Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/launch-planner-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
@@ -25,6 +25,7 @@ Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for t
 - [rungs.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/rungs.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/references/worked-example.md): reference the skill loads on demand
 - [ladder.py](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/scripts/ladder.py): standard-library script the workflow runs
+- [cash_days.py](https://github.com/bhaweshtibrewal/launch-planner-agent/blob/main/skills/launch-planner-agent/scripts/cash_days.py): standard-library script for the balance on each day and the worst day
 
 ## Install
 

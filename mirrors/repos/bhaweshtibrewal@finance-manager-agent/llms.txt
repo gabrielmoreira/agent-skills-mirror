@@ -1,13 +1,13 @@
 # Finance Manager Agent
 
-> Finance Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It keeps a small company's finance ledger of SaaS subscriptions and vendors: plans, free tier limits, usage, cost, currency, tax, renewals and seats, each dated. Free under Apache-2.0.
+> Finance Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. The finance manager that finds who has not paid you. Matches and checks with scripts, reads only and never pays, sends, buys, upgrades or cancels anything. Free under Apache-2.0.
 
 Finance Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/finance-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.10.1. The skill file is the source of truth for the workflow.
 
-Self-setup: on first use it reads .crew/profile.md and .crew/finance-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+Self-setup: it works first and offers to save the answers in .crew/finance-manager-agent.md after; "reconfigure" asks again.
 ## Use it with
 
 - Claude Code, the Claude apps and the Claude API: load `skills/finance-manager-agent/SKILL.md` (Agent Skills format)
@@ -20,11 +20,13 @@ Self-setup: on first use it reads .crew/profile.md and .crew/finance-manager-age
 - [README](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
 - [SKILL.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/SKILL.md): the full workflow in Agent Skills format
 - [AGENTS.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [get-paid.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/get-paid.md): messages, answers and late payment law
 - [ledger-template.csv](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/ledger-template.csv): reference the skill loads on demand
 - [ledger-template.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/ledger-template.md): reference the skill loads on demand
 - [usage-and-close.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/usage-and-close.md): reference the skill loads on demand
 - [vendor-limits-checklist.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/vendor-limits-checklist.md): reference the skill loads on demand
 - [worked-example.md](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [who_owes_me.py](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/scripts/who_owes_me.py): standard-library script that matches invoices to the bank
 - [ledger_check.py](https://github.com/bhaweshtibrewal/finance-manager-agent/blob/main/skills/finance-manager-agent/scripts/ledger_check.py): standard-library script the workflow runs
 
 ## Install

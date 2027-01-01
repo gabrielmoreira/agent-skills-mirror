@@ -1,11 +1,11 @@
 # Content Consistency Manager Agent
 
-> Content Consistency Manager Agent: AI checker for changed facts, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line. Free under Apache-2.0.
+> Content Consistency Manager Agent: AI checker for changed facts, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Change a promise once and find every page that still says the old one. Sweeps the old wording across pages, templates, generators and docs, even when a line wraps, shows a dry run first, swaps the text only when you say so, leaves history files such as changelogs alone and lists every leftover with an owner. Free under Apache-2.0.
 
 Content Consistency Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/content-consistency-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.4.4. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/content-consistency-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 

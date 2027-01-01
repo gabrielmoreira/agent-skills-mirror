@@ -1,11 +1,11 @@
 # Content Writer Agent
 
-> Content Writer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It reads the brief, saves every source, proves each product sentence, writes title candidates from several headline shapes, orders the piece in a four-move arc, drafts in a plain voice, checks every quotation word for word. Free under Apache-2.0.
+> Content Writer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Never publish a number or a quotation your own sources do not hold. Starts from three things only you know, saves every source with its date and proves each sentence about your product. Then two scripts check the draft: every quotation word for word and every number, percentage and date against the saved sources, with the sums redone. Free under Apache-2.0.
 
 Content Writer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/content-writer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.0. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/content-writer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
@@ -25,6 +25,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/content-writer-agen
 - [research-and-sources.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/research-and-sources.md): reference the skill loads on demand
 - [self-check.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/self-check.md): reference the skill loads on demand
 - [headlines-and-arc.md](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/references/headlines-and-arc.md): reference the skill loads on demand
+- [number_check.py](https://github.com/bhaweshtibrewal/content-writer-agent/blob/main/skills/content-writer-agent/scripts/number_check.py): standard-library script the skill runs
 
 ## Install
 

@@ -66,7 +66,7 @@ Answer one JSON object. Every field is optional, so `{}` is a description too.
 | --- | --- |
 | `label` | what lists show, up to 80 characters; the person's own label wins |
 | `format` | the file you want: `markdown` (when left out), `docx`, `pdf`, `html`, `text` or `article` ([below](#pictures-article)). The person can set another for the target. A doc can only go to a target whose format its type writes |
-| `fields` | what the send form asks each time, up to 40: `[{name, label, type, required?, maxLength?, help?, choices?, newOnly?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). `newOnly: true` marks a field that counts only for something new: a send that updates neither shows nor passes it. The title is always asked, so it is not one of them |
+| `fields` | what the send form asks each time, up to 40: `[{name, label, type, format?, required?, maxLength?, help?, choices?, newOnly?}]`. `type` is `text`, `textarea`, `picture`, `switch` or `choice` (with `choices: [{id, label}]`). `format: "url"` marks a `text` that has to be a web address: anything else is refused before your program runs. A field with the name of one of the doc's properties is [filled in from it](../send.md#what-is-filled-in-for-you). `newOnly: true` marks a field that counts only for something new: a send that updates neither shows nor passes it. The title is always asked, so it is not one of them |
 | `titleMax` | the longest title, in characters |
 | `update` | `replace` when you can replace what an earlier send made, `none` (when left out) when every send makes a new one |
 | `leaves` | `document` (when left out) or `draft`: what a send leaves there |

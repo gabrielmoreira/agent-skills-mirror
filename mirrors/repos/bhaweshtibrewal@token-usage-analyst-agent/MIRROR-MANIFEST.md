@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/token-usage-analyst-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/token-usage-analyst-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/token-usage-analyst-agent` — 26 default patterns, 0
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,9 +65,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/token-usage-analyst-agent/references/transcript-fields.md`](skills/token-usage-analyst-agent/references/transcript-fields.md) |
 | 5 | ✓ | [`skills/token-usage-analyst-agent/references/unused-and-list-price.md`](skills/token-usage-analyst-agent/references/unused-and-list-price.md) |
 | 6 | ✓ | [`skills/token-usage-analyst-agent/references/weekly-report.md`](skills/token-usage-analyst-agent/references/weekly-report.md) |
-| 7 | ✓ | [`skills/token-usage-analyst-agent/references/worked-example.md`](skills/token-usage-analyst-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/token-usage-analyst-agent/scripts/usage_meter.py`](skills/token-usage-analyst-agent/scripts/usage_meter.py) |
-| 9 | ✓ | [`skills/token-usage-analyst-agent/SKILL.md`](skills/token-usage-analyst-agent/SKILL.md) |
+| 7 | ✓ | [`skills/token-usage-analyst-agent/references/why-thresholds.md`](skills/token-usage-analyst-agent/references/why-thresholds.md) |
+| 8 | ✓ | [`skills/token-usage-analyst-agent/references/worked-example.md`](skills/token-usage-analyst-agent/references/worked-example.md) |
+| 9 | ✓ | [`skills/token-usage-analyst-agent/scripts/prices.json`](skills/token-usage-analyst-agent/scripts/prices.json) |
+| 10 | ✓ | [`skills/token-usage-analyst-agent/scripts/usage_meter.py`](skills/token-usage-analyst-agent/scripts/usage_meter.py) |
+| 11 | ✓ | [`skills/token-usage-analyst-agent/SKILL.md`](skills/token-usage-analyst-agent/SKILL.md) |
 
 ---
 

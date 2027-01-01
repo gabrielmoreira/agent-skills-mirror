@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/core-product-manager-agent` — 26 default patterns, 0 followed patterns, 9 file(s) materialized.
+Mirror of `bhaweshtibrewal/core-product-manager-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/core-product-manager-agent` — 26 default patterns, 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 9 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,8 +66,11 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/core-product-manager-agent/references/one-page-spec.md`](skills/core-product-manager-agent/references/one-page-spec.md) |
 | 6 | ✓ | [`skills/core-product-manager-agent/references/release-switches.md`](skills/core-product-manager-agent/references/release-switches.md) |
 | 7 | ✓ | [`skills/core-product-manager-agent/references/spec-template.md`](skills/core-product-manager-agent/references/spec-template.md) |
-| 8 | ✓ | [`skills/core-product-manager-agent/references/worked-example.md`](skills/core-product-manager-agent/references/worked-example.md) |
-| 9 | ✓ | [`skills/core-product-manager-agent/SKILL.md`](skills/core-product-manager-agent/SKILL.md) |
+| 8 | ✓ | [`skills/core-product-manager-agent/references/what-breaks.md`](skills/core-product-manager-agent/references/what-breaks.md) |
+| 9 | ✓ | [`skills/core-product-manager-agent/references/worked-example.md`](skills/core-product-manager-agent/references/worked-example.md) |
+| 10 | ✓ | [`skills/core-product-manager-agent/scripts/hard_rows.py`](skills/core-product-manager-agent/scripts/hard_rows.py) |
+| 11 | ✓ | [`skills/core-product-manager-agent/scripts/sample/back.csv`](skills/core-product-manager-agent/scripts/sample/back.csv) |
+| 12 | ✓ | [`skills/core-product-manager-agent/SKILL.md`](skills/core-product-manager-agent/SKILL.md) |
 
 ---
 

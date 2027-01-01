@@ -65,6 +65,7 @@ OpenKnowledge builds [just-bash 3.6.5](https://github.com/vercel-labs/just-bash/
 - `0050-sed-alternatives.patch`. Keep RE2 extensions such as `.*?` lazy. In Markdown edits `\*?` often means an optional emphasis marker.
 - `0051-sed-repeated-text.patch`. Keep the command limit high enough for a folder of prose. Ordinary alternatives can need more work than the per-match limit for back-references and word edges allows.
 - `0052-sed-letter-classes.patch`. GNU sed in `C.UTF-8` can split a separately typed accent from a name. Keep it with its letter in named letter classes and Unicode letter ranges. A list such as `[श]` must leave the vowel sign in place when the letter changes. Grouping marks in negated classes would change which character a numbered replacement selects.
+- `0053-find-path.patch` (no upstream pull request). Upstream first looks for each folder of a `-path` pattern with a slash on both sides, and takes a backslash in a glob for a sign of the name. So `find notes ! -path 'notes/old/*' -delete` deleted `notes/old` too.
 
 There is no fork and no patch against the minified `dist`. This folder holds an ordered list of source patches on top of a pinned upstream commit, and the npm tarball built from them.
 

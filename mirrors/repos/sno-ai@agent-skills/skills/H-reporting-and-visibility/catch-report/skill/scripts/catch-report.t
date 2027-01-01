@@ -58,6 +58,23 @@ for since in 2w '7 days' 3days; do
   status="$(run run --since "$since" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
   [[ "$status" == 2 && ! -s "$root/out" ]] || fail "--since '$since' exits 2 instead of reading another period (got $status)"
 done
+# A date after today leaves an empty window, so a mistyped year would read as "nothing was caught".
+# Two days ahead is in the future in every time zone; tomorrow is not, where the UTC day already turned.
+today="$(date +%F)"
+ahead="$(date -d '2 days' +%F 2>/dev/null || date -v+2d +%F)"
+for since in "$ahead" 2099-01-01; do
+  status="$(run run --since "$since" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+  [[ "$status" == 2 && ! -s "$root/out" ]] && grep -Fxq "catch-report: --since $since is in the future; today is $today" "$root/err" ||
+    fail "--since $since after today exits 2 with no stdout and the future date message (got $status)"
+done
+status="$(run run --since "$today" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 0 ]] && has "Catch report since $today" || fail "--since today is still accepted (got $status)"
+# West of UTC in the evening the UTC day has already begun while the local one has not: it is not the future.
+status="$(TZ=XXX+24 run run --since "$(date -u +%F)" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 0 ]] || fail "--since accepts a UTC day that has begun (got $status)"
+# East of UTC today's midnight can still be ahead in UTC, however today is written.
+status="$(TZ=XXX-24 run run --since "$(TZ=XXX-24 date +%F) 00:00" --stats "$root/stats.jsonl" --findings "$root/findings.jsonl")"
+[[ "$status" == 0 ]] || fail "--since accepts today with a time where the UTC day has not begun (got $status)"
 ok 'usage: no arguments and --help exit 0, wrong input exits 2'
 
 for option in --since --stats --findings --limit --agent --claude-dir --codex-dir --cursor-dir --gemini-dir; do

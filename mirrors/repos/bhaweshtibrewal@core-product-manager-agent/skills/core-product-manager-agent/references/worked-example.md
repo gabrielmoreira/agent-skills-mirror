@@ -1,6 +1,69 @@
-# Worked example: a filled spec at Company A
+# Worked example: one sentence, one page and 20 hard rows
 
-Invented company, invented numbers. A one-page spec for a small feature, filled with every section.
+Invented companies, invented numbers.
+
+## Part 1: a founder alone
+
+A founder with a client list tool writes: "People want to bring their clients over from a spreadsheet." The agent reads the code,
+finds a form and no import and gives back:
+
+```
+Import clients · 6 May · decided by you
+
+Why now:      Three of nine accounts asked in April, one typed 60 clients by hand
+They can:     "I can upload my client list and see everybody in it."
+Works when:   1. A file with 200 rows gives 200 clients
+              2. The same file again: still 200, matched by email
+              3. Three broken rows: 197 come in, I get a file with the three and why
+Not now:      Excel files, choosing columns, photos
+Touches:      Clients page, client table. Writes new rows
+Must not break: Clients that are already there
+Time box:     3 days. Not done by then: ship without test 3, bad files are refused as a whole
+Undo:         Hide the button. Imported rows carry the date, so they can be removed
+Open question: Client without an email? Suggested: import it, never match it (guess)
+
+From "what breaks"
+- Two addresses that differ only in capitals are one client.
+- Zeros in front of phone numbers stay.
+- A date is read as 2026-03-04. Any other form is a broken row, never a guess.
+```
+
+Three days later: "It is done." The three tests pass. The agent makes the hard rows, the founder imports them into a test account
+and exports the list. Run inside `skills/core-product-manager-agent/`:
+
+```text
+$ python3 scripts/hard_rows.py sample
+  01 ok       a normal row
+  02 ok       comma and quotes
+  03 ok       line break
+  04 ok       accents and other scripts
+  05 ok       emoji of several signs
+  06 MISSING  a real family name that code reads as empty: did not come back. Did the import say so?
+  07 CHANGED  zeros in front: the zeros in front are gone: the field is stored as a number
+  08 ok       a number longer than 15 digits
+  09 ok       cents
+  10 CHANGED  zero is not empty: zero came back empty
+  11 CHANGED  day and month can be swapped: the export writes a date that reads as March or April, by country. Write 2026-03-04
+  12 note     29 February: right, but written so that another country can misread other dates
+  13 CHANGED  a formula in a spreadsheet: came back as it went in: a spreadsheet can run it as a formula. Export it with a tab in front, inside the quotes
+  14 CHANGED  starts like a formula: came back as it went in: a spreadsheet can run it as a formula. Export it with a tab in front, inside the quotes
+  15 CHANGED  marks that HTML uses: the marks were removed without a word
+  16 ok       spaces around a name: spaces removed
+  17 CHANGED  5,003 characters: cut at 255 characters. Was the person told?
+  18 ok       apostrophe
+  19 note     one address in small and in capital letters: 1 record(s) came back. Decide: one person or two?
+
+Read: 19 lines. Test rows found: 17 of 18 and the double address. Changed or missing: 8. Delete the test records now.
+```
+
+**What it found.** A client called Null is thrown away and nobody is told. Phone numbers lose their zeros, although the page said
+they stay. A balance of zero becomes empty. Notes are cut at 255 characters in silence. None of these shows in the three tests or
+on the screen. The agent writes two defect cards (the lost row and the zeros, both Major: data is lost), one for the cut notes and
+leaves the formula rows for the export's own page.
+
+## Part 2: a full spec at Company A
+
+For a change that touches permissions, with every section.
 
 ```text
 specs/2026-04-02-task-export-design.md

@@ -33,5 +33,5 @@ Renewing within two months: <list>
 ## Done means
 
 - Each line shows a source and a read date.
-- Warnings reached the head of finance on the day they were found.
+- Warnings were given on the day they were found.
 - The close is saved with a change log line.

@@ -54,8 +54,8 @@ Notes:
   In mini-goal drills the goalkeepers work with the goalkeeper coach or, without one, play as
   neutral players or servers.
 - **Scanning rewarded** in situations with receptions between the lines.
-- **Readable bibs**: avoid red against green (about 1 man in 12 has colour-vision
-  deficiency); prefer combinations like yellow and blue.
+- **Readable bibs**: avoid red against green (in Europe about 1 man in 12 has
+  colour-vision deficiency); prefer combinations like yellow and blue.
 
 ## Overload, not comfort
 

@@ -4,7 +4,7 @@ description: 'Load before you find out why a business has stalled, plan a turnar
 license: MIT
 metadata:
   author: wondelai
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Improve a Business
@@ -17,7 +17,7 @@ For a business that already runs but has stopped moving: real revenue, real cust
 
 ## Working a Case
 
-Give the finished answer in one reply: no intake, phases, scores, `docs/` files or names of methods. The Operating Rules and Phases below are for the journey only. Open with the verdict in one or two sentences and the one fact from the material that shows it best. Then answer the user's questions in their order. The steps are how you think, not sections to show: most leave one sentence in the reply, some leave none.
+Give the finished answer in one reply: no intake, phases, scores or `docs/` files. The Operating Rules and Phases below are for the journey only. Open with the verdict in one or two sentences and the one fact from the material that shows it best. Then answer the user's questions in their order. The steps are an order to think in, not sections of the reply: most become one sentence, some none.
 
 1. **List what must be answered.** Every question, limit, budget, fixed term, date and named person, and every remark made in passing. Each one changes the answer or gets a few words.
 2. **Set the length before writing.** Plan the whole reply at about 85% of the user's limit, tables and drafts included, because replies land above their aim. Divide that by 15 to get the number of sentences and table rows you can afford: a limit of 600 words gives about 34. A table row that holds a full sentence counts as two. Share them out between the questions and any draft. Then choose what goes in: the sums, one check, one worse case with the checkpoint that catches it, and at most two side points that change what the user does. Leave out background, repeated figures and extra scenarios, and merge jobs that share a name and a week. To shorten, drop a whole side point instead of squeezing every sentence, but keep the sums, the fallback and any serious warning.
@@ -283,3 +283,18 @@ Close the tracker: every phase `done`, `skipped: reason`, or `deferred: reason`,
 
 - When the fundamentals work again and the goal shifts to expansion, continue with the `grow-business` skill.
 - When the product itself is what drags the business down, continue with the `improve-app` skill.
+
+## Further Reading
+
+*Disclosure by the publisher, Wondel.ai: the Amazon links below are paid links. As an Amazon Associate I earn from qualifying purchases. When you give one to the user, say that it is a paid link.*
+
+The books behind the phases:
+
+- [*"Good Strategy Bad Strategy"*](https://www.amazon.com/Good-Strategy-Bad-Strategy-Difference/dp/0307886239?tag=wondelai00-20) by Richard Rumelt (phase 1)
+- [*"Traction: Get a Grip on Your Business"*](https://www.amazon.com/Traction-Get-Grip-Your-Business/dp/1936661837?tag=wondelai00-20) by Gino Wickman (phase 2)
+- [*"High Output Management"*](https://www.amazon.com/High-Output-Management-Andrew-Grove/dp/0679762884?tag=wondelai00-20) by Andrew S. Grove (phase 3)
+- [*"Team Topologies"*](https://www.amazon.com/Team-Topologies-Organizing-Business-Technology/dp/1942788819?tag=wondelai00-20) by Matthew Skelton & Manuel Pais (phase 4)
+- [*"Drive"*](https://www.amazon.com/Drive-Surprising-Truth-About-Motivates/dp/1594484805?tag=wondelai00-20) by Daniel H. Pink (phase 5)
+- [*"Lean Analytics"*](https://www.amazon.com/Lean-Analytics-Better-Startup-Faster/dp/1449335675?tag=wondelai00-20) by Alistair Croll & Benjamin Yoskovitz (phase 6)
+- [*"Never Split the Difference"*](https://www.amazon.com/Never-Split-Difference-Negotiating-Depended/dp/0062407805?tag=wondelai00-20) by Chris Voss with Tahl Raz (phase 7)
+- [*"Monetizing Innovation"*](https://www.amazon.com/Monetizing-Innovation-Companies-Design-Product/dp/1119240867?tag=wondelai00-20) by Madhavan Ramanujam & Georg Tacke (phase 8)

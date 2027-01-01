@@ -86,6 +86,9 @@ will leave 2935 >= 2129 MiB of free device memory, no changes needed
 
 实测（16GB + 35B-A3B + 34 层 CPU 专家）：8K 上下文下 256/512/1024 MiB 缓存让解码 **下降 31%–41%**；
 262K 上下文连 256 MiB 都放不进去（余量只剩 204 MiB）。
+**⚠️ 2026-12-31 四重死刑（Qwen4-35B UD3.5，b13810）**：1536 MiB = **-49%**、512 MiB = **-58%**（@45K）；
+加 12-05 的 2000=-42%，四次独立实测全负，`moe-cache-fit` 不必再试。详见
+[`../sessions/20261231-qwen4-100tps-sprint-report.md`](../sessions/20261231-qwen4-100tps-sprint-report.md)。
 
 ---
 

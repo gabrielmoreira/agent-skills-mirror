@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/investor-relations-agent` — 26 default patterns, 0 followed patterns, 10 file(s) materialized.
+Mirror of `bhaweshtibrewal/investor-relations-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/investor-relations-agent` — 26 default patterns, 0 
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 10 |
+| Files         | 12 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -68,7 +68,9 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 7 | ✓ | [`skills/investor-relations-agent/references/readiness-and-data-room.md`](skills/investor-relations-agent/references/readiness-and-data-room.md) |
 | 8 | ✓ | [`skills/investor-relations-agent/references/terms-glossary.md`](skills/investor-relations-agent/references/terms-glossary.md) |
 | 9 | ✓ | [`skills/investor-relations-agent/references/worked-example.md`](skills/investor-relations-agent/references/worked-example.md) |
-| 10 | ✓ | [`skills/investor-relations-agent/SKILL.md`](skills/investor-relations-agent/SKILL.md) |
+| 10 | ✓ | [`skills/investor-relations-agent/scripts/dilution.py`](skills/investor-relations-agent/scripts/dilution.py) |
+| 11 | ✓ | [`skills/investor-relations-agent/scripts/sample/captable.csv`](skills/investor-relations-agent/scripts/sample/captable.csv) |
+| 12 | ✓ | [`skills/investor-relations-agent/SKILL.md`](skills/investor-relations-agent/SKILL.md) |
 
 ---
 

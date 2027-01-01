@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0; padding: 16px; font: 16px/1.5 system-ui, sans-serif; }
+table { border-collapse: collapse; } td, th { text-align: left; padding: 8px 12px; white-space: nowrap; }
+input { font-size: 14px; height: 44px; } button { height: 20px; width: 20px; padding: 0; }
+</style>
+</head>
+<body>
+<h1>Team</h1>
+<label>Find <input type="search"></label>
+<div id="list"></div>
+<script>
+// The first version from a coding agent: it works with data and was never seen without.
+fetch('/api/members').then(async (r) => {
+  const data = await r.json();
+  if (r.status === 403) return;
+  if (!r.ok) { document.getElementById('list').textContent = data.message; return; }
+  document.getElementById('list').innerHTML = '<table>' + data.members.map((m) =>
+    `<tr><td>${m.name}</td><td>${m.email}</td><td>${m.role}</td><td>${m.lessons}</td><td><button>x</button></td></tr>`).join('') + '</table>';
+});
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 # Demand Generation Manager Agent
 
-> Demand Generation Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It runs lead programmes for cold, in-funnel and existing-customer audiences. Free under Apache-2.0.
+> Demand Generation Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Forty leads in a sheet. See who to write to today and why. Reads one messy spreadsheet, names at most ten people for today with the reason and a ready message and leaves out everybody who said stop. Never sends anything. Free under Apache-2.0.
 
 Demand Generation Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/demand-generation-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 

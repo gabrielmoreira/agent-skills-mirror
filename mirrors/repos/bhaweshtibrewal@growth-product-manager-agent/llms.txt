@@ -1,11 +1,11 @@
 # Growth Product Manager Agent
 
-> Growth Product Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It owns the first hour and the loops that bring new users: sign-up, onboarding, activation, invites, referral, lifecycle email and the free tier as users feel it. Free under Apache-2.0.
+> Growth Product Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Learn if you have enough sign-ups to A/B test, before you wait a year for nothing. Maps the funnel, finds the biggest drop and specs the fix. Free under Apache-2.0.
 
 Growth Product Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/growth-product-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.4.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 

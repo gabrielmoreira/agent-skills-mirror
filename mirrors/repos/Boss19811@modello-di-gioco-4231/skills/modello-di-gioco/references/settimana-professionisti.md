@@ -28,7 +28,7 @@ Five training days with **six sessions** (Wednesday is a double). Three acquisit
 | Day | Dominant | Time on the pitch | Scale of the principles | Space and format |
 |---|---|---|---|---|
 | Monday (MD+1) | Rest | — | — | Recovery at home |
-| Tuesday (MD+2) | Active recovery (players > 60′) / compensation (the others) | 90-110′ | Correction of the match errors | Short games 3 v 3 / 4 v 4 of about 1′30″-2′, played for real; long rests filled with light ball games (e.g. pairs passing, foot-volley); medium pitches. Players who played little or nothing: a medium-large sided game with goals and the four moments plus a short series of maximal actions with full recovery |
+| Tuesday (MD+2) | Active recovery (players with at least 60′) / compensation (the others) | 90-110′ | Correction of the match errors | Short games 3 v 3 / 4 v 4 of about 1′30″-2′, played for real; long rests filled with light ball games (e.g. pairs passing, foot-volley); medium pitches. Players who played little or nothing: a medium-large sided game with goals and the four moments plus a short series of maximal actions with full recovery |
 | Wednesday (MD+3) | Tension | Double session: gym in the morning, 75-85′ on the pitch in the afternoon | Sub-principles for units and small groups, shown by the game without corrections; in the acquisition part, the individual | Few players, about 150 m² each |
 | Thursday (MD+4) | Duration | 115-120′ | Macro-principles: the whole team in the four moments | Large spaces, many players, ~150-300 m² per player |
 | Friday (MD-2) | Speed | ~60′ of actual work | Sub-sub-principles: pair and individual details | Medium-small pitches, few players, little opposition, full recovery; clean actions over 15-20 m with no brakes or changes of direction |
@@ -75,7 +75,7 @@ Many professional teams swap the first two days. From Wednesday the week is unch
 
 | Day | Content |
 |---|---|
-| Monday (MD+1) | **Played > 60′**: active recovery 45-60′, mobility and short games at low pace. **Played little or nothing**: compensation, with a medium-large sided game with goals and the four moments plus a short series of maximal actions with full recovery, to approach the match load. **Everyone**: a short match review in the morning |
+| Monday (MD+1) | **Played at least 60′**: active recovery 45-60′, mobility and short games at low pace. **Played little or nothing**: compensation, with a medium-large sided game with goals and the four moments plus a short series of maximal actions with full recovery, to approach the match load. **Everyone**: a short match review in the morning |
 | Tuesday (MD+2) | Off: active rest away from the pitch (walk or light cycling, no ball) |
 | Wednesday-Saturday | As the standard week (double session on Wednesday) |
 

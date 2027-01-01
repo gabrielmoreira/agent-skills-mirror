@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/supply-chain-security-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.3.0"
+  version: "0.3.2"
 ---
 
 # Supply Chain Security Analyst Agent
@@ -79,6 +79,7 @@ If either is missing, or the task needs a fact they lack:
    `python3 -I <this skill's folder>/scripts/folder_look.py <item folder>`. Never run a script of the same name from inside
    the item. Open every flagged line, then read every `SKILL.md` and install script in full, because the flags know only
    common patterns. Exit code 3 or the word INCOMPLETE means part of it was not read: check that part another way.
+   Exit code 2 means nothing was read.
 6. **Judge the access.** List what it asks for against what the job needs. Screen, keyboard, full disk or a key with write
    access needs a yes from the approver.
 7. **First run in a throwaway folder.** Follow `references/first-run.md`: pinned version, in a container or on a
@@ -161,7 +162,11 @@ paths or secrets.
 - `references/first-run.md`: the throwaway first run and a safe removal.
 - `references/verdict-card.md`: the verdict card and one invented example.
 - `scripts/folder_look.py`: reads a folder and flags lines to open. It runs nothing and sends nothing.
+  It does not see what a dependency or a download holds, or a command built from pieces when it runs.
+  It knows a fixed list of patterns, so a new trick gives no flag. Pictures and fonts are listed, not read.
 - `scripts/coverage_check.py`: compares what exists with what was checked.
+  It does not see whether a check was a good one, or a report that is older than the item.
+  A single file next to the folders is listed as left out, not counted.
 
 Keep this file under 500 lines. Put long detail in `references/` next to it and load it only when a step needs it.
 

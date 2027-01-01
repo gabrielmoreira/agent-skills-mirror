@@ -5,6 +5,49 @@ Everything here is invented to show the method. The product, the sites and the n
 **Bookdock** lets truck drivers book a slot at a cold-storage dock from a text link. It is sold to small cold stores
 with 2 to 6 dock doors.
 
+## The first ten minutes
+
+Before the win file there was a homepage that said "saves cold stores time and makes dock scheduling simple" and five
+sentences from buyers. Three lines from three triggers, two rivals' pages pasted into files (all invented, in
+`scripts/sample-swap/`):
+
+```text
+$ python3 swap_test.py sample-swap/lines.txt sample-swap/rival-north.txt sample-swap/rival-harbour.txt --buyers sample-swap/buyers.txt
+3 lines against 2 rival pages and 5 buyer sentences
+
+1. Bookdock saves cold stores time and makes dock scheduling simple.
+   SWAPS: 0 of 7 words are on no rival's page
+   only you:   nothing
+   they too:   saves, cold, stores, time, dock, scheduling, simple (nearest page: rival-harbour.txt, 7 of 7)
+   buyers say: none of these words
+
+2. Bookdock lets drivers book their own slot by text link, so no retailer fines you for a late truck.
+   YOURS: 6 of 9 words are on no rival's page
+   only you:   slot, text, link, retailer, fines, late
+   they too:   drivers, book, truck (nearest page: rival-north.txt, 2 of 9)
+   buyers say: drivers, book, slot, retailer, fines, late, truck
+
+3. Bookdock shows an owner every dock at both sites on one screen.
+   SWAPS: 0 of 6 words are on no rival's page
+   only you:   nothing
+   they too:   shows, owner, dock, both, sites, screen (nearest page: rival-north.txt, 6 of 6)
+   buyers say: none of these words
+
+OPEN GROUND, said by two buyers or more and on no rival's page: fine (2), phone (2)
+Words, not meaning. Read the nearest page aloud with your name in it before you choose.
+```
+
+- **The homepage line** has no word of its own. Both rivals could print it tomorrow.
+- **The third line** sounded special to the founder. The larger rival has all six words.
+- **The pick is line 2.** Fines and the phone are what buyers talk about, and no rival does. The old way: a whiteboard cannot
+  give a driver a slot by text link, so the line holds there too.
+- **Turned away:** stores with their own yard team. They have no late trucks at a shared phone.
+- **The missing proof:** nobody has counted fines before and after. One store writes down late trucks and fines for four weeks. Until
+  then the line says "so no retailer fines you" only inside the company; in public it says "drivers book their own slot by
+  text link".
+
+The twelve deals below tested that pick.
+
 ## Step 1. Win file
 
 The last 12 deals, newest first.

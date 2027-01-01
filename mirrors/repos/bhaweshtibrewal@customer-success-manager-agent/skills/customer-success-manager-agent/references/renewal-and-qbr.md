@@ -4,11 +4,11 @@
 
 | When | Check | Draft or action |
 |---|---|---|
-| 90 days before | Health score, who signs the renewal, any open blocker | Note to the account executive. Book the QBR |
-| 60 days before | Health again. Did the blocker clear? Any change of contact? | If amber or red: tell the account executive and the lead the same day |
-| 30 days before | The customer's verdict in their words | Hand the verdict to the account executive. Any price question goes to them |
+| 90 days before | Health score, who signs the renewal, any open blocker | Decide what you would accept on price. Book the QBR for your biggest accounts only |
+| 60 days before | Health again. Did the blocker clear? Any change of contact? | If amber or red: a call this week, not a note |
+| 30 days before | The customer's verdict in their words | Note 7 from `founder-mode.md`. A price question gets your answer the same day |
 
-You never quote a price, a discount or a renewal term.
+The agent quotes only a price and a term the founder has written down. With a sales person on the team, price goes to them.
 
 ## One-page QBR (filled only with customer-shared figures)
 

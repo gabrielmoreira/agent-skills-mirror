@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/market-research-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.3"
 ---
 
 # Market Research Analyst Agent
@@ -182,6 +182,11 @@ paths or secrets.
   `learnings/market-research-analyst-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
+
+## What the script does not see
+
+`quote_check.py` does not run JavaScript and does not read PDF files, so quotes from such pages come back NOT FOUND: open them by hand.
+FOUND means that the words are on the page, not that they mean what your report says. Without `--strict` the exit code is 0 even when quotes are missing.
 
 ## Quality checklist
 

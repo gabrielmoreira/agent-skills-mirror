@@ -36,11 +36,11 @@ Each is `/api/open-artifacts.<name>` on the daemon (`WEB_SHARE_ROUTES`). They ar
 | `webshare.signout` | `{ endpoint? }` | `{ endpoint, signedOut, revoked }`: revoked at the service when it answered, forgotten here in any case. |
 | `webshare.status` | `GET ?id=` | `WebShareStatusView`: `share` as kept here (or `null`; its `preview` says whether the live revision has a preview picture, when known), `progress` of the upload under way or last, `auto` (`on`, `next_at`, `last_error`, `code`). |
 | `webshare.facts` | `GET ?id=` | `WebShareFacts`: files and bytes that would go, `left_out` (history, comments, agent, hidden, unservable), `can_share` with the `refusal`, the `viewer`, `limits`, `terms_url`, `privacy_url`; `flattened` when it would go as a page made with its type's page (the type's id and title, its `files` and `bytes`, how many of the artifact's own files it `shadowed`, the `capabilities` its page declares, its `network`), and `template` when it was made with one. What a confirmation shows. |
-| `webshare.start` | `{ id, allow_copy?, title?, template? }` | `WebShareStatusView` once the first revision is committed. For an artifact whose share was taken down and that the service has since restored, the revision goes to that share (`POST /shares/<id>/contents`), so its link is the same: restored `pending` (its files were gone), it goes live with this revision; restored `live` (its files were kept), the share is first taken back as `webshare.refresh` takes it back, and this is a new revision of it (`allow_copy`, when given, is sent to it). |
+| `webshare.start` | `{ id, allow_copy?, expires_in?, title?, template? }` | `WebShareStatusView` once the first revision is committed. For an artifact whose share was taken down and that the service has since restored, the revision goes to that share (`POST /shares/<id>/contents`), so its link is the same: restored `pending` (its files were gone), it goes live with this revision; restored `live` (its files were kept), the share is first taken back as `webshare.refresh` takes it back, and this is a new revision of it (`allow_copy`, when given, is sent to it; its end becomes the one asked for now, none when none is). `expires_in`: see [When a share ends by itself](#when-a-share-ends-by-itself). |
 | `webshare.update` | `{ id }` | `WebShareStatusView` once the new revision is committed. |
 | `webshare.stop` | `{ id }` | `WebShareStatusView` with `share: null`. |
-| `webshare.settings` | `{ id, auto?, allow_copy?, title?, template? }` | `WebShareStatusView`. `auto` and `template` are kept here (`template`, from the share's next update: the share is `behind` until then); `allow_copy` and `title` are sent to the service. |
-| `webshare.refresh` | `{ id }` | `WebShareStatusView` with `remote`: the share as the service has it. A share stopped or removed there is forgotten here, and `ended` says how it ended. For one taken down (`ended.status: "removed"`), it asks the service again: `remote.status` is `pending` once the service restored it without its files. A share kept here that the service answers `pending` (taken down and restored without its files while nothing here asked) ends here the same way: `share` is `null`, `ended.status` is `removed`, `remote.status` is `pending`, and `webshare.start` sends its files to that share. Restored `live` with its files, it is taken back: `share` is kept again from the answer (its link, revision, title, copy setting, `visibility`, `live_url`; on the revision this computer last sent it keeps that revision's digest, else `behind` is true), `ended` is `null`, and automatic updates are armed again when they were on. A live share whose revision the service says has no preview (`content.preview: false`) is sent this computer's picture (see [Previews](#previews)). |
+| `webshare.settings` | `{ id, auto?, allow_copy?, expires_in?, title?, template? }` | `WebShareStatusView`. `auto` and `template` are kept here (`template`, from the share's next update: the share is `behind` until then); `allow_copy`, `expires_in` and `title` are sent to the service. |
+| `webshare.refresh` | `{ id }` | `WebShareStatusView` with `remote`: the share as the service has it. A share stopped or removed there is forgotten here, and `ended` says how it ended (`expired` when its time ran out). For one taken down (`ended.status: "removed"`), it asks the service again: `remote.status` is `pending` once the service restored it without its files. A share kept here that the service answers `pending` (taken down and restored without its files while nothing here asked) ends here the same way: `share` is `null`, `ended.status` is `removed`, `remote.status` is `pending`, and `webshare.start` sends its files to that share. Restored `live` with its files, it is taken back: `share` is kept again from the answer (its link, revision, title, copy setting, `visibility`, `live_url`; on the revision this computer last sent it keeps that revision's digest, else `behind` is true), `ended` is `null`, and automatic updates are armed again when they were on. A live share whose revision the service says has no preview (`content.preview: false`) is sent this computer's picture (see [Previews](#previews)). |
 | `webshare.list` | `GET [?all=1&endpoint=]` | `{ endpoint, shares }`: the person's shares, each with `artifact` (the artifact here, or `null`). |
 
 `id` is an artifact id or its URL. `start`, `update` and `stop` answer when the work is done; while they run, the
@@ -55,14 +55,14 @@ On the library event stream (the Shell and the home page; not adapters):
 | `{ type: "webshare/progress", id, progress }` | Each phase of an upload (`listing`, `uploading`, `committing`, `done`, `failed`) and as files are sent. |
 | `{ type: "webshare/account" }` | Signed in or out: read `webshare.account` again. |
 
-An artifact's view (`ArtifactView.webShare`) carries `{ url, updated_at, auto, allow_copy }` or `null`. `url` is where a
+An artifact's view (`ArtifactView.webShare`) carries `{ url, updated_at, auto, allow_copy, expires_at? }` or `null`. `url` is where a
 reader opens it: the share's own link, also for one shared through shared folders (`visibility: "folder"`).
 
 ### What is kept
 
 | Where | What |
 | --- | --- |
-| The artifact's record (`share`) | `ArtifactWebShare`: `id`, `url`, `endpoint`, `content_id`, `updated_at`, `allow_copy`, `auto`; `flattened` (the type id) for a share that goes as a page made with its type's page, and `template: false` when the person left the template out. |
+| The artifact's record (`share`) | `ArtifactWebShare`: `id`, `url`, `endpoint`, `content_id`, `updated_at`, `allow_copy`, `auto`; `expires_at` when the service ends it by itself; `flattened` (the type id) for a share that goes as a page made with its type's page, and `template: false` when the person left the template out. |
 | `share-accounts.json` (mode `0600`) | Per endpoint: the token, the user, the device, when it signed in. |
 | `share-pending.json` | First shares not committed yet: when the daemon starts, they are deleted at the service. |
 | `share-ended.json` (mode `0600`) | Per artifact, a share that ended without this computer stopping it (`WebShareStatusView.ended`, with the endpoint and share id, and for a `removed` one the share as the record kept it, to take it back when the service restores it live, and the snapshot folders that left it out then, which take it again once it is taken back), until the artifact is shared again, its sharing stopped, or the share taken back. |
@@ -80,18 +80,38 @@ person's page for their shares, `<endpoint>/account` (**Manage all shares**).
 | `POST /device/start` | Device approval: `device_code`, `user_code`, `verification_uri(_complete)`, `expires_in`, `interval`. |
 | `POST /device/token` | Polled: `200` with the token, `428` pending, `410` expired, `403` denied. |
 | `GET /me`, `POST /device/revoke` | The account's limits and usage; sign this computer out. |
-| `POST /shares` | A new share with its first content: `201 { share, content }`, the content's `upload_url` and which files it still needs. |
+| `POST /shares` | A new share with its first content (`expires_in`: [below](#when-a-share-ends-by-itself)): `201 { share, content }`, the content's `upload_url` and which files it still needs. |
 | `POST /shares/<id>/contents` | A new revision. Files whose sha256 the live revision has are copied by the service, not uploaded. |
 | `PUT <upload_url>/<path>` | One file, with `x-oa-sha256`. At most 6 at a time, retried on a lost connection, a server failure, `rate_limited` (after `retry-after`), `checksum_mismatch` and a timeout. |
 | `PUT …/contents/<content id>/preview` | A PNG or JPEG of at most 1 MiB, for a new revision before its commit or for the share's live revision (sent only when the artifact has a fresh thumbnail in one of them; see [Previews](#previews)). |
 | `POST …/commit` | Makes the revision live. `incomplete` names the `missing` files, which are sent and the commit tried again. |
-| `GET`, `PATCH`, `DELETE /shares/<id>`; `GET /shares[?all=1]` | Read, change (`title`, `allow_copy`, `live_url`, `visibility`), stop, list. A share's `content` says `preview: true` or `false` (absent from an older service: not known). |
+| `GET`, `PATCH`, `DELETE /shares/<id>`; `GET /shares[?all=1]` | Read, change (`title`, `allow_copy`, `expires_in`, `live_url`, `visibility`), stop, list. A share's `content` says `preview: true` or `false` (absent from an older service: not known). |
 | `POST /folders`, `GET /folders[?all=1]`, `GET`, `PATCH`, `DELETE /folders/<id>`, `PUT /folders/<id>/items` | Shared folders: see [Shared folders](#shared-folders). |
 
 `live_url` is sent when the person turns a snapshot into a live artifact on the same site, and its page should then
 redirect there (the address on the site's live origin), and `null` when it is turned back. A service from before the
 field answers `400 invalid_request`: the client leaves the share as it was and says that its link keeps showing the
 snapshot. The share's `live_url`, as the service answers it, is kept with the share here.
+
+### When a share ends by itself
+
+A site says that it ends links by itself with `snapshot.expires` in its
+[discovery document](site-discovery.md#what-snapshot-and-live-say) (or in the account's `capabilities`). To any other site
+the client sends no `expires_in` but refuses the request with `unsupported`, after reading the site once more: a service from
+before the field would ignore it, and the link would never end.
+
+- `expires_in` in `POST /shares` and `PATCH /shares/<id>`: whole seconds from the request, at least 3600 and at most the
+  site's `max` (3650 days when it names none), or `null`: never. In a `PATCH` it replaces the end the share had; left out,
+  the share keeps it. A client sends a length of time, not a date, so its own clock does not matter. Out of range is `400
+  invalid_request`. A new revision never moves the end.
+- Every share the service answers has `expires_at`: an ISO time, or `null`. The client holds the service to it: when the
+  answer to `expires_in` has no end, a first share is deleted before any file goes up, and the caller gets `unsupported`.
+- From that second on the share is over, as if its owner had stopped it: the page answers `410` and says the link has
+  expired, `copy.json` answers `410` `expired`, its files are deleted, folders leave it out, and it counts toward no limit.
+  It reads as `status: "revoked"` with `expired: true` and its `expires_at`. A call that would change it is `409 conflict`
+  with `status` and `expired`; `DELETE` still answers as done. It never comes back: sharing again makes a new share.
+- The daemon reads a share again shortly after its `expires_at`, and every so often while the service cannot be reached. Only the
+  service's answer ends it here (`ended.status: "expired"`).
 
 ### Previews
 
@@ -171,7 +191,8 @@ A library folder of this computer is shared to a service that takes folders (its
    subfolder's `key`, the library folder id, its `name` and `parent` key), `items` (each artifact's `share` and the
    `folder` key it is in)) the first time, then `PATCH /folders/<id>` (`title`, `description`, `home`) and
    `PUT /folders/<id>/items` (the whole tree). A folder the service no longer has (`not_found`, or `conflict` when it
-   is not live) is made anew.
+   is not live) is made anew. A refusal that names one `share` of the tree (`conflict`, or `not_found`) has the client
+   read that share again: once the service says it ended, the tree goes again without it, and later sends leave it out.
 3. Forgets what the service ended: `PUT …/items` and `DELETE /folders/<id>` answer `{ folder, revoked }`, the shares
    shared through folders (`visibility: "folder"`) that are in no live folder any more; the client clears them from
    their records.
@@ -201,7 +222,7 @@ the copy; Open Artifacts reads `<share page>/copy.json` instead:
   "content": "https://<content id>.openartifacts.net", "manifest": "https://<content id>.openartifacts.net/_share/manifest.json" }
 ```
 
-or a failure: `not_found` (`404`: no such share, or one not live), `removed` (`410`: taken down by the service),
+or a failure: `not_found` (`404`: no such share, or one not live), `removed` (`410`: taken down by the service), `expired` (`410`: its time ran out),
 `copy_not_allowed` (`403`: the owner turned copies off).
 
 What the client does (`fetchSharedCopy`; `parseWebShareCopyLink` reads the link):

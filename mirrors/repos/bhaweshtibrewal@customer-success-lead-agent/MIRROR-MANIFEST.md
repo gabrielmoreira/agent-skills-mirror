@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/customer-success-lead-agent` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `bhaweshtibrewal/customer-success-lead-agent` — 26 default patterns, 0 followed patterns, 11 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/customer-success-lead-agent` — 26 default patterns,
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 11 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -66,7 +66,10 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 5 | ✓ | [`skills/customer-success-lead-agent/references/service-metrics.md`](skills/customer-success-lead-agent/references/service-metrics.md) |
 | 6 | ✓ | [`skills/customer-success-lead-agent/references/weekly-review-templates.md`](skills/customer-success-lead-agent/references/weekly-review-templates.md) |
 | 7 | ✓ | [`skills/customer-success-lead-agent/references/worked-example.md`](skills/customer-success-lead-agent/references/worked-example.md) |
-| 8 | ✓ | [`skills/customer-success-lead-agent/SKILL.md`](skills/customer-success-lead-agent/SKILL.md) |
+| 8 | ✓ | [`skills/customer-success-lead-agent/scripts/clocks.csv`](skills/customer-success-lead-agent/scripts/clocks.csv) |
+| 9 | ✓ | [`skills/customer-success-lead-agent/scripts/due.py`](skills/customer-success-lead-agent/scripts/due.py) |
+| 10 | ✓ | [`skills/customer-success-lead-agent/scripts/tickets.csv`](skills/customer-success-lead-agent/scripts/tickets.csv) |
+| 11 | ✓ | [`skills/customer-success-lead-agent/SKILL.md`](skills/customer-success-lead-agent/SKILL.md) |
 
 ---
 

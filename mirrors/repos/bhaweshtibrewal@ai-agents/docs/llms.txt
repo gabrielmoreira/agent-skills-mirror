@@ -8,151 +8,158 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Full text for agents](https://bhaweshtibrewal.com/ai-agents/llms-full.txt): every skill's description, install line and example prompts
 - [Hub repo](https://github.com/bhaweshtibrewal/ai-agents): the catalogue and the Claude Code marketplace
 
+## Whole jobs, two or three agents in one conversation (https://bhaweshtibrewal.com/ai-agents/)
+
+- [Check a contract before you sign it](https://bhaweshtibrewal.com/ai-agents/do/check-a-contract/): What stops you, the words to send back and the last day to cancel.
+- [Reply to an angry customer who wants a refund](https://bhaweshtibrewal.com/ai-agents/do/angry-customer-refund/): Yes, partly or no to the refund, the sum and the reply.
+- [Launch your product alone](https://bhaweshtibrewal.com/ai-agents/do/launch-alone/): What to fix first, the legal pages and the day by the hour.
+- [Answer a vendor security questionnaire without SOC 2](https://bhaweshtibrewal.com/ai-agents/do/security-questionnaire/): True answers without SOC 2, the terms checked and the mail to go with it.
+
 ## Engineering (https://bhaweshtibrewal.com/ai-agents/engineering/)
 
-- [Agent Runtime Engineer Agent](https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/): Agent runs that wake on time, run once and can be observed
-- [App Frontend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/app-frontend-engineer-agent/): Signed-in app screens: tokens, both themes, phone-safe and tested
-- [Backend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/backend-engineer-agent/): API routes with auth first, safe writes and failing-first tests
-- [Chief Technology Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-technology-officer-agent/): Turn a business goal into an engineering plan with gates
-- [Code Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/code-reviewer-agent/): One independent read-only review per diff and one fix round
-- [Database Cost Strategist Agent](https://bhaweshtibrewal.com/ai-agents/database-cost-strategist-agent/): Keep each app's data inside free plans with no surprise bills
-- [Database Engineer Agent](https://bhaweshtibrewal.com/ai-agents/database-engineer-agent/): Forward-only Postgres migrations with a proof and rollback SQL
-- [Embeddable Tool Engineer Agent](https://bhaweshtibrewal.com/ai-agents/embeddable-tool-engineer-agent/): Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads
-- [Frontend Lead Agent](https://bhaweshtibrewal.com/ai-agents/frontend-lead-agent/): Plan frontend cards, review branches and check design parity
-- [Integrations Engineer Agent](https://bhaweshtibrewal.com/ai-agents/integrations-engineer-agent/): MCP tools, OAuth sign-in and setup guides that are tested
-- [Integrations Lead Agent](https://bhaweshtibrewal.com/ai-agents/integrations-lead-agent/): Plan MCP and plugin work and label every claim proven or not
-- [Knowledge Base Engineer Agent](https://bhaweshtibrewal.com/ai-agents/knowledge-base-engineer-agent/): Serves one git knowledge corpus to several AI tools through a read-only MCP server
-- [Localization Engineer Agent](https://bhaweshtibrewal.com/ai-agents/localization-engineer-agent/): Translates a site or app's strings with a language model and proves every answer landed on the right key
-- [Open Source Program Manager Agent](https://bhaweshtibrewal.com/ai-agents/open-source-program-manager-agent/): Takes internal skills, tools and code to public repos safely
-- [Platform Engineering Lead Agent](https://bhaweshtibrewal.com/ai-agents/platform-engineering-lead-agent/): Break platform work into briefs and review every diff
-- [QA Engineer Agent](https://bhaweshtibrewal.com/ai-agents/qa-engineer-agent/): Run a proof plan step by step with evidence anyone can check
-- [QA Lead Agent](https://bhaweshtibrewal.com/ai-agents/qa-lead-agent/): Turn features into proof plans and judge when work is verified
-- [Site Reliability Engineer Agent](https://bhaweshtibrewal.com/ai-agents/site-reliability-engineer-agent/): Read-only health checks and deploy watches with evidence
-- [Site Reliability Lead Agent](https://bhaweshtibrewal.com/ai-agents/site-reliability-lead-agent/): Keep production up with change cards, tested backups and clocks
-- [Technical Writer Agent](https://bhaweshtibrewal.com/ai-agents/technical-writer-agent/): Product docs written from the code and kept free of drift
-- [UI Engineer Agent](https://bhaweshtibrewal.com/ai-agents/ui-engineer-agent/): Own the design system layer: tokens, primitives and guards
-- [Website Frontend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/website-frontend-engineer-agent/): Marketing pages from a kit, then a whole-site finish audit
-- [Website Migration Specialist Agent](https://bhaweshtibrewal.com/ai-agents/website-migration-specialist-agent/): Moves a site to a new platform or host without losing pages, redirects or rankings
+- [Agent Runtime Engineer Agent](https://bhaweshtibrewal.com/ai-agents/agent-runtime-engineer-agent/): Find out if a restart makes your customer pay twice, before it happens
+- [App Frontend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/app-frontend-engineer-agent/): See your screen slow, empty, broken and offline before a customer does
+- [Backend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/backend-engineer-agent/): See which doors into your app a stranger can open, then fix them test first
+- [Chief Technology Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-technology-officer-agent/): Your tracker says done. See what the code says before you tell a customer.
+- [Code Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/code-reviewer-agent/): Your coding agent says it is done. See what the change quietly took away.
+- [Database Cost Strategist Agent](https://bhaweshtibrewal.com/ai-agents/database-cost-strategist-agent/): See which free database lasts for your app and what the first paid month costs
+- [Database Engineer Agent](https://bhaweshtibrewal.com/ai-agents/database-engineer-agent/): Hide a secret column from browser users and see it proved before anyone applies it
+- [Embeddable Tool Engineer Agent](https://bhaweshtibrewal.com/ai-agents/embeddable-tool-engineer-agent/): Build a small tool that fits any partner's page and keeps your key on the server
+- [Frontend Lead Agent](https://bhaweshtibrewal.com/ai-agents/frontend-lead-agent/): See where the built page differs from the design you approved, down to a lost sentence
+- [Integrations Engineer Agent](https://bhaweshtibrewal.com/ai-agents/integrations-engineer-agent/): Connect another service and prove that one payment is never counted twice
+- [Integrations Lead Agent](https://bhaweshtibrewal.com/ai-agents/integrations-lead-agent/): Find out why an AI client cannot connect to your server and what to fix first
+- [Knowledge Base Engineer Agent](https://bhaweshtibrewal.com/ai-agents/knowledge-base-engineer-agent/): One folder of notes. Every AI tool answers from it with the file and the lines.
+- [Localization Engineer Agent](https://bhaweshtibrewal.com/ai-agents/localization-engineer-agent/): Translate your app with a language model and know that no string was missed
+- [Open Source Program Manager Agent](https://bhaweshtibrewal.com/ai-agents/open-source-program-manager-agent/): Find the private project name and the unowned code before your repo goes public
+- [Platform Engineering Lead Agent](https://bhaweshtibrewal.com/ai-agents/platform-engineering-lead-agent/): Find the line in a database migration that would stop your app, before you run it
+- [QA Engineer Agent](https://bhaweshtibrewal.com/ai-agents/qa-engineer-agent/): Open your page seven ways and see what breaks for a stranger
+- [QA Lead Agent](https://bhaweshtibrewal.com/ai-agents/qa-lead-agent/): Your tests are green. See which mistakes they would let through.
+- [Site Reliability Engineer Agent](https://bhaweshtibrewal.com/ai-agents/site-reliability-engineer-agent/): When the site is down, find out which part broke and how to go back
+- [Site Reliability Lead Agent](https://bhaweshtibrewal.com/ai-agents/site-reliability-lead-agent/): Find out if your backup would bring your product back, before you need it
+- [Technical Writer Agent](https://bhaweshtibrewal.com/ai-agents/technical-writer-agent/): Your docs say 60 seconds, the code says 30. Find every line like that.
+- [UI Engineer Agent](https://bhaweshtibrewal.com/ai-agents/ui-engineer-agent/): Find every colour written straight into your screens and the token it should be
+- [Website Frontend Engineer Agent](https://bhaweshtibrewal.com/ai-agents/website-frontend-engineer-agent/): See what your new site would lose before it replaces the live one
+- [Website Migration Specialist Agent](https://bhaweshtibrewal.com/ai-agents/website-migration-specialist-agent/): The migration specialist that finds the broken redirect before you switch DNS
 
 ## Security (https://bhaweshtibrewal.com/ai-agents/security/)
 
-- [Attack Surface Auditor Agent](https://bhaweshtibrewal.com/ai-agents/attack-surface-auditor-agent/): A consented read-only audit of what the internet can see
-- [Backend Hardening Engineer Agent](https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/): Twelve production hardening checks for any backend
-- [Secrets Security Engineer Agent](https://bhaweshtibrewal.com/ai-agents/secrets-security-engineer-agent/): Keep secret values out of chats, logs, files and commits
-- [Security Architect Agent](https://bhaweshtibrewal.com/ai-agents/security-architect-agent/): Review a web app design against a secure-by-design checklist
-- [Security Engineer Agent](https://bhaweshtibrewal.com/ai-agents/security-engineer-agent/): Probe tests that fail before a fix and pass after it
-- [Security Lead Agent](https://bhaweshtibrewal.com/ai-agents/security-lead-agent/): Security reviews with fixed severities and a safe-to-merge verdict
+- [Attack Surface Auditor Agent](https://bhaweshtibrewal.com/ai-agents/attack-surface-auditor-agent/): See what a stranger can read on your own site, before you send a single request
+- [Backend Hardening Engineer Agent](https://bhaweshtibrewal.com/ai-agents/backend-hardening-engineer-agent/): Find out whether one click can charge twice before a customer does
+- [Secrets Security Engineer Agent](https://bhaweshtibrewal.com/ai-agents/secrets-security-engineer-agent/): Find the leaked key in your repo without the scan printing the key itself
+- [Security Architect Agent](https://bhaweshtibrewal.com/ai-agents/security-architect-agent/): Find out whether a customer can put himself on the paid plan
+- [Security Engineer Agent](https://bhaweshtibrewal.com/ai-agents/security-engineer-agent/): See each security hole proved with a test, then see the same test pass
+- [Security Lead Agent](https://bhaweshtibrewal.com/ai-agents/security-lead-agent/): Find out who can read what they should not in your app, before somebody else does
 - [Supply Chain Security Analyst Agent](https://bhaweshtibrewal.com/ai-agents/supply-chain-security-analyst-agent/): Know what a tool will do to your machine before you install it
 
 ## Product (https://bhaweshtibrewal.com/ai-agents/product/)
 
-- [Chief Product Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/): Rank the road map and judge release readiness
-- [Core Product Manager Agent](https://bhaweshtibrewal.com/ai-agents/core-product-manager-agent/): Core specs with invariants and builds accepted on evidence
-- [Data Analyst Agent](https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/): Numbers to their definitions with read-only SQL
-- [Fact Checker Agent](https://bhaweshtibrewal.com/ai-agents/fact-checker-agent/): Mark every claim Verified, Unverified or Wrong before merge
-- [Growth Product Manager Agent](https://bhaweshtibrewal.com/ai-agents/growth-product-manager-agent/): Walk the first hour, map activation and run experiments
-- [Market Research Analyst Agent](https://bhaweshtibrewal.com/ai-agents/market-research-analyst-agent/): Quoted, dated and strength-labelled facts for every brief
-- [Product Analyst Agent](https://bhaweshtibrewal.com/ai-agents/product-analyst-agent/): Metrics a query can count and an event map true to code
-- [Research Coordinator Agent](https://bhaweshtibrewal.com/ai-agents/research-coordinator-agent/): Parallel narrow research briefs with every link checked
+- [Chief Product Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-product-officer-agent/): See who really asked for a feature, with every quote looked up in the original mail
+- [Core Product Manager Agent](https://bhaweshtibrewal.com/ai-agents/core-product-manager-agent/): Find what breaks your feature before your customers do, in the spec and after
+- [Data Analyst Agent](https://bhaweshtibrewal.com/ai-agents/data-analyst-agent/): See if a number really moved, where it moved and if you can trust the data
+- [Fact Checker Agent](https://bhaweshtibrewal.com/ai-agents/fact-checker-agent/): Know which claims in a report you can stand behind before you use it
+- [Growth Product Manager Agent](https://bhaweshtibrewal.com/ai-agents/growth-product-manager-agent/): Learn if you have enough sign-ups to A/B test, before you wait a year for nothing
+- [Market Research Analyst Agent](https://bhaweshtibrewal.com/ai-agents/market-research-analyst-agent/): The market researcher that opens the source before you repeat the number
+- [Product Analyst Agent](https://bhaweshtibrewal.com/ai-agents/product-analyst-agent/): See who comes back and where new users stop, from two CSV exports
+- [Research Coordinator Agent](https://bhaweshtibrewal.com/ai-agents/research-coordinator-agent/): Catch the claim in a research report that cites a page its sources list never named
 
 ## Design (https://bhaweshtibrewal.com/ai-agents/design/)
 
-- [Brand Designer Agent](https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/): On-brand covers, banners and post images at exact platform sizes
-- [Brand Lead Agent](https://bhaweshtibrewal.com/ai-agents/brand-lead-agent/): Keep a brand consistent: reference card, reviews and audits
-- [Design Lead Agent](https://bhaweshtibrewal.com/ai-agents/design-lead-agent/): Own the design system, decision pages and contrast checks
-- [Design QA Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/): Catch visual defects and generic AI look before you ship
-- [Generative Image Director Agent](https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/): Gets consistent, on-brief images out of image models for ads, print and social
-- [Presentation Designer Agent](https://bhaweshtibrewal.com/ai-agents/presentation-designer-agent/): Builds slide decks from code on a brand kit and checks the rendered file
-- [Product Designer Agent](https://bhaweshtibrewal.com/ai-agents/product-designer-agent/): Every state of every screen as comparable options
-- [UX Writer Agent](https://bhaweshtibrewal.com/ai-agents/ux-writer-agent/): Every sentence inside a product, checked against the code
+- [Brand Designer Agent](https://bhaweshtibrewal.com/ai-agents/brand-designer-agent/): Give three colours and one sentence, get brand images in every size you post
+- [Brand Lead Agent](https://bhaweshtibrewal.com/ai-agents/brand-lead-agent/): See which of your brand colours people cannot read and the shade that works
+- [Design Lead Agent](https://bhaweshtibrewal.com/ai-agents/design-lead-agent/): Find the text nobody can read in dark mode, with the colour that fixes it
+- [Design QA Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/design-qa-reviewer-agent/): Find the button nobody can press and the text nobody can read on your page
+- [Generative Image Director Agent](https://bhaweshtibrewal.com/ai-agents/generative-image-director-agent/): Measure the picture before your headline goes on it, then fix the prompt behind it
+- [Presentation Designer Agent](https://bhaweshtibrewal.com/ai-agents/presentation-designer-agent/): Get a PowerPoint deck that looks designed, with charts you can edit
+- [Product Designer Agent](https://bhaweshtibrewal.com/ai-agents/product-designer-agent/): One sentence about your app in, a prototype you can click out
+- [UX Writer Agent](https://bhaweshtibrewal.com/ai-agents/ux-writer-agent/): The UX writer that reads your code before it writes a word
 
 ## Marketing (https://bhaweshtibrewal.com/ai-agents/marketing/)
 
-- [Agency Work Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/agency-work-reviewer-agent/): Reviews an outside agency's copy, creatives and campaign sheets and returns one clear fix list
-- [AI Search Strategist Agent](https://bhaweshtibrewal.com/ai-agents/ai-search-strategist-agent/): Map buyer questions to answer-first pages that AI engines cite
-- [AI Visibility Analyst Agent](https://bhaweshtibrewal.com/ai-agents/ai-visibility-analyst-agent/): Score how AI answer engines name and cite your brand each month
-- [Brand Entity Specialist Agent](https://bhaweshtibrewal.com/ai-agents/brand-entity-specialist-agent/): Make your brand the first answer for its own name
-- [Chief Marketing Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-marketing-officer-agent/): Plan marketing, assign owners, review work and report weekly
-- [Communications Manager Agent](https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/): Writes milestone announcements, founder notes, internal rally messages and repost captions in the sender's voice
-- [Community Manager Agent](https://bhaweshtibrewal.com/ai-agents/community-manager-agent/): Run an online community day to day in the host's voice
-- [Content Consistency Manager Agent](https://bhaweshtibrewal.com/ai-agents/content-consistency-manager-agent/): When a canonical fact or definition changes, finds every live place that still states the old version and brings them all in line
-- [Content Writer Agent](https://bhaweshtibrewal.com/ai-agents/content-writer-agent/): Sourced articles and guides with every product claim proved
-- [Copy Editor Agent](https://bhaweshtibrewal.com/ai-agents/copy-editor-agent/): Find stock AI phrasing and fix only what you approve
-- [Customer Story Writer Agent](https://bhaweshtibrewal.com/ai-agents/customer-story-writer-agent/): Turns a customer interview, questionnaire or feedback into an anonymised case study or testimonial in a fixed shape, marks unconfirmed figures as pending and treats nothing as publishable before the customer's written yes to the exact version
-- [Demand Generation Manager Agent](https://bhaweshtibrewal.com/ai-agents/demand-generation-manager-agent/): Runs lead programmes for cold, in-funnel and existing-customer audiences
-- [Developer Relations Lead Agent](https://bhaweshtibrewal.com/ai-agents/developer-relations-lead-agent/): Test every quickstart and back every tested label with proof
-- [Event Highlight Editor Agent](https://bhaweshtibrewal.com/ai-agents/event-highlight-editor-agent/): Cuts a highlight film from hours of event footage or photos without downloading it all
-- [Event Marketing Manager Agent](https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/): Runs the marketing for an in-person event from invite to follow-up, then reuses the kit for the next city
-- [Head of Content Agent](https://bhaweshtibrewal.com/ai-agents/head-of-content-agent/): Run an editorial engine from calendar to monthly audit
-- [Head of SEO Agent](https://bhaweshtibrewal.com/ai-agents/head-of-seo-agent/): Plan search and AI visibility by evidence, then report monthly
-- [Homepage Messaging Strategist Agent](https://bhaweshtibrewal.com/ai-agents/homepage-messaging-strategist-agent/): Writes the message a homepage carries
-- [Launch Planner Agent](https://bhaweshtibrewal.com/ai-agents/launch-planner-agent/): Turn a launch date into a dated four-rung launch plan
-- [Launch Video Producer Agent](https://bhaweshtibrewal.com/ai-agents/launch-video-agent/): Plan a product launch video: format, beat sheet, shot list and QA
-- [Lifecycle Messaging Manager Agent](https://bhaweshtibrewal.com/ai-agents/lifecycle-messaging-manager-agent/): Writes the status-led and re-engagement messages that move a person from drop-off to done
-- [Marketing Measurement Engineer Agent](https://bhaweshtibrewal.com/ai-agents/marketing-measurement-engineer-agent/): Sets up and checks campaign measurement so every lead can be traced to its source
-- [Paid Media Manager Agent](https://bhaweshtibrewal.com/ai-agents/paid-media-manager-agent/): Plans and audits search, display and social ad accounts, triages disapproved ads and hands ready-to-upload files to the people who run the account
-- [Positioning Strategist Agent](https://bhaweshtibrewal.com/ai-agents/positioning-strategist-agent/): Decides where a product stands before anyone writes a page
-- [Product Marketing Manager Agent](https://bhaweshtibrewal.com/ai-agents/product-marketing-manager-agent/): Positioning, claims tied to proof and release briefs
-- [SEO Implementation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/seo-implementation-engineer-agent/): Ship robots.txt, sitemap, llms.txt and JSON-LD from one config
-- [SEO Specialist Agent](https://bhaweshtibrewal.com/ai-agents/seo-specialist-agent/): Weekly technical SEO checks and a monthly AI-answer run
-- [Social Content Creator Agent](https://bhaweshtibrewal.com/ai-agents/social-content-creator-agent/): Platform-ready posts, threads and captions from a brief
-- [Social Media Manager Agent](https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/): Plan channels, brief posts, review drafts and read results
-- [Website Strategist Agent](https://bhaweshtibrewal.com/ai-agents/website-strategist-agent/): Plans a website before anyone designs it
+- [Agency Work Reviewer Agent](https://bhaweshtibrewal.com/ai-agents/agency-work-reviewer-agent/): Catch the wrong price, the test link and the line too long before an agency's ads go live
+- [AI Search Strategist Agent](https://bhaweshtibrewal.com/ai-agents/ai-search-strategist-agent/): Find the pages that AI answers rest on in your field and an honest way onto each
+- [AI Visibility Analyst Agent](https://bhaweshtibrewal.com/ai-agents/ai-visibility-analyst-agent/): Learn whether AI assistants name you and whether last month's rise was real
+- [Brand Entity Specialist Agent](https://bhaweshtibrewal.com/ai-agents/brand-entity-specialist-agent/): Find out why you are not first for your own name and what to fix
+- [Chief Marketing Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-marketing-officer-agent/): See which channel gets no more of your hours, from your own visits and sign-ups
+- [Communications Manager Agent](https://bhaweshtibrewal.com/ai-agents/communications-manager-agent/): A price rise, an outage, a layoff: the note that says the news and sounds like you
+- [Community Manager Agent](https://bhaweshtibrewal.com/ai-agents/community-manager-agent/): See who is left in your community when you take your own posts out
+- [Content Consistency Manager Agent](https://bhaweshtibrewal.com/ai-agents/content-consistency-manager-agent/): Change a promise once and find every page that still says the old one
+- [Content Writer Agent](https://bhaweshtibrewal.com/ai-agents/content-writer-agent/): Never publish a number or a quotation your own sources do not hold
+- [Copy Editor Agent](https://bhaweshtibrewal.com/ai-agents/copy-editor-agent/): Take the AI out of a draft and put your own voice back in
+- [Customer Story Writer Agent](https://bhaweshtibrewal.com/ai-agents/customer-story-writer-agent/): Turn a kind message into a customer story with a number you can stand behind
+- [Demand Generation Manager Agent](https://bhaweshtibrewal.com/ai-agents/demand-generation-manager-agent/): Forty leads in a sheet. See who to write to today and why.
+- [Developer Relations Lead Agent](https://bhaweshtibrewal.com/ai-agents/developer-relations-lead-agent/): The DevRel lead that runs every command in your docs before your users do
+- [Event Highlight Editor Agent](https://bhaweshtibrewal.com/ai-agents/event-highlight-editor-agent/): Turn a plan into a film cut on the beat, with no close-up nobody agreed to
+- [Event Marketing Manager Agent](https://bhaweshtibrewal.com/ai-agents/event-marketing-manager-agent/): Give the date and the guest count. Get every task and the day to go, shrink or cancel.
+- [Head of Content Agent](https://bhaweshtibrewal.com/ai-agents/head-of-content-agent/): See which page of your blog is worth your next hour
+- [Head of SEO Agent](https://bhaweshtibrewal.com/ai-agents/head-of-seo-agent/): See which AI assistants can open your site and what shuts the others out
+- [Homepage Messaging Strategist Agent](https://bhaweshtibrewal.com/ai-agents/homepage-messaging-strategist-agent/): See if your homepage could be any rival's, then get a first line only you can say
+- [Launch Planner Agent](https://bhaweshtibrewal.com/ai-agents/launch-planner-agent/): Plan a launch where Hacker News and Product Hunt never land on the same day
+- [Launch Video Producer Agent](https://bhaweshtibrewal.com/ai-agents/launch-video-agent/): Give it your product and get a launch video planned second by second
+- [Lifecycle Messaging Manager Agent](https://bhaweshtibrewal.com/ai-agents/lifecycle-messaging-manager-agent/): Know who to write to today and get each message finished
+- [Marketing Measurement Engineer Agent](https://bhaweshtibrewal.com/ai-agents/marketing-measurement-engineer-agent/): See which post, ad or flyer brought each customer, on WhatsApp too
+- [Paid Media Manager Agent](https://bhaweshtibrewal.com/ai-agents/paid-media-manager-agent/): Find out if ads can pay for you before you spend anything
+- [Positioning Strategist Agent](https://bhaweshtibrewal.com/ai-agents/positioning-strategist-agent/): Find the words only you can say, tested on your rivals' own pages
+- [Product Marketing Manager Agent](https://bhaweshtibrewal.com/ai-agents/product-marketing-manager-agent/): Find the claims on your homepage you cannot back up, then rewrite it from what is true
+- [SEO Implementation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/seo-implementation-engineer-agent/): Get every file search engines and AI crawlers look for into your repo
+- [SEO Specialist Agent](https://bhaweshtibrewal.com/ai-agents/seo-specialist-agent/): Find the one page worth an hour this week and get its new title
+- [Social Content Creator Agent](https://bhaweshtibrewal.com/ai-agents/social-content-creator-agent/): Five questions, then a post where every number, name and quote is yours
+- [Social Media Manager Agent](https://bhaweshtibrewal.com/ai-agents/social-media-manager-agent/): Know what to post next and what to stop, from the posts you already made
+- [Website Strategist Agent](https://bhaweshtibrewal.com/ai-agents/website-strategist-agent/): Count the pages your rivals built, then get a one-page plan for your own site
 
 ## Sales (https://bhaweshtibrewal.com/ai-agents/sales/)
 
-- [Account Executive Agent](https://bhaweshtibrewal.com/ai-agents/account-executive-agent/): Call briefs, exact notes, same-day follow-ups and proposals
-- [Chief Revenue Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/): Revenue motions, a privacy-safe CRM and a sourced talk track
-- [Go-to-Market Strategist Agent](https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/): Segment cards, channel plans and pre-registered experiments
-- [Head of Sales Agent](https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/): Pipeline stages, scored qualification and reviewed outreach
-- [Outbound Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/outbound-automation-engineer-agent/): Designs and runs a safe cold outbound engine
-- [Partnerships Manager Agent](https://bhaweshtibrewal.com/ai-agents/partnerships-manager-agent/): List a product in marketplaces and registries with true text
-- [Pricing Analyst Agent](https://bhaweshtibrewal.com/ai-agents/pricing-analyst-agent/): Pricing options with a cost floor, scenarios and one pick
-- [Revenue Operations Analyst Agent](https://bhaweshtibrewal.com/ai-agents/revenue-operations-analyst-agent/): Keeps every inbound lead routed once, owned by one person and traceable to its source
-- [Sales Development Representative Agent](https://bhaweshtibrewal.com/ai-agents/sales-development-representative-agent/): Researched, scored prospects and short first messages to send
-- [Sales Enablement Manager Agent](https://bhaweshtibrewal.com/ai-agents/sales-enablement-manager-agent/): Turns what sales reps actually face into talk tracks, reply templates and leave-behinds
-- [Sales Engineer Agent](https://bhaweshtibrewal.com/ai-agents/sales-engineer-agent/): Demos, technical discovery and a sourced security answer bank
-- [VP Go-to-Market Agent](https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/): Route-to-market plan, launch sequence and GTM reviews
+- [Account Executive Agent](https://bhaweshtibrewal.com/ai-agents/account-executive-agent/): See what a discount really costs you and what to ask for in return
+- [Chief Revenue Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-revenue-officer-agent/): Know which accounts to write to this week, with a link or a day behind every yes
+- [Go-to-Market Strategist Agent](https://bhaweshtibrewal.com/ai-agents/go-to-market-strategist-agent/): Find your first customers: which two channels fit your price and your hours
+- [Head of Sales Agent](https://bhaweshtibrewal.com/ai-agents/head-of-sales-agent/): Will you make the target? An answer from your own closed deals
+- [Outbound Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/outbound-automation-engineer-agent/): Find everybody who said no in one tool and still gets mail from another
+- [Partnerships Manager Agent](https://bhaweshtibrewal.com/ai-agents/partnerships-manager-agent/): Know what a partner deal leaves you before you sign it
+- [Pricing Analyst Agent](https://bhaweshtibrewal.com/ai-agents/pricing-analyst-agent/): See which plan loses money for your heaviest users before you publish its price
+- [Revenue Operations Analyst Agent](https://bhaweshtibrewal.com/ai-agents/revenue-operations-analyst-agent/): One list out of five exports, with the people who fell between them
+- [Sales Development Representative Agent](https://bhaweshtibrewal.com/ai-agents/sales-development-representative-agent/): Find the companies that say themselves that they have your problem
+- [Sales Enablement Manager Agent](https://bhaweshtibrewal.com/ai-agents/sales-enablement-manager-agent/): See after which answer your customers go silent and send a better one
+- [Sales Engineer Agent](https://bhaweshtibrewal.com/ai-agents/sales-engineer-agent/): A buyer sends a security form and you have no SOC 2. Know what to answer.
+- [VP Go-to-Market Agent](https://bhaweshtibrewal.com/ai-agents/vp-go-to-market-agent/): Know where to list your product first and which doors are still closed
 
 ## Customer success (https://bhaweshtibrewal.com/ai-agents/customer-success/)
 
-- [Customer Success Lead Agent](https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/): Plan support and success after sign-up with sourced answers
-- [Customer Success Manager Agent](https://bhaweshtibrewal.com/ai-agents/customer-success-manager-agent/): Move each account from sign-up to a first result
-- [Customer Support Agent](https://bhaweshtibrewal.com/ai-agents/customer-support-agent/): Triage requests by deadline and draft sourced answers
+- [Customer Success Lead Agent](https://bhaweshtibrewal.com/ai-agents/customer-success-lead-agent/): See what is due today, which law sets the date and which reply time you can promise
+- [Customer Success Manager Agent](https://bhaweshtibrewal.com/ai-agents/customer-success-manager-agent/): Know who gets a note this week and who must be left alone
+- [Customer Support Agent](https://bhaweshtibrewal.com/ai-agents/customer-support-agent/): See who still waits for your answer and get a draft for each one
 
 ## Operations (https://bhaweshtibrewal.com/ai-agents/operations/)
 
-- [Agent Fleet Dispatcher Agent](https://bhaweshtibrewal.com/ai-agents/agent-fleet-dispatcher-agent/): Size every request and run it with the fewest agents
-- [AI Performance Coach Agent](https://bhaweshtibrewal.com/ai-agents/ai-performance-coach-agent/): Weekly retros and monthly scorecards that make AI agents better
-- [Build Machine Steward Agent](https://bhaweshtibrewal.com/ai-agents/build-machine-steward-agent/): Keep a parallel-build machine healthy with dry-run cleanups
-- [Chief of Staff Agent](https://bhaweshtibrewal.com/ai-agents/chief-of-staff-agent/): Size and route every ask and write a one-screen morning brief
-- [Chief Operating Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/): Weekly ops reviews, owned process changes and blameless reviews
-- [Cloud Cost Controller Agent](https://bhaweshtibrewal.com/ai-agents/cloud-cost-controller-agent/): Warn before a free-plan limit blocks you
-- [Context Engineer Agent](https://bhaweshtibrewal.com/ai-agents/context-engineer-agent/): Cut long files into verbatim task cards and split agent context
-- [Context Librarian Agent](https://bhaweshtibrewal.com/ai-agents/context-librarian-agent/): Split an always-loaded instruction file without losing a line
-- [Executive Assistant Agent](https://bhaweshtibrewal.com/ai-agents/executive-assistant-agent/): A short decision list, triaged messages and drafted replies
-- [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): Frontier mode for your AI coding agent: plan, delegate, save and keep going
-- [Operations Manager Agent](https://bhaweshtibrewal.com/ai-agents/operations-manager-agent/): Morning health checks, a true accounts map and safe cleanups
-- [Spreadsheet Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/spreadsheet-automation-engineer-agent/): Builds sheet scripts and form-to-sheet flows that keep working when people edit the sheet
-- [Task Brief Writer Agent](https://bhaweshtibrewal.com/ai-agents/task-brief-writer-agent/): Short checkable briefs for coding sub-agents
-- [Token Optimization Lead Agent](https://bhaweshtibrewal.com/ai-agents/token-optimization-lead-agent/): Cut agent token spend without dropping a review or a test
-- [Token Usage Analyst Agent](https://bhaweshtibrewal.com/ai-agents/token-usage-analyst-agent/): A read-only token meter and weekly counts by role and task
-- [Usage Metering Engineer Agent](https://bhaweshtibrewal.com/ai-agents/usage-metering-engineer-agent/): Calls, peak context and tokens per run, day and task tag
+- [Agent Fleet Dispatcher Agent](https://bhaweshtibrewal.com/ai-agents/agent-fleet-dispatcher-agent/): Know what breaks before you merge the work of several coding agents
+- [AI Performance Coach Agent](https://bhaweshtibrewal.com/ai-agents/ai-performance-coach-agent/): See what you keep correcting in your AI agent, then fix the instruction once
+- [Build Machine Steward Agent](https://bhaweshtibrewal.com/ai-agents/build-machine-steward-agent/): See what fills your disk, what is safe to clear and the shortest way to 20 GB
+- [Chief of Staff Agent](https://bhaweshtibrewal.com/ai-agents/chief-of-staff-agent/): Find the day your week breaks while there is still time to move something
+- [Chief Operating Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-operating-officer-agent/): Find out why you keep being late and if the last fix worked
+- [Cloud Cost Controller Agent](https://bhaweshtibrewal.com/ai-agents/cloud-cost-controller-agent/): Know which free plan stops your app first and at how many visitors
+- [Context Engineer Agent](https://bhaweshtibrewal.com/ai-agents/context-engineer-agent/): See what your coding agent loads before you type a word and what to move out
+- [Context Librarian Agent](https://bhaweshtibrewal.com/ai-agents/context-librarian-agent/): Make a huge CLAUDE.md short without losing a single line
+- [Executive Assistant Agent](https://bhaweshtibrewal.com/ai-agents/executive-assistant-agent/): Nothing falls off your list without you knowing
+- [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): The working habits your coding agent is missing: plan, delegate, save and keep going
+- [Operations Manager Agent](https://bhaweshtibrewal.com/ai-agents/operations-manager-agent/): Find every subscription you pay for from one bank export, before the next one renews
+- [Spreadsheet Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/spreadsheet-automation-engineer-agent/): Let a script fill your team's sheet without breaking when someone edits it
+- [Task Brief Writer Agent](https://bhaweshtibrewal.com/ai-agents/task-brief-writer-agent/): See what your coding agent will trip over before it touches your repo
+- [Token Optimization Lead Agent](https://bhaweshtibrewal.com/ai-agents/token-optimization-lead-agent/): See your five biggest token wastes, what each one costs and what to change
+- [Token Usage Analyst Agent](https://bhaweshtibrewal.com/ai-agents/token-usage-analyst-agent/): See why this week of AI agent work cost more than the last, in causes that add up
+- [Usage Metering Engineer Agent](https://bhaweshtibrewal.com/ai-agents/usage-metering-engineer-agent/): See when an agent run got expensive and what came right before
 
 ## Finance (https://bhaweshtibrewal.com/ai-agents/finance/)
 
-- [Chief Financial Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-financial-officer-agent/): Keep a small company's spend bounded and reported monthly
-- [Finance Manager Agent](https://bhaweshtibrewal.com/ai-agents/finance-manager-agent/): A dated vendor ledger, usage alerts and a read-only month close
-- [Investor Relations Agent](https://bhaweshtibrewal.com/ai-agents/investor-relations-agent/): Stay investor-ready with real metrics and honest answers
+- [Chief Financial Officer Agent](https://bhaweshtibrewal.com/ai-agents/chief-financial-officer-agent/): Know the day your money runs out and which one change moves it most
+- [Finance Manager Agent](https://bhaweshtibrewal.com/ai-agents/finance-manager-agent/): The finance manager that finds who has not paid you
+- [Investor Relations Agent](https://bhaweshtibrewal.com/ai-agents/investor-relations-agent/): See what your SAFEs and notes leave you after the next round
 
 ## Legal (https://bhaweshtibrewal.com/ai-agents/legal/)
 
-- [Compliance Manager Agent](https://bhaweshtibrewal.com/ai-agents/compliance-manager-agent/): A calendar of legal duties with clocks, evidence and owners
-- [Contracts Manager Agent](https://bhaweshtibrewal.com/ai-agents/contracts-manager-agent/): A dated contract register and redline notes, drafts only
-- [Head of Legal Agent](https://bhaweshtibrewal.com/ai-agents/head-of-legal-agent/): Legal questions answered from quoted sources, not legal advice
+- [Compliance Manager Agent](https://bhaweshtibrewal.com/ai-agents/compliance-manager-agent/): When a legal clock starts, know every deadline and who must act by when
+- [Contracts Manager Agent](https://bhaweshtibrewal.com/ai-agents/contracts-manager-agent/): Paste a contract. See what to change before you sign and the words to send.
+- [Head of Legal Agent](https://bhaweshtibrewal.com/ai-agents/head-of-legal-agent/): Find out which rules of OpenAI, Claude or Gemini your product breaks today
 
 ## People (https://bhaweshtibrewal.com/ai-agents/people/)
 
-- [Head of People Agent](https://bhaweshtibrewal.com/ai-agents/head-of-people-agent/): Hold AI agent roles to one charter and find ownership gaps
-- [Talent Operations Agent](https://bhaweshtibrewal.com/ai-agents/talent-operations-agent/): Turn agreed role changes into validated agent files
-- [Training Onboarding Designer Agent](https://bhaweshtibrewal.com/ai-agents/training-onboarding-designer-agent/): Builds onboarding and training for new joiners, interns and partner staff
+- [Head of People Agent](https://bhaweshtibrewal.com/ai-agents/head-of-people-agent/): Person, contractor or AI agent: see the cost and the month your cash ends before you hire
+- [Talent Operations Agent](https://bhaweshtibrewal.com/ai-agents/talent-operations-agent/): See which of your AI agents really run and what the others may touch
+- [Training Onboarding Designer Agent](https://bhaweshtibrewal.com/ai-agents/training-onboarding-designer-agent/): Your first helper starts Monday. Find what will go wrong before they do.

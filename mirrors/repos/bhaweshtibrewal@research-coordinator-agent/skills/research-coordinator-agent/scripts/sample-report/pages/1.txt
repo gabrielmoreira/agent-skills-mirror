@@ -1,0 +1,3 @@
+https://slotly.example/pricing
+Slotly pricing. The free plan covers up to 50 bookings a month and one calendar. The Studio plan costs 12 euros a month and has no limit on bookings.
+We take 1.5% of each payment made through Slotly. Your bank may add its own fee.

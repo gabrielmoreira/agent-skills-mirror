@@ -52,7 +52,7 @@ ui-ux-pro-max takes your requirements and returns a full design system: colors w
 
 frontend-design is Anthropic's own skill. It pulls the AI off its template defaults and names the three looks they all fall into. Once installed it picks a direction first, critiques its own plan, throws out anything it would do for any other project, then writes code.
 
-Name both skills in the prompt or they won't fire. Swap `{}` for your pages.
+Name both skills in the prompt or they won't fire. Swap `{}` for your pages:
 
 Once it's built, split the review across parallel agents, each on one angle. One pass over everything stays shallow.
 

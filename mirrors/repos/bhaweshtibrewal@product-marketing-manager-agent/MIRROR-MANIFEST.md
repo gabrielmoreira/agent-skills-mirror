@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `bhaweshtibrewal/product-marketing-manager-agent` — 26 default patterns, 0 followed patterns, 12 file(s) materialized.
+Mirror of `bhaweshtibrewal/product-marketing-manager-agent` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `bhaweshtibrewal/product-marketing-manager-agent` — 26 default patte
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 12 |
+| Files         | 17 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -65,12 +65,17 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 4 | ✓ | [`skills/product-marketing-manager-agent/references/claims-register.md`](skills/product-marketing-manager-agent/references/claims-register.md) |
 | 5 | ✓ | [`skills/product-marketing-manager-agent/references/comparison-claims.md`](skills/product-marketing-manager-agent/references/comparison-claims.md) |
 | 6 | ✓ | [`skills/product-marketing-manager-agent/references/message-base.md`](skills/product-marketing-manager-agent/references/message-base.md) |
-| 7 | ✓ | [`skills/product-marketing-manager-agent/references/release-and-briefs.md`](skills/product-marketing-manager-agent/references/release-and-briefs.md) |
-| 8 | ✓ | [`skills/product-marketing-manager-agent/references/review-panel.md`](skills/product-marketing-manager-agent/references/review-panel.md) |
-| 9 | ✓ | [`skills/product-marketing-manager-agent/references/story-to-pages.md`](skills/product-marketing-manager-agent/references/story-to-pages.md) |
-| 10 | ✓ | [`skills/product-marketing-manager-agent/references/win-loss-and-battlecards.md`](skills/product-marketing-manager-agent/references/win-loss-and-battlecards.md) |
-| 11 | ✓ | [`skills/product-marketing-manager-agent/references/worked-example.md`](skills/product-marketing-manager-agent/references/worked-example.md) |
-| 12 | ✓ | [`skills/product-marketing-manager-agent/SKILL.md`](skills/product-marketing-manager-agent/SKILL.md) |
+| 7 | ✓ | [`skills/product-marketing-manager-agent/references/one-sitting-rewrite.md`](skills/product-marketing-manager-agent/references/one-sitting-rewrite.md) |
+| 8 | ✓ | [`skills/product-marketing-manager-agent/references/release-and-briefs.md`](skills/product-marketing-manager-agent/references/release-and-briefs.md) |
+| 9 | ✓ | [`skills/product-marketing-manager-agent/references/review-panel.md`](skills/product-marketing-manager-agent/references/review-panel.md) |
+| 10 | ✓ | [`skills/product-marketing-manager-agent/references/story-to-pages.md`](skills/product-marketing-manager-agent/references/story-to-pages.md) |
+| 11 | ✓ | [`skills/product-marketing-manager-agent/references/win-loss-and-battlecards.md`](skills/product-marketing-manager-agent/references/win-loss-and-battlecards.md) |
+| 12 | ✓ | [`skills/product-marketing-manager-agent/references/worked-example.md`](skills/product-marketing-manager-agent/references/worked-example.md) |
+| 13 | ✓ | [`skills/product-marketing-manager-agent/scripts/claims_scan.py`](skills/product-marketing-manager-agent/scripts/claims_scan.py) |
+| 14 | ✓ | [`skills/product-marketing-manager-agent/scripts/sample/about.txt`](skills/product-marketing-manager-agent/scripts/sample/about.txt) |
+| 15 | ✓ | [`skills/product-marketing-manager-agent/scripts/sample/home-after.html`](skills/product-marketing-manager-agent/scripts/sample/home-after.html) |
+| 16 | ✓ | [`skills/product-marketing-manager-agent/scripts/sample/home-before.html`](skills/product-marketing-manager-agent/scripts/sample/home-before.html) |
+| 17 | ✓ | [`skills/product-marketing-manager-agent/SKILL.md`](skills/product-marketing-manager-agent/SKILL.md) |
 
 ---
 

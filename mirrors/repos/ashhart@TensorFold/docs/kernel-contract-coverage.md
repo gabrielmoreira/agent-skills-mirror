@@ -151,7 +151,10 @@ float64/strided FP32 oracle with three planted controls (dropped NaN in rotation
 accumulation), plus 0-ULP row-invariance checks across dense (`rows`/`wide`), int8-gs64, BF16, uniform and per-expert
 routed MoE (`rows`/`wide`, mixed-codebook K=2..5 across cb0/cb1/cb2), packed multi-output, and fused hyper-connection
 kernels over 23 tensors and 32 expert slices, with all 23 UTQ pipelines checked under Gate 5 for M1-M5 threadgroup and
-thread limits.
+thread limits. `metal_utq_pe_perf_gpu.zig` covers specialized and generic per-expert codebook dispatch across all 15
+core pairs. It checks that skipping padded dot products for groups of one to three rows matches the narrow kernels
+bit-for-bit on SwiGLU and down outputs, matches the chunked FP32 reference bit-for-bit on down and within the exp
+tolerance on SwiGLU, with four rows as the unchanged-path baseline.
 CUDA: the RMS norm rows (16-byte form and the fp32-out tree), the bf16 residual's norm tails (MLX's rounded rows and
 the once-rounded ones, each checked on its residual and its output, with four controls each dropping a rounding point), Nemotron's router logits (and their 128-row tiles,
 bit-equal to them) and top-k, the latent top-k's decode form (bit-equal to `tf_super_topk`), the latent combine and
@@ -242,6 +245,24 @@ HIP also checks Flash Next's indexer block score kernel (`tf_fn_idx_scores`, `co
 `hip_records_sparse.zig`): staging each tile's rows of `q` in LDS when `heads * dims <= 512`, checked against the
 fp64 relu-summed head dots with one control leaving out each row's last head (`shapes`).
 
+CUDA also checks FITQ 2.0 on the EXL3 kernels (`contract_fitq2.zig`, `contract_fitq2_step.zig`,
+`contract_fitq2_experts.zig`): dense layers at 4 and 6 bits and plain8 (`tf_exl3_linear_{72,76,80}`) with and without a
+bias, the experts' grouped products at 2, 2.5 and 4 bits (`tf_exl3_grouped_fitq_{4,5,8}`) with uneven shares, gate's and
+up's unequal too, and the two output steps, each against float64. The dense reference starts from the raw input and
+core's own FITQ reader's FP32 weights, and takes nothing from the device. A sum is scaled in the reader's order, `(sum *
+unit) * s_row`, as Metal's FITQ 2.0 kernels scale theirs. So raw inputs that rotate to a single 1 read the reader's
+weights back bit for bit, and up to four active inputs give the bits of FITQ's own `s_row * unit * sum`, through the
+output rotation, signs and bias. A sum over weights the reader rounds first is another sum, held to the float64 bound. A
+projection group must equal its members alone, and the prompt kernels must equal decode, byte for byte, over scratch
+filled with NaNs. Eleven controls: tiles in their stored word order (dense and experts), outputs without their signs
+(dense and both output steps) or their bias, weights read back under one folded scale, a width table one block short, an
+output step past its expert's share, and scales swapped in a group and between gate and up.
+The kernels take neither a record's unit nor its rotations, and trust the experts' tables. So a dense weight carries its
+record's terms and its buffers, and each launch checks them again: the width's own unit, rotations of 128, sizes,
+alignment and the columns it covers (`fitq2_tiles.launches`). `Side.table` checks each expert's record and share, uploads
+the tables itself, and decode and prompt launches take those addresses alone (`fitq2_launch_test.zig`,
+`fitq2_admit_test.zig`). GLM's loader builds both from a FITQ 2.0 folder (`cuda_fitq_load.zig`).
+
 HIP also checks EXL3's projections for decode rows (`exl3/exl3.hip`, CUDA's `exl3_block/linear.cu`): `tf_exl3_rot_in`
 (bf16 rows times suh, rotated by 128 and rounded to fp16) and `tf_exl3_linear` at 2, 3, 4, 5, 6 and 8 bits (mul1) on 4
 and 8 waves, each against float64 at deepseek_v41's indexer wk and Engram wkv (and its head at 8 bits) and the plan's
@@ -320,6 +341,10 @@ marks (a slot for each distinct pick; past its slots, the call flagged and no ro
 their slots from host pages or the layer's row cache, the token lists' slots, the marks cleared, the dense rows through
 pages out of order, and the layer's cache kept, each exact against the host's replay (nine controls, one a kernel: a
 stale mark, a dropped row or swapped slots).
+CUDA also checks `TF_GLM_KV_RANKS`' kernels (`tf_glm_kvr_*` in `glm_kv_ranks.cu`, launched by `cuda_kv_ranks.zig`) at
+three ranks: a window's rows into a rank's cache, a bit for each position the lists name, each rank's marked rows ahead
+of each word, a rank's marked rows in order, and the lists as gathered rows, for a window and for a prompt chunk. Every
+byte equals the host's replay (six controls, one a case: another rank's rows, a missed mark, or one row early or late).
 
 Ornith-1.5-122B's routed block on Metal registers the experts' decode rows with the shared expert as an extra matrix
 (`q27_rows_extra`, 4 and 8 bits), the router's softmax and top-k with renormalized bf16 weights (`q27_route`: picks
