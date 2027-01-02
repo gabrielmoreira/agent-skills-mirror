@@ -31,7 +31,7 @@ lit parse [OPTIONS] <file>
 | `--target-pages <pages>` | e.g. `1-5,10,15-20` |
 | `--dpi <dpi>` | Rendering DPI (default: 150) |
 | `--preserve-small-text` | Keep very small text |
-| `--password <password>` | Encrypted document password |
+| `--password <password>` | Upstream CLI flag for encrypted PDFs; do not use under this skill (stop and ask for an unlocked copy) |
 | `--num-workers <n>` | Concurrent OCR workers |
 | `-q, --quiet` | Suppress progress |
 | `-h, --help` | Help |
@@ -43,9 +43,12 @@ lit parse document.pdf
 lit parse document.pdf --format json -o output.json
 lit parse document.pdf --target-pages "1-5,10" --no-ocr
 lit parse scan.pdf --ocr-language fra --dpi 200
-lit parse protected.pdf --password secret
 curl -sL https://example.com/paper.pdf | lit parse - -o paper.txt
 ```
+
+### Protected or encrypted files
+
+Do not use `--password` or ask the user for a document password. If `lit parse`, `lit batch-parse`, or `lit screenshot` encounters a password-protected or DRM-restricted file, stop processing that file, record it as `failed` in the output contract, and ask the user for an unlocked copy.
 
 ---
 
@@ -68,7 +71,7 @@ lit batch-parse [OPTIONS] <input-dir> <output-dir>
 | `--dpi <dpi>` | Rendering DPI (default: 150) |
 | `--recursive` | Recurse into subdirectories |
 | `--extension <ext>` | Only files with extension (e.g. `.pdf`) |
-| `--password <password>` | Password for encrypted documents |
+| `--password <password>` | Upstream CLI flag for encrypted PDFs; do not use under this skill (stop and ask for an unlocked copy) |
 | `--num-workers <n>` | Concurrent OCR workers |
 | `-q, --quiet` | Suppress progress |
 | `-h, --help` | Help |
@@ -98,7 +101,7 @@ lit screenshot [OPTIONS] <file>
 | `-o, --output-dir <dir>` | Output directory (default: `./screenshots`) |
 | `--target-pages <pages>` | Pages to render (e.g. `1,3,5` or `1-5`) |
 | `--dpi <dpi>` | Rendering DPI (default: 150) |
-| `--password <password>` | Encrypted document password |
+| `--password <password>` | Upstream CLI flag for encrypted PDFs; do not use under this skill (stop and ask for an unlocked copy) |
 | `-q, --quiet` | Suppress progress |
 | `-h, --help` | Help |
 

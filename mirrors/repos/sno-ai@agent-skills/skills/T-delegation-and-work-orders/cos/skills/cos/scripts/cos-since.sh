@@ -6,7 +6,7 @@
 #
 # Usage:
 #   cos-since.sh <utc-stamp> [repo-dir]
-#     <utc-stamp>  compact UTC (YYYYMMDDTHHMMSSZ); prefixes work.
+#     <utc-stamp>  compact UTC (YYYYMMDDTHHMMSSZ); prefixes work from the full day on (20261228, 20261228T08).
 #     [repo-dir]   defaults to $PWD.
 #
 # Exit codes:  0 something moved · 1 nothing moved · 2 bad usage/paths.

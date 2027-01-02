@@ -1,19 +1,19 @@
 # QA Engineer Agent
 
-> QA Engineer Agent: AI QA testing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Open your page seven ways and see what breaks for a stranger. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Free under Apache-2.0.
+> QA Engineer Agent: AI QA testing agent, an AI agent skill for any AI assistant or agent. Open your page seven ways and see what breaks for a stranger. Has a page check that opens each address seven ways (phone, narrow, small laptop, no script, ad blocker, less motion, data calls failing) and lists what is cut off, covered, dead, unlabelled or never shown, with a boxed picture. Plans, runs with test accounts only, records each step with time and evidence, cleans up and proves it. Free under Apache-2.0.
 
 QA Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/qa-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.4. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/qa-engineer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/qa-engineer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -33,7 +33,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/qa-engineer-agent.m
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/qa-engineer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/qa-engineer-agent` then `/plugin install qa-engineer-agent@qa-engineer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/qa-engineer-agent` then `/plugin install qa-engineer-agent@qa-engineer-agent`
 
 ## Optional
 

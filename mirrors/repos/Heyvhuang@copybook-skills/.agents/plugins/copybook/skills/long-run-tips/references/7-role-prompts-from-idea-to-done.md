@@ -147,4 +147,4 @@ Reviewer: take a fresh look for problems that were missed. Give this one to a se
 
 ## Source
 
-From [Copybook](https://copybook.page/t/seven-prompts-for-senior-roles-from-idea-to-done): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2101355643882065971) on 19 Sep 2026, 1.1K saves as of 17 Oct 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/seven-prompts-for-senior-roles-from-idea-to-done): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2101355643882065971) on 19 Sep 2026, 1.1K saves as of 17 Oct 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Claude Code and Codex.

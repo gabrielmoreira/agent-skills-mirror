@@ -1,19 +1,19 @@
 # AI Search Strategist Agent
 
-> AI Search Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the pages that AI answers rest on in your field and an honest way onto each. A script counts the sources in saved answers and names your next five moves. Includes a page linter for answers, evidence, schema and near-twin pages. Free under Apache-2.0.
+> AI Search Strategist Agent: an AI agent skill for any AI assistant or agent. Find the pages that AI answers rest on in your field and an honest way onto each. A script counts the sources in saved answers and names your next five moves. Includes a page linter for answers, evidence, schema and near-twin pages. Free under Apache-2.0.
 
 AI Search Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/ai-search-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/ai-search-strategist-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/ai-search-strategist-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/ai-search-strategist-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -34,7 +34,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/ai-search-strategis
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/ai-search-strategist-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/ai-search-strategist-agent` then `/plugin install ai-search-strategist-agent@ai-search-strategist-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/ai-search-strategist-agent` then `/plugin install ai-search-strategist-agent@ai-search-strategist-agent`
 
 ## Optional
 

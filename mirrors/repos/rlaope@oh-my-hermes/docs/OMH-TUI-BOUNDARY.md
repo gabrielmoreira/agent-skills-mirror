@@ -18,41 +18,107 @@ claim a dropped Hermes session. It accepts `--resume`, `-p` and the optional
 `--agy-account` selection below.
 
 Before any child starts, the terminal shows the working directory, executable
-and data homes and asks whether to offer OMH tools. Esc cancels. On Y or N,
+and data homes and asks whether to offer OMH tools. Esc cancels. On Y, N or confirmed S or H,
 `src/tui/antigravity.py` runs `agy acp --process-per-session` directly, with
 an allowlist of OS, path, locale, desktop, proxy, certificate and SSH agent
 variables (`PASSED_ENV`), not the parent's provider keys or Hermes'
-environment. The installed agent owns authentication, network access,
+environment. Only H adds the two home paths and a scoped hook grant under
+the [hook rules](AGENT-SYNC.md#optional-lifecycle-hooks). The installed agent owns authentication, network access,
 model calls, tools, permission policy, its own configuration and history.
 OMH does not sandbox it. The terminal speaks Agent Client Protocol (ACP)
 over stdio; no listener, prompt file, automatic retry or fallback. Leaving
-closes the pipes and waits for the child, terminating it if needed.
+requests `session/close` if advertised, closes the pipes and waits for the
+child, terminating it if needed. Sending close is not a receipt.
 
 `antigravity_session.py` initializes ACP v1 with no client file or terminal
-capabilities. It requests `session/new` or, only for the ID given or linked,
-`session/load` with the working directory. History is for display, never
+capabilities. The view advertises form elicitation. It accepts only supported
+forms for the active turn; a question cannot answer a permission request.
+`session/new` opens a chat; only the selected, supplied or linked ID can
+request `session/load` or fast `session/resume`. `session/fork` requires the
+current chat and optional agent-supplied message ID. Requests with extra
+directories require agent support and a fresh disclosure. History is for display, never
 resubmitted. A Hermes ID never reaches agy. Y supplies this installation's `omh mcp serve` for that request
 only, scoped to the homes shown. It offers status, recommendations, probes,
 planning, worktree and evidence queries, and governed memory lookup and
 capture. Offering a server doesn't prove the agent connected. N supplies an
 empty list, not a request to disable the agent's existing customizations.
-Neither choice writes a global MCP entry or installs skills.
+S adds [two-way sync](AGENT-SYNC.md) after a second confirmation. No choice
+writes a global MCP entry, changes permission rules or installs skills.
 
 The terminal renders streamed text, tool activity and reported context use.
 The person's submitted text goes to `session/prompt`; stop sends
-`session/cancel`. No queued draft is sent on completion. Tab searches local
+`session/cancel`. Ordinary drafts never auto-submit. Only explicit `/queue`
+text advances after successful completion. Google agy 1.5+ supports a concurrent
+`session/prompt` to steer. OMH correlates the original result and steering
+acknowledgements before releasing the queue. A steered request cannot
+acknowledge a checkpoint. Other peers retain cancel then a new turn. Neither
+failed steering nor disconnect triggers a replay. Tab searches local
 and advertised commands and inserts a choice without running it. Ctrl+G
 (model) and Ctrl+T (thinking level) preserve the draft. They filter labels
 and IDs locally and use `session/set_config_option` with the original agent
 value, never alter approval mode, and show the confirmed settings. `/omh <task>`
 stages a workflow suggestion in the editor. `/dag <goal>` is a local preview,
-not Hermes DAG execution. `/usage`, `/session` and `/help` are local too.
+not Hermes DAG execution. `/dag run GOAL`, `/agents TASK`, `/kanban hermes` and
+`/persistent status` can transfer a visible command into an idle Hermes
+editor after selection. The transfer is not submission. `/hooks` inspects
+optional integrations and controls the visit-local bell; it cannot install them.
+On an inline switch, the effective
+Hermes effort is matched once to the nearest advertised `thought_level`
+after new/load. The lower level wins a tie. A timeout or refusal never
+submits a draft or changes Hermes. Only agent-reported values are shown.
+
+`/sessions` uses `session/list` only with list and load support, filters by
+working directory, and closes the old connection before a fresh offer. A
+different chat selected during an inline visit does not inherit the link,
+sync or manual context. `/history` and `/rewind` read visible message text;
+rewind stages an edit, not a rollback. `/copy` uses the terminal clipboard
+route. `/diff` uses the local Git pager. Attachments are held locally until
+submission. ACP image, audio and embedded resource blocks each require
+their own capability. Text and binary resources carry the selected file URI.
+The grant for additional folders does not mean tools are sandboxed there.
+
+`/usage local` counts prompts from this visit separately from context use.
+It lists the last 16 finished turns and any running turn. A reported zero
+is distinct from a missing counter. Steering does not start another turn.
+`/usage` also requests the advertised native command on Google agy 1.5.31+
+on the same connection. Its output is not an assistant turn or a synced
+message. Missing counters are not estimated. Only explicit `/usage quota`
+can start a separate bounded `agy usage --json` query, using the visit's
+executable and the default account. No separate named-account CLI query or fallback.
+
+`agent_runtime.py` provides local command, preference and workspace controls
+to both editors. Gateway submission and ACP submission stay separate. The
+private defaults store is keyed by both homes and runtime/account, outside
+the project. Only a fresh argument-free interactive `omh` can honor the
+opt-in agent choice, never ahead of an interrupted Hermes session. Alt+G
+keeps the editors in memory by workspace, account and pair; neither these
+drafts nor the queue become a saved handoff. Live readers recheck the visit
+and cannot issue worker actions, write the native board or start a workflow.
+
+`terminal_shell.py` renders the live transcript and queued messages for both
+editors. The agent that owns a turn still owns its transport, cancellation
+and permissions. The Antigravity editor can report pending Hermes events
+without consuming them. ACP command hints and reported activity are display
+data, not local commands, evidence of a Hermes worker or permission to act.
+An advertised tier, auto-review or system prompt extension does not grant a
+setter. Reconnecting rechecks capabilities; a timeout or disconnect never
+replays a prompt. Only inline image and audio data increase the outbound
+prompt allowance. The ordinary message and inbound frame limits still apply.
 
 Only a `session/request_permission` for the active turn can open an approval.
+Removing a call from the activity list does not give late events a new owner.
+After 4,096 distinct evictions, unbound events require a fresh `tool_call`.
+Reported auto-review labels stay visible during review, even when the
+permission request arrived without an activity row. They never grant access.
 `antigravity_view.py` shows the escaped tool call, defaults to denial and
 requires a visible, explicit **Allow once** selection after scrolling to the
-end. There is no persistent grant. A request that can't be presented safely,
-including one larger than the review limit, is cancelled. The client never
+end. Command and edit excerpts supplement, never replace, the full input.
+No reply selects a persistent grant. Separately, when idle, `/permissions`
+can request a known `mode` advertised by agy after a second review and a
+visible Apply choice. Native modes can change which future calls ask for
+approval. OMH writes no permission rules. A request that can't be presented safely,
+including one larger than the escaped review limit (1 MiB for structured
+calls, 64 KiB for opaque string input), is cancelled. The client never
 executes an agent tool call itself. For the user's controls see
 [Installation](INSTALLATION.md#chat-with-antigravity-in-the-omh-terminal).
 
@@ -76,8 +142,8 @@ is outside the OMH installation and survives removal of OMH.
 
 The storage switch is undocumented. After the person's choice, before each
 named action, OMH starts a disposable `agy` with an empty home and working
-directory, no desktop bus and no MCP servers. It requires `agy` 1.6.5 or
-1.6.6, an authentication refusal from `session/new` and a positive file-storage
+directory, no desktop bus and no MCP servers. It requires `agy` 1.6.5,
+1.6.6 or 1.6.7, an authentication refusal from `session/new` and a positive file-storage
 diagnostic in that temporary worker's log. Only the check requests diagnostic
 logging. The real connection must report the same agent and version before
 any session or account request. A missing signal stops the visit; this is a
@@ -92,8 +158,8 @@ wait does not undo an action already sent to Google.
 
 ### Switching between Hermes and Antigravity
 
-`agent_switch.py` links two chats and nothing else: not their tools,
-permissions, histories or settings. The link is a pair of IDs in
+`agent_switch.py` persists only a pair of IDs, not permissions, histories
+or settings. The link is stored in
 `<omh_home>/tui/agent-links-<scope>.json`, written 0600, at most 512 per file,
 the oldest dropped first. The scope is a hash of the OMH home, Hermes home,
 workspace and, for named logins only, the account folder. A Hermes chat
@@ -116,7 +182,7 @@ return. From the shell, `/hermes` ends agy first and opens the TUI on the
 linked chat's own home, or on a new chat. If that home or the OMH TUI
 cannot open, it says so and exits 1: no other home, no plain Hermes terminal.
 
-Neither agent sees the other's messages unless the person sends them.
+Without explicit sync, neither agent sees the other's messages unless the person sends them.
 `/hermes context`, or `/antigravity context` in Hermes, fills the composer
 with a quoted draft of visible dialogue, at most 8,000 characters: no tool output, hidden or model-only message, and no
 earlier handoff inside it. The input behind the command is dropped, so a
@@ -196,7 +262,11 @@ Only session reports can populate the snapshot.
 
 ### Proofreading
 
-Proofreading is opt-in. The first successful Alt+P check on an eligible draft
+Proofreading is opt-in. In Antigravity's main composer, Alt+P asks the TUI
+to check the current draft once. It never saves a preference, runs on a timer
+or changes the local dictionary. A result for a different draft is discarded.
+
+In Hermes, the first successful Alt+P check on an eligible draft
 creates `<omh_home>/proofread/config.json` with `{"enabled": true}` if absent.
 The TUI shows a one-time notice after saving. A background task reads the
 preference on the first eligible draft and saves it after explicit
@@ -257,14 +327,12 @@ The next-prompt suggestion is opt-in and off by default: `OMH_SUGGEST=1`
 TUI in that terminal only: the OMH plugin inside Hermes asks for a block only
 when the saved choice is `hermes`, whatever a terminal says, so `OMH_SUGGEST=1`
 over a saved `off` shows state suggestions only, and `OMH_SUGGEST=0` over a
-saved `hermes` hides them while Hermes is still asked. The plugin tells
-platforms apart by Hermes' `platform` value alone, and Hermes' own `hermes
+saved `hermes` hides them while Hermes is still asked. Hermes' own `hermes
 --tui` reports `tui` as the OMH TUI does: with the saved choice `hermes`, its
 turns get the instruction too, and only its final text, not its stream, loses
-the block. So do omher's chats: its bridge opens sessions with no source, which
-Hermes resolves to `tui`, and it reads this same contract, so omher hides the
-block while it streams and offers the suggestion in its own composer, which it
-only fills ([omher Boundary](OMHER-BOUNDARY.md), rule 96). After a turn ends complete, the
+the block. The plugin excludes turns attributed to omher: its composer uses
+Hermes' separate `prompt.suggestion` event instead ([omher Boundary](OMHER-BOUNDARY.md),
+rule 96). After a turn ends complete, the
 TUI shows one suggested next prompt as ghost text in the empty main composer,
 in the placeholder's place. In `hermes` mode it is the reply's own fenced
 `omh-next` block, which the OMH plugin asked for in the same turn and which the
@@ -1134,16 +1202,36 @@ when anything is missing or the read fails.
 
 ## Kanban actions
 
-Down or Ctrl+N on an empty composer focuses the existing Kanban activity rows
-when `↓ Kanban` is shown. Actions (`a`), read-only details (`Enter`), and
-replies open beneath the selected row without an alternate screen. `/kanban`,
-`/kanban needs`, and `/kanban resume` open or resume the inline board workspace
-beneath the composer (`Tab`/`n` lenses, `b` local board pin, `/` search across
-active and archived tickets, `f` status filter, `c` triage capture without
-dispatch, `o` board/worker operations, `?` help, `r` refresh). Local board
-pinning and browsing never change Hermes' global `kanban/current` board, and
-ticket input/drafts stay separate from the chat composer (surviving refresh,
-resize, and preemption with explicit `/kanban resume`).
+A board-scoped Needs You chip on the info line stays separate from the agent
+count and distinguishes unavailable (`Needs You ?`) from `0 Needs You`. When
+`↓ Kanban` is shown, plain `Down` enters the Kanban activity rows keeping the
+chat draft and caret untouched whenever `Down` would not move inside the
+composer (on the last visual/logical line and not browsing history, in standard
+and Vim insert/normal modes; `Ctrl+N` enters on an empty composer). When a
+roster or active DAG hides Kanban, or a Kanban form is suspended, the info chip
+discloses that state and the `/kanban` or `/kanban resume` route back.
+
+`Enter` opens the tabbed read-only inspector (`l` opens Runs with byte-bounded
+`f` live log follow that stops on exit, ticket/tab change, run completion, or
+suspension; `J`/`K` step tickets), `w` expands the activity strip on the same
+ticket, `a` opens actions (and `u`/`y`/`g` invoke the same guarded forms and
+explicit `y` confirmation), `i` explicitly appends only a board-qualified
+reference (`BOARD/ID`) to the chat draft without auto-sending (recorded as an
+approved exception in `DESIGN.md`), and plain left-clicks on visible Kanban
+rows open the clicked ticket without altering transcript wheel scrolling.
+
+`/kanban`, `/kanban needs`, `/kanban all` (or `/kanban needs all`),
+`/kanban ticket [BOARD/]ID`, `/kanban board BOARD`, `/kanban new [BOARD]`,
+`/kanban resume`, and `/kanban help` open or resume the inline board workspace
+beneath the composer without discarding a suspended draft (`1`–`6` and `Tab`/`n`
+lenses, `N` read-only all-boards Needs You with unreadable-board disclosure,
+`b` local board pin, `B` previous board, `/` live debounced search with `Esc`
+restore, `f` status filter intersecting the lens including `triage`, `Space`/`M`
+mark visible/`x` clear marks, `c` triage capture without dispatch, `o`
+board/worker operations with explicit scope, `?` help, `r` refresh). Local
+board pinning and browsing never change Hermes' global `kanban/current` board,
+and ticket input/drafts stay separate from the chat composer (surviving
+refresh, resize, and preemption with explicit `/kanban resume`).
 
 The inline views (`src/tui/kanban_actions.py`, `src/tui/kanban_query.py`,
 `src/tui/kanban_view.py`, and `src/tui/kanban_ticket.py`) read the selected

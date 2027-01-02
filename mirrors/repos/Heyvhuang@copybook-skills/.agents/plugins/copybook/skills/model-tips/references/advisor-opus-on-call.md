@@ -1,6 +1,6 @@
 # /advisor: Sonnet 5.5 works, Opus on call
 
-$20 plan on Opus by default: Haiku reads, Sonnet works, Opus advises, until Claude Code turns /advisor off on 5 January 2027.
+$20 plan on Opus by default: Haiku reads, Sonnet works, Opus advises. The prompt keeps /advisor on after 5 January 2027.
 
 ## Steps
 
@@ -21,11 +21,11 @@ The user chose this tip. The steps above are written for a person; do them for t
 ```text
 Set up my Claude Code to match this tree:
 1. For the three subagents in the tree, check ~/.claude/agents and .claude/agents first. Reuse fitting ones, and propose new ones only for missing roles. Set the ones that read code and look up docs to model: haiku, and the one that edits code and runs tests to model: sonnet. Leave any subagent that already sets a different model alone, and list it.
-2. In ~/.claude/settings.json, set model to sonnet and advisorModel to opus.
-3. Check these environment variables and report them without changing anything: CLAUDE_CODE_DISABLE_ADVISOR_TOOL turns the advisor off, and so does DISABLE_TELEMETRY or anything else that stops flag fetching. CLAUDE_CODE_SUBAGENT_MODEL_FORCE forces every subagent onto one model. Then check the version: if Claude Code is older than 2.1.293, tell me (in earlier versions, haiku still meant Haiku 4.5). Don't upgrade it yourself.
+2. In ~/.claude/settings.json, set model to sonnet and advisorModel to opus. Under env in the same file, set CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR to "1": from 5 January 2027 Claude Code turns the advisor off without it.
+3. Check these environment variables and report them without changing anything: CLAUDE_CODE_DISABLE_ADVISOR_TOOL turns the advisor off. CLAUDE_CODE_SUBAGENT_MODEL_FORCE forces every subagent onto one model. Then check the version: if Claude Code is older than 2.1.353, tell me (the setting in step 2 needs that version). Don't upgrade it yourself.
 4. Add one rule to ~/.claude/CLAUDE.md: ask the advisor before committing to a big plan, when the same error shows up a second time, and before calling a long task done.
 
-Show me the changes first. Don't edit any files yet.
+Show me the changes first. Don't edit any files yet. Once the changes are in, tell me to restart Claude Code.
 ```
 
 ## Agent tree
@@ -56,7 +56,7 @@ read code     edits + tests   look up docs
 
 The $20 plan now runs your whole session on Opus by default. To make your quota last longer, switch the main session to Sonnet and keep Opus on call with `/advisor`.
 
-Launch with `claude --model sonnet --advisor opus` to make Opus an advisor on the sidelines. Sonnet keeps doing the work and calls Opus in at three moments:
+The prompt below makes Opus an advisor on the sidelines. To try it for one session on a Mac or Linux, run `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1 claude --model sonnet --advisor opus`. Sonnet keeps doing the work and calls Opus in at three moments:
 
 - Before committing to a plan: is it right?
 - When the same error keeps coming back: am I heading the wrong way?
@@ -64,10 +64,12 @@ Launch with `claude --model sonnet --advisor opus` to make Opus an advisor on th
 
 Opus reads the whole session and gives advice. Sonnet still writes the code.
 
-The advisor docs, with the setting that keeps `/advisor` on after Claude Code turns it off for Claude subscriptions: https://code.claude.com/docs/en/advisor
+From 5 January 2027 Claude Code turns `/advisor` off unless `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` is set. The prompt sets it. Restart Claude Code afterwards (2.1.353 or later). Anthropic now calls the advisor deprecated and recommends one strong model instead, so use this to stretch your quota. Docs: https://code.claude.com/docs/en/advisor
+
+The names `sonnet` and `opus` in Claude Code now give you 5.6, so read 5.5 on this page as 5.6.
 
 The original text is in an image.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/switch-to-sonnet-5-5-with-opus-on-call): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119082454120337491) on 7 Nov 2026, 959 saves as of 5 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/switch-to-sonnet-5-5-with-opus-on-call): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119082454120337491) on 7 Nov 2026, 959 saves as of 5 Dec 2026. Last check: changed on Sonnet 5.6, 1 Jan 2027. For Claude Code.

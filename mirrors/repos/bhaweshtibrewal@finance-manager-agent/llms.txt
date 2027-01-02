@@ -1,18 +1,18 @@
 # Finance Manager Agent
 
-> Finance Manager Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. The finance manager that finds who has not paid you. Matches and checks with scripts, reads only and never pays, sends, buys, upgrades or cancels anything. Free under Apache-2.0.
+> Finance Manager Agent: an AI agent skill for any AI assistant or agent. The finance manager that finds who has not paid you. Matches and checks with scripts, reads only and never pays, sends, buys, upgrades or cancels anything. Free under Apache-2.0.
 
 Finance Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/finance-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.10.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.10.2. The skill file is the source of truth for the workflow.
 
 Self-setup: it works first and offers to save the answers in .crew/finance-manager-agent.md after; "reconfigure" asks again.
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/finance-manager-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/finance-manager-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -32,7 +32,7 @@ Self-setup: it works first and offers to save the answers in .crew/finance-manag
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/finance-manager-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/finance-manager-agent` then `/plugin install finance-manager-agent@finance-manager-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/finance-manager-agent` then `/plugin install finance-manager-agent@finance-manager-agent`
 
 ## Optional
 

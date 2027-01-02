@@ -12,7 +12,7 @@ Your site looks like every other AI site: get a DESIGN.md from 10 real sites, 3 
 
 1. Copy a prompt: Reference Hunter, Three Mockups, AI-Look Ban, Stranger Judge or Polish Pass.
 2. Send it to Claude Code in your project, the Stranger Judge to a brand new chat with a screenshot.
-3. You get: Pages that follow your DESIGN.md, built with shadcn/ui and Magic UI and checked at 375px wide.
+3. You get: Three mockups to pick from, then a page that follows your DESIGN.md, checked at 375px wide.
 
 Follow the steps above within the task the user requested.
 
@@ -69,4 +69,4 @@ Paste the Stranger Judge into a brand new chat with a screenshot.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/five-design-prompts-from-references-to-polish): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125560137129890274) on 25 Nov 2026, 331 saves as of 23 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/five-design-prompts-from-references-to-polish): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2125560137129890274) on 25 Nov 2026, 331 saves as of 23 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code.

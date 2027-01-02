@@ -11,7 +11,7 @@ Plugins install on the current host. The top of the page says **Install to: This
 
 Two tabs: **Installed** and **Plugin market**. Installed shows your plugins and **DSH official** components; some official components need **Get** to install first. Pull down or tap refresh at the top right.
 
-The first time you open the plugin market, **Plugin marketplace risks and disclaimer** comes up: third-party plugins are submitted and maintained by their developers, and being listed or passing automated checks is no official endorsement or guarantee of safety. **Iâ€™ve read this. Continue** goes in and is not asked again; **Not now** stays out, and it asks again next time.
+The first time you open the plugin market, **Plugins come from third parties** comes up: third-party developers make the plugins, which can run code on this device once installed; if something goes wrong, contact the author. **Continue** goes in and is not asked again; **Not now**, or a tap beside it, stays out, and it asks again next time.
 
 When installed plugins have updates, tap **Update available** and the count to see just those plugins. Tap again to see all installed plugins.
 
@@ -34,7 +34,7 @@ The HarmonyOS local engine installs plugins from the npm registry only; it canâ€
 
 - **Enable**: use the switch in the Installed list, or in the plugin's details. Some plugins need an engine restart.
 - **Settings**: if a plugin has settings, open them from its details once it's enabled; see Edit plugin settings in the app below. Some plugins also add rows under Plugins on the Settings page.
-- **Update**: in the plugin's market details, tap the update button. Updating uninstalls the old version first; if the new one fails to install, the plugin is left uninstalled and you can retry. The running engine keeps the old version until it restarts: on the local engine, a finished update shows **Engine restart needed**, where you can tap **Restart engine** right away or **Later**; on a remote host, you're told to restart DSH on that computer.
+- **Update**: in the plugin's market details, tap the update button. Updating uninstalls the old version first; if the new one fails to install, the plugin is left uninstalled and you can retry. The running engine keeps the old version until it restarts: on the local engine, a finished update shows **Restart the engine now?**, where you can tap **Restart engine** right away or **Later**; on a remote host, you're told to restart DSH on that computer.
 - **Uninstall**: in the details, tap **Uninstall** and confirm; you can tap **Undo** on the notice within 4 seconds, and leaving the app uninstalls it at once. The plugin is removed from the host; its data and settings are kept. Sometimes an engine restart is needed to remove it fully.
 - **DSH official** components can be turned on or off but not uninstalled, and the switch applies to every chat on that host.
 

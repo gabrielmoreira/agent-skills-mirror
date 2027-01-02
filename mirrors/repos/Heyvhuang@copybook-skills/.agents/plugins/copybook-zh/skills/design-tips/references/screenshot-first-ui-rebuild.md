@@ -5,7 +5,7 @@ For crowded pages, Claude Code flags the five biggest layout problems and rebuil
 ## Steps
 
 1. Copy the prompt.
-2. Paste it into Claude Code started with claude --chrome, after you run /advisor fable.
+2. Paste it into Claude Code started with claude --chrome.
 3. You get: 5 biggest hierarchy and density problems, a rebuild on new scales only, checked at 1440 and 390.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -24,9 +24,9 @@ Run my app, open every page in Chrome yourself and screenshot it. List the 5 big
 
 ## Background
 
-Fable 5.2 + Opus 5.5 is scary good at UI. Before it touches code, have it run your app, screenshot every page and pick it apart. This works really well.
+Claude Code is scary good at UI. Before it touches code, have it run your app, screenshot every page and pick it apart. This works really well.
 
-Launch `claude --chrome`, run `/advisor fable` (Opus builds, Fable reviews), then paste the prompt. Claude Code turns `/advisor` off for Claude subscriptions on 5 January 2027.
+Launch `claude --chrome`, then paste the prompt.
 
 ## Source
 

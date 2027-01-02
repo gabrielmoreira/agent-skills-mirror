@@ -41,4 +41,4 @@ We ran it twice on a half-finished booking app with GPT-6.3 Astra, before a few 
 
 ## Source
 
-From [Copybook](https://copybook.page/t/finish-your-half-built-app-while-you-are-out), published on 31 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/finish-your-half-built-app-while-you-are-out): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2138621207117226315) on 31 Dec 2026, 261 saves as of 1 Jan 2027. For Codex.

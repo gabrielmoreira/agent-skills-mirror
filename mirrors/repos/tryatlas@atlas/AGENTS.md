@@ -4,8 +4,8 @@ This file provides guidance to coding agents working in this repository. `CLAUDE
 symlink to it, for Claude Code.
 
 Atlas is a Tauri v2 desktop app: a React 19 frontend over a Rust backend, one cargo
-workspace, and the agent engine under `vendor/atlas-engine/` (its crates are
-`atlas-engine-*`; ADR-0003 has its origin).
+workspace. It ships no agent of its own: it hosts the ACP agents the user installs
+(ADR-0032).
 
 This file is deliberately short. It carries the commands, and the invariants that fail
 **silently** — where nothing errors, every gate is green, and the symptom is in the
@@ -24,6 +24,7 @@ wouldn't surface it: a ban with no exit, or a decision whose rule isn't in its t
 | tokens, type/radius/elevation/z-index/motion scales, primitives             | `docs/reference/design-system.md`                                                                                |
 | theme keys, theme import, icon themes, config, keybindings                  | `docs/reference/`                                                                                                |
 | Linux packages, supported distros, release signing                          | `docs/reference/linux-support.md`                                                                                |
+| what a self-hosted server is, has and expects of the app                    | `docs/client-contract.md` in `tryatlas/community`, ADR-0033                                                                    |
 | the browser mock backend                                                    | `src/dev/mock-backend/README.md`                                                                                 |
 | what a contract suite guards, and why nothing else can                      | that suite's docblock in `tests/`                                                                                |
 | what the web app, the org agent (Atlas), ROI or RC do; their wire contracts | `../server/docs/api/` (pull first)                                                                               |
@@ -66,9 +67,8 @@ bun run ci:local        # what CI would run for this branch, as CI runs it (clip
 - **Before submitting a PR — heavy. This is "done" for a PR.** `bun run ci:local`: every job CI would
   plan for the branch, natively, plus Linux-target clippy for the
   crates flagged `cross`. A red job here is a red job in CI; fix it before opening
-  the PR. Two things only CI judges: the app's Linux and Windows compile checks
-  (`app-linux`, `app-windows`), and the sandbox crate's Linux behaviour, whose
-  suites run here under seatbelt. Don't start Docker to cover them unless asked;
+  the PR. Only CI judges the app's Linux and Windows compile checks
+  (`app-linux`, `app-windows`). Don't start Docker to cover them unless asked;
   `--linux` is the container replica, for when you suspect Linux itself. It plans against the merge base with
   the branch's upstream, so a branch that tracks its own remote plans almost
   nothing: pass the PR's base, `bun run ci:local --base origin/dev`.
@@ -83,7 +83,7 @@ Narrowing:
 
 ```bash
 bun run test src/lib/time-ago.test.ts
-cargo test -p atlas-native-agent --test engine_turn   # -p resolves from anywhere
+cargo test -p atlas-agent-manager --test sessions   # -p resolves from anywhere
 ```
 
 Generated files — the TOML/SVG/Rust is the source, the committed output is derived,
@@ -166,14 +166,6 @@ root; profiles are workspace-global, so no member may carry its own; and
 `[profile.dev.package."*"]` does not match workspace members, which is why every member
 restates `opt-level = 1`.
 
-**The engine is quarantined.** Exactly one manifest may name an `atlas-engine-*` crate:
-`crates/atlas-native-agent/Cargo.toml` (`engine-quarantine.test.ts`). The Apache-2.0
-LICENSE/NOTICE travel with the code (`vendor-licensing.test.ts`, needs `fetch-depth: 0`),
-and the stripped telemetry paths must stay stripped (`engine-no-phone-home.test.ts`).
-Per ADR-0003 the port is first-party code — editing it, manifests included, is ordinary
-work, not a fork edit. `clippy.toml` at the repo root is the engine's own lint config, kept at the root; without
-it the `atlas-native-agent` Clippy job fails on ~500 engine sites.
-
 **Node singletons and the Vite `dedupe` list are load-bearing.** Two copies of
 `@codemirror/*` or `pdfjs-dist` break editor theming and PDF rendering _in production
 only_. `@tryatlas/design`, `@base-ui/react` and `motion` are in the `dedupe` list too
@@ -203,8 +195,8 @@ independent `catch_unwind` guards depend on it.
 `CONTRIBUTING.md` list what may never be sent, and a pipeline change updates
 `TELEMETRY.md` in the same PR.
 
-**`.gitignore` ignores `*.md` except an allowlist** (read the block around line 38).
-Anything outside it — including most of `docs/agents/` — shows as
+**`.gitignore` ignores `*.md` except an allowlist** (the `!` entries below its `*.md` line).
+Anything outside it — including any `docs/agents/` file not listed there — shows as
 `!!` ignored rather than `??` untracked, so new markdown that should ship needs
 `git add -f` plus a `.gitignore` exception or it silently drops out of the commit.
 
@@ -232,6 +224,12 @@ Each of these is a multi-file edit where missing one compiles fine.
   its mount policy is persistent). Three suites hold a table with a row to add:
   `src/lib/tab-registry.test.ts`, `tab-multiplicity.test.ts` beside the layout store,
   and `tests/persistent-tab-render-contract.test.ts`.
+- **A telemetry event** — an `[[event]]` (and its `[[property]]`s) in
+  `src-tauri/telemetry-events.toml`, `bun run telemetry:gen`, then the call:
+  `crate::telemetry::track` in Rust, or `track` from
+  `@/features/telemetry/lib/track` for a `ui` event. A new `src/features/<dir>` needs an
+  event or an `[[exemption]]`; `tests/telemetry-registry.test.ts` fails until it has one.
+  `CONTRIBUTING.md` → "Telemetry".
 - **A mock** — an unmocked command resolves `null`, so an empty panel in `bun run dev`
   usually means "add a fake", not a UI bug. The badge bottom-right counts them.
 
@@ -248,7 +246,9 @@ knows a hook only by its `useX` name, so a hook behind any other name (the retir
 Stores never call other stores — cross-feature coordination is `getState()` at an action boundary or a
 window event, declared in the map in `src/lib/window-events.ts` and sent and heard
 only through its `emitWindowEvent` / `onWindowEvent` / `useWindowEvent`. Tailwind
-composed via `cn()`.
+composed via `cn()`. The settings store's `hydrate` does **not** run
+`applySettingsSideEffects`: a settings side effect that must hold from launch is
+applied in `hydrate` as well.
 
 The frontend never touches the filesystem or spawns anything — it all goes through
 `invoke()`. **Rust owns authoritative state** for the heavy subsystems (chat log,
@@ -266,19 +266,23 @@ restart.
 
 ## The agent runtime
 
-The thing most worth un-learning: **there is no ladder of selectable built-in agents.**
-Atlas ships one native agent — the engine, driven from `crates/atlas-native-agent` —
-plus whatever ACP agents the user has installed, and per ADR-0002 no agent gets special
-treatment: capability is discovered over the wire, never hardcoded by agent id. The seam
+Atlas runs the ACP agents the user has installed and nothing else (ADR-0032). A fresh
+profile has none, and "no agent" is a state the UI renders (`NO_AGENT_ID`, `hasNoAgent` in
+`src/types/agent.ts`): never add a fallback agent. The id `atlas-agent` belongs to the
+built-in agent Atlas used to ship and survives only in old records. Per ADR-0002 no agent
+gets special treatment: capability is discovered over the wire, never hardcoded by agent id. The seam
 is `pub trait AgentConnection` in `crates/atlas-acp-thread/src/connection.rs`.
 `docs/architecture.md` maps the crates around it.
 
 Decisions that shape this area, in `docs/adr/`: session identity is an Atlas-minted
-`threadId` and Atlas never scrapes another program's storage (0001); the engine runs
-in-process with an Atlas-owned `EngineHome` (0004); `~/.agents/skills` is the skill
-store and the slash picker comes purely from ACP advertisement (0005); the model
-catalogue is the gateway's, with no Atlas-authored fallback (0007); every hop of the
+`threadId` and Atlas never scrapes another program's storage (0001); `~/.agents/skills` is the skill
+store and the slash picker comes purely from ACP advertisement (0005); every hop of the
 start path has a timeout (0008).
+
+A test runs a scripted agent in-process through `AgentManager::stand_in`
+(`fresh_host_with_agent` in `agent_host.rs`); the app never calls it. The UI and
+organisation tool servers are offered only to a connection that carries UI control or
+organisation access, and no ACP connection does, so no agent gets them today.
 
 The session-delta wire is **additive-only**. Adding an optional field or a new variant
 is ordinary work, done in the same change as its consumers plus
@@ -286,18 +290,11 @@ is ordinary work, done in the same change as its consumers plus
 regenerates the TypeScript the frontend reads it through.
 Renaming or removing a variant/field, or changing a field's meaning, is a breaking
 change: update every consumer (chat store / UI, capture recorder, analytics /
-transcript / memory) in the same change. The contract tests are the authority;
-`docs/agents/delta-wire-contract.md` does not exist in the repo.
+transcript / memory) in the same change. The contract tests are the authority.
 
-**Linux-only paths cannot be answered from macOS.** The engine sandboxes commands
-through an `atlas-engine-linux-sandbox` helper, backed by bubblewrap; macOS seatbelt
-needs none, so a green macOS run proves nothing about it. On Linux the app binary _is_
-that helper: `run_engine_helper_if_asked` dispatches the arg0 alias that
-`crates/atlas-native-agent/src/linux_sandbox.rs` installs. Lose either half and every
-sandboxed command is refused before it runs, with the turn ending normally. `bun run
-ci:local --linux atlas-native-agent` runs that job in a container; CI's Linux jobs are the
-authority, and `release-linux.yml`'s `Verify` is the authority on the shipped packages.
-Two more cost nothing on macOS and most of a core on Linux: inotify reports _reads_ as
+**Linux behaves differently in ways macOS cannot show.** `release-linux.yml`'s `Verify` is
+the authority on the shipped packages.
+Two things cost nothing on macOS and most of a core on Linux: inotify reports _reads_ as
 events, so every watcher drops `EventKind::Access` first (`src-tauri/src/fs_events.rs`,
 `watcher-access-filter.test.ts`); and WebKitGTK presents a frame per animation tick, so
 infinite animations are stepped under `html.platform-linux`
@@ -307,7 +304,7 @@ infinite animations are stepped under `html.platform-linux`
 Apple Silicon `macos-latest`. That matches the team's machines, so a red job reproduces
 on the same architecture. `ci.yml` compiles and tests no x86-64. `release-linux.yml`
 builds and verifies both x86-64 and aarch64, on tags and as a dry run on pull requests
-that touch a release input, so x86-specific behaviour (seccomp syscall tables, SIMD,
+that touch a release input, so x86-specific behaviour (SIMD,
 `usize`-width assumptions in FFI) is checked there and nowhere else.
 
 ## Versioning, branching, commits

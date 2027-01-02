@@ -328,7 +328,7 @@ Item fields:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `sha` | string | Full commit SHA (40 chars) |
+| `sha` | string | Full commit SHA |
 | `short_sha` | string/null | Short commit SHA, abbreviated per `core.abbrev` (auto-extends for ambiguous prefixes); null when the commit can't be read |
 | `subject` | string/null | Commit subject (first line); null when not loaded, as for a prunable worktree |
 | `committed_at` | string/null | Committer time, RFC 3339 UTC; null when not loaded |
@@ -469,7 +469,7 @@ Presentation only — every value here renders facts that appear elsewhere in th
 | `"no_added_changes"` | The three-dot diff (`main...branch`) is empty — no file changes beyond the merge-base |
 | `"trees_match"` | Different history, but the branch's tree is identical to the default branch's |
 | `"merge_adds_nothing"` | The branch has changes, but merging them leaves the default branch's tree unchanged (e.g. a squash merge where the target advanced on other files) |
-| `"patch_id_match"` | The branch's squashed diff matches a single commit on the default branch (e.g. a GitHub/GitLab squash merge) |
+| `"patch_id_match"` | The branch's diff matches one default-branch commit (squash), or each branch commit matches a distinct default-branch commit (rebase) |
 
 ### review states
 

@@ -1,19 +1,19 @@
 # Localization Engineer Agent
 
-> Localization Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Translate your app with a language model and know that no string was missed. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Free under Apache-2.0.
+> Localization Engineer Agent: an AI agent skill for any AI assistant or agent. Translate your app with a language model and know that no string was missed. Runs numbered round trips with a language model so every answer lands on the right key, spots a reply that was cut off and checks that layout stays the same. Includes a worksheet, import and audit script. Free under Apache-2.0.
 
 Localization Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/localization-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.4. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/localization-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/localization-engineer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/localization-engineer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -25,7 +25,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/localization-engine
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/localization-engineer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/localization-engineer-agent` then `/plugin install localization-engineer-agent@localization-engineer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/localization-engineer-agent` then `/plugin install localization-engineer-agent@localization-engineer-agent`
 
 ## Optional
 

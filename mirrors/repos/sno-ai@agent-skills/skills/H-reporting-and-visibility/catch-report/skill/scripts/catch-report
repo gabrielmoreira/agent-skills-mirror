@@ -107,10 +107,12 @@ utc_from_epoch() { # <epoch seconds>
   if (( GNU_DATE )); then date -u -d "@$1" +"$TFMT"; else date -u -r "$1" +"$TFMT"; fi
 }
 
-if [[ "$SINCE" =~ ^([0-9]+)([mhd])$ ]]; then
-  cutoff="$(utc_ago "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}")"
+if [[ "$SINCE" =~ ^([0-9]{1,9})([mhd])$ ]]; then
+  cutoff="$(utc_ago "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" 2>/dev/null)" || cutoff=""
   # The findings ledger holds local days.
-  if (( GNU_DATE )); then cutoff_day="$(date -d "$cutoff UTC" +%F)"; else cutoff_day="$(date -r "$(utc_epoch "$cutoff")" +%F)"; fi
+  if (( GNU_DATE )); then cutoff_day="$(date -d "$cutoff UTC" +%F 2>/dev/null)"; else at="$(utc_epoch "$cutoff" 2>/dev/null)" && cutoff_day="$(date -r "$at" +%F 2>/dev/null)"; fi || cutoff=""
+  # A number date cannot read is refused like any other unreadable --since value.
+  [[ -n "$cutoff" ]] || { printf 'catch-report: cannot read --since %s (use 7d, 12h, 30m or a date)\n' "$SINCE" >&2; exit 2; }
 else
   # GNU date reads "2w" as an hour and "7 days" as the future.
   [[ "$SINCE" == *[!$' \t']* && ! "$SINCE" =~ ^[0-9]+([A-Za-z]|\ *(min|minute|hour|day|week|month|year)s?)$ ]] && cutoff="$(utc_at "$SINCE")" || { printf 'catch-report: cannot read --since %s (use 7d, 12h, 30m or a date)\n' "$SINCE" >&2; exit 2; }

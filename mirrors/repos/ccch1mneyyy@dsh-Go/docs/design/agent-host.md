@@ -29,7 +29,7 @@ Claude、Codex、agy、pi 这些外部 Agent 由一个 **Agent 主机**（hub）
 ```text
 ~/.dsh-go/
   agents/            数据：会话设置、渠道、日志
-    host.json        运行中的主机：地址、令牌、进程号（0600）
+    host.json        运行中的主机：地址、令牌、只给本机程序的密钥、进程号（0600）
   host/              程序，可以整个删掉重装
     run.mjs          守护进程，自启登录项指向它；路径永远不变
     state.json       现在用哪版、上一版是哪版、哪版起不来

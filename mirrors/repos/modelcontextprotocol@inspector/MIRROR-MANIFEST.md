@@ -53,9 +53,9 @@ Mirror of `modelcontextprotocol/inspector` — 26 default patterns, 5 followed p
 
 - `CONTRIBUTING.md`
 - `SECURITY.md`
+- `docs/v1-to-v2-migration.md`
 - `docs/skill-authoring.md`
 - `docs/quality-gate.md`
-- `docs/v1-to-v2-migration.md`
 
 ## File Index
 

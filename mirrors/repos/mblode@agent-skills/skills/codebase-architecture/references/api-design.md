@@ -66,11 +66,15 @@ Read ambient request state through an `AsyncLocalStorage` store, never as a thre
 import { AsyncLocalStorage } from "node:async_hooks";
 type RequestContext = { tenantId: string; userId: string; traceId: string };
 const store = new AsyncLocalStorage<RequestContext>();
-export const getContext = () => store.getStore()!;
+export const getContext = () => {
+  const ctx = store.getStore();
+  if (!ctx) throw new Error("No request context: wrap this entrypoint in runWithContext");
+  return ctx;
+};
 export const runWithContext = (ctx: RequestContext, fn: () => void) => store.run(ctx, fn);
 ```
 
-Initialize it in every entrypoint: RPC, HTTP, jobs, and CLI. Forgetting jobs and CLI makes `getContext()` throw far from the cause.
+Initialize it in every entrypoint: RPC, HTTP, jobs, and CLI. Jobs and CLI are the ones forgotten; the throw names the cause, where a `!` would pass `undefined` along to fail somewhere else.
 
 ## Errors as a Contract
 
@@ -86,6 +90,7 @@ Whoever debugs a failure works from the output alone, and a structured failure i
 
 - Index for the product's most common query shape (usually `(tenant_id, filter, sort)`) and confirm it with `EXPLAIN`.
 - Every list query has a `LIMIT` and a deterministic order ending in a unique column (`ORDER BY created_at, id`); the list envelope above is its contract.
+- No queries in a loop. Fetch the set in one query (`WHERE id = ANY($1)`, a join, or a batched loader) instead of one round trip per row: it passes every test on ten rows and times out on ten thousand.
 - Let the database hold invariants it can hold: a unique constraint or `INSERT ... ON CONFLICT` instead of check-then-insert, which races under concurrent requests; a foreign key instead of an orphan sweep.
 
 ## Forwarded Credentials

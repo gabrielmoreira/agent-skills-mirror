@@ -31,7 +31,7 @@ npx skills add nutlope/hallmark -g
 ## Command: redesign a page
 
 ```text
-/hallmark redesign ./src/app
+/hallmark redesign ./index.html
 ```
 
 ## Background

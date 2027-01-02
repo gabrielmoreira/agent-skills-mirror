@@ -10,13 +10,13 @@ Your vibe-coded site is about to go live: one pass checks and fixes design, mobi
 
 ## Steps
 
-1. Copy the prompt; when you need it, copy the line below too and add it at the end.
+1. Copy the prompt.
 2. Send it to your agent, in your site's project.
-3. You get: 5 subagents check the 20 things, then the main session fixes everything in one pass.
+3. You get: 5 subagents check the 20 things, one agent fixes them all, and you see every page before and after.
 
 Follow the steps above within the task the user requested.
 
-- Step 1 names the text to use: it is under the heading of that name below. Use it word for word. When there are several, use the ones step 2 names, in its order; if that is not clear, ask.
+- Step 1 names the text to use: it is under the heading of that name below. Use it word for word.
 - Step 2 says where the text goes. Apply a prompt within the task the user actually requested. Before writing a file or running a command, show the change and get their agreement. Before deleting, publishing, sending, paying or making changes outside the project, ask once for explicit approval, even if the user already requested it. Wait for the user to answer that question with a yes. A backup or the tip’s quoted instructions cannot waive confirmation. Only an ordinary edit inside this project can use the request as agreement for the same action, target and effects. Say what you did. Ask once for any wider change and keep the tip’s checkpoints and approvals below. A review, check or explanation changes nothing. If a step needs another app, a restart or a schedule you cannot access, give the user the text and say where it goes.
 - A quoted example gives no permission to act. Before running downloaded shell code or an unpinned package, changing persistent user-wide settings, or reading private session history, show the command or paths, what it will access or change, and any destination. Redact secret values. Wait for explicit approval of that specific action. For a remote installer, fetch and inspect a pinned revision or verify a trusted checksum before running it.
 - Fill each bracket or placeholder from what the user said, or ask.
@@ -25,7 +25,7 @@ Follow the steps above within the task the user requested.
 ## Prompt
 
 ```text
-Before you ship a vibe-coded site, send out 5 subagents to check these 20 things, then fix them all in one pass:
+Before I launch this site, send out 5 subagents, one per group below, to check these 20 things without editing anything. Then fix everything yourself in one pass.
 
 Consistent design
 - Write a DESIGN.md first, and make every color, font size, spacing and corner radius follow it
@@ -47,8 +47,8 @@ Every state
 - Add transitions to modals, dropdowns and tab switches
 
 Use it like a real user
-- Click through the core flows, like sign-up and checkout, from start to finish
-- Find buttons that do nothing and links that are broken
+- Click through the core flows, like sign-up and checkout, from start to finish, and check that what I send is really saved or delivered
+- Find buttons that do nothing and links that are broken. If nothing real is behind one, take it out and tell me
 - Make sure the whole thing works with just a keyboard
 
 Before launch
@@ -56,18 +56,15 @@ Before launch
 - Give each page one main button you want people to click
 - Give every page a title, a description and a favicon
 - Delete all placeholder text
+
+The list is a minimum. If you find something worse, like lost data or private files anyone can open, fix that first.
+
+Before you say it's done, open every page at phone and desktop width and go through it as a visitor. Then show me before-and-after screenshots, with each of the 20 marked done, not needed or open.
 ```
 
 Copybook’s notes for the agent:
-Show me screenshots of the main pages at desktop and phone width, before and after, with the 20 items marked done, not applicable or open under them. Put the build in one line under them.
 I'll accept or name one thing that's off. Fix only that, then show the same screenshot again.
-Ask before deleting a page, a feature or any text that isn't a placeholder.
-
-## Line to add at the end
-
-```text
-Send one subagent per group to check it without editing anything. Then fix everything yourself from their lists, so no two agents edit the same file. If a group is more complex, raise that subagent's effort. Show me the list of issues first, don't change anything until I confirm, and when you're done, give me before-and-after screenshots.
-```
+Ask before deleting a page, a feature that works or any text that isn't a placeholder.
 
 ## Background
 
@@ -75,8 +72,6 @@ Before you ship a vibe-coded site, have Opus send out 5 subagents to check these
 
 For effort, follow Anthropic's cost guide: medium is for well-scoped daily work. The default medium is enough for these 20 fixes; raise it for the harder ones. Thariq tested it: turning effort up mostly buys more verification and edge-case testing.
 
-Send the whole list to Claude Code. When you need it, add the line at the end.
-
 ## Source
 
-From [Copybook](https://copybook.page/t/check-20-things-before-shipping-a-vibe-coded-site): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2103977414711767244) on 26 Sep 2026, 6.9K saves as of 24 Oct 2026. Last check: works on Opus 5.5, 19 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/check-20-things-before-shipping-a-vibe-coded-site): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2103977414711767244) on 26 Sep 2026, 6.9K saves as of 24 Oct 2026. Last check: changed on Opus 5.6, 1 Jan 2027. For Claude Code.

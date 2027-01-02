@@ -1,17 +1,44 @@
 ---
 name: fast-anything
-description: Coordinate Fast Anything for broad requests like “make this project faster” when the user has not picked a tool.
+description: Find why a command is slow, explain it with evidence and check whether an edit made it faster with the same result. Use for performance requests such as "make this faster", memory leaks or "what got slower".
 ---
 
-# Start with the workload
+# Fast Anything
 
-For a known speed task call `fast_diagnose` once with argv, test if supplied, remaining budget in seconds and compact:true. For an unknown workload use `fast_inspect` first. Resolve ambiguity. Run trusted commands on disposable data only. Copies can affect external systems.
+Fast Anything measures. It never edits code: you do. Use the MCP tools (`fast_find`, `fast_explain`, `fast_compare`, `fast_check`) or the `fast` command with `--json`.
 
-| Goal | Route |
-|---|---|
-| Explain time | Read hot, evidence and warnings. Stop after diagnosis. |
-| Speed up | Inspect the measured source. Follow fast-optimize. Verify a joint change with session, whole:true and edits. Configure a compiled workload's build before scanning. |
-| CPU, RAM, GPU, I/O, leaks or size | Follow fast-resources. |
-| Review or resume | Use fast_status with a session or action history. Follow fast-verify. |
+Commands run for real, in a private copy, with your permissions. Run only trusted code on disposable data.
 
-Reuse the session. Follow a relevant actions[coach.next] when available, including index 0. No index means decide or stop. Load only the relevant guide. Read [workload selection](references/diagnostics.md) if blocked. Report limits. Apply or undo only on request.
+## The loop
+
+1. **Find.** `fast_find` with the command in `argv`, such as `{"argv":["python","app.py"]}`. Use a command that finishes and prints a stable result. Without a command it lists what the project can run.
+2. **Read.** `fast_explain` with `focus` set to the problem number or `file::function`. Then read that source and its callers.
+3. **Edit.** Change the project's own files. One cause at a time. Keep what the answer says to keep.
+4. **Check.** `fast_check`. It compares your files with the version `fast_find` measured.
+
+## What the answers mean
+
+| `outcome` | Meaning | What to do |
+|---|---|---|
+| `found` | `find` found something slow | Explain it, then edit |
+| `passed` | Faster (or within limits), and the result is the same | Report the numbers |
+| `failed` | Slower, not faster enough, over a limit or a changed result | Fix or undo your edit |
+| `unclear` | Not enough was measured to say | Do not call it faster. Use a bigger input or more `runs` |
+| `needs-input` | Something is missing, such as a command | Follow the message and hint |
+| `error` | It could not run | Read `error` and `hint` |
+
+- A problem's certainty is `measured` (counted during the run), `likely` (read from the code) or `unknown` (only the place is known).
+- The advice under `try` is a hint. Check it against the code.
+- Report warnings, such as planted errors that the repeated calls did not catch.
+
+## Ports
+
+If an answer has `port`, ask the user its question, for example: "Keep it in Python, or prepare a port to Rust? ..." Do nothing about it until they answer.
+
+## Other questions
+
+- What got slower: `fast_compare` with no arguments, or with `base` (and `findCommit`).
+- Memory keeps growing: `fast_find` with `leaks`.
+- Cost grows with input: `fast_find` with `sizes` and `{n}` in `argv`.
+- Memory, CPU, disk or GPU: `fast_find` with `resources`, or `fast_check` with limits such as `maxMemory`.
+- A small change is unclear: `fast_check` with `noise` and the command.

@@ -1,19 +1,19 @@
 # Content Consistency Manager Agent
 
-> Content Consistency Manager Agent: AI checker for changed facts, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Change a promise once and find every page that still says the old one. Sweeps the old wording across pages, templates, generators and docs, even when a line wraps, shows a dry run first, swaps the text only when you say so, leaves history files such as changelogs alone and lists every leftover with an owner. Free under Apache-2.0.
+> Content Consistency Manager Agent: AI checker for changed facts, an AI agent skill for any AI assistant or agent. Change a promise once and find every page that still says the old one. Sweeps the old wording across pages, templates, generators and docs, even when a line wraps, shows a dry run first, swaps the text only when you say so, leaves history files such as changelogs alone and lists every leftover with an owner. Free under Apache-2.0.
 
 Content Consistency Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/content-consistency-manager-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.4.4. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.4.5. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/content-consistency-manager-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/content-consistency-manager-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/content-consistency-manager-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -25,7 +25,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/content-consistency
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/content-consistency-manager-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/content-consistency-manager-agent` then `/plugin install content-consistency-manager-agent@content-consistency-manager-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/content-consistency-manager-agent` then `/plugin install content-consistency-manager-agent@content-consistency-manager-agent`
 
 ## Optional
 

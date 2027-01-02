@@ -90,14 +90,14 @@ The base it diffs against:
 ```bash
 base=$(gh run list --workflow ci.yml --branch main --event push --status success \
   --limit 1 --json headSha --jq '.[0].headSha // empty')
-if [ -z "$base" ] || ! git fetch --quiet --depth=1 origin "$base" \
+if [ -z "$base" ] || ! git fetch --quiet origin "$base" \
    || ! git merge-base --is-ancestor "$base" HEAD; then
   echo "all=true" >> "$GITHUB_OUTPUT"; exit 0
 fi
 git diff --name-only "$base" HEAD
 ```
 
-The ancestor test needs enough history to reach `base`; fetch with a depth that covers a day of merges, or deepen until the test answers. Repo-wide checks (a whole-tree format check, the lane conformance test) stay ungated.
+The ancestor test needs history that reaches `base`: check out with `fetch-depth: 0` and `filter: blob:none`. On a shallow checkout it always fails, so the job runs everything. Repo-wide checks (a whole-tree format check, the lane conformance test) stay ungated.
 
 ## Concurrency
 
@@ -149,11 +149,10 @@ The cheapest lane: the author's machine runs the check and the affected tests ag
 
 ```bash
 git fetch --quiet origin main
-pnpm --filter "...[origin/main]" run check
-pnpm --filter "...[origin/main]" run test
+bunx turbo run check test --filter="...[origin/main]"
 ```
 
-`...[origin/main]` selects the packages changed since origin/main plus their dependents. Fetch first: a stale origin/main selects the wrong set and the proof is for a tree nobody will merge. The hook is advisory. Nothing on the merge path trusts it, because hooks are skipped with `--no-verify` and missing in fresh worktrees.
+`...[origin/main]` selects the packages changed since origin/main plus their dependents. That is a turbo and pnpm filter; `bun run --filter` matches names and paths only and cannot select by git ref. Fetch first: a stale origin/main selects the wrong set and the proof is for a tree nobody will merge. The hook is advisory. Nothing on the merge path trusts it, because hooks are skipped with `--no-verify` and missing in fresh worktrees.
 
 ## Test Selection
 

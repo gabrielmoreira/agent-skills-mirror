@@ -7,9 +7,13 @@ description: Automate browser interactions, test web pages and work with Playwri
 
 ## Quick start
 
+Always pass `--browser=chromium` to `open`. The ARTEX image installs only Chromium, and without
+the option `playwright-cli` looks for Google Chrome and stops with `Chromium distribution 'chrome'
+is not found`. The examples below and in `references/` that omit it need it too.
+
 ```bash
 # open new browser
-playwright-cli open
+playwright-cli open --browser=chromium
 # navigate to a page
 playwright-cli goto https://playwright.dev
 # interact with the page using refs from the snapshot
@@ -27,9 +31,9 @@ playwright-cli close
 ### Core
 
 ```bash
-playwright-cli open
+playwright-cli open --browser=chromium
 # open and navigate right away
-playwright-cli open https://example.com/
+playwright-cli open --browser=chromium https://example.com/
 playwright-cli goto https://playwright.dev
 playwright-cli type "search query"
 playwright-cli click e3
@@ -208,7 +212,8 @@ playwright-cli list --json
 
 ## Open parameters
 ```bash
-# Use specific browser when creating session
+# Use specific browser when creating session (the ARTEX image has only chromium)
+playwright-cli open --browser=chromium
 playwright-cli open --browser=chrome
 playwright-cli open --browser=firefox
 playwright-cli open --browser=webkit

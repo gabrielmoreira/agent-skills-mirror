@@ -16,14 +16,24 @@ export type Cli = 'claude' | 'codex' | 'hermes' | 'openclaw' | 'cursor' | 'gemin
 export interface SpawnRequest { cli: Cli; model?: string; provider?: string; cwd: string; input: string; kind?: 'labeler' | 'model' | 'preflight' }
 export interface Backend {
   spawn(request: SpawnRequest): { stdout: string };
-  // A trivial health check of the CLI (optionally under a model). True when the CLI answered.
+  // A trivial health check of the CLI (optionally under a model). True when the CLI answered; a failure may throw its cause.
   preflight?(cli: Cli, cwd: string, model?: string): boolean;
 }
 export class BackendError extends Error {
   reason: 'labeler-timeout' | 'labeler-unavailable' | 'labeler-invalid-response';
-  // `detail` (a spawn error code, or the exit status and a stderr head) goes into the message only, so
+  // `detail` (a spawn error code, or the exit status and what the CLI printed) goes into the message only, so
   // a log line explains the failure while `reason` stays the exact token labels and filters match on.
   constructor(reason: BackendError['reason'], detail?: string) { super(detail ? `${reason} (${detail})` : reason); this.reason = reason; }
+}
+// The exit status, the first line on stderr, and the last line printed, which holds the cause: Codex prints a warning
+// and the prompt before its error, Claude prints the error on stdout, OpenCode prints a JSON error event there.
+// Short enough for the labeler's log line.
+function failedExit(child: { status: number | null; stdout: string; stderr: string }): string {
+  const lines = (text: string | null): string[] => (text ?? '').split('\n').map(line => line.trim()).filter(Boolean);
+  const errors = lines(child.stderr);
+  const first = errors[0] ?? '';
+  const last = (lines(child.stdout).at(-1) ?? errors.at(-1) ?? '').replace(/^\{.*?"message":\s*"/, '');
+  return `exit ${child.status}: ${!first || first === last ? last.slice(0, 180) : `${first.slice(0, 60)} ... ${last.slice(0, 120)}`}`;
 }
 export function otherCli(half: Harness): Cli { return half === 'claude-code' ? 'codex' : 'claude'; }
 
@@ -93,10 +103,13 @@ export class RealBackend implements Backend {
     this.loopHomeBase = options.loopHomeBase;
   }
   // A trivial health check: a one-word prompt under a short deadline. The CLI is healthy when the
-  // CLI exits zero; a timeout or non-zero exit is a failed preflight.
+  // CLI exits zero; a timeout or non-zero exit is a failed preflight and throws its cause.
   preflight(cli: Cli, cwd: string, model?: string): boolean {
     try { this.spawn({ cli, model, cwd, input: 'reply with ok', kind: 'preflight' }); return true; }
-    catch (error) { if (error instanceof CeilingReached) throw error; return false; }
+    catch (error) {
+      if (error instanceof CeilingReached || error instanceof BackendError) throw error;
+      throw new BackendError('labeler-unavailable', String(error));
+    }
   }
   // Keeps the owner's interactive setup out of a turn and saves no session for the next night to harvest.
   // Claude loads no user, project or local settings (hooks, plugins, output style, model pin; the turn's working
@@ -139,7 +152,7 @@ export class RealBackend implements Backend {
     if (child.status !== 0) {
       // Over SSH on macOS the Cursor CLI cannot open the login keychain; that is a login failure, not a model failure.
       const detail = cli === 'cursor' && /keychain is locked/.test(`${child.stderr}${child.stdout}`) ? 'Cursor CLI login unreadable (keychain locked)'
-        : `exit ${child.status}: ${(child.stderr ?? '').trim().split('\n')[0].slice(0, 200)}`;
+        : failedExit(child);
       throw new BackendError('labeler-unavailable', detail);
     }
     if (cli === 'cursor') {
@@ -193,7 +206,7 @@ export class RealBackend implements Backend {
       if (isObject(child.error) && child.error.code === 'ETIMEDOUT') throw new CeilingReached('per-call-timeout');
       throw new BackendError('labeler-unavailable', isObject(child.error) && typeof child.error.code === 'string' ? child.error.code : String(child.error));
     }
-    if (child.status !== 0) throw new BackendError('labeler-unavailable', `exit ${child.status}: ${(child.stderr ?? '').trim().split('\n')[0].slice(0, 200)}`);
+    if (child.status !== 0) throw new BackendError('labeler-unavailable', failedExit(child));
     let answer: unknown;
     try { answer = JSON.parse(agy ? child.stdout.trim().split('\n').at(-1) ?? '' : child.stdout); }
     catch { throw new BackendError('labeler-invalid-response', `${agy ? 'agy' : 'gemini'}: output is not JSON`); }
@@ -270,7 +283,7 @@ with sqlite3.connect(pathlib.Path(sys.argv[1]).resolve().as_uri() + '?mode=ro', 
   const child = spawnSync(cli, args, options);
   killGroup(child.pid);
   if (isObject(child.error) && child.error.code === 'ETIMEDOUT') throw new CeilingReached('per-call-timeout');
-  if (child.error || child.status !== 0) throw new BackendError('labeler-unavailable', `${cli}: ${child.error ?? `exit ${child.status}`}`);
+  if (child.error || child.status !== 0) throw new BackendError('labeler-unavailable', `${cli}: ${child.error ?? failedExit(child)}`);
   let stdout: string;
   try {
     const events: unknown[] = cli === 'grok' ? [JSON.parse(child.stdout)] : child.stdout.trim().split('\n').map(line => JSON.parse(line));

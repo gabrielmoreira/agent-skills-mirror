@@ -51,4 +51,4 @@ The prompt works in any agent.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/check-your-agent-setup-against-openais-five-cache-rules): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2082582856182989263) on 29 Jul 2026, 715 saves as of 26 Aug 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/check-your-agent-setup-against-openais-five-cache-rules): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2082582856182989263) on 29 Jul 2026, 715 saves as of 26 Aug 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Claude Code and Codex.

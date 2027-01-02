@@ -55,7 +55,7 @@ Sheets 帮你写公式），用的是你选定并允许的来源：你自己的 
 | **Data** | 用上传文件、MCP 实时查询和计算结果制作看板与报告。可追溯来源、查找文字、分享单张图表、跟随协作者和编辑草稿 | `db/dash/meta.json` | PDF、HTML、JSON | [指南](docs/types/data.zh-CN.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | 分标签页的在线文档：标题、列表、表格、图表、图示、图片、日期、提及和下拉选项；幻灯片、白板和看板可以直接显示在页面里；可接受或拒绝的修改建议、评论、每个标签页各自的版本历史；可导入 Markdown、Word 和 PDF | `doc/doc.json` | Markdown、纯文本、Word、PDF、HTML；可[发到](docs/send.zh-CN.md)公众号草稿箱、飞书、Google Docs 或你的博客 | [指南](docs/types/docs.zh-CN.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | 制作动画短片或跨场景的软件演示。添加旁白、配乐、音效和字幕，调整场景时长，在画面上标注意见。录制和多版本对比可选。 | `db/film/meta.json` | MP4、GIF，可选 MOV、HTML 和 ZIP | [指南](docs/types/motion.zh-CN.md) · [SKILL](artifact-types/motion/SKILL.md) |
-| **Page** | Agent 整张写好的自由 HTML 页面（小部件、小工具、小游戏或解释页），也可以按网址翻译或复刻一张网页，连同它的图片、样式和脚本；按声明开放运行时能力（共享数据库、上传、评论、实时消息、你选的模型、你的连接器里的工具）；可发布到自建的 Node 站点或 Cloudflare 站点 | `index.html` | PDF、Markdown | [指南](docs/types/page.zh-CN.md) · [SKILL](artifact-types/page/SKILL.md) |
+| **Page** | Agent 整张写好的自由 HTML 页面（小部件、小工具、小游戏或解释页），也可以按网址翻译或复刻一张网页，连同它的图片、样式和脚本；按声明开放运行时能力（共享数据库、上传、评论、实时消息、你选的模型、你的连接器里的工具）；可发布到自建的 Node 站点或 Cloudflare 站点 | `index.html` | PDF、Markdown；标出的文章部分可发到[公众号草稿箱](docs/send.zh-CN.md#发一张页面) | [指南](docs/types/page.zh-CN.md) · [SKILL](artifact-types/page/SKILL.md) |
 
 每个类型文件夹都是一个独立的 skill：`SKILL.md` 告诉 Agent 怎么写，`reference/` 说明文件格式，`artifact-type.json`
 向宿主描述这个类型，`scripts/`（构建产物）里是命令行工具和编辑器。
@@ -241,7 +241,7 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 `node scripts/build-npm.mjs` 把要发布的包整理到 `dist/npm/`：`@openartifactsai/*` 库包（编译成 JavaScript，带类型声明）、
 `@openartifactsai/cli`（自带 daemon 的 `open-artifacts` 命令）、`dsh-open-artifacts`、`pi-open-artifacts`、`omp-open-artifacts` 和 `opencode-open-artifacts`。发布新版的步骤：
 
-1. 改高版本号（所有包和插件清单共用一个版本号）。
+1. 运行 `node scripts/bump-version.mjs x.y.z` 改高版本号（所有包、插件清单和内置类型共用一个版本号）。
 2. 运行 `node scripts/changelog.mjs` 列出上一个 tag 以来的提交，据此在 [CHANGELOG.md](CHANGELOG.md) 顶部加一节
    `## [x.y.z] - 日期`，按 Added / Changed / Fixed 写清用户能感知的变化，并在文末补上对比链接。
 3. 将提交推送到 `main` 后，立即把同一提交的两个标签一起推送（`git push --atomic origin vx.y.z desktop-vx.y.z`）。
@@ -260,10 +260,10 @@ node scripts/build-wasm.mjs   # 需要 cargo + wasm32-unknown-unknown、wasm-bin
 `node scripts/publish-npm.mjs --legacy` 发布它们，之后 `node scripts/publish-npm.mjs --deprecate-legacy` 把旧名字标为 deprecated
 （见 [Build, test and release](docs/references/build-test-release.md#releasing)）。
 
-Open Artifacts Desktop 共用版本号，使用独立的 `desktop-v<版本>` tag。[Desktop release 工作流](.github/workflows/desktop-release.yml)
+Open Artifacts Desktop 共用版本号，使用独立的 `desktop-v<版本>` tag，只有 App 本身变了才发布。[Desktop release 工作流](.github/workflows/desktop-release.yml)
 为 macOS 应用完成 Developer ID 签名、Apple 公证并在 GitHub 发布 ZIP / DMG 和更新清单，同一个 release 里还有 Windows x64
-安装程序和免安装 ZIP（暂未做代码签名）。macOS Apple Silicon 正式签名版默认从
-GitHub 检查桌面应用更新；有更新时，侧边栏“设置”右边显示更新按钮，点击可查看下载进度并重启安装，本机服务随之一起更新，也可开启自动下载。
+安装程序和免安装 ZIP（暂未做代码签名）。macOS Apple Silicon 正式签名版默认会检查更新，
+只提供[一个更新](docs/settings.zh-CN.md#desktop-的更新)，并且只下载有变化的部分：服务和内置类型、App 自己的代码，小包换不了时才下载完整的 App。也可开启自动下载。
 Open Artifact Desktop 0.19.x 会原地更新到它，设置、登录状态、装成应用的作品和 `open-artifact://` 链接都保留。
 配置见[桌面应用发布指南](apps/desktop/RELEASING.zh-CN.md)。
 

@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `xerj-org/xerj` — 26 default patterns, 55 followed patterns, 192 file(s) materialized.
+Mirror of `xerj-org/xerj` — 26 default patterns, 58 followed patterns, 195 file(s) materialized.
 
 ## Metadata
 
@@ -17,8 +17,8 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 55 followed patterns, 192 fil
 | Ref Type      | `branch` |
 | Ref           | `main` |
 | Default pats  | 26 |
-| Followed pats | 55 |
-| Files         | 192 |
+| Followed pats | 58 |
+| Files         | 195 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -54,8 +54,11 @@ Mirror of `xerj-org/xerj` — 26 default patterns, 55 followed patterns, 192 fil
 - `docs/WHY_XERJ.md`
 - `user-feedback/16-agent-field-reports/README.md`
 - `.github/AI_CONTRIBUTIONS.md`
+- `scripts/bench/agent-gate/README.md`
+- `docs/RELEASING.md`
 - `docs/CONTRIBUTION_REVIEW.md`
 - `docs/WRITING_GUIDE.md`
+- `docs/LABEL_PACKS.md`
 - `docs/recipes/batch-search.md`
 - `docs/FACTS_API.md`
 - `docs/MODEL_QUICKSTART.md`
@@ -266,45 +269,48 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 151 | → | [`docs/CONSOLE_READER.md`](docs/CONSOLE_READER.md) |
 | 152 | → | [`docs/CONTRIBUTION_REVIEW.md`](docs/CONTRIBUTION_REVIEW.md) |
 | 153 | → | [`docs/FACTS_API.md`](docs/FACTS_API.md) |
-| 154 | → | [`docs/LOCAL_NODE.md`](docs/LOCAL_NODE.md) |
-| 155 | → | [`docs/MODEL_BUNDLE.md`](docs/MODEL_BUNDLE.md) |
-| 156 | → | [`docs/MODEL_QUICKSTART.md`](docs/MODEL_QUICKSTART.md) |
-| 157 | → | [`docs/OBJECT_STORAGE.md`](docs/OBJECT_STORAGE.md) |
-| 158 | → | [`docs/PACKAGING_DEBIAN.md`](docs/PACKAGING_DEBIAN.md) |
-| 159 | → | [`docs/recipes/air-gapped-deployment.md`](docs/recipes/air-gapped-deployment.md) |
-| 160 | → | [`docs/recipes/batch-search.md`](docs/recipes/batch-search.md) |
-| 161 | → | [`docs/RERANK.md`](docs/RERANK.md) |
-| 162 | → | [`docs/research/llms-txt-2026-09/README.md`](docs/research/llms-txt-2026-09/README.md) |
-| 163 | → | [`docs/SCRIPTING.md`](docs/SCRIPTING.md) |
-| 164 | → | [`docs/SECOND_BRAIN.md`](docs/SECOND_BRAIN.md) |
-| 165 | → | [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md) |
-| 166 | → | [`docs/SHARING.md`](docs/SHARING.md) |
-| 167 | → | [`docs/SNAPSHOT_AND_RESTORE.md`](docs/SNAPSHOT_AND_RESTORE.md) |
-| 168 | → | [`docs/WATCHING_OBJECT_STORAGE.md`](docs/WATCHING_OBJECT_STORAGE.md) |
-| 169 | → | [`docs/WHY_XERJ.md`](docs/WHY_XERJ.md) |
-| 170 | → | [`docs/WRITING_GUIDE.md`](docs/WRITING_GUIDE.md) |
-| 171 | → | [`docs/XERJ_QUERY_1_5.md`](docs/XERJ_QUERY_1_5.md) |
-| 172 | → | [`docs/XERJ_QUERY_1.md`](docs/XERJ_QUERY_1.md) |
-| 173 | → | [`docs/XERJ_VS_LUCENE.md`](docs/XERJ_VS_LUCENE.md) |
-| 174 | → | [`docs/ZERO_TOKEN_DIRECTION.md`](docs/ZERO_TOKEN_DIRECTION.md) |
-| 175 | → | [`engine/fuzz/README.md`](engine/fuzz/README.md) |
-| 176 | → | [`README.ar.md`](README.ar.md) |
-| 177 | → | [`README.es.md`](README.es.md) |
-| 178 | → | [`README.fa.md`](README.fa.md) |
-| 179 | → | [`README.ja-JP.md`](README.ja-JP.md) |
-| 180 | → | [`README.ko.md`](README.ko.md) |
-| 181 | → | [`README.md`](README.md) |
-| 182 | → | [`README.ru.md`](README.ru.md) |
-| 183 | → | [`README.tr.md`](README.tr.md) |
-| 184 | → | [`README.zh-CN.md`](README.zh-CN.md) |
-| 185 | → | [`ROADMAP.md`](ROADMAP.md) |
-| 186 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
-| 187 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
-| 188 | → | [`SECURITY.md`](SECURITY.md) |
-| 189 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
-| 190 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
-| 191 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
-| 192 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
+| 154 | → | [`docs/LABEL_PACKS.md`](docs/LABEL_PACKS.md) |
+| 155 | → | [`docs/LOCAL_NODE.md`](docs/LOCAL_NODE.md) |
+| 156 | → | [`docs/MODEL_BUNDLE.md`](docs/MODEL_BUNDLE.md) |
+| 157 | → | [`docs/MODEL_QUICKSTART.md`](docs/MODEL_QUICKSTART.md) |
+| 158 | → | [`docs/OBJECT_STORAGE.md`](docs/OBJECT_STORAGE.md) |
+| 159 | → | [`docs/PACKAGING_DEBIAN.md`](docs/PACKAGING_DEBIAN.md) |
+| 160 | → | [`docs/recipes/air-gapped-deployment.md`](docs/recipes/air-gapped-deployment.md) |
+| 161 | → | [`docs/recipes/batch-search.md`](docs/recipes/batch-search.md) |
+| 162 | → | [`docs/RELEASING.md`](docs/RELEASING.md) |
+| 163 | → | [`docs/RERANK.md`](docs/RERANK.md) |
+| 164 | → | [`docs/research/llms-txt-2026-09/README.md`](docs/research/llms-txt-2026-09/README.md) |
+| 165 | → | [`docs/SCRIPTING.md`](docs/SCRIPTING.md) |
+| 166 | → | [`docs/SECOND_BRAIN.md`](docs/SECOND_BRAIN.md) |
+| 167 | → | [`docs/SECURITY_MODEL.md`](docs/SECURITY_MODEL.md) |
+| 168 | → | [`docs/SHARING.md`](docs/SHARING.md) |
+| 169 | → | [`docs/SNAPSHOT_AND_RESTORE.md`](docs/SNAPSHOT_AND_RESTORE.md) |
+| 170 | → | [`docs/WATCHING_OBJECT_STORAGE.md`](docs/WATCHING_OBJECT_STORAGE.md) |
+| 171 | → | [`docs/WHY_XERJ.md`](docs/WHY_XERJ.md) |
+| 172 | → | [`docs/WRITING_GUIDE.md`](docs/WRITING_GUIDE.md) |
+| 173 | → | [`docs/XERJ_QUERY_1_5.md`](docs/XERJ_QUERY_1_5.md) |
+| 174 | → | [`docs/XERJ_QUERY_1.md`](docs/XERJ_QUERY_1.md) |
+| 175 | → | [`docs/XERJ_VS_LUCENE.md`](docs/XERJ_VS_LUCENE.md) |
+| 176 | → | [`docs/ZERO_TOKEN_DIRECTION.md`](docs/ZERO_TOKEN_DIRECTION.md) |
+| 177 | → | [`engine/fuzz/README.md`](engine/fuzz/README.md) |
+| 178 | → | [`README.ar.md`](README.ar.md) |
+| 179 | → | [`README.es.md`](README.es.md) |
+| 180 | → | [`README.fa.md`](README.fa.md) |
+| 181 | → | [`README.ja-JP.md`](README.ja-JP.md) |
+| 182 | → | [`README.ko.md`](README.ko.md) |
+| 183 | → | [`README.md`](README.md) |
+| 184 | → | [`README.ru.md`](README.ru.md) |
+| 185 | → | [`README.tr.md`](README.tr.md) |
+| 186 | → | [`README.zh-CN.md`](README.zh-CN.md) |
+| 187 | → | [`ROADMAP.md`](ROADMAP.md) |
+| 188 | → | [`scripts/bench/agent-gate/README.md`](scripts/bench/agent-gate/README.md) |
+| 189 | → | [`scripts/bench/README.md`](scripts/bench/README.md) |
+| 190 | → | [`scripts/seo/README.md`](scripts/seo/README.md) |
+| 191 | → | [`SECURITY.md`](SECURITY.md) |
+| 192 | → | [`tools/map-report/README.md`](tools/map-report/README.md) |
+| 193 | → | [`tools/session-import/README.md`](tools/session-import/README.md) |
+| 194 | → | [`user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md`](user-feedback/11-reference-coding-field-reports/2026-08-11-token-savings-reports.md) |
+| 195 | → | [`user-feedback/16-agent-field-reports/README.md`](user-feedback/16-agent-field-reports/README.md) |
 
 ---
 

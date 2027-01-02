@@ -33,4 +33,4 @@ A deadline from last month can still make your AI rush today's work.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/see-what-your-ai-remembers-about-you), published on 30 Dec 2026.
+From [Copybook](https://copybook.page/t/see-what-your-ai-remembers-about-you), published on 30 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

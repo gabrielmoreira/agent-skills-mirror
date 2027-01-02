@@ -1,0 +1,10 @@
+{
+  "name": "invented-sample-app",
+  "dependencies": {
+    "@supabase/supabase-js": "2.0.0",
+    "openai": "4.0.0",
+    "posthog-js": "1.0.0",
+    "resend": "3.0.0",
+    "stripe": "14.0.0"
+  }
+}

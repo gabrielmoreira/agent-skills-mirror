@@ -1,0 +1,40 @@
+# Partnerships Manager Agent
+
+> Partnerships Manager Agent: AI marketplace listing agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what a partner deal leaves you before you sign it. A script works out what the deal leaves you and says DO NOT SIGN when it loses money, next to a dated table of what known programmes pay. Asks you before every public step. Free under Apache-2.0.
+
+Partnerships Manager Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/partnerships-manager-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/partnerships-manager-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [listing-procedures.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/listing-procedures.md): reference the skill loads on demand
+- [partner-programme.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/partner-programme.md): reference the skill loads on demand
+- [public-repo-hygiene.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/public-repo-hygiene.md): reference the skill loads on demand
+- [submission-templates.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/submission-templates.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/worked-example.md): reference the skill loads on demand
+- [listing_recheck.py](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/scripts/listing_recheck.py): standard-library helper script
+- [partner-deal.md](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/references/partner-deal.md): reference the skill loads on demand
+- [partner_deal.py](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/skills/partnerships-manager-agent/scripts/partner_deal.py): standard-library script the skill runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/partnerships-manager-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/partnerships-manager-agent` then `/plugin install partnerships-manager-agent@partnerships-manager-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/partnerships-manager-agent/blob/main/CITATION.cff): how to cite this repo

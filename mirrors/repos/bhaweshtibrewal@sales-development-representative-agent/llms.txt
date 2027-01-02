@@ -1,17 +1,17 @@
 # Sales Development Representative Agent
 
-> Sales Development Representative Agent: AI SDR agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find the companies that say themselves that they have your problem. Reads the open job posts of up to 25 companies (Greenhouse, Lever, Ashby or a saved page) and shows the sentence in which a company says it does the work by hand, with link and date. No such sentence, no mail. Free under Apache-2.0.
+> Sales Development Representative Agent: AI SDR agent, an AI agent skill for any AI assistant or agent. Find the companies that say themselves that they have your problem. Reads the open job posts of up to 25 companies (Greenhouse, Lever, Ashby or a saved page) and shows the sentence in which a company says it does the work by hand, with link and date. No such sentence, no mail. Free under Apache-2.0.
 
 Sales Development Representative Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/sales-development-representative-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.6.2. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/sales-development-representative-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/sales-development-representative-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -33,7 +33,7 @@ Licence: Apache-2.0. Version: 0.6.1. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/sales-development-representative-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/sales-development-representative-agent` then `/plugin install sales-development-representative-agent@sales-development-representative-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/sales-development-representative-agent` then `/plugin install sales-development-representative-agent@sales-development-representative-agent`
 
 ## Optional
 

@@ -1,19 +1,19 @@
 # Head of SEO Agent
 
-> Head of SEO Agent: AI SEO strategy agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See which AI assistants can open your site and what shuts the others out. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Free under Apache-2.0.
+> Head of SEO Agent: AI SEO strategy agent, an AI agent skill for any AI assistant or agent. See which AI assistants can open your site and what shuts the others out. Checks ten AI assistants against your robots.txt, page tags and server log and names the setting that shuts one out. Ranks the work by evidence and names the tactics that do nothing. Free under Apache-2.0.
 
 Head of SEO Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/head-of-seo-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.4. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/head-of-seo-agent.md, detects what it can and asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/head-of-seo-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/head-of-seo-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -34,7 +34,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/head-of-seo-agent.m
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/head-of-seo-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/head-of-seo-agent` then `/plugin install head-of-seo-agent@head-of-seo-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/head-of-seo-agent` then `/plugin install head-of-seo-agent@head-of-seo-agent`
 
 ## Optional
 

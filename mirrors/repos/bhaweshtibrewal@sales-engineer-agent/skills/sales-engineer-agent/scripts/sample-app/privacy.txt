@@ -1,0 +1,3 @@
+Privacy page of an invented app
+
+We use Supabase to store your account, Stripe to take payments and Mailchimp to send the newsletter.

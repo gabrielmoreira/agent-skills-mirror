@@ -30,6 +30,18 @@ Same route, new meaning, so `VERSION` did not rise. What a client should know:
 
 No wire change, so `VERSION` did not rise. In `vectors/acts.json` the words after Mark read and Mark unread have the thread in `name`, without quotes, and `detail` only for news ("Claude Code was stopped"). `phoneDetail` is gone. Draw both on one line and cut `name` alone; news on a phone gets a line of its own under the lead.
 
+### Contract note: several Inboxes (2027-01-01)
+
+Additive, so `VERSION` did not rise. `POST threads/inbox`, `inboxes`, `inboxes/order` and `inboxes/:id` are a phone's now; offer each only when `health.door.routes` lists it. The Inboxes are in `GET threads` (`inboxes`), each row's in `inbox` and its last move in `moved`. Bodies and refusals: section 7.69 of `adr/implementation/inbox-mobile.md`.
+
+### Contract note: threads on linked computers (2027-01-01)
+
+Additive, so `VERSION` did not rise. With `health.door.linked_threads: 1`, `machines=1` on the list, archived, projects, search and events adds linked computers' threads, and every route a phone has works on them with no machine in it. A write for a computer that is away answers `202` (`DoorWaitingAnswer`): waiting, not done. Section 7.70 of `adr/implementation/inbox-mobile.md`.
+
+### Contract note: a thread's tags and the saved reactions (2027-01-01)
+
+Additive, so `VERSION` did not rise. `POST threads/:id/tags` is a phone's now, and `GET reactions` is new; offer each only when `health.door.routes` lists it. Section 7.71 of `adr/implementation/inbox-mobile.md`.
+
 ### Contract note: a plan's Start and Send back (2026-12-10)
 
 Additive, so `VERSION` did not rise. `DoorReplyBody` (`scripts/mobile/door-shapes.ts`) has `plan: { outcome: "start" | "start_anyway" | "send_back", message_id }`, and the schema has `DoorThreadSessionsAnswer`, the answer of `GET threads/:id/sessions` that the door already forwarded. Section 7.68 of `adr/implementation/inbox-mobile.md` has the details:

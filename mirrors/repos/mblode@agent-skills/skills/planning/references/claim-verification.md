@@ -43,7 +43,7 @@ Choose the smallest, most direct source:
 | Code existence | `grep -r`, `find`, file reading | "Does X exist?", "Is Y used?" |
 | Code metrics | `wc -l`, `tokei`, line counting | "How big is X?", "How many files?" |
 | History | `git log`, `git blame`, `git shortlog` | "When was X added?", "Who wrote Y?" |
-| Test output | `pnpm test`, `pytest`, `cargo test` | "Does X pass?", "Is Y covered?" |
+| Test output | `bun run test`, `pytest`, `cargo test` | "Does X pass?", "Is Y covered?" |
 | Runtime behavior | `curl`, `time`, script execution | "How fast is X?", "What does Y return?" |
 | Static analysis | `tsc --noEmit`, `eslint`, `oxlint` | "Does X compile?", "Are there warnings?" |
 
@@ -139,7 +139,7 @@ Tone throughout: reference the specific section and claim, no preamble praise, f
 
 ## Integration with plan review
 
-In review, verify the plan's load-bearing checkable claims before asking anything; a NOT VERIFIED claim drops its dimension a point and becomes the first question.
+In review, verify the plan's load-bearing checkable claims before asking anything; when a claim is NOT VERIFIED, fix the plan from the evidence, and ask only when the fix needs a decision the user owns.
 
 In an interview, when the user responds with a verifiable claim:
 

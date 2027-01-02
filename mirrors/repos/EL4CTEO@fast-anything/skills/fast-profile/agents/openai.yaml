@@ -1,4 +1,0 @@
-interface:
-  display_name: "Profile a slow workload"
-  short_description: "Trace measured time across functions and callers"
-  default_prompt: "Use $fast-profile to locate the bottleneck in my project and explain the evidence."

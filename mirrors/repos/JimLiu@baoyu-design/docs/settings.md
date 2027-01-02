@@ -319,7 +319,7 @@ open **Configurações** and choose a section such as **Compartilhamento** (Shar
 | --- | --- |
 | **Sharing** | The sites artifacts are shared to (this network, the official site, the ones you added): adding a site, signing in, the default site, automatic sharing, turning a site off, removing one ([Sites](sharing.md#sites)). In Open Artifacts Desktop a site's **…** menu also has **Open site**: a site with live sharing opens in a Desktop tab, another opens its page in your browser ([Sites in Desktop](sharing.md#sites-in-desktop)). |
 | **Models** | Your model sources: add, edit, test, make one the default, remove, and where your keys are kept. The model and effort of each agent app's command line ([below](#models-permissions-and-connectors)). Under **Media**, who makes speech, transcripts, pictures, music, sound effects and video for artifacts ([Media](#media-sound-pictures-and-video)). |
-| **Send targets** | The places a doc can be sent to, such as a WeChat Official Account, Feishu, Google Docs, your blog or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
+| **Send targets** | The places a doc, or the article part of a page, can be sent to, such as a WeChat Official Account, Feishu, Google Docs, your blog or a program of yours: add, edit, test, sign in, remove ([below](#send-targets)). |
 | **Access & limits** | [Agent permissions](#agent-permissions) and [Remote access](#open-your-library-over-https) for the local library, then, under **Model use by pages**, **Always allow** and the source it uses, the types you allowed as a whole (each can be taken back), the calls per artifact per hour, the calls per source per day with today's count, the output tokens per answer, and the media limits by the hour and by the day. |
 | **Usage** | Text model calls, tokens and media use for each artifact today, this month and in all. Sorting by **Calls** includes both text and media. **Export JSON** and **Export CSV** keep the counts separate. |
 | **Types** | Template attribution switch (**Include Open Artifacts template attribution**, remembered for all templates), where types are found, **Install type**, **New type**, turning a type on or off, updating or uninstalling an installed type, trusting a project's types ([Your own types](custom-types.md)). The types on the sites you connected are in **Templates**, which this section links to. |
@@ -334,12 +334,37 @@ The old address of the home page, `/_open-artifacts/home/`, takes you to `/`.
 In Open Artifacts Desktop, **Settings** in the sidebar (or **Settings…**, `⌘,` in the app menu on macOS, `Ctrl+,` in the
 **File** menu on Windows) opens the same view in the home tab, with the app's own
 sections around these: General, Artifacts, Models, Access & limits, Usage, Types, Service & updates, Advanced. Where
-Desktop updates itself (macOS on Apple silicon), one update covers the app and the service on this computer. While a
-downloaded update waits for a restart, a newer release is still found and offered, so you restart only once; the one
-already downloaded can be installed first. There,
-**Offer updates in other apps** only decides what the library in the browser and your agent apps say. In
+Desktop updates itself (macOS on Apple silicon), there is [one update](#updates-in-desktop) for the app and the service on
+this computer. In
 DeepSeek Harness the runtime comes with the plugin, so About shows the plugin's update; the runtime is not updated
 from there on its own.
+
+### Updates in Desktop
+
+On macOS with Apple silicon, Desktop shows one version and offers one update. It downloads only what changed, and says how
+much that is before you start:
+
+- **The service and the built-in types** (the library, the editors, what your agents use): usually a small download. The
+  update finishes when the service is next idle, or at once with **Finish Update**. The app stays open; agent work under way
+  is cut off, and unsaved changes are asked about first.
+- **The app itself**: also a small download, finished with **Restart and Update** or the next time you quit.
+- **The whole app**, only when something a small download cannot replace has changed, such as the version of Electron.
+
+Desktop checks after launch and every 6 hours. It brings up a new version at most once a day, so several releases in a day
+are one notice; an important update is brought up at once. Settings → Service & updates always shows what there is, and
+**Check for Updates** tells you right away. Nothing is downloaded until you choose **Download Update**, unless you turn on
+**Automatically download updates**.
+
+While an update waits to be finished, a newer one is still found and can be downloaded too, so you finish only once. After
+the whole app was downloaded, the next check is made once it is installed.
+
+Other apps on this computer use the same service, and may update it first. Desktop then offers only its own part.
+**Update the service on its own** is on by default. When it is off, neither Desktop nor the other apps update the service by
+itself, and each update of Desktop is the whole app.
+
+On Windows, Linux and Intel Macs the app has no updates of its own: install a new version from the
+[releases](https://github.com/openartifactsai/open-artifacts/releases). The service is updated from the library's home page. A
+version of it that needs a newer app is not offered until that app is installed; Settings → Service & updates says so.
 
 **Agent plugins** is not a section of Settings but a page of its own, opened from its row in the sidebar (at the bottom, above Settings,
 with a dot while something there can be updated) or **Agent Plugins…** (in the app menu on macOS, the **File** menu on

@@ -209,7 +209,9 @@ await oa.wrote(['/path/to/artifact/project/slide-1.html'], { session: 'chat-1', 
 
 ## 新版本写过的作品
 
-如果一个作品最后是被比本机已装版本更新的类型版本写的，工具会把它当成只读：读取和打开的结果带 `read_only: true` 和一条提示；写入（带 `url` 的 `Artifact publish`、`Artifact call`、`ArtifactData` 的写操作）会以 `newer_release` 拒绝，修复提示让人去更新。旧格式永远不会覆盖新格式。评论仍然开放：`ArtifactComments` 仍可回复、解决和重新打开，这样在作品等更新期间，Agent 仍能回答人。
+如果一个作品最后写入时用的格式比本机已装的类型版本更新，工具会把它当成只读：读取和打开的结果带 `read_only: true` 和一条提示；写入（带 `url` 的 `Artifact publish`、`Artifact call`、`ArtifactData` 的写操作）会以 `newer_release` 拒绝，修复提示让人去更新。旧格式永远不会覆盖新格式。评论仍然开放：`ArtifactComments` 仍可回复、解决和重新打开，这样在作品等更新期间，Agent 仍能回答人。
+
+作品记录的是类型最近一次改变文件写法的版本（类型的 `artifact-type.json` 里的 `formatVersion`；没写就用 `version`）。所以两台电脑版本不同，只要中间没改过格式，就都能继续写同一个作品。
 
 在页面上，Shell 会显示一行，说明是哪个版本写的、怎么更新；内置类型服务器把每个访问者都当作查看者，所以页面也无法保存。页面自己的评论框也一样：页面上的评论遵循查看者角色，处于关闭状态；只有 Agent 的工具仍可回复。
 

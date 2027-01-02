@@ -77,7 +77,7 @@ Do not put shared knowledge under `.claude/`. That path reads as Claude-only, an
 Install skills into the repo rather than the user's home when they encode this project's workflows:
 
 ```bash
-npx skills add <owner>/<repo>        # project scope is the default; -g would install to the home directory
+bunx skills add <owner>/<repo>        # project scope is the default; -g would install to the home directory
 ```
 
 Claude Code reads `.claude/skills/`; Codex and Cursor read `.agents/skills/`. The CLI writes each.
@@ -88,7 +88,7 @@ Watch the description budget; both tools have one. Claude Code caps the skill li
 
 ## Enforcement That Survives Tool Choice
 
-An instruction file is context, not configuration: a rule in prose is obeyed unevenly across tools, and a rule with an exit code is obeyed by all of them. The order of mechanisms belongs to `codebase-architecture` (`references/enforcement-ladder.md`). The cross-tool point it adds here: a git hook or CI check fires whichever agent made the edit, while `.claude/settings.json` and `.cursor/hooks.json` hooks cover one tool each, so they are the last rung for a shared rule.
+An instruction file is context, not configuration: a rule in prose is obeyed unevenly across tools, and a rule with an exit code is obeyed by all of them. The order of mechanisms belongs to `agent-ready-repo` (`references/enforcement-ladder.md`). The cross-tool point it adds here: a git hook or CI check fires whichever agent made the edit, while `.claude/settings.json` and `.cursor/hooks.json` hooks cover one tool each, so they are the last rung for a shared rule.
 
 ## Verify By Asking, Not By Reading
 

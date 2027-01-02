@@ -2,7 +2,7 @@
 
 [中文](send.zh-CN.md)
 
-A [doc](types/docs.md) can go from Open Artifacts into
+A [doc](types/docs.md), or [the article part of a page](#send-a-page), can go from Open Artifacts into
 
 - the **drafts of a WeChat Official Account**, text, pictures and cover included, for you to look over and publish there;
 - **Feishu** or **Lark**, as a new doc in your own space or a folder you choose;
@@ -36,7 +36,7 @@ one: only what is missing is uploaded. The form says how many there are. They ar
 ### What is filled in for you
 
 The form starts with what you sent there last time. For the rest it looks at what the doc says of itself, and says **Filled
-in from the doc.** under the field. What you type instead is what is sent.
+in from what it says.** under the field. What you type instead is what is sent.
 
 - **The original of a translation.** A line near the top or at the end that starts with `Original:` (or 原文, 原文链接, 원문,
   Artigo original) and has a link fills in the original's link and title.
@@ -82,6 +82,19 @@ open-artifacts send targets set gdocs --agent-may-send on
 
 [Allow sharing or Full access](settings.md#agent-permissions) lets agents send to every target. Without either, the agent
 opens the Export page, and you press the button. No agent can add or change a target, turn this on, see a key or sign in.
+
+### Send a page
+
+A [page](types/page.md) can be sent when it has an **article part**: one element of its `index.html` marked with
+`data-oa-article`. It is made for long WeChat articles with animated SVG. Ask your agent for one: *Make a page with an
+animated long article for my Official Account about how tides work.*
+
+- Only that part goes along, as it is once the page's own scripts have written it. Buttons and notes around it stay here.
+- Its title, summary and cover can be named on the element (`data-title`, `data-digest`, `data-cover`). They fill in the form.
+- It needs Chrome, Chromium or Edge on your computer. Without one, or without an article part, a page has no **Send to**.
+- An empty part, or one that the page is still writing after 10 seconds, is not sent, and you are told so.
+- WeChat takes it as it is, and so do a blog and a program that takes an [article](integrating/send-program.md#pictures-article).
+  Feishu and Google Docs take docs only.
 
 ## WeChat Official Account
 
@@ -130,6 +143,21 @@ The panel lists what was left out, and how many diagrams and formulas went as th
 you turn it off, **Only followers can comment** is off unless you turn it on, and a doc keeps your choice the next time you
 send it. If your account cannot have comments, the draft is
 made without them and the panel says so.
+
+#### From a page
+
+The article part keeps its inline styles and its SVG, which WeChat shows moving. It is not redrawn as a picture.
+
+- Pictures in it, in the SVG and in a background are uploaded, and their addresses replaced. They have to be PNG or JPEG
+  files of up to 1 MB in the page's folder or its uploads: unlike a doc's, they are not converted or made smaller. One that does
+  not fit stops the send, which names it.
+- WeChat removes part of what a page can do, such as style sheets, scripts, gradients, filters and everything that refers to
+  an `id`. Your agent's check of the page (`article`) lists such parts beforehand. A page with some left is sent all the
+  same, and the result says that WeChat does not keep everything.
+- After the draft is written, Open Artifacts **reads it back** and counts its animations and the pictures in its SVG. When
+  some are missing, the panel says which kind and how many. When it cannot be read
+  back, the draft is there all the same, and the panel says that it could not be checked.
+- Links go as a doc's do: words, with the addresses at the end.
 
 **The cover** is the picture you choose, or the first one in the text that isn't a formula. WeChat takes no article without a cover, so a doc
 with no picture needs one. While the cover stays the same, an update uses the copy WeChat already has.

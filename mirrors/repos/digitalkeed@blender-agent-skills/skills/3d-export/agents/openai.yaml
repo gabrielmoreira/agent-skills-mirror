@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Export"
+  short_description: "Prepare editable Blender scenes and runtime 3D assets with ver"
+  default_prompt: "Use $3d-export to prepare my Blender assets for their intended destination."

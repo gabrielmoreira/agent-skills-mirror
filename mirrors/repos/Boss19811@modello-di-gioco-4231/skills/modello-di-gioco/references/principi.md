@@ -47,7 +47,7 @@ the two centre-backs and the two holding midfielders stay behind the ball"; indi
 
 | # | Principle (short form) | Moment |
 |---|---|---|
-| 1 | The goalkeeper is the extra player in the build-up: he waits for their striker to commit, then plays the free team-mate | Organised attack |
+| 1 | The goalkeeper is the extra player in the build-up: he waits for their striker to come out and press, then plays the free team-mate | Organised attack |
 | 2 | On each flank, one player wide and one inside | Organised attack |
 | 3 | Whoever plays between the lines scans before receiving and receives half-turned | Organised attack |
 | 4 | If the receiver is marked or facing his own goal, the third player is the safest way forward | Organised attack |

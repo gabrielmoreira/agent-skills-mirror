@@ -24,6 +24,7 @@
 - **On a site too**: a page published to a site (self-hosted Node, or Cloudflare) runs there for everyone it is shared with, each person on a page host of their own; the database, comments and uploads sync both ways with this computer.
 - **Pictures and sound from your own sources**: the agent can make the page's pictures, or a spoken clip it plays, with the sources you set up in **Settings → Models** ([Media](../settings.md#media-sound-pictures-and-video)). The files sit in the page's folder, under `media/`.
 - **Music, sound effects and video clips from your own sources**: with those sources set up, the agent can make a tune, a sound or a short clip the page plays, and the page itself can ask for one while you use it (`use("media")`: `music`, `sfx`, `video`), the first time of each kind with your permission. A video clip takes minutes and costs more than a picture.
+- **Sends an article to WeChat**: one part of a page, animated SVG included, can go to the drafts of your WeChat Official Account ([Send a page](../send.md#send-a-page)).
 - **Prints as a document**: **Share → Export → PDF**, or ⌘P (Ctrl+P), prints the page itself, laid out for paper ([Print a page](#print-a-page)).
 
 ## How to use (for users)
@@ -113,6 +114,8 @@ of claude.ai artifact is refused in the dialog, which says how to bring a Claude
 | Change the declaration | `Artifact {action: "publish", url, capabilities: {…}}` (files may be left out) |
 | Read or write its database | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
 | Look at it | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, scroll?, screens?, compare_capture?, hovers?, clicks?, wait_ms?, after_ms?}}` |
+| Check the article part | `Artifact {action: "call", url, name: "article"}` |
+| Write the article part as files | `Artifact {action: "call", url, name: "export", args: {format: "article", out?, title?, links?, pictures?}}`, or `{facts: true}` |
 | Mirror a web page into the folder | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?, html_file?, collected_file?, screens_dir?}}` |
 | Generate a picture or a spoken clip | `Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect?}}` or `{kind: "speech", lines: [{text}]}`. A page has no uploads, so the files land in its folder under `media/`, and each `ref` (`media/image-1.png`, `media/line-001.mp3`) is the relative URL for `<img src>` or `<audio src>` |
 | Generate music, a sound effect or a video clip | The same call with `{kind: "music", prompt, seconds?}`, `{kind: "sfx", prompt, seconds?, loop?}` or `{kind: "video", prompt, seconds?, aspect?}` (video answers as a task); each `ref` goes in `<audio src>` or `<video src>` |
@@ -197,6 +200,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
   that only has the site's MCP gets a page address in their place, read-only and good for 5 minutes, to open with its own
   browser ([Remote MCP](../connecting-agents.md#remote-mcp)): `snapshot` takes `width`, `height` and `scheme` there.
   `capture` runs on this computer only: a site answers `unsupported`, because it never fetches a page for an agent.
+  `article` and `export` do too, and so does sending.
 - **Many embeds, and connectors' apps**: a long page may show any number of artifacts. Those near the view run, with the
   last 12 that left it; the others start again as you come near. Some tools of your connectors answer with an interactive
   page of their own, and a page that declares such a tool under `mcp` can show it (`embed.render` with `{server, tool,
@@ -241,7 +245,7 @@ Cloudflare host runs pages as the Node site does ([Page artifacts](../hosting-cl
 | `screens` | `true` (up to 12 screens) or an integer `1`–`12` to photograph a long page from top to bottom, stepping screen by screen or spaced evenly when the page is taller than the screen limit (cannot be combined with `scroll`, `hovers`, `clicks`, `after_ms` or `compare_capture`) | none |
 | `compare_capture` | `true` to photograph at the exact viewport size and scroll positions of `_agent/capture/capture.json`, returning `pairs: [{screen, y, original, current}]` (cannot be combined with `screens`, `scroll`, `hovers`, `clicks` or `after_ms`) | `false` |
 | `hovers` | Up to 10 selectors (combined with `clicks`) hovered in turn with a real mouse move, a PNG after each | none |
-| `clicks` | Up to 10 selectors (combined with `hovers`) clicked in turn inside the page, a PNG after each: a line of `clickable` (`role=tab[name="Pricing"]`, `role=button >> nth=1` for the second) or a CSS selector | none |
+| `clicks` | Up to 10 selectors (combined with `hovers`) clicked in turn inside the page, a PNG after each: a line of `clickable` (`role=tab[name="Pricing"]`, `role=button >> nth=1` for the second), `text=<words it shows>` (`text="Save"` for exactly those words) or a CSS selector. The answer then has `outline_after` and `clickable_after`: the page's words and what can be clicked once they are made | none |
 | `wait_ms` | Extra settle delay in milliseconds (0 to 5000) before the first picture | 0 |
 | `after_ms` | Wait this many milliseconds (100 to 5000) after the first picture, take a second PNG, and report `motion: {after_ms, changed}` (whether the pixels changed) | none |
 
@@ -298,6 +302,40 @@ file was named: an error or sign-in page is never kept as a picture), `wrong_typ
   without one). A site answers `unsupported`.
 
 The agent then builds `index.html` directly from `source.html` and `assets/css/` as `from-a-page.md` says: checking `scripts.app` and `motion`, turning back on the scripts it keeps, wiring interactive parts with the original's numbers, making only the change asked for, adding the source line, and comparing with the original (`snapshot` `compare_capture`, `hovers`, `clicks`, `after_ms`).
+
+### The article part (`article`, `export`)
+
+A page whose `index.html` has exactly one element with `data-oa-article` can be [sent](../send.md#send-a-page). Both actions
+read that element in headless Chrome, after the page has loaded and once the element has no `aria-busy="true"` (10 seconds
+at most, then `failed`). Without such an element they answer `unsupported`; without Chrome, `no_browser`.
+
+`article` says what the part holds and what WeChat would do to it:
+
+```json
+{"article": {"bytes": 602, "characters": 26, "pictures": 1,
+  "counts": {"svg": 1, "animate": 1, "animateTransform": 0, "animateMotion": 0, "set": 0, "image": 1},
+  "problems": [{"code": "svg_element", "severity": "error", "message": "WeChat removes <filter>, or what it does.",
+                "count": 1, "sample": "<filter id=\"f\">"}]}}
+```
+
+An `error` is something WeChat removes, refuses or shows broken; a `warning` goes without harm.
+
+| `code` | Is about |
+| --- | --- |
+| `id_reference` | `url(#…)`, `href="#…"`, `begin="a.end"` |
+| `svg_element` | a filter, gradient, mask, clip path, pattern, `use` or `foreignObject` |
+| `style_element`, `script_element`, `event_attribute`, `media_element` | `<style>`, `<script>`, `onclick`, and `<iframe>`, `<audio>`, `<video>`, `<mpvoice>` and other embeds |
+| `xlink_href`, `fill_opacity_animation`, `picture_animation` | `xlink:href`; animating `fill-opacity` or a picture's address |
+| `remote_picture`, `data_picture`, `picture_missing`, `picture_type`, `picture_size` | a picture of another site, in the text, not there, not PNG or JPEG, over 1 MB |
+| `too_large`, `too_long`, `empty` | 1 MB of text, over 50,000 characters, nothing to send |
+| `cover` | `data-cover` names no PNG or JPEG of the folder |
+| `id`, `class`, `no_cover` (warnings) | ids nothing refers to, classes, no cover and no picture |
+
+`export` has the arguments a doc's has for an article. `{facts: true}` answers `{facts: {title, digest, tabs: [], pictures,
+properties?}}`, with the cover first in `pictures` and in `properties.cover`. `{format: "article", out}` writes `article.json`,
+`article.html` and `pictures/` into the folder `out` (without it, `_agent/article/`). A page has one look and no Markdown:
+`look`, `markdown`, `videos` and `pictures.maxWidth` are passed over. A picture that is missing, of another type or too
+large is refused by its name, and so is an empty part.
 
 ### Design guidance
 

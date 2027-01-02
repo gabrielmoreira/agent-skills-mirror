@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wet Pixels</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; font: 14px/1.5 system-ui,sans-serif; background: #0c0f16; color: #e4ecf7 }
+  body { margin: 0; height: 100dvh; display: grid; place-items: center; overflow: hidden }
+  canvas { display: block; image-rendering: pixelated; touch-action: none; outline: none }
+  #loading { position: fixed; inset: 0; background: #0c0f16; text-align: center; align-content: center }
+  #status { white-space: pre-line; max-width: 34em; margin: auto; padding: 1em; overflow-wrap: anywhere }
+  progress { width: 14em; height: 4px; appearance: none; border: 0 }
+  progress::-webkit-progress-bar { background: #273446 }
+  progress::-webkit-progress-value { background: #a7dded }
+  dialog { color: inherit; background: #141d29; width: min(78vw,42em); border: 1px solid #39475a; padding: 1.5em }
+  dialog::backdrop { background: #05080ecc }
+  button { float: right; padding: .3em .7em }
+  pre { font-size: .85rem; max-height: 45vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="{{width}}" height="{{height}}" tabindex="0"
+        aria-label="Wet Pixels stage. Press question mark for help and credits."></canvas>
+<section id="loading" role="status">
+  <div id="status">Opening Wet Pixels</div>
+  <progress id="progress" max="1" value="0" aria-label="Loading"></progress>
+  <p>Press ? for controls and credits</p>
+  <noscript>Enable JavaScript in Chrome to play this stage.</noscript>
+</section>
+<dialog id="help" aria-label="Controls and credits">
+  <form method="dialog"><button>Close</button></form>
+  <strong>Wet Pixels</strong>
+  <p>In interactive stages, Space pauses time. D and N select day and night.
+     R, S and C select rain, snow and clear weather. B changes the wind. 0 resets the stage.</p>
+  <p>Drag a free lamp near its center. Mounted lamps follow their fixtures. On interactive ground, Shift-click to step and Shift-drag to sweep.</p>
+  <details><summary>Godot and third-party notices</summary><pre></pre></details>
+</dialog>
+<script>
+(() => {
+    const canvas = document.getElementById("canvas");
+    const help = document.getElementById("help");
+    const progress = document.getElementById("progress");
+    const loading = document.getElementById("loading");
+    function fit() {
+        const available = Math.min(innerWidth / {{width}}, innerHeight / {{height}});
+        const scale = available >= 1 ? Math.floor(available) : available;
+        canvas.style.width = {{width}} * scale + "px";
+        canvas.style.height = {{height}} * scale + "px";
+    }
+    fit();
+    window.addEventListener("resize", fit);
+    canvas.addEventListener("contextmenu", event => event.preventDefault());
+    window.addEventListener("keydown", event => {
+        if (event.key !== "?" || event.repeat || !loading.hidden) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (help.open) {
+            help.close();
+        } else {
+            help.querySelector("pre").textContent =
+                document.getElementById("wet-pixels-notices").content.textContent;
+            help.showModal();
+        }
+    }, true);
+    help.addEventListener("close", () => canvas.focus());
+    window.wetPixelsArgs = ["--audio-driver", "Dummy"];
+    window.wetPixelsProgress = value => { progress.value = value; };
+    window.wetPixelsReady = () => {
+        fit();
+        loading.hidden = true;
+        canvas.focus();
+    };
+    window.wetPixelsError = message => {
+        document.getElementById("status").textContent = "Could not open this stage.\n" + message;
+        progress.hidden = true;
+    };
+})();
+</script>
+<!--WET_PIXELS_ENGINE-->
+</body>
+</html>

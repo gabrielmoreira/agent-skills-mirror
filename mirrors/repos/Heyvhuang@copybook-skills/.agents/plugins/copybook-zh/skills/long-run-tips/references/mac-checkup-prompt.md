@@ -43,4 +43,4 @@ It checks the one you have, asks what you use it for, and tells you if it's wort
 
 ## Source
 
-From [Copybook](https://copybook.page/t/mac-checkup-prompt-for-claude-code-and-codex), published on 29 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/mac-checkup-prompt-for-claude-code-and-codex), published on 29 Dec 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Claude Code and Codex.

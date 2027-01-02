@@ -1,12 +1,12 @@
 # AAA graphics upgrade for an AI-made game
 
-An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept.
+An AI-made game that looks too cheap to show: better shapes, materials, light and reflections, with the gameplay kept.
 
 ## Steps
 
 1. Copy the prompt.
 2. On your computer, open your game’s folder in Claude Code or Codex and send the prompt.
-3. You get: The same game with better graphics, and before and after screenshots from the same spot.
+3. You get: The same game with better graphics, and before and after screenshots from the same spots.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -19,18 +19,21 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Upgrade the entire rendering pipeline to AAA standards. Implement HDRI-based image lighting, physically based materials with normal and roughness maps, realistic contact shadows, atmospheric depth, physically accurate reflections, cinematic tone mapping, subtle bloom, temporal anti-aliasing, velocity-based motion blur, and any other relevant post processing techniques.
-Apply these consistently across every object in the scene. Preserve gameplay and optimise for real-time performance.
+My game looks cheap. Make it look like a big studio made it, and keep it playing exactly as it does now.
 
-Take screenshots from the same spot before and after, compare them, and keep going until the difference is obvious on a phone.
+Play it first and take screenshots from a few spots. Keep them as the before. Write down what gives it away most, worst first, and start at the top.
+
+Work in this order. Shapes first, because no glow saves a plain box: give everything I look at real parts, rounded or worn edges and small details, the background too. Then materials, with normal and roughness maps. Then light: an HDRI sky, one strong main light, soft contact shadows, haze in the distance, tone mapping. Reflections, bloom and motion blur come last, and only a little.
+
+Take the same screenshots again and put each one next to its before. If I couldn't tell them apart on a phone at a glance, keep going. Then play it once more: same controls, same rules, still smooth, no errors. Show me the pairs and tell me what still looks weak.
 ```
 
 ## Background
 
-If you made a game with Claude or ChatGPT and it looks so cheap you're embarrassed to show it, send this to your AI.
+If you made a game with Claude or ChatGPT and it looks so cheap you're embarrassed to show it, tell this to your AI:
 
-Both shots are my own little browser game, same street, same angle, about nine minutes apart. I asked for reflections, and Claude went and soaked the whole street.
+Both shots are one small boat game from the same spot, 14 minutes apart. The hill got real trees, the boathouse got doors, and the sailor finally got a proper coat. It still sails the same.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/make-your-ai-built-game-look-aaa): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136258124826706415) on 25 Dec 2026. Last check: works on Opus 5.6, 24 Dec 2026.
+From [Copybook](https://copybook.page/t/make-your-ai-built-game-look-aaa): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136258124826706415) on 25 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

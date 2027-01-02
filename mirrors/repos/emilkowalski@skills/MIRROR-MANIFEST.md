@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 33 file(s) materialized.
+Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 35 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `emilkowalski/skills` — 26 default patterns, 0 followed patterns, 33
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 33 |
+| Files         | 35 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -73,25 +73,27 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 12 | ✓ | [`skills/emil-design-eng/RECIPES.md`](skills/emil-design-eng/RECIPES.md) |
 | 13 | ✓ | [`skills/emil-design-eng/SKILL.md`](skills/emil-design-eng/SKILL.md) |
 | 14 | ✓ | [`skills/emil-design-eng/TECHNIQUES.md`](skills/emil-design-eng/TECHNIQUES.md) |
-| 15 | ✓ | [`skills/fix-layout-shift/CATALOG.md`](skills/fix-layout-shift/CATALOG.md) |
-| 16 | ✓ | [`skills/fix-layout-shift/SKILL.md`](skills/fix-layout-shift/SKILL.md) |
-| 17 | ✓ | [`skills/gestures/SKILL.md`](skills/gestures/SKILL.md) |
-| 18 | ✓ | [`skills/improve-animations/AUDIT.md`](skills/improve-animations/AUDIT.md) |
-| 19 | ✓ | [`skills/improve-animations/FIND.md`](skills/improve-animations/FIND.md) |
-| 20 | ✓ | [`skills/improve-animations/INTERRUPT.md`](skills/improve-animations/INTERRUPT.md) |
-| 21 | ✓ | [`skills/improve-animations/PERFORMANCE.md`](skills/improve-animations/PERFORMANCE.md) |
-| 22 | ✓ | [`skills/improve-animations/PLAN-TEMPLATE.md`](skills/improve-animations/PLAN-TEMPLATE.md) |
-| 23 | ✓ | [`skills/improve-animations/REMOVE.md`](skills/improve-animations/REMOVE.md) |
-| 24 | ✓ | [`skills/improve-animations/REVIEW.md`](skills/improve-animations/REVIEW.md) |
-| 25 | ✓ | [`skills/improve-animations/RULES.md`](skills/improve-animations/RULES.md) |
-| 26 | ✓ | [`skills/improve-animations/SKILL.md`](skills/improve-animations/SKILL.md) |
-| 27 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
-| 28 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
-| 29 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
-| 30 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
-| 31 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
-| 32 | ✓ | [`skills/ui-research/SKILL.md`](skills/ui-research/SKILL.md) |
-| 33 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
+| 15 | ✓ | [`skills/find-me-a-prompt/PROMPTS.md`](skills/find-me-a-prompt/PROMPTS.md) |
+| 16 | ✓ | [`skills/find-me-a-prompt/SKILL.md`](skills/find-me-a-prompt/SKILL.md) |
+| 17 | ✓ | [`skills/fix-layout-shift/CATALOG.md`](skills/fix-layout-shift/CATALOG.md) |
+| 18 | ✓ | [`skills/fix-layout-shift/SKILL.md`](skills/fix-layout-shift/SKILL.md) |
+| 19 | ✓ | [`skills/gestures/SKILL.md`](skills/gestures/SKILL.md) |
+| 20 | ✓ | [`skills/improve-animations/AUDIT.md`](skills/improve-animations/AUDIT.md) |
+| 21 | ✓ | [`skills/improve-animations/FIND.md`](skills/improve-animations/FIND.md) |
+| 22 | ✓ | [`skills/improve-animations/INTERRUPT.md`](skills/improve-animations/INTERRUPT.md) |
+| 23 | ✓ | [`skills/improve-animations/PERFORMANCE.md`](skills/improve-animations/PERFORMANCE.md) |
+| 24 | ✓ | [`skills/improve-animations/PLAN-TEMPLATE.md`](skills/improve-animations/PLAN-TEMPLATE.md) |
+| 25 | ✓ | [`skills/improve-animations/REMOVE.md`](skills/improve-animations/REMOVE.md) |
+| 26 | ✓ | [`skills/improve-animations/REVIEW.md`](skills/improve-animations/REVIEW.md) |
+| 27 | ✓ | [`skills/improve-animations/RULES.md`](skills/improve-animations/RULES.md) |
+| 28 | ✓ | [`skills/improve-animations/SKILL.md`](skills/improve-animations/SKILL.md) |
+| 29 | ✓ | [`skills/learn-taste/SKILL.md`](skills/learn-taste/SKILL.md) |
+| 30 | ✓ | [`skills/mobile-native/SKILL.md`](skills/mobile-native/SKILL.md) |
+| 31 | ✓ | [`skills/pick-ui-library/SKILL.md`](skills/pick-ui-library/SKILL.md) |
+| 32 | ✓ | [`skills/prototype/PICKER.md`](skills/prototype/PICKER.md) |
+| 33 | ✓ | [`skills/prototype/SKILL.md`](skills/prototype/SKILL.md) |
+| 34 | ✓ | [`skills/ui-research/SKILL.md`](skills/ui-research/SKILL.md) |
+| 35 | ✓ | [`skills/write-swift/SKILL.md`](skills/write-swift/SKILL.md) |
 
 ---
 

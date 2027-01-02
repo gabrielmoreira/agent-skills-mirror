@@ -11,7 +11,7 @@ Plugins install on the current host. The top of the page says **Install to: This
 
 Two tabs: **Installed** and **Plugin market**. Installed shows your plugins and **DSH official** components; some official components need **Get** to install first. Pull down or tap refresh at the top right.
 
-The first time you open the plugin market, **Plugin marketplace risks and disclaimer** comes up: third-party plugins are submitted and maintained by their developers, and being listed or passing automated checks is no official endorsement or guarantee of safety. **I’ve read this. Continue** goes in and is not asked again; **Not now** stays out, and it asks again next time.
+The first time you open the plugin market, **Plugins come from third parties** comes up: third-party developers make the plugins, which can run code on this device once installed; if something goes wrong, contact the author. **Continue** goes in and is not asked again; **Not now**, or a tap beside it, stays out, and it asks again next time.
 
 When installed plugins have updates, tap **Update available** and the count to see just those plugins. Tap again to see all installed plugins.
 
@@ -49,7 +49,7 @@ This option isn’t available on iOS. When connected to a remote host, the app d
 - If a plugin has no effect, open its installed details. **Load status** shows affected components when the host reports an incomplete load, failure or metadata problem. Refresh there or open **Engine logs** on the local engine.
 - After editing the code of an enabled plugin installed from a local directory, tap **Restart engine to reload** in its details. Confirming restarts the entire local engine and interrupts running tasks.
 - **Settings**: if a plugin has settings, open them from its details once it's enabled; see Edit plugin settings in the app below. Some plugins also add rows under Plugins on the Settings page.
-- **Update**: in the plugin's market details, tap the update button. Updating uninstalls the old version first; if the new one fails to install, the plugin is left uninstalled and you can retry. Restart to use the new version. On the local engine, a finished update shows **Engine restart needed**. Tap **Restart engine** or **Later**.
+- **Update**: in the plugin's market details, tap the update button. Updating uninstalls the old version first; if the new one fails to install, the plugin is left uninstalled and you can retry. Restart to use the new version. On the local engine, a finished update shows **Restart the engine now?**. Tap **Restart engine** or **Later**.
 - **Uninstall**: in the details, tap **Uninstall** and confirm; you can tap **Undo** on the notice within 4 seconds, and leaving the app uninstalls it at once. The plugin is removed from the host; its data and settings are kept. Sometimes an engine restart is needed to remove it fully.
 - If an uninstall or update asks you to disable the plugin, turn off **Enable** in its details, restart the engine on this host, and try again. Restarting while the plugin is enabled loads it again.
 - **DSH official** components can be turned on or off but not uninstalled, and the switch applies to every chat on that host.

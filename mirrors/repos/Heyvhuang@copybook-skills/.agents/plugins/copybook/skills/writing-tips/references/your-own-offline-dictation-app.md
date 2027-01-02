@@ -26,7 +26,7 @@ Build me a dictation app for my Mac. I hold the right Option key, talk, let go, 
 
 Your agent builds the app around [TinyASR](https://github.com/dkaraush/tinyasr), Telegram's open speech-to-text model. It runs on your Mac and it's free.
 
-Codex and Claude Code each built an app from this prompt in under 8 minutes. Both apps turned computer-read sentences into text with the network blocked. Nobody has tried the microphone, the key or the typing by hand yet, so start there: open a blank note, hold right Option, say one sentence and let go.
+Codex and Claude Code each built an app from this prompt in under 8 minutes. Both apps turned computer-read sentences into text with the network blocked. Those two runs didn't test the microphone, the key or the typing, so start there: open a blank note, hold right Option, say one sentence and let go.
 
 - **While it builds**: your agent may need to install Rust, which TinyASR is written in.
 - **First time you open it**: macOS asks for Microphone, so the app can hear you, and Accessibility, so it can notice the key and type for you. Both are in System Settings, Privacy & Security. If your agent rebuilds the app later, you may have to allow Accessibility again.
@@ -36,4 +36,4 @@ Codex and Claude Code each built an app from this prompt in under 8 minutes. Bot
 
 ## Source
 
-From [Copybook](https://copybook.page/t/build-your-own-offline-dictation-app), published on 30 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/build-your-own-offline-dictation-app): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2138591000604094956) on 31 Dec 2026, 85 saves as of 1 Jan 2027. For Claude Code and Codex.

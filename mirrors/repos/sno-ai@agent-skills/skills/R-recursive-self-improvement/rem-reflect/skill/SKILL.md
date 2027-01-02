@@ -74,6 +74,8 @@ call must satisfy the shared Sno GPU request contract in the skill library's `sk
 
 ## Commands
 
+- `sno rem-reflect keep-records` — update progress records from recent conversations without guessing what comes next.
+
 - `sno rem-reflect run` — harvest recent session versions and, when `R3` is `sno-gpu`,
   persist one conservative local decision per session and send the completed run through
   `sno rem judge`. That command rejects session and skill uploads unless consent is full.

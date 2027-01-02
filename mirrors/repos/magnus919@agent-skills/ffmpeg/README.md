@@ -8,6 +8,21 @@ FFmpeg failures often happen at boundaries: the wrong stream is selected, a cut 
 
 This skill provides a repeatable intake-to-acceptance workflow. It separates technical measurements from editorial judgment, preserves originals, makes cuts reviewable in an edit decision list, and records what was actually checked.
 
+## FFmpeg 9.1 workflow guide
+
+| Task | Start here |
+| --- | --- |
+| Fit an upload limit or compare encodes | [Bitrate budgets and quality](references/size-and-quality.md) |
+| Fix uneven timing or a bad cut | [Packet and frame inspection](references/timestamp-inspection.md) |
+| Preserve alternate audio, subtitles and artwork | [Track preservation](references/track-preservation.md) |
+| Handle HDR, rotation and aspect ratios | [Picture delivery](references/picture-delivery.md) |
+| Normalize a podcast and check AAC peaks | [Two-pass loudness](references/audio-and-podcast-editing.md) |
+| Repackage without re-encoding | [Bitstream filters](references/bitstream-packaging.md) |
+| Test two streaming renditions offline | [Local HLS and DASH](references/local-streaming.md) |
+| Monitor jobs and identify capture devices | [Batch and capture](references/batch-capture.md) |
+
+Older edit plans need explicit fade settings and stronger evidence for copy joins. See [migration and verified builds](references/qualification-9.1.md).
+
 ## What You Get
 
 ### Core guidance
@@ -58,7 +73,7 @@ This skill provides a repeatable intake-to-acceptance workflow. It separates tec
 
 | Path | Purpose |
 |---|---|
-| `scripts/ffmpeg-preflight` | Tool status, inventory counts, and named filter/encoder/hwaccel checks |
+| `scripts/ffmpeg-preflight` | Tool status, inventory counts, and named codec, filter, format, protocol, device and accelerator checks |
 | `scripts/test_ffmpeg_preflight.py` | Deterministic tests for the capability preflight |
 | `scripts/fixtures/ffmpeg-8.1.2-inventories.json` | Small version-labeled parser fixture |
 | `scripts/media-intake` | Read-only input inventory with bounded `ffprobe` metadata |
@@ -67,6 +82,7 @@ This skill provides a repeatable intake-to-acceptance workflow. It separates tec
 | `scripts/import-vision-review` | Validate attributed observations and link them to EDL events without rendering |
 | `scripts/render-edl` | Validate single- or multi-source EDLs and emit non-executing concat-filter or concat-demuxer plans |
 | `scripts/audio-inspect` | Bounded silence, loudness, peak/clipping, transcript-candidate, and podcast-plan evidence |
+| `scripts/verify-edits` | Find wrong cuts, track substitutions and missed fades in short FFV1/PCM masters against an approved edit list |
 | `scripts/media-verify` | Evaluate output probe and review evidence against a declared acceptance contract |
 | `scripts/target-compatibility` | Separate technical probe conformance from one named player's/editor's/host's result |
 | `scripts/editorial-workflow-example` | Generate synthetic audio/video and exercise the complete workflow with durable evidence |
@@ -118,6 +134,10 @@ Generated media remains task-local; commit the generator and test assertions, no
 Produce measured audio evidence and a reviewable plan without changing the source:
 
 ```sh
+# Measure the second audio track, then check a lossless edit against its sources.
+scripts/audio-inspect input.mkv --audio-track 1 --measure-clipping
+scripts/verify-edits approved.json master.mkv
+
 scripts/audio-inspect input.wav \
   --measure-silence --silence-threshold=-45dB --silence-duration 0.7 \
   --measure-loudness --measure-clipping --json
@@ -174,3 +194,7 @@ Use another capability first for online media/transcript acquisition, semantic i
 - Listening playback for editorial audio acceptance
 - Network access only for linked documentation or an explicitly requested network protocol
 - Hardware acceleration only with the relevant device, drivers, compiled support, and a verified end-to-end path
+
+### Check your build before planning an export
+
+`scripts/ffmpeg-preflight --demuxer mov --decoder aac --muxer mp4 --protocol file --bsf aac_adtstoasc --json` checks exact names. Add `--device lavfi` for synthetic inputs. Extra inventories appear only when requested. A null result means the probe failed. Protocol and device listings combine input and output support. Check direction and permissions separately.

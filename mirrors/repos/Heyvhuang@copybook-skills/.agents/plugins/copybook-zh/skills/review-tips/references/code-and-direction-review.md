@@ -35,6 +35,7 @@ For now, return the list only. Do not edit files. After I choose the items to pr
 
 Copybook’s notes for the agent:
 Show the list as one numbered table: location, change, evidence, what we'd lose, and how to verify it.
+If you suggest a smaller version, try it without editing my files. Run the same tests on both versions and name them. If you can't, say so.
 After the changes, give me one line per item: done and how it was verified, or still unverified.
 Leave a short note in the project's brief, or in docs/first-principles.md if there is none: items changed, items I declined with my reason, and assumptions still untested. The next review skips the declined ones.
 
@@ -70,4 +71,4 @@ Been busy for a long time, but unsure where all that work is taking you? Use thi
 
 ## Source
 
-From [Copybook](https://copybook.page/t/recheck-your-code-and-direction-from-first-principles): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2096282210148266004) on 5 Sep 2026, 531 saves as of 12 Sep 2026. For Codex.
+From [Copybook](https://copybook.page/t/recheck-your-code-and-direction-from-first-principles): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2096282210148266004) on 5 Sep 2026, 531 saves as of 12 Sep 2026. Last check: changed on GPT-6.3 Astra, 1 Jan 2027. For Codex.

@@ -6,7 +6,7 @@ runs the exact same repo-grounded retrieval tasks twice against any local
 repository:
 
 - **Arm A (XERJ):** queries a local or configured XERJ node through the same
-  `xerj def` / `xerj search` query pipeline and compact LEANE rendering used by
+  `xerj def` / `xerj search` query pipeline and compact [LeanT](../../../tools/xerj-code/LEANT.md) ([spec](https://leant.org/spec)) rendering used by
   coding agents (auto-indexing the target repo into a temporary prefix if not
   already indexed).
 - **Arm B (`rg` / `grep`):** runs `rg` (or `grep -rn` fallback when `rg` is not
@@ -19,6 +19,20 @@ Both arms are scored identically on:
 4. **Hit accuracy** (expected `file:line` within ±3 lines for definitions;
    expected file found for references/searches; zero false positives for
    negative controls)
+5. **Full reference coverage** (share of reference tasks that found every
+   expected file)
+6. **Mean reference file recall** (average of each reference task's fraction
+   of expected files found, with equal weight per task)
+
+For example, finding 1 of 2 files on one reference task and 3 of 3 on another
+gives 2/2 hits, 1/2 full coverage (50%) and 75% mean file recall. Both new
+metrics count errors and misses as zero and exclude tasks without expected
+files. They do not affect hit accuracy or head-to-head results.
+
+The `reference_coverage` block in `results.json` and its two rows in
+`SUMMARY.md` appear only when at least one reference task lists expected
+files. The offline verifier recomputes coverage from the returned files,
+including for older reports that omit this block.
 
 All per-task wins, ties, and losses are recorded verbatim in `results.json` and
 `SUMMARY.md`. Losses are never filtered or suppressed.

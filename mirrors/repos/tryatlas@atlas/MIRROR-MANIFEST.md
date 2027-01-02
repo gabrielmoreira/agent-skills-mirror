@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `tryatlas/atlas` — 26 default patterns, 0 followed patterns, 8 file(s) materialized.
+Mirror of `tryatlas/atlas` — 26 default patterns, 0 followed patterns, 4 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `tryatlas/atlas` — 26 default patterns, 0 followed patterns, 8 file(
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 8 |
+| Files         | 4 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -63,10 +63,6 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 2 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 | 3 | ✓ | [`src-tauri/resources/skills/atlas-self-configure/SKILL.md`](src-tauri/resources/skills/atlas-self-configure/SKILL.md) |
 | 4 | ✓ | [`src-tauri/resources/skills/remember/SKILL.md`](src-tauri/resources/skills/remember/SKILL.md) |
-| 5 | ✓ | [`vendor/atlas-engine/skills/src/assets/samples/plugin-creator/SKILL.md`](vendor/atlas-engine/skills/src/assets/samples/plugin-creator/SKILL.md) |
-| 6 | ✓ | [`vendor/atlas-engine/skills/src/assets/samples/review-agent/SKILL.md`](vendor/atlas-engine/skills/src/assets/samples/review-agent/SKILL.md) |
-| 7 | ✓ | [`vendor/atlas-engine/skills/src/assets/samples/skill-creator/SKILL.md`](vendor/atlas-engine/skills/src/assets/samples/skill-creator/SKILL.md) |
-| 8 | ✓ | [`vendor/atlas-engine/skills/src/assets/samples/skill-installer/SKILL.md`](vendor/atlas-engine/skills/src/assets/samples/skill-installer/SKILL.md) |
 
 ---
 

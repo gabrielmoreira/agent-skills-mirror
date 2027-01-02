@@ -1,0 +1,39 @@
+# Frontend Lead Agent
+
+> Frontend Lead Agent: an AI agent skill for any AI assistant or agent. See where the built page differs from the design you approved, down to a lost sentence. Runs side-by-side parity reviews at both widths with a script, writes small task cards with a write list and a done-when line and reviews against a written checklist with a performance budget. Free under Apache-2.0.
+
+Frontend Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/frontend-lead-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/frontend-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/frontend-lead-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [parity-review.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/references/parity-review.md): reference the skill loads on demand
+- [review-checklist.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/references/review-checklist.md): reference the skill loads on demand
+- [task-card-template.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/references/task-card-template.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/references/worked-example.md): one invented change from intake to verdict
+- [parity.mjs](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/skills/frontend-lead-agent/scripts/parity.mjs): Approved page against built page, section by section (needs Playwright)
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/frontend-lead-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/frontend-lead-agent` then `/plugin install frontend-lead-agent@frontend-lead-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/frontend-lead-agent/blob/main/CITATION.cff): how to cite this repo

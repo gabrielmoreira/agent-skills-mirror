@@ -8,6 +8,47 @@ the entries before 0.23.0 keep those names. Since 0.9.0 they all share one versi
 Each entry is written from the commits since the previous tag (`node scripts/changelog.mjs` lists them); see
 [Releasing](README.md#releasing).
 
+## [0.43.5] - 2027-01-01
+
+Desktop can update its runtime independently, and pages can send articles with animated SVGs to WeChat.
+
+### Added
+
+- Preview what WeChat may remove, export an article with its pictures, and check the saved draft for missing pictures or animations.
+- Custom types can link to headings in embedded docs, report section lengths and validate record fields before saving.
+
+### Changed
+
+- Desktop downloads only the parts that changed when a smaller update is available. Built-in types now carry the release version separately from their file format version.
+
+### Fixed
+
+- Rename accepts typing again in Docs tab menus and Whiteboard page menus.
+- Template quickstarts list the base type’s check and snapshot commands.
+- Sites sharing a process now each log refused sign-ins independently.
+
+### Integrators
+
+- Embedded docs report missing tabs and can hide Ask Agent. Custom pages can track navigation in the URL, handle watch errors and check agent availability.
+
+## [0.43.4] - 2026-12-31
+
+Docs can fill in publishing forms and open to a specific tab inside a custom page.
+
+### Added
+
+- Send forms use document properties and Markdown front matter to suggest tags, summaries and source links. URL fields flag invalid links before upload.
+- Custom types can embed a doc with a writing toolbar and select a tab. Docs show word counts for the current tab and the whole document.
+
+### Fixed
+
+- Retrying a send to WeChat or a blog reuses media uploaded to that destination in the past week.
+- Sheets exports formulas that exceed Excel's limits as values and returns `#VALUE!` for criteria longer than 255 characters.
+
+### Integrators
+
+- Local owner pages with the `artifacts` capability can use `artifacts.info` and `artifacts.watch` to read document tabs, revisions and word counts. Embedded docs report the active tab and save state.
+
 ## [0.43.3] - 2026-12-31
 
 Shared snapshot links can expire automatically. This patch also fixes trackpad zoom, PostgreSQL queries, Excel exports and unnecessary Orca wake-ups.
@@ -2287,6 +2328,8 @@ One version for every package, with Docs and Sheets in every plugin.
 - Plugins for Claude Code, Codex, Cursor, Copilot, ChatGPT and DeepSeek Harness.
 - English and Chinese READMEs, under Apache-2.0.
 
+[0.43.5]: https://github.com/openartifactsai/open-artifacts/compare/v0.43.4...v0.43.5
+[0.43.4]: https://github.com/openartifactsai/open-artifacts/compare/v0.43.3...v0.43.4
 [0.43.3]: https://github.com/openartifactsai/open-artifacts/compare/v0.43.2...v0.43.3
 [0.43.2]: https://github.com/openartifactsai/open-artifacts/compare/v0.43.1...v0.43.2
 [0.43.1]: https://github.com/openartifactsai/open-artifacts/compare/v0.42.0...v0.43.1

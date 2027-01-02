@@ -14,9 +14,9 @@ Many bridges can forward chat messages to a local coding agent. For real multi-p
 
 | Capability | How It Works |
 | --- | --- |
-| **Memory across chats and platforms** | Every group, direct chat, email, and meeting note syncs into the instance's dedicated OpenViking space. A decision made in a Feishu group on Monday is available when someone asks in a WeChat DM on Wednesday. See [Memory](./memory.md) and [Memory and Context Continuity](./memory-continuity.md). |
+| **Memory across chats and platforms** | Every group, direct chat, email, and meeting note syncs into the instance's dedicated OpenViking space. A decision made in a Feishu group on Monday is available when someone asks in a WeChat DM on Wednesday. See [Memory](./memory.md) and [Memory Continuity](./memory-continuity.md). |
 | **Per-person preferences** | When someone says "reply to me in English from now on", it is stored under a hash of their channel identity and applies to them alone. The owner's preferences act as standing rules across every channel. |
-| **Knows when to speak, avoids stale replies** | Every routed message receives an explicit decision: reply, spawn a background task, or call `stay_silent`. It keeps quiet on thanks, side conversations, and already-answered questions, and re-checks the conversation right before sending if newer messages arrived. See [Freshness Fence and Per-Message Decisions](./freshness-and-decisions.md). |
+| **Knows when to speak, avoids stale replies** | Every routed message receives an explicit decision: reply, spawn a background task, or call `stay_silent`. It keeps quiet on thanks, side conversations, and already-answered questions, and re-checks the conversation right before sending if newer messages arrived. See [Freshness and Decisions](./freshness-and-decisions.md). |
 | **Per-group wake settings** | Broadcast groups can wake only on `@mention`, core team groups can let a small model screen relevance first, and Q&A groups can inspect every line. Unwoken lines still sync to OpenViking and appear as context next time it wakes. See [Group Message Gating](./message-gating.md). |
 | **Parallel work without dropping people** | The front-line Router answers quick questions immediately and hands log analysis or code edits to parallel background Workers (3 regular slots plus 1 reserved follow-up slot by default), returning each result to whoever asked. See [Router and Worker Scheduling](./router-and-workers.md). |
 | **Code and credentials stay local** | Repositories, intranet tools, and CLI logins never leave your machine; only normalized chat messages go in and out. |
@@ -37,7 +37,7 @@ For a side-by-side comparison with DeepSeek's Super-agent prototype, see [Compar
 
 ## Runtimes and channels {#runtimes-and-channels}
 
-- **Runtimes (the coding agent doing the work)**: Claude Code, Codex, TRAE CLI (TraeX), Pi (bundled), OpenCode, Antigravity, GitHub Copilot CLI, Factory Droid, Qoder, and DeepSeek Harness. Pick one during `ovsa setup` and switch anytime via `/runtime` in owner DM; foreground replies and background tasks can use different runtimes and models.
+- **Runtimes (the coding agent doing the work)**: Claude Code, Codex, TRAE CLI (TraeX), Pi (bundled), OpenCode, Antigravity, GitHub Copilot CLI, Factory Droid, Qoder, and DeepSeek Harness. `ovsa setup` picks one that works, and `/runtime` in owner DM switches anytime; foreground replies and background tasks can use different runtimes and models.
 - **Channels**: Feishu/Lark, Slack, WeChat, QQ (official bot, or a personal account via OneBot), Telegram, DingTalk groups, email, plus custom external Connectors. One instance can serve multiple channels with shared memory; see [Chat channels](./channels.md).
 - **Platforms**: macOS, Linux, WSL2 (x64 or arm64), and Windows 10/11 x64 (preview).
 

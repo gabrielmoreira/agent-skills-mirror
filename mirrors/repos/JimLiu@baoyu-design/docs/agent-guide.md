@@ -15,7 +15,7 @@ sessions), read [Integrating Open Artifacts into an agent product](integrating.m
 | --- | --- |
 | Explicit `/open-artifacts <type or template> ...` or names a type ("put this on a whiteboard", "make this in slides") | **Open Artifacts** of that type, or made with that template. The first word is a type's id (`slides`), a template's id on this computer (`my-template`), or a marketplace's template (`translate@open-artifacts`): take it whole. |
 | Deliverable the user will inspect closely, keep, edit, comment on, share, or present (deck, UI mockup/options, brand kit, brainstorm/diagram, spreadsheet/budget, dashboard/report, living doc, short animation) | **Open Artifacts** of the fitting type (even if they will later export PDF/PPTX/Word/MP4 from the page). |
-| Send an existing doc to a service (e.g. “Make a cover and send this to my WeChat Official Account”) | Check `send_targets` in `Artifact {action: "read", url}` first. Use [`send`](#sending-a-doc-to-another-service-send) for a matching target before looking for another tool. WeChat gets a draft. |
+| Send an existing doc, or a page's article part, to a service (e.g. “Make a cover and send this to my WeChat Official Account”) | Check `send_targets` in `Artifact {action: "read", url}` first. Use [`send`](#sending-a-doc-to-another-service-send) for a matching target before looking for another tool. WeChat gets a draft. |
 | One-off explanation, summary, Q&A, or small inline diagram read once | **Chat reply**. |
 | User explicitly names a raw file format ("a `.pptx` file", "a `.csv`"), asks to edit an existing file in place ("fix typos in this `.docx`"), or asks for source code going into their repo | **Plain file**. |
 
@@ -329,7 +329,7 @@ with `media`, above.
 
 ### Sending a doc to another service (`send`)
 
-A doc on this computer has a `send` action that the daemon answers: it puts the doc into the drafts of a WeChat Official
+A doc on this computer, and a page with an article part, has a `send` action that the daemon answers: it puts the doc into the drafts of a WeChat Official
 Account, Feishu, Google Docs, the person's blog, or whatever a program of theirs does with it ([Sending a doc](send.md)). The
 places are **send targets**, which the person sets up. Send only when they ask.
 
@@ -368,12 +368,18 @@ example, an account with `provider: "wechat"` may have `to: "mp"`. Check `ready`
      other fields stay as they were then. A field with `default: true` is on unless you say `false`: WeChat's `comments`.
    - Omit `tab` if the answer has no `tabs`. Otherwise use the returned id or name, or `"all"` for the whole doc.
      The first tab is the default.
-   - A picture field takes `blob/<id>`, an upload of the doc, or an absolute path.
+   - A picture field takes `blob/<id>`, an upload of the doc, `file/<path>`, a file of a page's folder, or an absolute path.
    - `mode: "new"` makes another one where a send would replace the last, with whatever the person changed in it by hand. Ask
      which they want when they may have worked on it there.
 3. The answer is `{to, label, state, url?, notes?}`. `notes` says what did not go along: tell the person, with the `url`. A
    send that takes more than 20 seconds answers `{task, pending: true}`, and its result comes as an `[Artifact task
    finished]` message.
+
+**A page** is sent the same way when exactly one element of its `index.html` has `data-oa-article`: `send_targets` then
+lists the places that take it. Before sending, call `article` and fix its errors (the page type's `reference/article.md`,
+[The article part](types/page.md#the-article-part-article-export)). `pictures` then also has `file/<path>`, a file of the
+page's folder, which `cover` takes too. After an animated SVG went to WeChat, `notes` says which animations the draft lost,
+or that it could not be read back: tell the person.
 
 A failure is `{error: {code, message, fix?, data?}}`. Give the person the `message` and the `fix`: an address to allow at
 WeChat (`ip_not_allowed`), a sign-in (`needs_sign_in`), a title that is too long (`too_large`, with `data.limit`). On
@@ -396,7 +402,8 @@ Users actively edit artifacts in the live browser page between turns. Always gua
 - **Large file lists**: `Artifact {action: "read", url}` (and folder reads with `path`) returns up to 400 files per page with `total_files`. When more files remain, it returns `next_cursor`; pass `cursor` (and optional `limit`, up to 400) to page through the rest.
 - **Pass `if_match`**:
   - On `Artifact {action: "publish", url, files, if_match}`: pass each file's `sha256` from your last read.
-  - On `ArtifactData` `set` / `delete` of an existing doc: pass `if_match: "<sha256>"`.
+  - On `ArtifactData` `set` / `delete` of an existing doc: pass `if_match: "<sha256>"` (or `"*"` to replace whatever is there). `update` and `str_replace` need none: they change fields of the document as it is now.
+- **Many records**: an `ArtifactData` `batch` (at most 500 writes) is written whole or not at all, so there is never a list of writes that failed: a refusal names what was wrong and nothing is written. With `out_file`, the row of each write goes to that JSON file and the answer is `{written, ops}` (how many were made, and of which kind). `list` or `query` with `limit: 0` answers `total` and no documents, which is enough to check what you wrote.
   - On `sheets` / `docs` `update`: pass the current revision (`base` / `ifRev`).
   - If a write returns a conflict, re-read the current state, merge your change, and retry. `executionStatus: "not_executed"` on it means nothing was written.
 - **Workspace-confined apps**: Some apps start the daemon with `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1`. There a folder or a file path outside your workspace (an action's `file` / `out`, ArtifactData's `file_path` / `out_file`) answers `not_granted`; use a path inside the workspace.
@@ -589,6 +596,7 @@ open-artifacts types from-skill <folder> --base docs --id <id>                # 
 open-artifacts types check <id|folder> [--for-share]                          # errors exit with 1
 open-artifacts types list                                                     # scope, source, version, uid, dir
 open-artifacts types pack <id|folder> [--out <file|folder>]                   # <id>-<version>.zip, to give to others
+open-artifacts --sandbox <dir> [--types <dir>] daemon run | <command> …      # an instance of its own in <dir>, to try a type apart from the library
 ```
 
 Publishing a type to a site (`open-artifacts types publish <id> [--remote <site>] [--visibility private|site|link]`,

@@ -54,7 +54,7 @@ If one of their midfielders drops in to help, the space opens up in front of the
 
 | Role | In possession | Out of possession |
 |---|---|---|
-| GK | Extra player in the build-up; waits for the striker to commit before passing; on goal kicks recognises superiority or parity; starts direct play when building short is not safe | Off the line when the team is high; commands the space between goal and back line; talks to the block |
+| GK | Extra player in the build-up; waits for the striker to come out and press before passing; on goal kicks recognises superiority or parity; starts direct play when building short is not safe | Off the line when the team is high; commands the space between goal and back line; talks to the block |
 | Centre-backs | Open up to build; dribble forward only when nobody presses them | One steps out early, the other covers; win long balls |
 | Full-backs | Close to the centre-backs on goal kicks (about 5 m away); higher against three strikers; then width or half-space | Close the flank with winger and midfielder; the far one tucks in |
 | Holding midfielders | Level with each other: one keeps the build-up safe, the other brings the ball past their midfield | Protect the space in front of the defence; part of the rest defence |

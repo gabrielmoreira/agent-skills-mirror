@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Composition"
+  short_description: "Compose Blender scenes through camera placement, focal length,"
+  default_prompt: "Use $3d-composition to improve the camera and composition of my 3D scene."

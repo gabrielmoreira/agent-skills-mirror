@@ -54,6 +54,44 @@ non_git() {
     ok 'outside git create, refresh and verify preserve the directory and session identity'
 }
 
+many_untracked() {
+    local record="$root/many.md" status started listed i
+    new_repo many-work
+    printf 'edited\n' >"$repo/tracked.txt"
+    mkdir -- "$repo/pile"
+    for ((i = 0; i < 6000; i++)); do printf '%s\n' "$i" >"$repo/pile/$i.txt"; done
+    touch -t 202001010000 -- "$repo"/pile/*
+    printf 'the work of this session\n' >"$repo/zz-newest.txt"
+    started=$SECONDS
+    status="$(run --repo "$repo" "$record")"
+    [[ "$status" == 0 ]] || fail "6,000 untracked files: exit 0 (got $status)"
+    ((SECONDS - started <= 4)) || fail "6,000 untracked files took $((SECONDS - started)) s"
+    listed="$(grep -c ' sha256:' "$record")"
+    ((listed == 200)) || fail "the record lists 200 files (got $listed)"
+    grep -q '^- M tracked.txt sha256:' "$record" && grep -q '^- ?? zz-newest.txt sha256:' "$record" || fail 'a changed tracked file and the newest untracked file are listed'
+    grep -qx '5802 more untracked files are not listed' "$record" || fail 'the record says how many files it leaves out'
+    status="$(run --verify "$record")"
+    [[ "$status" == 0 ]] && grep -qx 'MATCH' "$root/out" || fail 'verify matches when no listed file moved'
+    printf 'moved\n' >"$repo/zz-newest.txt"
+    status="$(run --verify "$record")"
+    [[ "$status" == 1 ]] && grep -qx 'DRIFT changed: zz-newest.txt' "$root/out" || fail 'verify reports a listed file that changed'
+    ok 'a checkout with thousands of untracked files is recorded within seconds and stays readable'
+}
+if [[ "${2:-}" == many-untracked ]]; then many_untracked; printf '1..%s\n' "$count"; exit 0; fi
+
+lost_end_mark() {
+    local record="$root/lost-end.md" i
+    new_repo lost-end-work
+    [[ "$(run --repo "$repo" "$record")" == 0 ]] || fail 'create'
+    sed -i.bak '/^<!-- machine-record:end -->$/d' "$record"
+    printf 'KEEP THIS LINE\n' >>"$record"
+    for i in 1 2 3; do
+        [[ "$(run --repo "$repo" "$record")" == 0 ]] && grep -qx 'KEEP THIS LINE' "$record" && grep -qx '## Known failure' "$record" || fail "refresh $i after a lost end mark keeps the text below it"
+    done
+    ok 'a record whose end mark was deleted loses no text'
+}
+if [[ "${2:-}" == lost-end ]]; then lost_end_mark; printf '1..%s\n' "$count"; exit 0; fi
+
 locked_write() {
     (
         local record="$root/locked.md" lock_fd writer status=0
@@ -224,6 +262,8 @@ cmp -s "$root/err" <(printf 'handoff-checkpoint: the record is a folder, not a f
 [[ ! -e "$root/empty.lock" ]] || fail 'a folder as the record leaves no lock'
 ok 'unusable input exits 2 with one line'
 non_git
+many_untracked
+lost_end_mark
 locked_write
 
 without_flock

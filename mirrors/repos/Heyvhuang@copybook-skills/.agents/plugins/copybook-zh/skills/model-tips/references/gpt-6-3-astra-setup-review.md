@@ -1,6 +1,6 @@
 # Setup review by OpenAI's GPT-6.3 Astra guide
 
-Your prompts, rules and API calls predate GPT-6.3 Astra: find broad style rules and old Pro or Ultrafast configs, a diff for each.
+Your rules and API calls are older than GPT-6.3 Astra: what makes it over-read, stop early or break, with a diff for each.
 
 ## Steps
 
@@ -19,13 +19,14 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Read https://developers.openai.com/api/docs/guides/latest-model and review my AGENTS.md, skills, prompts and OpenAI API calls against it. Flag:
-1. Broad formatting, coding style or frontend design rules the guide says to try removing.
-2. Configs still using Pro or Ultrafast mode.
-3. Rules that stop you midway for confirmation, or tasks with no way to verify the result.
-4. Audio transcription or frame extraction scripts your native audio and video could replace.
+Read https://developers.openai.com/api/docs/guides/latest-model and https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra, then review my AGENTS.md, skills, prompts and OpenAI API calls against both. Flag:
+1. Skills that trigger on almost any task, documents you have to read every time, checks that run twice, and rules that contradict each other.
+2. Broad formatting, coding style or frontend design rules the guide says to try removing.
+3. Configs still using Pro or Ultrafast mode.
+4. Rules that stop you midway for confirmation, or tasks with no way to verify the result.
+5. Audio transcription or frame extraction scripts your native audio and video could replace.
 
-For each, quote my line and the guide's line, and give the smallest fix as a diff. List safety and permission changes separately. Show me first. Don't change anything yet.
+For each, quote my line and the guide's line, say what it costs me, and give the smallest fix as a diff. List any proposals involving safety, permission boundaries, or reduced verification separately for me to decide. Show me first. Don't change anything yet.
 ```
 
 ## Background
@@ -34,8 +35,10 @@ OpenAI's official guide to GPT-6.3 Astra is out ([OpenAI's announcement](https:/
 
 Pro mode and Ultrafast mode are gone, so old configs set to them need a change. The guide also says to try removing broad rules on formatting, coding style and frontend design, one at a time. Native audio and video: Astra can watch and listen to what it builds, like an animation or a screen recording, and refine it.
 
+Your rules may be older than the model too. You ask for a typo fix, and the AI first reads all your architecture, database and deployment docs. OpenAI's earlier guide to skills and prompts gives that example, so this prompt reads both guides.
+
 If /model doesn't show it, run `codex update`. Start with `codex -c web_search=live` and send this.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/review-your-setup-with-openais-gpt-6-3-astra-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2131467351472365956) on 11 Dec 2026, 1.8K saves as of 18 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/review-your-setup-with-openais-gpt-6-3-astra-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2131467351472365956) on 11 Dec 2026, 1.8K saves as of 18 Dec 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Codex.

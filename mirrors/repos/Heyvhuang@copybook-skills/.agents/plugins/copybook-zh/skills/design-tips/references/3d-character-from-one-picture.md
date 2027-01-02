@@ -19,13 +19,17 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-my-character.png is a front view of my character. Build it in 3D in Blender so that from the front nobody can tell your model from my picture.
+my-character.png is a front view of my character. Build it in 3D in Blender so that from the front nobody can tell your model from my picture, and from every other side it is still the same person, never a cut-out.
 
-Trace the outline of every piece in the picture first: hair, face, ears, mustache, coat, each button, hands, trousers, boots. Model each piece as its own solid that fills its outline exactly, then give it the depth it would have in real life. Then lay my picture itself onto the front of the model as its color, with no lighting on top, and carry the same cloth, skin and hair around to the sides and back.
+Trace the outline of every piece in the picture first: hair, face, ears, mustache, coat, each button, hands, trousers, boots. Model each piece as its own solid, as deep and as round as it is in real life: a full skull with an ear on each side, a nose and brow that stand out, hands with separate fingers, sleeves that hang clear of the coat, boots with a heel. Before any color, look at the plain grey model from the front, the sides and the back, and close up on the head. If a view looks like a flat board, fix the shape first.
 
-Render it from the same spot as my picture, put the two side by side, and fix the biggest difference you see. Do that until you honestly can't tell which one is which. Then turn it around a quarter at a time and fix whatever falls apart from the side and the back.
+Then lay my picture onto everything that faces the front, with no lighting on top. Where a surface turns away, don't stretch the picture round the corner. Paint the same cloth, skin and hair there and blend the join, so no stripes show.
 
-Give me a GLB I can put in my game, plus the side by side and a turnaround.
+Render it from the same spot as my picture, put the two side by side, and fix the biggest difference you see. Do that until you honestly can't tell which one is which. Then turn it an eighth at a time, with the head and the hands close up at each stop. The worst view decides: fix that one and look again.
+
+Then make it light enough for a game: under 30,000 triangles in all, feet on the ground, facing forward, with the picture packed inside. Load that GLB into an empty scene and render it from the front, both sides and the back, because that file is what my players see. If it lost something on the way, fix it there.
+
+Give me the GLB, the side by side and the turnaround, all made from that file. Tell me which parts you had to guess.
 ```
 
 ## Background
@@ -34,12 +38,12 @@ Every time I turn a drawing into a 3D model with one of those generators, it com
 
 The pieces in the prompt are from my picture, an old sea captain. Swap his mustache, coat and buttons for what yours has.
 
-On the far left is the picture I gave Astra. 27 minutes after I sent this prompt, the rest was a model in Blender, down to a back the picture never shows. Not perfect, but it's him.
+On the far left is the picture I gave Astra. 27 minutes after I sent an earlier version of this prompt, the rest was a model in Blender, down to a back the picture never shows. Not perfect, but it's him.
 
-He has no rig yet, so he can't walk, and he's heavy: about 152,000 triangles.
+That one was heavy. With the prompt above, Opus 5.6 made him again in 13 minutes with 29,428 triangles. The side of his head is rougher than in the picture. He still has no rig, so he can't walk.
 
 You can put one agent on each character and build the whole crew at once.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/turn-one-picture-into-a-3d-character): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136839465096155565) on 26 Dec 2026. Last check: works on GPT-6.3 Astra, the day it was posted.
+From [Copybook](https://copybook.page/t/turn-one-picture-into-a-3d-character): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136839465096155565) on 26 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

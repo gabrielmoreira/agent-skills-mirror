@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Modeling"
+  short_description: "Build or refine Blender props, product geometry and procedural"
+  default_prompt: "Use $3d-modeling to improve the proportions and geometry of my Blender model."

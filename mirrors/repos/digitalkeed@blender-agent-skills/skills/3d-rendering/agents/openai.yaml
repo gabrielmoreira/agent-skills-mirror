@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Rendering"
+  short_description: "Prepare, troubleshoot and verify local Blender renders, color "
+  default_prompt: "Use $3d-rendering to prepare and verify the final render of my Blender scene."

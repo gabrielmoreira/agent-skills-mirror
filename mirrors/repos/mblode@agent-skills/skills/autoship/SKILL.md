@@ -40,7 +40,7 @@ The action has two live majors with different input names: `@v1` takes `publish:
 | Full autoship (ship / release / publish) | 1-5 | Default entry point. End to end through publish, no intermediate prompts |
 | Create changeset only | 1 | Stage a release without pushing |
 | Fix gates and push | 1-3 | Changeset, fixes, commit, no CI watch |
-| Watch CI only | 4-5 | Changeset already pushed |
+| Watch CI only | 4a | Changeset already pushed; report the result, do not merge |
 | Merge Version Packages PR only | 4b-5 | CI already green; merges once preconditions hold |
 | Fix gates only | 2 | Inside a release flow; no changeset needed |
 | Diagnose a release that did not publish | read-only | `references/version-pr-and-publish.md` (PR-wait timeout checks, publish failure table) |
@@ -75,7 +75,7 @@ Autoship progress:
 - Inspect pending changesets and their package coverage. Reuse those covering the requested release; add one only for uncovered changes. Ask only if unrelated pending releases make the publish scope ambiguous.
 - Default to `patch`; `minor` or `major` only on explicit user instruction.
 - Write the file directly (the interactive prompt needs a TTY); the summary is user-facing changelog text inferred from `git log --oneline -10`.
-- `pnpm changeset status` validates the file: a misspelled package name fails here instead of in CI.
+- `bunx changeset status` validates the file: a misspelled package name fails here instead of in CI.
 
 ### Step 2: Fix lint, types, tests, format
 
@@ -87,6 +87,7 @@ Autoship progress:
 ### Step 3: Commit and push the changeset
 
 - Stage the changeset file and in-scope fixes by explicit path; sweep `git status --porcelain` for hook artifacts (a root `schema.gql` is a known one) before committing.
+- Confirm the checkout is on the default branch and `git log @{u}..` holds only commits meant to ship; otherwise stop and say what would go out.
 - Commit (`chore: add <type> changeset for <package>`) and push.
 - The pushed commit must still contain `.changeset/*.md` (first Gotcha).
 
@@ -102,7 +103,7 @@ Autoship progress:
 - Find the open PR whose head is `changeset-release/<default-branch>`. If absent, run the PR-wait watch (10-minute cap).
 - Merge only when all three hold:
   - Head branch is `changeset-release/<default-branch>` (title normally "Version Packages", but `pr-title` can rename it). Never merge any other PR.
-  - `gh pr checks <n> --json name,bucket` reports `bucket: pass` for every check.
+  - `gh pr checks <n> --json name,bucket` reports `bucket: pass` for every check, and lists at least one. An empty list is not a pass (Merge Preconditions in the reference).
   - `gh pr view <n> --json mergeable` reports `MERGEABLE` (on `UNKNOWN`, wait and re-query).
 - Announce ("Merging Version Packages PR #N: <package>@<version>"), then `gh pr merge <n> --squash --delete-branch`, or the merge method the repo allows. Any failed precondition: stop and report, never merge.
 
@@ -119,11 +120,11 @@ Stop and report on a gate still failing after 5 iterations or any failed merge p
 
 ## Gotchas
 
-- **Never run `pnpm changeset version` locally.** It consumes `.changeset/*.md`, so the pushed commit has no pending changeset, "Changeset Status" fails, and no Version Packages PR opens. Recovery is reverting the bump, not rerunning CI.
-- Never run `pnpm publish` or `npm publish` directly. It bypasses changesets, skips the changelog and tag, and leaves the Version Packages PR describing an already-shipped version, which then fails with "You cannot publish over the previously published versions".
+- **Never run `bunx changeset version` locally.** It consumes `.changeset/*.md`, so the pushed commit has no pending changeset, "Changeset Status" fails, and no Version Packages PR opens. Recovery is reverting the bump, not rerunning CI.
+- Never run `bun publish` or `npm publish` directly. It bypasses changesets, skips the changelog and tag, and leaves the Version Packages PR describing an already-shipped version, which then fails with "You cannot publish over the previously published versions".
 - Never hand-edit `CHANGELOG.md` or the `package.json` `version`. CI generates both in the Version Packages PR; local edits make the bot PR `CONFLICTING`.
 - `changesets/action@v2` renamed every input (`publish` to `publish-script`, `version` to `version-script`, `title` to `pr-title`, `commit` to `commit-message`, `branch` to `pr-base-branch`). The old names are ignored with only a warning, so a `@v2` workflow still using `publish:` opens the Version PR and then completes green without publishing anything.
-- `setup-node` with `node-version: 22` ships npm 10.9.x. Trusted publishing needs npm 11.5.1 or later, so `changeset publish` fails `ENEEDAUTH` even with `id-token: write` set (pnpm hands the upload to the npm CLI on `PATH`). Use Node 24 or add `npm install -g npm@latest` before publishing.
+- `setup-node` with `node-version: 22` ships npm 10.9.x. Trusted publishing needs npm 11.5.1 or later, so `changeset publish` fails `ENEEDAUTH` even with `id-token: write` set (a bun repo publishes through the npm CLI). Use Node 24 or add `npm install -g npm@latest` before publishing.
 - A workflow authenticating with an `NPM_TOKEN` secret that holds a classic token fails `ENEEDAUTH`: npm revoked every classic token on 9 December 2025. Move to trusted publishing rather than minting a new token; write-capable granular tokens expire within 90 days.
 - npm does not validate a trusted publisher when you save it. A workflow filename that differs from `.github/workflows/<file>.yml` by case or extension surfaces only at publish time, as `ENEEDAUTH`.
 - New personal repos block Actions from opening PRs. The release run fails with "GitHub Actions is not permitted to create or approve pull requests" and no Version PR appears. Fix: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests" (an org-level setting can override it). Red tier: report it, do not change settings unasked.

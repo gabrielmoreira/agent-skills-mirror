@@ -1,17 +1,17 @@
 # Backend Hardening Engineer Agent
 
-> Backend Hardening Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out whether one click can charge twice before a customer does. A script sends one order twice at the same moment, or ten claims for the last seat, to your own staging copy, counts the records and says PASS or FAIL. Then twelve hardening checks: cache expiry, server-only keys, spend caps, ownership, atomic writes, safe uploads, timeouts and parsers, plus untrusted input. Free under Apache-2.0.
+> Backend Hardening Engineer Agent: an AI agent skill for any AI assistant or agent. Find out whether one click can charge twice before a customer does. A script sends one order twice at the same moment, or ten claims for the last seat, to your own staging copy, counts the records and says PASS or FAIL. Then twelve hardening checks: cache expiry, server-only keys, spend caps, ownership, atomic writes, safe uploads, timeouts and parsers, plus untrusted input. Free under Apache-2.0.
 
 Backend Hardening Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/backend-hardening-engineer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/backend-hardening-engineer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -32,7 +32,7 @@ Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/backend-hardening-engineer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/backend-hardening-engineer-agent` then `/plugin install backend-hardening-engineer-agent@backend-hardening-engineer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/backend-hardening-engineer-agent` then `/plugin install backend-hardening-engineer-agent@backend-hardening-engineer-agent`
 
 ## Optional
 

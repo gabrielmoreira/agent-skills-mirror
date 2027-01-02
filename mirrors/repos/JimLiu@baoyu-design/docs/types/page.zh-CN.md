@@ -24,6 +24,7 @@
 - **也能放到站点上**：发布到站点（自建 Node 站点或 Cloudflare）的页面，对分享到的每个人都能运行，每人各有一个自己的页面主机；数据库、评论和上传的文件与这台电脑双向同步。
 - **用你自己的来源生成图片和声音**：Agent 可以用你在**设置 → 模型**里设置的来源生成页面的图片，或者页面要播放的一段语音（见[媒体](../settings.zh-CN.md#媒体声音图片和视频)）。文件放在页面文件夹的 `media/` 下。
 - **用你自己的来源生成配乐、音效和视频片段**：设置了这些来源时，Agent 可以生成页面要播放的一段曲子、一个音效或一段短视频；页面自己在你使用时也可以要（`use("media")` 的 `music`、`sfx`、`video`），每种第一次会先问你。一段视频要几分钟，比图片贵。
+- **把文章发到公众号**：页面里的一部分，连同 SVG 动效，可以发到你的公众号草稿箱（见[发一张页面](../send.zh-CN.md#发一张页面)）。
 - **能像文档一样打印**：**分享 → 导出 → PDF** 或 ⌘P（Ctrl+P）打印的是页面本身，并按纸张重新排版（见[打印页面](#打印页面)）。
 
 ## 使用方法（用户）
@@ -99,6 +100,8 @@ open-artifacts import https://claude.ai/artifact/<id> --folder ./quiz      # 放
 | 修改能力声明 | `Artifact {action: "publish", url, capabilities: {…}}`（可以不带 files） |
 | 读写数据库 | `ArtifactData {action: "list" \| "get" \| "set" \| "batch", url, …}` |
 | 看一眼页面 | `Artifact {action: "call", url, name: "snapshot", args: {width?, height?, scheme?, scroll?, screens?, compare_capture?, hovers?, clicks?, wait_ms?, after_ms?}}` |
+| 检查文章部分 | `Artifact {action: "call", url, name: "article"}` |
+| 把文章部分写成文件 | `Artifact {action: "call", url, name: "export", args: {format: "article", out?, title?, links?, pictures?}}`，或 `{facts: true}` |
 | 把一张网页镜像到文件夹 | `Artifact {action: "call", url, name: "capture", args: {source, width?, index?, html_file?, collected_file?, screens_dir?}}` |
 | 生成图片或一段语音 | `Artifact {action: "call", url, name: "media", args: {kind: "image", prompt, aspect?}}` 或 `{kind: "speech", lines: [{text}]}`。页面没有上传，文件落在它的文件夹的 `media/` 下，每个 `ref`（`media/image-1.png`、`media/line-001.mp3`）就是 `<img src>` 或 `<audio src>` 用的相对 URL |
 | 生成配乐、音效或视频片段 | 同一个调用，`{kind: "music", prompt, seconds?}`、`{kind: "sfx", prompt, seconds?, loop?}` 或 `{kind: "video", prompt, seconds?, aspect?}`（视频按任务回答）；每个 `ref` 用在 `<audio src>` 或 `<video src>` 里 |
@@ -209,7 +212,7 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 | `screens` | `true`（最多 12 屏）或整数 `1`–`12`，从顶部到底部拍摄长页面：总高度不超过屏数上限时逐屏推进，更长时在顶部与底部之间均匀分布采样（不可与 `scroll`、`hovers`、`clicks`、`after_ms` 或 `compare_capture` 同时使用） | 无 |
 | `compare_capture` | `true`，按 `_agent/capture/capture.json` 记录的视口尺寸与每屏纵向偏移拍摄，返回 `pairs: [{screen, y, original, current}]` 便于逐屏对比（不可与 `screens`、`scroll`、`hovers`、`clicks` 或 `after_ms` 同时使用） | `false` |
 | `hovers` | 最多 10 个选择器（与 `clicks` 合计），用真实鼠标移动依次悬停，每次悬停后多拍一张 PNG | 无 |
-| `clicks` | 最多 10 个选择器（与 `hovers` 合计），在页面里依次点击，每点一次多拍一张 PNG：`clickable` 里的一行（`role=tab[name="Pricing"]`，第二个匹配写 `role=button >> nth=1`），或 CSS 选择器 | 无 |
+| `clicks` | 最多 10 个选择器（与 `hovers` 合计），在页面里依次点击，每点一次多拍一张 PNG：`clickable` 里的一行（`role=tab[name="Pricing"]`，第二个匹配写 `role=button >> nth=1`）、`text=<页面上显示的字>`（`text="保存"` 表示文字正好是这几个字），或 CSS 选择器。做完之后结果里多出 `outline_after` 和 `clickable_after`：点完之后页面上的文字和可以点的东西 | 无 |
 | `wait_ms` | 拍首张截图前额外等待稳定下来的毫秒数（0 到 5000） | 0 |
 | `after_ms` | 首张截图后再等指定毫秒（100 到 5000）拍第二张 PNG，并返回 `motion: {after_ms, changed}` 验证画面是否真的动了 | 无 |
 
@@ -255,6 +258,34 @@ Page 没有独立的类型 CLI：页面需要守护进程来提供。
 
 之后 Agent 按 `from-a-page.md` 直接从 `source.html` 和 `assets/css/` 做出 `index.html`：先看 `scripts.app` 和 `motion`，重新打开要运行的脚本，用原网页的数值接好交互部件，
 只做要求的改动，加上注明来源的一行，再用 `snapshot`（`compare_capture`、`hovers`、`clicks`、`after_ms`）对照验证。
+
+### 文章部分（`article`、`export`）
+
+`index.html` 里恰好有一个元素带 `data-oa-article` 的页面可以[发送](../send.zh-CN.md#发一张页面)。这两个动作都用无头 Chrome 读这个元素：等页面加载完，并且元素上没有 `aria-busy="true"`（最多等 10 秒，超过就回答 `failed`）。没有这样的元素时回答 `unsupported`，没有 Chrome 时回答 `no_browser`。它们只在这台电脑上运行，站点回答 `unsupported`。
+
+`article` 说明这一部分有什么，以及微信会怎么处理：
+
+```json
+{"article": {"bytes": 602, "characters": 26, "pictures": 1,
+  "counts": {"svg": 1, "animate": 1, "animateTransform": 0, "animateMotion": 0, "set": 0, "image": 1},
+  "problems": [{"code": "svg_element", "severity": "error", "message": "WeChat removes <filter>, or what it does.",
+                "count": 1, "sample": "<filter id=\"f\">"}]}}
+```
+
+`error` 是微信会去掉、拒收或显示不正常的内容；`warning` 不影响效果。
+
+| `code` | 指什么 |
+| --- | --- |
+| `id_reference` | `url(#…)`、`href="#…"`、`begin="a.end"` |
+| `svg_element` | 滤镜、渐变、遮罩、裁剪路径、图案、`use` 或 `foreignObject` |
+| `style_element`、`script_element`、`event_attribute`、`media_element` | `<style>`、`<script>`、`onclick`，以及 `<iframe>`、`<audio>`、`<video>`、`<mpvoice>` 等嵌入内容 |
+| `xlink_href`、`fill_opacity_animation`、`picture_animation` | `xlink:href`；对 `fill-opacity` 或图片地址做动画 |
+| `remote_picture`、`data_picture`、`picture_missing`、`picture_type`、`picture_size` | 图片在别的网站、直接写在正文里、不存在、不是 PNG 或 JPEG、超过 1 MB |
+| `too_large`、`too_long`、`empty` | 正文达到 1 MB、超过 5 万字、没有可发的内容 |
+| `cover` | `data-cover` 指的不是文件夹里的 PNG 或 JPEG |
+| `id`、`class`、`no_cover`（警告） | 没有被引用的 id、class、既没有封面也没有图片 |
+
+`export` 的参数和文档导出文章时一样。`{facts: true}` 返回 `{facts: {title, digest, tabs: [], pictures, properties?}}`，封面排在 `pictures` 第一个，也写在 `properties.cover` 里。`{format: "article", out}` 把 `article.json`、`article.html` 和 `pictures/` 写进 `out` 文件夹（不写就是 `_agent/article/`）。页面只有一种样式，也没有 Markdown，所以 `look`、`markdown`、`videos` 和 `pictures.maxWidth` 不起作用。图片不存在、类型不对或太大时会拒绝并写明是哪一张；文章部分是空的也会拒绝。
 
 ### 设计指引
 

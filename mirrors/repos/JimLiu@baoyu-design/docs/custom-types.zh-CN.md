@@ -46,6 +46,22 @@ open-artifacts types new board --scope project                # 放进当前项�
 - `--template page`（默认）把作品内容存在 `content.json` 里：agent 写，你在页面上改了再保存。
   `--template data` 把内容存在作品的数据库里，页面和 agent 同时改。
 - 生成的骨架拿来就能用：马上就可以用它新建作品。
+- agent 新建作品时拿到的步骤会跟着类型走。内容存在数据库里的类型（`artifact-type.json` 里写了
+  `"openArtifacts": {"store": "db"}`），步骤让它用 `ArtifactData` 写记录，而不是往文件夹里写文件。自带页面的类型没有
+  `check` 动作，步骤里就不提它，改让 agent 用 `snapshot` 看一眼页面。
+- `artifact-type.json` 里的 `detect` 列出标志“这个文件夹是这个类型”的文件。这些文件一个都还没有时，新作品显示的是
+  Open Artifacts 自己那张等 agent 来写的页面，不是你的页面。如果你的页面自己有空状态（一张起步表单、一段首次使用
+  引导），就不要写 `detect`，你的页面从一开始就会显示。
+- 存记录的类型可以在声明块里写明一条记录里有什么：
+  `var capabilities = { db: { records: { chapters: { required: ['title'], fields: { title: 'string', order: 'integer', status: ['draft', 'done'] }, closed: true } } } };`。
+  这样 agent 写进来的记录不合格时当场被拒绝，并指出是哪个字段（`chapters/c2: order is "two"; it takes a whole
+  number.`），这一批一条也不会写入，不会等到页面显示不出来才发现。字段可以写一种类型（`string`、`number`、
+  `integer`、`boolean`、`object`、`array`、`string[]`、`number[]`），或者列出允许的取值；`required` 是每条记录
+  都要有的字段；`closed: true` 表示不接受没写明的字段；记录下面的集合写成 `'books/{id}/notes'`。只检查 agent
+  的写入，你自己页面写的不管；声明读不懂时 `types check` 会报错。
+- 有多个视图的页面，把当前视图记在地址的 `#` 后面：一个名字（比如 `#outline`）或一条路径（比如
+  `#/chapters/7`）。作品的地址会跟着变，刷新或把链接发给别人，打开的还是同一个视图；地址变了，页面会收到
+  `hashchange`。`#settings`、`#sidebar`、`#customize`、`#upgrade`、`#downloads` 和以 `#comment-` 开头的不归页面用。
 
 agent 有一份把类型做完整的指南：`/open-artifacts new-type`（在技能里的 `reference/new-type.md`）。里面讲了文件夹
 结构、页面顶部的声明块、页面能用哪些能力、两种存内容的方式，以及怎么写类型自己的 `SKILL.md`。还讲了类型页面
@@ -143,11 +159,32 @@ view.onMessage(({ doc }) => {
   离开那个标签页时的位置。只要 input 里指定了标签页，文档就不显示自己的标签页列表：列表由你的页面来画。
 - 正文里的链接仍然可以把用户带到另一个标签页。文档会告诉你它现在显示的是哪一个；像示例那样把 input 的 `tab` 改成它。
   内容没有变化的 `update` 不会发出去，所以不这样做的话，你的列表就没法再点回它上一次指定的那个标签页。
+- `ask` 是你给这一次要求起的标记：不超过 64 个字符的字符串，或一个整数（比如一个计数器）。从这以后文档发来的每条
+  消息都用 `asked` 把它带回来，你就能分清一条消息是在应答你这次要求，还是在这之前发的。带新标记的 input 是一次新的
+  要求：即使上一次 input 指的是同一个标签页，文档也会再打开它。
+- 某一章的标签页被删了：input 指的 id 在文档里找不到时，文档停在它正显示的标签页，消息里带 `missing`，值是你要的那个
+  id。这时由你的页面告诉用户「这一章的正文找不到了」。
+- `heading` 让文档翻到这个标签页里的某个标题，适合正文旁边的「场景列表」：
+  `view.update({ slug, input: Object.assign(input, { tab, heading }) })`。可以写标题的 id（见下面的 `headings`），
+  或者它在这个标签页的标题里排第几个（从 0 数起）。文档会展开折叠着它的小节，把标题放到顶部，光标放在标题开头；键盘
+  焦点仍然留在你的页面。同一个标题再说一遍不会再翻，所以用户再次点他刚才所在的那一场时，要带一个新的 `ask`。标签页里
+  没有这个标题时文档不动，消息里带 `missingHeading`。用户换章时，以及像上面的示例那样跟着文档换到另一个标签页时，
+  把 input 里的 `heading` 删掉，否则文档会到新的标签页里去找那个标题。
+- `headings: true` 让文档把这个标签页的标题也告诉你：`headings`，每项是 `{ id, level, words, punctuation }`；
+  `heading` 是光标所在的那个标题的 id（在第一个标题之前是 `null`），你的列表就能跟着正文走。文档不会把标题的文字
+  告诉页面，也不按文字找标题；标题的文字用 `artifacts.info` 读（见下文），那里的 `headings` 用的是同一批 id。`words` 是从这个标题到
+  下一个标题（不论级别）之间的字数，标题自己的字也算在内。第一个标题之前的内容，等于标签页的 `words` 减去它们的和；
+  一个标题连同它下面更深的标题一共多少字，就把它到下一个同级或更高级标题之间的各项加起来。只有直接属于标签页的标题
+  才算，表格、引用和列表里的不算。
 - `tools: 'writing'` 让文档底部的工具栏、模式（Editing、Suggesting、Viewing）和保存状态一直可见，正在写的那一行
   也不会被工具栏挡住。评论、格式和文档的快捷键都和单独打开时一样。嵌入自带的底栏有 **Open**，点它单独打开这份文档。
+- `askAgent: false` 去掉文档自己的 **Ask Agent**。文档的 Ask Agent 发出的是对这份文档的评论，由接手这份文档的 agent
+  会话来回答；如果你的页面有自己的「发给 agent」按钮，就写 `askAgent: false`，用户只看到一个入口。
 - 文档在打开时和用户打字时告诉你的页面：当前显示的标签页（`tab`）、它的字数（`words`）、全文字数（`documentWords`，
   还不知道时是 `null`）、这个标签页的版本号（`rev`），以及是否都已保存（`saved`，没保存的原因看 `state`）。字数用的是
-  文档自己的按字计数（见 [Docs](types/docs.zh-CN.md) 的字数统计）。
+  文档自己的按字计数（见 [Docs](types/docs.zh-CN.md) 的字数统计）。`punctuation` 和
+  `documentPunctuation` 是其中标点的个数，页面可以自己决定显示含标点还是不含标点的字数。`asked`、`missing` 和
+  `missingHeading` 只在有内容时才出现在消息里，`headings` 和 `heading` 只在 input 写了 `headings: true` 时才有。
 
 ### 不显示也能读到另一件作品
 
@@ -162,11 +199,24 @@ const stop = artifacts.watch(doc, (info) => draw(info));
 ```
 
 - 每件作品都返回 `id`、`type` 和 `title`。文档还返回按顺序排好的标签页（`parts`：`id`、`name`、`rev`、`words`，
-  子标签页还有 `parent`）、全文字数、最后修改时间（`updated`），以及每次写入后都会变的 `version`。
+  子标签页还有 `parent`）、全文字数、最后修改时间（`updated`），以及每次写入后都会变的 `version`。每个 `words` 旁边
+  有 `punctuation`，是其中标点的个数：中文写作常常不把标点算进字数，需要时显示 `words - punctuation`。每个标签页
+  还带 `headings`，是这个标签页的标题、标题的文字（`text`）和每个标题下面的字数，id 和嵌入的文档在
+  `headings: true` 时告诉你的相同：不打开任何一章，就知道每一章的每一场有多少字。
 - `watch` 立刻回调一次，之后每次有变化再回调（页面可见时每 3 秒看一次）。把每个标签页的 `rev` 记在你自己的内容里，
   以后就能判断哪些章在上次同步之后改过。
+- 文档读不到了（比如被删了）时，`watch` 会继续重试，你的回调什么都收不到。要知道这件事，传 `onError`：
+  `artifacts.watch(doc, draw, { onError: (error) => showGone(error.code) })`。同一种失败只通知一次，之后有一次读成功，
+  你的回调会再被调用。
+- `artifacts.open(link)` 在新标签页打开另一个作品：整份正文、一张地图、另一卷。链接后面加 `#<标签页 id>`，文档就打开在
+  那个标签页。要在点击或按键的处理函数里调用（`button.onclick = () => artifacts.open(doc)`），否则会被拒绝。页面
+  自己写不出这样的链接，因为它不知道另一个作品的网页地址。
 - 它只读这台电脑上用户自己的作品，而且只给作品的所有者：在站点上、分享出去的副本里、对局域网访客，
   `use('artifacts')` 都是 `null`。它读不到正文本身。
+- 如果你的类型的 agent 还要写这些文档，在 `artifact-type.json` 里声明 `"openArtifacts": {"uses": ["docs"]}`。
+  这样你的类型每个作品的说明都会让 agent 去读 docs 类型的一页 `reference/calls.md`，里面把文档在 Artifact 工具下的
+  每个调用完整写了出来，你自己的 `SKILL.md` 不用再抄一遍，也不会过时。文档的 `update` 接受和命令行一样的 JSON
+  （`{"call": {"tab": "<标签页>", "ops": [...]}}`），`batch` 接受成员列表。
 - 别人写的类型拿不到：安装来的类型，以及你还没信任的项目里的类型，安装时会显示它申请了 `artifacts`，但
   `use('artifacts')` 仍然是 `null`。页面要写成没有它也能用。
 
@@ -461,11 +511,29 @@ open-artifacts types check ./path/to/folder --for-share
 `entry` 不能启动程序，也不能指向网址；不能有符号链接和点开头的文件；最多 2000 个文件，单个文件不超过 16 MiB，
 总共不超过 64 MiB。
 
+### 新版本改了文件格式时
+
+作品会记录写它的类型版本（`version`）。在装着旧版类型的电脑上，这个作品就是只读的，免得旧版把它写坏。如果新版本写出的
+文件和以前一样，就注明文件格式最近一次是在哪个版本改的，还没更新的人就能继续编辑：
+
+```json
+{ "version": "1.4.0", "formatVersion": "1.2.0" }
+```
+
+只有当类型写出了旧版会丢掉或写坏的内容时，才把 `formatVersion` 提高到新的 `version`。它比 `version` 还新，或者不是一个
+版本号时，不会被采用（`types check` 会提醒：`format_version`）。
+
 ## 试一试
 
 1. `open-artifacts types list` 里能看到它，并且 `"runnable": true`。
 2. 新建一个它的作品：让 agent 做，或者在**设置 → 类型**里它那一行点 **新建 <类型>**。
 3. 在页面上用一用，再让 agent 按类型的 `SKILL.md` 往里填内容。
+
+想试一个类型又不想动自己的作品库，给命令一个目录，让它把所有东西都放在里面：
+`open-artifacts --sandbox <dir> --types <放类型的目录> daemon run` 会在那里启动一个独立的实例。它的主目录、
+新建的作品（`<dir>/workspace`）和内置类型的文件都在 `<dir>` 下面，不打开浏览器，不计统计，你自己的 daemon 和
+作品库原样不动。其他命令带上同一个 `--sandbox <dir>`（`open-artifacts --sandbox <dir> artifact '{"action": "list"}'`、
+`… daemon stop`）就是对这个实例操作。不写 `--types` 时，要试的类型放在 `<dir>/types`。用完把目录删掉就行。
 
 agent 也可以自己看这个类型的作品：所有页面型类型都有 `snapshot` 动作，按它选的宽度、高度和明暗主题给页面拍一张 PNG（见 [Page](types/page.zh-CN.md#页面截图snapshot)）。截图只读，对任何作品都是安全的。
 

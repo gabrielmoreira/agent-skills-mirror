@@ -142,9 +142,13 @@ not read, and `openPage` refuses a template (`type_not_runnable`), since its art
 
 Types declaring `"uses": ["design-system"]` in `artifact-type.json` (`slides`, `design`, `data`, `motion`) can install a `design-system` artifact so their editors expose brand tokens, colors, fonts, and (for `design`) mounted component bundles.
 
-## `version` and `entry`: what integrators see
+A custom type may declare `uses` too. Quickstart lists the person's artifacts of those types as `related`, and when a type it builds on ships `reference/calls.md` (the docs type does: every call a doc takes under the Artifact tool, written out whole), the instructions of each artifact send the agent to that page before its first call there (`hostNote` in `packages/daemon/src/tools.ts`).
 
-- **`version`** in `artifact-type.json` is recorded as the release that last wrote each artifact (`typeRelease`, and `release` in `.artifact.json`). On a computer whose installed type is older, that artifact is read-only: the agent's writes are refused with `newer_release`, the Shell says how to update, and the type server serves every visitor as a viewer (`packages/daemon/src/release-guard.ts`). Raise `version` when a change of format must not be written over by an older release.
+## `version`, `formatVersion` and `entry`: what integrators see
+
+- **`version`** in `artifact-type.json` is the type's release. A built-in type has the version of the Open Artifacts release it ships in (`scripts/bump-version.mjs` sets it with the rest), which is what `types list` and the home page show.
+- **`formatVersion`** is the release that last changed how the type writes its files. It is what each artifact records as the release that wrote it (`typeRelease`, and `release` in `.artifact.json`). On a computer whose installed type has an older `version` than that, the artifact is read-only: the agent's writes are refused with `newer_release`, the Shell says how to update, and the type server serves every visitor as a viewer (`packages/daemon/src/release-guard.ts`). Taking in, copying or syncing a folder keeps the newer release its marker names. Without `formatVersion`, `version` is recorded; so is it when `formatVersion` is newer than `version` or is no version (`types check` warns: `format_version`).
+- **When to raise `formatVersion`**: only when an older release would lose or damage what the type now writes. Set it by hand to the release that ships the change. Raising it without need makes everything people then write read-only for whoever has not updated. The built-in types say `0.1.0`, the `version` they all had up to 0.43.4, because those releases compare what an artifact records with that number.
 - **`entry`** as a URL on a host other than loopback makes the type **remote**: its page and actions run on another computer, every place that lists the type says so (`remote`, `origin`), and agent apps gate its pages (`docs/integrating/remote-types.md`). No secret and no local path (`root`, `{root}`) is sent to a remote type.
 
 ## Checklist for adding a new artifact type

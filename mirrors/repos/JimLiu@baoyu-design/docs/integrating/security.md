@@ -132,7 +132,8 @@ no.
   `sessionWorkspace`, `sessionInfo` come only from a profile that ships with Open Artifacts or that the person added.
 - A nudge runs without a shell, its arguments filled in as separate words. On Windows only an `.exe` runs.
 - A remote type never gets a path on this computer, a secret, or a followed redirect, and its answers are size-capped.
-- Runtime updates are refused unless their sha512 matches the registry's integrity digest.
+- Runtime updates are refused unless their sha512 matches the registry's integrity digest, and one made from a small
+  delta unless every file is the published one ([how](runtime.md#how-an-update-is-checked)).
 - An artifact's files leave the type server marked inert, whoever stored them. Uploads (`/_blob/<id>`) and files read
   through the page API (`_api/file`, `_api/history/file`) come with `nosniff` and a CSP `sandbox`: an HTML page or an
   SVG opened by itself runs nothing as the server's site. (A raw `project/` page runs, in an origin of its own.)

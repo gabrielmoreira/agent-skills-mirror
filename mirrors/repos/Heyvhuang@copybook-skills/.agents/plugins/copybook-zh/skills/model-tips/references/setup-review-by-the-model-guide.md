@@ -5,7 +5,7 @@ The Explore subagent burns big-model quota on reading files: find wrong models a
 ## Steps
 
 1. Copy the prompt.
-2. Send it to Fable 5.2 in Claude Code.
+2. Send it to Claude Code in your project.
 3. You get: Each issue with your setting and a config fix to paste, then which work fits which model and effort.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -37,12 +37,12 @@ Show me the recommendations first. Don't change anything yet.
 
 ## Background
 
-Anthropic just published its full guide to choosing between Fable 5.2, Opus 5.5, Sonnet and Haiku. You can ask Fable 5.2 to use it to review your Claude Code setup.
+Anthropic just published its full guide to choosing between Fable 5.2, Opus 5.5, Sonnet and Haiku. You can ask Claude Code to use it to review your setup. `opus` and `sonnet` in Claude Code now give you 5.6, so read its 5.5 advice as meant for those.
 
-Claude Code's built-in Explore subagent used to always run on Haiku. Now it runs on your main model. If that's Opus, or you just switched to Fable 5.2, Explore is burning big-model quota for nothing every time it reads files or searches code. So define your own subagent named Explore and set model: haiku.
+Claude Code's built-in Explore subagent used to always run on Haiku. Now it runs on your main model. If that's Fable, it runs on Opus with a Claude subscription or API key, and stays on Fable through Bedrock, Google Cloud or Foundry. So Explore is burning big-model quota for nothing every time it reads files or searches code. Define your own subagent named Explore and set model: haiku.
 
-Send this prompt to Fable 5.2.
+Send this prompt to Claude Code.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/review-your-setup-with-anthropics-model-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119943123250078141) on 10 Nov 2026, 3.3K saves as of 8 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/review-your-setup-with-anthropics-model-guide): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2119943123250078141) on 10 Nov 2026, 3.3K saves as of 8 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code.

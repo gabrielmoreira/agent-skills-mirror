@@ -38,4 +38,4 @@ Both runs started with "Build me a small browser game with Three.js: I drive a l
 
 ## Source
 
-From [Copybook](https://copybook.page/t/prompt-add-on-for-a-better-looking-3d-game): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136507271966564771) on 25 Dec 2026.
+From [Copybook](https://copybook.page/t/prompt-add-on-for-a-better-looking-3d-game): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136507271966564771) on 25 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

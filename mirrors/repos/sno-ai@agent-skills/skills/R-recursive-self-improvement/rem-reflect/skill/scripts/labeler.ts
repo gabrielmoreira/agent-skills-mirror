@@ -116,7 +116,8 @@ export function labelHalf(store: string, runId: string, half: Harness | null, cl
   const pending = traces.filter(item => (half === null || item.agent_id === half) && !working.get(traceKey(item))?.decision)
     .map(trace => ({ trace, priority: eventLines(trace).size }))
     .sort((a, b) => b.priority - a.priority).map(item => item.trace);
-  const available = new Map<Cli, boolean>();
+  // What each CLI's one health check failed with; undefined when it answered.
+  const checked = new Map<Cli, unknown>();
   for (const trace of pending) {
     const selectedCli: Cli = cli ?? (trace.agent_id === 'claude-code' ? 'claude' : trace.agent_id);
     const key = traceKey(trace);
@@ -131,9 +132,12 @@ export function labelHalf(store: string, runId: string, half: Harness | null, cl
     }
     const cwd = join(store, reflectionFiles.staging, runId, trace.agent_id);
     privateDirectory(cwd);
-    if (!available.has(selectedCli)) available.set(selectedCli, !backend.preflight || backend.preflight(selectedCli, cwd));
+    if (!checked.has(selectedCli)) {
+      try { checked.set(selectedCli, backend.preflight?.(selectedCli, cwd) === false ? new BackendError('labeler-unavailable') : undefined); }
+      catch (error) { checked.set(selectedCli, error); }
+    }
     try {
-      if (!available.get(selectedCli)) throw new BackendError('labeler-unavailable');
+      if (checked.get(selectedCli)) throw checked.get(selectedCli);
       const output = labelTrace(trace, allTraces, working, backend, cwd, selectedCli,
         settings.labeler_input_max_chars, settings.labeler_event_window_lines);
       const { notes: _notes, ...fields } = output;

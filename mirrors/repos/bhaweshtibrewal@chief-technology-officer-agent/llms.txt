@@ -1,19 +1,19 @@
 # Chief Technology Officer Agent
 
-> Chief Technology Officer Agent: AI CTO agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Your tracker says done. See what the code says before you tell a customer. Has a script that checks a tracker against the code and finds switches with two values and settings missing from every config. Writes decision records with cost of reversal and exit door and a go or no-go call. Free under Apache-2.0.
+> Chief Technology Officer Agent: AI CTO agent, an AI agent skill for any AI assistant or agent. Your tracker says done. See what the code says before you tell a customer. Has a script that checks a tracker against the code and finds switches with two values and settings missing from every config. Writes decision records with cost of reversal and exit door and a go or no-go call. Free under Apache-2.0.
 
 Chief Technology Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-technology-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.4. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/chief-technology-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/chief-technology-officer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/chief-technology-officer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -30,7 +30,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/chief-technology-of
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/chief-technology-officer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-technology-officer-agent` then `/plugin install chief-technology-officer-agent@chief-technology-officer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/chief-technology-officer-agent` then `/plugin install chief-technology-officer-agent@chief-technology-officer-agent`
 
 ## Optional
 

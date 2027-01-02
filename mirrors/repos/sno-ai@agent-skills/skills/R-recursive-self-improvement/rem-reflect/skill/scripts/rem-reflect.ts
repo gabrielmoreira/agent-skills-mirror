@@ -6,6 +6,8 @@ import {
   calendar, commands, defaultConfig, isObject, loadConfig, messages, reflectionFiles, storePath,
   validateConfig, validateRoots,
 } from './config.ts';
+import { keepRecords } from './keep-records.ts';
+import { message } from './text.ts';
 import { harvest } from './harvest.ts';
 import { readUserId } from './identity.ts';
 import {
@@ -270,11 +272,12 @@ function lessonCommand(rest: string[]): CommandResult {
 }
 
 export function main(args: string[] = process.argv.slice(2)): number {
+  const help = () => [messages.help, message('keepRecordsHelp')].join('\n');
   if (args.length === 0 || (args.length === 1 && (args[0] === '--help' || args[0] === '-h'))) {
-    console.log(messages.help); return 0;
+    console.log(help()); return 0;
   }
   const [command, ...rest] = args;
-  if (!commands.includes(command)) { console.error(messages.help); return 2; }
+  if (!commands.includes(command)) { console.error(help()); return 2; }
   const verdicts = ['accept', 'reject', 'tbd'];
   try {
     let result: CommandResult;
@@ -296,6 +299,10 @@ export function main(args: string[] = process.argv.slice(2)): number {
         throw new Error(`self-test store missing: ${process.env.REM_REFLECT_STORE || 'REM_REFLECT_STORE'}`);
       }
       result = run(store, now, undefined, undefined, undefined, trigger);
+    }
+    else if (command === 'keep-records') {
+      if (rest.length) { console.error('keep-records: no arguments expected'); return 2; }
+      result = keepRecords(storePath());
     }
     else if (command === 'status') { if (rest.length) { console.error(`status: unexpected argument ${rest[0]}`); return 2; } result = status(storePath()); }
     else if (verdicts.includes(command)) {

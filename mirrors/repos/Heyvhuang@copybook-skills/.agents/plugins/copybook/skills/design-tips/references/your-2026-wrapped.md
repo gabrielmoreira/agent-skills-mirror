@@ -43,4 +43,4 @@ Claude Code in the terminal deletes chats you haven't touched in 30 days. It kee
 
 ## Source
 
-From [Copybook](https://copybook.page/t/your-2026-wrapped-from-claude-code), published on 31 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/your-2026-wrapped-from-claude-code): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2138651546019569928) on 31 Dec 2026, 7 saves as of 1 Jan 2027. For Claude Code.

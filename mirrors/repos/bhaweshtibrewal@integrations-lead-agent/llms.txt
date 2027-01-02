@@ -1,19 +1,19 @@
 # Integrations Lead Agent
 
-> Integrations Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out why an AI client cannot connect to your server and what to fix first. Has a probe that asks your live server what an AI client asks (old and new protocol, sign-in documents, strange origins, tool titles and hints) and compares the tool list with the one you saved, so a breaking change shows before a customer writes. Free under Apache-2.0.
+> Integrations Lead Agent: an AI agent skill for any AI assistant or agent. Find out why an AI client cannot connect to your server and what to fix first. Has a probe that asks your live server what an AI client asks (old and new protocol, sign-in documents, strange origins, tool titles and hints) and compares the tool list with the one you saved, so a breaking change shows before a customer writes. Free under Apache-2.0.
 
 Integrations Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/integrations-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/integrations-lead-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/integrations-lead-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/integrations-lead-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -33,7 +33,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/integrations-lead-a
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/integrations-lead-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/integrations-lead-agent` then `/plugin install integrations-lead-agent@integrations-lead-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/integrations-lead-agent` then `/plugin install integrations-lead-agent@integrations-lead-agent`
 
 ## Optional
 

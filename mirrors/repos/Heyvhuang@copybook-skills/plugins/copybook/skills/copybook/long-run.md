@@ -22,9 +22,9 @@ Copybook's 24 tips on long runs. The order is by saves, not by fit: read the who
 | decision-page-for-long-tasks | A summary hides choices: missed work fixed, result-changing ones put on one page, those to confirm in red; 3 of 3 runs vs 0. |
 | overnight-goal-for-open-issues | 3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML. |
 | goal-wrapper-and-5-prompts | One preference typed in three places: a goal wrapper, plus prompts for components, parallel runs, review, states and corrections. |
+| finish-your-app-while-youre-out | Your app is half done and you're out tonight: agents try it as strangers, fix what stops them and leave one step to go live. |
 | one-way-door-rules-when-to-ask | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
 | agent-task-template | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | coordinator-for-claude-and-codex | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
-| finish-your-app-while-youre-out | Your app is half done and you're out tonight: agents try it as strangers, fix what stops them and leave one step to go live. |
 | mac-checkup-prompt | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |
 | potetos-8-agent-team | Your agents ask you about every little thing and repeat old mistakes: a team with one job each, where only one can merge. |

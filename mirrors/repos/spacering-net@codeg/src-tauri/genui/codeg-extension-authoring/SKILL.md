@@ -11,7 +11,7 @@ messages, agents, MCP servers, …) and, with a `runtime`, run a Node.js process
 that handles hooks, events, commands, panel requests and model tools and calls
 Codeg's host API through the SDK `@spacering-net/codeg-extension`.
 
-This file covers **host API 1.7**: SDK `@spacering-net/codeg-extension` 1.7.
+This file covers **host API 1.8**: SDK `@spacering-net/codeg-extension` 1.8.
 Codeg 0.54.0 was the first with extensions; what came later says so.
 
 **How to read it.** Read this part and §17 (the checklist) first, whole.
@@ -34,7 +34,7 @@ lists them:
   build, `codeg-cli extension validate dist`, load with `dev`, read the log
   (§13). Never report an extension as working from reading your own code.
 - **Use only what exists.** The manifest fields, capabilities, hooks, events,
-  contribution kinds and host methods here are all of them for host API 1.7;
+  contribution kinds and host methods here are all of them for host API 1.8;
   Codeg refuses anything else. Exact shapes are the SDK's types
   (`node_modules/@spacering-net/codeg-extension/dist/index.d.ts`: `HookMap`,
   `EventMap`, `HostMethods`, `ContribKinds`, …): read them, never guess a
@@ -321,7 +321,9 @@ handlers may call any granted method.
 
 Payloads: `EventMap` in the SDK. A turn that failed may end `end_turn` all
 the same: `turn.completed`'s `failure` then says what it failed on (Codeg
-0.60.0 and older don't send it).
+0.60.0 and older don't send it). With `agentsAtWork: true` the conversation
+isn't done with its turn: agents it started still work, or a question waits for
+the user (host API 1.8). Tell "finished" by a turn that ends without it.
 
 ## 7. Commands, status bar, navigation badge
 
@@ -532,6 +534,16 @@ void main()
   window's own: `ui/openUrl` (`{ url }`, the user confirms), `ui/open`
   (`{ kind: "conversation" | "task" | "folder", id }`), `ui/launchPanel`
   (`{ panel, placement?, launch? }`), `ui/setPageAction`.
+- `codeg.onFileDrag((drag) => …)`: files dragged from the system over the
+  page in the desktop app, where the DOM has no drag events for them (host
+  API 1.8). `drag.kind` is `enter` or `over` (`x`, `y` as `clientX`,
+  `clientY`), `leave`, or `drop` (`x`, `y`, `paths`: absolute, on the machine
+  Codeg's backend runs on, for the process to read or for a
+  `conversations/sendPrompt` attachment; a folder may be among them). In a
+  remote workspace `leave` comes at the drop, and `drop` once the files are
+  uploaded. In a browser the page gets the DOM's `dragover` and `drop` with
+  `File`s and no paths: handle both where dropping files matters. Listen only
+  while the page takes files, and `dispose()` what it returned after.
 - The sandbox has no links, `localStorage` or toasts: use `ui/openUrl`,
   `storage/*`, `notify/toast`. A frame panel makes the extension a code
   extension even without `runtime`.

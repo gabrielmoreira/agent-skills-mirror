@@ -5,6 +5,24 @@ description: Install all 250 research agent skills, or only the ones you need, i
 
 # Installation
 
+## Claude.ai and Claude Desktop
+
+1. Open [GitHub Releases](https://github.com/KalarisLabs/research-agent-skills/releases).
+   Expand **Assets** on a release that includes individual ZIPs and download the skill you want,
+   such as `apa7.zip` or `citation-verification.zip`. Keep it zipped. **Source code (zip)** contains
+   the whole repository. Older releases may only offer the full library.
+2. Enable **Code execution and file creation** (also called **Create and edit files**) in
+   **Settings → Capabilities**. Claude requires this for skills, even instruction-only ones like
+   `apa7`. Skills with a `scripts/` folder, such as `citation-verification`, can run bundled code.
+   Review scripts before enabling them. Your organization may restrict uploads or network access.
+3. Go to **Plugins → Add → Upload plugin** and choose the ZIP. In the older layout use
+   **Customize → Skills → + → Create skill → Upload a skill**. Check that the skill is enabled.
+4. Try a request in a new chat, for example “Use citation-verification to check DOI
+   10.1038/nature14539.” Expand the activity to confirm which skill Claude used.
+
+See [Claude's upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+for permissions and troubleshooting.
+
 ## Install now with skills.sh
 
 ```bash

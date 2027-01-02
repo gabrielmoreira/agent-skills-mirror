@@ -1,0 +1,2 @@
+# Test values for the sample. Invented.
+POSTBOX_KEY=test_key_1234

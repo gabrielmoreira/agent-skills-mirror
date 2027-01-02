@@ -139,12 +139,13 @@ daemon 从不自己重发。
 | `characters` | 读者看到多少个字符 |
 
 请求里还有 `pictures: [{name, key, path, mime, bytes, alt, w, h}]`。HTML 里的图片写作 `<img src="oa-picture:p1">`：上传 `path`
-指的文件，再把得到的地址填进去。同一张图每次发送的 `key` 都一样，程序按它记住地址，就不用重复上传。
+指的文件，再把得到的地址填进去。页面的文章里，图片还可能是行内 SVG 的 `<image href="oa-picture:p2">`，或 `style` 里的 `url(oa-picture:p3)`，
+所以要替换每一个 `oa-picture:` 名字。同一张图每次发送的 `key` 都一样，程序按它记住地址，就不用重复上传。
 
 说明里的 `article.pictures.types` 写你收哪些类型：`image/png`、`image/jpeg`、`image/gif`、`image/webp`；`maxBytes` 和 `maxWidth`
-写最大多少。文档的图片会转换到符合要求。`article.links` 写 `keep` 保留链接；对方不收链接时写 `notes`，链接会变成文末的编号列表。
+写最大多少。文档的图片会转换到符合要求；页面里有不符合的图片就不会发送。`article.links` 写 `keep` 保留链接；对方不收链接时写 `notes`，链接会变成文末的编号列表。
 
-博客这类有自己样式表的地方，还可以在 `article` 里写这三项：
+博客这类有自己样式表的地方，还可以在 `article` 里写下面三项。它们只对文档有用：页面保留自己的样式，没有 Markdown 和视频。
 
 - **`look: "plain"`**：只有标签，没有任何 `style`。`class` 和 `id` 只用在代码块的 `class="language-…"` 和脚注上。不写就是 `styled`。
 - **`markdown: true`**：在 `markdown` 里再给一份同样内容的 Markdown。它是 CommonMark，加上 GitHub 的表格、任务列表和删除线，脚注写作 `[^1]`，

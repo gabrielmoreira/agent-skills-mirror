@@ -73,12 +73,12 @@ The `kortix-*` accents are the only source of hue in product UI. Each accent has
 | Token | Meaning. Use it for nothing else |
 | --- | --- |
 | `kortix-base` | Brand, focus, links. Aliases `--ring`. |
-| `kortix-green` | success, running, connected, merged |
-| `kortix-red` | error, failed |
+| `kortix-green` | success, running, connected, an open change request or pull request |
+| `kortix-red` | error, failed, a change request or pull request closed without a merge |
 | `kortix-orange` | warning, needs attention |
 | `kortix-yellow` | pending |
-| `kortix-blue` | info, open, in review |
-| `kortix-purple` | The owner role badge (`Badge variant="royal"`, R1). Nothing else: other existing uses are debt. Add none. |
+| `kortix-blue` | info, in review |
+| `kortix-purple` | Merged (D58), and the owner role badge (`Badge variant="royal"`, R1). Nothing else: other existing uses are debt. Add none. |
 | none | idle, off, unknown → `text-muted-foreground`, no hue |
 | none | count, structure (a subagent count) → neutral fill, `Badge size="tabular"`. Yellow is the "awaiting you" tone. A count is structure (#7067). |
 

@@ -1,0 +1,11 @@
+channel,buyer,setup_hours,minutes_each,one,action,most,sign,signs_low,signs_high,yes_low,yes_high,first_sign_days,cash,year_price_from,fails_when
+People you know,any,1,10,message,messages,40,a reply,30,60,2,8,2,0,0,nobody you know has the problem
+Strangers who fit (email or message),business,3,12,message,messages,500,a reply,4,10,0.5,2,4,0,300,you cannot name 100 of them or the law where they live asks for consent first
+Visits and calls in your town,local,1,30,visit,visits,100,a second talk,10,25,3,8,1,0,200,buyers are spread over the country
+Partners who serve the same buyer,business,2,45,partner asked,partners asked,30,a call,10,25,4,12,14,0,300,your product does the partner's own job
+Answers in communities,any,3,20,answer,answers,60,a visit from the answer,30,80,0.5,3,7,0,0,the community bans vendors or you have never posted there
+Store or directory inside a tool they use,any,4,150,listing,listings,5,a sign-up,50,200,5,60,21,0,0,your product does not work inside that tool
+Launch day on one site,any,4,600,launch,launches,1,a sign-up,300,3000,20,300,2,0,0,there is nothing to try without a call
+Search ads,any,4,2,click,clicks,5000,a lead,2,6,0.5,2,3,3,300,nobody types the problem into a search box
+Newsletter that your buyer reads,any,3,240,placement,placements,4,a sign-up,200,1500,20,200,10,250,100,you cannot see who came from it
+Your own articles in search,any,3,360,article,articles,8,a sign-up,5,50,0,5,90,0,0,you need customers this month

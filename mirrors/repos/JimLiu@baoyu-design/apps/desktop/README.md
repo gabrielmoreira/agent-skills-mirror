@@ -165,17 +165,16 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
   kit's `daemon.stop()`: the app does not start the daemon again by itself, and says that the other apps may; it
   reads `daemon.json` every 1.5 s meanwhile, so when another app starts it again the panel says so and offers to
   connect. `doctor` and the runtime commands run with the app's own executable as Node (`ELECTRON_RUN_AS_NODE=1`)
-  and the carried runtime's entry; no `node` needs to be installed.
-- **Updates**: one update for the app and the service. The app carries the runtime of its own version, and the kit
-  replaces a running older daemon with it on connect, so where the app updates itself (a released build for macOS on
-  Apple silicon) its own update is the only offer: the button beside Settings in the sidebar, a dot on the version
-  beside the library's title, and Update in the changelog (`PageUpdates.quiet`: no panel over the cards). The service
-  panel then says "Updated together with the app" and has no Check. When the service was updated first (the command
-  line, a plugin or another app), the app follows (`AppUpdates.follow`): while automatic checks are on it downloads its
-  own release of that version, automatic downloads on or not, and installs it at Restart or on quit. A download the
-  person cancelled is not started again this way. Checks go on while an update waits for a restart: a newer release is
-  offered beside it (`staged` is the one ready, `release` the newest) and takes its place once downloaded, so one restart
-  is enough.
+  and the entry of the newest runtime here (`newestRuntime` in `main.ts`; often newer than the carried one, as the runtime
+  is updated on its own); no `node` needs to be installed.
+- **Updates**: one update for the app and the service, where the app updates itself (a released build for macOS on Apple
+  silicon; [below](#desktop-application-updates)). It is the only offer: the button beside Settings in the sidebar, a dot
+  on the version beside the library's title, and Update in the changelog (`PageUpdates.quiet`: no panel over the cards).
+  The service panel then says "Updated together with the app" and has no Check. An update of the service alone is
+  finished by restarting the service (Finish Update); the window and its tabs stay. When the service was updated first
+  (the command line, a plugin or another app), the app offers the rest and downloads nothing unasked. Checks go on
+  while an update waits to be finished: a newer one is offered beside it (`staged` is the one in place, `release` the
+  newest) and joins it once downloaded, so finishing once is enough.
 - **Runtime updates where the app has no updates of its own** (Windows, Linux, Intel Macs, development and ad hoc
   builds): the shared update panel at the top of the library (`PageUpdates`): Update and Later, then
   "It takes effect when the service restarts" with Restart now, which asks in the service panel as its Restart does.
@@ -206,8 +205,8 @@ The window's page (`renderer/`, a React app bundled into `out/renderer/app.js`) 
     only, no run on a real machine).
   - **Send targets**, **Models**, **Access & limits**, **Usage**, **Types**: the view's own sections, through `library.settings` (below).
   - **Service & updates**: the service's state and its panel; the updates. Where the app updates itself they are one
-    group: the version and Check, the automatic check and download, and "Offer updates in other apps" (the runtime
-    policy, which other apps' pages follow). Elsewhere the runtime has its group (Check and the "check for updates"
+    group: the version and Check, the automatic check and download, and "Update the service on its own" (the runtime
+    policy, which other apps' pages follow; off, the app's updates are the whole app). Elsewhere the runtime has its group (Check and the "check for updates"
     switch) and the app says why it has no updates. The policy's switch on is `prompt`, off is `bundled`, written by the
     person-only `runtime policy`; it is read-only under `auto` or the computer's switch. Check for Updates… opens this
     section.
@@ -415,8 +414,8 @@ page shows and does is the carried command line's `open-artifacts agents … --j
   the main process refuses shows under the row it was asked from.
 - **Words**: every code of the engine's has this app's words in both languages; a code it has none for yet is shown in
   the engine's English.
-- **A new version of this app**: its first run reads the list and, when an app has a plugin to update or move to the
-  new name here, says so once in the notice, whose button (Open Agent Plugins) opens the page (`agentsNoticeVersion` in
+- **A new version of the service**, which the plugins come with: the app's first run with it reads the list and, when an
+  app has a plugin to update or move to the new name here, says so once in the notice, whose button (Open Agent Plugins) opens the page (`agentsNoticeVersion` in
   `settings.json` remembers the version). Nothing is installed by itself.
 
 Test mode logs Copy, Show in Finder and links instead of doing them, and the engine looks at no Applications folder,
@@ -425,19 +424,41 @@ command-line folder or login shell of the computer's: a test passes its own (`OP
 
 ## Desktop application updates
 
-Signed macOS Apple Silicon releases check `openartifactsai/open-artifacts` on GitHub 15 seconds after launch and every 6 hours.
-Only newer stable `desktop-v*` releases with a ZIP and `open-artifacts-updates-darwin-arm64.json` qualify; npm's Latest,
-drafts and prereleases are ignored. Settings → Service & updates and the app menu offer manual checks,
-release notes, download and Restart and Update. When an update is available, an Update button appears at the bottom
-of the sidebar, to the right of Settings. It is absent when there is no update. Clicking it starts the download and
-opens an update window with real byte progress, percentage, transferred/total MB, release notes and Cancel Download.
-Closing the window keeps a download running; after verification it offers Restart and Update.
+Signed macOS Apple Silicon releases look for updates 15 seconds after launch and every 6 hours, in two places at once:
+GitHub for the newest stable `desktop-v*` release (`src/desktop-release.ts`: the tags, then that release and its manifest,
+`open-artifacts-desktop-darwin-arm64.json`; drafts, prereleases and releases without a manifest are passed over), and the npm
+registry for the newest runtime (the daemon's own check). `src/update-plan.ts` makes one update of what it finds, from three
+parts:
+
+| Part | What | When |
+| --- | --- | --- |
+| `runtime` | the service and the built-in types, downloaded by the daemon (a delta where there is one) | npm has a newer one |
+| `code` | this app's code (`out/`), a signed pack of about 1 MB ([code packs](RELEASING.md#code-packs)) | a newer Desktop with the same shell (`shell` in the manifest: Electron, the boot code, the native parts) |
+| `full` | the whole app with a runtime, through Electron's native updater | the shell differs, this version's pack did not start here, or the runtime may not be updated on its own |
+
+`src/app-update.ts` is the state of that one update:
+
+- **The version** the app says it is, is the newer of its code's and its runtime's (`shownVersion`), and while an update is
+  offered never the version offered.
+- **Notices**: a new version is brought up at most once in 24 hours (`NOTICE_INTERVAL_MS`). Until then the update is `quiet`:
+  Settings says it, the sidebar, the dot and the changelog do not. A check the person asked for, one marked important
+  (`importantSince` in the manifest, `important` in the runtime's check) and one already on show are never held back.
+  `<userData>/updates.json` (`src/update-memory.ts`) keeps when the last notice was.
+- **Order**: the runtime is put in place first, as the new code may need it (`minRuntime`). npm may list a release later
+  than GitHub does; the app then waits for it, up to a day, before it takes the whole app instead. A part that is done
+  stays done when a later one fails.
+- **Finishing**: with `code` or `full` the app starts again through the unsaved-work guard, and with `full` it is also installed
+  on quit. With the runtime alone only the service restarts, after the same question; the daemon does so by itself once idle.
+- **At start**, when the code needs a newer runtime than the service runs, the service is restarted on the newest here; with
+  none new enough, the app steps back to the code it came with.
 
 Automatic checks default on (`appAutoCheck`); automatic downloads default off (`appAutoDownload`). Both are saved
-in `<userData>/settings.json`, separately from runtime updates. Chromium downloads the ZIP with progress and verifies
-its size and SHA-256; a private loopback handoff lets Electron's native updater verify it again and check code signing,
-then install on normal quit or an explicit restart. Restart uses the existing unsaved-work guard;
-canceling keeps the update ready. Development, local ad hoc and test builds never check or install. See the bilingual
+in `<userData>/settings.json`. The sidebar's Update button starts the download and opens a window with the progress in
+bytes of all parts together, the release notes and Cancel Download (not while the service downloads: the other apps may be
+waiting for it too). Closing the window keeps a download running. Chromium downloads the app's files and verifies their size
+and SHA-256 against the manifest; the whole app then goes through a private loopback handoff to Electron's native updater,
+which verifies it again and checks code signing. Development, local ad hoc and test builds never check or install.
+Test mode's `--app-update [full:]<version>[,…]` stands in for releases of the app. See the bilingual
 [release and update guide](RELEASING.md) / [签名、发布与更新指南](RELEASING.zh-CN.md).
 
 ## From Open Artifact 0.19.x
@@ -629,7 +650,9 @@ runtime in `Contents/Resources/runtime`, and the icons of installed artifact app
 `Contents/Resources/app-icons/`. The app icon (the Open Artifacts mark on a white rounded square with a faint grey edge: both sheets' lines
 in the brand blue, the back sheet filled pale blue, the front one white, the dot amber) and the type icons (still placeholders) are drawn by `scripts/placeholder-icon.ts`; `node build.ts` also
 writes the app icon as `out/icon.png`, which a development run puts in the Dock. The
-stable bundle id is `dev.openartifact.desktop`. Electron's fuses are left as they are: `RunAsNode` stays
+stable bundle id is `dev.openartifact.desktop`. The package's entry is `out/boot.mjs` (`src/boot.ts`), which runs the
+app's own `out/main.mjs` or a newer code pack from `<userData>/code/`. `dist/code/` holds this build's own pack, signed ad
+hoc, which only a local build takes ([code packs](RELEASING.md#code-packs)). Electron's fuses are left as they are: `RunAsNode` stays
 on, the daemon and the type servers run on the app's own executable. No URL scheme is declared by default, and
 nothing is installed or registered. `OA_DESKTOP_URL_SCHEME=1 npm run package` declares `open-artifacts://` and
 `open-artifact://` (links written before the rename) in the package's `Info.plist` (`CFBundleURLTypes`, from
@@ -638,10 +661,11 @@ it has been run from where it is installed. Nothing is registered by the app or 
 comes from `@electron/get`'s cache when it is there.
 
 `npm run package:release` signs nested code inside out with Developer ID, hardened runtime and a secure timestamp,
-notarizes and staples the app and DMG, verifies the extracted ZIP and Gatekeeper, and writes ZIP / DMG, SHA-256 files
-and a public report plus the static updater feed to `dist/release/`. Missing credentials or failed Apple checks stop the release. GitHub Actions
+notarizes and staples the app and DMG, signs the code pack, verifies the extracted ZIP and Gatekeeper, and writes ZIP / DMG,
+the code ZIP, SHA-256 files and a public report plus the updater's manifest and feed to `dist/release/`. Missing credentials or failed Apple checks stop the release. GitHub Actions
 supports credential validation, candidate builds and publication from `desktop-v<version>` tags, independently of npm
-releases. The desktop version follows the bundled runtime. See the signing, backup, secrets and release guide:
+releases. The desktop version follows the bundled runtime; a release may leave Desktop out
+(`node scripts/desktop-changed.mjs` at the repository root says whether it needs one). See the signing, backup, secrets and release guide:
 [English](RELEASING.md) · [简体中文](RELEASING.zh-CN.md).
 
 The packaged app started with no arguments uses your own home and port, as it will for the person. Start it for a
@@ -808,6 +832,12 @@ npm run test:electron # builds, then runs Electron tests sequentially
   folders when given them; with no `node` on PATH the four types open and the daemon and the type servers run the
   package's executable; an edit kept across quitting; doctor; a copy of the package in another folder starts; the
   default package's `Info.plist` declares no URL scheme.
+- `code-pack.test.ts` (in `npm test`): which code a start runs, the state file, a pack put in place or refused, the code
+  that says it works, a pack waiting for its runtime, the two ids and the signature a build gives it.
+- `packaged/code-pack.test.ts` (`npm run test:packaged`, macOS): real starts of the packaged app with packs signed ad hoc,
+  most of them a stand-in (`lib/stand-in-code.ts`), one the app's whole code: a good one is confirmed, a changed one deleted,
+  one that throws marked bad and the app started again, one that never comes up dropped after three starts; a second start,
+  a pack for another app and an artifact installed as an app change nothing.
 - `installed-apps.test.ts` (in `npm test`): the installer with a fake package and signing: names, records, the steps
   cut at each point and put right at the next start, the path guards, clashes, `needsCopy`; renamed and moved
   packages; uninstall (not running, running, given up after the timeout, a Trash that fails); refresh and repair cut at

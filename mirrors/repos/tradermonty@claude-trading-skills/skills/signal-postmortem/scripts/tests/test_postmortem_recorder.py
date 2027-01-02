@@ -35,6 +35,11 @@ class TestCalculateReturn:
 class TestClassifyOutcome:
     """Tests for classify_outcome function."""
 
+    @pytest.mark.parametrize("change", [0.0, 0.1, -0.1])
+    def test_invalid_direction_cannot_be_scored_even_as_neutral(self, change):
+        with pytest.raises(ValueError, match="predicted_direction must be LONG or SHORT"):
+            classify_outcome("OTHER", change, "RISK_ON", "RISK_OFF")
+
     def test_true_positive_long(self):
         """Test TRUE_POSITIVE classification for LONG signal with positive return."""
         result = classify_outcome(
@@ -109,6 +114,25 @@ class TestClassifyOutcome:
 
 class TestCreatePostmortemRecord:
     """Tests for create_postmortem_record function."""
+
+    @pytest.mark.parametrize(
+        "fields",
+        [
+            {},
+            {"predicted_direction": None},
+            {"predicted_direction": "OTHER"},
+            {"direction": "SHORT"},
+        ],
+    )
+    def test_direct_record_creation_requires_an_explicit_prediction(self, fields):
+        with pytest.raises(ValueError, match="predicted_direction must be LONG or SHORT"):
+            create_postmortem_record(fields, {"5d": 0.1}, 110.0, "2026-01-06")
+
+    @pytest.mark.parametrize("date", [20260101, "2026-01- 1", "2026-1-1", "2026-02-29"])
+    def test_direct_record_rejects_malformed_signal_date(self, date):
+        signal = {"predicted_direction": "LONG", "signal_date": date}
+        with pytest.raises(ValueError, match="YYYY-MM-DD"):
+            create_postmortem_record(signal, {"5d": 0.1}, 110.0, "2026-01-06")
 
     def test_basic_postmortem_creation(self):
         """Test basic postmortem record creation."""
@@ -227,3 +251,68 @@ class TestIntegration:
         assert loaded["ticker"] == "MSFT"
         assert loaded["outcome_category"] == "TRUE_POSITIVE"
         assert loaded["realized_returns"]["5d"] == 0.024
+
+
+@pytest.mark.parametrize(
+    "dates",
+    [
+        ("2026-01-01", 20260101),
+        (20260101, "2026-01-01"),
+        (20260101,),
+    ],
+)
+def test_batch_skips_non_string_dates(tmp_path, monkeypatch, capsys, dates):
+    import sys
+
+    import postmortem_recorder as recorder
+
+    signals = [
+        {
+            "signal_id": f"sig-{i}",
+            "ticker": "FICTION",
+            "signal_date": date,
+            "entry_price": 100.0,
+            "predicted_direction": "LONG",
+        }
+        for i, date in enumerate(dates)
+    ]
+    source = tmp_path / "signals.json"
+    source.write_text(json.dumps(signals), encoding="utf-8")
+    out = tmp_path / "out"
+    monkeypatch.setattr(
+        recorder, "fetch_price_data", lambda *_: {"2026-01-01": 100.0, "2026-01-06": 100.0}
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            recorder.__file__,
+            "--signals-file",
+            str(source),
+            "--output-dir",
+            str(out),
+            "--holding-periods",
+            "5",
+            "--api-key",
+            "fictional-key",
+        ],
+    )
+
+    expected = [f"pm_sig-{i}" for i, date in enumerate(dates) if isinstance(date, str)]
+    if expected:
+        assert recorder.main() is None
+    else:
+        with pytest.raises(SystemExit) as stopped:
+            recorder.main()
+        assert stopped.value.code == 1
+    assert "signal_date must be a date string" in capsys.readouterr().err
+    summaries = list(out.glob("postmortem_batch_*.json"))
+    assert len(summaries) == 1
+    summary = json.loads(summaries[0].read_text(encoding="utf-8"))
+    assert (summary["total_signals"], summary["processed"], summary["skipped"]) == (
+        len(dates),
+        len(expected),
+        len(dates) - len(expected),
+    )
+    assert [row["postmortem_id"] for row in summary["postmortems"]] == expected
+    assert sorted(p.stem for p in (out / "postmortems").glob("*.json")) == expected

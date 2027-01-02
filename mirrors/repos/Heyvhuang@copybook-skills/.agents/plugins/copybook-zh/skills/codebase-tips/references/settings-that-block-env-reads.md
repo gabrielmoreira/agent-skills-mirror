@@ -44,7 +44,7 @@ If you've ever clicked "always allow" on `curl`, or run it with `--dangerously-s
 
 Only start it inside a project folder, never in your home folder or Downloads. Then merge this into `~/.claude/settings.json`, keeping your existing settings:
 
-`disableBypassPermissionsMode` turns off `--dangerously-skip-permissions`. `sandbox` makes the commands and scripts it runs follow these rules too, enforced at the OS level, and any connection to a site you haven't allowed gets stopped first. On Linux, install `bubblewrap` and `socat` first.
+`disableBypassPermissionsMode` turns off `--dangerously-skip-permissions`. `sandbox` makes the commands and scripts it runs follow these rules too, enforced at the OS level, and any connection to a site you haven't allowed gets stopped first. On Linux, install `bubblewrap` and `socat` first, or commands run without the sandbox.
 
 Then type `/permissions` in Claude Code, go through every rule you once set to "always allow," and delete anything like `Bash(curl *)` that can send your files out.
 

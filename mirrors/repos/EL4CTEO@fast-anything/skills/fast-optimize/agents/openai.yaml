@@ -1,4 +1,0 @@
-interface:
-  display_name: "Optimize a workload"
-  short_description: "Test focused changes and recover failed trials"
-  default_prompt: "Use $fast-optimize to improve this workload in a private copy and verify the change."

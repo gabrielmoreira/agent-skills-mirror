@@ -1,6 +1,6 @@
-# Design · 56 tips
+# Design · 57 tips
 
-Copybook's 56 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
+Copybook's 57 tips on design. The order is by saves, not by fit: read the whole list before choosing, since the tip that fits is often further down. Each tip's file is `../design-tips/references/<name>.md`.
 
 | Tip | What it does |
 | --- | --- |
@@ -36,17 +36,19 @@ Copybook's 56 tips on design. The order is by saves, not by fit: read the whole 
 | learn-taste-design-corrections | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
 | 5-design-prompts | Your site looks like every other AI site: get a DESIGN.md from 10 real sites, 3 mockups to pick from and a harsh score out of 10. |
 | pixel-art-rendering-rules | Your sprites are crisp in the file and blurry on screen: textures on Nearest, whole-number scaling, a camera that stops jittering. |
-| unslop-prompt | Your page looks AI-made at first glance: get every sign of it listed, then a five-line plan and nine passes, each for your OK. |
+| unslop-prompt | Your page looks AI-made at first glance: the glows and emoji go, and it's rebuilt around one real thing your customers know. |
 | 703-video-prompts-one-remade | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
 | ui-research-skill | Agents answer UI questions from memory: this makes yours check 4 to 6 references, label each finding and recommend one answer. |
 | hallmark-audit-and-redesign | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
-| 12-named-motions | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
+| 12-named-motions | Your landing page sits still: your AI picks the one of 12 named motions that suits your product, and keeps the rest quiet. |
 | internet-archive-clips-and-music | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | refero-style-prompt | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |
-| 20-prompts-for-an-instant-feel | People tap and then wait: your AI picks the few of 20 fixes your app needs, or you copy just the one you want. |
+| your-2026-wrapped | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
+| 20-prompts-for-an-instant-feel | People tap and then wait: your AI times every wait, then fixes each one with these 20 prompts, or you copy just the one you want. |
 | 3d-character-from-one-picture | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | 3d-object-that-passes-for-real | Your AI's 3D objects look fake: one thing in your photo swapped for a Blender one, compared with the real ones and fixed. |
-| aaa-graphics-for-your-ai-game | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
+| aaa-graphics-for-your-ai-game | An AI-made game that looks too cheap to show: better shapes, materials, light and reflections, with the gameplay kept. |
+| family-tree-from-real-records | A family tree page to explore together, with the record behind every proven line. Plain AI trees pick up strangers. |
 | fan-of-turning-cards | A row of cards twists through the air before one turns to face you. |
 | fix-fake-looking-game-fire | Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | gta-on-your-childhood-street | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
@@ -58,5 +60,4 @@ Copybook's 56 tips on design. The order is by saves, not by fit: read the whole 
 | title-over-a-spinning-planet | A glowing planet turns behind your name while the letters stay still. |
 | two-words-on-flipping-tiles | A wave of flipping tiles replaces your first word with the second. |
 | words-for-what-you-explain | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
-| your-2026-wrapped | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
 | your-desk-as-a-3d-game | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

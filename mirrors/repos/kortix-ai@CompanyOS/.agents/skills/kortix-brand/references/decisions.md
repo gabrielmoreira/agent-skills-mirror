@@ -10,6 +10,16 @@ Ids: `D1` to `D8` and `D4a` to `D4k` come from the 2026-10-01 brand-kit build. `
 
 ---
 
+## 2027-01-02
+
+### D58 A change request or pull request: open green, merged purple, closed red
+- **Date:** 2027-01-02
+- **Decision:** A change request and a pull request take one colour per state, everywhere a state shows: open `kortix-green`, merged `kortix-purple`, closed without a merge `kortix-red`. A draft is neutral and an undone merge is `kortix-orange`. A finished GitHub issue takes the merged purple. `StatusTone` has the tone `merged`. The state word stays ink. A Linear issue and every other status keep the D5 mapping.
+- **Why:** these are the colours people already read on a code host. One set means a link, its hover card, the Review list and the session row say the same thing.
+- **Where:** `visual/color.md` (Accents and status), `packages/ui/src/primitives/status.tsx` (`merged`), `packages/ui/src/internal/components/change-request-glyph.tsx`, `packages/ui/src/markdown/app-link-details.tsx`, `packages/ui/src/workspace/review/review-meta.ts`.
+- **Supersedes:** D5 for the states open, merged and closed of a change request or pull request, and the "owner only" line of R1 for `kortix-purple`.
+- **Source:** the `feat/link-hover-cards` branch.
+
 ## 2026-12-20
 
 ### D57 The homepage leads with team sharing

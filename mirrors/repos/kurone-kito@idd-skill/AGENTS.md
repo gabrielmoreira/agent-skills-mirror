@@ -170,7 +170,7 @@ full.
 - **Live status digest**: This repository does not use live status digests; leave existing digests untouched and use the helper only by explicit request. See [evidence](docs/repository-policy-evidence.md).
 - **Provisional decision opt-in**: `dangerouslyAutoDecide` acts only when each class's own switch and matching consumer are ready; only `worktreeRemnant` and `b1Leftover` may replace their stops after saving all data, with every other gate retained. See [evidence](docs/repository-policy-evidence.md).
 - **Repository instructions opt-in**: This repository sets `instructionsSource: repository-local`, so an installed gate that supports the opt-in still routes a session here to its own instruction files if a harness reaches that gate; sessions here do not depend on it (see [User-global isolation](#user-global-isolation)). Remove both the field and the `instructions-source-dogfood` rule to opt out. See [evidence](docs/repository-policy-evidence.md).
-- **Outage mode**: While GitHub Actions and the Copilot review are unavailable, required CI is the `local/ci` and `local/idd-doctor` statuses that `node scripts/local-ci-status.mjs --pr <number> --apply` posts, no Copilot review is requested, and the Claude routine review is a non-gating reviewer whose threads E1 triages; D4, E1, E5, E6, E13, E14, F2, and F3 follow these rules until issue `#5653` restores the Actions checks. See [evidence](docs/repository-policy-evidence.md#outage-mode).
+- **Claude routine review**: It is paused by default and runs again when Copilot reaches its budget ceiling; `reviewPolicy` is `quiet-window`. While it runs, E1 takes each unresolved thread of its reviews that has no stamped reply (or a footer comment after its latest one), F2 returns to E1 for such a thread, and the routine review cap defers findings from the third review on, except the items the evidence page names. See [evidence](docs/repository-policy-evidence.md#claude-routine-review).
 <!-- markdownlint-enable MD013 -->
 
 ## Branch strategy
@@ -445,7 +445,32 @@ relevant phase file before starting work. See
 [docs/idd-workflow.md](docs/idd-workflow.md) for the cross-agent
 entry path and phase routing. See
 [Model capability expectations](docs/idd-workflow.md#model-capability-expectations)
-before running this loop on a lightweight local or compact cloud model.
+before running this loop on a lightweight local or compact cloud model,
+including Claude Haiku 5.5.
+
+- **Helpers.** From this repository checkout, invoke helpers with
+  `node scripts/<name>.mjs`. If a phase file gives a helper an `idd-`
+  prefix and no matching file exists, remove that prefix when locating
+  the script. For example, `idd-advisory-convergence` maps to
+  `scripts/advisory-convergence.mjs`, while `idd-worker-budget` maps to
+  `scripts/idd-worker-budget.mjs`. When a phase file or
+  `docs/idd-helper-scripts.md` lists forms by profile, use its
+  source-repository form.
+- **After a context compaction.** Before the next step, reopen
+  `idd-overview-core.instructions.md` and the current phase file from
+  the process source.
+- **No operator.** In an unattended run, follow A3 step 5 of
+  `idd-discover.instructions.md` when it defines a route for an ask.
+  Do not leave a question open. Follow the hold or stop named by the
+  phase file. If no route is named and an issue is claimed, follow the
+  shared [Hold / suspend procedure](.github/instructions/idd-overview-appendix.instructions.md#hold--suspend)
+  for claim retention, ownership revalidation, heartbeats, and release
+  decisions. Include the hold reason, question, and a checkable resume
+  condition in the issue comment. Leave live status digests untouched
+  in this repository. If no issue is claimed, include the question in
+  the final message and end the run. Do not take the unsafe step while
+  awaiting a reply. Apply the `## Decision questions` checklist to the
+  question text.
 
 ## Dogfood: token-cost events
 

@@ -1,19 +1,19 @@
 # Agent Runtime Engineer Agent
 
-> Agent Runtime Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out if a restart makes your customer pay twice, before it happens. Has a kill test that cuts your worker off at every outside call and counts what was posted and charged twice, plus a table of which services accept a repeat key and for how long. Free under Apache-2.0.
+> Agent Runtime Engineer Agent: an AI agent skill for any AI assistant or agent. Find out if a restart makes your customer pay twice, before it happens. Has a kill test that cuts your worker off at every outside call and counts what was posted and charged twice, plus a table of which services accept a repeat key and for how long. Free under Apache-2.0.
 
 Agent Runtime Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agent-runtime-engineer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engineer-agent.md, gives a first result, then asks at most 3 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/agent-runtime-engineer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/agent-runtime-engineer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -37,7 +37,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/agent-runtime-engin
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/agent-runtime-engineer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/agent-runtime-engineer-agent` then `/plugin install agent-runtime-engineer-agent@agent-runtime-engineer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/agent-runtime-engineer-agent` then `/plugin install agent-runtime-engineer-agent@agent-runtime-engineer-agent`
 
 ## Optional
 

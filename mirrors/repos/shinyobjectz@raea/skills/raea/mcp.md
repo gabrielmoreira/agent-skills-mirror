@@ -10,6 +10,8 @@ The spaces and projects there are, each with its folder.
 ## run
 Runs one raea command in a project's folder, and gives what it says. `line` is the command as a list, without `raea`: ["keep", "212-240", "--after", "p3"]. Render with ["render", "scene.tsx", "out.mp4"]. Files are given by where they are in the workspace, so put footage in it first.
 
+Use `["help", "audio"]` for the audio guide and `["help", "score"]` for a working track. `audio`, `cues`, `foley` and `sample` work in the project too. Add a folder with `--library` or bring your own instruments with `sampleBank`.
+
 ## look
 A picture of one moment, to see for yourself: of a scene as it is now (`scene.tsx`), or of a video that's made (`out.mp4`).
 

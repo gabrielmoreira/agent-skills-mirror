@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `shinyobjectz/raea` — 26 default patterns, 0 followed patterns, 17 file(s) materialized.
+Mirror of `shinyobjectz/raea` — 26 default patterns, 0 followed patterns, 18 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `shinyobjectz/raea` — 26 default patterns, 0 followed patterns, 17 f
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 17 |
+| Files         | 18 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -62,20 +62,21 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 1 | ✓ | [`clouds/new/AGENTS.md`](clouds/new/AGENTS.md) |
 | 2 | ✓ | [`clouds/new/CLAUDE.md`](clouds/new/CLAUDE.md) |
 | 3 | ✓ | [`skills/raea/apps.md`](skills/raea/apps.md) |
-| 4 | ✓ | [`skills/raea/cast.md`](skills/raea/cast.md) |
-| 5 | ✓ | [`skills/raea/generate.md`](skills/raea/generate.md) |
-| 6 | ✓ | [`skills/raea/ideate.md`](skills/raea/ideate.md) |
-| 7 | ✓ | [`skills/raea/identity.md`](skills/raea/identity.md) |
-| 8 | ✓ | [`skills/raea/mcp.md`](skills/raea/mcp.md) |
-| 9 | ✓ | [`skills/raea/own.md`](skills/raea/own.md) |
-| 10 | ✓ | [`skills/raea/phone.md`](skills/raea/phone.md) |
-| 11 | ✓ | [`skills/raea/refused.md`](skills/raea/refused.md) |
-| 12 | ✓ | [`skills/raea/report.md`](skills/raea/report.md) |
-| 13 | ✓ | [`skills/raea/research.md`](skills/raea/research.md) |
-| 14 | ✓ | [`skills/raea/SKILL.md`](skills/raea/SKILL.md) |
-| 15 | ✓ | [`skills/raea/undone.md`](skills/raea/undone.md) |
-| 16 | ✓ | [`skills/raea/work.md`](skills/raea/work.md) |
-| 17 | ✓ | [`skills/raea/workflow.md`](skills/raea/workflow.md) |
+| 4 | ✓ | [`skills/raea/audio.md`](skills/raea/audio.md) |
+| 5 | ✓ | [`skills/raea/cast.md`](skills/raea/cast.md) |
+| 6 | ✓ | [`skills/raea/generate.md`](skills/raea/generate.md) |
+| 7 | ✓ | [`skills/raea/ideate.md`](skills/raea/ideate.md) |
+| 8 | ✓ | [`skills/raea/identity.md`](skills/raea/identity.md) |
+| 9 | ✓ | [`skills/raea/mcp.md`](skills/raea/mcp.md) |
+| 10 | ✓ | [`skills/raea/own.md`](skills/raea/own.md) |
+| 11 | ✓ | [`skills/raea/phone.md`](skills/raea/phone.md) |
+| 12 | ✓ | [`skills/raea/refused.md`](skills/raea/refused.md) |
+| 13 | ✓ | [`skills/raea/report.md`](skills/raea/report.md) |
+| 14 | ✓ | [`skills/raea/research.md`](skills/raea/research.md) |
+| 15 | ✓ | [`skills/raea/SKILL.md`](skills/raea/SKILL.md) |
+| 16 | ✓ | [`skills/raea/undone.md`](skills/raea/undone.md) |
+| 17 | ✓ | [`skills/raea/work.md`](skills/raea/work.md) |
+| 18 | ✓ | [`skills/raea/workflow.md`](skills/raea/workflow.md) |
 
 ---
 

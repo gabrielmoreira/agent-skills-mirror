@@ -70,8 +70,9 @@ macOS 启动器测试会重写内置运行时，因此单独使用一台 runner�
 只有 macOS 打包任务会在类型检查通过后导入签名凭据。候选包可能先生成，必须等三项测试任务和两个平台的
 打包任务都通过才能发布。
 
-`package` 构建并测试 runtime 与桌面应用，签名、公证 App 和 DMG，只上传 ZIP、DMG、两份 `.sha256` 与
-`release.json`、`open-artifacts-updates-darwin-arm64.json`，以及给 Open Artifact 0.19.x 用的更新文件
+`package` 构建并测试 runtime 与桌面应用，签名、公证 App 和 DMG，给[代码包](#代码包)签名，只上传 ZIP、DMG、代码包 ZIP、
+三份 `.sha256`、`release.json`、`open-artifacts-updates-darwin-arm64.json` 和
+`open-artifacts-desktop-darwin-arm64.json`，以及给 Open Artifact 0.19.x 用的更新文件
 （`Open-Artifact-<VERSION>-darwin-arm64.zip` 和 `desktop-updates-darwin-arm64.json`，见[下文](#从-open-artifact-019x-升级)）
 到 `open-artifacts-desktop-macos-arm64` Actions artifact，保留 14 天；同时 Windows job 构建并测试 Windows 候选包，
 上传为 `open-artifacts-desktop-windows-x64`（见 [Windows](#windows)）。不创建 GitHub Release。
@@ -111,10 +112,31 @@ GitHub 自动使用 `macos-15`。如果选中本机后掉线，签名任务连�
 
 ## 发布
 
-Open Artifacts 每次发布都要同版本发布桌面版：`desktop-v<版本>` tag 打在 runtime 的 `v<版本>` 同一个提交上，两个 tag
-一起推送（见 `AGENTS.md` 的 Releasing）。没有任何流程会替你打桌面 tag；漏打的版本，桌面端更新和官网下载都会停在上一个桌面版。
+桌面版有变化时，Open Artifacts 的发布才带上它。要发布的内容都提交之后，先问一句：
 
-1. 桌面端 `package.json` / `package-lock.json` 随 runtime 和其他包一起升级版本。写好对应的 `CHANGELOG.md`
+```bash
+node scripts/desktop-changed.mjs          # 给脚本用时加 --json
+```
+
+它用本机已安装的依赖，把最新 `desktop-v*` tag 的应用和 `HEAD` 的应用各构建一遍，比较后给出一个结论。只看已提交的内容，
+约十秒。
+
+| 它说 | 原因 | 怎么做 |
+| --- | --- | --- |
+| Release Desktop with this version（`release`） | 代码以外的部分变了（Electron、引导代码、签名、`Info.plist`、图标）；或应用自己的代码变了（`apps/desktop`、`packages/library-page`、`packages/harness-kit`、`packages/ui`、打进包里的 npm 依赖）；或 `scripts/release-marks.json` 的 `minDesktop` 指定了还没发布的桌面版 | 两个 tag 一起推 |
+| No Desktop release is needed, but look at the list（`optional`） | 只有和 runtime 共用的代码变了，或只有打包脚本变了 | 应用本身需要列出的某项改动就推两个 tag，否则只推 runtime 的 |
+| No Desktop release（`none`） | 应用没有变化 | 只推 runtime 的 tag |
+
+不发桌面版时，最新的桌面版保持原来的版本号，从 npm 得到新的 runtime；官网自己查找最新的 `desktop-v*` Release，继续提供
+那一版下载。仓库里的版本号仍然只有一个，桌面端的 `package.json` 也一样。`node scripts/desktop-compat.mjs` 检查这样做
+行不行：它用当前检出的 runtime 启动最新桌面版的代码；应用声明了更早的 `minRuntime` 时，再用那一版 runtime 启动当前代码。
+Check (Windows) 在每个 PR 和每次推送 main 时都会运行它，npm 发布要等这项检查通过。
+
+要发桌面版时，`desktop-v<版本>` tag 打在 runtime 的 `v<版本>` 同一个提交上，两个 tag 一起推送（见 `AGENTS.md` 的
+Releasing）。没有任何流程会替你打桌面 tag。
+
+1. 在仓库根目录运行 `node scripts/bump-version.mjs <版本>`，桌面端 `package.json` / `package-lock.json` 会随
+   runtime 和其他包一起升级版本。写好对应的 `CHANGELOG.md`
    条目，运行 `node scripts/changelog.mjs --check <版本>`。
 2. 将已验证的提交推送到 `main`，立即推送该提交上的两个标签（`git push --atomic origin vx.y.z desktop-vx.y.z`）。
    两端构建与 CI 并行。
@@ -154,6 +176,49 @@ URL scheme 声明仍由现有的 `OA_DESKTOP_URL_SCHEME=1` 打包选项显式启
 `release.json` 记录源码提交、签名身份、Apple submission ID 与 SHA-256；`release-win32-x64.json` 记录 Windows
 包的源码提交与 SHA-256。
 
+## 代码包
+
+多数桌面版只改了应用的代码，在 166 MB 的 ZIP 里约占 1 MB。所以每个 macOS Release 还单独带上这份代码，已装的应用从下次启动起，
+在自己的包以外加载它：
+
+| 文件 | 内容 |
+| --- | --- |
+| `Open-Artifacts-<VERSION>-darwin-arm64-code.zip` | `Open Artifacts Code.bundle`，用应用的 Developer ID 签名：与 `app.asar` 里相同的 `out/`（不含引导代码），加一份写明 `version`、`shell`、`minRuntime` 的 `package.json`。 |
+| `open-artifacts-desktop-darwin-arm64.json` | 应用读取的清单（`src/desktop-manifest.ts`）：`version`、`shell`、`codeId`、`minRuntime`、`importantSince`，以及整包 ZIP 和代码包 ZIP 的文件名、大小和 SHA-256。 |
+
+0.43.4 及更早的应用不认识这两个文件，继续读 `open-artifacts-updates-darwin-arm64.json`，下载整包；0.19.x 也照旧读它自己的
+清单。
+
+**两个标识。** `shell` 是应用代码以外所有东西的摘要：Electron 版本、引导代码、对代码包签名的要求、打包方式、`Info.plist`
+附加项、entitlements 和图标。代码包只在 `shell` 相同的应用里运行，所以这些东西一变，用户自然收到整包，不需要谁来判断。
+`codeId` 是去掉版本号和更新说明后的代码摘要。两者都由 `scripts/build-code-pack.ts` 算出，记在 `release.json` 里。
+
+**启动。** 打包后的应用从 `out/boot.mjs`（`src/boot.ts`）进入。它运行自带的代码，或者 `<userData>/code/` 里的代码包：条件是
+版本更新、`shell` 相同，并且按应用 `package.json` 里的要求通过 `codesign --verify --strict`，即 Apple 的 Developer ID
+证书链、我们的 Team ID 和这个 bundle 的标识。每次启动都检查，选了什么在应用日志里有一行 `[boot]`：
+
+- 签名后被改动过的代码包会被删掉，下次更新可以再下载。
+- 加载时抛错的代码包记为坏的，应用用自带代码重新启动。
+- 三次启动都没能正常打开的代码包记为坏的。记为坏的版本改为下载整包。
+- 只是把参数交给已在运行的应用的那次启动，不计入次数。
+
+Windows、开发版和装成应用的作品不使用代码包。改动 `src/boot.ts` 或 `src/code-state.ts` 会改变 `shell`，所以这两个文件要尽量小。
+
+**签名。** `package:release` 用应用的签名身份给代码包签名，并加安全时间戳，证书过期后仍然有效。随后它把 ZIP 重新解开，读出
+刚构建的应用里的 `package.json`，用应用自己的检查来验证：代码包必须被接受，多加一个字节就必须被拒绝。有任何不符就停止打包。
+不涉及其他密钥或 Secret。代码包不做公证：Gatekeeper 检查的是即将运行的程序和带隔离标记的文件，而代码包由已在运行的应用写入
+（不带这个标记），并当作数据读取。
+
+`npm run package` 也会在 `dist/code/` 生成代码包，用临时签名，对应的应用只要求 bundle 标识一致。正式版不可能带着这种要求：
+`package:release` 在应用里发现它就会停止，带 `desktopUpdates` 的应用在要求不以 Apple 开头时也不接受任何代码包。
+
+**由维护者设置的。** `scripts/release-marks.json` 的 `importantSince`：早于它的应用会立即收到更新提示。
+`apps/desktop/package.json` 的 `minRuntime`（默认没有）：这份代码能配合的最早 runtime，不写就是本次发布的版本。只有
+`desktop-compat.mjs` 用更早的版本验证通过，才写上那个版本。
+
+**顺序。** `release.ts` 最后才根据将要发布的文件写清单，发布任务再重新算一遍做比较。所有文件先上传到草稿，下载核对后才公开，
+所以不会有人读到一份指向不存在文件的清单。
+
 ## Windows
 
 两个 Windows 任务都运行在 `windows-latest` 上，无需任何 Secret。各自将屏幕设为 1920x1080，以便放下应用的
@@ -177,33 +242,18 @@ Windows 版不检查更新（`app-update.ts` 只用于 macOS），把作品装�
 
 ## 桌面应用自动更新
 
-正式打包在签名包的元数据中写入 `desktopUpdates: true`，并从最终公证 ZIP 生成
-`open-artifacts-updates-darwin-arm64.json`。这份静态 Squirrel JSON 清单包含稳定版本、GitHub ZIP 地址、字节数和
-SHA-256。publisher 核对清单与 ZIP 一致，并将其纳入全部上传和公开下载校验。不需要维护分支上的可变清单、
-搭建更新服务器或修改 GitHub Latest。
+正式打包在签名包的元数据中写入 `desktopUpdates: true`。已装的应用从 Release 附件里的静态文件了解新版本；publisher 核对这些
+文件与它们指向的包一致，并将其纳入全部上传和公开下载校验。不需要维护分支上的可变清单、搭建更新服务器或修改 GitHub Latest：
 
-应用启动 15 秒后检查公开的 `openartifactsai/open-artifacts` GitHub Releases API，此后每 6 小时检查一次，选择比当前
-版本更高、同时具备已上传 arm64 ZIP 和清单的最高稳定 `desktop-v*` 版本。跳过草稿、预发布、npm tag 和没有
-更新清单的旧 Release。API 或清单出错会显示可重试的错误。设置 → 服务与更新，以及应用菜单中的“检查更新…”
-提供手动检查。有更新时，侧边栏左下角“设置”右边出现“更新”按钮；没有更新时不显示。点击即开始下载，并打开更新窗，
-显示实际下载字节计算的进度条、百分比和已下载／总 MB。“取消下载”停止远程传输，关闭窗口则让下载在后台继续。
-自动检查默认开启，自动下载默认关闭。偏好保存在应用自身的 `<userData>/settings.json` 中，字段为
-`appAutoCheck`、`appAutoDownload`。
+- `open-artifacts-desktop-darwin-arm64.json`：[代码包](#代码包)一节的清单，给 0.43.4 之后的应用。应用把最新的桌面版和 npm 上
+  最新的 runtime 合成一次更新，只下载变化的部分：runtime、代码包或整包。什么时候检查、怎么提示、各部分的先后和怎样完成更新，
+  见 [README](README.md#desktop-application-updates)（英文）。
+- `open-artifacts-updates-darwin-arm64.json`：最终公证 ZIP 的 Squirrel JSON 清单（版本、GitHub 地址、字节数、SHA-256），
+  给 0.43.4 及更早的应用，它们总是下载整包。
 
-应用只提示这一个更新：新版本里带着同版本的 runtime，新应用连接时会替换正在运行的旧 daemon。runtime 的更新策略
-只影响其他应用里的页面。如果 daemon 先被更新了（通过命令行或插件），只要自动检查开着，应用就会自己下载对应版本的
-安装包，自动下载关着也一样，在重启或退出时安装；用户取消过下载的版本不会再这样下载。
-
-Chromium 下载 ZIP 并报告进度，核对精确字节数和 SHA-256；带随机凭据路径的本机回环端点只把已验证的 ZIP 交给
-Electron 原生 macOS 更新器，再次校验完整性和代码签名，通过后才报告就绪。就绪后在正常退出时安装，也可以选择“重启并更新”。
-重启前会经过现有的等待保存和未保存内容确认；取消后仍保留就绪的更新。
-
-更新就绪后仍会继续检查：每 6 小时一次、手动检查，以及自动检查开着时打开更新窗。发现更新的版本时，会和已就绪的版本
-一起提供（自动下载开着则直接下载），下载好后取代它，所以重启一次就能到最新版。也可以仍然安装已就绪的版本；检查失败、
-取消下载或 ZIP 的 SHA-256 不符，都不影响它。只有把新 ZIP 交给原生更新器时，更新器会丢掉之前就位的版本，在新 ZIP 通过
-校验之前没有可安装的更新；如果签名被拒绝，应用留在当前运行的版本，并可重新下载。“重启并更新”本身不会先检查一遍。开发版、本地临时签名包、不支持的平台和
-测试模式都不检查或安装。没有更新器的旧版需要手动下载一次已支持更新器的新版本。更新器本身无需 GitHub token
-或新增签名密钥。
+整包都经过 Electron 原生 macOS 更新器：应用下载 ZIP，核对大小和 SHA-256；带随机凭据路径的本机回环端点只把已验证的 ZIP 交过去，
+更新器再次校验完整性和代码签名，通过后才报告就绪。开发版、本地临时签名包、不支持的平台和测试模式都不检查或安装。没有更新器的
+旧版需要手动下载一次已支持更新器的新版本。更新器无需 GitHub token 或新增签名密钥。
 
 [2026-11-25 的真实签名演练](https://github.com/JimLiu/open-artifact-update-drill-20261125-a1cd84/blob/main/verification.json)
 验证了匿名 GitHub 下载、实际字节进度、取消与半截文件清理、错误 SHA-256 和损坏代码签名的拒绝、未保存内容确认时
@@ -218,8 +268,7 @@ Electron 原生 macOS 更新器，再次校验完整性和代码签名，通过�
 的清单。为了让它们继续能更新：
 
 - 每个 Release 另带一份同一个签名 ZIP 的旧名副本，以及指向上述地址的旧清单（`writeUpdateFeed` 生成；
-  `validateCandidate` 和 publisher 都对照签名 ZIP 核对）。新版应用只读 `open-artifacts-updates-darwin-arm64.json`，
-  两份清单互不干扰。
+  `validateCandidate` 和 publisher 都对照签名 ZIP 核对）。之后的应用都不读这份旧清单，互不干扰。
 - 仓库转到 `openartifactsai/open-artifacts` 之后，GitHub 会把旧仓库的 API 和下载地址转到新仓库。**不要再建名为
   `JimLiu/open-artifact` 的仓库**（也不要 fork 成这个名字）：转发会因此失效，所有 0.19.x 应用都找不到更新了。
 - ZIP 里是同一个签名应用（Bundle ID `dev.openartifact.desktop`、同一 Team ID），原生更新器把它当作已装应用的更新。

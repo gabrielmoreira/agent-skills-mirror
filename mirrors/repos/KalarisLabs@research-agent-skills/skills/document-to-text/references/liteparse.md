@@ -19,7 +19,7 @@ Use LiteParse when you need:
 - **OCR** on scanned PDFs or images (bundled Tesseract, or a user-run HTTP OCR server)
 - **Page screenshots** (PNG) for multimodal agents that must see charts, figures, or handwriting
 - **Batch ingestion** of literature folders, supplementary PDFs, or protocol libraries
-- **Page subsets** or **password-protected** PDFs
+- **Page subsets** of ordinary, unencrypted PDFs (for example via `target_pages` or `--target-pages`)
 
 ## When Not to Use
 
@@ -28,6 +28,7 @@ Use LiteParse when you need:
 | Markdown for LLM ingestion (EPUB, audio, YouTube, HTML) | MarkItDown: `references/markitdown.md` |
 | Merge/split PDFs, forms, watermarks, rotation | A PDF library such as `pypdf` (no skill here covers this) |
 | Dense tables, handwriting, production cloud pipelines | [LlamaParse](https://docs.cloud.llamaindex.ai/llamaparse/overview) (cloud; sign up separately) |
+| Password-protected or DRM files | Stop; ask for an unlocked copy (do not ask for or pass passwords) |
 
 ## Installation
 
@@ -205,16 +206,15 @@ lit parse scan.pdf --ocr-server-url http://localhost:8080/ocr
 
 **Offline / air-gapped:** set `TESSDATA_PREFIX` to a directory of `.traineddata` files, or pass `--tessdata-path`. Details: `references/liteparse/ocr_and_formats.md`.
 
-### 8. Encrypted PDFs
+### 8. Password-protected or DRM PDFs
 
-```python
-parser = LiteParse(password="secret", quiet=True)
-result = parser.parse("protected.pdf")
-```
+If a PDF is password-protected or DRM-restricted, follow the stop-and-escalate rule in `SKILL.md`:
 
-```bash
-lit parse protected.pdf --password secret
-```
+1. Stop processing the file without requesting, guessing, or passing a password.
+2. Record the file as `failed` in the output contract and note that it is password-protected or DRM-restricted.
+3. Ask the user for an unlocked copy before retrying.
+
+Do not pass document passwords in Python or CLI examples. For ordinary, unencrypted PDFs, continue with workflows 1–7 (for example, `lit parse paper.pdf --target-pages "1-5,10" -o paper.txt`).
 
 ### 9. Search text items by phrase
 

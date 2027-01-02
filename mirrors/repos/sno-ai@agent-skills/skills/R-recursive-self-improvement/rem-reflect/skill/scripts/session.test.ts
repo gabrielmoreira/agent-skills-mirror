@@ -76,6 +76,34 @@ test('a 300 KB prompt reaches the CLI whole on stdin, and a failed spawn names i
   } finally { if (previous === undefined) delete process.env.PATH; else process.env.PATH = previous; }
 });
 
+test('a failed CLI names its real error, wherever it prints it, and so does its health check', () => {
+  const bin = tmp('cause-bin');
+  const script = (name: string, body: string): void => writeFileSync(join(bin, name), `#!/usr/bin/env node\n${body}\nprocess.exitCode = 1;\n`, { mode: 0o755 });
+  // Codex prints a warning first, then the prompt, then the error.
+  script('codex', `console.error(${JSON.stringify(`WARNING: ${'w'.repeat(150)}\nuser\nthe prompt\nERROR: You've hit your usage limit.`)});`);
+  // Claude prints the error on stdout, with or without a warning on stderr.
+  script('claude', `console.error('unknown model, window assumed'); console.log('Not logged in');`);
+  script('opencode', `console.log('{"type":"step_start"}'); console.log(JSON.stringify({ type: 'error', sessionID: 's'.repeat(200), error: { type: 'provider.free-limit', message: 'Free usage limit reached.' } }));`);
+  const previous = process.env.PATH;
+  process.env.PATH = `${bin}:${previous ?? ''}`;
+  try {
+    const backend = new RealBackend(5000, { loopHomeBase: tmp('cause-home') });
+    for (const [cli, cause] of [['codex', /^labeler-unavailable \(exit 1: WARNING: w+ \.\.\. ERROR: You've hit your usage limit\.\)$/],
+      ['claude', /exit 1: unknown model, window assumed \.\.\. Not logged in\)$/],
+      ['opencode', /opencode: exit 1: .*Free usage limit reached\./]] as const) {
+      const named = (error: unknown): boolean => {
+        assert.ok(error instanceof BackendError);
+        assert.equal(error.reason, 'labeler-unavailable');
+        assert.match(error.message, cause);
+        assert.ok(error.message.length <= 230, 'the log line keeps the whole message');
+        return true;
+      };
+      assert.throws(() => backend.spawn({ cli, cwd: bin, input: 'hi', model: 'a/b' }), named);
+      assert.throws(() => backend.preflight(cli, bin, 'a/b'), named);
+    }
+  } finally { if (previous === undefined) delete process.env.PATH; else process.env.PATH = previous; }
+});
+
 test('Codex turns use the harness default sandbox', () => {
   const bin = tmp('sandbox-bin');
   writeFileSync(join(bin, 'codex'), '#!/usr/bin/env node\nprocess.stdout.write(JSON.stringify(process.argv.slice(2)));\n');

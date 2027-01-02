@@ -6,9 +6,9 @@
 //
 // This file is the SSOT for canonical handler contracts (HookInput,
 // HandlerResult, HandlerCtx). It is self-contained — no imports
-// from `cli/` — so that both `cli/` and the `.agents/hooks/core/` handlers
+// from `apps/cli/` — so that both `apps/cli/` and the `.agents/hooks/core/` handlers
 // can import from here without creating a circular dependency.
-// `cli/commands/hook/types.ts` re-exports these symbols plus the dispatch
+// `apps/cli/commands/hook/types.ts` re-exports these symbols plus the dispatch
 // envelope types (HookRequest, HookResponse).
 
 import type { VENDORS } from "./constants.ts";
@@ -72,8 +72,8 @@ export interface ModeState {
 // ---------------------------------------------------------------------------
 // Canonical handler contracts — design 019 (hook → oma hook canonical ABI).
 // These are the types every centralized handler must use. They are canonical
-// here (not in cli/) so that the standalone pi subprocess scripts can import
-// them without depending on cli/.
+// here (not in apps/cli/) so that the standalone pi subprocess scripts can import
+// them without depending on apps/cli/.
 // ---------------------------------------------------------------------------
 
 /**
@@ -151,7 +151,7 @@ export type HandlerResult =
 
 /**
  * Resolved project config (CUE + YAML + local overlay) as loaded by the CLI.
- * Structural on purpose: this file stays free of `cli/` imports, and each
+ * Structural on purpose: this file stays free of `apps/cli/` imports, and each
  * handler validates only the keys it reads.
  */
 export type HookConfig = Record<string, unknown>;

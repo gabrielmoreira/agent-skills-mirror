@@ -124,7 +124,7 @@
 | `embed.origins` | — | `{ origins, entries }`；一个条目有 `origin` 或 `pattern`、`kind`（`daemon` \| `frame` \| `server` \| `url`）、`type?`、`remote` |
 | `shell.command` | `view`、`command`（一条宿主消息） | `{ ok }` |
 | `view.context` | `url`、`session?`、`workspace?` | `{ at, context, changed }`；只限所有者会话 |
-| `runtime.status` | — | `RuntimeStatus` |
+| `runtime.status` | — | `RuntimeStatus`，[见下文](#runtimestatus) |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url`（`open-artifacts://artifact/<id>`，或这个 daemon 的 `http://<host>:<port>/a/<id>`） | `{ url, view_url, title?, view?, embed_url?, remote? }`：即 `host.open` 带的内容，没有 `session` |
 | `view.resume` | `view`、`url`（视图的 `embed_url`）、`session?` | `{ ok }` |
@@ -404,6 +404,21 @@ WebSocket 和 stdio 桥用同一套数字回答（`@openartifactsai/protocol` �
 | `error` | 其他 |
 
 类型可以加自己的代码。工具本身的失败以带 `error` 的普通结果返回，不是 JSON-RPC 错误。
+
+## `RuntimeStatus`
+
+`runtime.status` 的回答，也是 `open-artifacts runtime status --json` 打印的内容（[更新](../integrating/runtime.zh-CN.md#更新)）：
+
+| 字段 | |
+| --- | --- |
+| `running` | 正在运行的 daemon 的版本，或 `null` |
+| `selected`、`runtimes`、`missing` | 将会启动的运行时、这里的每个运行时（`source`：`own` \| `registered` \| `shared`，`dir?`、`version`、`protocols`、`harness?`、`types?`），以及登记过但文件夹已经不在的 |
+| `policy`、`pin`、`registry` | 生效的更新策略和它由谁设置、用户锁定的版本范围或 `null`，以及注册表 |
+| `check` | 上次检查的结果，或 `null`：`at`、`available`（最新的兼容版本，或 `null`）、`error?`、`attestation?`，以及关于 `available` 的几个可选项：`size`（在这里大约要下载多少字节）、`important`（`true`：谁都不该停在它之前）、`requires`（`{ desktop }`：能配合它的最旧的 Open Artifacts Desktop）。它保持原样直到下次检查，装好 `available` 之后也不变，所以要拿它和 `running` 比较 |
+| `pending` | daemon 空闲后会切换到的更新版本，或 `null` |
+| `download?` | 只在 daemon 下载更新时才有：`{ version, received, total }`，单位是字节。`total` 可能是 `null`，`received` 可能从 0 重新开始 |
+
+不认识的字段请忽略；更早的 daemon 不会给出后来才有的字段。
 
 ## HTTP 轮询
 

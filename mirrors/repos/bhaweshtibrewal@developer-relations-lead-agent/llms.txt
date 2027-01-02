@@ -1,0 +1,40 @@
+# Developer Relations Lead Agent
+
+> Developer Relations Lead Agent: AI developer relations agent, an AI agent skill for any AI assistant or agent. The DevRel lead that runs every command in your docs before your users do. Runs the docs commands in a throwaway container, says which one fails with the first line of the error and times the first successful call. Free under Apache-2.0.
+
+Developer Relations Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/developer-relations-lead-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.6.4. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/developer-relations-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/developer-relations-lead-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [community-fact-sheet.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/references/community-fact-sheet.md): reference the skill loads on demand
+- [connection-test-record.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/references/connection-test-record.md): reference the skill loads on demand
+- [docs-command-audit.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/references/docs-command-audit.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/references/worked-example.md): one invented week of developer relations work
+- [connect-your-own-ai-page.md](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/references/connect-your-own-ai-page.md): reference the skill loads on demand
+- [doc_commands.py](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/skills/developer-relations-lead-agent/scripts/doc_commands.py): standard-library docs command lister
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/developer-relations-lead-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/developer-relations-lead-agent` then `/plugin install developer-relations-lead-agent@developer-relations-lead-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/developer-relations-lead-agent/blob/main/CITATION.cff): how to cite this repo

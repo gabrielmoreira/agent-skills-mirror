@@ -178,7 +178,7 @@ export function historyPrompt(history: readonly HistoryEntry[], session: string,
   return history.find(item => item.sessionId === session && time(item.timestamp) === time(timestamp))?.display;
 }
 
-function walk(root: string, recursive: boolean): string[] {
+export function walk(root: string, recursive: boolean): string[] {
   if (!existsSync(root)) return [];
   const files: string[] = [];
   for (const entry of readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -205,7 +205,7 @@ function withStoredRecords<T extends Pick<Trace, 'records'>>(trace: T, path: str
 
 type TraceVersion = Pick<Trace, 'session_id' | 'agent_id' | 'user_id' | 'version' | 'source_line_range' | 'source_path' | 'source_mtime' | 'records' | 'excluded'>;
 
-function firstLine(path: string): string {
+export function firstLine(path: string): string {
   const fd = openSync(path, 'r');
   const chunks: Buffer[] = [];
   const buffer = Buffer.alloc(8192);

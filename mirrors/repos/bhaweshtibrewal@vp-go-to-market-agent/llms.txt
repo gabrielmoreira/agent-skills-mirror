@@ -1,0 +1,36 @@
+# VP Go-to-Market Agent
+
+> VP Go-to-Market Agent: AI go-to-market agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know where to list your product first and which doors are still closed. Brings one clear decision list with a recommendation. Free under Apache-2.0.
+
+VP Go-to-Market Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/vp-go-to-market-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/vp-go-to-market-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/skills/vp-go-to-market-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [gtm-reviews.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/skills/vp-go-to-market-agent/references/gtm-reviews.md): reference the skill loads on demand
+- [route-to-market-plan.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/skills/vp-go-to-market-agent/references/route-to-market-plan.md): reference the skill loads on demand
+- [task-brief-and-decisions.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/skills/vp-go-to-market-agent/references/task-brief-and-decisions.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/skills/vp-go-to-market-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/vp-go-to-market-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/vp-go-to-market-agent` then `/plugin install vp-go-to-market-agent@vp-go-to-market-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/vp-go-to-market-agent/blob/main/CITATION.cff): how to cite this repo

@@ -62,7 +62,7 @@ Expand **More settings** and open this row, read the explanation and tap **Autho
 
 The copied command targets the Android user running this app, including a separate profile. Android may still restrict grants in that profile.
 
-With permission granted and the service connected, tap **Disable DSH accessibility and pause restoration** and confirm. This stops tasks that rely on the service. Other accessibility services stay on. When ready, return here and tap **Restore DSH accessibility**.
+With permission granted and the service connected, tap **Pause and turn off** and confirm. This stops tasks that rely on the service. Other accessibility services stay on. When ready, return here and tap **Restore DSH accessibility**.
 
 On Android 12 and 13, setup opens the **Android Shell** page. Set up Shizuku or pair self-ADB there, then return to **Restore accessibility automatically** and tap to grant permission. You can leave Android Shell off. No background display is required.
 
@@ -213,7 +213,7 @@ If the app doesn't return after a task finishes, tap **Task complete · View res
 
 Set each app to **Hands off**, **Every step** or **As usual**. Payment, banking and brokerage apps are **Hands off** by default, and WeChat is **Every step**. Unlisted apps work as usual, and sensitive actions still need approval. Loosening a rule explains the risk first; tap **Change anyway** to apply it. Tap **Add app** to add one by package name.
 
-You can also tap **Choose a messaging app** and select QQ, Telegram or another shortcut. Review the package name and the preset **Every step** rule, then tap **Add**. These shortcuts do not scan installed apps or change existing rules automatically.
+You can also tap a shortcut such as QQ or Telegram. Review the package name and the preset **Every step** rule, then tap **Add**. These shortcuts do not scan installed apps or change existing rules automatically.
 
 ## Lift limits
 
@@ -271,7 +271,7 @@ If blue boxes and numbers obscure part of the main screen, open **More settings*
 - **Check phone control**: shows check status and start/cancel/cleanup controls; detailed coverage, per-item results, refresh and report export live under **Technical details**. This is a partial check: untested items never count as passed, and opening the page doesn't start a check.
   - If the first status read fails, **Retry** only refreshes the status. If the check needs the foreground, return to this page and tap **Start check**. If screen-off events are unavailable, the check stays idle. Reopen the app and try again.
 
-If the input test window is not ready, choose Input receiver check (B) in **Technical details** and tap **Start check**. When available, **Technical details** shows the failure stage, exception category and elapsed time. When the check identifies a failed tap or a missing receipt, the summary explains which stage failed. If there was no receipt, check the result of the action before tapping again. If the summary also says cleanup was not confirmed, reconnect the channel in **Non-disruptive mode** before checking again. Tap **Save sanitized report** to see touch details in the `input_probe` row and cleanup results in the `cleanup` row.
+If the input test window is not ready, choose Touch in **Technical details** and tap **Start check**. When available, **Technical details** shows the failure stage, exception category and elapsed time. When the check identifies a failed tap or a missing receipt, the summary explains which stage failed. If there was no receipt, check the result of the action before tapping again. If the summary also says cleanup was not confirmed, reconnect the channel in **Non-disruptive mode** before checking again. Tap **Save report** to see touch details in the `input_probe` row and cleanup results in the `cleanup` row.
 
 **Text recognition** shows a switch and a short data notice. Recognition is on-device, results may go to your configured model, and the SDK collects usage statistics. **Privacy details** contains the full Google SDK disclosure, what turning it off does, and the separate shared-SDK use by Remote pairing. Turning it off does not uninstall the SDK or promise to erase or stop sending accumulated statistics.
 

@@ -11,7 +11,7 @@ HarmonyOS 严格 ArkTS 检查、HAP 打包审计、依赖修补与全量门禁�
 ## CI 发版打包（`ci/`）
 
 - 公共仓 Release 后，`.github/workflows/ohos-release-dispatch.yml` 将已入 `main` 的完整 commit SHA 派发至私有构建仓 `ccch1mneyyy/dsh-go-ohos-build`（配置 `harmony-hap.yml` 与细粒度 Secret `OHOS_BUILD_DISPATCH_TOKEN`）。
-- 私有仓在 macOS 编译 Dart AOT，在带 `harmony,dsh-go-ohos-build` 标签的 Linux 自托管 runner 上执行 `ci/package-hap.sh`（调用 `check-arkts.sh --full --hms-stubs` 与 `audit-hap.py`）产出未签名旁加载 HAP `dsh-go-ohos-<sha>-unsigned-hap`；签名与真机安装仍在维护者主机完成（见 [docs/design/harmonyos/first-device.md](../../docs/design/harmonyos/first-device.md)）。
+- 私有仓取用公共仓 `ohos-compile.yml` 为同一提交编译的 Dart AOT，在服务器（标签 `dsh-go-server`）上执行 `ci/package-hap.sh`（调用 `check-arkts.sh --full --hms-stubs` 与 `audit-hap.py`）产出未签名旁加载 HAP `dsh-go-ohos-<sha>-unsigned-hap`。服务器不可用时，手动运行并勾选 `backup_runner` 改用备用机（标签 `harmony,dsh-go-ohos-build`）；签名与真机安装仍在维护者主机完成（见 [docs/design/harmonyos/first-device.md](../../docs/design/harmonyos/first-device.md)）。
 - Linux runner 需安装 JDK、CMake、Ninja、OpenHarmony API 26 SDK 并配置 `OHOS_SDK`、`DSH_OHOS_NATIVE_LIBS`、`DSH_NODE_HEADERS`。**官方发版脚本硬性要求** `DSH_OHOS_NATIVE_LIBS` 中存在 `libdsh_image_codec.so`（配方见 [runtime/ohos/image/BUILD.zh.md](../../runtime/ohos/image/BUILD.zh.md)），缺失直接失败。
 - 打包本机 Linux 时，在 `DSH_OHOS_NATIVE_LIBS` 放入 `libdsh_linux.so`，并设置 `DSH_OHOS_LINUX_ASSETS` 指向[构建产出的六项安装资产](../../runtime/ohos/linux/README.md)。CI 只提供其中一项会失败，完整包还会检查 HAP 审计报告中的 `linuxAssets`。两者都未提供时，构建日志明确标注不含本机 Linux。
 - 手动运行公共仓 `ohos-hap.yml` 时，默认仍用固定的 v1.7.0 原生库，不含本机 Linux。要复用同仓可信 Release 的整组原生库（含图片编解码器），同时填写 `native_hap_version`（去掉 `v`）和 `native_hap_sha256`（`dsh-go-<版本>-ohos-unsigned.hap` 的小写 SHA-256）。先确认该包与当前 Node 和 SDK 配套。

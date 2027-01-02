@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="$icon">
+<title>$title · Wet Pixels</title>
+<style>$css</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons">
+  <symbol id="out" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+  <symbol id="down" viewBox="0 0 16 16"><path d="M8 1v10m-5-5 5 5 5-5M2 14h12"/></symbol>
+  <symbol id="pause" viewBox="0 0 20 20"><path stroke-width="4" d="M5 2v16M15 2v16"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M4 1 19 10 4 19Z"/></symbol>
+  <symbol id="step" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M3 2 14 10 3 18Z M16 2h2v16h-2Z"/></symbol>
+  <symbol id="enlarge" viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></symbol>
+  <symbol id="shrink" viewBox="0 0 20 20"><path d="M8 2v6H2m10-6v6h6M2 12h6v6m4 0v-6h6"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 20"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M5 7h1m2 0h1m2 0h1m2 0h1m2 0h1M5 10h1m2 0h1m2 0h1m2 0h1m2 0h1M8 13h8"/></symbol>
+  <symbol id="cross" viewBox="0 0 20 20"><path d="m3 3 14 14m0-14L3 17"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="$icon" width="34" height="32" alt="">Wet Pixels</div>
+  <span class="collection">$title</span>
+  <button id="engine" hidden>Godot 4.8 <svg aria-hidden="true"><use href="#out"/></svg></button>
+  <button id="help" type="button" aria-label="Shortcuts and controls" title="Shortcuts and controls (?)"><svg aria-hidden="true"><use href="#keys"/></svg><span>Shortcuts</span></button>
+</header>
+<noscript>Turn on JavaScript to view this offline reel.</noscript>
+<main>
+  <article>
+    <div id="player">
+      <div id="stage">
+        <canvas id="screen" width="480" height="300" role="img"></canvas>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div class="transport" role="group" aria-label="Playback controls">
+        <button id="toggle" aria-label="Play" title="Play (Space)"><svg aria-hidden="true"><use href="#play"/></svg></button>
+        <button id="prev" aria-label="Previous frame" title="Previous frame (←)"><svg aria-hidden="true"><use href="#step"/></svg></button>
+        <button id="next" aria-label="Next frame" title="Next frame (→)"><svg aria-hidden="true"><use href="#step"/></svg></button>
+        <div class="clock"><span id="elapsed">00.00</span><span class="quiet"> / <span id="length">00.00</span></span></div>
+        <div class="track"><input type="range" min="0" max="0" value="0" step="1" id="timeline" aria-label="Playhead"><div id="cues"></div></div>
+        <button id="speed" title="Change playback speed (S)" aria-label="Change playback speed">1×</button>
+        <button id="fit" title="Change pixel scale (Z)" aria-label="Change pixel scale">Fit</button>
+        <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen (F)"><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+      </div>
+    </div>
+    <section class="info" aria-labelledby="name">
+      <div class="byline"><h1 id="name"></h1><span id="meta"></span></div>
+      <p id="caption"></p>
+      <div class="actions">
+        <button id="extra" hidden><span></span><svg aria-hidden="true"><use href="#out"/></svg></button>
+        <button id="still" title="Save the displayed frame as a native PNG">Still <svg aria-hidden="true"><use href="#down"/></svg></button>
+        <button id="loop" title="Save the original lossless WebP">Loop <svg aria-hidden="true"><use href="#down"/></svg></button>
+      </div>
+      <p id="registration" hidden></p>
+    </section>
+  </article>
+  <aside>
+    <nav aria-label="Programme">
+      <div class="heading"><h2>Programme</h2><span id="count"></span></div>
+      <div id="list"></div>
+    </nav>
+    <div id="tips" hidden><h3>In Godot</h3><p id="tip"></p><button id="mobile-engine">Godot 4.8 <svg aria-hidden="true"><use href="#out"/></svg></button></div>
+  </aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="slider"><h2 id="dialogTitle"></h2><button aria-label="Close dialog" id="close" autofocus><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+<script type="application/json" id="data">$programme</script>
+$films
+<script>$script</script>
+</body>
+</html>

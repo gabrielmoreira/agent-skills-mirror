@@ -253,7 +253,7 @@ Once signed in, the account sits at the top of the remote hosts page, with **Sig
 
 To tell similar computers apart, go to Manage remote hosts and tap the icon beside a DSH Remote host to set a nickname. The host list, switcher and chat show the nickname. It stays on this device, separate for each server and account. Clear the field and save to show the original name again. The computer name and trusted fingerprint stay the same.
 
-When the server supports it, you can also choose **Pair a computer by scanning**: sign in to DeepSeek in the app, scan the code shown by the computer’s Remote plugin, check the computer fingerprint, then enter the verification code as prompted. Camera permission is only for capturing the QR code; reading an image from photos or pasting the pairing link still works without it. Opening the scanner initializes the shared ML Kit SDK on demand, without requiring or enabling phone control’s text recognition. See the [FAQ](11-faq.md#local-text-recognition-and-google-ml-kit) for SDK statistics disclosures.
+When the server supports it, you can also choose **Scan QR to connect computer**: sign in to DeepSeek in the app, scan the code shown by the computer’s Remote plugin, check the computer fingerprint, then enter the verification code as prompted. Camera permission is only for capturing the QR code; reading an image from photos or pasting the pairing link still works without it. Opening the scanner initializes the shared ML Kit SDK on demand, without requiring or enabling phone control’s text recognition. See the [FAQ](11-faq.md#local-text-recognition-and-google-ml-kit) for SDK statistics disclosures.
 
 <!-- nav: commonSettings,commonRemoteHost,remoteTransportTitle -->
 `Settings › Remote host › DSH Remote transport`
@@ -287,7 +287,7 @@ On supported hosts, tap **Signed-in devices** to view phones, desktops, and brow
 
 Connect the source Remote host, select a workspace and either one conversation or **Entire workspace**, then tap **Back up to phone**. Switch to the target host, reopen this page, choose an existing target workspace and tap a local backup to restore. Export and import are checked independently against each host; older plugins without the respective capability are identified.
 
-On later backups, select **Skip backed-up chats with no new messages**. A chat on the same host and workspace is skipped when its message sequence is unchanged and its local copy passes verification. Chats with new messages get a fresh snapshot. Earlier snapshots stay on the phone.
+On later backups, turn on **Skip chats with nothing new**. A chat on the same host and workspace is skipped when its message sequence is unchanged and its local copy passes verification. Chats with new messages get a fresh snapshot. Earlier snapshots stay on the phone.
 
 Files and the catalog are encrypted in app-private storage, with the key protected by system secret storage. Uninstalling the app or clearing app data loses these backups. Only complete entries whose length and SHA-256 match are published; interrupting a batch keeps completed entries. Every restore creates a new full snapshot without merging later messages. Attachments, workspace source files and cross-session relationships are excluded.
 

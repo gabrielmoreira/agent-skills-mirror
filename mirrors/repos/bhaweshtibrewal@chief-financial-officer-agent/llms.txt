@@ -1,18 +1,18 @@
 # Chief Financial Officer Agent
 
-> Chief Financial Officer Agent: AI CFO agent for startups, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know the day your money runs out and which one change moves it most. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Free under Apache-2.0.
+> Chief Financial Officer Agent: AI CFO agent for startups, an AI agent skill for any AI assistant or agent. Know the day your money runs out and which one change moves it most. Walks dated bills, tax, contracts and payouts day by day with a script, shows what one bad event does and what one change buys and puts a spend decision to the owner as one letter. Free under Apache-2.0.
 
 Chief Financial Officer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/chief-financial-officer-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/chief-financial-officer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/chief-financial-officer-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/chief-financial-officer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -31,7 +31,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/chief-financial-off
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/chief-financial-officer-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/chief-financial-officer-agent` then `/plugin install chief-financial-officer-agent@chief-financial-officer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/chief-financial-officer-agent` then `/plugin install chief-financial-officer-agent@chief-financial-officer-agent`
 
 ## Optional
 

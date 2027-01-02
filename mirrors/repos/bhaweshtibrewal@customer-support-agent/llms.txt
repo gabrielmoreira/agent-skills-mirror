@@ -1,0 +1,40 @@
+# Customer Support Agent
+
+> Customer Support Agent: an AI agent skill for any AI assistant or agent. See who still waits for your answer and get a draft for each one. Reads an exported mailbox on your machine and shows who still has no answer, which replies you type again and again (the start of your answer bank) and where two customers got different numbers for the same question. Knows which answers have a date by law, with links. Free under Apache-2.0.
+
+Customer Support Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/customer-support-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.6.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/customer-support-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [inbox_answers.py](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/scripts/inbox_answers.py): script the skill runs
+- [deadlines.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/deadlines.md): reference the skill loads on demand
+- [triage-guide.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/triage-guide.md): reference the skill loads on demand
+- [reply-templates.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/reply-templates.md): reference the skill loads on demand
+- [refund-decision.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/refund-decision.md): reference the skill loads on demand
+- [request-preparation.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/request-preparation.md): reference the skill loads on demand
+- [tone-and-de-escalation.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/tone-and-de-escalation.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/skills/customer-support-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/customer-support-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/customer-support-agent` then `/plugin install customer-support-agent@customer-support-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/customer-support-agent/blob/main/CITATION.cff): how to cite this repo

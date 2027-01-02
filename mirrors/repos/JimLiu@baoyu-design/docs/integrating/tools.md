@@ -270,11 +270,15 @@ it is sent. Whichever way a session becomes the owner,
 
 ## Artifacts written by a newer release
 
-When an artifact was last written by a newer release of its type than the one installed here, the tools treat it as
+When an artifact was last written in a format newer than the type installed here knows, the tools treat it as
 read-only: reads and opens carry `read_only: true` and a note; writes (`Artifact publish` with a `url`, `Artifact call`,
 `ArtifactData` writes) are refused with `newer_release` and a fix line telling the person to update. An older format is
 never written over a newer one. Comments stay open: `ArtifactComments` may still reply, resolve and reopen, so the
 agent can answer the person while the artifact waits for the update.
+
+What an artifact records is the release that last changed how its type writes files (`formatVersion` in the type's
+`artifact-type.json`; `version` when it has none). So two computers on different releases go on writing the same
+artifact, as long as the format did not change between them.
 
 On the page, the Shell shows a line saying which release wrote it and how to update, and the built-in type server
 serves every visitor as a viewer, so the page cannot save either. That includes the page's own comment box: on the page,

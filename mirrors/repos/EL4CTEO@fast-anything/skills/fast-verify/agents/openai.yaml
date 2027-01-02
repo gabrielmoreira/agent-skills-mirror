@@ -1,4 +1,0 @@
-interface:
-  display_name: "Verify an optimization"
-  short_description: "Review proof, regressions and authorized delivery"
-  default_prompt: "Use $fast-verify to decide whether the saved optimization is safe to apply without changing any files."

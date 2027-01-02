@@ -150,4 +150,4 @@ If you still have half your quota left when it resets, you are throwing away day
 
 ## Source
 
-From [Copybook](https://copybook.page/t/five-goal-prompts-for-leftover-codex-quota): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2091603024817062192) on 23 Aug 2026, 2.6K saves as of 20 Sep 2026. For Codex.
+From [Copybook](https://copybook.page/t/five-goal-prompts-for-leftover-codex-quota): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2091603024817062192) on 23 Aug 2026, 2.6K saves as of 20 Sep 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Codex.

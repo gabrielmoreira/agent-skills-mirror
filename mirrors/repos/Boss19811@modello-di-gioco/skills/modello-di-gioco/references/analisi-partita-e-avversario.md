@@ -125,7 +125,7 @@ week), MD+4 Thursday, MD-2 Friday, MD-1 Saturday.
    side (e.g. "the defending side presses with two strikers in a 4-4-2 and goes on every back
    pass"). Numbers only: never write who imitates which opponent.
 6. **What to check at the next match**: two or three yes/no questions tied to the highest error
-   (e.g. "Did the GK play the free centre-back when their striker committed?").
+   (e.g. "Did the GK play the free centre-back when their striker came out and pressed?").
 
 ## Absences, player traits and rotation (adaptation by this skill)
 

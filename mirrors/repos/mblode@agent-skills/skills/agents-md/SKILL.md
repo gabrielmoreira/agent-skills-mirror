@@ -156,7 +156,7 @@ The identifier check proves existence, not visibility: a documented middleware m
 - A project `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` can suppress the default AGENTS.md fallback across the project. Removing only the root wrapper may not fix loading. Check the built-in mod and `/config` Project instructions, then verify loaded files.
 - `@import` moves text, not cost, and reaches Claude Code only. Imported files expand into context at launch (a 400-line file split into five imports still loads 400 lines), Codex and Cursor see the line as plain text, an import inside a code span or fence never loads, chains stop at four hops, and an external import from AGENTS.md needs an approval the mod cannot raise. Each failure is silent, so a rule every tool must obey stays inline.
 - Nested files do not load the same way per tool. Claude Code loads a subdirectory's file when it reads files there; Codex concatenates only the files on the path from repo root to the launch directory. A rule that lives only in `packages/api/AGENTS.md` is invisible to a Codex session started at the root and to any Claude Code task that never opens that subtree. Universal rules go in root.
-- Project-specific commands in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md` load in every repo, so one project's `pnpm dev` becomes noise or a wrong command everywhere else.
+- Project-specific commands in `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md` load in every repo, so one project's `bun run dev` becomes noise or a wrong command everywhere else.
 - A committed `AGENTS.override.md` replaces `AGENTS.md` in that directory for Codex, so one checked in by accident silently swaps the rule set while the AGENTS.md everyone edits looks correct.
 - Audit `CLAUDE.local.md` only for broken commands and contradictions with the shared file; it's gitignored personal config, and it exists only in the worktree that created it.
 - During a density cut, rewrite a line marked IMPORTANT, YOU MUST, or all caps as plain, concrete prose. If it was marked because it kept being skipped, apply Step 5 item 6; when the rule moves to a hook, deny rule, or CI check, keep one plain pointer.
@@ -169,7 +169,7 @@ The identifier check proves existence, not visibility: a documented middleware m
 - `agent-skills-creator`: authoring and improving SKILL.md files (different format and rules).
 - External `cadence-advise` skill where installed: proposes AGENTS.md/CLAUDE.md edits from observed session history; complements this skill's file-first audit.
 - `ghostwriter`: human-facing documentation; AGENTS.md content that belongs in docs should move there.
-- `codebase-architecture` (Harden mode): the rest of the repo an agent works in. A rule a linter can enforce belongs there as an exit code, not here as prose, and it owns the docs tree this file indexes.
+- `agent-ready-repo` (Harden mode): the rest of the repo an agent works in. A rule a linter can enforce belongs there as an exit code, not here as prose, and it owns the docs tree this file indexes.
 - Claude Code's `/doctor` checkup: proposes trims for a checked-in `CLAUDE.md`, cutting what Claude can derive from the codebase and migrating always-loaded procedures into skills and nested files. Complementary automated triage; it doesn't run the commands, so it never replaces Step 6.
 
 Maintenance only: `evals/evals.json` contains regression scenarios for changes to this skill; it does not load during a user task.

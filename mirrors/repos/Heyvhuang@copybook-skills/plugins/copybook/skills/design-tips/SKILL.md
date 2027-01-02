@@ -1,17 +1,17 @@
 ---
 name: design-tips
-description: "Design · 56 tips: image-first pages, motion libraries, reference sites, design skills."
+description: "Design · 57 tips: image-first pages, motion libraries, reference sites, design skills."
 disable-model-invocation: true
 user-invocable: false
 ---
 
-# Design · 56 tips
+# Design · 57 tips
 
-Copybook's 56 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
+Copybook's 57 tips on design, most saved first. Each tip's text, where it goes and what the user should get are in its file in references/.
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 183 tips.
+- If none fits, say so and suggest copybook, which looks through all 181 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -47,17 +47,19 @@ Copybook's 56 tips on design, most saved first. Each tip's text, where it goes a
 | [/learn-taste: design corrections as rules](references/learn-taste-design-corrections.md) `learn-taste-design-corrections` | You keep fixing the same design mistakes: each correction in a session turned into a strict rule with reasoning. |
 | [5 design prompts, from references to polish](references/5-design-prompts.md) `5-design-prompts` | Your site looks like every other AI site: get a DESIGN.md from 10 real sites, 3 mockups to pick from and a harsh score out of 10. |
 | [Pixel art rendering rules for CLAUDE.md](references/pixel-art-rendering-rules.md) `pixel-art-rendering-rules` | Your sprites are crisp in the file and blurry on screen: textures on Nearest, whole-number scaling, a camera that stops jittering. |
-| [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Your page looks AI-made at first glance: get every sign of it listed, then a five-line plan and nine passes, each for your OK. |
+| [Unslop prompt for pages that look AI-made](references/unslop-prompt.md) `unslop-prompt` | Your page looks AI-made at first glance: the glows and emoji go, and it's rebuilt around one real thing your customers know. |
 | [703 Opus 5.5 video prompts, one remade for you](references/703-video-prompts-one-remade.md) `703-video-prompts-one-remade` | A product video like the viral ones: the 5 of 703 prompts that fit your product, your pick remade as one HTML file. |
 | [/ui-research skill for UI references](references/ui-research-skill.md) `ui-research-skill` | Agents answer UI questions from memory: this makes yours check 4 to 6 references, label each finding and recommend one answer. |
 | [Hallmark: audit and redesign AI-looking pages](references/hallmark-audit-and-redesign.md) `hallmark-audit-and-redesign` | A tiny label above every heading gives AI away: one command lists what's wrong with a page, another rebuilds it, content kept. |
-| [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Asked to make a page move, Claude Code only fades in, counts up and lifts cards: 12 motions by name to drop into the prompt. |
+| [12 named motions for a landing page](references/12-named-motions.md) `12-named-motions` | Your landing page sits still: your AI picks the one of 12 named motions that suits your product, and keeps the rest quiet. |
 | [Internet Archive public-domain clips and music](references/internet-archive-clips-and-music.md) `internet-archive-clips-and-music` | A shot needing old film or old records: the Internet Archive's free API searched, public-domain items only, each one logged. |
 | [Refero style prompt: design plan before code](references/refero-style-prompt.md) `refero-style-prompt` | Pages that could fit any startup: a Refero style as reference, a design plan you approve, then DESIGN.md and screenshot checks. |
-| [20 prompts to make your app feel instant](references/20-prompts-for-an-instant-feel.md) `20-prompts-for-an-instant-feel` | People tap and then wait: your AI picks the few of 20 fixes your app needs, or you copy just the one you want. |
+| [Your 2026 Wrapped from Claude Code](references/your-2026-wrapped.md) `your-2026-wrapped` | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
+| [20 prompts to make your app feel instant](references/20-prompts-for-an-instant-feel.md) `20-prompts-for-an-instant-feel` | People tap and then wait: your AI times every wait, then fixes each one with these 20 prompts, or you copy just the one you want. |
 | [Turn one picture into a 3D character](references/3d-character-from-one-picture.md) `3d-character-from-one-picture` | One front view of your character: your agent builds it in Blender piece by piece, even the back, and gives you a GLB. |
 | [Make a 3D object pass for the real one](references/3d-object-that-passes-for-real.md) `3d-object-that-passes-for-real` | Your AI's 3D objects look fake: one thing in your photo swapped for a Blender one, compared with the real ones and fixed. |
-| [AAA graphics upgrade for an AI-made game](references/aaa-graphics-for-your-ai-game.md) `aaa-graphics-for-your-ai-game` | An AI-made game that looks too cheap to show: better light, materials, shadows and reflections, with the gameplay kept. |
+| [AAA graphics upgrade for an AI-made game](references/aaa-graphics-for-your-ai-game.md) `aaa-graphics-for-your-ai-game` | An AI-made game that looks too cheap to show: better shapes, materials, light and reflections, with the gameplay kept. |
+| [Family tree from real records](references/family-tree-from-real-records.md) `family-tree-from-real-records` | A family tree page to explore together, with the record behind every proven line. Plain AI trees pick up strangers. |
 | [A fan of turning cards](references/fan-of-turning-cards.md) `fan-of-turning-cards` | A row of cards twists through the air before one turns to face you. |
 | [Fix fake-looking fire in your game](references/fix-fake-looking-game-fire.md) `fix-fake-looking-game-fire` | Your fire is a few orange cones: your AI studies a real campfire frame by frame, then redraws yours in your game's own style. |
 | [Play GTA on the street you grew up on](references/gta-on-your-childhood-street.md) `gta-on-your-childhood-street` | A game in your browser with the real houses, hills and corner store of your street, from map data and photos. |
@@ -69,5 +71,4 @@ Copybook's 56 tips on design, most saved first. Each tip's text, where it goes a
 | [Title over a spinning planet](references/title-over-a-spinning-planet.md) `title-over-a-spinning-planet` | A glowing planet turns behind your name while the letters stay still. |
 | [Two words on flipping tiles](references/two-words-on-flipping-tiles.md) `two-words-on-flipping-tiles` | A wave of flipping tiles replaces your first word with the second. |
 | [Page of words for what you keep explaining](references/words-for-what-you-explain.md) `words-for-what-you-explain` | You explain the same thing to your AI the long way: it finds the nine words you were missing and draws them on one page. |
-| [Your 2026 Wrapped from Claude Code](references/your-2026-wrapped.md) `your-2026-wrapped` | Your busiest day, your latest night and the sentence you typed most: eight cards counted from your own chats, on one web page. |
 | [Run around your own desk, one inch tall](references/your-desk-as-a-3d-game.md) `your-desk-as-a-3d-game` | A photo of your desk becomes a 3D game in your browser: you're one inch tall, and your keyboard is something to climb. |

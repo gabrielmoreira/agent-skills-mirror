@@ -6,7 +6,7 @@ Fixing one bug breaks ten other things: an MIT axiomatic design analysis that sa
 
 1. Copy the prompt.
 2. Send it to Claude Code in your project.
-3. You get: Whether your project's design matrix is lower-triangular, and so whether its code is coupled.
+3. You get: A matrix showing which code affects each requirement and when the order of changes matters.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -26,10 +26,10 @@ Extract this project's functional requirements, run an MIT axiomatic design anal
 
 Claude Code + MIT axiomatic design = zero spaghetti code. Open your project and drop this into Claude Code:
 
-Only lower-triangular or diagonal means your code isn't coupled. A badly coupled project is a pirate ship: to fire one cannon, the whole ship has to turn.
+Diagonal means you can change each part on its own. Lower-triangular means you have to go in order, and one part can still affect the next. Anything else is a pirate ship: to fire one cannon, the whole ship has to turn.
 
-Then ask it for refactoring suggestions. Get to lower-triangular and fixing one bug stops breaking ten other things. Diagonal is even better: every module becomes hot-swappable.
+Then ask it for refactoring suggestions. Get to diagonal and every module becomes hot-swappable.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/check-coupling-with-an-axiomatic-design-matrix): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2126300017224974772) on 27 Nov 2026, 1.2K saves as of 25 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/check-coupling-with-an-axiomatic-design-matrix): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2126300017224974772) on 27 Nov 2026, 1.2K saves as of 25 Dec 2026. Last check: changed on GPT-6.3 Astra, 1 Jan 2027. For Claude Code.

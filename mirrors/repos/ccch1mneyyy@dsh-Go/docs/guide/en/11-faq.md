@@ -31,7 +31,7 @@ To prepare a text report, tap **Draft a GitHub issue**. The template includes th
 
 When the current chat is still loaded, a manual ZIP export adds its latest turn status, duration, model request count and sync state to `latestTurn` in `summary.json`. For example, `max-tokens` means the output limit was reached, `aborted` means the turn stopped and `interrupted` indicates an engine interruption. This section omits the chat ID, messages and raw host errors.
 
-On Android, tap **Refresh** under **App process memory** to take another sample. PSS counts a proportional share of shared memory, while RSS counts it in full. Don’t add the two. When the local engine runs, the page also shows separate RSS readings for the engine and its other visible runtime processes. Shared pages can appear in multiple readings. Manual ZIP exports take a fresh sample and store available measurements in KiB under `appProcessMemory` in `summary.json`.
+On Android, tap **Refresh** under **App memory** to take another sample. PSS counts a proportional share of shared memory, while RSS counts it in full. Don’t add the two. When the local engine runs, the page also shows separate RSS readings for the engine and its other visible runtime processes. Shared pages can appear in multiple readings. Manual ZIP exports take a fresh sample and store available measurements in KiB under `appProcessMemory` in `summary.json`.
 
 When you’re done with the local engine, go to **Performance** and tap **Stop local engine to free memory**. Confirming interrupts running local tasks. The engine memory setting applies to the Node old-generation heap on the next start.
 
@@ -60,7 +60,7 @@ On iPhone, tap an empty area of the conversation to dismiss the keyboard. This a
 
 If the candidate window stays at one edge while typing Pinyin with a physical keyboard, try the on-screen keyboard. Include the input method name and version in your report, and tell us whether the candidates follow the cursor with the on-screen keyboard.
 
-- After reproducing the issue, tap **Capture recent events** under **System input-method diagnostics** and confirm the native prompt. It only reuses an already connected Shizuku, Sui, wireless-debugging or Root channel (configure one via **Phone-control permissions (optional)** if needed) and never requests permissions automatically or touches text inputs.
+- After reproducing the issue, tap **Read keyboard logs** under **Keyboard diagnostics** and confirm the native prompt. It only reuses an already connected Shizuku, Sui, wireless-debugging or Root channel (configure one via **Set up phone control** if needed) and never requests permissions automatically or touches text inputs.
 - Runs a one-time bounded read of the last 2 minutes (up to 64 show/hide or input-connection-closed events from this app), excluding typed text, candidates and raw logs (some systems return 0 matches; 0 doesn't prove the keyboard is healthy). Backgrounding, leaving Diagnostics or clearing cancels it.
 - Results stay in memory and are included only when you tap **Let the AI read diagnostics** or export manually (never in automatic snapshots); clear anytime or restart to drop them (exported files cannot be retracted).
 

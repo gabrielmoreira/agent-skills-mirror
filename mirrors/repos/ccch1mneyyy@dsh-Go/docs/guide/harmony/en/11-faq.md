@@ -19,11 +19,11 @@ Export a diagnostics bundle when reporting bugs (version, device, bounded engine
 
 - Local records: keeps bounded error categories and voice stages, and reads up to the latest 8 system-recorded crash/freeze events on next launch, never exception bodies, recordings, chat text or full crash stacks.
 - **Automatic failure analysis** (off by default): when enabled, and only while foregrounded and connected to the local engine, sends redacted version, device/OS, error category, voice stage and exit events to your local model provider (model charges may apply; chat bodies, recordings, credentials and raw logs are excluded).
-- Boundaries: crash analysis waits until the app reopens and connects; it runs in a separate chat without switching your current chat or applying fixes (tap **View latest analysis conversation** to read). Disabling it, switching hosts or backgrounding stops new requests (sent data cannot be retracted).
+- Boundaries: crash analysis waits until the app reopens and connects; it runs in a separate chat without switching your current chat or applying fixes (tap **View latest report** to read). Disabling it, switching hosts or backgrounding stops new requests (sent data cannot be retracted).
 
 ### The keyboard covers the input
 
-After reproducing the issue, tap **Export recent keyboard geometry** under **This app's keyboard geometry**. It captures only the last 120 seconds of keyboard show/hide, height and avoid-area records for this app's main window (up to 64 entries), with no typed text and no system input-method logs. Share it with the AI or attach it alongside a diagnostics bundle.
+After reproducing the issue, tap **Read keyboard records** under **Keyboard diagnostics**. It captures only the last 120 seconds of keyboard show/hide, height and avoid-area records for this app's main window (up to 64 entries), with no typed text and no system input-method logs. Share it with the AI or attach it alongside a diagnostics bundle.
 
 ## The engine stops in the background, or notifications don't arrive
 

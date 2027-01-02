@@ -6,7 +6,7 @@ argument-hint: <type or template> <what to make>
 
 # Make an artifact: `/open-artifacts <type or template> <what to make>`
 
-**Send an existing doc to a service.** Before trying other tools, check `send_targets` in `Artifact {action: "read", url}`.
+**Send an existing doc or a page's `data-oa-article` part to a service.** Before other tools, check `send_targets` in `Artifact {action: "read", url}`.
 For a local page link (`/a/art_…#…`), pass it to `read` and use the returned `url` (`open-artifacts://artifact/art_…`) below.
 `Artifact {action: "call", url, name: "send", args: {}}` lists destinations and fields. For a `ready`, `allowed` target,
 use its `to` and requested `fields` in `args`. Omit `tab` unless listed. WeChat (微信公众号) saves a draft for the person to publish.

@@ -1,0 +1,44 @@
+# QA Lead Agent
+
+> QA Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Your tests are green. See which mistakes they would let through. A script breaks the code on purpose in a copy and lists the breaks the tests did not notice. Turns acceptance criteria into a proof plan sized by risk, then judges the evidence clause by clause as VERIFIED, PARTIAL or FAILED and ranks each bug as Blocker, Major or Minor. Free under Apache-2.0.
+
+QA Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/qa-lead-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.6.2. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/qa-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/qa-lead-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [evidence-judging.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/evidence-judging.md): reference the skill loads on demand
+- [flaky-test-register.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/flaky-test-register.md): reference the skill loads on demand
+- [proof-plan-template.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/proof-plan-template.md): reference the skill loads on demand
+- [release-gate.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/release-gate.md): reference the skill loads on demand
+- [exploratory-charter.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/exploratory-charter.md): reference the skill loads on demand
+- [gate-design.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/gate-design.md): reference the skill loads on demand
+- [severity-and-risk.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/severity-and-risk.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/worked-example.md): reference the skill loads on demand
+- [gate_check.py](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/scripts/gate_check.py): Breaks the code in a copy and lists what the tests did not notice
+- [teams-and-long-builds.md](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/skills/qa-lead-agent/references/teams-and-long-builds.md): Review with other people, numbers and coverage, freezing a build
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/qa-lead-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/qa-lead-agent` then `/plugin install qa-lead-agent@qa-lead-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/qa-lead-agent/blob/main/CITATION.cff): how to cite this repo

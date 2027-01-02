@@ -137,20 +137,22 @@ pictures inside the file. When your service wants plain HTML and each picture up
 | Field | Means |
 | --- | --- |
 | `title`, `digest`, `language` | the doc's title, its first words (up to 120 characters), its language |
-| `html` | the body, with inline styles only: no `<style>`, `class`, `id` or script |
+| `html` | the body, with inline styles only: no `<style>`, `class`, `id` or script (a page's keeps an `id` that its SVG refers to) |
 | `markdown` | with `article.markdown`: the same text as Markdown |
 | `videos` | with `article.videos`: the videos that go along |
 | `characters` | how many characters a reader sees |
 
 and the request has `pictures: [{name, key, path, mime, bytes, alt, w, h}]`. The HTML names a picture
-`<img src="oa-picture:p1">`: upload the file at `path`, then put its address there. The same picture has the same `key` on
+`<img src="oa-picture:p1">`: upload the file at `path`, then put its address there. In the article of a page, a picture can also be
+`<image href="oa-picture:p2">` in an inline SVG or `url(oa-picture:p3)` in a `style`, so replace every `oa-picture:` name. The same picture has the same `key` on
 every send, so a program that remembers addresses by it uploads nothing twice.
 
 `article.pictures.types` in your description says which types you take, of `image/png`, `image/jpeg`, `image/gif` and
-`image/webp`; `maxBytes` and `maxWidth` say how large. The doc's pictures are converted to fit. `article.links` is `keep`,
+`image/webp`; `maxBytes` and `maxWidth` say how large. The doc's pictures are converted to fit; a page with one that does not fit is not sent. `article.links` is `keep`,
 or `notes` for a service that takes links out: they become a numbered list at the end.
 
-Three more parts of `article` are for a place that has a style sheet of its own, such as a blog:
+Three more parts of `article` are for a place that has a style sheet of its own, such as a blog. They are for docs: a page
+keeps its styles and has no Markdown or videos.
 
 - **`look: "plain"`** gives the tags alone, without any `style`. The only classes and ids are a code block's
   `class="language-…"` and those of footnotes. `styled` is what you get when it is left out.

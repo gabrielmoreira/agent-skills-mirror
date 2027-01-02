@@ -1,0 +1,43 @@
+# Security Architect Agent
+
+> Security Architect Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Find out whether a customer can put himself on the paid plan. One read-only query for Supabase and Postgres with row level security shows what a signed-in customer or a stranger can do: set his own plan, credits or role, join any team, call a function that skips the rules, read tables, views and buckets that stand open, each with a draft repair in SQL. Then the first hour step by step, a threat model with testable requirements, ten design checks and a header check. Free under Apache-2.0.
+
+Security Architect Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/security-architect-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/security-architect-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [customer_powers.sql](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/scripts/customer_powers.sql): script the skill runs
+- [sample-app.sql](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/scripts/sample-app.sql): script the skill runs
+- [checklist.py](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/scripts/checklist.py): script the skill runs
+- [checks.json](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/scripts/checks.json): script the skill runs
+- [first-hour.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/first-hour.md): reference the skill loads on demand
+- [threat-model.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/threat-model.md): reference the skill loads on demand
+- [auth-design.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/auth-design.md): reference the skill loads on demand
+- [database-patterns.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/database-patterns.md): reference the skill loads on demand
+- [checklist-detail.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/checklist-detail.md): reference the skill loads on demand
+- [audit-methods.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/audit-methods.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/skills/security-architect-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/security-architect-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/security-architect-agent` then `/plugin install security-architect-agent@security-architect-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/security-architect-agent/blob/main/CITATION.cff): how to cite this repo

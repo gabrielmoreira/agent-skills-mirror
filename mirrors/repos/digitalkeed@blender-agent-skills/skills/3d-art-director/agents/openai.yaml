@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Art Director"
+  short_description: "Create and refine complete Blender product shots, stylized obj"
+  default_prompt: "Use $3d-art-director to create a composed Blender scene from my brief."

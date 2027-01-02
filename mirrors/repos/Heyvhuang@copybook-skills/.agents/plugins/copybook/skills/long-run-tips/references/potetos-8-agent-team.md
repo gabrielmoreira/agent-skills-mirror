@@ -49,7 +49,7 @@ This is how [@poteto](https://x.com/poteto/status/2138126085673914706) runs thei
 - **Shift left**: what poteto says [when an agent needs correcting](https://x.com/poteto/status/2134680206749352047). To do only this part, [turn repeat mistakes into lint rules](https://copybook.page/t/turn-repeat-agent-mistakes-into-lint-rules).
 - **9 shortcuts**: all in the free [pstack folder](https://github.com/cursor/plugins/tree/main/pstack). In Claude Code type `/pstack:reframe`, in Codex `$reframe`.
 
-You can send the five drawings in place of the prompt. On a copy of nanoid, a small open source library, Codex turned them into 8 agent files, 3 skills and an AGENTS.md, and 91 of 91 tests passed.
+You can send the five drawings in place of the prompt. On a copy of nanoid, a small open source library, Codex turned them into 8 agent files, 3 skills and an AGENTS.md, and 91 of 91 tests passed. The prompt alone works too: on the same library, Claude Code showed its plan and waited for our yes. Then it added three agents, the 3 skills and three checks on a branch and left main alone. All 114 tests passed, 23 of them new. It couldn't install pstack in our run, so it gave us the two lines to type.
 
 If you want one agent to split up a job and run the others, use the [Coordinator skill](https://copybook.page/t/coordinator-skill-for-claude-code-and-codex).
 

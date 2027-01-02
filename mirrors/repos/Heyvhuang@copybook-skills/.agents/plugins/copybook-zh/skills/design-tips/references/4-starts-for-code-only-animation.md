@@ -71,4 +71,4 @@ How to do the sound:
 
 ## Source
 
-From [Copybook](https://copybook.page/t/four-ways-to-make-a-code-only-animation): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2102805198838321649) on 23 Sep 2026, 589 saves as of 21 Oct 2026. Last check: works on GPT-6.2 Sol, 2 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/four-ways-to-make-a-code-only-animation): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2102805198838321649) on 23 Sep 2026, 589 saves as of 21 Oct 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code and Codex.

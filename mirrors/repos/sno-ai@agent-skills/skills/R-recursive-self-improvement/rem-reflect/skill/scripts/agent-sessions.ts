@@ -180,7 +180,7 @@ for row in db.execute("""SELECT id, type, time_created, data FROM session_messag
   } catch (error) { log.push(`opencode database ${database} read failed: ${String(error)}; sessions skipped`); return []; }
 }
 
-function opencodeBlocks(block: Record<string, unknown>): Record<string, unknown>[] {
+export function opencodeBlocks(block: Record<string, unknown>): Record<string, unknown>[] {
   if (block.type !== 'tool') return [block];
   const state = isObject(block.state) ? block.state : {};
   const call = { type: 'tool_use', id: block.id, name: block.name, input: state.input };

@@ -71,6 +71,22 @@ test('an unavailable own CLI publishes a persisted keep/unknown decision instead
   assert.match(labels[0].reason, /labeler-unavailable/);
 });
 
+test('a failed health check is asked once, and its reason is logged for every session it stops', () => {
+  const sessions = ['a', 'b'].map(id => ({ ...trace(1, [rec(2, 'user', 'do the task')]), session_id: id, trace_id: `${id}.v1` }));
+  const store = stored(sessions[0]);
+  writeFileSync(join(store, 'raw', 'b.v1.json'), JSON.stringify(sessions[1]));
+  let checks = 0;
+  const log: string[] = [];
+  const labels = [...labelHalf(store, 'run', 'codex', 'codex', sessions, {
+    preflight() { checks++; throw new BackendError('labeler-unavailable', 'exit 1: Free usage limit reached.'); },
+    spawn() { throw new Error('a CLI that failed its health check is not asked'); },
+  }, log).values()];
+  assert.equal(checks, 1);
+  assert.deepEqual(labels.map(label => [label.decision, label.reason]), [['keep', 'labeler-unavailable'], ['keep', 'labeler-unavailable']]);
+  assert.deepEqual(log.filter(line => line.includes('labeler_')).sort(),
+    ['a', 'b'].map(id => `${id}.v1: labeler-unavailable (exit 1: Free usage limit reached.); labeler_codex`));
+});
+
 test('invalid model output cannot authorize a drop', () => {
   const current = trace(1, [rec(2, 'user', 'do the task'), rec(3, 'assistant', 'answer')]);
   const store = stored(current);

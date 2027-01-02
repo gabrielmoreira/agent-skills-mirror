@@ -1,5 +1,33 @@
 # Changelog
 
+## v1.3.0-beta.2 (2027-01-02)
+- Fixed a startup crash when importing legacy settings containing Chinese or other multibyte characters. Saved prompts now survive the import intact.
+- Model refreshes preserve which models you enabled. Added StochEdge and lxmone.xyz as providers.
+- Added Automatio and Olostep MCP presets. MCP now handles browser sign-in callbacks, refreshes tools after sign-in and reports invalid server endpoints.
+- Scheduled tasks keep their local time across daylight saving changes. Search can find memories saved before the upgrade.
+- Word imports no longer duplicate text boxes or read tab stops as text. Feishu messages retain names and links. Telegram renders bold headings correctly and leaves mismatched table rows as text.
+
+- 修复导入旧版设置时，中文等多字节字符可能导致应用启动崩溃的问题。已保存的提示词会完整保留。
+- 刷新模型列表时保留每个模型的启用状态。新增 StochEdge 和 lxmone.xyz 服务商。
+- 新增 Automatio 和 Olostep MCP 预设。MCP 现在可以接收浏览器登录回调，登录后刷新工具列表，并提示无效的服务地址。
+- 切换夏令时后，定时任务仍按设定的当地时间执行。修复升级前保存的记忆无法搜索的问题。
+- 导入 Word 时不再重复提取文本框内容或误读制表位。飞书消息保留人名和链接。Telegram 正确显示加粗标题，表头与分隔行列数不一致时保留原文。
+
+## v1.3.0-beta.1 (2027-01-01)
+- This is the first public beta of the NSH desktop app. Chat, ACP agents, browser tools and scheduled tasks now run on a native Rust core. Back up your DeepChat data before upgrading from Electron 1.2.x. Mac users need macOS 14 or later.
+- Scheduled tasks can send summaries or full results to paired Telegram, Feishu/Lark, Discord and Weixin iLink chats. If iLink has no saved login token, scan the QR code again.
+- Added QuickSilver Pro for chat and a VDClip MCP preset for turning long videos into captioned clips. Both are off by default. Creating clips uses VDClip credits.
+- Fixed a timing issue that could drop an answer or dismissal just as an agent's question appeared.
+- Fixed document extraction so Word and Excel preserve `&`, `<` and `>`, Excel cells stay in the right columns and bold HTML text no longer starts a new line.
+- Telegram now preserves `C#` in headings and renders tables with a trailing pipe even when the opening pipe is omitted.
+
+- 首次公开发布 NSH 桌面测试版。对话、ACP 智能体、浏览器工具和定时任务现由 Rust 原生核心驱动。从 Electron 1.2.x 升级前，请先备份 DeepChat 数据。Mac 需要 macOS 14 或更高版本。
+- 定时任务可向已配对的 Telegram、飞书/Lark、Discord 和微信 iLink 会话发送摘要或全文。iLink 账户如未保存登录凭据，请重新扫码登录。
+- 新增 QuickSilver Pro 聊天服务商和 VDClip MCP 预设，均默认关闭。VDClip 可将长视频剪成带字幕的短片，生成短片会消耗账户额度。
+- 修复智能体提问刚出现时，立即回答或关闭问题偶尔不生效的问题。
+- 修复文档提取问题。Word 和 Excel 会保留 `&`、`<` 和 `>`，Excel 单元格不再错列，HTML 加粗文本不再意外换行。
+- 修复 Telegram 消息排版，标题中的 `C#` 会完整保留，表格行只有结尾竖线时也能正确显示。
+
 ## v1.3.0-beta.0 (2026-12-28)
 - Moved the desktop app to NSH and the native Rust runtime. This beta includes chat, ACP agents, browser tools and scheduled tasks.
 - Added native messaging for Feishu/Lark, Discord, QQ Bot and Weixin iLink. Sign in again if an existing iLink account has no saved login token.

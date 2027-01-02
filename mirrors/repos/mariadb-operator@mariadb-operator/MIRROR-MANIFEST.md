@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `mariadb-operator/mariadb-operator` — 26 default patterns, 0 followed patterns, 6 file(s) materialized.
+Mirror of `mariadb-operator/mariadb-operator` — 26 default patterns, 0 followed patterns, 7 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `mariadb-operator/mariadb-operator` — 26 default patterns, 0 followe
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 0 |
-| Files         | 6 |
+| Files         | 7 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -60,11 +60,12 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | # | S | File |
 |---|---|------|
 | 1 | ✓ | [`.agents/skills/mariadb-operator-comment/SKILL.md`](.agents/skills/mariadb-operator-comment/SKILL.md) |
-| 2 | ✓ | [`.agents/skills/mariadb-operator-pr-review/SKILL.md`](.agents/skills/mariadb-operator-pr-review/SKILL.md) |
-| 3 | ✓ | [`.agents/skills/mariadb-operator-release-notes/SKILL.md`](.agents/skills/mariadb-operator-release-notes/SKILL.md) |
-| 4 | ✓ | [`.agents/skills/mariadb-operator-test/SKILL.md`](.agents/skills/mariadb-operator-test/SKILL.md) |
-| 5 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 6 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
+| 2 | ✓ | [`.agents/skills/mariadb-operator-pr-ranking/SKILL.md`](.agents/skills/mariadb-operator-pr-ranking/SKILL.md) |
+| 3 | ✓ | [`.agents/skills/mariadb-operator-pr-review/SKILL.md`](.agents/skills/mariadb-operator-pr-review/SKILL.md) |
+| 4 | ✓ | [`.agents/skills/mariadb-operator-release-notes/SKILL.md`](.agents/skills/mariadb-operator-release-notes/SKILL.md) |
+| 5 | ✓ | [`.agents/skills/mariadb-operator-test/SKILL.md`](.agents/skills/mariadb-operator-test/SKILL.md) |
+| 6 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 7 | ✓ | [`CLAUDE.md`](CLAUDE.md) |
 
 ---
 

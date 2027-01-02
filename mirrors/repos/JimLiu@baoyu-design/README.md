@@ -62,7 +62,7 @@ adapters. Apps not written in JavaScript use the stdio bridge (`open-artifacts h
 | **Data** | Live dashboards and reports from uploads, MCP queries and calculations. Trace a number, search the page, link to a chart, follow a teammate or edit a draft. | `db/dash/meta.json` | PDF, HTML, JSON | [Guide](docs/types/data.md) · [SKILL](artifact-types/data/SKILL.md) |
 | **Docs** | A living document in tabs: headings, lists, tables, charts, diagrams, pictures, dates, mentions and dropdowns; decks, boards and dashboards shown live in the page; suggested edits to accept or reject, comments, a version history per tab; imports Markdown, Word and PDF | `doc/doc.json` | Markdown, plain text, Word, PDF, HTML; [sent](docs/send.md) to WeChat drafts, Feishu, Google Docs or your blog | [Guide](docs/types/docs.md) · [SKILL](artifact-types/docs/SKILL.md) |
 | **Motion** | Animated films and software demos that follow the action across scenes. Add narration, sound effects, captions and frame comments, or adjust scene timing. Recording and alternate cuts are optional. | `db/film/meta.json` | MP4 and GIF, optionally MOV, HTML and ZIP | [Guide](docs/types/motion.md) · [SKILL](artifact-types/motion/SKILL.md) |
-| **Page** | A free HTML page the agent writes whole (a widget, tool, mini game or explainer page), or a web page translated or rebuilt from its URL with its own pictures, styles and scripts; it gets the runtime capabilities it declares (a shared database, uploads, comments, live messages, a model you pick, your connectors' tools); publishes to a self-hosted Node or Cloudflare site | `index.html` | PDF, Markdown | [Guide](docs/types/page.md) · [SKILL](artifact-types/page/SKILL.md) |
+| **Page** | A free HTML page the agent writes whole (a widget, tool, mini game or explainer page), or a web page translated or rebuilt from its URL with its own pictures, styles and scripts; it gets the runtime capabilities it declares (a shared database, uploads, comments, live messages, a model you pick, your connectors' tools); publishes to a self-hosted Node or Cloudflare site | `index.html` | PDF, Markdown; a marked part to [WeChat drafts](docs/send.md#send-a-page) | [Guide](docs/types/page.md) · [SKILL](artifact-types/page/SKILL.md) |
 
 Each type folder is a self-contained skill: `SKILL.md` tells the agent how to write it, `reference/` documents the
 file format, `artifact-type.json` describes it to hosts, and `scripts/` (built) holds the CLI and editors.
@@ -283,7 +283,8 @@ node scripts/build-wasm.mjs   # needs cargo + wasm32-unknown-unknown, wasm-bindg
 JavaScript with type declarations), `@openartifactsai/cli` (the `open-artifacts` command with the daemon vendored),
 `dsh-open-artifacts`, `pi-open-artifacts`, `omp-open-artifacts` and `opencode-open-artifacts`. To release:
 
-1. Raise the versions (every package and plugin manifest shares one version).
+1. Raise the version with `node scripts/bump-version.mjs x.y.z` (every package, plugin manifest and built-in type
+   shares one).
 2. Run `node scripts/changelog.mjs` for the commits since the last tag, and add a `## [x.y.z] - date` entry at the top
    of [CHANGELOG.md](CHANGELOG.md) that says what changed for people using it (Added / Changed / Fixed), plus its
    compare link at the bottom.
@@ -309,11 +310,11 @@ was installed by them updates onto it: `node scripts/build-npm.mjs --legacy` sta
 them, and `node scripts/publish-npm.mjs --deprecate-legacy` then marks the old names deprecated (see
 [Build, test and release](docs/references/build-test-release.md#releasing)).
 
-Open Artifacts Desktop uses the same version, with separate `desktop-v<version>` tags. Its [Desktop release workflow](.github/workflows/desktop-release.yml)
+Open Artifacts Desktop shares the version numbers, with separate `desktop-v<version>` tags, and is released only when the app itself changed. Its [Desktop release workflow](.github/workflows/desktop-release.yml)
 signs the macOS app with Developer ID, notarizes it and publishes ZIP / DMG assets and update metadata to GitHub, with
 a Windows x64 installer and portable ZIP (not code signed yet) in the same release. The signed macOS Apple Silicon app
-checks GitHub for desktop updates by default; a button beside Settings in the sidebar offers download with progress
-and restart to install, and the update brings the matching local service with it. Automatic download is optional. Open
+checks for updates by default and offers [one update](docs/settings.md#updates-in-desktop) that downloads only what changed:
+the service and the built-in types, the app's own code, or the whole app when nothing smaller will do. Automatic download is optional. Open
 Artifact Desktop 0.19.x updates to it in place and keeps its settings, sign-ins, installed artifact apps and
 `open-artifact://` links.
 See [desktop release setup](apps/desktop/RELEASING.md).

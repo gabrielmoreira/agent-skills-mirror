@@ -30,8 +30,10 @@ The frontend you just shipped? Old model. Redo it with Opus 5.6 and this line.
 
 It isn't free: Anthropic measured about 15 to 40 percent more output tokens, and requests take considerably longer. On a one-page bakery site we ran it three times with the line and three without: a blind AI judge picked the page with the line in all three pairs, and it took about two thirds more output tokens and time.
 
+Asking for up to 100 rounds didn't beat it. We ran each once on a swim school's pricing page: with 100 rounds allowed, Opus stopped after 6, with a page no better than the plain ask gave. This one line got swimmers in caps and goggles, and a pool that gets deeper with each plan.
+
 The guide is written for apps that call the API and says you don't need to add its prompts to Claude Code itself. So keep the line out of your CLAUDE.md and add it to a single request when a page or graphic comes back too plain.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/make-visuals-look-better-on-opus-5-6): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2135113075057741924) on 21 Dec 2026, 1.1K saves as of 22 Dec 2026. Last check: works on Opus 5.6, 23 Dec 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/make-visuals-look-better-on-opus-5-6): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2135113075057741924) on 21 Dec 2026, 1.1K saves as of 22 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code.

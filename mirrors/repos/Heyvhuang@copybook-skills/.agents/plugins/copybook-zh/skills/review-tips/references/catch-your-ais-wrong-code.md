@@ -56,6 +56,8 @@ Our first lesson on this goal took Claude Code 3 minutes to make. It teaches one
 - **To start a lesson**: open your lessons folder, then type `/teach` in Claude Code or `$teach` in Codex, and your goal.
 - **Tomorrow**: open the same folder, say what you got wrong and ask for the next lesson with `/teach` or `$teach`. Its notes on you are kept there.
 
+The original text is in an image for prompts 2 to 5.
+
 ## Source
 
-From [Copybook](https://copybook.page/t/learn-to-tell-when-your-ais-code-is-wrong), published on 31 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/learn-to-tell-when-your-ais-code-is-wrong): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2138711788162003310) on 31 Dec 2026, 47 saves as of 1 Jan 2027. For Claude Code and Codex.

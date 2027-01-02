@@ -88,6 +88,11 @@ read `reference/design.md`. The short form:
   cannot-save states.
 - Quiet by default: one bold idea at most, and only where the request calls for it.
 
+## Send part of it to WeChat
+
+A page can go to the drafts of the person's WeChat Official Account as an article, animated SVG included, when exactly
+one element of `index.html` has `data-oa-article`. Read `reference/article.md` before writing such a page.
+
 ## Generated media
 
 When the page needs a picture, a spoken line, music, a sound or a clip and the status above lists that kind, make it
@@ -225,6 +230,7 @@ without passwords, card numbers or keys.
 | `reference/from-a-page.md` | carrying over a web page the person gives |
 | `reference/capabilities.md` | using a capability, `hot` or generated media (types: `reference/capabilities.d.ts`) |
 | `reference/checking.md` | a check beyond one picture |
+| `reference/article.md` | an article for a WeChat Official Account, or sending a page there |
 | `reference/diagrams.md` | drawing a flow, an architecture or a comparison in the page |
 | `reference/charts.md` | a chart or a number tile |
 | `reference/links-and-boards.md` | views a link can open (`#name`), a page that works with a whiteboard, a thumbnail |

@@ -22,7 +22,7 @@ Open Artifacts 内置了 **9 种 Artifact 类型**。每种类型都包含一套
 | `data` | [Data 数据看板](types/data.zh-CN.md) | 实时看板、KPI 记分卡、可独立嵌入的交互图表、周期报告与滚动叙事 | 实时文档库（`db/dash/meta.json`） | CSV、TSV、JSON、文本、Excel（经 Agent 转换）、实时 MCP 连接器 | PDF、HTML、JSON（及 `.zip` 归档） | 支持 |
 | `docs` | [Docs 协作文档](types/docs.zh-CN.md) | 方案、规格说明、计划书、报告、手册、备忘录、会议纪要 | 多标签页块/字符库（`doc/doc.json`） | Markdown、纯文本、Word（`.docx`）、PDF | Markdown、纯文本、Word（`.docx`）、PDF、HTML（及 `.zip` 归档）；在站点或分享的副本里可以 **Copy HTML**；可[发到](send.zh-CN.md)公众号草稿箱、飞书、Google Docs 或你的博客 | 否 |
 | `motion` | [Motion 短动画](types/motion.zh-CN.md) | 动画故事、跨场景软件演示、发布短片、科普动画、片头片尾和 GIF | 实时文档库（`db/film/meta.json`） | 图片、字体、旁白、音效、视频、影片源码 ZIP，可选录屏和相机录制 | MP4、GIF，可选 MOV、独立 HTML 和含 SRT 字幕的源码 ZIP | 支持 |
-| `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单；按网址翻译、复刻或保存副本的网页 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接）；在本机按网址镜像的网页（`capture`） | —（可发布到 Node 或 Cloudflare 站点） | 否 |
+| `page` | [Page 自由页面](types/page.zh-CN.md) | 其他类型都不合适的小型交互页面：小部件、小工具、计算器、小游戏、解释页、投票和清单；按网址翻译、复刻或保存副本的网页 | 文件夹本身（`index.html`，能力声明在 `.artifact.json`） | 页面要加载的任意文件；claude.ai 上分享的网页（用它的链接）；在本机按网址镜像的网页（`capture`） | [文章部分](send.zh-CN.md#发一张页面)可发到公众号草稿箱（可发布到 Node 或 Cloudflare 站点） | 否 |
 
 `page` 没有自己声明导出格式时，也能存成 PDF（用打印对话框）或 Markdown。
 

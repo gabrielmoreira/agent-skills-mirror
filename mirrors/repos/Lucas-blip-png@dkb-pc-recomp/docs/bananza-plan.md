@@ -186,10 +186,20 @@ the audio output device (#762) and AMD's GPU resets (#776). Since then: the 56 R
 Reflex 2 Frame Warp (#746) and AArch64 Linux (#777). 0.7.2 was prepared and never published; 0.7.3 carries it, with
 frame rate limits above 120 (#813), a dead zone per stick (#809) and more setup workers (#811).
 
+## 0.7.4 (1 January 2027)
+
+A patch on 0.7.3, whose sound restart closed the game after about 20 minutes with RenHDrum (#821): also the visibility
+list's 256 entries (#818), the inline fused multiply-add of a build without AVX2 (#842), triggers that follow DK's
+animations (#834), the HUD's meter, consumables, whistle and opacity (#704), stereoscopic 3D (#816), mods' own modules
+behind `mod_code` (#836), the wardrobe's ambient occlusion and list strips (#825, #830), the real-time step by default
+(#859: a late frame no longer locks the game to 30 fps), repeated file reads on a PC out of memory (#851), slices
+waited for on Intel (#814), RenHDrum 0.9.1 (#854)
+and a shipped list of pipelines that setup prepares (#861).
+
 ## 0.8.0
 
 The open crashes (#126, #642, #573, #707) from the players' recordings, the AMD particles (#524, #571), the #450 haze
-from the reporter's constant blocks, the dynamic HUD (#704), RomFS reads that wait on a short system (#706: read ahead
+from the reporter's constant blocks, RomFS reads that wait on a short system (#706: read ahead
 off the game's thread, or keep the small files it rereads in memory) and the next Metal steps (#151).
 
 ## Later

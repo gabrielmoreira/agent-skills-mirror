@@ -299,7 +299,7 @@ Bridges that output a ViGEm DualShock 4 (ProCon2Windows, connectyourpro as teste
 
 ## Detailed haptics (RenHDrum, Windows and Linux)
 
-The setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s library (v0.7.2, pinned by SHA-256, MIT OR
+The setup downloads [RenHDrum](https://github.com/trzz1214/RenHDrum)'s library (v0.9.1, pinned by SHA-256, MIT OR
 Apache-2.0, with its license files) next to the game: `renhdrum.dll` on Windows, `librenhdrum.so` on Linux. With it the
 game's HD vibration plays on a DualSense (USB or Bluetooth), a Switch Pro Controller and an Xbox pad instead of the
 two-motor rumble. It is off by
@@ -313,8 +313,11 @@ does (#802): L2 vibrates while he rolls; R2 pulses while he digs a chunk out, pu
 while he aims it, kicks when he throws it and knocks when the ground is too hard to dig. `trigger_effect_left` and
 `trigger_effect_right` (`DKB_TRIGGER_EFFECT_LEFT`, `DKB_TRIGGER_EFFECT_RIGHT`, F1 > Controls, "L2 / R2 trigger effects
 (DualSense)", `0..100`, default `70`, live) set the strength of each; `0` leaves that trigger to the rumble. The
-triggers let go in the pause menu and on the map. Details and the
-log lines are in [dkb-testing.md](dkb-testing.md#detailed-haptics-with-renhdrum-optional).
+triggers let go in the pause menu and on the map.
+
+Global `renhdrum_trigger_strength` (0..125, default 100) scales the action strengths once; `renhdrum_trigger_sensitivity` (0 low, 1 normal, 2 high) changes response live. Zero global strength releases trigger force. The game action settings take effect before global scaling.
+
+Details and the log lines are in [dkb-testing.md](dkb-testing.md#detailed-haptics-with-renhdrum-optional).
 
 On Linux a DualSense or Switch Pro Controller must be readable as a `/dev/hidraw*` device: install your
 distribution's `steam-devices` package (Steam's udev rules) and reconnect the pad; without it the log says

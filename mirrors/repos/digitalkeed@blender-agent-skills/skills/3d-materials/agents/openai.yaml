@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Materials"
+  short_description: "Develop and troubleshoot Blender materials, UVs and procedural"
+  default_prompt: "Use $3d-materials to develop believable materials for my Blender scene."

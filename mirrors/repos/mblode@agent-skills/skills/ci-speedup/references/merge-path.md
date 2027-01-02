@@ -117,13 +117,13 @@ set -euo pipefail
 git fetch --quiet origin main
 git merge --no-edit origin/main && exit 0
 conflicts=$(git diff --name-only --diff-filter=U)
-if printf '%s\n' "$conflicts" | grep -qvE '^(src/generated/|pnpm-lock\.yaml$)'; then
+if printf '%s\n' "$conflicts" | grep -qvE '^(src/generated/|bun\.lock$)'; then
   git merge --abort; exit 3                     # source conflict: not ours to heal
 fi
 printf '%s\n' "$conflicts" | xargs git checkout --theirs --
-pnpm install --lockfile-only && pnpm codegen
+bun install --lockfile-only && bun run codegen
 git add -- $conflicts src/generated
-pnpm typecheck && git commit --no-edit
+bun run typecheck && git commit --no-edit
 ```
 
 **Repair and re-queue bounds.** A bot that repairs ejected PRs and re-queues them stops at 2 attempts per head and 5 per PR, counted from marker comments it leaves on the PR, so state survives restarts. It honours an opt-out label and acts only on same-repo branches. GitHub re-queues through auto-merge only after the new head passes its own checks.
@@ -131,9 +131,9 @@ pnpm typecheck && git commit --no-edit
 **Scan ready PRs on each main push.** `git merge-tree` finds conflicts without a checkout (git 2.38 or later):
 
 ```bash
+git fetch --quiet origin main
 gh pr list --state open --json number,headRefName,isDraft,isCrossRepository --jq \
   '.[] | select((.isDraft or .isCrossRepository) | not) | "\(.number) \(.headRefName)"' |
-git fetch --quiet origin main
 while read -r n ref; do
   git fetch --quiet origin "$ref"
   out=$(git merge-tree --write-tree --name-only --no-messages origin/main FETCH_HEAD) && continue

@@ -35,9 +35,8 @@ Only sm_121 changed in these [base records](../../../zig/src/core/contract/measu
 
 ## BF16 prompt projections
 
-The four-entry image was compiled on Linux arm64 with nvcc 13.0.88 from the CUDA sources of this change.
-Folding three comments after the first receipt changed the source hash below but not the fatbin's.
-The table records compiler output. It does not
+The five-entry image was compiled on Linux arm64 with nvcc 13.0.88 from the CUDA sources of this change,
+which add `tf_q4wide_hc_norm` (`q4wide_hc.cuh`) to it. The table records compiler output. It does not
 establish device execution or performance.
 
 ```bash
@@ -56,15 +55,40 @@ cuobjdump -sass dense.fatbin
 | `tf_q4wide_bf16_64` | 248 | 50,176 | 49,152 | 256 | 0 | 0/0 |
 | `tf_q4wide_bf16_32` | 179 | 25,600 | 24,576 | 128 | 0 | 0/0 |
 | `tf_q4wide_bf16_tiny` | 36 | 0 | 0 | 128 | 0 | 0/0 |
+| `tf_q4wide_hc_norm` | 40 | 1,284 | 260 | 256 | 0 | 0/0 |
 | `tf_q4wide_dense` | 255 | 50,176 | 49,152 | 256 | 8 | 4/4 |
 
-The contract cubin reader confirms all four register counts, shared sizes and launch bounds.
+The contract cubin reader confirms all five register counts, shared sizes and launch bounds.
 Only the generic kernel contains an STL and LDL in this image. The raw counts include 1,024
 reserved bytes for kernels with a shared allocation. The SHA-256 values below identify this
 single-target build with the kernels directory mounted at `/kernels`.
 
-- `q4wide_dense.cu` — `3c440bd5d892ad17a32f307627e58652c3bb548c27f0c31047a64ce6ee1a3e6a`
-- `dense.fatbin` — `1d8c35c8e4c6c31d6cc6da78d8d5731f6e5105c4ea223db4367dd3e6f3d6581d`
+- `q4wide_dense.cu` — `84786019b538fe1158c13517870a97188afc0d5337ec471959970428f4a06d95`
+- `q4wide_hc.cuh` — `b3a23b7b45adf691d49f01b22a6e685a4a38d76ee7f680db5d6dacc667720253`
+- `dense.fatbin` — `dfacd12557f4334c98d2c6e97a8f047791b7076ba986d96c11144284f5ec4286`
+
+The image is byte-identical to main's `1a1d15934c`, built before `tf_q4wide_hc_norm`'s body became a template.
+
+### sm_121 device contract for `tf_q4wide_hc_norm` at `52c035b83d`
+
+Source commit `52c035b83d31`, on main `1a1d15934c`. The commit that adds this section changes only this file.
+The test binary was built with `zig build -Dnvcc=/usr/local/cuda/bin/nvcc -Dsm=121 -Doptimize=<mode>` (nvcc 13.0.88)
+and ran `tf-cuda-test kernel-contract q4wide qwen4_prompt_state` on a GB10 (sm_121). It printed these lines in
+ReleaseSafe, and ReleaseFast printed the same lines:
+
+```text
+PASS sums q4wide_dense tf_q4wide_hc_norm (native rounding): within its bound at k 1; fp16 sums would miss 0x, bf16 0.5x (each stress output is pinned to the one bf16 value fp32 sums give)
+PASS sums q4wide_dense tf_q4wide_hc_norm (hf rounding): within its bound at k 1; fp16 sums would miss 0x, bf16 0.5x (each stress output is pinned to the one bf16 value fp32 sums give)
+CONTROL control: tf_q4wide_hc_norm with eps 1e-2: red at shapes, as planted
+CONTROL control: tf_q4wide_hc_norm skips the last row: red at shapes, as planted
+FAIL sums control: tf_q4wide_hc_norm summing its squares in bf16: output leaves its signed pointwise interval
+CONTROL control: tf_q4wide_hc_norm summing its squares in bf16: red at sums, as planted
+PASS limits live q4wide_dense tf_q4wide_hc_norm: 256 threads launched, the driver allows 256; 40 registers, 260 + 0 shared bytes (recorded 40, 260)
+(filtered) SUMMARY 37 kernels: 37 pass gates 1-4, 0 fail, 0 known findings; 18 controls: 18 red as planted, 0 missed; 0 limit problems
+```
+
+Gates 1 to 3 pass for both rounding modes. The two shapes controls fail at byte 278,528 (eps) and byte 262,144
+(last row) of the 17-row case.
 
 ## Prompt GDN
 

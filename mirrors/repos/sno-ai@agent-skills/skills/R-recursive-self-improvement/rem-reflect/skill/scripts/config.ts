@@ -36,7 +36,7 @@ export const reflectionFiles = {
   proposal: 'proposal.json', skillMd: 'SKILL.md', patch: 'patch.json', purpose: 'PURPOSE.md',
   report: 'REPORT.md', runLog: 'run.log', localWriter: 'ledger/local-writer.jsonl',
 };
-export const commands = ['run', 'accept', 'reject', 'tbd', 'recall', 'lesson', 'status', 'install-hooks'];
+export const commands = ['run', 'keep-records', 'accept', 'reject', 'tbd', 'recall', 'lesson', 'status', 'install-hooks'];
 export const messages = {
   later: 'command not implemented',
   redacted: '[REDACTED]',

@@ -6,7 +6,7 @@ A photo of your desk becomes a 3D game in your browser: you're one inch tall, an
 
 1. Copy the prompt and take a photo of your desk.
 2. On your computer, send the prompt and your desk photo to Claude Code or Codex.
-3. You get: Your desk as a 3D game in your browser, with the camera low behind a tiny you.
+3. You get: Your desk as a 3D game in your browser, with keys that type and 10 coins to climb for.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
 
@@ -21,13 +21,9 @@ The user chose this tip. The steps above are written for a person; do them for t
 ```text
 This is my desk. Make me one inch tall and let me run around on it, in 3D, in my browser. Keep the camera low and right behind me.
 
-Everything stays where it is in the photo and looks just as real. Keep comparing yours with the photo until I'd recognize my own desk.
-```
+Everything stays where it is in the photo and looks just as real. When I land on a key, it sinks and types on the screen. Hide 10 coins where I have to climb to reach them.
 
-## Prompt: keys that type
-
-```text
-Make every key sink and click when I step on it, and type what I walk on.
+Keep comparing yours with the photo until I'd recognize my own desk.
 ```
 
 ## Prompt: a mouse to drive
@@ -36,26 +32,20 @@ Make every key sink and click when I step on it, and type what I walk on.
 Let me ride the mouse like a car.
 ```
 
-## Prompt: coins to find
-
-```text
-Hide 10 coins around the desk where I have to climb to reach them.
-```
-
 ## Background
 
 Your desk is already a video game level. Take a photo of it and send it with this prompt.
 
-On top is the photo, a free one from WordPress.org. Below is the game Codex made from it in about 15 minutes, from this one prompt. In play the camera sits a little lower and closer than in this picture.
+On top is the photo, a free one from WordPress.org. Below is the game Codex made from it in about 15 minutes, from a shorter prompt without the typing and the coins. In play the camera sits a little lower and closer than in this picture.
 
-You run with W A S D, drag to look around, jump with Space and sprint with Shift. One jump puts you on the keyboard, and you can run across the keys. There's nothing to win until you hide some coins.
+You run with W A S D, drag to look around, jump with Space and sprint with Shift. One jump puts you on the keyboard, and every key you land on types. In our run with Opus 5.6, the coins sat in places like the top of a candle and the edge of the plant pot.
 
 The screen is the photo itself. What a photo can't show, like the backs of things, your AI makes up.
 
-Watch out for the candles. They won't hurt you, but they will stop you.
+Watch out for the candles. They won't hurt you, but you may have to climb one.
 
-Once you can run around, send these one at a time.
+Once you can run around, send this.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/run-around-your-own-desk-one-inch-tall): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2137201859295101130) on 27 Dec 2026. Last check: works on GPT-6.3 Astra, 26 Dec 2026.
+From [Copybook](https://copybook.page/t/run-around-your-own-desk-one-inch-tall): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2137201859295101130) on 27 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

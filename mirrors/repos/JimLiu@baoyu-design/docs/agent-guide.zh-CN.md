@@ -14,7 +14,7 @@
 | --- | --- |
 | 明确输入 `/open-artifacts <类型或模板> ...` 或指定了类型（“画到白板上”“做成幻灯片”） | 创建对应类型的 **Open Artifacts**，或用对应的模板来做。第一个词是类型的 id（`slides`）、本机模板的 id（`my-template`）或市场里的模板（`translate@open-artifacts`），要整个照用。 |
 | 用户会仔细审阅、保留、自行编辑、评论、分享或展示的成果（PPT、UI 原型/多方案对比、设计系统、头脑风暴/流程图、电子表格/预算、数据看板、长篇协作文档、宣传/科普动画） | 创建最匹配类型的 **Open Artifacts**（哪怕对方最终会从页面导出 PDF/PPTX/Word/MP4）。 |
-| 把已有文档发到某个服务（如“帮我配一张图，然后发到微信公众号”） | 先看 `Artifact {action: "read", url}` 返回的 `send_targets`。有匹配目标就优先用 [`send`](#把文档发到别的服务send)，公众号只存草稿。 |
+| 把已有文档或页面的文章部分发到某个服务（如“帮我配一张图，然后发到微信公众号”） | 先看 `Artifact {action: "read", url}` 返回的 `send_targets`。有匹配目标就优先用 [`send`](#把文档发到别的服务send)，公众号只存草稿。 |
 | 看完即走的一次性回答、总结、问答或简单内联示意 | 直接在**对话中回复**。 |
 | 用户明确点名要某种原始文件格式（“给我一个 `.pptx` 文件”“导一份 `.csv`”）、要求就地修改已有文件（“改下这个 `.docx` 的错别字”），或要求写进代码库的源代码 | 生成或修改**普通文件**。 |
 
@@ -257,7 +257,7 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
 
 ### 把文档发到别的服务（`send`）
 
-这台电脑上的文档有一个由 daemon 回答的 `send` 动作：把文档放进微信公众号的草稿箱、飞书、Google Docs 或用户的博客，或者交给用户自己的程序
+这台电脑上的文档和有文章部分的页面有一个由 daemon 回答的 `send` 动作：把文档放进微信公众号的草稿箱、飞书、Google Docs 或用户的博客，或者交给用户自己的程序
 （见[发送文档](send.zh-CN.md)）。这些去处叫**发送目标**，由用户设置。只有用户要求时才发送。
 
 先用 `Artifact {action: "read", url}` 读本地文档，可以直接传入 `http://127.0.0.1:4800/a/art_…#…` 这样的本机页面链接。
@@ -288,10 +288,14 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
    - 不写标题就用文档的标题，不写摘要就用正文开头。替换上次那篇时，其他没写的字段保持上次的内容。带 `default: true`
      的字段不写就是打开，要关就写 `false`：公众号的 `comments`（留言）就是这样。
    - 没返回 `tabs` 时省略 `tab`。有多个标签页时，填返回的 id 或名字，默认发第一个。要发整篇文档就填 `"all"`。
-   - 图片字段填 `blob/<id>`（文档的上传）或绝对路径。
+   - 图片字段填 `blob/<id>`（文档的上传）、`file/<路径>`（页面文件夹里的文件）或绝对路径。
    - `mode: "new"`：本来会替换上次那篇（包括用户在那边手动改过的地方）时，改为新建一篇。用户可能在那边改过时，先问要哪一种。
 3. 返回 `{to, label, state, url?, notes?}`。`notes` 是没带过去的内容：连同 `url` 一起告诉用户。超过 20 秒的发送返回 `{task, pending: true}`，
    结果稍后以 `[Artifact task finished]` 消息送到。
+
+**页面**也这样发，条件是 `index.html` 里恰好有一个元素带 `data-oa-article`：这时 `send_targets` 会列出能收它的目标。发送前先调用
+`article`，把它报的错误改掉（见 page 类型的 `reference/article.md` 和[文章部分](types/page.zh-CN.md#文章部分articleexport)）。`pictures` 里还会有
+`file/<路径>`，指页面文件夹里的文件，`cover` 也可以这样填。带动效的 SVG 发到公众号以后，`notes` 会写明草稿里少了哪些动画，或者没能读回来核对：要告诉用户。
 
 失败时返回 `{error: {code, message, fix?, data?}}`。把 `message` 和 `fix` 转告用户：要在微信加白名单的 IP（`ip_not_allowed`）、需要登录
 （`needs_sign_in`）、标题太长（`too_large`，`data.limit` 是上限）。`remote_changed` 表示有人在那边改过（博客上也可能只是发布了它）：先问用户，再用 `force: true` 重发。
@@ -311,7 +315,8 @@ it, not from your own tool)`。还没有作品、只读类型时，标题是
 - **大作品文件清单分页**：`Artifact {action: "read", url}`（以及带 `path` 读取文件夹）每页最多返回 400 个文件，并附带 `total_files`。还有更多文件时会返回 `next_cursor`，传入 `cursor`（及可选 `limit`，上限 400）即可继续翻页。
 - **带上版本校验（`if_match` / revision）**：
   - `Artifact {action: "publish", url, files, if_match}`：传入上次读取得到的各文件 `sha256`。
-  - `ArtifactData` 对已有文档执行 `set` / `delete` 时传入 `if_match: "<sha256>"`。
+  - `ArtifactData` 对已有文档执行 `set` / `delete` 时传入 `if_match: "<sha256>"`（或 `"*"`，不管现在是什么都替换）。`update` 和 `str_replace` 不用带：它们改的是文档现在的字段。
+- **大量记录**：`ArtifactData` 的 `batch`（最多 500 条写入）要么整批写入，要么一条也不写，所以不会有“失败的那几条”：被拒绝时会说明哪里不对，什么也没写。带上 `out_file`，每条写入的结果行写进那个 JSON 文件，回答只有 `{written, ops}`（写了几条、各是哪种）。`list` 或 `query` 带 `limit: 0` 只回答 `total`，不带文档，用来核对写进去多少条就够了。
   - `sheets` / `docs` 执行 `update` 时传入当前版本号（`base` / `ifRev`）。
   - 遇到冲突（`conflict`）时，重新读取最新版本、合并修改后再写。冲突结果里的 `executionStatus: "not_executed"` 表示什么都没写。
 - **限定工作区的应用**：有些应用用 `OPEN_ARTIFACTS_WORKSPACE_FOLDERS_ONLY=1` 启动 daemon。在那里，工作区外的目录或文件路径（动作的 `file` / `out`，ArtifactData 的 `file_path` / `out_file`）回答 `not_granted`；改用工作区里的路径。
@@ -470,6 +475,7 @@ open-artifacts types from-skill <文件夹> --base docs --id <id>             # 
 open-artifacts types check <id|文件夹> [--for-share]                      # 有错误时退出码为 1
 open-artifacts types list                                                 # scope、source、version、uid、dir
 open-artifacts types pack <id|文件夹> [--out <文件|文件夹>]               # 写出 <id>-<version>.zip，交给别人
+open-artifacts --sandbox <目录> [--types <目录>] daemon run | <命令> …    # 在 <目录> 里起一个独立实例，试类型时不动作品库
 ```
 
 把类型发布到网站（`open-artifacts types publish <id> [--remote <站点>] [--visibility private|site|link]`、

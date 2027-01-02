@@ -34,7 +34,7 @@ dsh-go-agents desktop-hive status
 
 - 重新打开官方 Desktop，拉群时选 **DSH Desktop** 即可创建成员。要让一段已有对话使用蜂巢工具，执行 `dsh-go-agents desktop-hive join <会话ID>`。此操作允许蜂巢成员读取加入后的消息，加入前的上下文仍可能影响模型回答。未邀请的私人会话不注册这些工具。
 - 执行 `dsh-go-agents desktop-hive off` 并重启官方 Desktop 即可停用。开关只增删 `$DSH_HOME/profiles/desktop/cordis.patch.yml` 中属于 DSH Go 的条目。默认 `DSH_HOME` 为 `~/.dsh`。自定义主机目录时，命令带上启动主机时相同的 `--data <目录>`。
-- `on` 把插件和依赖复制到主机数据目录的 `dsh/desktop-plugin/`，主机切换版本后仍可加载。更新插件时再次执行 `on` 并重启 Desktop。`status` 显示配置是否启用，实际在线状态见蜂巢成员列表。
+- `on` 把插件和依赖复制到主机数据目录的 `dsh/desktop-plugin/`，主机切换版本后仍可加载。更新插件时再次执行 `on` 并重启 Desktop。旧插件不能列出模型，主机回 `unsupported`。`status` 显示配置是否启用，实际在线状态见蜂巢成员列表。
 
 ### 已有插件与上下文
 
@@ -96,7 +96,7 @@ App 在 Agent 通道上发 `{op:"link", node}`，主机回 `{node}`，之后同�
 | `codex/<会话>@k3f9a` | 接着那一次 |
 | `room/<群>/<成员>@k3f9a` | 群里在那台主机上的成员 |
 
-主机也可以用 `remote/client-hive.js` 经 Remote 的 Agent 通道连到其他主机。`here.features` 按能力分别协商，`receipts`、`bodies`、`seatSession`、`roomSync` 值为 `1` 时支持对应行为。缺少字段时使用旧协议。
+主机也可以用 `remote/client-hive.js` 经 Remote 的 Agent 通道连到其他主机。`here.features` 按能力分别协商，`receipts`、`bodies`、`seatSession`、`roomSync`、`menus` 值为 `1` 时支持对应行为。缺少字段时使用旧协议。
 
 主机之间的消息写入 `to/<接收节点>`。
 
@@ -108,12 +108,15 @@ App 在 Agent 通道上发 `{op:"link", node}`，主机回 `{node}`，之后同�
 | `{answer, state, text, spent}` | 结果 |
 | `{withdraw, confirm?}`、`{withdrawn, status}` | 撤回，以及按需返回的处理状态 |
 | `{note, …}` | 留言 |
+| `{menu, agent, refresh, lang}` | 你那边的这个 Agent 有哪些模型、思考档位和模式可选 |
+| `{menuOf, text \| content \| failed}` | 可选项清单，或一个错误码 |
 | `{room: {id, after, wake \| passed}}` | 叫醒你那边的成员；它这一轮没有接那件事。`after` 是发出时知道的最后一条记录，没收到它之前先不处理 |
 
 - 本地工具沿用 `a1` 等编号，跨机的 `ask` 带本次运行的节点 ID。应答原样带回收到的编号，接收方同时核对来源主机和运行实例。旧版发来的短编号仍原样应答。
 - 来自同一节点、发往同一会话地址的留言和提问按序准备。新开会话和不同目的地可并行。撤回直接标记准备中的请求并取消正在读取的正文。已有回答被驱动明确拒收时，留到下一次空闲通知或主动 `wait`。投递抛错且接手情况未知时不自动重发，发问者可用 `read` 取回答。
 - 显式撤回最多等 1.5 秒。`cancelled` 表示取消了排队的请求，`stopping` 表示已请求停止，`delivered` 表示反问已在另一个工作轮次中取走，该轮仍继续，`finished` 表示对端已无待处理请求。超时、断线或旧主机只能确认本地撤回。流的 `ack` 不保证 Agent 执行或持久化。
 - 双方支持 `bodies` 时，超过 16 KiB 的提问用 `content: {ref, length}` 代替 `text`，接收方先分块取齐再交给会话。超过 4,000 个 UTF-16 码元的回答只随消息发送首块和 `content`，`read` 再读全文并缓存在发问方。分块避开代理对，`length` 按 UTF-16 码元计。旧版仍接收完整文本。发送主机仅保留最近 32 份长回答，重启或淘汰后未取回的全文可能不可用，读取会明确报错。
+- 可选项清单只含模型、档位和模式的 ID 与说明文字，不带当前选择、账号、密钥和路径。失败只传错误码。收发两端各裁剪一次：模型最多 1000 个，ID 超过 256 字的整行丢弃，说明最多 500 字，全文最多 1 MiB，超出时先去掉说明，再减少模型。长清单沿用 `content` 分块读取，收到的内容超过声明长度立即放弃。对方没有声明 `menus` 时不发请求，直接回 `unsupported`。最多等 50 秒，对方中途断开立即回 `device-away`。
 - 一次提问暂借剩余次数的一半（在途借出与实际已消耗分开记账，不推高群暂停阈值），答完、撤回或对端失联时归还，所以绕几台设备也不会越问越多。
 - 会话随主机的这次运行结束。主机以新的节点回来，或 30 分钟够不着，没答的提问就作废并告诉等它的一方，其名下未完任务放回群里。
 - 每台设备有自己的文件。没指定文件夹时，用那台设备上同名的、最近用过的，没有则在 `~/dsh-go-work` 下建专属子目录（不落进主目录）。
@@ -192,6 +195,8 @@ App 在 Agent 通道上发 `{op:"link", node}`，主机回 `{node}`，之后同�
 
 群里的一个成员就是一个会话，不是一个 Agent，所以它有自己的名字：坐下时主机给它一个（`seat.name`，见 `room-names.js`；群名里有汉字就用中文，否则用英文）。名字分二十六类，比如蜜源植物、宝石、星、节气、颜色、山、古城、古曲、航天器，全部在 `room-names.js` 里，加一类只是加一组。一个群只用一类，同一台主机上的各个群尽量各用一类，所以看名字也知道它是哪个群的；同一个群里不重名。名字写在记录里，人和 Agent 看到的是同一个；不带名字的旧记录照旧显示 Agent 的名字。座位记着它的会话，主机重启、或开着的会话太多被关掉之后，下次叫它时接着那一个。睡着的会话照样列在 `here.sessions` 里（带 `room`、`seat`，不在忙），所以从群里点进去的始终是它原来的对话。那个会话真的打不开了，主机才换一个新的，并在群里留一条 `{afresh: true}`：新会话被叫醒时会被告知这件事，并重新拿到群里最近说过的话。
 
+成员的 Agent 不接受指定的模型时，主机不让它改用别的模型干活，而是在房间里写明哪个模型没被接受、对话现在用的是哪个，这个成员先停下。这条 `trouble` 记录另带 `refusedModel: {model, current?}`，是供显示的模型名，客户端据此用自己的语言说明，旧客户端仍显示原文。人再次发言时主机会重试一次，也可以给它换一个模型。只有沿用的默认模型被拒绝时仍照常工作。
+
 唤醒休眠成员时，主机先恢复它原来的对话。登录过期、网络中断或启动超时会在房间显示失败原因，保留原席位和对话绑定。只有后端明确表示原对话已不存在或无法恢复时，才记录 `afresh` 并按原来的模型、模式和思考档位重新创建对话。成员被指定绑定到某条已有对话时，仍需用户重新选择，不能自动改绑。
 
 ### 图片和文件
@@ -214,6 +219,7 @@ App 在 Agent 通道上发 `{op:"link", node}`，主机回 `{node}`，之后同�
 | `room-say` | `room`、`text`、`to?`、`files?`：`[{name, mediaType, data}]`，`data` 是 base64 |
 | `room-file` | `room`、`file` → `{name, mediaType, size, data}`；这台主机没有它的字节得 `not-found` |
 | `room-made` | `room`、`task`、`path` → `{name, mediaType, size, data}`。仅限任务登记、本机持有且仍存在的普通文件。默认超过 2 MiB 返回 `not-found`。请求可带 `allowMetadata: true`，返回值增加 `mtimeMs`，属性变化时附 `changed: true`，超限文件省略 `data` 且不读内容 |
+| `room-made-read` | `room`、`task`、`path`、`asset?`、`offset`、`length`（0 到 1 MiB）→ `{name, mediaType, size, mtimeMs, version, offset, data, changed?}`。范围同 `room-made`，不限文件大小，`data` 只有这一段；`length: 0` 只取文件信息；各段的 `version` 不同说明文件中途变了；读的时候一直在被改写则回 `file-changing`。`asset` 是网页产出（`html`、`htm`）加载的同文件夹文件，用 `/` 分隔：只收常见网页资源类型，不收点开头的名字，符号链接按它指向的文件判断，不合格一律 `not-found`。旧主机回 `unknown-op`，客户端改用 `room-made` |
 | `room-earlier` | `room`、`epoch`、`before` → `{records,before}`，游标失效返回 `{reset:true}` |
 | `room-board-archive` | `room`，主机声明 `boardArchive: 1` 且当前任务全部完成时，按观察到的任务 ID 追加归档记录。历史交付物和并发新增任务保留。各自作答的首轮已汇总或归档后，新成员不会再收到开场题 |
 | `room-add` | `room`、`title`、`to?` |

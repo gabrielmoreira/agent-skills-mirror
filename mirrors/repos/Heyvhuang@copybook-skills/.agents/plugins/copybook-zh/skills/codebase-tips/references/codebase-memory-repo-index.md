@@ -28,30 +28,28 @@ Then restart your agent and index this project. Start the graph with:
 "$HOME/.local/bin/codebase-memory-mcp" daemon start --open --port=9749
 ```
 
-## Prompt: find dead functions with a parallel /goal
+## Prompt: find dead functions
 
 ```text
-Use codebase-memory to find dead functions that can be safely deleted.
+Use codebase-memory to find dead functions in this repo. Leave the files alone.
 
-For this task, write yourself a new end-to-end /goal: complete the whole plan, not just the next step, until the architecture, implementation, tests, review, and final result meet the standard.
+List functions with no callers in the graph. Check each against the source, entry points and tests. Look for code called by name, dynamic imports and public APIs.
 
-Split that goal into independent pieces, spawn as many parallel agents as needed to do it better and faster, and give each agent its own dedicated /goal that includes its expected deliverable, verification, and completion standard.
-
-Dispatch them concurrently, keep tracking progress in the right place, synthesize results as they return, resolve conflicts, continue implementation, run real-time validation after important steps, and finish with review, submission/commit when appropriate, and a final summary.
-
-Validation should cover the real end-to-end path, including browser/computer use, clicks, keyboard actions, and any necessary operation.
-
-Do not stop after partial progress unless blocked by missing credentials, destructive ambiguity, or conflicting requirements.
+Show two lists, safe to remove and keep, with the file, line and evidence for each. If you're unsure, keep it. Check your verdict by trying the removals in a temporary copy and running the tests. Tell me what still works and what you couldn't check.
 ```
 
 ## Background
 
 Stop telling Claude Code or Codex "read this file", "now read that one too" and "grep the whole repo". Install codebase-memory instead. It indexes the Linux kernel, 28M lines, in 3 minutes. Your repo takes seconds.
 
-Index once and the whole repo becomes one graph of every function, file and dependency. One query replaces dozens of grep and read cycles. Benchmarked across 31 real repos: 10x fewer tokens on structural queries, 83% answer quality on complex tasks and 2.1x fewer tool calls.
+Index once and the whole repo becomes one graph of every function, file and dependency. One query replaces dozens of grep and read cycles. Benchmarked across 31 real repos:
+
+- 10x fewer tokens on structural queries
+- 83% answer quality on complex tasks
+- 2.1x fewer tool calls
 
 Send these two prompts straight to your agent.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/index-your-repo-with-codebase-memory): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2070495084374581535) on 26 Jun 2026, 8.4K saves as of 24 Jul 2026. Last check: works on Opus 5.5, 1 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/index-your-repo-with-codebase-memory): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2070495084374581535) on 26 Jun 2026, 8.4K saves as of 24 Jul 2026. Last check: changed on GPT-6.3 Astra, 1 Jan 2027. For Claude Code and Codex.

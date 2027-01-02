@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blind review · Wet Pixels</title>
+<link rel="icon" href="$icon">
+<style>$css</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 20 20"><path d="M5 3 16 10 5 17Z" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 20 20"><path d="M6 3v14M14 3v14" stroke-width="3.5"/></symbol>
+  <symbol id="step" viewBox="0 0 20 20"><path d="M4 4 12 10 4 16Z" stroke="none" fill="currentColor"/><path d="M15 3v14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M1 10h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="matte" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M2 2h16L2 18Z"/><path d="M2 2h16v16H2Z" stroke-width="1"/></symbol>
+  <symbol id="cross" viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img alt="" src="$icon" width="32" height="32">Wet Pixels</div>
+  <span class="collection">Blind review</span>
+  <div id="progress" aria-hidden="true"></div>
+  <span id="counter"></span>
+  <button id="answers" aria-label="Review or save answers"><span class="long">Answers</span><span class="short">Save</span></button>
+</header>
+<main>
+<h1 id="question" tabindex="-1" aria-live="polite"></h1>
+<div id="spread" aria-label="Paired drawings">
+  <button class="pane" aria-label="Choose the first version" data-side="left" aria-pressed="false"><canvas id="first"></canvas></button>
+  <button class="pane" aria-label="Choose the second version" data-side="right" aria-pressed="false"><canvas id="second"></canvas></button>
+</div>
+<p id="error" role="alert" hidden></p>
+<div id="transport">
+  <button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+  <button id="prev" class="flip" aria-label="Previous change" title="Previous change (left arrow)"><svg><use href="#step"/></svg></button>
+  <button id="forward" aria-label="Next change" title="Next change (right arrow)"><svg><use href="#step"/></svg></button>
+  <span id="elapsed" class="time"></span>
+  <input type="range" min="0" max="1" step="1" value="0" id="timeline" aria-label="Shared playhead">
+  <span id="length" class="time"></span>
+  <button id="speed" title="Playback speed">1×</button>
+  <span id="static" hidden>Still pair</span>
+  <button id="background" title="Change the background" aria-label="Change the background"><svg><use href="#matte"/></svg></button>
+  <button id="size" title="Fit, native or enlarge both drawings (Z)">Fit</button>
+</div>
+<div class="below">
+  <div id="options" role="group" aria-labelledby="question">
+    <button data-side="left" aria-pressed="false"><kbd>1</kbd>First</button>
+    <button data-side="right" aria-pressed="false"><kbd>2</kbd>Second</button>
+    <button data-side="tie" aria-pressed="false"><kbd>3</kbd>Tie</button>
+    <button data-side="skip" aria-pressed="false"><kbd>4</kbd>Skip</button>
+  </div>
+  <div id="move">
+    <button id="back" class="flip" aria-label="Previous pair"><svg><use href="#arrow"/></svg><span class="long">Back</span></button>
+    <button id="next" class="primary"><span>Next</span><svg><use href="#arrow"/></svg></button>
+  </div>
+  <label for="note" class="note"><textarea id="note" rows="1" placeholder="Add a note…" aria-label="Optional note for this pair"></textarea></label>
+</div>
+<p id="hint">Use 1–4 to choose, Enter to move on, or Space to pause.</p>
+<p id="saved" class="visually-hidden" aria-live="polite"></p>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div class="bar"><h2 id="heading">Your answers</h2><button id="close" aria-label="Close answers"><svg><use href="#cross"/></svg></button></div>
+  <p id="status"></p>
+  <div id="jump" role="group" aria-label="Go to pair"></div>
+  <div class="actions">
+    <button id="download" class="primary">Save answers</button>
+    <button id="restore">Open saved file</button>
+    <input type="file" id="upload" accept=".json,application/json" hidden>
+  </div>
+  <p id="notice" role="status"></p>
+  <details id="fallback">
+    <summary>Copy as text</summary>
+    <textarea id="json" aria-label="Answers as JSON" rows="5" spellcheck="false" readonly></textarea>
+    <button id="select">Select text</button>
+  </details>
+  <p>Save before closing. Your choices stay in this tab until you save them to a file. Nothing is sent.</p>
+</dialog>
+<script id="data" type="application/json">$ballot</script>
+<script>$script</script>
+</body>
+</html>

@@ -1,17 +1,17 @@
 # Agent Fleet Dispatcher Agent
 
-> Agent Fleet Dispatcher Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what breaks before you merge the work of several coding agents. Checks finished branches before the merge: conflicts, two migrations with one number, a file one agent deleted and another still imports, two versions of one package, a test that was switched off, work never committed and files outside a task's paths. Free under Apache-2.0.
+> Agent Fleet Dispatcher Agent: an AI agent skill for any AI assistant or agent. Know what breaks before you merge the work of several coding agents. Checks finished branches before the merge: conflicts, two migrations with one number, a file one agent deleted and another still imports, two versions of one package, a test that was switched off, work never committed and files outside a task's paths. Free under Apache-2.0.
 
 Agent Fleet Dispatcher Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/agent-fleet-dispatcher-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/agent-fleet-dispatcher-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -29,7 +29,7 @@ Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for t
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/agent-fleet-dispatcher-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/agent-fleet-dispatcher-agent` then `/plugin install agent-fleet-dispatcher-agent@agent-fleet-dispatcher-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/agent-fleet-dispatcher-agent` then `/plugin install agent-fleet-dispatcher-agent@agent-fleet-dispatcher-agent`
 
 ## Optional
 

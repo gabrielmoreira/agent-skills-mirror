@@ -1,0 +1,40 @@
+# Generative Image Director Agent
+
+> Generative Image Director Agent: AI art director for image models, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Measure the picture before your headline goes on it, then fix the prompt behind it. Measures the finished PNG: is the text half empty, can the words be read on it, is the wall the colour you asked for, does each ad size still hold the person and where to crop. Knows what OpenAI, Google and FLUX advise for twelve common faults. Free under Apache-2.0.
+
+Generative Image Director Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/generative-image-director-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/generative-image-director-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [render_check.py](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/scripts/render_check.py): script the skill runs
+- [prompt_lint.py](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/scripts/prompt_lint.py): script the skill runs
+- [faults.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/faults.md): reference the skill loads on demand
+- [prompt-anatomy.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/prompt-anatomy.md): reference the skill loads on demand
+- [layer-handoff.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/layer-handoff.md): reference the skill loads on demand
+- [3d-realism-stack.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/3d-realism-stack.md): reference the skill loads on demand
+- [consent-and-rights.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/consent-and-rights.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/skills/generative-image-director-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/generative-image-director-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/generative-image-director-agent` then `/plugin install generative-image-director-agent@generative-image-director-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/generative-image-director-agent/blob/main/CITATION.cff): how to cite this repo

@@ -286,6 +286,30 @@ would start, every runtime here, the policy and its source, the pin, the registr
 when the person chose `bundled` or the machine switched updates off. Both throw `unsupported` (fix line: `Update the
 Open Artifacts runtime this computer runs.`) when the daemon does not list the feature `runtime.update`.
 
+To say what the person agrees to, read these in the status. Each is left out when it does not apply or is not known, and
+a daemon from before them sends none:
+
+| Field | |
+| --- | --- |
+| `check.size` | about how many bytes the update to `check.available` downloads on this computer |
+| `check.important` | `true`: the runtimes here are older than a version nobody should stay below, for a security fix or lost data |
+| `check.requires.desktop` | the oldest Open Artifacts Desktop that works with `check.available` |
+| `download` | while the daemon downloads an update, whoever asked for it: `version`, `received` and `total` bytes (`total` is `null` until the registry says it). Gone when the update is done or has failed |
+
+Ask for `status()` again, about once a second, to show the progress. `received` starts again from 0 when the small
+download below gives way to the whole package. Two updates asked for at once share one install and get the same answer.
+
+### What an update downloads
+
+- **What changed**, about 1 MB, when a runtime here is one of the five releases before the new one: the version
+  `<new>-from.<old>` of `@openartifactsai/cli-delta`. The new runtime is put together from it and that older folder,
+  which stays as it is. Any folder of that version serves, also the one your app carries, unless it was
+  [packaged with only some types](#only-the-types-you-offer).
+- **The whole package**, about 40 MB, otherwise: when there is no such delta, when Node cannot read it (before 22.19 and
+  24.6), and whenever anything about it is not right. That happens in the same update; `<home>/logs/daemon.log` says why.
+- **The media providers** of the new version, beside it, when this computer has used them or a runtime here carries them
+  ([media sources](media.md)). When that fails the update goes on, and they are downloaded at their first use.
+
 ### How an update is checked
 
 - The source is `@openartifactsai/cli` on the npm registry: `$OPEN_ARTIFACTS_REGISTRY`, else `settings.json`
@@ -297,6 +321,10 @@ Open Artifacts runtime this computer runs.`) when the daemon does not list the f
   every adapter seen lately.
 - The tarball is refused unless its sha512 matches the registry's `dist.integrity`. The registry's provenance
   attestation is recorded and shown by `runtime status`, **not verified**.
+- A runtime put together from a delta has to be the published one, file by file. The registry's metadata of the new
+  version names a digest over every path, executable bit and sha256 of the package (`openArtifacts.content`). What the
+  delta lists is held against that before anything is written, and each file against the list. So the delta itself need
+  not be trusted, nor the older folder.
 - A tarball may be 256 MiB, unpacked 1 GiB.
 - Old versions in `<home>/runtime` are removed a minute after the daemon starts, then looked for once an hour, whether
   they were installed or copied from an app. A home that several apps use keeps the three newest. A home of your own
@@ -326,7 +354,7 @@ loads no plugin of more than 1024 files or with names beyond plain ASCII) carrie
 settings (`plugins/doubao/src/`, `plugins/minimax/src/`), which MiniMax Code's MCP server and hooks run too. On each call it runs the highest runtime
 here, registered or shared, whose version is at least the plugin's (its SKILL.md was rendered by that version) and
 whose Harness API versions meet its own, within the pin. When there is none, it downloads exactly the plugin's version,
-never the latest, with the same code as an update (`packages/daemon/src/runtime-download.ts`: the npm configuration,
+never the latest and always the whole package, with the same code as an update (`packages/daemon/src/runtime-download.ts`: the npm configuration,
 the sha512 check, the tarball reader, a staging folder renamed into `<home>/runtime/<version>/`). It asks the npm
 configuration's registry first and `registry.npmjs.org` when that one lacks the version; `$OPEN_ARTIFACTS_REGISTRY` or
 `runtime.registry` names the only one.
@@ -345,7 +373,7 @@ server's first start, which has 10 minutes in MiniMax Code) has downloaded the r
 
 | Command | Does |
 | --- | --- |
-| `open-artifacts runtime status [--json] [--check]` | the runtimes here and which one starts; `--check` asks the registry now |
+| `open-artifacts runtime status [--json] [--check]` | the runtimes here, which one starts, and what the last check found: the version, about how much it downloads, and whether it is important or needs a newer Desktop; `--check` asks the registry now |
 | `open-artifacts runtime update [--version <x.y.z>]` | installs the newest compatible runtime, or that version |
 | `open-artifacts runtime pin <range> \| --clear` | keeps the runtime within a range |
 | `open-artifacts runtime policy [auto\|prompt\|bundled\|default] [--json]` | prints or sets the person's policy |

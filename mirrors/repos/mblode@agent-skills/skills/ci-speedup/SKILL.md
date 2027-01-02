@@ -12,7 +12,7 @@ Find the stage where changes wait between push and deploy, fix that stage with n
 - **IS NOT:**
   - one PR's red build, conflict or single rerun (`pr-babysitter`)
   - package releases (`autoship`)
-  - which checks exist, enforcing a rule, hook wiring, protected paths, or the sandbox rules for an unattended agent job (`codebase-architecture`); this skill owns the merge controller that dispatches those jobs and decides revert, merge and deploy
+  - which checks exist, enforcing a rule, hook wiring, protected paths, or the sandbox rules for an unattended agent job (`agent-ready-repo`); this skill owns the merge controller that dispatches those jobs and decides revert, merge and deploy
   - pruning tests (`test-audit`)
   - reviewing a workflow diff (`tidy`)
   - repositories with no pipeline yet (`scaffold-cli`, `scaffold-nextjs`)
@@ -79,7 +79,7 @@ CI speedup progress:
 
 ### Step 1: Find the constraint
 
-Run `scripts/ci-flow.sh` against the default branch and name the constraint in a sentence: which stage, WAIT or WORK, minutes per week, and how it compares with the next stage. A scoped ask (one suite, one job) skips to Step 2's pipeline branch. With fewer than about 20 merged PRs in the window, reason from the workflow config and the volumes the user states, and label every number a projection.
+Run `scripts/ci-flow.sh` against the default branch (it needs `gh`; with only a GitHub MCP server, build the same stage table from its data per `references/flow.md` and say so) and name the constraint in a sentence: which stage, WAIT or WORK, minutes per week, and how it compares with the next stage. A scoped ask (one suite, one job) skips to Step 2's pipeline branch. With fewer than about 20 merged PRs in the window, reason from the workflow config and the volumes the user states, and label every number a projection.
 
 ### Step 2: Measure the constraint stage
 
@@ -124,14 +124,14 @@ Done means a mergeable change, after-numbers from real runs or a bot replay, a d
 - Sharding a pipeline whose PRs go green in minutes and then wait hours for review or merge changes nothing in X. Measure open to deployed with `ci-flow.sh` before touching the pipeline.
 - After a fix the constraint moves: re-timing only the stage just fixed reports a win while X stays flat. Re-run `ci-flow.sh` after every change.
 - `cancel-in-progress: true` on main cancels a superseded run mid-rollout and leaves the merged commits with no verdict; on a PR it throws away your own measurement run when a later push lands. Cancel superseded runs on PRs only, and hold pushes until the measured run completes.
-- `turbo run`, `pnpm -r run` and `lerna run` skip workspaces that lack the script, so a green root command proves nothing about them. Check the per-workspace output.
+- `turbo run`, `bun run --filter`, `pnpm -r run` and `lerna run` skip workspaces that lack the script, so a green root command proves nothing about them. Check the per-workspace output.
 - A workflow step that calls a wrapper script: editing the workflow line changes nothing, because the wrapper owns the real command. Find where the command runs before re-timing.
 
 ## Related Skills
 
 - `pr-babysitter` for one PR that is red, conflicted or needs a rerun, and for watching the PR this work opens.
 - `autoship` for package releases and their CI.
-- `codebase-architecture` for which checks should exist, enforcing a rule, hook wiring, protected paths, and the sandbox an unattended agent job runs in.
+- `agent-ready-repo` for which checks should exist, enforcing a rule, hook wiring, protected paths, and the sandbox an unattended agent job runs in.
 - `test-audit` when the suite is slow because it holds tests that prove nothing; pruning is its job, timing is this one's.
 - `tidy` for reviewing the workflow diff this skill produces.
 - `scaffold-cli` and `scaffold-nextjs` when the repository has no pipeline yet; this skill starts from timestamps a new repository lacks.

@@ -54,4 +54,4 @@ A full UI/UX audit, with the model acting as a senior designer with real authori
 
 ## Source
 
-From [Copybook](https://copybook.page/t/ui-ux-audit-with-a-senior-designer-prompt): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2074129576272310695) on 6 Jul 2026, 645 saves as of 3 Aug 2026. Last check: works on Fable 5, the day it was posted. For Claude Code.
+From [Copybook](https://copybook.page/t/ui-ux-audit-with-a-senior-designer-prompt): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2074129576272310695) on 6 Jul 2026, 645 saves as of 3 Aug 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code.

@@ -146,7 +146,7 @@ no place that lists artifacts; there is no separate value for that.
 | `embed.origins` | — | `{ origins, entries }`; an entry has `origin` or `pattern`, `kind` (`daemon` \| `frame` \| `server` \| `url`), `type?`, `remote` |
 | `shell.command` | `view`, `command` (a host message) | `{ ok }` |
 | `view.context` | `url`, `session?`, `workspace?` | `{ at, context, changed }`; owner session only |
-| `runtime.status` | — | `RuntimeStatus` |
+| `runtime.status` | — | `RuntimeStatus`, [below](#runtimestatus) |
 | `runtime.update` | `version?` | `{ installed, pending, message }` |
 | `view.open` | `url` (`open-artifacts://artifact/<id>`, or this daemon's `http://<host>:<port>/a/<id>`) | `{ url, view_url, title?, view?, embed_url?, remote? }`: what `host.open` carries, without `session` |
 | `view.resume` | `view`, `url` (the view's `embed_url`), `session?` | `{ ok }` |
@@ -516,6 +516,22 @@ polling answers with an HTTP status and the same `{ code, message, fix? }` body.
 
 Types may add codes of their own. A tool's own failure comes back as a normal result with `error`, not as a JSON-RPC
 error.
+
+## `RuntimeStatus`
+
+What `runtime.status` answers, and `open-artifacts runtime status --json` prints
+([updates](../integrating/runtime.md#updates)):
+
+| Field | |
+| --- | --- |
+| `running` | the version of the daemon that runs, or `null` |
+| `selected`, `runtimes`, `missing` | the runtime that would start, every one here (`source`: `own` \| `registered` \| `shared`, `dir?`, `version`, `protocols`, `harness?`, `types?`), and the registered ones whose folder is gone |
+| `policy`, `pin`, `registry` | the update policy in effect and who set it, the version range the person pinned or `null`, and the registry |
+| `check` | the last check, or `null`: `at`, `available` (the newest compatible version, or `null`), `error?`, `attestation?`, and of `available` the optional `size` (about how many bytes it downloads here), `important` (`true`: nobody should stay below it) and `requires` (`{ desktop }`: the oldest Open Artifacts Desktop it works with). It stays as it is until the next check, also once `available` is installed: compare it with `running` |
+| `pending` | the newer version the daemon switches to once it is idle, or `null` |
+| `download?` | only while the daemon downloads an update: `{ version, received, total }`, in bytes. `total` may be `null`, and `received` may start again from 0 |
+
+Ignore a field you do not know; a daemon from before one leaves it out.
 
 ## HTTP polling
 

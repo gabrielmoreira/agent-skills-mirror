@@ -247,7 +247,7 @@ node scripts/build-wasm.mjs   # needs cargo + wasm32-unknown-unknown, wasm-bindg
 JavaScript にコンパイル）、`@openartifactsai/cli`（デーモンを同梱した `open-artifacts` コマンド）、
 `dsh-open-artifacts`、`pi-open-artifacts`、`omp-open-artifacts`、そして `opencode-open-artifacts` です。リリースの手順は次のとおりです。
 
-1. バージョンを上げます（すべてのパッケージとプラグインのマニフェストで同じバージョンを共有します）。
+1. `node scripts/bump-version.mjs x.y.z` でバージョンを上げます（すべてのパッケージ、プラグインのマニフェスト、組み込みタイプで同じバージョンを共有します）。
 2. `node scripts/changelog.mjs` を実行して前回のタグ以降のコミットを確認し、[CHANGELOG.md](CHANGELOG.md) の先頭に
    使う人にとって何が変わったか（Added / Changed / Fixed）を書いた `## [x.y.z] - date` のエントリーと、
    末尾にその比較リンクを追加します。

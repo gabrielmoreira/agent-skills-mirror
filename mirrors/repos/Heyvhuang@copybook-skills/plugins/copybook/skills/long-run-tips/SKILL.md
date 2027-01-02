@@ -11,7 +11,7 @@ Copybook's 24 tips on long runs, most saved first. Each tip's text, where it goe
 
 - If the user names a tip, use that tip. If they describe a task, choose the tip that best meets their goal and constraints from those that work with the agent doing the work. If several fit equally well, choose one. Tell the user in one sentence which tip you picked and why, then read its file and follow it. If another tip also fits and would materially change the approach or result, name it and say how it differs.
 - If the user said nothing, show them the list below (each tip's name and what it does) and ask which to use.
-- If none fits, say so and suggest copybook, which looks through all 183 tips.
+- If none fits, say so and suggest copybook, which looks through all 181 tips.
 
 | Tip | What it does |
 | --- | --- |
@@ -33,9 +33,9 @@ Copybook's 24 tips on long runs, most saved first. Each tip's text, where it goe
 | [AGENTS.md rule: decisions made without asking](references/decision-page-for-long-tasks.md) `decision-page-for-long-tasks` | A summary hides choices: missed work fixed, result-changing ones put on one page, those to confirm in red; 3 of 3 runs vs 0. |
 | [Claude Code or Codex /goal for open issues and TODOs overnight](references/overnight-goal-for-open-issues.md) `overnight-goal-for-open-issues` | 3/3 runs passed with the prompt, 0/3 without. Does safe work, moves on if stuck and shows what's done, stuck or your call in HTML. |
 | [Goal wrapper and 5 prompts built on it](references/goal-wrapper-and-5-prompts.md) `goal-wrapper-and-5-prompts` | One preference typed in three places: a goal wrapper, plus prompts for components, parallel runs, review, states and corrections. |
+| [Finish your half-built app while you're out](references/finish-your-app-while-youre-out.md) `finish-your-app-while-youre-out` | Your app is half done and you're out tonight: agents try it as strangers, fix what stops them and leave one step to go live. |
 | [One-way door rules for AGENTS.md: when to ask](references/one-way-door-rules-when-to-ask.md) `one-way-door-rules-when-to-ask` | Questions you'd only rubber-stamp: work you can undo done and shown after, a stop at anything you can't undo. |
 | [Agent task template: goal, done, limits](references/agent-task-template.md) `agent-task-template` | An agent that guesses what done means: four lines to fill in, small steps run and logged, a stop when the same fix fails twice. |
 | [Coordinator skill for Claude Code and Codex](references/coordinator-for-claude-and-codex.md) `coordinator-for-claude-and-codex` | A job too big for one chat: one agent splits it up, gives the parts to other agents, and tests the combined result. |
-| [Finish your half-built app while you're out](references/finish-your-app-while-youre-out.md) `finish-your-app-while-youre-out` | Your app is half done and you're out tonight: agents try it as strangers, fix what stops them and leave one step to go live. |
 | [Mac checkup: keep it, fix it or buy a new one](references/mac-checkup-prompt.md) `mac-checkup-prompt` | It feels slow and you wonder if you need a new one: your AI checks it, asks what you use it for and gives a straight answer. |
 | [poteto's 8-agent team for your project](references/potetos-8-agent-team.md) `potetos-8-agent-team` | Your agents ask you about every little thing and repeat old mistakes: a team with one job each, where only one can merge. |

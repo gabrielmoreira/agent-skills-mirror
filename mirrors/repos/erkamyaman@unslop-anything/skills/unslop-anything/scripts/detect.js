@@ -140,23 +140,24 @@ function hexColors(snippet, stack) {
 // `rgb(124_58_237)`); alpha is ignored.
 function cssFunctionColors(snippet) {
     const out = [];
-    const num = "([+-]?(?:\\d+\\.?\\d*|\\.\\d+))";
+    const num = "([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?|none)";
     const sep = "(?:\\s+|\\s*[,_]\\s*)";
     const re = new RegExp(`\\b(rgba?|hsla?)\\(\\s*${num}(%|deg|grad|rad|turn)?${sep}${num}(%)?${sep}${num}(%)?`, "gi");
+    const value = (v) => (v.toLowerCase() === "none" ? 0 : parseFloat(v));
     const hex2 = (v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0");
     let m;
     while ((m = re.exec(snippet))) {
         const [, fn, a, aUnit, b, bPct, c, cPct] = m;
         let r, g, bl;
         if (fn[0].toLowerCase() === "r") {
-            const channel = (v, pct) => (pct ? (parseFloat(v) * 255) / 100 : parseFloat(v));
+            const channel = (v, pct) => (pct ? (value(v) * 255) / 100 : value(v));
             [r, g, bl] = [channel(a, aUnit === "%"), channel(b, bPct), channel(c, cPct)];
         }
         else {
             const toDeg = { turn: 360, rad: 180 / Math.PI, grad: 0.9 }[(aUnit || "").toLowerCase()] || 1;
-            const h = ((((parseFloat(a) * toDeg) % 360) + 360) % 360) / 360;
-            const sat = Math.min(1, Math.max(0, parseFloat(b) / 100));
-            const lig = Math.min(1, Math.max(0, parseFloat(c) / 100));
+            const h = ((((value(a) * toDeg) % 360) + 360) % 360) / 360;
+            const sat = Math.min(1, Math.max(0, value(b) / 100));
+            const lig = Math.min(1, Math.max(0, value(c) / 100));
             const q = lig < 0.5 ? lig * (1 + sat) : lig + sat - lig * sat;
             const p = 2 * lig - q;
             const hue = (t) => {
@@ -177,10 +178,8 @@ function cssFunctionColors(snippet) {
     // L may be a percent and is clamped to 0..1, with 0 and 1 read as black and
     // white; C, a and b may be percents of 0.4; negative C is 0; `none` is 0. A
     // color with a chroma under 0.04 is a near-gray and is skipped.
-    const okNum = "([+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?|none)";
     const okSep = "(?:\\s+|\\s*_\\s*)";
-    const okRe = new RegExp(`\\b(oklch|oklab)\\(\\s*${okNum}(%)?${okSep}${okNum}(%)?${okSep}${okNum}(%|deg|grad|rad|turn)?`, "gi");
-    const value = (v) => (v.toLowerCase() === "none" ? 0 : parseFloat(v));
+    const okRe = new RegExp(`\\b(oklch|oklab)\\(\\s*${num}(%)?${okSep}${num}(%)?${okSep}${num}(%|deg|grad|rad|turn)?`, "gi");
     const gamma = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055) * 255;
     while ((m = okRe.exec(snippet))) {
         const [, fn, l, lPct, x, xPct, y, yUnit] = m;
@@ -13734,12 +13733,16 @@ const rules = [
                 String.raw `\byou(?:${apostrophe}ll|\s+will)?\s+need\s+to\b`,
                 String.raw `(?:\bwe${apostrophe}ll|\bwill)\s+(?:be\s+retried|retry|try\s+again)\b`,
             ].join("|"), "i");
-            for (const m of matches(new RegExp(String.raw `\b(?:wh)?oops\b|something(?:\s+went|\s+has\s+gone|${apostrophe}s\s+gone)(?:\s+(?:very|so|[a-z]+ly))?\s+wrong|\boh\s+no\b|\buh(?:-|\s+)?oh\b|\ban\s+(?:unexpected\s+|unknown\s+)?error\s+(?:has\s+)?occurred\b|\balgo\s+(?:sali[oó]|ha\s+salido)\s+mal\b|\bse\s+ha\s+producido\s+un\s+error\b|\betwas\s+ist\s+schief(?:ge)?laufen\b|\bein\s+fehler\s+ist\s+aufgetreten\b|\balgo\s+deu\s+errado\b|\bqualcosa\s+è\s+andato\s+storto\b|\bune\s+erreur\s+est\s+survenue\b|\ber\s+is\s+iets\s+misgegaan\b|\bcoś\s+poszło\s+nie\s+tak\b|\bbir\s+şeyler\s+ters\s+gitti\b|(?<![а-яё])что-то\s+пошло\s+не\s+так(?![а-яё])|\bquelque\s+chose\s+s${apostrophe}est\s+mal\s+pass[ée](?![a-z])|出错了|发生错误(?!时)|出现了一个错误|エラーが発生しました|問題が発生しました|(?<=[>"'\`{]\s{0,3})There(?:\s+(?:was|has\s+been)|${apostrophe}s\s+been)\s+(?:a\s+problem|an\s+error)\b|(?<=[>"'\`{]\s{0,3})Something\s+odd\s+happened\b`, "i"), code)) {
+            // Portuguese dead ends; "Ops" needs its exclamation mark (#2540).
+            for (const m of matches(new RegExp(String.raw `\b(?:wh)?oops\b|something(?:\s+went|\s+has\s+gone|${apostrophe}s\s+gone)(?:\s+(?:very|so|[a-z]+ly))?\s+wrong|\boh\s+no\b|\buh(?:-|\s+)?oh\b|\ban\s+(?:unexpected\s+|unknown\s+)?error\s+(?:has\s+)?occurred\b|\balgo\s+(?:sali[oó]|ha\s+salido)\s+mal\b|\bse\s+ha\s+producido\s+un\s+error\b|\betwas\s+ist\s+schief(?:ge)?laufen\b|\bein\s+fehler\s+ist\s+aufgetreten\b|\balgo\s+deu\s+errado\b|\bqualcosa\s+è\s+andato\s+storto\b|\bune\s+erreur\s+est\s+survenue\b|\ber\s+is\s+iets\s+misgegaan\b|\bcoś\s+poszło\s+nie\s+tak\b|\bbir\s+şeyler\s+ters\s+gitti\b|(?<![а-яё])что-то\s+пошло\s+не\s+так(?![а-яё])|\bquelque\s+chose\s+s${apostrophe}est\s+mal\s+pass[ée](?![a-z])|出错了|发生错误(?!时)|出现了一个错误|エラーが発生しました|問題が発生しました|(?<=[>"'\`{]\s{0,3})There(?:\s+(?:was|has\s+been)|${apostrophe}s\s+been)\s+(?:a\s+problem|an\s+error)\b|(?<=[>"'\`{]\s{0,3})Something\s+odd\s+happened\b|(?<!\b(?:se|quando)\s)\bocorreu\s+um\s+erro\b|(?<=[>"'\`{]\s{0,3})Houve\s+um\s+(?:erro|problema)\b|(?<![\w,]\s?|[-.])ops!`, "i"), code)) {
                 // Skip internal messages in log calls and error constructors.
                 if (insideLogCall(code, m.index, stack))
                     continue;
                 // entity names are case-sensitive, so &APOS; is shown as typed
                 if (/&[a-z]+;/i.test(m[0]) && !/&[a-z]+;/.test(m[0])) {
+                    continue;
+                }
+                if (m[0] === "ops!") {
                     continue;
                 }
                 // "oops" glued to a path, file name, class name or selector is not shown text:
@@ -16405,14 +16408,15 @@ function walk(target, opts, out = [], unreadableDirs = []) {
     return out;
 }
 const IGNORE_DIRECTIVE_RE = /(?:unslop-anything|unslopovich)-ignore(?:\s+([A-Za-z](?:[\w-]*\w)?(?:(?:\s*,\s*|\s+)[A-Za-z](?:[\w-]*\w)?)*))?/;
-// Template comment openers too (issue #502): {{--, {{!, {#, <%#, and Liquid's {% comment %} and {% # (issue #832).
+// Template comment openers too (issue #502): {{--, {{!, {#, <%#, <%!--, and Liquid's {% comment %} and {% # (issue #832).
 // A line that is ONLY a comment: the comment must close on the line with
 // only whitespace after it (CodeRabbit #537). Content after the closer
 // (e.g. `{# ... #}<p>x</p>`) means the line is not a standalone comment
 // line and must not silence the next line. `//`, `#` and `*` lines have no
 // closer, so the rest of the line is comment by definition.
-const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|\{%-?\s*comment\s*-?%\}.*\{%-?\s*endcomment\s*-?%\}|\{%-?\s*#.*%\}|\*.*|<!--.*-->|#.*)\s*$/;
-const OPENING_TAG_LINE_RE = /^\s*<([A-Za-z][\w:.-]*)(?=[\s/<>]|$)/;
+const OWN_COMMENT_ONLY_LINE_RE = /^\s*(?:\/\/.*|\/\*.*\*\/|\{\s*\/\*.*\*\/\s*\}|\{\{--.*--\}\}|\{\{!.*\}\}|\{#.*#\}|<%#.*%>|<%!--(?:(?!--%>).)*--%>|\{%-?\s*comment\s*-?%\}.*\{%-?\s*endcomment\s*-?%\}|\{%-?\s*#.*%\}|\*.*|<!--.*-->|#.*)\s*$/;
+// <.button> is a Phoenix component
+const OPENING_TAG_LINE_RE = /^\s*<(\.?[A-Za-z][\w:.-]*)(?=[\s/<>]|$)/;
 // True when the text before a directive ends inside a template comment
 // opened by `opener` and not yet closed by `closer` (CodeRabbit #537).
 function insideTemplateComment(before, opener, closer) {
@@ -16445,6 +16449,9 @@ function lineMatchesIgnoreDirective(lineText, ruleId) {
         return true;
     if (/^\s*%>/.test(rest) && insideTemplateComment(before, "<%#", "%>"))
         return true;
+    if (/^\s*--%>/.test(rest) && insideTemplateComment(before, "<%!--", "--%>")) {
+        return true;
+    }
     // Liquid (issue #832): {% endcomment %} closes a {% comment %} block, and %} closes an inline {% # comment.
     const liquidTag = before.slice(before.lastIndexOf("{%"));
     if (/^\s*\{%-?\s*endcomment\s*-?%\}/.test(rest) && /^\{%-?\s*comment\s*-?%\}/.test(liquidTag))
@@ -16614,15 +16621,16 @@ function scanSource(text, file, options = {}) {
 // It covers every animation in the project, so reduced-motion, which reads one
 // file at a time, has to look for it first. Only a reset that covers everyone
 // who asks for reduced motion counts:
-// - the @media sits at the top level and its whole condition is the feature
-//   (optionally "all and" / "screen and"); "not ...", a list, or an extra
-//   condition such as a width covers only some of those users
+// - the @media sits at the top level or in an @layer, and its whole condition is
+//   the feature (optionally "all and" / "screen and"); "not ...", a list, or an
+//   extra condition such as a width covers only some of those users
 // - the rule is a direct child of that @media, so no parent selector narrows *
 // - its selector list reaches pseudo-elements too: * does not match ::before or
 //   ::after, and animation-duration is not inherited, so a ring drawn in ::after
 //   keeps moving under a bare * (PR #1892 follow-up)
 // - its last important animation-duration or animation declaration is a
-//   duration of 1ms or less, so a later override does not slip through
+//   duration of 1ms or less or animation: none, so a later override does not
+//   slip through
 // - a duration above zero also sets animation-iteration-count: 1 !important. A
 //   0.01ms infinite animation still loops, only faster; 0s alone ends it.
 // Comments and strings are blanked first, so quoted CSS text never counts.
@@ -16642,10 +16650,17 @@ function topLevelBlocks(code, from, to) {
     }
     return blocks;
 }
+// Tailwind keeps its resets in @layer base { ... }, and a layer narrows nothing
+function unlayeredBlocks(code) {
+    return topLevelBlocks(code, 0, code.length).flatMap((block) => {
+        const isLayer = /^@layer(?![\w-])/i.test(block.prelude.replace(CSS_SPACE, ""));
+        return isLayer ? topLevelBlocks(code, block.open + 1, block.close - 1) : [block];
+    });
+}
 function globalReducedMotionReset(text) {
     const code = blankLiterals(blankComments(text, "css"), "css");
-    const condition = /^@media[ \t\n\r\f]+(?:(?:only[ \t\n\r\f]+)?(?:all|screen)[ \t\n\r\f]+and[ \t\n\r\f]+)?\([ \t\n\r\f]*prefers-reduced-motion[ \t\n\r\f]*:[ \t\n\r\f]*reduce[ \t\n\r\f]*\)$/i;
-    for (const media of topLevelBlocks(code, 0, code.length)) {
+    const condition = /^@media[ \t\n\r\f]+(?:(?:only[ \t\n\r\f]+)?(?:all|screen)[ \t\n\r\f]+and[ \t\n\r\f]+)?\([ \t\n\r\f]*prefers-reduced-motion[ \t\n\r\f]*(?::[ \t\n\r\f]*reduce[ \t\n\r\f]*)?\)$/i;
+    for (const media of unlayeredBlocks(code)) {
         if (!condition.test(media.prelude.replace(CSS_SPACE, "")))
             continue;
         for (const rule of topLevelBlocks(code, media.open + 1, media.close - 1)) {
@@ -16656,8 +16671,11 @@ function globalReducedMotionReset(text) {
             if (body.includes("{"))
                 continue;
             let last;
-            for (const d of matches(/(?<![\w-])animation(-duration)?[ \t\n\r\f]*:([^;]*)!\s*important\b/i, body))
+            for (const d of matches(/(?<![\w-])(?:-webkit-)?animation(-duration)?[ \t\n\r\f]*:([^;]*)!\s*important\b/i, body))
                 last = d;
+            if (last && !last[1] && /^[ \t\n\r\f]*none[ \t\n\r\f]*$/i.test(last[2])) {
+                return true;
+            }
             const duration = last && last[1] && /^[ \t\n\r\f]*(\d*\.?\d+)(ms|s)[ \t\n\r\f]*$/i.exec(last[2]);
             if (!duration)
                 continue;
@@ -16667,7 +16685,7 @@ function globalReducedMotionReset(text) {
             if (ms === 0)
                 return true;
             let count;
-            for (const c of matches(/(?<![\w-])animation-iteration-count[ \t\n\r\f]*:([^;]*)!\s*important\b/i, body))
+            for (const c of matches(/(?<![\w-])(?:-webkit-)?animation-iteration-count[ \t\n\r\f]*:([^;]*)!\s*important\b/i, body))
                 count = c;
             if (count && /^[ \t\n\r\f]*1[ \t\n\r\f]*$/.test(count[1]))
                 return true;
@@ -16688,6 +16706,7 @@ function scan(targets, opts = {}) {
     // side went through a symlink (issue #452).
     const display = (file, real) => (relativeWithin(cwd, file) ?? relativeWithin(realCwd, real) ?? path.relative(cwd, file)) || file;
     let filesScanned = 0;
+    let ignoredFiles = 0;
     for (const target of targets) {
         const root = path.resolve(target);
         const realRoot = realPath(root);
@@ -16702,7 +16721,9 @@ function scan(targets, opts = {}) {
         const config = loadConfig(isDirectory ? root : path.dirname(root));
         const ignoreRules = [...config.ignoreRules, ...(opts.ignoreRules || [])];
         const unreadableDirs = [];
-        const files = walk(root, opts, [], unreadableDirs).filter((file) => !ignoredPath(file, config, resolved(file)));
+        const found = walk(root, opts, [], unreadableDirs);
+        const files = found.filter((file) => !ignoredPath(file, config, resolved(file)));
+        ignoredFiles += found.length - files.length;
         // A stylesheet in this target with a global reduced-motion reset covers every file (#1891).
         if (!ignoreRules.includes("reduced-motion") && files.some((file) => {
             if (stackForFile(file) !== "css")
@@ -16767,12 +16788,17 @@ function scan(targets, opts = {}) {
     // print a clean result and exit 0, reading as a pass in CI when nothing
     // was checked. Flag it the same way unreadable files make a scan incomplete.
     const where = targets.length ? targets.join(", ") : ".";
-    const message = filesScanned === 0
-        ? skipped.length
-            ? `No source files under ${where} could be scanned: ${skippedText(skipped)}. The scan checked nothing.`
-            : `No supported source files under ${where} (${[...Object.keys(STACK_BY_EXT), ...Object.keys(STACK_BY_SUFFIX)].join(", ")}). The scan checked nothing.`
-        : undefined;
+    const message = filesScanned === 0 ? `${emptyScanReason(where, skipped, unreadable.length ? 0 : ignoredFiles)} The scan checked nothing.` : undefined;
     return { version: VERSION, filesScanned, unreadable, skipped, findings, ...(message ? { message } : {}) };
+}
+function emptyScanReason(where, skipped, ignoredFiles) {
+    if (skipped.length) {
+        return `No source files under ${where} could be scanned: ${skippedText(skipped)}.`;
+    }
+    if (ignoredFiles) {
+        return `ignorePaths in the project config leaves out every source file under ${where}.`;
+    }
+    return `No supported source files under ${where} (${[...Object.keys(STACK_BY_EXT), ...Object.keys(STACK_BY_SUFFIX)].join(", ")}).`;
 }
 function skippedText(skipped) {
     const limit = MAX_FILE_CHARS.toLocaleString("en-US");

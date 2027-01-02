@@ -1,4 +1,5 @@
 {
+  "keepRecordsHelp": "  keep-records  Update progress records from recent conversations.",
   "jsonMissing": "JSON object missing",
   "jsonIncomplete": "JSON object incomplete",
   "schemaInvalid": "invalid schema",

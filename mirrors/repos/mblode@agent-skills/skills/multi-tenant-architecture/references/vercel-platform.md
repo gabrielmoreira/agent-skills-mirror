@@ -20,7 +20,7 @@ Applies to steps 4 to 7 when Vercel is the chosen platform. Domain onboarding an
 
 ## Proxy tenant resolution
 
-Next.js 16 renamed `middleware.ts` to `proxy.ts` (exported function `proxy`, Node.js runtime, setting `runtime` throws). On Next.js 15 keep `middleware.ts`, export `middleware`, and add `runtime: 'nodejs'` to `config` so database clients work. Migrate with `pnpm dlx @next/codemod@canary middleware-to-proxy .`.
+Next.js 16 renamed `middleware.ts` to `proxy.ts` (exported function `proxy`, Node.js runtime, setting `runtime` throws). On Next.js 15 keep `middleware.ts`, export `middleware`, and add `runtime: 'nodejs'` to `config` so database clients work. Migrate with `bunx @next/codemod@canary middleware-to-proxy .`.
 
 ```ts
 // proxy.ts
@@ -69,13 +69,18 @@ export async function proxy(request: NextRequest) {
   headers.set("x-tenant-slug", tenant.slug);
   headers.set("x-tenant-plan", tenant.plan);
 
+  // API routes live outside the tenant segment but still need the cleaned headers.
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    return NextResponse.next({ request: { headers } });
+  }
+
   const url = request.nextUrl.clone();
   url.pathname = `/s/${tenant.slug}${pathname}`; // robots.txt, sitemap.xml, llms.txt included
   return NextResponse.rewrite(url, { request: { headers } });
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
 ```
 

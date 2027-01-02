@@ -34,4 +34,4 @@ I ran it on 3 apps. One API endpoint came back 323x faster.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/dare-codex-to-make-your-app-faster): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136899855125479716) on 26 Dec 2026, 465 saves as of 27 Dec 2026. For Codex.
+From [Copybook](https://copybook.page/t/dare-codex-to-make-your-app-faster): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136899855125479716) on 26 Dec 2026, 465 saves as of 27 Dec 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Codex.

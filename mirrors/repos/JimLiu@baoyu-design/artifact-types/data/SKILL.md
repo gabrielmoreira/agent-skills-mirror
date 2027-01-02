@@ -30,7 +30,7 @@ at the end): read a file when you reach the work it names, and not before.
 open: "after_first_write"}`; its result gives the dashboard's `url` (`open-artifacts://artifact/<id>`) and its `root`.
 Read and write its documents with **ArtifactData** (`url` = the dashboard's): `get`, `list`, `query`, `set`, `update`,
 `delete`, `str_replace` and `batch`; a `set` over a document that exists, and a `delete`, take `if_match`, the sha256
-you read (or `"*"`). There, `open-artifacts check` is `Artifact {action: "call", url, name: "check"}` and
+you read (or `"*"`), while `update` and `str_replace` need none. There, `open-artifacts check` is `Artifact {action: "call", url, name: "check"}` and
 `open-artifacts upload` is `Artifact {action: "call", url, name: "upload", args: {file: "<absolute path>"}}`. The page
 is shown as the create result says (its `view_url` in your app's built-in browser when you have one, else `Artifact
 {action: "open", url}`). Comments are **ArtifactComments**. Never run `open-artifacts open`, `serve`, `wait` or `stop`

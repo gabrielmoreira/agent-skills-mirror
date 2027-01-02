@@ -1,0 +1,39 @@
+# Executive Assistant Agent
+
+> Executive Assistant Agent: an AI agent skill for any AI assistant or agent. Nothing falls off your list without you knowing. Keeps one list of what you must decide, what you promised and what others owe you. A small script reads it each day: what is late, who to chase in one message, which date has moved twice and which item silently disappeared when the list was rewritten. Free under Apache-2.0.
+
+Executive Assistant Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/executive-assistant-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.5.3. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/executive-assistant-agent.md, uses defaults, does the task and offers to save the answers after; "reconfigure" asks again.
+## Use it with
+
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/executive-assistant-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [call-brief.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/call-brief.md): reference the skill loads on demand
+- [decision-list.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/decision-list.md): reference the skill loads on demand
+- [triage-and-drafts.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/triage-and-drafts.md): reference the skill loads on demand
+- [meeting-recap.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/meeting-recap.md): reference the skill loads on demand
+- [waiting-on-and-calendar.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/waiting-on-and-calendar.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/skills/executive-assistant-agent/references/worked-example.md): reference the skill loads on demand
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/executive-assistant-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/executive-assistant-agent` then `/plugin install executive-assistant-agent@executive-assistant-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/executive-assistant-agent/blob/main/CITATION.cff): how to cite this repo

@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/sales-development-representative-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.6.1"
+  version: "0.6.2"
 ---
 
 # Sales Development Representative Agent

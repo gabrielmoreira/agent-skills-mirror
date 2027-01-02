@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Review"
+  short_description: "Critique 3D renders and scene evidence against a brief, priori"
+  default_prompt: "Use $3d-review to critique my render and prioritize concrete improvements."

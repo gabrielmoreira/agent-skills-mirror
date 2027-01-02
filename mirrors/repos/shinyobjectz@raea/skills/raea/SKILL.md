@@ -1,11 +1,11 @@
 ---
 name: raea
-description: Make videos, motion graphics, animated stories, 3D films, pictures and games in code, and edit footage by its words, with the raea command.
+description: Make videos, motion graphics, animation, 3D films and games in code, compose music with Tone.js, extend sample libraries and design sound, and edit footage by its words, with the raea command.
 ---
 
 raea draws a scene, which is one `.tsx` file, to a video, a picture or a game. A scene is written in Solid and Three.js, with page elements, SVG and 3D side by side, and every frame comes from the frame's number alone.
 
-Read the page for your job before you write, and only that one. Each is a whole scene that works:
+Start from any of these working scenes and combine the parts that fit.
 
 - `raea help scene`: drawn, with no footage. Shapes, words, characters, places, sound
 - `raea help 3d`: a 3D scene, its light and its camera
@@ -13,7 +13,28 @@ Read the page for your job before you write, and only that one. Each is a whole 
 - `raea help game`: something to play, which also plays itself, so you can film it
 - `raea help cut`: footage, cut by its words, with captions and graphics tied to them
 
-`raea help` has every command.
+- `raea help score` plays a score and shows the performed parts against picture time
+- `raea help sound` follows moving materials and the listener
+
+`raea help` lists the commands.
+
+## Audio
+
+`raea help audio` gives the [audio guide](audio.md) for music, recording, mix automation and effects. Keep libraries in the project. `sampleBank({ knock: myFile }, kit)` adds a voice to the optional kit from `raea/audio/kit`. Import `sampleBank` and `scoreMusic` from `raea/audio`. A custom player can use any Tone instrument. `raea audio scene.tsx --out mix --stems` prints a named `track` export, with MIDI for a score. Match the phrasing to the cut, with space for speech and effects.
+
+`raea foley --library ./props --list` browses your recordings alongside the built-in kit. Use a folder, a file or a JSON map and combine as many as you like. The same `--library` works with `raea audio` on a score. `--takes 3 --out options` makes local variations and keeps the credits. `--replay options/foley.json --take 2` prints an edit using the same libraries.
+
+For sound effects, a scene event or a time you pick can be enough. `raea cues FILE --json` suggests timings in video or an effect. `raea foley [SOUND...] --json` compares recordings. Optional inputs include `--note TEXT`, any `--set name=value`, `--on VIDEO`, a reference `--with SOUND`, and `--takes N` for local generation. `--out FOLDER` adds a listening page. See `raea help foley`.
+
+For a passage from a local recording or video, `raea sample FILE --at 0:14.5 --seconds 2 --out excerpt` writes a raw WAV, an optional voice cleanup, an RMS-matched listening page and suggested timings. The accent in `sample.json` under `region` is relative to the start of both WAVs. See `raea help sample`.
+
+Use any sound, layer or silence that fits. Guessed labels and times can be wrong. No review step is needed. `<sound src={hit} align={{ at: event.at, accent: take.accent }} />` places a point in the file at a time since the sound mounted, both in 48 kHz samples. Either value can be your own.
+
+When the action evolves, one sound can follow it. `raea help sound` shows a moving wheel, a tear that can pause, cloth in gusts and a passing siren. Try `<sound src={foley("cloth")} drive={{ motion: speed() }} space={{ pan: x() }} />`, with `foley` from `raea`. `drive.progress` can follow how far paper has torn. `space` also works on recordings. `raea foley TAKE.wav --texture --json` can learn a small texture to use in a recipe. The examples are starting points for your own material, timing and perspective.
+
+To preserve recorded sound in a moving material, try `raea foley TAKE.wav --fragments --out fabric`. For one contact per mount, try `--contacts` instead. These recipes embed short audio excerpts. Use `foley(report.takes[0].material, {seed: 1})` with the resulting `foley.json`. A contact already starts at its estimated attack. Successive seeds vary the take. `drive.detail` blends from synthesis at 0 to recorded detail at 1. The listening page can preview a new gesture and export the recipe separately.
+
+Where it helps, consider what the viewer expects, and how the sound might hold or break that expectation. `--story plan.json` or `--story story.db --work ID` can put each telling beside the picture time. A beat may contain many sounds or none. A quiet moment can feel intense.
 
 ## How a job goes
 

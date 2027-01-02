@@ -1,0 +1,4 @@
+interface:
+  display_name: "3D Lighting"
+  short_description: "Design and refine Blender lighting, reflection shapes and subj"
+  default_prompt: "Use $3d-lighting to light my Blender scene for its intended mood."

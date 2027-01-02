@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wet Pixels"
+  short_description: "Edit, animate, light and export pixel art"
+  default_prompt: "Use $pixel to inspect my sprites, preserve the original timing and pivots, and show me a native-size proof before exporting."

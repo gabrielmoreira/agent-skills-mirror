@@ -4,7 +4,15 @@ All notable changes to this repository are recorded here in [Keep a Changelog](h
 
 ## [Unreleased]
 
+- `adaptive-position-sizer` now compares mean risk before rounding so a gap exactly at the configured tolerance passes the risk check. (#1424)
+- `adaptive-position-sizer` (experimental) — Replay the same stock signals with fixed risk, a simple rule and a model trained on earlier trades. Compare Sharpe and drawdown after costs, and check how much risk each approach actually took. (#1421)
+- `signal-postmortem` skips malformed dates before price lookup and still writes the batch summary. `--list-ready` reports the file and row. Both paths require a valid `YYYY-MM-DD` string. (#1415)
+- `signal-postmortem` now rejects missing or unsupported predictions in direct Python calls to `create_postmortem_record` and `classify_outcome`. Batch recording continues to skip those rows without replacing saved results. (#1414)
+
 - `trade-signal-monitor` — A delayed ranking can no longer keep a symbol active past a newer market data deadline, including after a restart. (#1409)
+- `edge-candidate-agent` — Same-day news reactions for one symbol now get separate research tickets, including ties. The first ticket keeps its ID. Later tickets use suffixes such as `_2` and `_3` in both the daily report and the coverage audit. (#1413)
+- `scenario-analyzer` — Save one Markdown report after review and stop if evidence or either agent is unavailable. Removed the unused YAML output declaration. (#496)
+- `kanchi-dividend-review-monitor` — A missing or invalid ticker or an overflowing payout ratio now stops the batch before either queue file is overwritten. (#496)
 - `research-sequence-runner` — Compare validation thresholds and reported final improvement before rounding. Check the evidence for a final result before recording a score so a corrected reply can use the same holdout request. (#1411)
 - `ai-judgment-backtester` — Keep rule and feature comparisons independent of late AI processing, mark stale observations as incomplete and count repeated judgments without placing another simulated order. (#1412)
 - `crypto-regime-analyzer` — Compare two offline snapshots to see when missing funding triggers weight redistribution and when insufficient data produces `UNKNOWN`. (#1403, #1406)
@@ -35,6 +43,7 @@ All notable changes to this repository are recorded here in [Keep a Changelog](h
 - `intraday-market-state-builder` (experimental) — Reconstruct a watchlist in registration order from observations received by a chosen time. Flag stale or missing data and keep later corrections out of earlier snapshots. (#1372)
 - `strategy-ablation-analyzer` (experimental) — Compare paired backtests with and without each rule. Check whether the benefit survives matching exposure, measure interactions and export trial IDs and A7 sensitivity evidence. (#1334)
 - vcp-screener: invalidate stale contraction prefixes after a later daily low breaches the final contraction low or an omitted completed contraction within the base ceiling fails the tightening rule; allow a newly formed valid base after the failure. CLI `--strict`, report Finviz links, setup table and recall benchmark now share valid structure, active execution state and observed dry-up <= 0.70. The wider setup tier remains independent; historical recall counts need re-estimation. Rebuilt the package and plugin copy; reset security review to not_verified pending fresh fingerprinted evidence (#1381).
+- `execution-feasibility-analyzer` — Compare delayed or missed submissions, opening cash and recurring fees on one frozen order ledger. Inspect paired fills, funding gaps and observed changes in net return ordering. (#1367)
 - `execution-feasibility-analyzer` (experimental) — Replay orders against available prices, cash and settlement dates. Compare feasible fills with idealized results and export a ledger and A4 fills. (#1333)
 - `start-date-risk-analyzer` (experimental) — Compare losses, drawdowns and recovery across starting months. Match ongoing histories with independent new-account replays and show fees, missing starts and incomplete windows. (#1362)
 - `lookahead-bias-tester` (experimental) — Check whether removing or changing future data alters earlier decisions, orders or NAV. Report untested inputs and export A2 perturbation evidence. (#1332)

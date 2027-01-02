@@ -2,7 +2,8 @@
 name: ffmpeg
 description: >-
   Use this skill for local FFmpeg/FFprobe media inspection, remuxing, transcoding,
-  filtering, evidence-bounded video review, transcript-assisted editorial plans,
+  filtering, file-size budgets, HDR conversion, VFR diagnosis, local HLS/DASH,
+  loudness normalization, capture diagnostics, bitstream filters, evidence-bounded video review, transcript-assisted editorial plans,
   edit decision lists, podcast/audio cleanup, rendering, and output acceptance.
   It emphasizes explicit stream selection, source preservation, build-aware commands,
   bounded evidence, and verified new outputs. Do not use it for libav API programming,
@@ -75,6 +76,15 @@ For shipped helper workflows, run the helper from the skill root with explicit o
 
 ### Core FFmpeg work
 
+- For packet order, VFR and visible cut boundaries read `references/timestamp-inspection.md`.
+- For languages, dispositions, chapters and attachments read `references/track-preservation.md`.
+- For file-size targets, two-pass bitrate and quality comparison read `references/size-and-quality.md`.
+- For rotation, aspect ratio, HDR and animated images read `references/picture-delivery.md`.
+- For Annex B, ADTS and packet filters read `references/bitstream-packaging.md`.
+- For local adaptive HLS and DASH delivery read `references/local-streaming.md`.
+- For progress, cancellation and device selection read `references/batch-capture.md`.
+- For 9.1 migration and tested build limits read `references/qualification-9.1.md`.
+
 - Read `references/core-model-and-command-anatomy.md` for containers, streams, codecs, option scope, mapping, copy/transcode, and timestamps.
 - Read `references/filters-and-transformations.md` for filtergraphs, labels, audio/video processing, and incremental graph debugging.
 - Read `references/intermediate-workflows.md` for seeking, trimming, concat, metadata, subtitles, batching, pipes, and streaming.
@@ -102,7 +112,9 @@ Run `scripts/generate-media-fixtures` when tests need deterministic non-personal
 
 Use `scripts/render-edl` for a non-executing single- or multi-source plan. Default to decoded concat-filter assembly; select concat-demuxer stream copy only with matching probe-derived signatures and verified packet/keyframe boundaries. Unsupported transitions must remain explicit errors.
 
-Use `scripts/audio-inspect` for bounded silence, EBU R128, peak/clipping, and transcript-alignment evidence. Request each measurement explicitly, preserve unavailable filters as `UNAVAILABLE`, and treat every interval or transcript range as a listening-review candidate. Its optional report output refuses overwrite.
+Use `scripts/audio-inspect` for bounded silence, EBU R128, peak/clipping, and transcript-alignment evidence. Request each measurement explicitly, preserve unavailable filters as `UNAVAILABLE`, and treat every interval or transcript range as a listening-review candidate. Its optional report output refuses overwrite. For ambiguous language or commentary requests, inventory tags and audition candidates before committing. Run `scripts/audio-inspect input.mkv --audio-track 1 --measure-clipping` for the second audio track. The zero-based ordinal defaults to 0. Check the reported map and absolute stream index separately.
+
+For editorial acceptance, compare the master against the independently approved EDL. A probe can pass with the wrong take or a missing fade. Use `scripts/verify-edits approved.json master.mkv` for short, contiguous, frame-aligned cuts with native formats, FFV1 video and/or pcm_s16le audio. Run from the render directory with trusted standalone Matroska sources and master. Use continuous pcm_s16le audio from the file origin, sample-aligned cuts and exact frame boundaries with continuous frame durations. The source video codec may differ if decoded geometry and pixel format match. Extra streams, trailing decoded content, conflicting master codecs, missing frames or samples, audio timestamp drift beyond 1.1 ms, unknown multichannel layout or conflicting native formats block verification. It compares each mapped event’s decoded video and 16-bit audio with the selected source range, applying any approved audio fade to the reference. Exit 0 means matching content within the checked windows and duration tolerance, 1 means mismatch, 2 means blocked. Inspect failing event numbers and stream references before re-rendering. Each comparison decodes from the start with a 60-second timeout per command. Identical content cannot establish track identity. Check timestamps, sync, format and perceptual quality separately. For lossy exports, conversions or transitions, compare the source and output around each edit by eye and ear and record any missing review as unverified.
 
 Use `scripts/media-verify` with a declared acceptance contract, output FFprobe JSON, and optional evidence JSON. It reports every criterion independently as `PASS`, `FAIL`, `BLOCKED`, `UNVERIFIED`, or `NOT_APPLICABLE`; only a report with no failed or missing required evidence is an overall pass.
 

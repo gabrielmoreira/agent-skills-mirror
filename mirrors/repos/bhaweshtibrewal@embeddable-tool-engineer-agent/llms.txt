@@ -1,0 +1,34 @@
+# Embeddable Tool Engineer Agent
+
+> Embeddable Tool Engineer Agent: AI builder for embeddable web tools, an AI agent skill for any AI assistant or agent. Build a small tool that fits any partner's page and keeps your key on the server. Builds the page, the iframe messages and a safe backend. Includes a lint for the usual embed mistakes. Free under Apache-2.0.
+
+Embeddable Tool Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.4.3. The skill file is the source of truth for the workflow.
+
+Self-setup: on first use it reads .crew/profile.md and .crew/embeddable-tool-engineer-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
+
+## Use it with
+
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/embeddable-tool-engineer-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/skills/embeddable-tool-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/embeddable-tool-engineer-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/embeddable-tool-engineer-agent` then `/plugin install embeddable-tool-engineer-agent@embeddable-tool-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent/blob/main/CITATION.cff): how to cite this repo

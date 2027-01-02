@@ -198,11 +198,29 @@ const status = await oa.runtime.status();
 
 `oa.runtime.status()` 的回答和 `open-artifacts runtime status --json` 打印的一样：正在运行的版本、将会启动的那份、这里的每个运行时、策略及其来源、版本锁定、注册表、上次检查结果和待切换的版本。`oa.runtime.update(version?)` 安装最新的兼容运行时，或指定版本；人选了 `bundled` 或机器关闭了更新时，它会以 `not_granted` 拒绝。daemon 没列出功能 `runtime.update` 时，两者都抛出 `unsupported`（修复提示：`Update the Open Artifacts runtime this computer runs.`）。
 
+想告诉用户他同意的是什么，可以读状态里的这几项。不适用或不知道时就没有这一项；更早的 daemon 一项也不给：
+
+| 字段 | |
+| --- | --- |
+| `check.size` | 在这台电脑上更新到 `check.available` 大约要下载多少字节 |
+| `check.important` | `true`：这里的运行时都比某个版本旧，而谁都不该停在那个版本之前（修了安全问题，或会丢数据） |
+| `check.requires.desktop` | 能配合 `check.available` 的最旧的 Open Artifacts Desktop |
+| `download` | daemon 正在下载更新时才有，不管是谁要求的：`version`，以及 `received` 和 `total` 字节数（注册表还没说总数时 `total` 是 `null`）。更新完成或失败后就没有了 |
+
+要显示进度，就每秒左右再调用一次 `status()`。下面说的小下载改成下载完整的包时，`received` 会从 0 重新开始。同时要求两次更新，只会安装一次，两边得到同一个回答。
+
+### 更新会下载什么
+
+- **改动的部分**，约 1 MB：这里有新版本之前五个发布版中的某一个时，下载 `@openartifactsai/cli-delta` 的 `<新版本>-from.<旧版本>` 这一版，和那个旧文件夹一起拼出新的运行时，旧文件夹保持原样。只要是那个版本的文件夹都可以，你的应用带的那份也行，除非它[打包时只带了一部分类型](#只带你提供的类型)。
+- **完整的包**，约 40 MB：其他情况都下载它，包括没有对应的差分包、Node 读不了它（早于 22.19 和 24.6），以及差分包有任何不对的地方。这都在同一次更新里完成，原因写在 `<home>/logs/daemon.log`。
+- **新版本的媒体 provider 包**：这台电脑用过它，或这里某个运行时带着它时，会一起下载（[媒体来源](media.zh-CN.md)）。下载失败不影响更新，第一次用到时再下载。
+
 ### 更新怎么校验
 
 - 来源是 npm 注册表上的 `@openartifactsai/cli`：`$OPEN_ARTIFACTS_REGISTRY`，否则 `settings.json` 的 `runtime.registry`，否则通常的 npm 配置（`$npm_config_registry`、用户的 `.npmrc`，再是 `$NPM_CONFIG_GLOBALCONFIG` 指向的全局 npmrc：替 Agent 运行 npm 的应用可能在那里设了镜像），否则 `registry.npmjs.org`。只有回环地址上的注册表可以用明文 `http`。
 - 检查时不发送凭据、cookie，也不发送任何关于人或其作品的信息。它选择最新的、非预发布、未弃用、在锁定范围内、能在这个 Node 上运行、并且兼容最近见过的每个适配器的 Harness API 的版本。
 - 压缩包的 sha512 必须与注册表的 `dist.integrity` 一致，否则拒绝。注册表的来源证明（provenance attestation）会被记录并由 `runtime status` 显示，**但不做校验**。
+- 用差分包拼出来的运行时，每个文件都必须和发布的一样。注册表里新版本的元数据带着一个摘要（`openArtifacts.content`），它覆盖包里每个文件的路径、可执行位和 sha256。写任何文件之前，先拿差分包列出的内容和它核对，再拿每个文件和列表核对。所以不需要信任差分包，也不需要信任旧文件夹。
 - 压缩包最大 256 MiB，解压后最大 1 GiB。
 - `<home>/runtime` 里的旧版本，不管是下载安装的还是从应用复制来的，都会在 daemon 启动一分钟后清理，之后每小时再看一次。几个应用共用的主目录保留最新的三份；你自己的主目录（有 [`host.json`](host-app.zh-CN.md)）只保留 daemon 正在运行的那一版。正在运行的、更新的和用户锁定的版本始终保留。Windows 上还在使用的文件夹留到下次再删，你的应用不用自己清理。
 - daemon 在空闲时（没有打开的页面，没有正在运行的工具调用或长操作）、人点击**立即重启切换**（`POST /api/open-artifacts.runtime.restart`，仅限本人触发），或在下次启动时切换到新运行时。更新记录写到 `<home>/logs/daemon.log`。
@@ -219,7 +237,7 @@ daemon 沿用它启动时的环境，而且由电脑上的所有应用共用。�
 
 ## 会下载运行时的启动器
 
-带不了运行时的插件（豆包工作的：它的插件只能带 skill，最大 16 MB；MiniMax Code 的：它不加载超过 1024 个文件或名字超出纯 ASCII 的插件）改带一个启动器，即 skill 里的 `scripts/open-artifacts.mjs`：由 `packages/daemon/src/light-launcher.ts` 和插件自己的设置打包而成（`plugins/doubao/src/`、`plugins/minimax/src/`），MiniMax Code 的 MCP 服务器和 hook 也运行它。每次调用时，它运行这里版本最高的运行时（登记过的或共享的），版本不低于插件的版本（插件的 SKILL.md 是这个版本渲染的），Harness API 版本也要满足它自己的，并且在锁定范围内。一个都没有时，它下载正好是插件版本的那一份，从不跟最新版，用的是和更新相同的代码（`packages/daemon/src/runtime-download.ts`：npm 配置、sha512 校验、压缩包读取器、先解到临时文件夹再改名成 `<home>/runtime/<version>/`）。它先用 npm 配置里的注册表，那里没有这个版本时再用 `registry.npmjs.org`；设了 `$OPEN_ARTIFACTS_REGISTRY` 或 `runtime.registry` 时只用它。
+带不了运行时的插件（豆包工作的：它的插件只能带 skill，最大 16 MB；MiniMax Code 的：它不加载超过 1024 个文件或名字超出纯 ASCII 的插件）改带一个启动器，即 skill 里的 `scripts/open-artifacts.mjs`：由 `packages/daemon/src/light-launcher.ts` 和插件自己的设置打包而成（`plugins/doubao/src/`、`plugins/minimax/src/`），MiniMax Code 的 MCP 服务器和 hook 也运行它。每次调用时，它运行这里版本最高的运行时（登记过的或共享的），版本不低于插件的版本（插件的 SKILL.md 是这个版本渲染的），Harness API 版本也要满足它自己的，并且在锁定范围内。一个都没有时，它下载正好是插件版本的那一份，从不跟最新版，而且总是下载完整的包，用的是和更新相同的代码（`packages/daemon/src/runtime-download.ts`：npm 配置、sha512 校验、压缩包读取器、先解到临时文件夹再改名成 `<home>/runtime/<version>/`）。它先用 npm 配置里的注册表，那里没有这个版本时再用 `registry.npmjs.org`；设了 `$OPEN_ARTIFACTS_REGISTRY` 或 `runtime.registry` 时只用它。
 
 这次下载在保护模式下也允许。这是人安装插件时就选定的运行时，只是晚一点取。它从不改锁定范围和更新策略。机器关掉了更新，或者锁定范围把插件的版本和所有更新的版本都排除在外时，它不下载，命令会说明怎么手动安装运行时。`node "<skill>/scripts/open-artifacts.mjs" runtime-path` 以 JSON 打印它的选择，不下载、不启动任何东西。
 
@@ -229,7 +247,7 @@ daemon 沿用它启动时的环境，而且由电脑上的所有应用共用。�
 
 | 命令 | 作用 |
 | --- | --- |
-| `open-artifacts runtime status [--json] [--check]` | 这里的运行时和将会启动的那份；`--check` 立即查询注册表 |
+| `open-artifacts runtime status [--json] [--check]` | 这里的运行时、将会启动的那份，以及上次检查的结果：可用的版本、大约要下载多少、是否重要、是否需要更新的 Desktop；`--check` 立即查询注册表 |
 | `open-artifacts runtime update [--version <x.y.z>]` | 安装最新的兼容运行时，或指定版本 |
 | `open-artifacts runtime pin <range> \| --clear` | 把运行时限制在一个版本范围内 |
 | `open-artifacts runtime policy [auto\|prompt\|bundled\|default] [--json]` | 打印或设置人的策略 |

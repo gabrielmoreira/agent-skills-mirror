@@ -18,7 +18,7 @@ The user chose this tip. The steps above are written for a person; do them for t
 
 The six numbered rules in the first block quote George Orwell’s 1946 essay *Politics and the English Language*. Copybook’s licenses exclude this quotation. See the [third-party license notice](../../../LICENSE-NOTICES.md).
 
-## Global CLAUDE.md / AGENTS.md rules
+## Rules for CLAUDE.md or AGENTS.md
 
 ```markdown
 Writing rules, from Orwell, 1946. These govern prose: docs, PR text, messages. Never touch code or technical terms; swap in everyday words only where precision survives.
@@ -28,7 +28,8 @@ Writing rules, from Orwell, 1946. These govern prose: docs, PR text, messages. N
 4. Never use the passive where you can use the active.
 5. Never use a foreign phrase, a scientific word or a jargon word if you can think of an everyday English equivalent.
 6. Break any of these rules sooner than say anything outright barbarous.
-Review every prose output against these rules before delivering.
+Cut these on sight: "not X, but Y" contrasts, a punchy last line that repeats the point, three items where two are true, and any sentence a competitor could paste onto their page unchanged.
+Before you deliver, reread every sentence against these rules and fix what breaks them. Don't tell me you did.
 ```
 
 ## Prompt: rewrite text that existed before the rules
@@ -61,8 +62,10 @@ Stop telling Claude Code or Codex "no em dashes", "stop saying delve" or "don't 
 
 Orwell wrote the fix in 1946: six rules. Paste them into your global CLAUDE.md / AGENTS.md and every session picks them up. Global means it applies to every repo. Give one project its own voice with a project-level CLAUDE.md when you need to.
 
+The six numbered rules are Orwell's. The last two lines are Copybook's.
+
 What it does to a sentence. Before: "Comprehensive error handling has been implemented across all API endpoints to ensure robust and reliable performance." After: "We added error handling to every API endpoint." Comprehensive, robust, reliable and ensure are gone, the passive turned active, and 16 words went down to 8 with the same facts.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/orwell-writing-rules-for-claude-md-and-agents-md): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2078857039116156978) on 19 Jul 2026, 12K saves as of 16 Aug 2026. Last check: works on Opus 5.5, 19 Nov 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/orwell-writing-rules-for-claude-md-and-agents-md): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2078857039116156978) on 19 Jul 2026, 12K saves as of 16 Aug 2026. Last check: changed on Opus 5.6, 1 Jan 2027. For Claude Code and Codex.

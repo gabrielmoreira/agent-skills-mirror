@@ -26,8 +26,8 @@ You're handing me over to another AI agent. Write the confidential handover note
 
 If you've ever wondered what your AI says about you behind your back, send it this prompt. Ask the AI you've talked to the most.
 
-Mine warned the next agent that "actually not bad" is the highest praise I give, and that I'm exhausting and annoyingly often right.
+Mine warned the next agent that "actually not bad" is the highest praise I give, and that I'm exhausting and annoyingly often right. The one in the picture is about a made-up person who wanted a booking page for a pottery studio.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/handover-notes-your-ai-would-write-about-you): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136477084990198047) on 25 Dec 2026, 696 saves as of 26 Dec 2026.
+From [Copybook](https://copybook.page/t/handover-notes-your-ai-would-write-about-you): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136477084990198047) on 25 Dec 2026, 696 saves as of 26 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.

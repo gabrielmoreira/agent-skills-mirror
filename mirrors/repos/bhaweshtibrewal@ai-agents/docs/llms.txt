@@ -1,12 +1,12 @@
 # Bhawesh Tibrewal's AI Crew
 
-> Bhawesh Tibrewal's AI Crew is a free, open-source library of AI agent skills, each with a job title, in the open Agent Skills format (SKILL.md). Each skill works as a Claude skill and a Claude Code skill, and in other agents that load the format. Apache-2.0.
+> Bhawesh Tibrewal's AI Crew is a free, open-source library of AI agent skills, each with a job title, in the open Agent Skills format (SKILL.md). Each skill works in any AI assistant or agent that loads the format. Apache-2.0.
 
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
 
 - [Home](https://bhaweshtibrewal.com/ai-agents/): the whole crew by department, with the install lines
 - [Full text for agents](https://bhaweshtibrewal.com/ai-agents/llms-full.txt): every skill's description, install line and example prompts
-- [Hub repo](https://github.com/bhaweshtibrewal/ai-agents): the catalogue and the Claude Code marketplace
+- [Hub repo](https://github.com/bhaweshtibrewal/ai-agents): the catalogue and the plugin marketplace
 
 ## Whole jobs, two or three agents in one conversation (https://bhaweshtibrewal.com/ai-agents/)
 
@@ -140,6 +140,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 - [Executive Assistant Agent](https://bhaweshtibrewal.com/ai-agents/executive-assistant-agent/): Nothing falls off your list without you knowing
 - [Frontier Mode](https://bhaweshtibrewal.com/ai-agents/frontier-mode/): The working habits your coding agent is missing: plan, delegate, save and keep going
 - [Operations Manager Agent](https://bhaweshtibrewal.com/ai-agents/operations-manager-agent/): Find every subscription you pay for from one bank export, before the next one renews
+- [Opinion Police Agent](https://bhaweshtibrewal.com/ai-agents/opinion-police-agent/): A straight Go or No-Go on any plan or AI answer, with no flattery
 - [Spreadsheet Automation Engineer Agent](https://bhaweshtibrewal.com/ai-agents/spreadsheet-automation-engineer-agent/): Let a script fill your team's sheet without breaking when someone edits it
 - [Task Brief Writer Agent](https://bhaweshtibrewal.com/ai-agents/task-brief-writer-agent/): See what your coding agent will trip over before it touches your repo
 - [Token Optimization Lead Agent](https://bhaweshtibrewal.com/ai-agents/token-optimization-lead-agent/): See your five biggest token wastes, what each one costs and what to change
@@ -156,7 +157,7 @@ Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www
 
 - [Compliance Manager Agent](https://bhaweshtibrewal.com/ai-agents/compliance-manager-agent/): When a legal clock starts, know every deadline and who must act by when
 - [Contracts Manager Agent](https://bhaweshtibrewal.com/ai-agents/contracts-manager-agent/): Paste a contract. See what to change before you sign and the words to send.
-- [Head of Legal Agent](https://bhaweshtibrewal.com/ai-agents/head-of-legal-agent/): Find out which rules of OpenAI, Claude or Gemini your product breaks today
+- [Head of Legal Agent](https://bhaweshtibrewal.com/ai-agents/head-of-legal-agent/): Find out which rules of your AI provider your product breaks today
 
 ## People (https://bhaweshtibrewal.com/ai-agents/people/)
 

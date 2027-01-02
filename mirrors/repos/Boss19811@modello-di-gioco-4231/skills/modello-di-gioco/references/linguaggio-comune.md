@@ -58,7 +58,7 @@ that does the job**. When defending, read the same four criteria as ways to clos
 | Criterion | Example (attack) | Example (defence) |
 |---|---|---|
 | Position | The far full-back stays inside, level with the holding midfielders, leaving the flank to the winger | Before the trigger, the attacking midfielder stands between ball and their holding midfielder |
-| Timing | The GK waits for the striker to commit before passing | The full-back steps up on their winger only with a covered ball |
+| Timing | The GK waits for the striker to come out and press before passing | The full-back steps up on their winger only with a covered ball |
 | Direction | The full-back looks first for the striker in depth, then the winger | The winger presses their full-back from inside out, closing the pass inside |
 | Speed | The through ball is fast, but controllable | — |
 

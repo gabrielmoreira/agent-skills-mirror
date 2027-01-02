@@ -39,6 +39,10 @@ npm run test:integration       # Process-isolated stateful/server/subprocess poo
 npm run test:packaging         # No-browser packaged plugin and runtime lifecycle suites (also run in Ubuntu CI)
 npm run check                  # typecheck + unit/integration tests
 npm run e2e                    # Full E2E suite (supports: --only <suite>, --no-browser, --concurrency <n>)
+node scripts/bump-version.mjs <x.y.z>   # Set the one version everywhere it is kept (--check: is it the same everywhere; --list; --dry-run)
+node scripts/build-deltas.mjs  # After build-npm.mjs: what runtime updates download, from the last 5 releases (the release runs it)
+node scripts/desktop-changed.mjs        # Does the next release need a Desktop release? (--json)
+node scripts/desktop-compat.mjs         # The newest Desktop release's code on this runtime (build Desktop first)
 node scripts/token-budget.mjs  # Size of every text an agent gets, beside its limit (run after changing one)
 npm run test:sea               # Build and test the single executable (official Node 25.5+; not in npm test)
 open-artifacts doctor --harness <name> [--session <id>]   # Check a setup; with --session, an app's conformance run
@@ -107,6 +111,7 @@ documentation in the same change—both English (`*.md`) and Simplified Chinese 
 | The `open-artifacts agents` command (its subcommands, states, drivers, messages, variables) or Desktop's Agent plugins page | `plugins/README.md` (Install and upgrade), the app's `plugins/<app>/README.md`, `docs/agent-guide.md` & `.zh-CN.md`, `docs/settings.md` & `.zh-CN.md`, `README.md` & `README.zh-CN.md`, `docs/references/architecture.md`, `docs/references/build-test-release.md`, `e2e/README.md`. |
 | Where a doc can be sent (a service, its settings, fields or limits, the Send targets section, Send to on the Export page, `open-artifacts send`, Artifact call `send`, the program protocol) | `docs/send.md` & `.zh-CN.md`, `docs/integrating/send-program.md` & `.zh-CN.md`, `docs/integrating/blog-endpoint.md` & `.zh-CN.md` with `examples/blog-endpoint`, `docs/settings.md` & `.zh-CN.md`, `docs/agent-guide.md` & `.zh-CN.md`, `plugins/README.md`, `docs/references/architecture.md`, and `e2e/README.md`. |
 | Where new artifacts go, a settings key, `open-artifacts config`, or a shipped profile's `policy.artifacts` | `docs/settings.md` & `.zh-CN.md`, `plugins/README.md` and the app's `plugins/<app>/README.md`, `docs/spec/profile.md` & `.zh-CN.md`, `docs/references/architecture.md`. |
+| What Desktop's update downloads, says or waits for (`update-plan.ts`, `app-update*.ts`, code packs), or what a runtime update downloads or says (`runtime-delta*.ts`, `runtime-content.ts`, `scripts/build-deltas.mjs`, `scripts/release-marks.json`, `RuntimeCheck`, `RuntimeStatus.download`) | `docs/settings.md` & `.zh-CN.md` (Updates in Desktop), `README.md` & `README.zh-CN.md`, `apps/desktop/README.md`, `apps/desktop/RELEASING.md` & `.zh-CN.md`, `docs/integrating/runtime.md` & `.zh-CN.md`, `docs/spec/harness-api.md` & `.zh-CN.md`, `docs/references/architecture.md`, `docs/references/build-test-release.md`, `e2e/README.md`. |
 | Anything counted, sent or shown by the anonymous statistics (fields, names, when, the switch, the notice) | `docs/statistics.md` & `.zh-CN.md` first (it promises exactly what is sent), then `docs/settings.md`, `docs/templates.md`, `docs/agent-guide.md`, `docs/integrating/runtime.md` & their `.zh-CN.md`, `docs/references/architecture.md`. |
 | Self-hosting, remotes, or host plugins | `docs/hosting*.md`, `docs/connecting-agents*.md`, `docs/plugins*.md` (both EN & zh-CN), `packages/host/README.md`. |
 | Build scripts, workspace packages, or release workflow | `AGENTS.md`, `docs/references/build-test-release.md`, `docs/references/architecture.md` (and `CONTRIBUTING.md` when local setup or issue guidelines change). |
@@ -120,15 +125,23 @@ without one and uses the entry as the GitHub release notes. The same run commits
 repository its app installs it from (`scripts/publish-plugin-repo.mjs --all`: `open-artifacts-claude-code`, `-codex`,
 `-copilot`, `-cursor`, `-devin`, `-zcode`, `-hermes`, `-agy`, `-grok`, `-workbuddy`), the Orca plugin to `open-artifacts-orca` and the
 skill to `open-artifacts-skills`, and attaches one `open-artifacts-<app>.zip` per plugin to the GitHub release
-(`bash scripts/package-plugins.sh` preserves the ready-made Doubao Work and Grok Bot ZIPs). Every release also ships Open Artifacts Desktop at the same version, under its own
-`desktop-vx.y.z` tag (step 5): nothing tags it for you, and a release without it leaves the app's updater and the
-website's download on the previous Desktop. A release is done when both the Publish to npm and the Desktop release
-workflows have passed for `x.y.z`. The website (open-artifacts.ai) is maintained outside this repository and is deployed
-separately after a release.
+(`bash scripts/package-plugins.sh` preserves the ready-made Doubao Work and Grok Bot ZIPs). A release also ships Open
+Artifacts Desktop, at the same version under its own `desktop-vx.y.z` tag, only when `node scripts/desktop-changed.mjs`
+says so (step 5); nothing tags it for you.
+Otherwise the newest Desktop keeps its older version, gets the new runtime from npm and stays the website's download. The
+version in the repository is one number everywhere all the same, Desktop's included. A release is done when Publish to npm
+has passed for `x.y.z`, and Desktop release too when it has a Desktop tag. The website (open-artifacts.ai) is maintained
+outside this repository and is deployed separately after a release.
 
 The npm workflow builds in a job without any right to publish, and publishes in one that installs no dependency. Keep it
 so: a step that needs an npm package belongs in `build`
 ([What can publish](docs/references/build-test-release.md#what-can-publish)).
+
+The same workflow publishes the deltas from the last five releases as `@openartifactsai/cli-delta` (dist-tag `delta`): about
+1 MB instead of 40 for who updates the runtime. One that fails is a warning, never a failed release. A maintainer claims
+that package once (`node scripts/publish-npm.mjs --claim`); until then none are made and updates download the whole package.
+Daemons already installed check a delta by the digest of `packages/daemon/src/runtime-content.ts`: change how it is worked
+out and none of them can use one any more.
 
 Desktop release pins one trusted commit. Development tests, the macOS launcher test and the two native packages
 run in separate checkouts in parallel. Publication requires all of them. Retry failed jobs in the same run to reuse
@@ -136,7 +149,7 @@ verified candidates, especially if the publisher has already uploaded assets.
 
 On a provisioned release Mac, after pushing the commit to main, start
 `caffeinate -i node "$HOME/.open-artifacts-release/runner/arm.mjs" "$(git rev-parse HEAD)"` in a separate terminal.
-Push both tags when it prints `READY`. If the launcher is missing or the VM cannot start, proceed with the same
+Push both tags when it prints `READY` (a release without Desktop needs no Mac). If the launcher is missing or the VM cannot start, proceed with the same
 tag push on GitHub. Only Desktop's signing job can use the disposable Mac. Never install an Actions listener on
 the host or put a runner administration token in CI. See `apps/desktop/RELEASING.md` for rehearsal and fallback.
 
@@ -147,9 +160,17 @@ The first release with the anonymous statistics (`docs/statistics.md`) needs the
 <https://open-artifacts.ai/api/v1/stats/templates> answers 200 and <https://open-artifacts.ai/plugins/privacy/> says what
 is sent. Until then the published policy says that nothing is.
 
-1. Raise the version everywhere it is kept (`@openartifactsai/*` packages, `plugins/dsh`, `plugins/pi`, `plugins/omp`, `plugins/opencode`, `plugins/hermes`, every plugin
-   manifest including `plugins/orca/orca-plugin.json`, `plugins/doubao/plugin.json`, `plugins/grok-bot/plugin.json`, `plugins/kimi/kimi.plugin.json`, `plugins/minimax/.minimax-plugin/plugin.json`, `plugins/trae/.trae-plugin/plugin.json` and `plugins/gemini/plugin.json`, the marketplaces, and `apps/desktop/package.json` with
-   `apps/desktop/package-lock.json` share one version).
+0. When nobody should stay below some version (a security fix, lost data), set `importantSince` in
+   `scripts/release-marks.json`: everyone with an older one is told at once, not at most once a day. When this runtime needs
+   a newer Desktop, set `minDesktop` there: Desktop then offers it only together with that app. Nothing else holds back for
+   the mark: another app on the computer shows it and may still install the runtime, so a runtime that would break the
+   Desktop people have is kept from it by the protocol versions it speaks, not by this. A mark stays until a later one takes
+   its place.
+1. Run `node scripts/bump-version.mjs x.y.z`: it sets the one version in every package, plugin manifest, marketplace,
+   built-in type, Desktop and the lockfiles, then lists the files that still name the old one (look through them).
+   `--check` says whether all are the same. A new place that keeps the version goes in its `PLACES`. It never touches a
+   type's `formatVersion`: set that by hand, to this release, only when the type now writes files an older release must
+   not write over ([artifact types](docs/references/artifact-types.md)).
 2. Run `node scripts/changelog.mjs` to list commits since the last `v*` tag (`node scripts/changelog.mjs <from> <to>`
    for another range).
 3. Add a `## [x.y.z] - YYYY-MM-DD` section at the top of `CHANGELOG.md` (one-line summary, then `### Added`,
@@ -158,14 +179,18 @@ is sent. Until then the published policy says that nothing is.
    profiles, the stdio bridge) also needs `### Integrators`; `--check` names the files.
 4. Check it with `node scripts/changelog.mjs --check x.y.z` (a shallow clone skips the Integrators rule with a
    warning; the publish workflow fetches full history, so it checks it), commit, and push the commit to `main`.
-5. Immediately tag that same commit twice, `vx.y.z` and `desktop-vx.y.z`, and run
+5. Run `node scripts/desktop-changed.mjs` on that commit: does this release need Desktop? On `No Desktop release`, tag
+   the commit `vx.y.z` alone and push that tag. On `No Desktop release is needed, but look at the list`, do the same unless
+   the app itself needs a change listed there. On `Release Desktop with this version`,
+   immediately tag that same commit twice, `vx.y.z` and `desktop-vx.y.z`, and run
    `git push --atomic origin vx.y.z desktop-vx.y.z` while main CI runs. The tag workflows build in parallel.
    npm requires its own tag, verified candidate and both main push checks. It can ship without a Desktop tag.
    For npm first, push the npm tag immediately and push the Desktop tag at the same SHA after npm succeeds.
    Desktop also requires the npm candidate. Retry only failed jobs on their original runs.
-   If a source fix is needed, use a fresh version and tags. Confirm both releases before calling the release done.
-   `gh run list --workflow publish-npm.yml -L 1` and `gh run list --workflow desktop-release.yml -L 1` show `success` for
-   the two tags, and `gh release view desktop-vx.y.z` lists the DMG and the `-win32-x64-setup.exe`. When Desktop release
+   If a source fix is needed, use a fresh version and tags. Confirm every release you tagged before calling the release done.
+   `gh run list --workflow publish-npm.yml -L 1` shows `success` for `vx.y.z`. With a Desktop tag, so does
+   `gh run list --workflow desktop-release.yml -L 1` for `desktop-vx.y.z`, and `gh release view desktop-vx.y.z` lists the
+   DMG and the `-win32-x64-setup.exe`. When Desktop release
    fails, fix it and run its publish again (`apps/desktop/RELEASING.md`, Publish); a Desktop release skipped by mistake
    is published later from its existing tag with `gh workflow run desktop-release.yml --ref main -f mode=publish -f
    tag=desktop-vx.y.z`. For 0.27.0 only, dispatch from main so the Windows checks use the two test fixes
@@ -181,8 +206,9 @@ is sent. Until then the published policy says that nothing is.
 Desktop's package and lockfile share the runtime version. Its `desktop-vx.y.z` tag (step 5) triggers
 `.github/workflows/desktop-release.yml`: the macOS build (Developer ID signing, notarization, native checks) and the
 Windows x64 build (Squirrel installer and portable ZIP, unsigned, native checks), published together as immutable
-GitHub assets. Release packaging also generates `open-artifacts-updates-darwin-arm64.json` from the signed ZIP for the
-desktop updater, plus the files Open Artifact 0.19.x apps update from (`desktop-updates-darwin-arm64.json`, the ZIP
+GitHub assets. Release packaging also signs the app's code alone (the code ZIP, about 1 MB) and generates
+`open-artifacts-desktop-darwin-arm64.json`, which the updater reads, and `open-artifacts-updates-darwin-arm64.json` for apps
+through 0.43.4, plus the files Open Artifact 0.19.x apps update from (`desktop-updates-darwin-arm64.json`, the ZIP
 under its old name). Use `mode=validate` before the first release; secrets live in `macos-release`. See
 `apps/desktop/RELEASING.md` (EN / zh-CN).
 

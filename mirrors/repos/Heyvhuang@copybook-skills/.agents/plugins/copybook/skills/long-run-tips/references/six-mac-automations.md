@@ -60,4 +60,4 @@ Here are 6 automations that fix it.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/six-mac-automations): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2137687538899034542) on 28 Dec 2026, 1.7K saves as of 29 Dec 2026. For Claude Code and Codex.
+From [Copybook](https://copybook.page/t/six-mac-automations): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2137687538899034542) on 28 Dec 2026, 1.7K saves as of 29 Dec 2026. Last check: works on GPT-6.3 Astra, 1 Jan 2027. For Claude Code and Codex.

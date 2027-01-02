@@ -201,6 +201,7 @@ drafts without publishing. Other targets require **Let agents send here**, `shar
 `not_granted` explains how to open the Export page, where the person can enable the switch. Only the person can set up
 targets, manage keys and permissions, and sign in. In an agent session, `open-artifacts send targets` allows only
 `list`. This works the same across plugins. A site's remote MCP answers `unsupported` to `send`.
+A page with an [article part](../docs/types/page.md#the-article-part-article-export) is sent in the same way.
 
 Pages open in the app itself when its adapter can show them. DeepSeek Harness can do this, as can OpenCode
 Desktop 2.6.4+ with plugin approval and the side browser enabled for a local session. Other agents open `view_url`

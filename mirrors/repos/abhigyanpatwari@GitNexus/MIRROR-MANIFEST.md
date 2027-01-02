@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patterns, 151 file(s) materialized.
+Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patterns, 152 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `abhigyanpatwari/GitNexus` — 26 default patterns, 28 followed patter
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 28 |
-| Files         | 151 |
+| Files         | 152 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -161,82 +161,83 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 73 | ✓ | [`gitnexus/bench/cross-repo-trace/README.md`](gitnexus/bench/cross-repo-trace/README.md) |
 | 74 | ✓ | [`gitnexus/bench/dart-deferred-imports/README.md`](gitnexus/bench/dart-deferred-imports/README.md) |
 | 75 | ✓ | [`gitnexus/bench/emit-persistence/README.md`](gitnexus/bench/emit-persistence/README.md) |
-| 76 | ✓ | [`gitnexus/bench/go-resolution-scaling/README.md`](gitnexus/bench/go-resolution-scaling/README.md) |
-| 77 | ✓ | [`gitnexus/bench/graph-ranking/README.md`](gitnexus/bench/graph-ranking/README.md) |
-| 78 | ✓ | [`gitnexus/bench/http-route-symbols/README.md`](gitnexus/bench/http-route-symbols/README.md) |
-| 79 | ✓ | [`gitnexus/bench/impact-pdg/README.md`](gitnexus/bench/impact-pdg/README.md) |
-| 80 | ✓ | [`gitnexus/bench/import-emission/README.md`](gitnexus/bench/import-emission/README.md) |
-| 81 | ✓ | [`gitnexus/bench/incremental-write-integrity/README.md`](gitnexus/bench/incremental-write-integrity/README.md) |
-| 82 | ✓ | [`gitnexus/bench/java-ingestion/README.md`](gitnexus/bench/java-ingestion/README.md) |
-| 83 | ✓ | [`gitnexus/bench/java-overload-resolution/README.md`](gitnexus/bench/java-overload-resolution/README.md) |
-| 84 | ✓ | [`gitnexus/bench/lexical-binding-provenance/README.md`](gitnexus/bench/lexical-binding-provenance/README.md) |
-| 85 | ✓ | [`gitnexus/bench/mcp-query/README.md`](gitnexus/bench/mcp-query/README.md) |
-| 86 | ✓ | [`gitnexus/bench/mcp-serialization/README.md`](gitnexus/bench/mcp-serialization/README.md) |
-| 87 | ✓ | [`gitnexus/bench/method-declaration-facts/README.md`](gitnexus/bench/method-declaration-facts/README.md) |
-| 88 | ✓ | [`gitnexus/bench/ownership-reconcile/README.md`](gitnexus/bench/ownership-reconcile/README.md) |
-| 89 | ✓ | [`gitnexus/bench/python-resource-lifetime/README.md`](gitnexus/bench/python-resource-lifetime/README.md) |
-| 90 | ✓ | [`gitnexus/bench/python-scope/README.md`](gitnexus/bench/python-scope/README.md) |
-| 91 | ✓ | [`gitnexus/bench/rename/README.md`](gitnexus/bench/rename/README.md) |
-| 92 | ✓ | [`gitnexus/bench/ruby-block-param-stop/README.md`](gitnexus/bench/ruby-block-param-stop/README.md) |
-| 93 | ✓ | [`gitnexus/bench/schema-pairs/README.md`](gitnexus/bench/schema-pairs/README.md) |
-| 94 | ✓ | [`gitnexus/bench/scope-processing/README.md`](gitnexus/bench/scope-processing/README.md) |
-| 95 | ✓ | [`gitnexus/bench/scope-resolution/README.md`](gitnexus/bench/scope-resolution/README.md) |
-| 96 | ✓ | [`gitnexus/bench/taint-barrier-guards/README.md`](gitnexus/bench/taint-barrier-guards/README.md) |
-| 97 | ✓ | [`gitnexus/bench/tool-accuracy/README.md`](gitnexus/bench/tool-accuracy/README.md) |
-| 98 | ✓ | [`gitnexus/bench/typescript-ingestion/README.md`](gitnexus/bench/typescript-ingestion/README.md) |
-| 99 | ✓ | [`gitnexus/bench/typescript-property-dispatch/README.md`](gitnexus/bench/typescript-property-dispatch/README.md) |
-| 100 | ✓ | [`gitnexus/README.md`](gitnexus/README.md) |
-| 101 | ✓ | [`gitnexus/skills/gitnexus-lfg/README.md`](gitnexus/skills/gitnexus-lfg/README.md) |
-| 102 | ✓ | [`gitnexus/skills/gitnexus-lfg/SKILL.md`](gitnexus/skills/gitnexus-lfg/SKILL.md) |
-| 103 | ✓ | [`gitnexus/skills/gitnexus-plan/README.md`](gitnexus/skills/gitnexus-plan/README.md) |
-| 104 | ✓ | [`gitnexus/skills/gitnexus-plan/SKILL.md`](gitnexus/skills/gitnexus-plan/SKILL.md) |
-| 105 | ✓ | [`gitnexus/skills/gitnexus-review/SKILL.md`](gitnexus/skills/gitnexus-review/SKILL.md) |
-| 106 | ✓ | [`gitnexus/skills/gitnexus-work/README.md`](gitnexus/skills/gitnexus-work/README.md) |
-| 107 | ✓ | [`gitnexus/skills/gitnexus-work/SKILL.md`](gitnexus/skills/gitnexus-work/SKILL.md) |
-| 108 | ✓ | [`gitnexus/test/fixtures/lang-resolution/zig-monorepo/README.md`](gitnexus/test/fixtures/lang-resolution/zig-monorepo/README.md) |
-| 109 | ✓ | [`gitnexus/test/fixtures/rename-integration/README.md`](gitnexus/test/fixtures/rename-integration/README.md) |
-| 110 | ✓ | [`gitnexus/test/fixtures/scenario-map-recall/README.md`](gitnexus/test/fixtures/scenario-map-recall/README.md) |
-| 111 | ✓ | [`gitnexus/tools/compiler-conformance/go/README.md`](gitnexus/tools/compiler-conformance/go/README.md) |
-| 112 | ✓ | [`gitnexus/tools/compiler-conformance/python/README.md`](gitnexus/tools/compiler-conformance/python/README.md) |
-| 113 | ✓ | [`gitnexus/tools/scenario-map/README.md`](gitnexus/tools/scenario-map/README.md) |
-| 114 | ✓ | [`gitnexus/vendor/lbug-vector/README.md`](gitnexus/vendor/lbug-vector/README.md) |
-| 115 | ✓ | [`gitnexus/vendor/README.md`](gitnexus/vendor/README.md) |
-| 116 | ✓ | [`gitnexus/vendor/tree-sitter-c/README.md`](gitnexus/vendor/tree-sitter-c/README.md) |
-| 117 | ✓ | [`gitnexus/vendor/tree-sitter-dart/README.md`](gitnexus/vendor/tree-sitter-dart/README.md) |
-| 118 | ✓ | [`gitnexus/vendor/tree-sitter-kotlin/README.md`](gitnexus/vendor/tree-sitter-kotlin/README.md) |
-| 119 | ✓ | [`gitnexus/vendor/tree-sitter-objc/README.md`](gitnexus/vendor/tree-sitter-objc/README.md) |
-| 120 | ✓ | [`gitnexus/vendor/tree-sitter-swift/README.md`](gitnexus/vendor/tree-sitter-swift/README.md) |
-| 121 | ✓ | [`gitnexus/vendor/tree-sitter-zig/README.md`](gitnexus/vendor/tree-sitter-zig/README.md) |
-| 122 | ✓ | [`llms.txt`](llms.txt) |
-| 123 | ✓ | [`tools/gitnexus-test-cleanup/SKILL.md`](tools/gitnexus-test-cleanup/SKILL.md) |
-| 124 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
-| 125 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
-| 126 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 127 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
-| 128 | → | [`docs/deployment.md`](docs/deployment.md) |
-| 129 | → | [`docs/editor-setup.md`](docs/editor-setup.md) |
-| 130 | → | [`docs/languages/objective-c-provider.md`](docs/languages/objective-c-provider.md) |
-| 131 | → | [`docs/languages/r-ingestion-gaps.md`](docs/languages/r-ingestion-gaps.md) |
-| 132 | → | [`docs/languages/r-provider.md`](docs/languages/r-provider.md) |
-| 133 | → | [`docs/languages/README.md`](docs/languages/README.md) |
-| 134 | → | [`docs/languages/receiver-resolution-audit.md`](docs/languages/receiver-resolution-audit.md) |
-| 135 | → | [`docs/mcp-reference.md`](docs/mcp-reference.md) |
-| 136 | → | [`docs/wiki-generation.md`](docs/wiki-generation.md) |
-| 137 | → | [`Documentation/kilo-code-mcp.md`](Documentation/kilo-code-mcp.md) |
-| 138 | → | [`gitnexus/bench/receiver-resolution/BASELINE.md`](gitnexus/bench/receiver-resolution/BASELINE.md) |
-| 139 | → | [`gitnexus/prebuilds/bundled/README.md`](gitnexus/prebuilds/bundled/README.md) |
-| 140 | → | [`gitnexus/src/core/group/DUBBO.md`](gitnexus/src/core/group/DUBBO.md) |
-| 141 | → | [`gitnexus/tools/compiler-conformance/README.md`](gitnexus/tools/compiler-conformance/README.md) |
-| 142 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
-| 143 | → | [`MIGRATION.md`](MIGRATION.md) |
-| 144 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
-| 145 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
-| 146 | → | [`README.md`](README.md) |
-| 147 | → | [`RUNBOOK.md`](RUNBOOK.md) |
-| 148 | → | [`SECURITY.md`](SECURITY.md) |
-| 149 | → | [`TESTING.md`](TESTING.md) |
-| 150 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
-| 151 | → | [`type-resolution-system.md`](type-resolution-system.md) |
+| 76 | ✓ | [`gitnexus/bench/expanded-files/README.md`](gitnexus/bench/expanded-files/README.md) |
+| 77 | ✓ | [`gitnexus/bench/go-resolution-scaling/README.md`](gitnexus/bench/go-resolution-scaling/README.md) |
+| 78 | ✓ | [`gitnexus/bench/graph-ranking/README.md`](gitnexus/bench/graph-ranking/README.md) |
+| 79 | ✓ | [`gitnexus/bench/http-route-symbols/README.md`](gitnexus/bench/http-route-symbols/README.md) |
+| 80 | ✓ | [`gitnexus/bench/impact-pdg/README.md`](gitnexus/bench/impact-pdg/README.md) |
+| 81 | ✓ | [`gitnexus/bench/import-emission/README.md`](gitnexus/bench/import-emission/README.md) |
+| 82 | ✓ | [`gitnexus/bench/incremental-write-integrity/README.md`](gitnexus/bench/incremental-write-integrity/README.md) |
+| 83 | ✓ | [`gitnexus/bench/java-ingestion/README.md`](gitnexus/bench/java-ingestion/README.md) |
+| 84 | ✓ | [`gitnexus/bench/java-overload-resolution/README.md`](gitnexus/bench/java-overload-resolution/README.md) |
+| 85 | ✓ | [`gitnexus/bench/lexical-binding-provenance/README.md`](gitnexus/bench/lexical-binding-provenance/README.md) |
+| 86 | ✓ | [`gitnexus/bench/mcp-query/README.md`](gitnexus/bench/mcp-query/README.md) |
+| 87 | ✓ | [`gitnexus/bench/mcp-serialization/README.md`](gitnexus/bench/mcp-serialization/README.md) |
+| 88 | ✓ | [`gitnexus/bench/method-declaration-facts/README.md`](gitnexus/bench/method-declaration-facts/README.md) |
+| 89 | ✓ | [`gitnexus/bench/ownership-reconcile/README.md`](gitnexus/bench/ownership-reconcile/README.md) |
+| 90 | ✓ | [`gitnexus/bench/python-resource-lifetime/README.md`](gitnexus/bench/python-resource-lifetime/README.md) |
+| 91 | ✓ | [`gitnexus/bench/python-scope/README.md`](gitnexus/bench/python-scope/README.md) |
+| 92 | ✓ | [`gitnexus/bench/rename/README.md`](gitnexus/bench/rename/README.md) |
+| 93 | ✓ | [`gitnexus/bench/ruby-block-param-stop/README.md`](gitnexus/bench/ruby-block-param-stop/README.md) |
+| 94 | ✓ | [`gitnexus/bench/schema-pairs/README.md`](gitnexus/bench/schema-pairs/README.md) |
+| 95 | ✓ | [`gitnexus/bench/scope-processing/README.md`](gitnexus/bench/scope-processing/README.md) |
+| 96 | ✓ | [`gitnexus/bench/scope-resolution/README.md`](gitnexus/bench/scope-resolution/README.md) |
+| 97 | ✓ | [`gitnexus/bench/taint-barrier-guards/README.md`](gitnexus/bench/taint-barrier-guards/README.md) |
+| 98 | ✓ | [`gitnexus/bench/tool-accuracy/README.md`](gitnexus/bench/tool-accuracy/README.md) |
+| 99 | ✓ | [`gitnexus/bench/typescript-ingestion/README.md`](gitnexus/bench/typescript-ingestion/README.md) |
+| 100 | ✓ | [`gitnexus/bench/typescript-property-dispatch/README.md`](gitnexus/bench/typescript-property-dispatch/README.md) |
+| 101 | ✓ | [`gitnexus/README.md`](gitnexus/README.md) |
+| 102 | ✓ | [`gitnexus/skills/gitnexus-lfg/README.md`](gitnexus/skills/gitnexus-lfg/README.md) |
+| 103 | ✓ | [`gitnexus/skills/gitnexus-lfg/SKILL.md`](gitnexus/skills/gitnexus-lfg/SKILL.md) |
+| 104 | ✓ | [`gitnexus/skills/gitnexus-plan/README.md`](gitnexus/skills/gitnexus-plan/README.md) |
+| 105 | ✓ | [`gitnexus/skills/gitnexus-plan/SKILL.md`](gitnexus/skills/gitnexus-plan/SKILL.md) |
+| 106 | ✓ | [`gitnexus/skills/gitnexus-review/SKILL.md`](gitnexus/skills/gitnexus-review/SKILL.md) |
+| 107 | ✓ | [`gitnexus/skills/gitnexus-work/README.md`](gitnexus/skills/gitnexus-work/README.md) |
+| 108 | ✓ | [`gitnexus/skills/gitnexus-work/SKILL.md`](gitnexus/skills/gitnexus-work/SKILL.md) |
+| 109 | ✓ | [`gitnexus/test/fixtures/lang-resolution/zig-monorepo/README.md`](gitnexus/test/fixtures/lang-resolution/zig-monorepo/README.md) |
+| 110 | ✓ | [`gitnexus/test/fixtures/rename-integration/README.md`](gitnexus/test/fixtures/rename-integration/README.md) |
+| 111 | ✓ | [`gitnexus/test/fixtures/scenario-map-recall/README.md`](gitnexus/test/fixtures/scenario-map-recall/README.md) |
+| 112 | ✓ | [`gitnexus/tools/compiler-conformance/go/README.md`](gitnexus/tools/compiler-conformance/go/README.md) |
+| 113 | ✓ | [`gitnexus/tools/compiler-conformance/python/README.md`](gitnexus/tools/compiler-conformance/python/README.md) |
+| 114 | ✓ | [`gitnexus/tools/scenario-map/README.md`](gitnexus/tools/scenario-map/README.md) |
+| 115 | ✓ | [`gitnexus/vendor/lbug-vector/README.md`](gitnexus/vendor/lbug-vector/README.md) |
+| 116 | ✓ | [`gitnexus/vendor/README.md`](gitnexus/vendor/README.md) |
+| 117 | ✓ | [`gitnexus/vendor/tree-sitter-c/README.md`](gitnexus/vendor/tree-sitter-c/README.md) |
+| 118 | ✓ | [`gitnexus/vendor/tree-sitter-dart/README.md`](gitnexus/vendor/tree-sitter-dart/README.md) |
+| 119 | ✓ | [`gitnexus/vendor/tree-sitter-kotlin/README.md`](gitnexus/vendor/tree-sitter-kotlin/README.md) |
+| 120 | ✓ | [`gitnexus/vendor/tree-sitter-objc/README.md`](gitnexus/vendor/tree-sitter-objc/README.md) |
+| 121 | ✓ | [`gitnexus/vendor/tree-sitter-swift/README.md`](gitnexus/vendor/tree-sitter-swift/README.md) |
+| 122 | ✓ | [`gitnexus/vendor/tree-sitter-zig/README.md`](gitnexus/vendor/tree-sitter-zig/README.md) |
+| 123 | ✓ | [`llms.txt`](llms.txt) |
+| 124 | ✓ | [`tools/gitnexus-test-cleanup/SKILL.md`](tools/gitnexus-test-cleanup/SKILL.md) |
+| 125 | → | [`.devcontainer/README.md`](.devcontainer/README.md) |
+| 126 | → | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
+| 127 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 128 | → | [`docs/cli-reference.md`](docs/cli-reference.md) |
+| 129 | → | [`docs/deployment.md`](docs/deployment.md) |
+| 130 | → | [`docs/editor-setup.md`](docs/editor-setup.md) |
+| 131 | → | [`docs/languages/objective-c-provider.md`](docs/languages/objective-c-provider.md) |
+| 132 | → | [`docs/languages/r-ingestion-gaps.md`](docs/languages/r-ingestion-gaps.md) |
+| 133 | → | [`docs/languages/r-provider.md`](docs/languages/r-provider.md) |
+| 134 | → | [`docs/languages/README.md`](docs/languages/README.md) |
+| 135 | → | [`docs/languages/receiver-resolution-audit.md`](docs/languages/receiver-resolution-audit.md) |
+| 136 | → | [`docs/mcp-reference.md`](docs/mcp-reference.md) |
+| 137 | → | [`docs/wiki-generation.md`](docs/wiki-generation.md) |
+| 138 | → | [`Documentation/kilo-code-mcp.md`](Documentation/kilo-code-mcp.md) |
+| 139 | → | [`gitnexus/bench/receiver-resolution/BASELINE.md`](gitnexus/bench/receiver-resolution/BASELINE.md) |
+| 140 | → | [`gitnexus/prebuilds/bundled/README.md`](gitnexus/prebuilds/bundled/README.md) |
+| 141 | → | [`gitnexus/src/core/group/DUBBO.md`](gitnexus/src/core/group/DUBBO.md) |
+| 142 | → | [`gitnexus/tools/compiler-conformance/README.md`](gitnexus/tools/compiler-conformance/README.md) |
+| 143 | → | [`GUARDRAILS.md`](GUARDRAILS.md) |
+| 144 | → | [`MIGRATION.md`](MIGRATION.md) |
+| 145 | → | [`pr-swarm-review/orchestration.md`](pr-swarm-review/orchestration.md) |
+| 146 | → | [`pr-swarm-review/README.md`](pr-swarm-review/README.md) |
+| 147 | → | [`README.md`](README.md) |
+| 148 | → | [`RUNBOOK.md`](RUNBOOK.md) |
+| 149 | → | [`SECURITY.md`](SECURITY.md) |
+| 150 | → | [`TESTING.md`](TESTING.md) |
+| 151 | → | [`type-resolution-roadmap.md`](type-resolution-roadmap.md) |
+| 152 | → | [`type-resolution-system.md`](type-resolution-system.md) |
 
 ---
 

@@ -34,8 +34,8 @@ the end): read a file when you reach the work it names, and not before.
 "quickstart", intent: "document"}`, then `Artifact {action: "publish", type_url: "open-artifacts://type/docs",
 title}`; its result gives the doc's `url` (`open-artifacts://artifact/<id>`), its `root` and how the commands below
 map onto the tool. There, each doc command is `Artifact {action: "call", url, name, args}`: `create`, `read`,
-`update`, `batch` and `delete` take `args: {call: <the same JSON as below>}` (a tab's read or update as `{ref:
-{object: "node", id: "<tab>"}, payload: {…}}`), `open-artifacts upload` is `{action: "call", url, name: "upload",
+`update`, `batch` and `delete` take `args: {call: <the same JSON as below>}` (a tab's read as `{ref: {object:
+"node", id: "<tab>"}, payload: {…}}`; each call written out whole: `reference/calls.md`), `open-artifacts upload` is `{action: "call", url, name: "upload",
 args: {file: "<absolute path>"}}`. Never write the doc's files with publish. The page is shown as the create result
 says (its `view_url` in your app's built-in browser when you have one, else `Artifact {action: "open", url}`).
 Comments are **ArtifactComments**. Never run `open-artifacts open`, `serve`, `share`, `wait` or `stop` under a host.
@@ -245,4 +245,5 @@ asks: it rewinds everyone's edits since, not just yours.
 | `reference/files.md` | importing or exporting a file; writing from captions (`read-captions`, `coverage`); sending it (WeChat, Feishu, Google Docs, a blog) |
 | `reference/comments.md` | answering a comment or a request sent from the page; commenting on the doc yourself; what the person has open or selected |
 | `reference/versions.md` | looking back through a tab's versions; restoring one |
+| `reference/calls.md` | a call was refused for its shape; every call under the Artifact tool, written out whole |
 | `reference/cli.md` | working standalone; an archive, what the folder holds, keeping it in git |

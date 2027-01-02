@@ -11,7 +11,7 @@ oma docs verify
 
 # Narrow to a path or glob (uses minimatch)
 oma docs verify "docs/**/*.md"
-oma docs verify cli/README.md
+oma docs verify apps/cli/README.md
 
 # Machine-readable output for CI / hooks
 oma docs verify --json

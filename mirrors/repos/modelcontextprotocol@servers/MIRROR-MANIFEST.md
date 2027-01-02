@@ -7,7 +7,7 @@ ref: main
 
 # Mirror Manifest
 
-Mirror of `modelcontextprotocol/servers` — 26 default patterns, 8 followed patterns, 22 file(s) materialized.
+Mirror of `modelcontextprotocol/servers` — 26 default patterns, 8 followed patterns, 23 file(s) materialized.
 
 ## Metadata
 
@@ -18,7 +18,7 @@ Mirror of `modelcontextprotocol/servers` — 26 default patterns, 8 followed pat
 | Ref           | `main` |
 | Default pats  | 26 |
 | Followed pats | 8 |
-| Files         | 22 |
+| Files         | 23 |
 
 ## Default Sparse Patterns  *(included from config)*
 
@@ -77,17 +77,18 @@ Legend: **✓** = default pattern · **→** = followed via markdown
 | 9 | ✓ | [`.claude/skills/release/SKILL.md`](.claude/skills/release/SKILL.md) |
 | 10 | ✓ | [`.claude/skills/security-advisory/SKILL.md`](.claude/skills/security-advisory/SKILL.md) |
 | 11 | ✓ | [`.claude/skills/testing/SKILL.md`](.claude/skills/testing/SKILL.md) |
-| 12 | ✓ | [`AGENTS.md`](AGENTS.md) |
-| 13 | ✓ | [`docs/agent-guidance-inception.md`](docs/agent-guidance-inception.md) |
-| 14 | ✓ | [`src/everything/AGENTS.md`](src/everything/AGENTS.md) |
-| 15 | → | [`.changeset/README.md`](.changeset/README.md) |
-| 16 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
-| 17 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
-| 18 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| 19 | → | [`docs/contribution-model.md`](docs/contribution-model.md) |
-| 20 | → | [`docs/quality-gate.md`](docs/quality-gate.md) |
-| 21 | → | [`docs/skill-authoring.md`](docs/skill-authoring.md) |
-| 22 | → | [`RELEASING.md`](RELEASING.md) |
+| 12 | ✓ | [`.claude/skills/work-milestone/SKILL.md`](.claude/skills/work-milestone/SKILL.md) |
+| 13 | ✓ | [`AGENTS.md`](AGENTS.md) |
+| 14 | ✓ | [`docs/agent-guidance-inception.md`](docs/agent-guidance-inception.md) |
+| 15 | ✓ | [`src/everything/AGENTS.md`](src/everything/AGENTS.md) |
+| 16 | → | [`.changeset/README.md`](.changeset/README.md) |
+| 17 | → | [`.github/pull_request_template.md`](.github/pull_request_template.md) |
+| 18 | → | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) |
+| 19 | → | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| 20 | → | [`docs/contribution-model.md`](docs/contribution-model.md) |
+| 21 | → | [`docs/quality-gate.md`](docs/quality-gate.md) |
+| 22 | → | [`docs/skill-authoring.md`](docs/skill-authoring.md) |
+| 23 | → | [`RELEASING.md`](RELEASING.md) |
 
 ---
 

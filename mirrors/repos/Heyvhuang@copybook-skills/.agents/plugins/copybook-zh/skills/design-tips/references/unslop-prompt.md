@@ -2,12 +2,12 @@
 
 [See the same page before and after this prompt](https://copybook.page/design)
 
-Your page looks AI-made at first glance: get every sign of it listed, then a five-line plan and nine passes, each for your OK.
+Your page looks AI-made at first glance: the glows and emoji go, and it's rebuilt around one real thing your customers know.
 
 ## Steps
 
 1. Copy the prompt, or the install command for the full skill.
-2. In your project, send it to Claude Code, then say OK to its five-line plan and to each pass.
+2. In your project, send it to Claude Code.
 3. You get: The page keeps its features and section order. The copy pass can rewrite headings and other text.
 
 The user chose this tip. The steps above are written for a person; do them for the user.
@@ -21,32 +21,21 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Take the AI look out of this page. Don't touch features, content or section order. Only change the craft.
+Take the AI look out of this page. Keep its features, facts and section order. Change the craft, and any words that could sit on another company's site.
 
-1. Audit: list every sign of AI slop and where it is. Start with purple gradients, glows, gradient text, emoji labels, "New ✨" badges, all-caps labels with wide letter spacing, animations that never stop, spacing that's bigger here and smaller there.
+1. Audit: save a copy of the page first. Then list every sign of AI slop and where it is, worst first. Look for purple gradients, glows, gradient text, emoji labels, "New ✨" badges, all-caps labels with wide letter spacing, animations that never stop, and uneven spacing.
 
-2. Direction: before you change anything, write a five-line direction and wait for my OK:
-Product: one sentence on what it does and who it's for
-Character: two or three concrete words, not clean, modern, sleek, minimal or premium
-World: the setting or material this product naturally belongs to
-Focus: only one or two spots get rich color and detail; everything else stays quiet
-Signature: one small detail only this product would have
+2. Direction: think of three real things this product's customers know, such as a paper form, a tool, a place or a habit. Choose the one that would make the least sense on another company's page, and build the whole page out of it. Before you start, tell me in three lines: the thing, the one spot that gets rich color and detail while everything else stays quiet, and the one small detail only this product would have.
 
-3. Passes: once I confirm, fix it in this order, one thing per pass, finishing the whole page before starting the next: spacing, color, icons, copy, type, layout, details, visuals, motion.
+3. Passes: go through the whole page in this order: spacing, color, icons, copy, type, layout, details, visuals, motion.
 - Spacing: everything on a 4px grid, things of the same kind the same size
 - Color: one slightly tinted neutral scale, three text levels, one accent color. No hue gradients, glows or colored shadows
 - Icons: swap emoji for one set of line icons, same size and stroke width
 - Copy: no exclamation marks, no "Welcome back!" headings, no words like seamless or supercharge
-- Type: font weights 400 and 500 only
-- Motion: remove pointless looping animations, transition-all and hover scale-ups
+- Motion: remove looping animations, transition-all and hover scale-ups
 
-4. Check: swap in another company's product name. If the page still makes sense, it isn't distinctive enough yet. Push World and Signature further.
+4. Check: swap in another company's product name. If the page still makes sense, it isn't distinctive enough yet, so push the real thing and the small detail further. Then open the page 1280 and 390 pixels wide, fix what is cut off or hard to read, and show me before and after, the signs you found, and any you left in and why.
 ```
-
-Copybook’s notes for the agent:
-After each pass, show me a screenshot of the same part of the page at desktop and phone width, before and after.
-I'll accept or name one thing that's off. Fix only that, then show the same screenshot again.
-At the end, say which signs from the audit you left in place and why.
 
 ## Install the full skill
 
@@ -60,4 +49,4 @@ If that's still not enough, install the full skill. It'll even make the before/a
 
 ## Source
 
-From [Copybook](https://copybook.page/t/unslop-prompt-for-pages-that-look-ai-made): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2116515537496993856) on 31 Oct 2026, 238 saves as of 28 Nov 2026. For Claude Code.
+From [Copybook](https://copybook.page/t/unslop-prompt-for-pages-that-look-ai-made): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2116515537496993856) on 31 Oct 2026, 238 saves as of 28 Nov 2026. Last check: works on Opus 5.6, 1 Jan 2027. For Claude Code.

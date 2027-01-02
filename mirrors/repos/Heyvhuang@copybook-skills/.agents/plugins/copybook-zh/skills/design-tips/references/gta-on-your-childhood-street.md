@@ -19,19 +19,23 @@ The user chose this tip. The steps above are written for a person; do them for t
 ## Prompt
 
 ```text
-Turn the street I grew up on into a GTA-style game I can play in my browser. It's [STREET, CITY]. Use the real streets, buildings, heights and hills from OpenStreetMap, look up photos of the place, and build the houses the way they really look. I'm a ten-year-old delivering newspapers on a red BMX, and the camera follows right behind me. Put my school, the park and the corner store where they really are.
+Turn the street I grew up on into a GTA-style game I can play in my browser. It's [STREET, CITY]. I'm a ten-year-old delivering newspapers on a red BMX, and the camera follows right behind me.
 
-Make it look like a big-budget game: low golden sun right after the rain, puddles that mirror the houses, cracked asphalt, photo-scanned textures from Poly Haven. Add a minimap, a health bar, cash, the time and the street name.
+Use the real streets, buildings, heights and hills from OpenStreetMap, and look up photos of the place before you draw anything. Write down what makes this street itself: the colours, the windows, the steps, the walls, the trees, the view at the end. Put my school, the park and the corner store where they really are.
 
-Take screenshots while riding, put them next to real photos of the street, and keep fixing whatever looks fake.
+Then make the first hundred metres beautiful before you make anything longer, because that's what I see when it opens. Every house there is different and looks the way its photo looks, with window frames, doors, gutters, bins and plants, never a box with a picture on it. The cars, the trees and the kid on the bike get the same care as the houses.
+
+Light it like a big-budget game: low golden sun right after the rain, long shadows, puddles that mirror the houses, cracked asphalt, haze over the hill, photo-scanned textures from Poly Haven. Add a minimap, a health bar, cash, the time and the street name.
+
+Ride it yourself and take screenshots on the way. Put them next to the real photos, name the thing that looks most fake, fix it and ride again, at least three times. Before you say it's done, throw one paper onto a doorstep, hit a parked car and get free of it, and ride to the end with no errors. Then tell me what you had to guess.
 ```
 
 ## Background
 
 If you've ever wanted to play GTA on the street you grew up on, tell this to your AI:
 
-Both pictures are Steiner Street in San Francisco, the houses from the Full House intro. The top one came from a one-sentence prompt, the bottom one is after Claude kept checking its own screenshots and I kept pointing at whatever still looked fake. 7 of 12 newspapers delivered so far, the other five are probably in a puddle.
+Both pictures are Steiner Street in San Francisco, the houses from the Full House intro. The top one came from a one-sentence prompt. The bottom one came from an earlier version of this prompt, after Claude kept checking its own screenshots and I kept pointing at whatever still looked fake. 7 of 12 newspapers delivered so far, the other five are probably in a puddle.
 
 ## Source
 
-From [Copybook](https://copybook.page/t/ride-your-bike-down-your-childhood-street): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136446886601019396) on 25 Dec 2026.
+From [Copybook](https://copybook.page/t/ride-your-bike-down-your-childhood-street): [posted on X by @Voxyz_ai](https://x.com/Voxyz_ai/status/2136446886601019396) on 25 Dec 2026. Last check: works on Opus 5.6, 1 Jan 2027.
